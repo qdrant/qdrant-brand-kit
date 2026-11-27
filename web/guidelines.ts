@@ -301,9 +301,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A visual's frame hugs the visual",
-        text: "A product screen, diagram or image sits in a frame (a plate in a tray) exactly its size, never in a bigger box, and on the outer side of its row when there's room (the right when the visual is on the right). A visual with its own look, like the globe, sits bare. Product screens are set in from the frame's top-left corner and cropped at its right and bottom, so the frame's surface shows around them.",
+        text: "A product screen, diagram or image sits in a frame (a plate in a tray) exactly its size, never in a bigger box, and on the outer side of its row when there's room (the right when the visual is on the right). A visual with its own look, like the globe or a product screen in its browser window (below), sits bare. The Resilience page's product screens are set in from the frame's top-left corner and cropped at its right and bottom, so the frame's surface shows around them.",
         decided: "Design lead, 2026-11-22",
         source: "web/visuals/, web/sections/feature-rows.tsx",
+      },
+      {
+        title: "Product screens are the whole app in a browser window",
+        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a bezel of the plate with the three window dots, scaled down to fit and fading into the page at the bottom. Layout, labels and figures follow the site's screenshot; the parts are the design system's, in data-context=\"product\". On phones the window keeps half its size and crops at the right, so the app stays readable. The window is the frame, so the section shows it bare (visualFrame \"none\"). The Resilience page's screens follow its own Figma.",
+        decided: "Design lead, 2026-11-27",
+        source: "web/visuals/browser-window.tsx, web/visuals/console-*.tsx, web/visuals/web-ui.tsx",
       },
       {
         title: "A card's subject can sit in the center",

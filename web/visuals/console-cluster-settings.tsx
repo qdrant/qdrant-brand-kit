@@ -1,8 +1,9 @@
 "use client"
 
 import type * as React from "react"
-import { Info, Rocket } from "lucide-react"
+import { Crown, Info, Rocket } from "lucide-react"
 
+import { Badge } from "@qdrant/design-system/components/ui/badge"
 import { Button } from "@qdrant/design-system/components/ui/button"
 import {
   Card,
@@ -16,6 +17,11 @@ import {
   FieldDescription,
   FieldLabel,
 } from "@qdrant/design-system/components/ui/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@qdrant/design-system/components/ui/input-group"
 import {
   Select,
   SelectTrigger,
@@ -31,14 +37,15 @@ import {
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { CloudLogo } from "../lib/cloud-logo"
-import { AccountBar, ConsoleWindow, indigoText } from "./console-parts"
+import { BrowserWindow } from "./browser-window"
+import { AccountBar, indigoText, selectedTint } from "./console-parts"
 
-// The Console's "Create a Cluster" screen at its resources step (Cloud page hero, 2026-11-26), rebuilt from the
-// design system's components instead of the site's PNG (qdrant-cloud.png): the cluster's settings on the left and
-// its summary on the right. The options and their names are the ones /documentation/cloud/create-cluster/ lists
-// (checked 2026-11-26): High Availability, nodes ("at least 3 for production"), RAM and vCPU per node, Additional
-// disk, and the AWS disk speed tiers Cost-Optimized (the default), Balanced and Performance; Multi AZ is Premium.
-// The values are examples; no prices, since the page names none. 880 by 520; under 640px the summary drops out, and under 576px the settings stack in one column.
+// The Console creating a dedicated cluster (Cloud page hero; design lead, 2026-11-27), rebuilt from the design
+// system's components the way the site's screenshot shows it (qdrant-cloud.png): the whole app in a browser window,
+// the account bar across the top, the cluster's settings on the left and its summary on the right, fading into the
+// page. The labels are the screenshot's; where it shows a placeholder (a bare "GiB", "Helper text") the values are
+// examples in the units /documentation/cloud/create-cluster/ uses, and the disk tiers are the docs' (Cost-Optimized,
+// the default, Balanced and Performance). No prices: the page names none.
 
 const ramSteps = ["2", "4", "8", "16", "32", "64", "128"]
 const tiers = ["Cost-Optimized", "Balanced", "Performance"]
@@ -56,6 +63,7 @@ const summary: [string, React.ReactNode][] = [
   ["Multi AZ", "No"],
   ["RAM", "8 GiB"],
   ["vCPUs", "2 vCPU"],
+  ["GPU", "None"],
   ["Disk Speed", "Cost-Optimized"],
 ]
 
@@ -69,30 +77,32 @@ function Label({ children }: { children: React.ReactNode }) {
 }
 
 // The selected option: an indigo border over the 16% tint (visuals/console.tsx).
-const pressed =
-  "text-muted-foreground aria-pressed:border-(--qd-color-indigo-400) aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-foreground light:aria-pressed:border-(--qd-color-indigo-600) light:aria-pressed:bg-(--qd-color-indigo-600)/10"
+const pressed = cn(
+  "text-muted-foreground aria-pressed:text-foreground",
+  "aria-pressed:border-(--qd-color-indigo-400) aria-pressed:bg-(--qd-color-indigo-400)/16 light:aria-pressed:border-(--qd-color-indigo-600) light:aria-pressed:bg-(--qd-color-indigo-600)/10"
+)
 
 function SettingsCard() {
   return (
     <Card className="min-w-0 flex-1">
       <CardHeader>
-        <CardTitle>Cluster Settings</CardTitle>
+        <CardTitle className="text-base">Cluster Settings</CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col gap-5">
-        <div className="grid grid-cols-2 gap-6 @max-[36rem]:grid-cols-1 @max-[36rem]:gap-5">
+      <CardContent className="flex flex-col gap-6">
+        <div className="grid grid-cols-2 gap-6">
           <Field>
             <Label>High Availability</Label>
-            <FieldDescription>
-              Sets up 3 or more nodes with replication.
-            </FieldDescription>
-            <div className="flex items-center gap-2">
+            <FieldDescription>Create a highly available Qdrant Cluster</FieldDescription>
+            <div className="flex items-center gap-2 pt-1">
               <Switch defaultChecked />
-              <span>On</span>
+              <span className="text-sm text-muted-foreground">
+                Qdrant Cluster with zero-downtime upgrades.
+              </span>
             </div>
           </Field>
           <Field>
             <Label>Nodes</Label>
-            <FieldDescription>Use at least 3 for production.</FieldDescription>
+            <FieldDescription>Choose the number of Nodes</FieldDescription>
             <Select items={[{ label: "3", value: "3" }]} defaultValue="3">
               <SelectTrigger className="w-full">
                 <SelectValue />
@@ -103,12 +113,12 @@ function SettingsCard() {
 
         <Separator />
 
-        <div className="grid grid-cols-2 gap-6 @max-[36rem]:grid-cols-1 @max-[36rem]:gap-5">
+        <div className="grid grid-cols-2 gap-6">
           <Field>
             <Label>RAM</Label>
-            <FieldDescription>Set RAM per Node</FieldDescription>
-            <Slider defaultValue={[2]} min={0} max={6} step={1} />
-            <div className="flex justify-between text-muted-foreground">
+            <FieldDescription>Set RAM per Node, in GiB</FieldDescription>
+            <Slider defaultValue={[2]} min={0} max={6} step={1} className="pt-2" />
+            <div className="flex justify-between text-xs text-muted-foreground">
               {ramSteps.map((step) => (
                 <span key={step}>{step}</span>
               ))}
@@ -116,7 +126,9 @@ function SettingsCard() {
           </Field>
           <Field>
             <Label>vCPU</Label>
-            <FieldDescription>Set vCPUs per Node</FieldDescription>
+            <FieldDescription>
+              Select the number of virtual CPUs per Node
+            </FieldDescription>
             <ToggleGroup
               variant="outline"
               defaultValue={["2"]}
@@ -134,22 +146,48 @@ function SettingsCard() {
 
         <Separator />
 
+        <div className="grid grid-cols-[minmax(0,1fr)_10rem] items-start gap-6">
+          <Field>
+            <Label>Disk Space</Label>
+            <FieldDescription>
+              Allow more data, Backups, and Hybrid mode storage
+            </FieldDescription>
+            <Slider defaultValue={[0]} min={0} max={16} step={1} className="pt-2" />
+            <div className="flex justify-between text-xs text-muted-foreground">
+              <span>0 GiB</span>
+              <span>16 TB</span>
+            </div>
+          </Field>
+          <Field className="pt-6">
+            <InputGroup>
+              <InputGroupInput defaultValue="0" />
+              <InputGroupAddon align="inline-end">GiB</InputGroupAddon>
+            </InputGroup>
+            <FieldDescription className="text-xs">Additional disk</FieldDescription>
+          </Field>
+        </div>
+
+        <Separator />
+
         <Field>
           <Label>Disk Speed</Label>
           <FieldDescription>
-            From the least to the most IOPS and throughput.
+            Faster disks speed up search, indexing, and startup
           </FieldDescription>
-          <ToggleGroup
-            variant="outline"
-            defaultValue={["Cost-Optimized"]}
-            className="grid w-full grid-cols-3 @max-[36rem]:grid-cols-1"
-          >
-            {tiers.map((tier) => (
-              <ToggleGroupItem key={tier} value={tier} className={pressed}>
-                {tier}
-              </ToggleGroupItem>
+          <div className="grid grid-cols-3 gap-3">
+            {tiers.map((tier, i) => (
+              <div
+                key={tier}
+                className={cn(
+                  "flex h-16 flex-col justify-center gap-0.5 rounded-lg border px-3 text-sm",
+                  i === 0 ? cn(selectedTint, "text-foreground") : "text-muted-foreground"
+                )}
+              >
+                <span className="font-medium">{tier}</span>
+                {i === 0 && <span className="text-xs text-muted-foreground">Default</span>}
+              </div>
             ))}
-          </ToggleGroup>
+          </div>
         </Field>
       </CardContent>
     </Card>
@@ -158,20 +196,27 @@ function SettingsCard() {
 
 function SummaryCard() {
   return (
-    <Card className="w-60 shrink-0 self-start @max-[40rem]:hidden">
-      <CardHeader className="flex flex-row items-center gap-2">
+    <Card className="w-72 shrink-0 self-start">
+      <CardHeader className="flex flex-row items-center gap-2 border-b">
         <span
           className={cn(
-            "flex size-6 items-center justify-center rounded-sm bg-(--qd-color-indigo-400)/12 light:bg-(--qd-color-indigo-600)/10",
+            "flex size-7 items-center justify-center rounded-md bg-(--qd-color-indigo-400)/12 light:bg-(--qd-color-indigo-600)/10",
             indigoText
           )}
         >
-          <Rocket aria-hidden className="size-3" />
+          <Rocket aria-hidden className="size-3.5" />
         </span>
-        <CardTitle>Dedicated Cluster</CardTitle>
+        <CardTitle className="text-base">Dedicated Cluster</CardTitle>
+        <Badge
+          variant="outline"
+          className="ml-auto border-transparent text-(--qd-color-orange-400) light:text-(--qd-color-orange-700)"
+        >
+          <Crown aria-hidden />
+          Premium
+        </Badge>
       </CardHeader>
       <CardContent>
-        <dl className="flex flex-col gap-2.5">
+        <dl className="flex flex-col gap-3 text-sm">
           {summary.map(([term, value]) => (
             <div key={term} className="flex items-center justify-between gap-3">
               <dt className="text-muted-foreground">{term}</dt>
@@ -184,7 +229,7 @@ function SummaryCard() {
         <Button variant="outline" size="sm">
           Cancel
         </Button>
-        <Button size="sm">Create</Button>
+        <Button size="sm">Create Cluster</Button>
       </CardFooter>
     </Card>
   )
@@ -192,20 +237,20 @@ function SummaryCard() {
 
 export function ConsoleClusterSettings({ className }: { className?: string }) {
   return (
-    <ConsoleWindow
-      label="Qdrant Cloud Console: creating a dedicated cluster, with its settings (high availability, nodes, RAM, vCPU and disk speed) and its summary"
-      className={cn("h-[520px] w-[880px]", className)}
+    <BrowserWindow
+      label="Qdrant Cloud Console: creating a dedicated cluster, with its settings (high availability, nodes, RAM, vCPU, disk space and disk speed) and its summary"
+      width={1200}
+      height={700}
+      maxWidth={1000}
+      className={className}
     >
       <div className="flex h-full flex-col">
-        <AccountBar />
-        <div className="flex min-h-0 flex-1 flex-col gap-4 px-6 pt-5 @max-[36rem]:px-3">
-          <p className="text-lg font-semibold">Create a Cluster</p>
-          <div className="flex min-h-0 gap-4">
-            <SettingsCard />
-            <SummaryCard />
-          </div>
+        <AccountBar className="h-14 px-5" />
+        <div className="mx-auto flex w-full max-w-[57rem] gap-5 pt-8">
+          <SettingsCard />
+          <SummaryCard />
         </div>
       </div>
-    </ConsoleWindow>
+    </BrowserWindow>
   )
 }

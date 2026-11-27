@@ -175,6 +175,8 @@ export function HomePage() {
         items={homeBuilders.items.map((item, i) => ({
           ...item,
           visual: builderVisuals[i] ?? undefined,
+          // The Web UI has its own browser window.
+          visualFrame: i === 1 ? ("none" as const) : undefined,
         }))}
       />
       <FeatureTabs
