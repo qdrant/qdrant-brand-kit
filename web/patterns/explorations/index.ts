@@ -3,6 +3,7 @@ import { cosmosPatterns } from "./cosmos"
 import { depthHazeVivid, depthHazeVividBackground } from "./depth-haze-vivid"
 import { fiberPatterns } from "./fibers"
 import { generativePattern } from "./generative"
+import { graphicPatterns } from "./graphics"
 import { heroSpacePatterns } from "./hero-space"
 import { instrumentPatterns } from "./instruments"
 import { qbotPeek } from "./qbot"
@@ -794,6 +795,8 @@ export const explorations: PatternDefinition[] = [
   ...signaturePatterns,
   // The hero lab's three.js backgrounds, brought in as they are (hero-space.tsx, hero-lab/).
   ...heroSpacePatterns,
+  // The website's diagrams rebuilt in three.js, shown under Surfaces, Graphics (graphics.tsx, three/).
+  ...graphicPatterns,
   // An easter egg for a hero: Qbot peeks over the heading on the first hover (qbot.tsx).
   qbotPeek,
   // Depth haze with stars in more contrast and more movement, as a surface and a background (depth-haze-vivid.tsx).

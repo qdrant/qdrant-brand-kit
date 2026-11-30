@@ -27,6 +27,36 @@ const LOAD: Record<Concept, () => Promise<{ mount: (el: HTMLElement, options?: O
   "deep-field-data": () => import("./hero-lab/concepts/deep-field-data.js"),
 }
 
+// Real (marketing designer, 2026-11-29): each concept in the colors a photograph of it would have, not the brand's.
+// space: the stars and the Milky Way (darkest, middle, brightest); data: the planet, the galaxy or the nebula; lines:
+// the kNN lines; core: a galaxy's bulge; cross: the query's crosshair.
+const REAL: Record<Concept, Options> = {
+  // A planet of rust and brown bands, like Jupiter or Mars, not a pale yellow that reads as a sun (2026-11-29), over a
+  // warm Milky Way and stars in real stars' colors (starColors: blue, white, yellow, orange, red).
+  "vector-galaxy": {
+    space: ["#2B2622", "#B9A68C", "#F3EEE6"],
+    data: ["#3A1D0E", "#8E4E26", "#C97A40"],
+    gain: 0.9,
+    lines: ["#B8743F", "#DE9A62"],
+    cross: "#F5F1EA",
+    starColors: true,
+  },
+  // A spiral galaxy: blue arms of young stars, a warm yellow bulge of old ones, white field stars.
+  "galaxy-zoom": {
+    space: ["#2A2C33", "#C9CCD6", "#F4F6FB"],
+    data: ["#2C3F78", "#8FA9E6", "#CFDCFF"],
+    core: "#FFE2A8",
+    gain: 1,
+  },
+  // An emission nebula as a true-color photograph shows it: brown dust, a dusty rose glow, oxygen's teal where it's
+  // densest, white stars. A rose, not the brand's amaranth.
+  "deep-field-data": {
+    space: ["#2A2A30", "#E9E4DC", "#F4F6FF"],
+    data: ["#4A2A22", "#C87A86", "#A6E3DF"],
+    gain: 0.95,
+  },
+}
+
 // Any CSS color (oklch, color-mix…) as rgb(), which three.js reads, through a 1px canvas.
 let probe: CanvasRenderingContext2D | null = null
 function rgbOf(css: string) {
@@ -106,7 +136,15 @@ function HeroSpaceLayer({ concept }: { concept: Concept }) {
         const background = rgbOf(style.getPropertyValue("--web-scene-bg").trim() || "#0b0f19")
         layer.style.setProperty("--hs-bg", background)
         const m = measure(scope, layer)
+        // The website's Pattern color (web.css): Primary makes the data amaranth (the planet, the galaxy, the data
+        // stars and their values) and the space neutral grays (2026-11-27); Real, the colors of a real photograph
+        // (2026-11-29, these three only).
+        const tone = layer.closest("[data-web-pattern-tone]")?.getAttribute("data-web-pattern-tone")
         handle = mount(layer, {
+          ...(tone === "primary" || tone === "real" ? { tone } : {}),
+          ...(tone === "real" ? { colors: REAL[concept] } : {}),
+          // Vector galaxy's space is gray in Secondary too, as in Primary (2026-11-29): only the planet is indigo.
+          ...(concept === "vector-galaxy" ? { neutralSpace: true } : {}),
           background,
           monoFont: style.getPropertyValue("--qd-font-family-mono").trim() || "ui-monospace, monospace",
           quietZone: m.quietZone,
@@ -132,10 +170,21 @@ function HeroSpaceLayer({ concept }: { concept: Concept }) {
       if (near) start()
     })
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] })
+    // And when the Pattern color changes, wherever it's set (only that attribute: mounting itself changes classes).
+    // Its own observer: a second observe() on the same node would replace the first one's options.
+    const tone = new MutationObserver(() => {
+      if (near) start()
+    })
+    tone.observe(document.documentElement, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ["data-web-pattern-tone"],
+    })
 
     return () => {
       io.disconnect()
       theme.disconnect()
+      tone.disconnect()
       stop()
     }
   }, [concept])
@@ -165,10 +214,15 @@ const ENGINE: PatternNote = {
   source: "web/AGENTS.md, How sections are built",
   text: "It runs on three.js with the hero lab's own runtime (hero-lab/kit.js), not on the website's scene engine or the three.js stage in three/.",
 }
+const REAL_NOTE: PatternNote = {
+  rule: "Brand colors only",
+  source: "AGENTS.md; primitives/colors",
+  text: "Its Real colors (2026-11-29) are a real photograph's: a rust and brown planet under stars in real stars' colors, a galaxy's blue arms and warm core, a nebula's red and teal, warm and white stars. None of them is a brand primitive.",
+}
 const COLORS: PatternNote = {
   rule: "In the website's variables, never a hex",
   source: "web/AGENTS.md, Adding a pattern",
-  text: "Its colors are fixed in the shaders (indigo-900, indigo-600, indigo-400, amaranth-600, all brand primitives), not read from --web-scene-*. In dark it adds them as light; in light (2026-11-27) it lays them down as indigo ink, darker where the dark version is brighter.",
+  text: "Its colors are fixed in the shaders (indigo-900, indigo-600, indigo-400, amaranth-600, all brand primitives), not read from --web-scene-*. In dark it adds them as light; in light (2026-11-27) it lays them down as indigo ink, darker where the dark version is brighter. With the Pattern color Primary (2026-11-27), the data (the planet, the galaxy, Deep field's clouds, the data stars, their values and the cursor's marks) is amaranth and the space (stars, Milky Way) neutral grays; Vector galaxy's space is neutral gray in Secondary too (2026-11-29).",
 }
 const TEXT: PatternNote = {
   rule: "A pattern never holds text",
@@ -192,7 +246,13 @@ const UNDER: PatternNote = {
 }
 
 const make = (concept: Concept, def: Omit<PatternDefinition, "Layer" | "status" | "kind">): PatternDefinition =>
-  definePattern({ ...def, kind: "background", status: "exploring", Layer: () => <HeroSpaceLayer concept={concept} /> })
+  definePattern({
+    ...def,
+    kind: "background",
+    status: "exploring",
+    tones: ["real"],
+    Layer: () => <HeroSpaceLayer concept={concept} />,
+  })
 
 export const heroSpacePatterns: PatternDefinition[] = [
   make("vector-galaxy", {
@@ -200,20 +260,20 @@ export const heroSpacePatterns: PatternDefinition[] = [
     name: "Hero space: Vector galaxy",
     description:
       "A ringed planet of 4,500 vectors over a faint Milky Way; the cursor is a kNN query that lights its five nearest points and tags the closest record.",
-    notes: [ENGINE, COLORS, TEXT, GLOW, CURSOR, UNDER],
+    notes: [ENGINE, COLORS, REAL_NOTE, TEXT, GLOW, CURSOR, UNDER],
   }),
   make("galaxy-zoom", {
     id: "hero-space-galaxy-zoom",
     name: "Hero space: Galaxy zoom",
     description:
       "A spiral galaxy of data points; the cursor is a loupe that magnifies about 3.5 times and shows some of the points as values.",
-    notes: [ENGINE, COLORS, TEXT, CURSOR, UNDER],
+    notes: [ENGINE, COLORS, REAL_NOTE, TEXT, CURSOR, UNDER],
   }),
   make("deep-field-data", {
     id: "hero-space-deep-field",
     name: "Hero space: Deep field, data",
     description:
       "A nebula band with three layers of stars and grain; the cursor bends space like a gravitational lens and the stars near it show values.",
-    notes: [ENGINE, COLORS, TEXT, GLOW, CURSOR, UNDER],
+    notes: [ENGINE, COLORS, REAL_NOTE, TEXT, GLOW, CURSOR, UNDER],
   }),
 ]

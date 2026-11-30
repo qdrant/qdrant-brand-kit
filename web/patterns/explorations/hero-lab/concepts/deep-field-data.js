@@ -95,8 +95,12 @@ function mountOnce(hero, options) {
             float n = fbm(q * 2.2 + warp * 1.5) * .5 + .5;
             float dust = fbm(q * 5.5 + warp * 2.4 + 11.) * .5 + .5;
             float neb = band * smoothstep(.32, .95, n) * (1. - .8 * smoothstep(.45, .78, dust));
-            vec3 col = ramp(neb * 1.15) * neb * .75;
-            col += C_DEEP * (band * .22 + exp(-pow(across / .6, 2.)) * .06);
+            // The clouds in the data's color, the stars around them in the space's (tone, 2026-11-27): amaranth under
+            // Primary, at D_GAIN so they stay subtle; indigo, as before, under Secondary.
+            float x = neb * 1.15;
+            vec3 cloud = mix(mix(D_DEEP, D_MAIN, smoothstep(.1, .55, x)), D_HOT, smoothstep(.6, 1., x));
+            vec3 col = cloud * neb * .75 * D_GAIN;
+            col += D_DEEP * (band * .22 + exp(-pow(across / .6, 2.)) * .06) * D_GAIN;
             gl_FragColor = vec4(col, band);
           }`,
       })
@@ -173,8 +177,9 @@ function mountOnce(hero, options) {
 
         // The Einstein ring and the light carried by waves.
         float r = sqrt(r2);
-        col += C_HOT * exp(-pow((r - E * .8) / (E * .09 + 1.5), 2.)) * u_lens * .16;
-        col += C_MAIN * waveLight * .07;
+        // In the data's color: the cursor's doing, not the space's (tone, 2026-11-27).
+        col += D_HOT * exp(-pow((r - E * .8) / (E * .09 + 1.5), 2.)) * u_lens * .16;
+        col += D_MAIN * waveLight * .07;
 
         // Calm behind the copy, and a soft vignette.
         float cq = length((p - u_copy.xy) / u_copy.zw);
@@ -305,8 +310,7 @@ function mountOnce(hero, options) {
         uniform sampler2D u_atlas; uniform float u_label;
         varying float vA; varying float vGlyph; varying float vMag;
         ${SpaceKit.INK_GLSL}
-        const vec3 C_MAIN = vec3(96., 71., 255.) / 255.;
-        const vec3 C_HOT = vec3(131., 133., 255.) / 255.;
+        ${SpaceKit.DATA_GLSL}
         void main() {
           vec2 uv = gl_PointCoord;
           if (u_label > .5) {
@@ -314,12 +318,12 @@ function mountOnce(hero, options) {
             if (ty < 0. || ty > 1. || vA < .005) discard;
             float col = mod(vGlyph, 8.), row = floor(vGlyph / 8.);
             float a = texture2D(u_atlas, vec2((col + uv.x) / 8., (row + ty) / 8.)).a;
-            gl_FragColor = vec4(hsInk(C_HOT * a * vA * 1.2), 1.);
+            gl_FragColor = vec4(hsInk(D_HOT * a * vA * 1.2), 1.);
             return;
           }
           float d = length(uv - .5) * 2.;
           float m = exp(-d * d * 9.) + exp(-d * 3.5) * .25;
-          gl_FragColor = vec4(hsInk(mix(C_MAIN, C_HOT, .5 + .5 * vMag) * m * vA), 1.);
+          gl_FragColor = vec4(hsInk(mix(D_MAIN, D_HOT, .5 + .5 * vMag) * m * vA * D_GAIN), 1.);
         }`;
       const mat = (label) => SpaceKit.blend(new THREE.ShaderMaterial({
         uniforms: Object.assign({}, DU, { u_label: { value: label } }),

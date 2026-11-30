@@ -138,12 +138,67 @@ ${light ? "#define HS_LIGHT 1" : ""}
     return THREE;
   }
 
+  // The palette (tone, 2026-11-27). C_* are the space's colors (stars, clouds, glows) and D_* the data's (a concept's
+  // points and lines, where it uses them), at D_GAIN. Secondary, the default, is indigo for both, as the lab drew it.
+  // Primary (the website's Pattern color, Primary) makes the data amaranth, two steps darker and a little dimmer so
+  // it stays subtle, and the space neutral grays, at about the brightness of the indigo steps they replace.
+  const TONES = {
+    secondary: { space: ["#352B83", "#6047FF", "#8385FF"], data: ["#352B83", "#6047FF", "#8385FF"], gain: 1, lines: ["#6047FF", "#8385FF"] },
+    // neutral 800, 600, 500; amaranth 900, 800, 600
+    primary: { space: ["#2C3543", "#636D79", "#889099"], data: ["#821F3B", "#9B1E3D", "#DC244C"], gain: 0.8, lines: ["#BA1E41", "#DC244C"] },
+    // Real (2026-11-29): colors seen in real photographs of the sky, not the brand's. A concept passes its own in
+    // `colors` (a Saturn-like planet, a spiral galaxy, an emission nebula); this is the fallback: white stars, a warm
+    // Milky Way, neutral data.
+    real: { space: ["#2B2622", "#B9A68C", "#F3EEE6"], data: ["#3A3F4A", "#A9B0BC", "#EEF1F6"], gain: 1, lines: ["#C9CED8", "#F3F5F9"], cross: "#F5F1EA" },
+  };
+  // neutralSpace: the space in Primary's neutral grays whatever the tone, so only the data carries the color
+  // (Vector galaxy, the marketing designer, 2026-11-29).
+  const palette = { cross: "#DC244C", ...(TONES[opts.tone] || TONES.secondary) };
+  if (opts.neutralSpace && opts.tone !== "real") palette.space = TONES.primary.space;
+  // colors: a concept's own palette for a tone, over the tone's (Real's colors differ for a planet, a galaxy, a nebula).
+  if (opts.tone === "real" && opts.colors) Object.assign(palette, opts.colors);
+  // The hex's own sRGB values / 255, as the shaders always took them (THREE.Color would convert them to linear).
+  const vec3 = (hex) => `vec3(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join("., ")}.) / 255.`;
   // Shared GLSL: palette, hashes, 2D simplex noise, fBm, procedural stars, film grain, hue-preserving tone map.
+  // DATA_GLSL alone is for shaders that don't take the whole GLSL (the concepts' point shaders).
+  const DATA_GLSL = /* glsl */ `
+    const vec3 D_DEEP = ${vec3(palette.data[0])};
+    const vec3 D_MAIN = ${vec3(palette.data[1])};
+    const vec3 D_HOT  = ${vec3(palette.data[2])};
+    const float D_GAIN = ${palette.gain.toFixed(2)};
+    // A galaxy's core can take a color of its own (Real: warm, as old stars are), D_CORE_MIX of the way.
+    const vec3 D_CORE = ${vec3(palette.core || palette.data[1])};
+    const float D_CORE_MIX = ${palette.core ? "1." : "0."};
+  `;
+  if (opts.tone === "primary" || opts.tone === "real") {
+    hero.classList.add(`hs-${opts.tone}`);
+    cleanups.push(() => hero.classList.remove(`hs-${opts.tone}`));
+  }
   const GLSL = /* glsl */ `
     ${INK_GLSL}
-    const vec3 C_DEEP = vec3(53., 43., 131.) / 255.;
-    const vec3 C_MAIN = vec3(96., 71., 255.) / 255.;
-    const vec3 C_HOT  = vec3(131., 133., 255.) / 255.;
+    const vec3 C_DEEP = ${vec3(palette.space[0])};
+    const vec3 C_MAIN = ${vec3(palette.space[1])};
+    const vec3 C_HOT  = ${vec3(palette.space[2])};
+    ${DATA_GLSL}
+    ${palette.starColors ? "#define HS_STAR_COLORS 1" : ""}
+    // A star's color. With starColors (Real, 2026-11-29), each star takes a real star's color by its hash, as the
+    // spectral classes look in photographs: blue, blue-white, white, yellow-white, orange and red-orange, a little
+    // richer than life so the field reads as colored. Otherwise the space's two colors, as the lab drew it.
+    vec3 starTint(float h) {
+      if (h < .16) return vec3(122., 156., 255.) / 255.;
+      if (h < .36) return vec3(178., 200., 255.) / 255.;
+      if (h < .58) return vec3(250., 248., 255.) / 255.;
+      if (h < .76) return vec3(255., 233., 190.) / 255.;
+      if (h < .91) return vec3(255., 190., 120.) / 255.;
+      return vec3(255., 140., 96.) / 255.;
+    }
+    vec3 starColor(vec2 key, float m) {
+    #ifdef HS_STAR_COLORS
+      return starTint(fract(sin(dot(key, vec2(12.9898, 78.233))) * 43758.5453)) * (.8 + .3 * m);
+    #else
+      return mix(C_MAIN, C_HOT, .35 + .65 * m);
+    #endif
+    }
     vec3 ramp(float x) {
       vec3 c = mix(C_DEEP, C_MAIN, smoothstep(.1, .55, x));
       return mix(c, C_HOT, smoothstep(.6, 1., x));
@@ -186,7 +241,7 @@ ${light ? "#define HS_LIGHT 1" : ""}
       }
       float tw = .82 + .18 * sin(t * (.5 + h * 2.3) + h * 61.);
       float win = smoothstep(.3 * cell, .12 * cell, sqrt(r2)); // fade glow and spikes before the cell's edge
-      return mix(C_MAIN, C_HOT, .35 + .65 * m) * (core * (.3 + .7 * m) + (halo + spikes) * win) * tw * bright * 1.7;
+      return starColor(id + seed * 5.1, m) * (core * (.3 + .7 * m) + (halo + spikes) * win) * tw * bright * 1.7;
     }
     float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(.5, a.y * .75))); }
     float bayer4(vec2 a) { return bayer2(.5 * a) * .25 + bayer2(a); }
@@ -342,7 +397,7 @@ ${light ? "#define HS_LIGHT 1" : ""}
   `;
 
   return {
-    hero, canvas, reduceMotion, light, INK_GLSL, blend, fallback, loadThree, GLSL, FS_HEAD, pointer, ctaHover, run, statsBottom, copyEllipse,
+    hero, canvas, reduceMotion, light, palette, INK_GLSL, DATA_GLSL, blend, fallback, loadThree, GLSL, FS_HEAD, pointer, ctaHover, run, statsBottom, copyEllipse,
     renderer, baseUniforms, resize, quad, on, observe, append, monoFont, destroy, setBoost, onBoost, onPress,
     get alive() { return alive; },
   };

@@ -24,11 +24,39 @@
 >   chips and indigo-600 (`.hs-light`). Same cost as dark.
 > - **Vector galaxy reacts only around the planet** (`vector-galaxy.js`, the marketing designer, 2026-11-27): the
 >   cursor is the query, leans the planet and sends a click wave only inside an ellipse around the planet and its
->   ring (2.6 × 1.5 radii). Anywhere else the query keeps riding the ring, as when nobody points, and it glides
->   between the two instead of jumping. Neighbours farther than 0.9 radii from the query are never linked, so no
+>   ring (2.6 × 1.5 radii). Anywhere else the query rests on the ring (see below). Neighbours farther than 0.9 radii from the query are never linked, so no
 >   line reaches across the hero. The record tag follows the nearest record, with its leader line, only while the
->   cursor is around the planet; otherwise it rests to the right of the planet and never drifts on its own. The
+>   cursor is around the planet; otherwise it rests beside the query and never drifts on its own. The
 >   "KNN 5 · 4,500 POINTS" badge is gone.
+> - **Vector galaxy's space thinned out by 30%** (`vector-galaxy.js`, `milkyway-glsl.js`, the marketing designer,
+>   2026-11-27): a `space` option (0.7 by default) keeps that share of the stars and the star powder, the same ones in
+>   the same places, and the Milky Way's glow at that strength. `milkyWayLight()` takes it as a last argument.
+> - **The query and its tag stay together** (`vector-galaxy.js`, the marketing designer, 2026-11-27): when the cursor
+>   leaves the planet, the query (the red crosshair) and the record tag glide back together over 1.1 s, easing in and
+>   out, to one rest spot on the front of the ring, right of the planet, and wait there. The query no longer rides the
+>   ring on its own; the planet keeps turning under it, so the records it finds keep changing.
+> - **Galaxy zoom's numbers read** (`galaxy-zoom.js`, the marketing designer, 2026-11-27): under the glass, at most
+>   `numbers` points (5) become values, picked in JavaScript so each fits inside the glass and clear of the others,
+>   nearest the center first; each fades in and out. They're drawn at about 12px from a sharper atlas (44px text in
+>   256 × 64 cells), in white (neutral-50; neutral-900 in light, 2026-11-27), and the glass and the dots under it are a little
+>   darker. Before, a third of the magnified points became numbers, about 8px tall, and piled up on each other.
+> - **A tone** (all three concepts, `kit.js`, `hero-space.css`, the marketing designer, 2026-11-27): `tone: "primary"`
+>   makes the data amaranth (900, 800, 600, at 0.8, so it stays subtle) and the space neutral grays (800, 600, 500), in
+>   dark and light. The data: Vector galaxy's planet, ring, atmosphere and kNN lines; Galaxy zoom's galaxy, its core's
+>   glow, the loupe and its numbers; Deep field's nebula (2026-11-27), data stars, their values, the Einstein ring and the
+>   waves' light. The space: the stars and the Milky Way. The kit's GLSL has the space's colors as `C_*` and the data's as `D_*`
+>   with `D_GAIN` (`DATA_GLSL` alone for point shaders), from `TONES` in `kit.js`; the default, secondary, is the lab's
+>   indigo for both. The kit adds `.hs-primary`, which turns the readouts' values amaranth.
+> - **`neutralSpace: true`** (`kit.js`, the marketing designer, 2026-11-29): the space in the neutral grays whatever the
+>   tone, so only the data carries the color. The website's Vector galaxy (EX-01) uses it: a gray space under an indigo
+>   planet in Secondary, as under the amaranth one in Primary.
+> - **A Real tone** (`kit.js`, `galaxy-zoom.js`, `vector-galaxy.js`, `hero-space.css`, the marketing designer,
+>   2026-11-29): `tone: "real"` with a concept's own `colors` (`space`, `data`, `gain`, `lines`, `core`, `cross`) draws
+>   it in the colors of a real photograph instead of the brand's. The website passes a rust and brown planet over a
+>   warm Milky Way, its stars in real stars' colors (`starColors`: each star and the star powder take a spectral
+>   class's color, blue to red-orange, by their hash; `starTint()` and `starColor()` in the kit's GLSL), a spiral galaxy with blue arms and a warm bulge (`core`, which also warms the bulge's points), and an
+>   emission nebula in brown dust, dusty rose and teal (`hero-space.tsx`, `REAL`). The crosshair takes `cross`, and
+>   `.hs-real` turns the readouts' values a warm starlight.
 
 Three animated backgrounds from the Qdrant hero lab, packaged as background layers only. They don't touch your
 title, text, buttons or stats. You place them behind your content and set their position, responsive behaviour and
@@ -139,9 +167,10 @@ What the boost does: deeper lens (Deep Field), more zoom (Galaxy Zoom, 3.5× →
 | --- | --- | --- | --- |
 | Vector Galaxy | `k` | `5` | Neighbours found by the cursor query. |
 | | `milkyWay` | `0.25` | Strength of the Milky Way behind the planet; `0` for plain stars. |
+| | `space` | `0.7` | How much of the space behind the planet shows: that share of the stars and star powder, and the glow at that strength. |
 | Galaxy Zoom | `zoom` | `3.5` | Magnification. |
 | | `lens` | `42` | Lens radius in px. |
-| | `numbers` | `0.32` | Share of magnified points shown as values. |
+| | `numbers` | `5` | Most values shown under the glass at once (up to 8; `0` for none). They never overlap. |
 | Deep Field, Data | `numbers` | `true` | Stars near the cursor show values. |
 | | `lensRadius` | auto | Lens size in px (auto: 11% of the smaller side, at least 60). |
 | | `revealRadius` | auto | How far from the cursor values appear (auto: 16% of the smaller side, at least 110). |

@@ -53,8 +53,9 @@ export type StageContext = {
 export type StageBuild = {
   scene: Object3D
   camera: Camera
-  // Called before each render: move things here.
-  frame?: (tick: StageTick) => void
+  // Called before each render: move things here. Return false when nothing changed since the last frame: the stage
+  // then skips the render, so a scene that waits (between two runs of an animation) costs the GPU nothing.
+  frame?: (tick: StageTick) => boolean | void
   // Called after the canvas changes size. A PerspectiveCamera's aspect is already updated.
   resize?: (size: StageSize) => void
   // Anything the stage can't find in the scene graph (render targets, extra textures).
@@ -64,7 +65,7 @@ export type StageBuild = {
 export type ThreeScene = {
   // Builds the scene: on load, when it comes back on screen and when the theme changes.
   build: (ctx: StageContext) => StageBuild
-  // Still scenes draw once, and again when the pointer moves or the size changes. Animated by default.
+  // Still scenes draw once, and again only while the pointer's lean eases or the size changes. Animated by default.
   animate?: boolean
   maxDpr?: number
   antialias?: boolean
@@ -169,12 +170,12 @@ export function ThreeStage({ scene: def, kind = "visual" }: { scene: ThreeScene;
       if (!renderer || !built) return
       const dt = Math.min(0.1, (now - last) / 1000)
       last = now
-      // About a second to catch up: the scene follows the hand, it never snaps to it.
-      const k = animate ? 1 - Math.exp(-dt * 2.4) : 1
+      // About a second to catch up: the scene follows the hand, it never snaps to it (a still scene too).
+      const k = reduce ? 1 : 1 - Math.exp(-dt * 2.4)
       pointer.x += (target.x - pointer.x) * k
       pointer.y += (target.y - pointer.y) * k
       pointer.hover += (target.hover - pointer.hover) * k
-      built.frame?.({
+      const changed = built.frame?.({
         t: reduce ? 12 : (now - start) / 1000,
         dt: reduce ? 0 : dt,
         still: reduce,
@@ -183,12 +184,15 @@ export function ThreeStage({ scene: def, kind = "visual" }: { scene: ThreeScene;
         size,
         guards,
       })
-      renderer.render(built.scene, built.camera)
+      if (changed !== false) renderer.render(built.scene, built.camera)
     }
     const loop = (now: number) => {
       raf = 0
       draw(now)
-      if (animate && near && !document.hidden) raf = requestAnimationFrame(loop)
+      // A still scene runs only until the pointer has caught up.
+      const easing =
+        Math.abs(target.x - pointer.x) + Math.abs(target.y - pointer.y) + Math.abs(target.hover - pointer.hover) > 1e-3
+      if ((animate || easing) && near && !document.hidden) raf = requestAnimationFrame(loop)
     }
     const request = () => {
       if (!raf && near && !document.hidden) raf = requestAnimationFrame(loop)

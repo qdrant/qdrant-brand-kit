@@ -44,23 +44,25 @@ export const MilkyWayGLSL = /* glsl */ `
     return vec4(glow * .5, shadow, clamp(clouds, 0., 1.), band);
   }
   // The fast part: color from the field, then the star powder and the stars, at full resolution.
-  vec3 milkyWayLight(vec4 f, vec2 sp, float t, float strength) {
+  // amount 0..1 thins it out (2026-11-27): that share of the stars and the star powder, and the band's glow at that
+  // strength. The stars it keeps are the same ones, in the same places.
+  vec3 milkyWayLight(vec4 f, vec2 sp, float t, float strength, float amount) {
     float glow = f.x * 2., shadow = f.y, clouds = f.z, band = f.w;
     float core = pow(band, 4.938); // the core is the band, 0.45 as wide
-    vec3 col = mix(C_DEEP, C_MAIN, smoothstep(.25, 1.1, glow)) * glow * .75 * shadow * strength;
-    col += C_HOT * core * smoothstep(.55, .95, clouds) * .18 * shadow * strength;
+    vec3 col = mix(C_DEEP, C_MAIN, smoothstep(.25, 1.1, glow)) * glow * .75 * shadow * strength * amount;
+    col += C_HOT * core * smoothstep(.55, .95, clouds) * .18 * shadow * strength * amount;
     vec2 cell = floor(sp);
     float h = hash12(cell);
-    float dens = .006 + .05 * band * shadow * (.5 + clouds) * strength;
-    col += mix(C_MAIN, C_HOT, hash12(cell + 3.3)) * step(1. - dens, h) * (.25 + .75 * hash12(cell + 7.1)) * (.4 + .4 * strength);
-    col += stars(sp, 9., .14 + .14 * band, 3., t, .4 + .2 * band);
-    col += stars(sp, 34., .22, 8., t, .75);
-    col += stars(sp, 120., .26, 17., t, 1.);
+    float dens = (.006 + .05 * band * shadow * (.5 + clouds) * strength) * amount;
+    col += starColor(cell + 3.3, hash12(cell + 3.3)) * step(1. - dens, h) * (.25 + .75 * hash12(cell + 7.1)) * (.4 + .4 * strength);
+    col += stars(sp, 9., (.14 + .14 * band) * amount, 3., t, .4 + .2 * band);
+    col += stars(sp, 34., .22 * amount, 8., t, .75);
+    col += stars(sp, 120., .26 * amount, 17., t, 1.);
     return col;
   }
   // p and res in CSS px; strength 0..1 scales the glow and the star powder, not the resolved stars' presence.
   vec3 milkyWay(vec2 p, vec2 res, float t, vec2 par, float strength) {
     vec2 sp = milkyWaySpace(p, res, t, par);
-    return milkyWayLight(milkyWayField(sp, res, t), sp, t, strength);
+    return milkyWayLight(milkyWayField(sp, res, t), sp, t, strength, 1.);
   }
 `;

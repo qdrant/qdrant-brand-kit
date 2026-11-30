@@ -18,7 +18,7 @@ import { getSection, sections } from "@qdrant/web/registry"
 import { StarButton, useFavorites } from "./favorites"
 import { FrameView } from "./frame-view"
 import { explorationGroups, type Exploration, type Slot } from "./pattern-explorations"
-import { Choice, TONES, toneQuery, type Tone } from "./patterns-view"
+import { Choice, tonesFor, toneQuery, type Tone } from "./patterns-view"
 
 // The Patterns tab's Explorations (2026-11-24): the patterns on real sections from web/registry, with their real
 // copy. Each pairing has a code to point at and its color to switch, and Open shows it large, in a dialog
@@ -41,6 +41,11 @@ function flagsFor(e: Pick<Exploration, "section" | "pattern">, tone: Tone) {
     flags.push({
       rule: "No glows or patterns on a call to action for now (design lead, 2026-11-21)",
       source: "web/registry/cta.ts",
+    })
+  if (tone === "real")
+    flags.push({
+      rule: "Brand colors only: Real uses a photograph's colors, none of them a brand primitive (2026-11-29)",
+      source: "AGENTS.md; primitives/colors",
     })
   if (tone === "primary")
     flags.push({
@@ -149,7 +154,7 @@ function ExplorationDetail({
                 { value: "light", label: "Light" },
               ]}
             />
-            <Choice label="Color" value={tone} onChange={onTone} options={TONES} />
+            <Choice label="Color" value={tone} onChange={onTone} options={tonesFor([e.pattern, ...(e.also ?? [])])} />
           </div>
         </DialogHeader>
         <div className="min-h-0 flex-1 overflow-y-auto">
@@ -217,7 +222,12 @@ function ExplorationCard({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Choice label={`${e.code} pattern color`} value={tone} onChange={onTone} options={TONES} />
+          <Choice
+            label={`${e.code} pattern color`}
+            value={tone}
+            onChange={onTone}
+            options={tonesFor([e.pattern, ...(e.also ?? [])])}
+          />
         </div>
       </div>
       <Previews e={e} tone={tone} themes={themes} onOpen={setOpen} />
@@ -297,7 +307,7 @@ function TryYourOwn({ themes }: { themes: Themes }) {
             </NativeSelectOption>
           ))}
         </NativeSelect>
-        <Choice label="Pattern color" value={tone} onChange={setTone} options={TONES} />
+        <Choice label="Pattern color" value={tone} onChange={setTone} options={tonesFor([pattern])} />
       </div>
       {section && (
         <Previews e={{ section: sectionId, variant, slot, pattern }} tone={tone} themes={themes} onOpen={setOpen} />
