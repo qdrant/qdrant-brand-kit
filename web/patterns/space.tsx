@@ -9,7 +9,7 @@ import { definePattern } from "./types"
 // - Stars as little squares, crisp on the pixel grid like LEDs, sparse and placed at random, in three depths: faint dust,
 //   plain stars, and a few bright ones with a soft halo in the palette's blues, indigo and purple. Only some of the
 //   bright ones blink, slowly. A few out-of-focus discs, barely there, give depth.
-// - A very subtle light at the bottom, in the palette's blue, with a fine grain so it never bands.
+// - A very subtle, dark light at the bottom, in the palette's blue, rising from the bottom edge.
 // No star sits under the section's own text, buttons or prompt (web/guidelines.ts, "Patterns and illustrations may
 // hold text"). Its colors are in web.css (.web-space), dark and light.
 
@@ -21,7 +21,7 @@ const BLURS = 220000
 
 type Star = { x: number; y: number; s: number; a: number; color: string; halo: number; blink: number; speed: number; phase: number }
 type Blur = { x: number; y: number; r: number; a: number; color: string }
-type State = { stars: Star[]; blurs: Blur[]; light: HTMLCanvasElement | null; lightTop: number }
+type State = { stars: Star[]; blurs: Blur[]; light: { deep: string; near: string; strength: number } }
 
 function mulberry(seed: number) {
   let a = seed >>> 0
@@ -43,50 +43,6 @@ function keepOut(layer: HTMLElement | null) {
     const r = el.getBoundingClientRect()
     return { x0: r.left - origin.left - 12, y0: r.top - origin.top - 12, x1: r.right - origin.left + 12, y1: r.bottom - origin.top + 12 }
   })
-}
-
-const smooth = (x: number) => x * x * (3 - 2 * x)
-
-// The light at the bottom, drawn once per size: the palette's blue rising from the bottom edge, a touch brighter in the
-// middle, with a fine grain (a little random light per pixel) so the gradient never bands.
-function bottomLight(width: number, height: number, deep: string, near: string, strength: number, rand: () => number) {
-  const w = Math.max(1, Math.round(width))
-  const h = Math.max(2, Math.round(Math.min(height * 0.5, 340)))
-  const canvas = document.createElement("canvas")
-  canvas.width = w
-  canvas.height = h
-  const ctx = canvas.getContext("2d")
-  if (!ctx) return null
-  const tint = (color: string) => {
-    ctx.clearRect(0, 0, 1, 1)
-    ctx.fillStyle = color
-    ctx.fillRect(0, 0, 1, 1)
-    return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
-  }
-  const [dr = 0, dg = 0, db = 0] = tint(deep)
-  const [nr = 0, ng = 0, nb = 0] = tint(near)
-  const image = ctx.createImageData(w, h)
-  const data = image.data
-  for (let y = 0; y < h; y += 1) {
-    const v = y / (h - 1) // 0 at the top of the light, 1 at the bottom edge
-    const rise = smooth(v) ** 2.2
-    const edge = smooth(Math.max(0, (v - 0.75) / 0.25)) // the lighter blue close to the edge
-    const r = dr + (nr - dr) * edge
-    const g = dg + (ng - dg) * edge
-    const b = db + (nb - db) * edge
-    for (let x = 0; x < w; x += 1) {
-      const across = 0.7 + 0.3 * Math.cos((x / w - 0.5) * Math.PI)
-      const grain = (rand() - 0.5) * 0.05
-      const a = Math.min(1, Math.max(0, rise * (across * strength + grain)))
-      const i = (y * w + x) * 4
-      data[i] = r
-      data[i + 1] = g
-      data[i + 2] = b
-      data[i + 3] = Math.round(a * 255)
-    }
-  }
-  ctx.putImageData(image, 0, 0)
-  return canvas
 }
 
 const scene: CanvasScene<State> = {
@@ -137,12 +93,21 @@ const scene: CanvasScene<State> = {
       const y = rand() * height
       if (clear(x, y)) blurs.push({ x, y, r: 3 + rand() * 4, a: 0.06 + rand() * 0.08, color: tint() })
     }
-    const light = bottomLight(width, height, read("--web-space-light", p.glow), read("--web-space-light-edge", p.bright), strength, rand)
-    return { stars, blurs, light, lightTop: height - (light?.height ?? 0) }
+    const light = { deep: read("--web-space-light", p.glow), near: read("--web-space-light-edge", p.bright), strength }
+    return { stars, blurs, light }
   },
   draw(ctx, s, t, _pointer, { width, height }) {
     ctx.clearRect(0, 0, width, height)
-    if (s.light) ctx.drawImage(s.light, 0, s.lightTop, width, s.light.height)
+    // The light at the bottom: the palette's blue rising from the bottom edge over the lower third.
+    const top = height - Math.min(height * 0.45, 300)
+    const light = ctx.createLinearGradient(0, top, 0, height)
+    const { deep, near, strength } = s.light
+    light.addColorStop(0, alpha(deep, 0))
+    light.addColorStop(0.55, alpha(deep, strength * 0.25))
+    light.addColorStop(0.85, alpha(deep, strength * 0.7))
+    light.addColorStop(1, alpha(near, strength))
+    ctx.fillStyle = light
+    ctx.fillRect(0, top, width, height - top)
     for (const b of s.blurs) {
       const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r)
       g.addColorStop(0, alpha(b.color, b.a))
@@ -176,7 +141,7 @@ export const space = definePattern({
   name: "Space",
   kind: "background",
   description:
-    "A sparse star field of little squares, a few bright ones haloed in the palette's blues and blinking slowly, over a faint blue light at the bottom. Behind the home page's hero.",
+    "A sparse star field of little squares, a few bright ones haloed in the palette's blues and blinking slowly, over a faint, dark blue light at the bottom. Behind the home page's hero.",
   Layer: () => (
     <div className="web-space absolute inset-0">
       <SceneCanvas scene={scene} />
