@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
+import { ScaleContext } from "@qdrant/product/lib/scale"
 import { PortalHost } from "@qdrant/product/lib/select"
 
 import { BrowserWindow } from "./browser-window"
@@ -36,8 +37,7 @@ function useFit(width: number, min: number) {
 }
 
 // The app drawn at `width` by `height` CSS px and scaled by `zoom` (a transform, so its menus line up), set into a frame `frameWidth` by `frameHeight`
-// (narrower on a phone). The logo in its side menu is hidden: at an inset's zoom it would render under the logo's
-// 24px minimum (brand-assets/logo).
+// (narrower on a phone). The logo in its side menu shows, kept at 24px on screen (ScaleContext).
 export function ProductInset({
   label,
   width,
@@ -72,7 +72,7 @@ export function ProductInset({
         role={still ? "img" : "group"}
         aria-label={label}
         data-context="product"
-        className="absolute top-8 right-0 bottom-0 left-6 overflow-clip rounded-tl-xl border-t border-l bg-background text-foreground sm:top-12 sm:left-14 [&_[data-product-logo]]:invisible"
+        className="absolute top-8 right-0 bottom-0 left-6 overflow-clip rounded-tl-xl border-t border-l bg-background text-foreground sm:top-12 sm:left-14"
       >
         <div
           inert={still}
@@ -83,7 +83,7 @@ export function ProductInset({
             transformOrigin: "top left",
           }}
         >
-          {children}
+          <ScaleContext.Provider value={zoom}>{children}</ScaleContext.Provider>
         </div>
       </div>
     </div>
@@ -147,7 +147,11 @@ export function ProductCard({
               transformOrigin: "top left",
             }}
           >
-            <div className="rounded-xl shadow-lg">{children}</div>
+            <div className="rounded-xl shadow-lg">
+              <ScaleContext.Provider value={scale}>
+                {children}
+              </ScaleContext.Provider>
+            </div>
           </div>
         </PortalHost>
       </div>

@@ -39,7 +39,7 @@ const activeFor = (route: ProductRoute) =>
 function TopBar({ onCancel }: { onCancel?: () => void }) {
   return (
     <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b px-5">
-      <Logo className="h-6" />
+      <Logo height={24} />
       {onCancel ? (
         <Button variant="ghost" size="sm" onClick={onCancel}>
           Cancel
@@ -70,7 +70,7 @@ export function ConsoleShell({
       {menu && (
         <Sidebar collapsible="none" className="border-r @max-[36rem]:hidden">
           <SidebarHeader className="gap-4 px-3 pt-4">
-            <Logo className="h-6 px-1" />
+            <Logo height={24} className="px-1" />
             <Button
               variant="outline"
               size="sm"

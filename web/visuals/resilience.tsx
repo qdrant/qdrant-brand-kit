@@ -2,6 +2,7 @@
 
 import { ProductApp, ProductPart } from "@qdrant/product/app"
 import { BackupScheduleCard } from "@qdrant/product/console/backups"
+import { ScaleContext } from "@qdrant/product/lib/scale"
 
 import { type } from "../lib/type"
 import { ProductInset } from "./product-frame"
@@ -94,7 +95,9 @@ export function ConsoleClusterSetup() {
         className="absolute inset-0 overflow-hidden bg-background text-foreground"
       >
         <div inert style={{ width: 760, height: 864, zoom: 0.6 }}>
-          <ProductApp start={{ screen: "create-cluster" }} />
+          <ScaleContext.Provider value={0.6}>
+            <ProductApp start={{ screen: "create-cluster" }} />
+          </ScaleContext.Provider>
         </div>
       </div>
       <div

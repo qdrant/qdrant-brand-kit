@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
+import { ScaleContext } from "@qdrant/product/lib/scale"
 import { PortalHost } from "@qdrant/product/lib/select"
 
 // A product screen shown the way qdrant.tech shows its screenshots (design lead, 2026-11-27): the whole app in a
@@ -91,7 +92,9 @@ export function BrowserWindow({
               <span className="web-window-dot size-3 rounded-full" />
             </div>
             <div className="min-h-0 flex-1 overflow-clip rounded-t-[14px] border border-b-0 bg-background">
-              {children}
+              <ScaleContext.Provider value={scale}>
+                {children}
+              </ScaleContext.Provider>
             </div>
           </div>
         </div>

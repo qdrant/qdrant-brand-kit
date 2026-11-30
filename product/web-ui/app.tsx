@@ -387,7 +387,7 @@ export function WebUiApp({ scroll }: { scroll?: boolean }) {
     >
       <Sidebar collapsible="none" className="border-r @max-[36rem]:hidden">
         <SidebarHeader className="h-16 justify-center px-5">
-          <Logo className="h-8" />
+          <Logo height={32} />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup className="px-3 pt-4">
