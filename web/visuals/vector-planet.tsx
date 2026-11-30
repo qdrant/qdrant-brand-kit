@@ -7,7 +7,7 @@ import { TAU, crosshair, isDark, prefersStill } from "./diagrams/lib"
 // The vector planet (home page hero, design lead, 2026-11-30): the hero lab's Vector galaxy (EX-01) rebuilt on the
 // website's own canvas runner (visuals/scene.tsx) instead of three.js, so it adds nothing to the page's weight.
 // A planet of points spread evenly over a sphere, lit from the upper left, smaller and darker toward the night side,
-// in a tilted ring of particles with a gap, inner ones orbiting faster; the planet hides the ring behind it, and the
+// in a ring of particles with a gap, tilted toward the viewer and rolled across the view, inner ones orbiting faster; the planet hides the ring behind it, and the
 // ring's shadow crosses the planet. The planet turns slowly and leans toward the pointer.
 // A query (the crosshair) rests on the front of the ring, or follows the pointer around the planet. Its 5 nearest
 // points light up and connect to it, and a tag shows the nearest as Qdrant stores a point (documentation/manage-data/
@@ -16,12 +16,17 @@ import { TAU, crosshair, isDark, prefersStill } from "./diagrams/lib"
 // the query's direction. Ids are illustrative.
 
 const NS = 1000 // points on the sphere
-const NR = 2200 // particles in the ring
+const NR = 3400 // particles in the ring
 const RING_IN = 1.45
 const RING_OUT = 2.3
 const GAP_IN = 1.82
 const GAP_OUT = 1.9
-const TILT = 0.32
+// The ring's opening (how far we look down on it) and its roll across the view, lower left to upper right, like Saturn
+// in a photograph (design lead, 2026-11-30).
+const TILT = 0.42
+const ROLL = 0.3
+const ROLL_C = Math.cos(ROLL)
+const ROLL_S = Math.sin(ROLL)
 const K = 5
 const LIGHT = (() => {
   const l = [-0.5, 0.62, 0.6]
@@ -47,7 +52,9 @@ function orient(x: number, y: number, z: number, yaw: number, tilt: number): V3 
   const z1 = -x * sy + z * cy
   const ct = Math.cos(tilt)
   const st = Math.sin(tilt)
-  return [x1, y * ct - z1 * st, y * st + z1 * ct]
+  const y2 = y * ct - z1 * st
+  // Then the whole system rolls across the view; the light stays where it is.
+  return [x1 * ROLL_C - y2 * ROLL_S, x1 * ROLL_S + y2 * ROLL_C, y * st + z1 * ct]
 }
 
 const smooth = (a: number, b: number, x: number) => {
@@ -92,7 +99,11 @@ type State = {
 function setup({ width: w, height: h }: { width: number; height: number }, p: Palette): State {
   const dark = isDark({ ...p, bg: p.bg === "transparent" ? p.surface : p.bg })
   // The ring always fits the width, with room on the right for the tag.
-  const R = Math.max(40, Math.min(h * 0.3, (w * 0.9) / (2 * RING_OUT)))
+  // As large as the canvas allows: the rolled ring's width fits it, with room for the tag.
+  const a = RING_OUT
+  const b = RING_OUT * Math.sin(TILT)
+  const across = Math.sqrt(a * a * ROLL_C * ROLL_C + b * b * ROLL_S * ROLL_S)
+  const R = Math.max(40, Math.min(h * 0.36, (w * 0.94) / (2 * across)))
   const dirs = new Float32Array(NS * 3)
   const golden = Math.PI * (3 - Math.sqrt(5))
   for (let i = 0; i < NS; i++) {
@@ -280,7 +291,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
       pl < 0 && Math.hypot(v[0] - pl * LIGHT[0], v[1] - pl * LIGHT[1], v[2] - pl * LIGHT[2]) < 1 ? 0.1 : 1
     const wgt = s.ring[j * 4 + 3]!
     const hi = s.hi[i]!
-    const strength = Math.min(1, shadow * (0.22 + 0.6 * wgt) + hi)
+    const strength = Math.min(1, shadow * (0.32 + 0.68 * wgt) + hi)
     const shade = Math.min(shades - 1, Math.floor(strength * shades))
     const size = (1.3 + 1.6 * wgt + hi * 3) / 2
     ringPaths[shade + (wgt > 0.5 ? shades : 0)]!.rect(x - size / 2, y - size / 2, size, size)
@@ -398,7 +409,12 @@ export function VectorPlanet({ className }: { className?: string }) {
     <div
       role="img"
       aria-label="A planet of vectors in a ring of points: a query finds its five nearest points and shows the nearest one's id, score and vector"
-      className={className ?? "relative aspect-[4/3] w-[37rem] max-w-full [--web-scene-bg:transparent]"}
+      // From lg the planet takes the right column and reaches into the page's margin on the right (up to 112px) and
+      // into the hero's padding above and below (48px each), so it's larger without coming nearer the text.
+      className={
+        className ??
+        "relative aspect-[4/3] w-[37rem] max-w-full [--web-scene-bg:transparent] lg:-my-12 lg:w-[calc(100%+clamp(0px,(100vw-1200px)/2-24px,112px))] lg:max-w-none"
+      }
     >
       <SceneCanvas scene={scene} />
     </div>
