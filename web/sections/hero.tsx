@@ -182,7 +182,7 @@ export function Hero({
   }
 
   return (
-    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12">
+    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-16">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap) *:min-w-0">
         <div className="flex flex-col items-start gap-6">
           {snippetEl}
