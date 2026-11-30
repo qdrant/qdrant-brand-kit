@@ -95,31 +95,37 @@ export const guideSections: GuideSection[] = [
   {
     id: "themes",
     title: "Dark and light",
-    status: "proposed",
+    status: "decided",
+    decided: "Design lead, 2026-11-30",
+    review: "Light in creatives needs the visual designer's yes",
     summary:
-      "Dark is space, depth and technical confidence: the default for everything. Light is for reading: documents, a light-mode product, some print.",
+      "Dark is space, depth and technical confidence: where the brand starts. Light is calm, open and made for reading. The website lets the reader switch, the product follows the system, and creatives stay dark while light patterns are on hold.",
     rules: [
       {
         lead: "Dark is the default.",
-        text: "Creatives, the website, slides and the product start dark.",
+        text: "Creatives, the website and slides start dark.",
+      },
+      {
+        lead: "The website is dark, and the reader can switch to light.",
+        text: "Every section and visual works in both themes. A page is always all one theme, never a light run inside a dark page (design lead, 2026-11-21).",
+        kind: "must",
+      },
+      {
+        lead: "The product follows the system.",
+        text: "Qdrant Cloud takes the operating system's setting, dark or light.",
       },
       {
         lead: "Light is for reading.",
-        text: "Documents, the product's light mode, and some light moments in creatives. Print can be either (visual designer, 2026-11-26).",
+        text: "Documents, and print where it suits: print can be either theme (visual designer, 2026-11-26).",
       },
       {
-        lead: "A website page is all one theme.",
-        text: "All dark or all light, never a light run inside a dark page (design lead, 2026-11-21).",
+        lead: "Light in creatives: a light card or a plain light background.",
+        text: "A white card on a dark pattern, or a plain light background for documents and print. Light-pattern creatives wait until the visual designer takes them off hold (2026-11-26).",
         kind: "must",
       },
       {
         lead: "A role keeps its job in both themes.",
         text: "The same token reads right in dark and light: text, links and icons take a lighter step on dark (400) and a darker one on light (700).",
-      },
-      {
-        lead: "Light patterns are on hold.",
-        text: "No light-pattern creative until the visual designer takes them off hold (2026-11-26).",
-        kind: "never",
       },
     ],
   },

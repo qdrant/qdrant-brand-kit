@@ -819,12 +819,12 @@ function ThemesVisual() {
   const about = {
     dark: {
       feel: "Space, depth, technical confidence",
-      where: "The default: creatives, the website, slides and the product",
+      where: "The default: creatives, the website and slides",
     },
     light: {
       feel: "Calm, open, made for reading",
       where:
-        "Documents, the product's light mode, some print and light moments",
+        "The reader's choice on the website, the product by system setting, documents",
     },
   }
   return (

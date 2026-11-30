@@ -58,6 +58,12 @@ export const guidelines: GuidelineGroup[] = [
         decided: "Design lead, 2026-11-21 and 2026-11-22",
         source: "web/styles/web.css",
       },
+      {
+        title: "Dark by default, and the reader can switch to light",
+        text: "qdrant.tech opens dark, the brand's space, depth and technical confidence, and offers a switch to light, calm and made for reading. Every section, pattern and visual works in both themes, so a page built from the library needs nothing more for light. The whole page switches at once (above). The color guidelines are on the studio's Color page, Guidelines.",
+        decided: "Design lead, 2026-11-30",
+        source: "studio/lib/color-guidelines.ts",
+      },
     ],
   },
   {
