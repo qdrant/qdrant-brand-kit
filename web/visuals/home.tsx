@@ -17,19 +17,16 @@ import { Quantization } from "./diagrams/quantization"
 import { Rag } from "./diagrams/rag"
 import { Recommend } from "./diagrams/recommend"
 import { Rerank } from "./diagrams/rerank"
-import { RingedPlanet } from "./diagrams/ringed-planet"
 import { Storage } from "./diagrams/storage"
+import { VectorPlanet } from "./vector-planet"
 
 // The home page's visuals (design lead, 2026-11-26): diagrams drawn in the Space signatures' style instead of the
 // site's PNG and JPG illustrations, each checked against the current documentation, and code from the docs.
 
-// The hero: a collection in orbit, a query connected to its nearest points (instead of the site's astronaut photo).
+// The hero: a planet of vectors in its ring, a query connected to its nearest points (instead of the site's astronaut
+// photo), on the right of the split hero (design lead, 2026-11-30).
 export function HeroPlanet() {
-  return (
-    <DiagramFrame width={1200} aspect="4 / 1">
-      <RingedPlanet />
-    </DiagramFrame>
-  )
+  return <VectorPlanet />
 }
 
 // Expansive metadata filters: a filtered search with the Query API, every condition from the payload docs

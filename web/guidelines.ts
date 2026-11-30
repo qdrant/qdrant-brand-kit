@@ -265,8 +265,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "The hero has no rails, and its proof row is plain",
-        text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the muted text with an indigo icon, centered under the hero's visual, never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual (the home page's planet) gets more room around it, 64px above and below (2026-11-26).",
-        decided: "Design lead, 2026-11-26",
+        text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the muted text with an indigo icon, under the hero's visual (centered in a centered hero, from the left in a split one), never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual in a centered hero gets more room around it, 64px above and below (2026-11-26). The home page's hero is split (2026-11-30): its text on the left and the vector planet on the right, over the Space pattern, with 80px above and below on desktop, so the logo grid shows above the fold.",
+        decided: "Design lead, 2026-11-26 and 2026-11-30",
         source: "web/sections/hero.tsx",
       },
       {
@@ -359,10 +359,10 @@ export const guidelines: GuidelineGroup[] = [
         decided: "Design lead, 2026-11-16, 2026-11-21 and 2026-11-30",
       },
       {
-        title: "three.js for 3D",
-        text: "three.js is the website's engine for real 3D (heroes, illustrations, diagrams in depth), next to visuals/scene.tsx, which keeps the flat canvas and WebGL patterns and shaders. Every three.js scene runs on the shared stage, which loads three.js only where a scene is shown and releases it off screen. The dev team builds qdrant.tech in another repo and ships three.js there too.",
+        title: "The light kit first, three.js only when it can't",
+        text: "Every animation, pattern and illustration runs on the website's own kit, visuals/scene.tsx (canvas and WebGL2, nothing added to the page's weight), whenever it can give the same effect. three.js is for what the kit can't do (real 3D: heroes, illustrations, diagrams in depth), and runs on the shared stage, which loads three.js only where a scene is shown and releases it off screen. The dev team builds qdrant.tech in another repo and ships three.js there too. The home page's vector planet and the Space pattern are the reference: the hero lab's three.js Vector galaxy, rebuilt on the kit.",
         decided: "Design lead, 2026-11-30",
-        source: "web/patterns/explorations/three/stage.tsx",
+        source: "web/visuals/scene.tsx, web/visuals/vector-planet.tsx, web/patterns/explorations/three/stage.tsx",
       },
       {
         title: "Patterns and illustrations may hold text",

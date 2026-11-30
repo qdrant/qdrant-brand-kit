@@ -96,10 +96,14 @@ export function HomePage() {
     >
       <Navbar variant="full" menus={menus} {...navActions} />
       <Hero
-        layout="centered"
+        layout="split"
+        pattern={["space"]}
         {...homeHero}
         visual={<HeroPlanet />}
         visualFrame="none"
+        // 80px above and below on desktop too, the least a section has, so the logo grid shows above the fold
+        // (design lead, 2026-11-30).
+        className="lg:py-(--qd-layout-section-padding-min)"
       />
       <LogoCloud
         layout="grid"
