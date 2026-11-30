@@ -1,23 +1,34 @@
 "use client"
 
 import * as React from "react"
-import { Calendar } from "lucide-react"
+import { Calendar, ChartLine, X } from "lucide-react"
 
+import { Button } from "@qdrant/design-system/components/ui/button"
 import { Card, CardContent } from "@qdrant/design-system/components/ui/card"
+import {
+  Select,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@qdrant/design-system/components/ui/select"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import {
   cpuSeries,
+  metricsBanner,
   metricsDays,
   metricsRange,
   ramSeries,
   type Series,
   type SeriesTone,
 } from "../content/console"
+import { indigoIcon, tint } from "../lib/parts"
+import { SelectContent } from "../lib/select"
 
-// A cluster's Metrics tab (the site's metrics.png): Resources, its date range, then RAM and CPU over a week, as
-// area charts in SVG with the palette's chart colors (System, Cache and Data in orange, red and blue, as in the
-// screenshot). Hovering a chart reads every series at that moment; a legend item hides or shows its series.
+// A cluster's Metrics tab, as the live Console shows it (2026-11-30): the observability banner, then Resources with
+// its node and date range, then RAM and CPU over a week, as area charts in SVG with the palette's chart colors
+// (System, Cache and Data in orange, red and blue; the curves from the site's metrics.png). Hovering a chart reads
+// every series at that moment; a legend item hides or shows its series; the banner closes.
 
 const toneClass: Record<SeriesTone, string> = {
   orange:
@@ -41,8 +52,8 @@ function valueAt(points: [number, number][], x: number) {
   return points[points.length - 1]![1]
 }
 
-// The moment at x, in the week the range covers (3 Jul 2026, 10:43 AM, plus seven days).
-const start = Date.UTC(2026, 6, 3, 10, 43)
+// The moment at x, in the week the range covers (23 Nov 2026, 5:56 PM, plus seven days).
+const start = Date.UTC(2026, 10, 23, 17, 56)
 const months = [
   "Jan",
   "Feb",
@@ -142,16 +153,20 @@ export function AreaChart({
                   </g>
                 )
               })}
-              {metricsDays.map((d, i) => (
-                <text
-                  key={d}
-                  x={x(i / metricsDays.length) + 4}
-                  y={H - 8}
-                  textAnchor="middle"
-                >
-                  {d}
-                </text>
-              ))}
+              {/* Every other day's label, so they never overlap at the chart's size. */}
+              {metricsDays.map(
+                (d, i) =>
+                  i % 2 === 0 && (
+                    <text
+                      key={d}
+                      x={x(i / metricsDays.length) + 4}
+                      y={H - 8}
+                      textAnchor="middle"
+                    >
+                      {d}
+                    </text>
+                  )
+              )}
             </g>
             <g className="stroke-current opacity-40">
               <line x1={L} x2={L} y1={T} y2={T + ph} />
@@ -283,15 +298,64 @@ export function AreaChart({
   )
 }
 
-export function ResourcesBar() {
+function MetricsBanner({ onClose }: { onClose: () => void }) {
+  return (
+    <Card>
+      <CardContent className="flex items-start gap-4">
+        <span
+          className={cn(
+            "flex size-10 shrink-0 items-center justify-center rounded-md",
+            tint,
+            indigoIcon
+          )}
+        >
+          <ChartLine aria-hidden className="size-5" />
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+          <p className="font-semibold">{metricsBanner.title}</p>
+          <p className="text-sm text-muted-foreground">{metricsBanner.text}</p>
+          <Button size="sm">Learn More</Button>
+        </div>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Close"
+          onClick={onClose}
+        >
+          <X />
+        </Button>
+      </CardContent>
+    </Card>
+  )
+}
+
+export function ResourcesBar({ nodes = 3 }: { nodes?: number }) {
+  const items = Array.from({ length: nodes }, (_, i) => ({
+    value: String(i),
+    label: `Node #${i}`,
+  }))
   return (
     <Card>
       <CardContent className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-lg font-semibold">Resources</p>
-        <span className="flex h-10 items-center gap-3 rounded-md border px-3 text-sm">
-          {metricsRange}
-          <Calendar aria-hidden className="size-4 text-muted-foreground" />
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <Select items={items} defaultValue="0">
+            <SelectTrigger className="w-32" aria-label="Node">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {items.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <span className="flex h-9 items-center gap-3 rounded-md border px-3 text-sm">
+            {metricsRange}
+            <Calendar aria-hidden className="size-4 text-muted-foreground" />
+          </span>
+        </div>
       </CardContent>
     </Card>
   )
@@ -318,14 +382,17 @@ export function CpuChart() {
       ticks={["0", "0.13", "0.25", "0.38", "0.5"]}
       max={0.5}
       series={cpuSeries}
+      legend
     />
   )
 }
 
-export function MetricsTab() {
+export function MetricsTab({ nodes }: { nodes?: number }) {
+  const [banner, setBanner] = React.useState(true)
   return (
     <div className="flex flex-col gap-4 pt-2">
-      <ResourcesBar />
+      {banner && <MetricsBanner onClose={() => setBanner(false)} />}
+      <ResourcesBar nodes={nodes} />
       <RamChart />
       <CpuChart />
     </div>

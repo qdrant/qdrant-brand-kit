@@ -7,7 +7,7 @@ import {
   CircleHelp,
   CloudSync,
   CreditCard,
-  Crown,
+  Database,
   DatabaseBackup,
   DatabaseZap,
   FileArchive,
@@ -51,6 +51,7 @@ export const icons: Record<string, LucideIcon> = {
   box: Box,
   server: Server,
   "cloud-sync": CloudSync,
+  database: Database,
   "database-backup": DatabaseBackup,
   "database-zap": DatabaseZap,
   "key-round": KeyRound,
@@ -90,12 +91,12 @@ export const navButton = cn(
   "aria-disabled:pointer-events-auto aria-disabled:cursor-default aria-disabled:opacity-100 aria-disabled:hover:bg-transparent aria-disabled:hover:text-muted-foreground"
 )
 
-// A status: success in teal on its tint, unknown in gray. The label says it too, so color is never the only cue.
+// A status: success in teal on its tint, warning in orange, danger (expired) in red, unknown in gray. The label says it too, so color is never the only cue.
 export function StatusBadge({
   tone = "success",
   children,
 }: {
-  tone?: "success" | "neutral" | "warning"
+  tone?: "success" | "neutral" | "warning" | "danger"
   children: React.ReactNode
 }) {
   return (
@@ -107,6 +108,8 @@ export function StatusBadge({
           "bg-(--qd-color-teal-500)/16 text-(--qd-color-teal-400) light:bg-(--qd-color-teal-50) light:text-(--qd-color-teal-800)",
         tone === "warning" &&
           "bg-(--qd-color-orange-500)/16 text-(--qd-color-orange-400) light:bg-(--qd-color-orange-50) light:text-(--qd-color-orange-800)",
+        tone === "danger" &&
+          "bg-(--qd-color-red-500)/16 text-(--qd-color-red-400) light:bg-(--qd-color-red-50) light:text-(--qd-color-red-800)",
         tone === "neutral" && "bg-muted text-muted-foreground"
       )}
     >
@@ -118,6 +121,8 @@ export function StatusBadge({
             "bg-(--qd-color-teal-500) light:bg-(--qd-color-teal-600)",
           tone === "warning" &&
             "bg-(--qd-color-orange-500) light:bg-(--qd-color-orange-600)",
+          tone === "danger" &&
+            "bg-(--qd-color-red-500) light:bg-(--qd-color-red-600)",
           tone === "neutral" && "bg-muted-foreground"
         )}
       />
@@ -252,17 +257,3 @@ export function Stat({
   )
 }
 
-// The Premium plan's mark: a crown in orange (the Console's warning color), its word in gray.
-export function PremiumMark({ className }: { className?: string }) {
-  return (
-    <span
-      className={cn("flex items-center gap-1 text-muted-foreground", className)}
-    >
-      <Crown
-        aria-hidden
-        className="size-3 text-(--qd-color-orange-400) light:text-(--qd-color-orange-600)"
-      />
-      Premium
-    </span>
-  )
-}

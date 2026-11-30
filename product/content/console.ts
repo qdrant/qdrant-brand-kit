@@ -5,7 +5,7 @@
 // the Console doesn't have.
 
 export type Provider = "aws" | "google-cloud" | "azure" | "hybrid"
-export type Status = "Healthy" | "Unknown"
+export type Status = "HEALTHY" | "UNKNOWN"
 
 export const account = {
   name: "John Doe’s Account",
@@ -32,7 +32,7 @@ export const consoleNav = [
   { label: "Settings", icon: "settings" },
 ] as const
 
-// A cluster's tabs (the docs' cluster-detail.png and the site's metrics.png). Rebuilt: Overview, API Keys, Metrics.
+// A cluster's tabs, as the live Console shows them (2026-11-30). Rebuilt: Overview, API Keys, Metrics, Backups.
 export const clusterTabs = [
   { value: "overview", label: "Overview" },
   { value: "api-keys", label: "API Keys" },
@@ -41,8 +41,9 @@ export const clusterTabs = [
   { value: "backups", label: "Backups" },
   { value: "configuration", label: "Configuration" },
   { value: "inference", label: "Inference" },
+  { value: "alerts", label: "Alerts" },
 ] as const
-export type ClusterTab = "overview" | "api-keys" | "metrics"
+export type ClusterTab = "overview" | "api-keys" | "metrics" | "backups"
 
 export type Cluster = {
   name: string
@@ -52,10 +53,8 @@ export type Cluster = {
   provider: Provider
   // The cloud provider's region, or the Hybrid Cloud environment.
   region: string
-  // The label the cluster list shows beside the provider (the site's screenshots: production, testing).
-  env: string
-  plan: "Premium" | "Free"
-  tag: string
+  // The cluster's labels, key:value, shown under its name (the live Console: cost_center:search, env:staging).
+  labels: string[]
   nodes: number
   // Per node.
   disk: number
@@ -69,12 +68,10 @@ export const clusters: Cluster[] = [
     name: "ultimate-cluster-name",
     id: "417e7581-4aad-4627-8bf5-66c4fda3b364",
     version: "v1.19.2",
-    status: "Healthy",
+    status: "HEALTHY",
     provider: "aws",
     region: "us-east-1",
-    env: "production",
-    plan: "Premium",
-    tag: "Premium",
+    labels: ["cost_center:search", "env:production"],
     nodes: 1,
     disk: 8,
     ram: 2,
@@ -85,12 +82,10 @@ export const clusters: Cluster[] = [
     name: "specific-gecko-rose",
     id: "c36da2c8-4304-4c3f-b8c3-c8024ad4cbaf",
     version: "v1.20.0",
-    status: "Healthy",
+    status: "HEALTHY",
     provider: "aws",
     region: "eu-central-1",
-    env: "production",
-    plan: "Premium",
-    tag: "Premium Multi AZ",
+    labels: ["cost_center:search", "env:production"],
     nodes: 3,
     disk: 16,
     ram: 2,
@@ -101,12 +96,10 @@ export const clusters: Cluster[] = [
     name: "complex-cluster",
     id: "8d0b6c1e-2f4a-4b7e-9c55-0e3f1a7b2d90",
     version: "v1.20.0",
-    status: "Unknown",
+    status: "UNKNOWN",
     provider: "hybrid",
     region: "hc-environment",
-    env: "production",
-    plan: "Premium",
-    tag: "Hybrid",
+    labels: ["cost_center:platform", "env:production"],
     nodes: 2,
     disk: 16,
     ram: 4,
@@ -117,12 +110,10 @@ export const clusters: Cluster[] = [
     name: "test-cluster",
     id: "5a7e3f20-91c4-4d8b-a6f2-3b9e0c4d7f15",
     version: "v1.20.0",
-    status: "Healthy",
+    status: "HEALTHY",
     provider: "google-cloud",
     region: "europe-west3",
-    env: "testing",
-    plan: "Premium",
-    tag: "Premium Multi AZ",
+    labels: ["cost_center:search", "env:testing"],
     nodes: 3,
     disk: 16,
     ram: 4,
@@ -133,12 +124,10 @@ export const clusters: Cluster[] = [
     name: "hc-testing",
     id: "b2f4c6d8-0a1e-4c3b-8d5f-7e9a1b3c5d70",
     version: "v1.20.0",
-    status: "Healthy",
+    status: "HEALTHY",
     provider: "hybrid",
     region: "hc-environment",
-    env: "testing",
-    plan: "Premium",
-    tag: "Hybrid",
+    labels: ["cost_center:platform", "env:testing"],
     nodes: 1,
     disk: 16,
     ram: 4,
@@ -149,12 +138,10 @@ export const clusters: Cluster[] = [
     name: "my-cluster",
     id: "e1d3c5b7-9f2a-4e6c-b8d0-2a4c6e8f0b13",
     version: "v1.19.2",
-    status: "Unknown",
+    status: "UNKNOWN",
     provider: "azure",
     region: "eastus",
-    env: "production",
-    plan: "Premium",
-    tag: "Premium",
+    labels: ["cost_center:recommendations", "env:production"],
     nodes: 3,
     disk: 32,
     ram: 8,
@@ -165,12 +152,10 @@ export const clusters: Cluster[] = [
     name: "environment-wt",
     id: "f0e2d4c6-b8a1-4c3e-9f5d-1b3d5f7a9c24",
     version: "v1.20.0",
-    status: "Healthy",
+    status: "HEALTHY",
     provider: "hybrid",
     region: "hc-environment",
-    env: "testing",
-    plan: "Premium",
-    tag: "Hybrid",
+    labels: ["cost_center:platform", "env:testing"],
     nodes: 1,
     disk: 16,
     ram: 2,
@@ -181,12 +166,10 @@ export const clusters: Cluster[] = [
     name: "hybrid-cloud",
     id: "a9c7e5d3-1b2f-4a8e-b6d4-c2e0f8a6b435",
     version: "v1.19.2",
-    status: "Unknown",
+    status: "UNKNOWN",
     provider: "azure",
     region: "germanywestcentral",
-    env: "production",
-    plan: "Premium",
-    tag: "Premium",
+    labels: ["cost_center:search", "env:production"],
     nodes: 2,
     disk: 16,
     ram: 4,
@@ -198,6 +181,21 @@ export const clusters: Cluster[] = [
 export const clusterById = (name: string) =>
   clusters.find((c) => c.name === name) ?? clusters[0]!
 
+// The deployment type the list shows under a cluster's name: Dedicated (the live Console) or Hybrid (the create
+// flow's Hybrid Cluster).
+export const clusterType = (c: Cluster) =>
+  c.provider === "hybrid" ? "Hybrid" : "Dedicated"
+
+// A cluster's endpoint, in the live Console's form: its ID, region and provider's domain.
+const domains: Record<Provider, string> = {
+  aws: "aws",
+  "google-cloud": "gcp",
+  azure: "azure",
+  hybrid: "hybrid",
+}
+export const endpointOf = (c: Cluster) =>
+  `https://${c.id}.${c.region}-0.${domains[c.provider]}.cloud.qdrant.io`
+
 // The cluster list's filters (the site's hybrid-cloud-hero.png).
 export const clusterFilters = ["Labels", "Provider", "Status"] as const
 export const providerNames: Record<Provider, string> = {
@@ -207,45 +205,53 @@ export const providerNames: Record<Provider, string> = {
   hybrid: "Hybrid Cloud",
 }
 
-// A cluster's overview (the Resilience Figma and the docs' cluster-detail.png).
+// A cluster's overview (the live Console, 2026-11-30; Update Cluster from the Resilience Figma and the docs'
+// cluster-detail.png).
 export const latestVersion = "v1.20.2"
-export const migrationSources = [
-  "Other Qdrant instances",
-  "Pinecone",
-  "Elastic",
-  "MongoDB",
-  "And more",
-]
 export const accessTheCluster = [
   {
+    title: "Manage Collections",
+    description: "Create and view collections.",
+    icon: "database",
+  },
+  {
     title: "Access Cluster",
-    description: "Use your API key to start working with your data.",
+    description: "Start working with your data.",
     icon: "lock-open",
   },
   {
     title: "Try Sample Datasets",
-    description: "Explore ready-made datasets in the Cluster UI.",
+    description: "Explore ready-made datasets.",
     icon: "file-text",
   },
   {
     title: "Explore Tutorials",
-    description: "Learn the Qdrant API with interactive examples.",
+    description: "Learn Qdrant with interactive examples.",
     icon: "notebook-text",
   },
 ] as const
+export const useTheApi =
+  "Use the Qdrant API to add, query, and manage vector data effortlessly."
 
-// A cluster's Metrics tab (the site's metrics.png): a week of RAM and CPU. The curves are the screenshot's, as
-// fractions of the week (x) and in the axis' unit (y).
+// A cluster's Metrics tab (the live Console, 2026-11-30; the curves from the site's metrics.png): the observability
+// banner, then Resources for one node over a week, RAM (System, Cache, Data) and CPU (System, Usage). The curves
+// are fractions of the week (x) in the axis' unit (y).
+export const metricsBanner = {
+  title: "Integrate Qdrant cluster metrics into your observability stack.",
+  text: "Qdrant Cloud exposes cluster metrics in OpenTelemetry format, making it easy to integrate with your existing Prometheus, Grafana, Datadog, or other monitoring setup.",
+}
 export const metricsDays = [
-  "3 Jul 26 10:47 AM",
-  "4 Jul 26 10:44 AM",
-  "5 Jul 26 10:40 AM",
-  "6 Jul 26 10:37 AM",
-  "7 Jul 26 10:33 AM",
-  "8 Jul 26 10:30 AM",
-  "9 Jul 26 10:26 AM",
+  "23 Nov 26 5:56 PM",
+  "24 Nov 26 12:33 PM",
+  "25 Nov 26 7:11 AM",
+  "26 Nov 26 1:48 AM",
+  "26 Nov 26 8:25 PM",
+  "27 Nov 26 3:02 PM",
+  "28 Nov 26 9:40 AM",
+  "29 Nov 26 4:17 AM",
+  "29 Nov 26 10:54 PM",
 ]
-export const metricsRange = "03 Jul 2026, 10:43:33 - 10 Jul 2026, 10:43:33"
+export const metricsRange = "23 Nov 2026, 17:58:58 – 30 Nov 2026, 17:58:58"
 
 export type SeriesTone = "orange" | "red" | "blue"
 export type Series = {
@@ -320,7 +326,7 @@ export const ramSeries: Series[] = [
 
 export const cpuSeries: Series[] = [
   {
-    name: "Data",
+    name: "Usage",
     tone: "blue",
     points: [
       [0, 0],
@@ -551,11 +557,38 @@ export const hybridTabs = [
   { value: "metrics", label: "Metrics" },
 ] as const
 
-// Database API keys (/documentation/cloud/authentication/, its create-api-key.png and api-key.png).
-export const apiKeyCollections = ["target_collection", "star_charts"]
-export const apiKeyDefaultExpiration = "90"
+// Database API keys: the collections Collection Access can pick (illustrative, the Web UI's collections).
+export const apiKeyCollections = [
+  "midjourney_images",
+  "star_charts",
+  "ecommerce_products",
+]
 
-// "Set up Backup Schedule" (the Resilience Figma).
-export const backupFrequencies = [{ value: "daily", label: "Daily" }]
-export const backupStartTime = "1:00 AM (UTC+05:21)"
+// "Set up Backup Schedule" and a cluster's Backups tab (the live Console, 2026-11-30).
+export const backupFrequencies = [
+  { value: "30m", label: "Every 30 minutes" },
+  { value: "hourly", label: "Hourly" },
+  { value: "daily", label: "Daily" },
+  { value: "weekly", label: "Weekly" },
+  { value: "monthly", label: "Monthly" },
+]
+export const backupName = "daily-backup"
+export const backupNameHelp =
+  "Use 4 to 72 letters, digits, hyphens or underscores. Every backup this schedule creates is named after it."
+export const backupStartTime = "1:00 AM (UTC)"
 export const backupRetention = "30"
+export const backupSchedule = {
+  schedule: "Daily · At 12:00 AM (UTC)",
+  retention: "30 Days",
+  status: "Active",
+  last: "Nov 30, 2026, 12:00 AM (UTC)",
+  next: "1 hour",
+}
+// Available Backups: one a day, the newest first (sizes illustrative).
+export const availableBackups = [
+  { date: "Nov 30, 2026", size: "403.4 KiB" },
+  { date: "Nov 29, 2026", size: "404.9 KiB" },
+  { date: "Nov 28, 2026", size: "405.6 KiB" },
+  { date: "Nov 27, 2026", size: "408.1 KiB" },
+  { date: "Nov 26, 2026", size: "410.6 KiB" },
+]

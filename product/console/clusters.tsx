@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import {
-  ArrowUpRight,
   Box,
   CircuitBoard,
   Cpu,
@@ -47,22 +46,17 @@ import {
   type Cluster,
   type Provider,
   clusters as allClusters,
+  clusterType,
   providerNames,
 } from "../content/console"
 import { CloudLogo } from "../lib/cloud-logo"
-import {
-  indigoText,
-  K8sMark,
-  PremiumMark,
-  StatusBadge,
-  statIcon,
-  Tag,
-} from "../lib/parts"
+import { indigoText, K8sMark, Stat, StatusBadge, statIcon } from "../lib/parts"
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
 
-// The Console's clusters, as the site's hybrid-cloud-hero.png lists them: search, filters and the grid or list
-// switch over a table of clusters, each with its status, provider and resources. A row opens its cluster.
+// The Console's clusters, as the live Console lists them (2026-11-30): search, filters and the grid or list switch
+// over the clusters, each with its type, status, provider and region, and resources. A row opens its cluster. The
+// GPU column shows only when a listed cluster has GPUs (the site's hybrid-cloud-hero.png has it).
 
 export function ProviderMark({
   provider,
@@ -102,7 +96,7 @@ function Resource({
   )
 }
 
-const resources = (c: Cluster) => [
+const resources = (c: Cluster, gpu: boolean) => [
   {
     key: "Disk",
     icon: HardDrive,
@@ -121,13 +115,18 @@ const resources = (c: Cluster) => [
     total: `${amount(c.vcpu * c.nodes)} vCPU`,
     perNode: amount(c.vcpu),
   },
-  {
-    key: "GPU",
-    icon: CircuitBoard,
-    total: `${c.gpu * c.nodes} GPU`,
-    perNode: amount(c.gpu),
-  },
+  ...(gpu
+    ? [
+        {
+          key: "GPU",
+          icon: CircuitBoard,
+          total: `${c.gpu * c.nodes} GPU`,
+          perNode: amount(c.gpu),
+        },
+      ]
+    : []),
 ]
+const hasGpu = (clusters: Cluster[]) => clusters.some((c) => c.gpu > 0)
 
 function ClusterName({
   cluster,
@@ -140,7 +139,7 @@ function ClusterName({
     <div className="flex flex-col gap-1.5">
       <span className="text-base">{cluster.name}</span>
       <span className="flex items-center gap-2 text-xs text-muted-foreground">
-        <PremiumMark />·
+        {clusterType(cluster)} ·
         <button
           type="button"
           onClick={(e) => {
@@ -160,37 +159,25 @@ function ClusterName({
 
 function ProviderCell({ cluster }: { cluster: Cluster }) {
   return (
-    <div className="flex flex-col items-start gap-1.5">
-      <span className="flex items-center gap-2">
-        <ProviderMark provider={cluster.provider} />
-        {cluster.env}
-        <ArrowUpRight aria-hidden className="size-3.5" />
-      </span>
-      <Tag>{cluster.tag}</Tag>
-    </div>
+    <span className="flex items-center gap-2">
+      <ProviderMark provider={cluster.provider} />
+      {cluster.region}
+    </span>
   )
 }
 
-const columns = [
-  "Name",
-  "Status",
-  "Provider",
-  "Nodes",
-  "Disk",
-  "RAM",
-  "CPU",
-  "GPU",
-]
+const columns = ["Name", "Status", "Provider", "Nodes", "Disk", "RAM", "CPU"]
 
 // The table of clusters, shared by the Clusters page and a Hybrid Cloud environment.
 export function ClusterTable({ clusters }: { clusters: Cluster[] }) {
   const { go } = useProduct()
+  const gpu = hasGpu(clusters)
   return (
     <div className="overflow-hidden rounded-lg border">
       <Table>
         <TableHeader>
           <TableRow className="text-xs uppercase hover:bg-transparent">
-            {columns.map((h) => (
+            {[...columns, ...(gpu ? ["GPU"] : [])].map((h) => (
               <TableHead
                 key={h}
                 className="h-12 px-4 font-normal text-muted-foreground"
@@ -224,7 +211,7 @@ export function ClusterTable({ clusters }: { clusters: Cluster[] }) {
               </TableCell>
               <TableCell className="px-4">
                 <StatusBadge
-                  tone={c.status === "Healthy" ? "success" : "neutral"}
+                  tone={c.status === "HEALTHY" ? "success" : "neutral"}
                 >
                   {c.status}
                 </StatusBadge>
@@ -238,7 +225,7 @@ export function ClusterTable({ clusters }: { clusters: Cluster[] }) {
                   {c.nodes}
                 </span>
               </TableCell>
-              {resources(c).map((r) => (
+              {resources(c, gpu).map((r) => (
                 <TableCell key={r.key} className="px-4">
                   <Resource icon={r.icon} total={r.total} perNode={r.perNode} />
                 </TableCell>
@@ -277,14 +264,23 @@ function ClusterGrid({ clusters }: { clusters: Cluster[] }) {
                 onOpenUi={() => go({ screen: "collections", cluster: c.name })}
               />
               <StatusBadge
-                tone={c.status === "Healthy" ? "success" : "neutral"}
+                tone={c.status === "HEALTHY" ? "success" : "neutral"}
               >
                 {c.status}
               </StatusBadge>
             </div>
-            <ProviderCell cluster={c} />
-            <div className="grid grid-cols-2 gap-3 text-sm">
-              {resources(c).map((r) => (
+            <dl className="grid grid-cols-3 gap-3 text-sm">
+              <Stat label="Version">{c.version}</Stat>
+              <Stat label="Provider">
+                <ProviderCell cluster={c} />
+              </Stat>
+              <Stat label="Nodes">
+                <Box aria-hidden className={statIcon} />
+                {c.nodes}
+              </Stat>
+            </dl>
+            <div className="grid grid-cols-3 gap-3 border-t pt-4 text-sm">
+              {resources(c, false).map((r) => (
                 <Resource
                   key={r.key}
                   icon={r.icon}
@@ -335,7 +331,7 @@ export function ClusterBrowser({ clusters }: { clusters: Cluster[] }) {
       label: "Status",
       value: status,
       set: setStatus,
-      options: ["Healthy", "Unknown"].map((s) => ({ value: s, label: s })),
+      options: ["HEALTHY", "UNKNOWN"].map((s) => ({ value: s, label: s })),
     },
   ]
 
@@ -347,8 +343,8 @@ export function ClusterBrowser({ clusters }: { clusters: Cluster[] }) {
             <Search aria-hidden />
           </InputGroupAddon>
           <InputGroupInput
-            placeholder="Search..."
-            aria-label="Search clusters"
+            placeholder="Search by name"
+            aria-label="Search by name"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -419,7 +415,7 @@ export function ClustersScreen() {
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold">Clusters</h1>
         <Button onClick={() => go({ screen: "create-cluster" })}>
-          Create
+          Create Cluster
           <Plus aria-hidden />
         </Button>
       </div>
@@ -429,8 +425,8 @@ export function ClustersScreen() {
 }
 
 // The cluster list on a card (the Hybrid Cloud page's "Provision, scale, and monitor from one console", as the
-// site's hybrid-cloud-card-visual.png shows it): the list floating, one row lifted out of it as if picked up. The
-// row under the pointer lifts; with no pointer, my-cluster does, as on the site.
+// site's hybrid-cloud-card-visual.png shows it, with the live Console's type and region): the list floating, one row
+// lifted out of it as if picked up. The row under the pointer lifts; with no pointer, my-cluster does, as on the site.
 const cardRows = ["hc-testing", "my-cluster", "environment-wt", "hybrid-cloud"]
 const cardColumns =
   "grid grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)_minmax(0,1.15fr)] items-center gap-4"
@@ -470,19 +466,20 @@ export function ClusterPickCard({ className }: { className?: string }) {
         >
           <div className="flex min-w-0 flex-col gap-1">
             <span className="truncate text-base">{row.name}</span>
-            <PremiumMark className="text-sm" />
+            <span className="text-sm text-muted-foreground">
+              {clusterType(row)}
+            </span>
           </div>
           <span>
             <StatusBadge
-              tone={row.status === "Healthy" ? "success" : "neutral"}
+              tone={row.status === "HEALTHY" ? "success" : "neutral"}
             >
               {row.status}
             </StatusBadge>
           </span>
           <span className="flex min-w-0 items-center gap-2">
             <ProviderMark provider={row.provider} className="shrink-0" />
-            <span className="truncate">{row.env}</span>
-            <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+            <span className="truncate">{row.region}</span>
           </span>
         </div>
       ))}

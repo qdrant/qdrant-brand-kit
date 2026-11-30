@@ -44,8 +44,8 @@ export const screens: ScreenEntry[] = [
     app: "Qdrant Cloud Console",
     name: "Clusters",
     description:
-      "Every cluster with its status, provider and resources; search, filters, grid or list. A row opens it.",
-    source: "qdrant.tech hybrid-cloud-hero.png",
+      "Every cluster with its type, status, provider and resources; search, filters, grid or list. A row opens it.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30",
     start: { screen: "clusters" },
   },
   {
@@ -53,8 +53,8 @@ export const screens: ScreenEntry[] = [
     app: "Qdrant Cloud Console",
     name: "Cluster overview",
     description:
-      "A cluster's details, Update Cluster, Get Started with Your Data, its nodes and Access the Cluster.",
-    source: "Resilience Figma 20251:35732, docs cluster-detail.png",
+      "A cluster's labels, details and endpoint, Update Cluster for an older version, its nodes, Access the Cluster and Use the API.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30; Update Cluster from the Resilience Figma 20251:35732",
     start: {
       screen: "cluster",
       cluster: "ultimate-cluster-name",
@@ -66,8 +66,8 @@ export const screens: ScreenEntry[] = [
     app: "Qdrant Cloud Console",
     name: "Cluster metrics",
     description:
-      "Resources: RAM and CPU over a week. Hover reads every series; the legend hides one.",
-    source: "qdrant.tech metrics.png",
+      "The observability banner, then Resources for a node: RAM and CPU over a week. Hover reads every series; the legend hides one.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30; the curves from qdrant.tech metrics.png",
     start: {
       screen: "cluster",
       cluster: "specific-gecko-rose",
@@ -79,13 +79,25 @@ export const screens: ScreenEntry[] = [
     app: "Qdrant Cloud Console",
     name: "Cluster API keys",
     description:
-      "The cluster's Database API keys; Create opens Create API Key, then API Key Created.",
-    source:
-      "docs authentication: create-api-key.png, api-key.png; the table from the live Console, 2026-11-30",
+      "The cluster's Database API keys; Create opens Create API Key (Global or Collection Access), then API Key Created.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30; API Key Created from the docs' api-key.png",
     start: {
       screen: "cluster",
       cluster: "ultimate-cluster-name",
       tab: "api-keys",
+    },
+  },
+  {
+    id: "cluster-backups",
+    app: "Qdrant Cloud Console",
+    name: "Cluster backups",
+    description:
+      "Schedules, Available Backups and Restores; Create Schedule opens Set up Backup Schedule.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30",
+    start: {
+      screen: "cluster",
+      cluster: "specific-gecko-rose",
+      tab: "backups",
     },
   },
   {
@@ -154,8 +166,9 @@ export const parts: PartEntry[] = [
     id: "backup-schedule",
     app: "Qdrant Cloud Console",
     name: "Set up Backup Schedule",
-    description: "The backup schedule dialog; the retention checks its range.",
-    source: "Resilience Figma 20034:36655",
+    description:
+      "The backup schedule dialog from the Backups page: the cluster, frequency, start and retention, and how many backups it keeps.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30",
     width: 512,
     render: () => <BackupScheduleCard />,
   },
@@ -164,9 +177,9 @@ export const parts: PartEntry[] = [
     app: "Qdrant Cloud Console",
     name: "Create API Key",
     description:
-      "Name, expiration, access control, allowed operations and the data preview.",
-    source: "docs create-api-key.png",
-    width: 896,
+      "Name, expiration, and Global Access with its operations or Collection Access with Add Collection.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30",
+    width: 768,
     render: () => <CreateApiKeyCard />,
   },
   {
@@ -195,8 +208,8 @@ export const parts: PartEntry[] = [
     app: "Qdrant Cloud Console",
     name: "Cluster details",
     description:
-      "A cluster's ID, version, provider, nodes, disk, RAM and vCPU.",
-    source: "docs cluster-detail.png",
+      "A cluster's ID, version, provider, endpoint, nodes, disk, RAM and vCPU.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30",
     width: 640,
     render: () => (
       <ClusterDetails cluster={clusterById("ultimate-cluster-name")} />

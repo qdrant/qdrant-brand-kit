@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import {
+  ArrowRight,
   ArrowUpDown,
   Box,
   Copy,
@@ -10,6 +11,7 @@ import {
   HardDrive,
   MemoryStick,
   SquareCode,
+  Tag,
 } from "lucide-react"
 
 import { Badge } from "@qdrant/design-system/components/ui/badge"
@@ -19,11 +21,13 @@ import {
   CardAction,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@qdrant/design-system/components/ui/card"
 import {
   Item,
+  ItemActions,
   ItemContent,
   ItemDescription,
   ItemGroup,
@@ -55,8 +59,9 @@ import {
   type ClusterTab,
   clusterTabs,
   clusterVersions,
+  endpointOf,
   latestVersion,
-  migrationSources,
+  useTheApi,
 } from "../content/console"
 import { CloudLogo } from "../lib/cloud-logo"
 import {
@@ -73,13 +78,14 @@ import {
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
 import { ApiKeysTab } from "./api-keys"
+import { BackupsTab } from "./backups"
 import { MetricsTab } from "./metrics"
 
-// A cluster's page (the docs' cluster-detail.png, the site's metrics.png and the Resilience Figma): its name and
-// health, Scale Cluster and Cluster UI, then its tabs. Overview, API Keys and Metrics are rebuilt; Cluster UI opens
-// the cluster's Web UI.
+// A cluster's page, as the live Console shows it (2026-11-30): its name, health and labels, Scale Cluster and
+// Cluster UI, then its tabs. Overview, API Keys, Metrics and Backups are rebuilt; Cluster UI opens the cluster's
+// Web UI. Update Cluster (for an older version) comes from the Resilience Figma and the docs' cluster-detail.png.
 
-const builtTabs: ClusterTab[] = ["overview", "api-keys", "metrics"]
+const builtTabs: ClusterTab[] = ["overview", "api-keys", "metrics", "backups"]
 
 export function ClusterScreen({
   cluster: name,
@@ -93,12 +99,24 @@ export function ClusterScreen({
   return (
     <div className="flex flex-col gap-4 px-6 pt-6 pb-10 @max-[36rem]:px-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold">{cluster.name}</h1>
-        <StatusBadge
-          tone={cluster.status === "Healthy" ? "success" : "neutral"}
-        >
-          {cluster.status}
-        </StatusBadge>
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-semibold">{cluster.name}</h1>
+            <StatusBadge
+              tone={cluster.status === "HEALTHY" ? "success" : "neutral"}
+            >
+              {cluster.status}
+            </StatusBadge>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Tag aria-hidden className="size-3.5 text-muted-foreground" />
+            {cluster.labels.map((label) => (
+              <Badge key={label} variant="secondary">
+                {label}
+              </Badge>
+            ))}
+          </div>
+        </div>
         <div className="ml-auto flex items-center gap-2">
           <Button variant="outline">
             Scale Cluster
@@ -124,8 +142,9 @@ export function ClusterScreen({
         }
       />
       {tab === "overview" && <OverviewTab cluster={cluster} />}
-      {tab === "metrics" && <MetricsTab />}
+      {tab === "metrics" && <MetricsTab nodes={cluster.nodes} />}
       {tab === "api-keys" && <ApiKeysTab cluster={cluster} />}
+      {tab === "backups" && <BackupsTab cluster={cluster} />}
     </div>
   )
 }
@@ -162,65 +181,58 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   )
 }
 
-// Illustrative usage per node, as fractions of the node's RAM, disk and vCPUs.
+// Illustrative usage per node, as fractions of the node's disk, RAM and vCPUs.
 const usage: [number, number, number][] = [
-  [0.06, 0.06, 0.05],
-  [0.42, 0.31, 0.24],
-  [0.38, 0.29, 0.21],
+  [0.021, 0.198, 0.09],
+  [0.022, 0.146, 0.1],
+  [0.015, 0.144, 0.09],
 ]
+
+// A size in GiB as the live table shows it: MiB under 1 GiB, two decimals.
+const size = (gib: number) =>
+  gib < 1 ? `${(gib * 1024).toFixed(2)} MiB` : `${gib.toFixed(2)} GiB`
 
 function NodesTable({ cluster }: { cluster: Cluster }) {
   return (
     <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
-          <TableRow className="hover:bg-transparent">
-            <TableHead>node</TableHead>
-            <TableHead>ram</TableHead>
-            <TableHead>cpu</TableHead>
-            <TableHead>disk</TableHead>
-            <TableHead>
-              <span className="sr-only">Actions</span>
-            </TableHead>
+          <TableRow className="text-xs uppercase hover:bg-transparent">
+            <TableHead className="px-4">Node</TableHead>
+            <TableHead>Disk</TableHead>
+            <TableHead>RAM</TableHead>
+            <TableHead>vCPU</TableHead>
+            <TableHead className="pr-4 text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {Array.from({ length: cluster.nodes }, (_, i) => {
-            const [ram, cpu, disk] = usage[i % usage.length]!
+            const [disk, ram, cpu] = usage[i % usage.length]!
             const meters = [
               {
-                label: `${(cluster.ram * ram).toFixed(2)} GiB of ${cluster.ram.toFixed(2)} GiB`,
+                label: `${size(cluster.disk * disk)} of ${size(cluster.disk)}`,
+                value: disk,
+              },
+              {
+                label: `${size(cluster.ram * ram)} of ${size(cluster.ram)}`,
                 value: ram,
               },
               {
-                label: `${(cluster.vcpu * cpu).toFixed(2)} vCPUs of ${cluster.vcpu.toFixed(2)} vCPUs`,
+                label: `${+(cluster.vcpu * cpu).toFixed(2)} vCPUs of ${cluster.vcpu} vCPUs`,
                 value: cpu,
-              },
-              {
-                label: `${(cluster.disk * disk).toFixed(2)} GiB of ${cluster.disk.toFixed(2)} GiB`,
-                value: disk,
               },
             ]
             return (
               <TableRow key={i}>
-                <TableCell>
-                  <div className="flex items-start gap-2">
+                <TableCell className="px-4">
+                  <div className="flex items-center gap-2">
                     <Box
                       aria-hidden
                       className="size-4 text-(--qd-color-teal-400) light:text-(--qd-color-teal-600)"
                     />
-                    <div className="flex flex-col gap-1">
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium">#{i}</span>
-                        <StatusBadge
-                          tone={
-                            cluster.status === "Healthy" ? "success" : "neutral"
-                          }
-                        >
-                          {cluster.status}
-                        </StatusBadge>
-                      </div>
-                      <span className="text-muted-foreground">
+                    <div className="flex flex-col">
+                      <span className="font-medium">#{i}</span>
+                      <span className="text-xs text-muted-foreground">
                         {cluster.version}
                       </span>
                     </div>
@@ -229,7 +241,7 @@ function NodesTable({ cluster }: { cluster: Cluster }) {
                 {meters.map((meter) => (
                   <TableCell key={meter.label}>
                     <div className="flex w-36 flex-col gap-1">
-                      <span className="text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {meter.label}
                       </span>
                       <Progress
@@ -240,7 +252,7 @@ function NodesTable({ cluster }: { cluster: Cluster }) {
                     </div>
                   </TableCell>
                 ))}
-                <TableCell>
+                <TableCell className="pr-4 text-right">
                   <Button
                     variant="ghost"
                     size="icon-xs"
@@ -259,6 +271,8 @@ function NodesTable({ cluster }: { cluster: Cluster }) {
 }
 
 export function ClusterDetails({ cluster }: { cluster: Cluster }) {
+  const endpoint = endpointOf(cluster)
+  const n = cluster.nodes
   return (
     <Card>
       <CardContent className="flex flex-col gap-5">
@@ -272,22 +286,28 @@ export function ClusterDetails({ cluster }: { cluster: Cluster }) {
             <Region cluster={cluster} />
           </Stat>
         </dl>
+        <dl>
+          <Stat label="Endpoint">
+            <span className="truncate">{endpoint}</span>
+            <CopyButton value={endpoint} label="Copy endpoint" />
+          </Stat>
+        </dl>
         <dl className="flex flex-wrap gap-6">
           <Stat label="Nodes">
             <Box aria-hidden className={statIcon} />
-            {cluster.nodes}
+            {n}
           </Stat>
           <Stat label="Disk">
             <HardDrive aria-hidden className={statIcon} />
-            {cluster.disk}GiB
+            {cluster.disk}GiB × {n} = {cluster.disk * n}GiB
           </Stat>
           <Stat label="RAM">
             <MemoryStick aria-hidden className={statIcon} />
-            {cluster.ram}GiB
+            {cluster.ram}GiB × {n} = {cluster.ram * n}GiB
           </Stat>
           <Stat label="vCPU">
             <Cpu aria-hidden className={statIcon} />
-            {cluster.vcpu}
+            {cluster.vcpu} × {n} = {+(cluster.vcpu * n).toFixed(1)}
           </Stat>
         </dl>
       </CardContent>
@@ -338,35 +358,6 @@ function UpdateCard() {
   )
 }
 
-function GetStartedCard() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Get Started with Your Data</CardTitle>
-        <CardAction className="flex gap-2 @max-[36rem]:col-start-1 @max-[36rem]:row-span-1 @max-[36rem]:row-start-2 @max-[36rem]:justify-self-start @max-[36rem]:pt-2">
-          <Button size="sm">Create Collection</Button>
-          <Button size="sm" variant="outline">
-            Migrate Your Data
-          </Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <p className="text-muted-foreground">
-          Create a new collection to start storing vectors and metadata. Or
-          migrate existing data using our Migration Tool from sources like:
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {migrationSources.map((source) => (
-            <Badge key={source} variant="secondary">
-              {source}
-            </Badge>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
 function AccessCard({ cluster }: { cluster: Cluster }) {
   const { go } = useProduct()
   return (
@@ -403,11 +394,42 @@ function AccessCard({ cluster }: { cluster: Cluster }) {
                   <ItemTitle>{title}</ItemTitle>
                   <ItemDescription>{description}</ItemDescription>
                 </ItemContent>
+                <ItemActions>
+                  <ArrowRight
+                    aria-hidden
+                    className="size-4 text-muted-foreground"
+                  />
+                </ItemActions>
               </Item>
             )
           })}
         </ItemGroup>
       </CardContent>
+    </Card>
+  )
+}
+
+function UseTheApiCard({ cluster }: { cluster: Cluster }) {
+  const endpoint = endpointOf(cluster)
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-lg">Use the API</CardTitle>
+        <CardDescription>{useTheApi}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <dl>
+          <Stat label="Endpoint">
+            <span className="truncate">{endpoint}</span>
+            <CopyButton value={endpoint} label="Copy endpoint" />
+          </Stat>
+        </dl>
+      </CardContent>
+      <CardFooter>
+        <Button variant="outline" size="sm">
+          Examples
+        </Button>
+      </CardFooter>
     </Card>
   )
 }
@@ -418,10 +440,12 @@ export function OverviewTab({ cluster }: { cluster: Cluster }) {
       <div className="flex min-w-0 flex-col gap-4">
         <ClusterDetails cluster={cluster} />
         {cluster.version !== latestVersion && <UpdateCard />}
-        <GetStartedCard />
         <NodesTable cluster={cluster} />
       </div>
-      <AccessCard cluster={cluster} />
+      <div className="flex min-w-0 flex-col gap-4">
+        <AccessCard cluster={cluster} />
+        <UseTheApiCard cluster={cluster} />
+      </div>
     </div>
   )
 }

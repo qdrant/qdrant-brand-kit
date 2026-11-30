@@ -1,12 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { Calendar, Info, X } from "lucide-react"
+import { Ellipsis, Plus, X } from "lucide-react"
 
-import {
-  Alert,
-  AlertDescription,
-} from "@qdrant/design-system/components/ui/alert"
 import { Button } from "@qdrant/design-system/components/ui/button"
 import {
   Card,
@@ -25,37 +21,67 @@ import {
 } from "@qdrant/design-system/components/ui/field"
 import { Input } from "@qdrant/design-system/components/ui/input"
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@qdrant/design-system/components/ui/input-group"
-import {
   Select,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@qdrant/design-system/components/ui/select"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@qdrant/design-system/components/ui/table"
 
 import {
+  availableBackups,
   backupFrequencies,
+  backupName,
+  backupNameHelp,
   backupRetention,
+  backupSchedule,
   backupStartTime,
+  type Cluster,
   clusters,
 } from "../content/console"
+import { StatusBadge, Tag } from "../lib/parts"
 import { SelectContent } from "../lib/select"
+import { ProductDialog } from "./api-keys"
+import { ProviderMark } from "./clusters"
 
-// "Set up Backup Schedule" (the Resilience page's Figma, 20034:36655): a dialog, its info alert in blue (the
-// Figma's #0C2029 tint with #B8E7FB text and a #29B6F6 icon; light: 800 text on 50, the icon at 600). The
-// retention checks its range, as the field's helper text says.
+// Backups in the Console, as the live app shows them (2026-11-30). "Set up Backup Schedule": from the Backups
+// page it asks for the cluster; from a cluster's Backups tab it names where the backup is stored instead. The
+// retention checks its range, and the note under it counts the backups the schedule keeps. Backup Pricing is left
+// out, as the site names no prices. A cluster's Backups tab: Schedules, Available Backups and Restores.
 
-export function BackupScheduleCard({ onClose }: { onClose?: () => void }) {
-  const [cluster, setCluster] = React.useState<string | null>(null)
+// How many backups a frequency keeps over the retention, in days.
+const perDay: Record<string, number> = {
+  "30m": 48,
+  hourly: 24,
+  daily: 1,
+  weekly: 1 / 7,
+  monthly: 1 / 30,
+}
+
+export function BackupScheduleCard({
+  cluster,
+  onClose,
+}: {
+  // The cluster whose Backups tab opened the dialog; without one, the dialog asks for it.
+  cluster?: Cluster
+  onClose?: () => void
+}) {
+  const [picked, setPicked] = React.useState<string | null>(null)
+  const [frequency, setFrequency] = React.useState("daily")
   const [retention, setRetention] = React.useState(backupRetention)
   const days = Number(retention)
   const invalid =
     retention !== "" && (!Number.isInteger(days) || days < 1 || days > 365)
+  const kept = Math.max(1, Math.ceil(days * (perDay[frequency] ?? 1)))
   const clusterItems = [
-    { value: null, label: "Select cluster" },
+    { value: null, label: "Select a cluster" },
     ...clusters.map((c) => ({ value: c.name, label: c.name })),
   ]
   return (
@@ -64,7 +90,6 @@ export function BackupScheduleCard({ onClose }: { onClose?: () => void }) {
         <CardTitle>Set up Backup Schedule</CardTitle>
         <CardDescription>
           Setting a backup schedule will enable backups for your cluster.
-          Scheduled backups are retained for 1 year.
         </CardDescription>
         <CardAction>
           <Button
@@ -78,25 +103,31 @@ export function BackupScheduleCard({ onClose }: { onClose?: () => void }) {
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <Alert className="border-transparent bg-(--qd-color-blue-950) text-(--qd-color-blue-400) light:bg-(--qd-color-blue-50) light:text-(--qd-color-blue-600)">
-          <Info aria-hidden />
-          <AlertDescription className="text-(--qd-color-blue-200) light:text-(--qd-color-blue-800)">
-            Scheduling backups will cause additional charges to your account
-            that depend on the cloud provider and region.{" "}
-            <a className="underline underline-offset-4">Learn more</a>
-          </AlertDescription>
-        </Alert>
-        <div className="grid grid-cols-2 gap-x-2 gap-y-3 @max-[36rem]:grid-cols-1">
-          <Field>
-            <FieldLabel htmlFor="backup-name">Backup Name</FieldLabel>
-            <Input id="backup-name" placeholder="Name" />
-          </Field>
+        <Field>
+          <FieldLabel htmlFor="backup-name">Backup Name</FieldLabel>
+          <Input id="backup-name" defaultValue={backupName} />
+          <FieldDescription>{backupNameHelp}</FieldDescription>
+        </Field>
+        {cluster ? (
+          <p className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+            This backup is stored in
+            <ProviderMark provider={cluster.provider} className="size-4" />
+            <span>
+              <span className="text-foreground">{cluster.region}</span>, the
+              same region as{" "}
+              <span className="font-semibold text-foreground">
+                {cluster.name}
+              </span>
+              .
+            </span>
+          </p>
+        ) : (
           <Field>
             <FieldLabel>Cluster</FieldLabel>
             <Select
               items={clusterItems}
-              value={cluster}
-              onValueChange={(v) => setCluster(v as string | null)}
+              value={picked}
+              onValueChange={(v) => setPicked(v as string | null)}
             >
               <SelectTrigger className="w-full" aria-label="Cluster">
                 <SelectValue />
@@ -110,40 +141,32 @@ export function BackupScheduleCard({ onClose }: { onClose?: () => void }) {
               </SelectContent>
             </Select>
           </Field>
-          <Field>
-            <FieldLabel>Frequency</FieldLabel>
-            <Select
-              items={backupFrequencies}
-              defaultValue={backupFrequencies[0]!.value}
-            >
-              <SelectTrigger className="w-full" aria-label="Frequency">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {backupFrequencies.map((f) => (
-                  <SelectItem key={f.value} value={f.value}>
-                    {f.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+        )}
+        <Field>
+          <FieldLabel>Frequency</FieldLabel>
+          <Select
+            items={backupFrequencies}
+            value={frequency}
+            onValueChange={(v) => v && setFrequency(v as string)}
+          >
+            <SelectTrigger className="w-full" aria-label="Frequency">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {backupFrequencies.map((f) => (
+                <SelectItem key={f.value} value={f.value}>
+                  {f.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        <div className="grid grid-cols-2 gap-3 @max-[36rem]:grid-cols-1">
           <Field>
             <FieldLabel htmlFor="backup-start">Start Time</FieldLabel>
-            <InputGroup>
-              <InputGroupInput
-                id="backup-start"
-                defaultValue={backupStartTime}
-              />
-              <InputGroupAddon align="inline-end">
-                <Calendar aria-hidden />
-              </InputGroupAddon>
-            </InputGroup>
+            <Input id="backup-start" defaultValue={backupStartTime} />
           </Field>
-          <Field
-            className="col-span-2 @max-[36rem]:col-span-1"
-            data-invalid={invalid || undefined}
-          >
+          <Field data-invalid={invalid || undefined}>
             <FieldLabel htmlFor="backup-retention">
               Days of Retention
             </FieldLabel>
@@ -155,25 +178,194 @@ export function BackupScheduleCard({ onClose }: { onClose?: () => void }) {
               onChange={(e) => setRetention(e.target.value.replace(/\D/g, ""))}
             />
             {invalid ? (
-              <FieldError>
-                Retention period must be between 1 and 365 days.
-              </FieldError>
+              <FieldError>Must be a number between 1 and 365</FieldError>
             ) : (
               <FieldDescription>
-                Retention period must be between 1 and 365 days.
+                Must be a number between 1 and 365
               </FieldDescription>
             )}
           </Field>
         </div>
+        {!invalid && retention && (
+          <p className="text-sm text-muted-foreground">
+            With this schedule and retention period, {kept}{" "}
+            {kept === 1 ? "backup" : "backups"} will exist at the same time.
+          </p>
+        )}
       </CardContent>
       <CardFooter className="justify-end gap-2 border-t">
         <Button variant="outline" onClick={onClose}>
           Cancel
         </Button>
-        <Button disabled={!cluster || invalid || !retention} onClick={onClose}>
+        <Button
+          disabled={(!cluster && !picked) || invalid || !retention}
+          onClick={onClose}
+        >
           Set Backup Schedule
         </Button>
       </CardFooter>
     </Card>
+  )
+}
+
+function Section({
+  title,
+  action,
+  children,
+}: {
+  title: string
+  action?: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <Card className="gap-0 py-0">
+      <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
+        <p className="text-lg font-semibold">{title}</p>
+        {action}
+      </div>
+      {children}
+    </Card>
+  )
+}
+
+const Where = ({ cluster }: { cluster: Cluster }) => (
+  <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+    <ProviderMark provider={cluster.provider} className="size-4" />
+    {cluster.region}
+  </span>
+)
+
+// A cluster's Backups tab: its schedule, the backups it has made, and its restores.
+export function BackupsTab({ cluster }: { cluster: Cluster }) {
+  const [open, setOpen] = React.useState(false)
+  const short = cluster.id.split("-")[0]
+  return (
+    <div className="flex flex-col gap-4 pt-2">
+      <Section
+        title="Schedules"
+        action={
+          <Button size="sm" onClick={() => setOpen(true)}>
+            <Plus aria-hidden />
+            Create Schedule
+          </Button>
+        }
+      >
+        <Table>
+          <TableHeader>
+            <TableRow className="text-xs uppercase hover:bg-transparent">
+              <TableHead className="px-4">Backup</TableHead>
+              <TableHead>Schedule</TableHead>
+              <TableHead>Retention</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Last Backup</TableHead>
+              <TableHead>Next Backup</TableHead>
+              <TableHead className="pr-4">
+                <span className="sr-only">Actions</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell className="px-4">
+                <div className="flex flex-col gap-1">
+                  <span>-</span>
+                  <Where cluster={cluster} />
+                </div>
+              </TableCell>
+              <TableCell>{backupSchedule.schedule}</TableCell>
+              <TableCell>{backupSchedule.retention}</TableCell>
+              <TableCell>
+                <StatusBadge>{backupSchedule.status}</StatusBadge>
+              </TableCell>
+              <TableCell>{backupSchedule.last}</TableCell>
+              <TableCell>{backupSchedule.next}</TableCell>
+              <TableCell className="pr-4 text-right">
+                <Button variant="ghost" size="icon-xs" aria-label="Actions">
+                  <Ellipsis />
+                </Button>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </Section>
+
+      <Section
+        title="Available Backups"
+        action={
+          <Button size="sm">
+            <Plus aria-hidden />
+            Create Manual Backup
+          </Button>
+        }
+      >
+        <Table>
+          <TableHeader>
+            <TableRow className="text-xs uppercase hover:bg-transparent">
+              <TableHead className="px-4">Backup</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Created At</TableHead>
+              <TableHead>Type</TableHead>
+              <TableHead>Size</TableHead>
+              <TableHead className="pr-4">
+                <span className="sr-only">Actions</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {availableBackups.map((b, i) => (
+              <TableRow key={b.date}>
+                <TableCell className="px-4">
+                  <div className="flex max-w-72 flex-col gap-1">
+                    <span className="truncate">
+                      qdrant-{cluster.id}-{short}-snapshot-
+                      {1795996800 - i * 86400}
+                    </span>
+                    <Where cluster={cluster} />
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <StatusBadge>Succeeded</StatusBadge>
+                </TableCell>
+                <TableCell>
+                  <div className="flex flex-col">
+                    <span>{b.date}, 12:00 AM (UTC)</span>
+                    <span className="text-xs text-muted-foreground">
+                      Kept {backupSchedule.retention}
+                    </span>
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <Tag>Scheduled</Tag>
+                </TableCell>
+                <TableCell>{b.size}</TableCell>
+                <TableCell className="pr-4 text-right">
+                  <Button variant="ghost" size="icon-xs" aria-label="Actions">
+                    <Ellipsis />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Section>
+
+      <Section title="Restores">
+        <div className="flex flex-col items-center gap-1 px-4 py-10 text-center">
+          <p className="font-medium">No restores available</p>
+          <p className="text-sm text-muted-foreground">
+            Your cluster has not been restored from a backup yet.
+          </p>
+        </div>
+      </Section>
+
+      {open && (
+        <ProductDialog onClose={() => setOpen(false)} className="max-w-lg">
+          <BackupScheduleCard
+            cluster={cluster}
+            onClose={() => setOpen(false)}
+          />
+        </ProductDialog>
+      )}
+    </div>
   )
 }

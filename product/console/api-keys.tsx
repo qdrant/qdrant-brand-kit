@@ -2,11 +2,10 @@
 
 import * as React from "react"
 import {
-  ChevronDown,
-  ChevronRight,
   Copy,
   Download,
   Ellipsis,
+  Info,
   Plus,
   Shield,
   TriangleAlert,
@@ -66,28 +65,33 @@ import {
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import {
+  account,
   apiKeyCollections,
-  apiKeyDefaultExpiration,
   type Cluster,
+  endpointOf,
 } from "../content/console"
 import { InfoLabel, pressed, StatusBadge, Tag } from "../lib/parts"
 import { SelectContent } from "../lib/select"
 
-// A cluster's Database API keys (/documentation/cloud/authentication/ and its screenshots): the keys, Create, then
-// "Create API Key" (name, days until expiration, access control, allowed operations and the data preview) and
-// "API Key Created". The list's columns are the live Console's API Keys table (cloud.qdrant.io, a Serverless
-// Space's API Keys tab, 2026-11-30): Name with its ID, API Key (masked), Status, Valid Until ("-" without an
-// expiration), Access and Actions. The dialogs open inside the app, over the screen, so they stay in a browser
-// window.
+// A cluster's Database API keys, as the live Console shows them (2026-11-30): "Manage API Keys to Access Your
+// Database Cluster" over the keys (Name with its ID, API Key masked, Status, Valid Until, Access, Created By and
+// Actions), Create, then "Create API Key" (Name, Days until expiration, Access Control: Global Access with its
+// Allowed Operations, or Collection Access with its collections, each added in "Add Collection"). "API Key
+// Created" comes from the docs (/documentation/cloud/authentication/, api-key.png). The dialogs open inside the
+// app, over the screen, so they stay in a browser window.
+
+type Grant = { collection: string; write: boolean }
 
 type Key = {
   name: string
   id: string
   // The key's last characters; the rest is masked.
   tail: string
+  status: "ACTIVE" | "EXPIRED"
   validUntil: string
-  access: "Cluster-wide" | "Per collection"
-  operations: "Write" | "Read-only"
+  // Global Access: manage (read, write and manage) or read-only. Collection Access: its collections.
+  manage: boolean
+  grants?: Grant[]
 }
 
 const startKeys: Key[] = [
@@ -95,31 +99,43 @@ const startKeys: Key[] = [
     name: "production-app",
     id: "6a3f9c2e-1b4d-4e8a-9c7f-2d5b8e1a4c90",
     tail: "kQ7xP_rT",
-    validUntil: "31 Jan 2027",
-    access: "Cluster-wide",
-    operations: "Write",
+    status: "ACTIVE",
+    validUntil: "Jan 31, 2027, 12:00 AM (UTC)",
+    manage: true,
   },
   {
     name: "search-frontend",
     id: "d4e7b1a9-3c6f-4b2e-8a5d-9f1c3e7b5a28",
     tail: "Zm2vL_eN",
+    status: "ACTIVE",
     validUntil: "-",
-    access: "Per collection",
-    operations: "Read-only",
+    manage: false,
+  },
+  {
+    name: "star-charts-reader",
+    id: "8b2d6f0a-4c8e-4a1b-9e3d-5f7a9c1e3b64",
+    tail: "Rt8yU_kD",
+    status: "EXPIRED",
+    validUntil: "May 8, 2026, 6:13 AM (UTC)",
+    manage: false,
+    grants: [{ collection: "star_charts", write: false }],
   },
 ]
+
+// The Access column: MANAGE CLUSTER or READ CLUSTER for Global Access (live), and per collection READ and its name
+// (live); a read and write collection reads WRITE and its name.
+const accessTags = (key: Key) =>
+  key.grants
+    ? key.grants.map((g) => `${g.write ? "WRITE" : "READ"} ${g.collection}`)
+    : [key.manage ? "MANAGE CLUSTER" : "READ CLUSTER"]
 
 // Valid Until for a key made today (the example's today: 30 Nov 2026), in the table's format.
 const validFor = (days: string) =>
   days
-    ? new Date(Date.UTC(2026, 10, 30) + Number(days) * 864e5)
-        .toLocaleDateString("en-GB", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-          timeZone: "UTC",
-        })
-        .replace(/ Sept /, " Sep ")
+    ? new Date(Date.UTC(2026, 10, 30) + Number(days) * 864e5).toLocaleDateString(
+        "en-US",
+        { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }
+      ) + ", 12:00 AM (UTC)"
     : "-"
 
 // A dialog inside the product: the screen dims, the dialog sits over it. Esc closes it.
@@ -149,27 +165,31 @@ export function ProductDialog({
   )
 }
 
-function DataPreview() {
-  const [collection, setCollection] = React.useState(apiKeyCollections[0]!)
-  const [open, setOpen] = React.useState<number | null>(null)
+// "Add Collection": a collection and what the key may do in it.
+function AddCollectionCard({
+  onDiscard,
+  onAdd,
+}: {
+  onDiscard: () => void
+  onAdd: (grant: Grant) => void
+}) {
+  const [collection, setCollection] = React.useState<string | null>(null)
+  const [write, setWrite] = React.useState(true)
   const items = apiKeyCollections.map((c) => ({ value: c, label: c }))
   return (
-    <div className="flex min-w-0 flex-col gap-4">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <p className="text-lg font-semibold">Data Preview</p>
-          <p className="text-sm text-muted-foreground">
-            Preview your configured permissions with live cluster data.
-          </p>
-        </div>
-        <Field className="w-48 shrink-0">
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>Add Collection</CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <Field>
           <FieldLabel>Collection</FieldLabel>
           <Select
-            items={items}
+            items={[{ value: null, label: "Select a collection" }, ...items]}
             value={collection}
-            onValueChange={(v) => v && setCollection(v as string)}
+            onValueChange={(v) => setCollection(v as string | null)}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full" aria-label="Collection">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -181,37 +201,44 @@ function DataPreview() {
             </SelectContent>
           </Select>
         </Field>
-      </div>
-      <div className="flex max-h-80 flex-col gap-3 overflow-auto rounded-lg bg-muted/50 p-3 font-mono text-xs">
-        {[0, 1, 2, 3].map((id) => (
-          <div key={id} className="rounded-md border bg-card px-4 py-3">
-            {"{"}
-            <div className="pl-4">
-              <span className="font-semibold">id:</span> {id},
-              <br />
-              <button
-                type="button"
-                onClick={() => setOpen(open === id ? null : id)}
-                className="inline-flex items-center gap-1 font-semibold hover:underline"
-              >
-                {open === id ? (
-                  <ChevronDown aria-hidden className="size-3" />
-                ) : (
-                  <ChevronRight aria-hidden className="size-3" />
-                )}
-                payload:
-              </button>{" "}
-              {open === id ? (
-                <span className="text-muted-foreground">{`{ "collection": "${collection}" }`}</span>
-              ) : (
-                "{...}"
-              )}
-            </div>
-            {"},"}
-          </div>
-        ))}
-      </div>
-    </div>
+        <Field>
+          <Label className="text-muted-foreground">Allowed operations</Label>
+          <RadioGroup
+            value={write ? "write" : "read"}
+            onValueChange={(v) => setWrite(v === "write")}
+          >
+            <Field orientation="horizontal">
+              <RadioGroupItem id="grant-write" value="write" />
+              <FieldLabel htmlFor="grant-write" className="font-normal">
+                Read &amp; Write Operations
+              </FieldLabel>
+            </Field>
+            <Field orientation="horizontal">
+              <RadioGroupItem id="grant-read" value="read" />
+              <FieldLabel htmlFor="grant-read" className="font-normal">
+                Read-only Operations
+              </FieldLabel>
+            </Field>
+          </RadioGroup>
+        </Field>
+      </CardContent>
+      <CardFooter className="justify-end gap-2 border-t">
+        <Button
+          variant="ghost"
+          className="text-destructive"
+          onClick={onDiscard}
+        >
+          Discard
+        </Button>
+        <Button
+          variant="outline"
+          disabled={!collection}
+          onClick={() => collection && onAdd({ collection, write })}
+        >
+          Add
+        </Button>
+      </CardFooter>
+    </Card>
   )
 }
 
@@ -224,10 +251,13 @@ export function CreateApiKeyCard({
 }) {
   const [name, setName] = React.useState("api-key")
   const [days, setDays] = React.useState("")
-  const [access, setAccess] = React.useState<Key["access"]>("Cluster-wide")
-  const [operations, setOperations] = React.useState<Key["operations"]>("Write")
+  const [global, setGlobal] = React.useState(true)
+  const [manage, setManage] = React.useState(true)
+  const [grants, setGrants] = React.useState<Grant[]>([])
+  const [adding, setAdding] = React.useState(false)
+  const ready = name.trim() && (global || grants.length > 0)
   return (
-    <Card className="w-full max-w-4xl">
+    <Card className="relative w-full max-w-3xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-xl">
           <Shield aria-hidden className="size-5" />
@@ -244,10 +274,10 @@ export function CreateApiKeyCard({
           </Button>
         </CardAction>
       </CardHeader>
-      <CardContent className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-8 @max-[48rem]:grid-cols-1">
+      <CardContent className="grid min-h-56 grid-cols-2 gap-8 @max-[48rem]:grid-cols-1">
         <div className="flex flex-col gap-6">
           <Field>
-            <FieldLabel htmlFor="api-key-name">Name *</FieldLabel>
+            <FieldLabel htmlFor="api-key-name">Name</FieldLabel>
             <Input
               id="api-key-name"
               value={name}
@@ -261,7 +291,6 @@ export function CreateApiKeyCard({
             <Input
               id="api-key-days"
               inputMode="numeric"
-              placeholder={apiKeyDefaultExpiration}
               value={days}
               onChange={(e) => setDays(e.target.value.replace(/\D/g, ""))}
             />
@@ -269,50 +298,97 @@ export function CreateApiKeyCard({
               Keep empty to disable expiration
             </FieldDescription>
           </Field>
+        </div>
+        <div className="flex flex-col gap-6">
           <Field>
             <InfoLabel>Access Control</InfoLabel>
             <ToggleGroup
               variant="outline"
-              value={[access]}
-              onValueChange={(v) => v[0] && setAccess(v[0] as Key["access"])}
+              value={[global ? "global" : "collection"]}
+              onValueChange={(v) => v[0] && setGlobal(v[0] === "global")}
               className="grid w-full grid-cols-2"
             >
-              <ToggleGroupItem
-                value="Cluster-wide"
-                className={cn(pressed, "uppercase")}
-              >
-                Cluster-wide
+              <ToggleGroupItem value="global" className={pressed}>
+                Global Access
               </ToggleGroupItem>
-              <ToggleGroupItem
-                value="Per collection"
-                className={cn(pressed, "uppercase")}
-              >
-                Per collection
+              <ToggleGroupItem value="collection" className={pressed}>
+                Collection Access
               </ToggleGroupItem>
             </ToggleGroup>
           </Field>
-          <Field>
-            <Label className="text-muted-foreground">Allowed Operations</Label>
-            <RadioGroup
-              value={operations}
-              onValueChange={(v) => setOperations(v as Key["operations"])}
-            >
-              <Field orientation="horizontal">
-                <RadioGroupItem id="api-key-write" value="Write" />
-                <FieldLabel htmlFor="api-key-write" className="font-normal">
-                  Write Operations
-                </FieldLabel>
-              </Field>
-              <Field orientation="horizontal">
-                <RadioGroupItem id="api-key-read" value="Read-only" />
-                <FieldLabel htmlFor="api-key-read" className="font-normal">
-                  Read-only Operations
-                </FieldLabel>
-              </Field>
-            </RadioGroup>
-          </Field>
+          {global ? (
+            <Field>
+              <Label className="text-muted-foreground">
+                Allowed Operations
+              </Label>
+              <RadioGroup
+                value={manage ? "manage" : "read"}
+                onValueChange={(v) => setManage(v === "manage")}
+              >
+                <Field orientation="horizontal">
+                  <RadioGroupItem id="api-key-manage" value="manage" />
+                  <FieldLabel htmlFor="api-key-manage" className="font-normal">
+                    Read, Write &amp; Manage Operations
+                  </FieldLabel>
+                </Field>
+                <Field orientation="horizontal">
+                  <RadioGroupItem id="api-key-read" value="read" />
+                  <FieldLabel htmlFor="api-key-read" className="font-normal">
+                    Read-only Operations
+                  </FieldLabel>
+                </Field>
+              </RadioGroup>
+            </Field>
+          ) : (
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-semibold">Collections*</p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setAdding(true)}
+                >
+                  <Plus aria-hidden />
+                  Add collection
+                </Button>
+              </div>
+              {grants.length === 0 ? (
+                <Alert>
+                  <Info aria-hidden />
+                  <AlertDescription>
+                    At least one collection is required
+                  </AlertDescription>
+                </Alert>
+              ) : (
+                <ul className="flex flex-col gap-2">
+                  {grants.map((g) => (
+                    <li
+                      key={g.collection}
+                      className="flex items-center justify-between gap-3 rounded-md border px-3 py-2 text-sm"
+                    >
+                      <span className="font-medium">{g.collection}</span>
+                      <span className="flex items-center gap-2 text-muted-foreground">
+                        {g.write ? "Read & Write" : "Read-only"}
+                        <Button
+                          variant="ghost"
+                          size="icon-xs"
+                          aria-label={`Remove ${g.collection}`}
+                          onClick={() =>
+                            setGrants((all) =>
+                              all.filter((x) => x.collection !== g.collection)
+                            )
+                          }
+                        >
+                          <X />
+                        </Button>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
         </div>
-        <DataPreview />
       </CardContent>
       <CardFooter className="justify-end gap-2 border-t">
         <Button
@@ -323,22 +399,36 @@ export function CreateApiKeyCard({
           Discard
         </Button>
         <Button
-          variant="outline"
-          disabled={!name.trim()}
+          disabled={!ready}
           onClick={() =>
             onCreate?.({
               name: name.trim(),
               id: "0c8e2a6f-5d1b-4f3a-b7e9-4a2c6e8b1d53",
               tail: "Hw4sJ_uB",
+              status: "ACTIVE",
               validUntil: validFor(days),
-              access,
-              operations,
+              manage,
+              grants: global ? undefined : grants,
             })
           }
         >
           Create
         </Button>
       </CardFooter>
+      {adding && (
+        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[inherit] bg-background/70 p-4">
+          <AddCollectionCard
+            onDiscard={() => setAdding(false)}
+            onAdd={(grant) => {
+              setGrants((all) => [
+                ...all.filter((x) => x.collection !== grant.collection),
+                grant,
+              ])
+              setAdding(false)
+            }}
+          />
+        </div>
+      )}
     </Card>
   )
 }
@@ -350,14 +440,7 @@ export function ApiKeyCreatedCard({
   cluster: Cluster
   onDone?: () => void
 }) {
-  // The endpoint's form, as /documentation/cloud/authentication/ shows it: the cluster's ID, its region and provider.
-  const provider = {
-    aws: "aws",
-    "google-cloud": "gcp",
-    azure: "azure",
-    hybrid: "hybrid",
-  }[cluster.provider]
-  const endpoint = `https://${cluster.id}.${cluster.region}.${provider}.cloud.qdrant.io:6333`
+  const endpoint = endpointOf(cluster)
   return (
     <Card className="w-full max-w-xl">
       <CardHeader>
@@ -446,7 +529,9 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
   return (
     <div className="flex flex-col gap-4 pt-2">
       <div className="flex items-center justify-between gap-4">
-        <p className="text-lg font-semibold">API Keys</p>
+        <p className="text-lg font-semibold">
+          Manage API Keys to Access Your Database Cluster
+        </p>
         <Button onClick={() => setStep("create")}>
           Create
           <Plus aria-hidden />
@@ -461,6 +546,7 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
               <TableHead>Status</TableHead>
               <TableHead>Valid Until</TableHead>
               <TableHead>Access</TableHead>
+              <TableHead>Created By</TableHead>
               <TableHead className="pr-4 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -486,15 +572,26 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
                   ********{key.tail}
                 </TableCell>
                 <TableCell>
-                  <StatusBadge>ACTIVE</StatusBadge>
+                  <StatusBadge
+                    tone={key.status === "ACTIVE" ? "success" : "danger"}
+                  >
+                    {key.status}
+                  </StatusBadge>
                 </TableCell>
                 <TableCell className="text-muted-foreground">
                   {key.validUntil}
                 </TableCell>
                 <TableCell>
-                  <Tag tone="indigo">
-                    {key.operations === "Write" ? "WRITE" : "READ-ONLY"}
-                  </Tag>
+                  <div className="flex flex-wrap gap-1">
+                    {accessTags(key).map((tag) => (
+                      <Tag key={tag} tone="indigo">
+                        {tag}
+                      </Tag>
+                    ))}
+                  </div>
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  {account.email}
                 </TableCell>
                 <TableCell className="pr-4 text-right">
                   <Button
