@@ -14,7 +14,7 @@ import {
 } from "@qdrant/design-system/components/ui/dialog"
 import { ToggleGroup, ToggleGroupItem } from "@qdrant/design-system/components/ui/toggle-group"
 import { Plate } from "@qdrant/web/lib/plate"
-import { allPatterns, type PatternDefinition } from "@qdrant/web/patterns"
+import { allPatterns, getPattern, type PatternDefinition } from "@qdrant/web/patterns"
 
 import { StarButton, useFavorites } from "./favorites"
 import { FrameView, frameSrc, useFrameKey } from "./frame-view"
@@ -37,7 +37,8 @@ type Theme = "dark" | "light"
 
 // The pattern's color (2026-11-24): Secondary is the patterns as they are, in indigo; Primary turns them amaranth
 // (web.css, Pattern color). A choice to compare, not a decision.
-export type Tone = "secondary" | "primary"
+// Real (2026-11-29): the colors of a real photograph, only for the patterns that offer it (PatternDefinition.tones).
+export type Tone = "secondary" | "primary" | "real"
 // Each with a dot in its role's color: primary.primary (amaranth 600) and secondary.secondary (indigo 600).
 export const TONES: Option<Tone>[] = [
   { value: "primary", label: "Primary", swatch: "var(--qd-color-primary)" },
@@ -47,8 +48,12 @@ export const TONES: Option<Tone>[] = [
     swatch: "var(--qd-color-secondary)",
   },
 ]
-export const toneQuery = (tone: Tone): Record<string, string> =>
-  tone === "primary" ? { "pattern-tone": "primary" } : {}
+export const toneQuery = (tone: Tone): Record<string, string> => (tone === "secondary" ? {} : { "pattern-tone": tone })
+// The color choices for these patterns: Primary and Secondary, and Real when every one of them offers it.
+export const tonesFor = (ids: string[]): Option<Tone>[] => {
+  const real = ids.length > 0 && ids.every((id) => getPattern(id)?.tones?.includes("real"))
+  return real ? [...TONES, { value: "real", label: "Real" }] : TONES
+}
 
 type Option<T extends string> = { value: T; label: string; swatch?: string }
 
@@ -177,7 +182,7 @@ function PatternDetail({
                 { value: "light", label: "Light" },
               ]}
             />
-            <Choice label="Color" value={tone} onChange={onTone} options={TONES} />
+            <Choice label="Color" value={tone} onChange={onTone} options={tonesFor([p.id])} />
           </div>
         </DialogHeader>
         {p.kind === "surface" ? (
@@ -216,7 +221,7 @@ function PatternCard({ p, favorite, onFavorite }: { p: PatternDefinition; favori
           </div>
           <p className="text-sm text-muted-foreground">{p.description}</p>
         </div>
-        <Choice label={`${p.name} color`} value={tone} onChange={setTone} options={TONES} />
+        <Choice label={`${p.name} color`} value={tone} onChange={setTone} options={tonesFor([p.id])} />
       </div>
       <div className="grid gap-3 xl:grid-cols-2">
         {(["dark", "light"] as const).map((t) => (
@@ -260,7 +265,15 @@ export function PatternsView() {
   const favorites = useFavorites("qd-studio-favorite-patterns")
   const starred = all.filter((p) => favorites.has(p.id))
   // A group of patterns that opens and closes, like the kinds below.
-  const group = (key: string, title: string, hint: string, items: PatternDefinition[], empty?: React.ReactNode) => (
+  const group = (
+    key: string,
+    title: string,
+    hint: string,
+    items: PatternDefinition[],
+    empty?: React.ReactNode,
+    // A group inside this one, after its patterns (Surfaces, Graphics).
+    inner?: React.ReactNode
+  ) => (
     // Open by default; its heading collapses it (2026-11-24).
     <details key={key} open className="group/kind flex flex-col">
       <summary className="flex w-fit cursor-pointer list-none items-start gap-2 [&::-webkit-details-marker]:hidden">
@@ -283,9 +296,12 @@ export function PatternsView() {
             <PatternCard key={p.id} p={p} favorite={favorites.has(p.id)} onFavorite={() => favorites.toggle(p.id)} />
           ))}
         </div>
+        {inner}
       </div>
     </details>
   )
+  // Graphics (2026-11-29): surfaces that rebuild one of the website's diagrams, in their own group under Surfaces.
+  const graphics = all.filter((p) => p.kind === "surface" && p.category === "graphic" && !favorites.has(p.id))
 
   return (
     <div className="flex flex-col gap-10 p-8">
@@ -309,14 +325,17 @@ export function PatternsView() {
           kind,
           title,
           hint,
-          all.filter((p) => p.kind === kind && !favorites.has(p.id)),
+          all.filter((p) => p.kind === kind && p.category !== "graphic" && !favorites.has(p.id)),
           // Only when the kind has no patterns at all, not when they're all starred.
           !all.some((p) => p.kind === kind) && (
             <p className="text-sm text-muted-foreground">
               None yet. Add a <code className="font-mono">kind: &quot;{kind}&quot;</code> pattern in{" "}
               <code className="font-mono">web/patterns</code>.
             </p>
-          )
+          ),
+          kind === "surface" &&
+            graphics.length > 0 &&
+            group("graphics", "Graphics", "The website's diagrams rebuilt in three.js, in a card", graphics)
         )
       )}
     </div>

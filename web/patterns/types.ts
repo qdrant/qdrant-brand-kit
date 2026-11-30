@@ -35,6 +35,12 @@ export type PatternDefinition = {
   Layer: ComponentType
   // Approved when it's left out.
   status?: PatternStatus
+  // A surface that's a graphic: one of the website's diagrams rebuilt as a layer, shown apart, under Surfaces, in the
+  // Patterns tab's Graphics (marketing designer, 2026-11-29). Left out for every other pattern.
+  category?: "graphic"
+  // Colors it offers beyond the website's Primary and Secondary, as a third choice in the studio: Real, the colors of a
+  // real photograph instead of the brand's (marketing designer, 2026-11-29; the Hero space backgrounds).
+  tones?: readonly "real"[]
   notes?: PatternNote[]
 }
 
