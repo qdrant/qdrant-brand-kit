@@ -5,7 +5,6 @@ import * as React from "react"
 import { Lock } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
-import { ScaleContext } from "@qdrant/product/lib/scale"
 import { PortalHost } from "@qdrant/product/lib/select"
 
 // A product screen shown the way qdrant.tech shows its screenshots (design lead, 2026-11-27): the whole app in a
@@ -225,9 +224,7 @@ export function BrowserWindow({
             address={address}
             caption={caption}
           >
-            <ScaleContext.Provider value={scale}>
-              {children}
-            </ScaleContext.Provider>
+            {children}
           </Frame>
         </div>
       </PortalHost>

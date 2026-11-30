@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
-import { ScaleContext } from "@qdrant/product/lib/scale"
 import { PortalHost } from "@qdrant/product/lib/select"
 
 import { BrowserWindow } from "./browser-window"
@@ -37,7 +36,7 @@ function useFit(width: number, min: number) {
 }
 
 // The app drawn at `width` by `height` CSS px and scaled by `zoom` (a transform, so its menus line up), set into a frame `frameWidth` by `frameHeight`
-// (narrower on a phone). The logo in its side menu shows, kept at 24px on screen (ScaleContext).
+// (narrower on a phone).
 export function ProductInset({
   label,
   width,
@@ -83,7 +82,7 @@ export function ProductInset({
             transformOrigin: "top left",
           }}
         >
-          <ScaleContext.Provider value={zoom}>{children}</ScaleContext.Provider>
+          {children}
         </div>
       </div>
     </div>
@@ -147,11 +146,7 @@ export function ProductCard({
               transformOrigin: "top left",
             }}
           >
-            <div className="rounded-xl shadow-lg">
-              <ScaleContext.Provider value={scale}>
-                {children}
-              </ScaleContext.Provider>
-            </div>
+            <div className="rounded-xl shadow-lg">{children}</div>
           </div>
         </PortalHost>
       </div>
