@@ -3,6 +3,7 @@
 import type * as React from "react"
 import {
   BookOpen,
+  Box,
   CircleHelp,
   CloudSync,
   CreditCard,
@@ -47,6 +48,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 // icon isn't Lucide (Hybrid Cloud: CloudSync).
 export const icons: Record<string, LucideIcon> = {
   rocket: Rocket,
+  box: Box,
   server: Server,
   "cloud-sync": CloudSync,
   "database-backup": DatabaseBackup,
@@ -189,7 +191,10 @@ export function ProductTabs<T extends string>({
     >
       <TabsList
         variant="line"
-        className={cn("w-full justify-start border-b", className)}
+        className={cn(
+          "w-full min-w-0 justify-start overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none]",
+          className
+        )}
       >
         {tabs.map((tab) => {
           const live = !enabled || enabled.includes(tab.value)

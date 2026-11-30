@@ -1,7 +1,8 @@
-// The Qdrant Cloud Console's example content. Labels are the Console's own, as qdrant.tech's screenshots, the
-// Resilience page's Figma and the docs' Console screenshots (/documentation/cloud/) show them; the values (names,
-// IDs, sizes, dates, curves) are illustrative, one consistent set so every screen tells the same story. Never add a
-// menu item, tab, field or feature the Console doesn't have.
+// The Qdrant Cloud Console's example content. Labels are the Console's own, read in the live app (cloud.qdrant.io,
+// 2026-11-30) where it shows them, else as qdrant.tech's screenshots, the Resilience page's Figma and the docs'
+// Console screenshots (/documentation/cloud/) show them; the values (names, IDs, sizes, dates, curves) are
+// illustrative, one consistent set so every screen tells the same story. Never add a menu item, tab, field or feature
+// the Console doesn't have.
 
 export type Provider = "aws" | "google-cloud" | "azure" | "hybrid"
 export type Status = "Healthy" | "Unknown"
@@ -9,28 +10,23 @@ export type Status = "Healthy" | "Unknown"
 export const account = {
   name: "John Doe’s Account",
   user: "John Doe",
+  email: "john.doe@example.com",
   initials: "JD",
 }
 
-// The side menu, as the site's screenshots show it. `screen` is set where a screen is rebuilt; the other items are
-// there, as in the Console, and don't respond.
+// The side menu, as the live Console shows it (2026-11-30): one list under the account switcher, the user and Get
+// Support at the bottom. `screen` is set where a screen is rebuilt; the other items are there, as in the Console,
+// and don't respond.
 export const consoleNav = [
   { label: "Get Started", icon: "rocket" },
   { label: "Clusters", icon: "server", screen: "clusters" },
+  {
+    label: "Serverless Spaces",
+    icon: "database-zap",
+    screen: "serverless-spaces",
+  },
   { label: "Hybrid Cloud", icon: "cloud-sync", screen: "hybrid" },
   { label: "Backups", icon: "database-backup" },
-  { label: "API Keys", icon: "key-round" },
-] as const
-
-// Serverless Spaces is in the product's Figma (juan-serverless-2), not in the Console yet (qdrant.tech/serverless:
-// "Coming Soon"). It shows only in the serverless preview of the Console.
-export const serverlessNavItem = {
-  label: "Serverless Spaces",
-  icon: "database-zap",
-  screen: "serverless-space",
-} as const
-
-export const accountNav = [
   { label: "Access Management", icon: "users" },
   { label: "Billing", icon: "credit-card" },
   { label: "Settings", icon: "settings" },
@@ -212,7 +208,7 @@ export const providerNames: Record<Provider, string> = {
 }
 
 // A cluster's overview (the Resilience Figma and the docs' cluster-detail.png).
-export const latestVersion = "v1.20.0"
+export const latestVersion = "v1.20.2"
 export const migrationSources = [
   "Other Qdrant instances",
   "Pinecone",
@@ -356,18 +352,47 @@ export const cpuSeries: Series[] = [
   },
 ]
 
-// "Create a Cluster" (the site's qdrant-cloud.png, the Resilience Figma and the docs' create-cluster.png). Regions
-// are each provider's, with the region code the summary shows.
-export const clusterVersions = [
-  { value: "v1.20.0", label: "v1.20.0 (default)" },
-  { value: "v1.19.2", label: "v1.19.2" },
+// Creating a cluster or a space, as the live Console shows it (cloud.qdrant.io, 2026-11-30): the three deployment
+// types, each provider's regions (with the region code the summary shows), and Cluster Settings. RAM, disk and the
+// vCPU options follow the live form's steps; prices are left out, as the site names none.
+export type Plan = "free" | "dedicated" | "serverless"
+export const plans: {
+  value: Plan
+  title: string
+  description: string
+  icon: string
+}[] = [
+  {
+    value: "free",
+    title: "Free Cluster",
+    description: "Best for learning, prototyping, and small projects.",
+    icon: "box",
+  },
+  {
+    value: "dedicated",
+    title: "Dedicated Cluster",
+    description:
+      "For production workloads with predictable capacity with low latency and high search or write throughput.",
+    icon: "rocket",
+  },
+  {
+    value: "serverless",
+    title: "Serverless Space",
+    description:
+      "For production workloads with variable or bursty traffic, and for multi-tenant applications.",
+    icon: "database-zap",
+  },
 ]
-export const dedicatedFeatures = [
-  "High Availability with Unlimited Lifetime",
-  "Standard Support & 99.5% Uptime SLA",
-  "Horizontal & Vertical Scaling",
-  "Backup and Disaster Recovery",
-  "Inference in Cloud",
+export const createTitles: Record<Plan, string> = {
+  free: "Create Free Cluster",
+  dedicated: "Create Dedicated Cluster",
+  serverless: "Create Serverless Space",
+}
+
+export const clusterVersions = [
+  { value: "v1.20.2", label: "v1.20.2 (default)" },
+  { value: "v1.20.0", label: "v1.20.0" },
+  { value: "v1.19.2", label: "v1.19.2" },
 ]
 
 export type Region = { label: string; code: string }
@@ -382,6 +407,8 @@ export const regions: Record<
         { label: "🇺🇸 N. Virginia", code: "us-east-1" },
         { label: "🇺🇸 N. California", code: "us-west-1" },
         { label: "🇺🇸 Oregon", code: "us-west-2" },
+        { label: "🇺🇸 Ohio", code: "us-east-2" },
+        { label: "🇨🇦 Canada", code: "ca-central-1" },
       ],
     },
     {
@@ -393,28 +420,33 @@ export const regions: Record<
       ],
     },
     {
-      name: "Asia",
+      name: "Asia Pacific",
       options: [
         { label: "🇯🇵 Tokyo", code: "ap-northeast-1" },
         { label: "🇸🇬 Singapore", code: "ap-southeast-1" },
+        { label: "🇦🇺 Sydney", code: "ap-southeast-2" },
         { label: "🇮🇳 Mumbai", code: "ap-south-1" },
+        { label: "🇰🇷 Seoul", code: "ap-northeast-2" },
       ],
     },
     {
-      name: "Australia",
-      options: [{ label: "🇦🇺 Sydney", code: "ap-southeast-2" }],
+      name: "South America",
+      options: [{ label: "🇧🇷 São Paulo", code: "sa-east-1" }],
     },
   ],
   "google-cloud": [
-    {
-      name: "North America",
-      options: [{ label: "🇺🇸 N. Virginia", code: "us-east4" }],
-    },
     {
       name: "Europe",
       options: [
         { label: "🇩🇪 Frankfurt", code: "europe-west3" },
         { label: "🇨🇭 Zurich", code: "europe-west6" },
+      ],
+    },
+    {
+      name: "North America",
+      options: [
+        { label: "🇺🇸 N. Virginia", code: "us-east4" },
+        { label: "🇺🇸 Iowa", code: "us-central1" },
       ],
     },
     {
@@ -425,22 +457,76 @@ export const regions: Record<
   azure: [
     {
       name: "North America",
-      options: [{ label: "🇺🇸 Virginia", code: "eastus" }],
+      options: [
+        { label: "🇺🇸 Virginia", code: "eastus" },
+        { label: "🇺🇸 Washington", code: "westus2" },
+      ],
     },
     {
       name: "Europe",
-      options: [{ label: "🇩🇪 Frankfurt", code: "germanywestcentral" }],
+      options: [
+        { label: "🇩🇪 Frankfurt", code: "germanywestcentral" },
+        { label: "🇬🇧 London", code: "uksouth" },
+      ],
+    },
+    {
+      name: "Asia Pacific",
+      options: [
+        { label: "🇸🇬 Singapore", code: "southeastasia" },
+        { label: "🇯🇵 Tokyo", code: "japaneast" },
+      ],
     },
   ],
 }
 
-// Cluster Settings: RAM per node in GiB, vCPUs per node, and the disk tiers of
-// /documentation/cloud/create-cluster/ (Cost-Optimized is the default).
+// A Free Cluster's fixed size, as its summary shows it.
+export const freeCluster = { ram: 1, vcpu: 0.5, disk: 4 }
+
+// Cluster Settings. RAM per node in GiB, by provider; the base vCPU for each RAM step (the live form: 0.5 vCPU at
+// 2 GiB, 1 at 4, 2 at 16), and "More vCPU" doubles it from 4 GiB; the GPU option (NVIDIA T4) only on AWS, from 16
+// GiB. Disk per node starts at four times the RAM and ends at 64 TiB. Disk Speed only on AWS.
 export const nodeCounts = ["1", "2", "3", "4", "5", "6"]
-export const ramSteps = [2, 4, 8, 16, 32, 64, 128]
-export const vcpuOptions = [2, 4]
-export const diskTiers = ["Cost-Optimized", "Balanced", "Performance"] as const
-export const diskMax = 16 // TB, the slider's end, as in the screenshot
+export const ramSteps: Record<Provider, number[]> = {
+  aws: [2, 4, 8, 16, 32, 64, 128, 256],
+  "google-cloud": [2, 4, 8, 16, 32, 64, 128],
+  azure: [4, 8, 16, 32, 64, 128],
+  hybrid: [2, 8, 32, 128, 256, 974, 3891],
+}
+export const baseVcpu = (ram: number) =>
+  ram <= 2 ? 0.5 : ram <= 4 ? 1 : ram <= 16 ? 2 : ram / 8
+export const vcpuOptions = {
+  base: "Base write performance",
+  more: "Improved write performance",
+  gpu: "GPU-accelerated indexing with NVIDIA T4",
+  moreFrom: 4,
+  gpuFrom: 16,
+}
+export const diskMaxGib = 64 * 1024
+export const diskTiers = [
+  {
+    value: "Cost-Optimized",
+    description: "For test and small production clusters",
+    speed: "3.000 IOPS, 125 MiB/s",
+  },
+  {
+    value: "Balanced",
+    description: "For medium sized clusters",
+    speed: "10.000 IOPS, 600 MiB/s",
+  },
+  {
+    value: "Performance",
+    description: "For large clusters with a high write load",
+    speed: "16.000 IOPS, 1.000 MiB/s",
+  },
+] as const
+export type DiskTier = (typeof diskTiers)[number]["value"]
+
+// A Serverless Space's regions (the live form lists Frankfurt).
+export const serverlessRegions: Region[] = [
+  { label: "🇩🇪 Frankfurt", code: "eu-central" },
+]
+export const serverlessNote =
+  "Creating a Serverless Space is free. You will be charged per usage once you create collections."
 
 // A Hybrid Cloud environment (the site's hybrid-cloud-hero.png).
 export const hybridEnvironment = {

@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Copy,
   Download,
+  Ellipsis,
   Plus,
   Shield,
   TriangleAlert,
@@ -69,17 +70,22 @@ import {
   apiKeyDefaultExpiration,
   type Cluster,
 } from "../content/console"
-import { InfoLabel, pressed } from "../lib/parts"
+import { InfoLabel, pressed, StatusBadge, Tag } from "../lib/parts"
 import { SelectContent } from "../lib/select"
 
 // A cluster's Database API keys (/documentation/cloud/authentication/ and its screenshots): the keys, Create, then
 // "Create API Key" (name, days until expiration, access control, allowed operations and the data preview) and
-// "API Key Created". The list's columns are the fields a key is created with. The dialogs open inside the app, over
-// the screen, so they stay in a browser window.
+// "API Key Created". The list's columns are the live Console's API Keys table (cloud.qdrant.io, a Serverless
+// Space's API Keys tab, 2026-11-30): Name with its ID, API Key (masked), Status, Valid Until ("-" without an
+// expiration), Access and Actions. The dialogs open inside the app, over the screen, so they stay in a browser
+// window.
 
 type Key = {
   name: string
-  expires: string
+  id: string
+  // The key's last characters; the rest is masked.
+  tail: string
+  validUntil: string
   access: "Cluster-wide" | "Per collection"
   operations: "Write" | "Read-only"
 }
@@ -87,17 +93,34 @@ type Key = {
 const startKeys: Key[] = [
   {
     name: "production-app",
-    expires: "In 62 days",
+    id: "6a3f9c2e-1b4d-4e8a-9c7f-2d5b8e1a4c90",
+    tail: "kQ7xP_rT",
+    validUntil: "31 Jan 2027",
     access: "Cluster-wide",
     operations: "Write",
   },
   {
     name: "search-frontend",
-    expires: "Never",
+    id: "d4e7b1a9-3c6f-4b2e-8a5d-9f1c3e7b5a28",
+    tail: "Zm2vL_eN",
+    validUntil: "-",
     access: "Per collection",
     operations: "Read-only",
   },
 ]
+
+// Valid Until for a key made today (the example's today: 30 Nov 2026), in the table's format.
+const validFor = (days: string) =>
+  days
+    ? new Date(Date.UTC(2026, 10, 30) + Number(days) * 864e5)
+        .toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        })
+        .replace(/ Sept /, " Sep ")
+    : "-"
 
 // A dialog inside the product: the screen dims, the dialog sits over it. Esc closes it.
 export function ProductDialog({
@@ -305,7 +328,9 @@ export function CreateApiKeyCard({
           onClick={() =>
             onCreate?.({
               name: name.trim(),
-              expires: days ? `In ${days} days` : "Never",
+              id: "0c8e2a6f-5d1b-4f3a-b7e9-4a2c6e8b1d53",
+              tail: "Hw4sJ_uB",
+              validUntil: validFor(days),
               access,
               operations,
             })
@@ -432,9 +457,11 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
           <TableHeader>
             <TableRow className="hover:bg-transparent">
               <TableHead className="px-4">Name</TableHead>
-              <TableHead>Expiration</TableHead>
-              <TableHead>Access Control</TableHead>
-              <TableHead>Allowed Operations</TableHead>
+              <TableHead>API Key</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Valid Until</TableHead>
+              <TableHead>Access</TableHead>
+              <TableHead className="pr-4 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -447,12 +474,38 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
                 }
                 className="cursor-pointer"
               >
-                <TableCell className="px-4 font-medium">{key.name}</TableCell>
-                <TableCell className="text-muted-foreground">
-                  {key.expires}
+                <TableCell className="px-4">
+                  <div className="flex flex-col">
+                    <span className="font-medium">{key.name}</span>
+                    <span className="text-xs text-muted-foreground">
+                      ID: {key.id}
+                    </span>
+                  </div>
                 </TableCell>
-                <TableCell>{key.access}</TableCell>
-                <TableCell>{key.operations}</TableCell>
+                <TableCell className="font-mono text-xs">
+                  ********{key.tail}
+                </TableCell>
+                <TableCell>
+                  <StatusBadge>ACTIVE</StatusBadge>
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  {key.validUntil}
+                </TableCell>
+                <TableCell>
+                  <Tag tone="indigo">
+                    {key.operations === "Write" ? "WRITE" : "READ-ONLY"}
+                  </Tag>
+                </TableCell>
+                <TableCell className="pr-4 text-right">
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label={`Actions for ${key.name}`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <Ellipsis />
+                  </Button>
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

@@ -1,42 +1,76 @@
-// A serverless space's example content, from the product's Figma (juan-serverless-2, "Space-Details-B", node
-// 18501:11790): its copy word for word. Serverless is coming soon on qdrant.tech, so this screen previews the
-// product's design; the chart lines follow the shapes drawn in the Figma: they're placeholders, not data.
+// Serverless Spaces' example content. Labels from the live Console (cloud.qdrant.io, 2026-11-30): the list, a
+// space's tabs and its Overview; the values (names, counts, rates, curves) are illustrative. The sparklines' shapes
+// come from the product's Figma (juan-serverless-2, "Space-Details-B"): placeholders, not data.
 
-export const serverlessTabs = [
-  "Overview",
-  "API Keys",
-  "Console",
-  "Collections",
-  "Datasets",
-  "Metrics",
-  "Logs",
-  "Backups",
-  "Inference",
-  "Configuration",
+export type SpaceStatus = "READY"
+
+export type Space = {
+  name: string
+  id: string
+  status: SpaceStatus
+  region: string
+  endpoint: string
+}
+
+export const spaces: Space[] = [
+  {
+    name: "extra-brown-leech",
+    id: "4f8a2c61-7d3e-4b9a-a1c5-2e6f8b0d4a37",
+    status: "READY",
+    region: "🇩🇪 Frankfurt",
+    endpoint: "https://serverless.eu-central.cloud.qdrant.io",
+  },
+  {
+    name: "quiet-silver-heron",
+    id: "9b1d3f5a-2c4e-4a6b-8d0f-1e3a5c7b9d42",
+    status: "READY",
+    region: "🇩🇪 Frankfurt",
+    endpoint: "https://serverless.eu-central.cloud.qdrant.io",
+  },
 ]
+export const spaceByName = (name: string) =>
+  spaces.find((s) => s.name === name) ?? spaces[0]!
 
-export const serverlessLabels = [
-  "cost_allocation: search",
-  "env: staging",
-  "cost_center: search",
-]
+// The list's filters (the live Console: search by name, Labels and Status).
+export const spaceFilters = ["Labels", "Status"] as const
 
-export const serverlessStats: {
+// A space's tabs. Rebuilt: Overview.
+export const spaceTabs = [
+  { value: "overview", label: "Overview" },
+  { value: "collections", label: "Collections" },
+  { value: "datasets", label: "Datasets" },
+  { value: "console", label: "Console" },
+  { value: "api-keys", label: "API Keys" },
+  { value: "metrics", label: "Metrics" },
+  { value: "backups", label: "Backups" },
+  { value: "alerts", label: "Alerts" },
+  { value: "configuration", label: "Configuration" },
+] as const
+
+export const spaceStats: {
   label: string
   value: string
+  average?: string
   color: string
   curve: "monotone" | "linear"
   points: number[]
 }[] = [
   {
-    label: "Vectors",
+    label: "Collections",
+    value: "3",
+    color: "var(--chart-5)",
+    curve: "linear",
+    points: [2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+  },
+  {
+    label: "Points",
     value: "4.2M",
     color: "var(--chart-3)",
     curve: "monotone",
     points: [8, 10, 18, 20, 21, 21, 22, 24, 23, 22, 21, 22, 23, 24, 26, 30],
   },
   {
-    label: "Storage used",
+    label: "Storage Used",
     value: "8.4 GiB",
     color: "var(--chart-1)",
     curve: "monotone",
@@ -45,8 +79,16 @@ export const serverlessStats: {
     ],
   },
   {
-    label: "Search Requests · 30d",
-    value: "1.2M",
+    label: "Indexed Storage",
+    value: "6.1 GiB",
+    color: "var(--chart-1)",
+    curve: "monotone",
+    points: [8, 9, 10, 10, 11, 11, 11, 12, 12, 13, 14, 15, 16, 16, 17, 17],
+  },
+  {
+    label: "Search Requests",
+    value: "14 req/s",
+    average: "24h avg: 11 req/s",
     color: "var(--chart-2)",
     curve: "linear",
     points: [
@@ -55,8 +97,9 @@ export const serverlessStats: {
     ],
   },
   {
-    label: "Write Requests · 30d",
-    value: "340K",
+    label: "Write Requests",
+    value: "3 req/s",
+    average: "24h avg: 4 req/s",
     color: "var(--chart-4)",
     curve: "linear",
     points: [30, 30, 24, 20, 20, 20, 20, 20, 20, 20, 19, 18, 17, 16, 14],
@@ -65,7 +108,8 @@ export const serverlessStats: {
 
 export type Tone = "success" | "warning" | "neutral"
 
-export const serverlessCollections: {
+// Top Collections. The live Console shows none for an empty space; the columns are the Cluster UI's collection list.
+export const spaceCollections: {
   name: string
   status: string
   tone: Tone
@@ -86,12 +130,10 @@ export const serverlessCollections: {
   },
 ]
 
-export const serverlessGettingStarted = [
-  {
-    title: "Open the Console",
-    description: "Run requests directly.",
-    icon: "code-xml",
-  },
+export const useTheApi =
+  "Use the Qdrant API to add, query, and manage vector data effortlessly."
+
+export const spaceGettingStarted = [
   {
     title: "View Quickstart Guide",
     description: "Start working with your data.",
@@ -103,10 +145,3 @@ export const serverlessGettingStarted = [
     icon: "book-text",
   },
 ] as const
-
-export const serverlessSpace = {
-  name: "extra-brown-leech",
-  endpoint: "https://serverless.eu-central.cloud.qdrant.io",
-  connectEndpoint: "https://417e7581-4aad-4627-8bf5-66c4fda3b364.eu-...",
-  region: "🇩🇪 Frankfurt",
-}

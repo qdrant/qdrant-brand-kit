@@ -24,7 +24,6 @@ export type ScreenEntry = {
   description: string
   source: string
   start: ProductRoute
-  serverless?: boolean
 }
 
 export type PartEntry = {
@@ -81,7 +80,8 @@ export const screens: ScreenEntry[] = [
     name: "Cluster API keys",
     description:
       "The cluster's Database API keys; Create opens Create API Key, then API Key Created.",
-    source: "docs authentication: create-api-key.png, api-key.png",
+    source:
+      "docs authentication: create-api-key.png, api-key.png; the table from the live Console, 2026-11-30",
     start: {
       screen: "cluster",
       cluster: "ultimate-cluster-name",
@@ -93,9 +93,8 @@ export const screens: ScreenEntry[] = [
     app: "Qdrant Cloud Console",
     name: "Create a Cluster",
     description:
-      "Plan, details, provider and region, cluster settings, and the summary that follows them.",
-    source:
-      "qdrant.tech qdrant-cloud.png, Resilience Figma 20868:124485, docs create-cluster.png",
+      "Free Cluster, Dedicated Cluster or Serverless Space; details, provider and region, cluster settings, and the summary that follows them.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30",
     start: { screen: "create-cluster" },
   },
   {
@@ -108,14 +107,23 @@ export const screens: ScreenEntry[] = [
     start: { screen: "hybrid" },
   },
   {
+    id: "serverless-spaces",
+    app: "Qdrant Cloud Console",
+    name: "Serverless Spaces",
+    description:
+      "Every space with its status and region; search, filters, grid or list. A card opens the space.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30",
+    start: { screen: "serverless-spaces" },
+  },
+  {
     id: "serverless-space",
     app: "Qdrant Cloud Console",
-    name: "Serverless space (preview)",
+    name: "Serverless space overview",
     description:
-      "A serverless space's overview, from the product's Figma. Serverless is coming soon on qdrant.tech.",
-    source: "Product Figma juan-serverless-2, Space-Details-B 18501:11790",
+      "A space's stats, Details, Top Collections, Use the API and Getting Started.",
+    source:
+      "Live Console (cloud.qdrant.io), 2026-11-30; sparklines from the product Figma juan-serverless-2",
     start: { screen: "serverless-space" },
-    serverless: true,
   },
   {
     id: "web-ui-collections",

@@ -132,7 +132,6 @@ function ScreensView({ themes, width }: { themes: Themes; width: Width }) {
             Labels from {entry.source} · {"<ProductApp start={"}
             {JSON.stringify(entry.start)}
             {"}"}
-            {entry.serverless ? " serverless" : ""}
             {" />"}
           </p>
         </div>
@@ -153,7 +152,6 @@ function ScreensView({ themes, width }: { themes: Themes; width: Width }) {
               <ProductApp
                 key={`${entry.id}-${theme}`}
                 start={entry.start}
-                serverless={entry.serverless}
                 scroll
               />
             </div>

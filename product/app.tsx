@@ -22,31 +22,22 @@ export type { ProductRoute } from "./lib/route"
 // on a web page, the studio's App tab) sets its size; `scroll` lets the screen scroll inside it (the studio), and a
 // page leaves it off so the page's own scroll is never caught.
 
-function Product({
-  scroll,
-  serverless,
-}: {
-  scroll?: boolean
-  serverless?: boolean
-}) {
+function Product({ scroll }: { scroll?: boolean }) {
   const { route } = useProduct()
   return isWebUi(route) ? (
     <WebUiApp scroll={scroll} />
   ) : (
-    <ConsoleApp scroll={scroll} serverless={serverless} />
+    <ConsoleApp scroll={scroll} />
   )
 }
 
 export function ProductApp({
   start,
   scroll,
-  serverless,
   className,
 }: {
   start: ProductRoute
   scroll?: boolean
-  // The Console's serverless preview, with Serverless Spaces in the side menu (the product's Figma).
-  serverless?: boolean
   className?: string
 }) {
   const host = React.useContext(PortalContext)
@@ -62,7 +53,7 @@ export function ProductApp({
         )}
       >
         <PortalContext.Provider value={host ?? root}>
-          <Product scroll={scroll} serverless={serverless} />
+          <Product scroll={scroll} />
         </PortalContext.Provider>
       </div>
     </ProductRouter>

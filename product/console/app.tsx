@@ -10,7 +10,7 @@ import { ClustersScreen } from "./clusters"
 import { CreateClusterScreen } from "./create-cluster"
 import { HybridEnvironmentScreen } from "./hybrid"
 import { ConsoleShell } from "./shell"
-import { ServerlessSpace } from "./serverless-space"
+import { SpaceScreen, SpacesScreen } from "./serverless"
 
 // The Qdrant Cloud Console: the shell around whichever screen the route names. `scroll` lets the screen scroll
 // inside the app (the studio); without it the app is cut at its frame's bottom, as a placement on a page shows it,
@@ -26,8 +26,10 @@ function Screen({ route }: { route: ProductRoute }) {
       return <CreateClusterScreen />
     case "hybrid":
       return <HybridEnvironmentScreen />
+    case "serverless-spaces":
+      return <SpacesScreen />
     case "serverless-space":
-      return <ServerlessSpace />
+      return <SpaceScreen space={route.space} />
     default:
       return null
   }
@@ -35,13 +37,7 @@ function Screen({ route }: { route: ProductRoute }) {
 
 const keyOf = (route: ProductRoute) => JSON.stringify(route)
 
-export function ConsoleApp({
-  scroll,
-  serverless,
-}: {
-  scroll?: boolean
-  serverless?: boolean
-}) {
+export function ConsoleApp({ scroll }: { scroll?: boolean }) {
   const { route } = useProduct()
   const box = React.useRef<HTMLDivElement>(null)
   // A new screen opens at its top, or at the part its route asks for.
@@ -53,10 +49,7 @@ export function ConsoleApp({
     else root.scrollTop = 0
   }, [route])
   return (
-    <ConsoleShell
-      menu={route.screen !== "create-cluster"}
-      serverless={serverless}
-    >
+    <ConsoleShell menu={route.screen !== "create-cluster"}>
       <div
         ref={box}
         className={cn(

@@ -1,83 +1,66 @@
 "use client"
 
 import type * as React from "react"
-import { ChevronDown, ChevronsUpDown, Users } from "lucide-react"
+import { ChevronsUpDown, CircleHelp, Menu } from "lucide-react"
 
 import { Button } from "@qdrant/design-system/components/ui/button"
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-  SidebarSeparator,
 } from "@qdrant/design-system/components/ui/sidebar"
-import { cn } from "@qdrant/design-system/lib/utils"
 
-import {
-  account,
-  accountNav,
-  consoleNav,
-  serverlessNavItem,
-} from "../content/console"
+import { account, consoleNav } from "../content/console"
 import { Logo } from "../lib/logo"
 import { icons, navButton } from "../lib/parts"
 import { type ProductRoute, useProduct } from "../lib/route"
 
-// The Qdrant Cloud Console around its screens, as qdrant.tech's screenshots show it: the side menu (the logo, the
-// Console's pages, then the account's), and the account bar across the top. The menu moves between the rebuilt
-// screens; its other items are there, as in the Console, and stay still. Under 576px wide (a phone) the menu drops
-// out, so the screen keeps its text size.
+// The Qdrant Cloud Console around its screens, as the live app shows it (cloud.qdrant.io, 2026-11-30): a side menu
+// with the logo, the account switcher, the Console's pages in one list, and the user and Get Support at the bottom;
+// no bar across the top. The menu moves between the rebuilt screens; its other items are there, as in the Console,
+// and stay still. Under 576px wide (a phone) the menu drops out for a bar with the logo, so the screen keeps its
+// text size. The create flow has no menu: a bar with the logo and Cancel, as in the live app.
 
 const activeFor = (route: ProductRoute) =>
   route.screen === "hybrid"
     ? "Hybrid Cloud"
-    : route.screen === "serverless-space"
+    : route.screen === "serverless-spaces" ||
+        route.screen === "serverless-space"
       ? "Serverless Spaces"
       : "Clusters"
 
-// The account switcher and the user.
-export function AccountBar({ className }: { className?: string }) {
+// The bar a screen has without the side menu: the logo, and Cancel in the create flow.
+function TopBar({ onCancel }: { onCancel?: () => void }) {
   return (
-    <header
-      className={cn(
-        "flex h-14 shrink-0 items-center justify-between gap-3 border-b px-5",
-        className
+    <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b px-5">
+      <Logo className="h-6" />
+      {onCancel ? (
+        <Button variant="ghost" size="sm" onClick={onCancel}>
+          Cancel
+        </Button>
+      ) : (
+        <Menu aria-hidden className="size-5 text-muted-foreground" />
       )}
-    >
-      <Button variant="outline" size="sm">
-        <Users aria-hidden />
-        {account.name}
-        <ChevronsUpDown aria-hidden />
-      </Button>
-      <span className="flex items-center gap-1 text-sm text-foreground @max-[36rem]:hidden">
-        {account.user}
-        <ChevronDown aria-hidden className="size-3.5 text-muted-foreground" />
-      </span>
     </header>
   )
 }
 
 export function ConsoleShell({
   menu = true,
-  serverless = false,
   children,
 }: {
-  // The create-cluster flow has no side menu, as in the site's screenshot.
+  // The create flow has no side menu, as in the live app.
   menu?: boolean
-  // The serverless preview adds Serverless Spaces after Clusters, as in the product's Figma.
-  serverless?: boolean
   children: React.ReactNode
 }) {
   const { route, go } = useProduct()
   const active = activeFor(route)
-  const items = serverless
-    ? [consoleNav[0], consoleNav[1], serverlessNavItem, ...consoleNav.slice(2)]
-    : consoleNav
 
   return (
     <SidebarProvider
@@ -86,13 +69,21 @@ export function ConsoleShell({
     >
       {menu && (
         <Sidebar collapsible="none" className="border-r @max-[36rem]:hidden">
-          <SidebarHeader className="h-14 justify-center border-b px-4">
-            <Logo className="h-6" />
+          <SidebarHeader className="gap-4 px-3 pt-4">
+            <Logo className="h-6 px-1" />
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full justify-between font-normal"
+            >
+              <span className="truncate">{account.name}</span>
+              <ChevronsUpDown aria-hidden />
+            </Button>
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
               <SidebarMenu>
-                {items.map((item) => {
+                {consoleNav.map((item) => {
                   const Icon = icons[item.icon]!
                   const screen = "screen" in item ? item.screen : undefined
                   return (
@@ -111,30 +102,39 @@ export function ConsoleShell({
                 })}
               </SidebarMenu>
             </SidebarGroup>
-            <SidebarSeparator />
-            <SidebarGroup>
-              <SidebarGroupLabel className="uppercase">
-                account
-              </SidebarGroupLabel>
-              <SidebarMenu>
-                {accountNav.map((item) => {
-                  const Icon = icons[item.icon]!
-                  return (
-                    <SidebarMenuItem key={item.label}>
-                      <SidebarMenuButton aria-disabled className={navButton}>
-                        <Icon />
-                        <span>{item.label}</span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  )
-                })}
-              </SidebarMenu>
-            </SidebarGroup>
           </SidebarContent>
+          <SidebarFooter className="gap-2 px-3 pb-3">
+            <div className="flex items-center justify-between gap-2 rounded-md border px-3 py-2">
+              <div className="flex min-w-0 flex-col text-xs">
+                <span className="truncate text-foreground">{account.user}</span>
+                <span className="truncate text-muted-foreground">
+                  {account.email}
+                </span>
+              </div>
+              <ChevronsUpDown
+                aria-hidden
+                className="size-3.5 shrink-0 text-muted-foreground"
+              />
+            </div>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton aria-disabled className={navButton}>
+                  <CircleHelp />
+                  <span>Get Support</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarFooter>
         </Sidebar>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        <AccountBar />
+        {!menu ? (
+          <TopBar onCancel={() => go({ screen: "clusters" })} />
+        ) : (
+          <div className="hidden @max-[36rem]:contents">
+            <TopBar />
+          </div>
+        )}
         {children}
       </div>
     </SidebarProvider>

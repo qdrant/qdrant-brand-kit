@@ -60,7 +60,7 @@ export function VariationsCanvas({ id, view }: { id: string; view: VariationView
       </header>
       {view === "app" ? (
         <div className="h-[calc(100svh-7rem)] min-h-160 border-t">
-          <ProductApp start={{ screen: "serverless-space" }} serverless scroll />
+          <ProductApp start={{ screen: "serverless-space" }} scroll />
         </div>
       ) : (
         mounted && <Preview />

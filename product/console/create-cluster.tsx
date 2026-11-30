@@ -1,23 +1,17 @@
 "use client"
 
 import * as React from "react"
-import { Check, ChevronRight, CloudSync, Crown, Rocket } from "lucide-react"
+import { CloudSync } from "lucide-react"
 
-import { Badge } from "@qdrant/design-system/components/ui/badge"
 import { Button } from "@qdrant/design-system/components/ui/button"
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@qdrant/design-system/components/ui/card"
-import {
-  Field,
-  FieldDescription,
-  FieldLabel,
-} from "@qdrant/design-system/components/ui/field"
+import { Field, FieldLabel } from "@qdrant/design-system/components/ui/field"
 import { Input } from "@qdrant/design-system/components/ui/input"
 import {
   InputGroup,
@@ -30,30 +24,33 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@qdrant/design-system/components/ui/select"
-import { Separator } from "@qdrant/design-system/components/ui/separator"
 import { Slider } from "@qdrant/design-system/components/ui/slider"
 import { Switch } from "@qdrant/design-system/components/ui/switch"
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@qdrant/design-system/components/ui/toggle-group"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import {
+  baseVcpu,
   clusterVersions,
-  dedicatedFeatures,
-  diskMax,
+  createTitles,
+  diskMaxGib,
+  type DiskTier,
   diskTiers,
+  freeCluster,
   hybridEnvironment,
   nodeCounts,
+  type Plan,
+  plans,
   type Provider,
   providerNames,
   ramSteps,
   regions,
+  serverlessNote,
+  serverlessRegions,
   vcpuOptions,
 } from "../content/console"
 import { CloudLogo } from "../lib/cloud-logo"
 import {
+  icons,
   indigoIcon,
   indigoText,
   InfoLabel,
@@ -65,13 +62,17 @@ import {
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
 
-// "Create a Cluster" in the Console: the plan, Cluster Details (the Resilience Figma), Cloud Provider and Region
-// (the Figma and the docs' create-cluster.png), and Cluster Settings with its Dedicated Cluster summary (the site's
-// qdrant-cloud.png). Every control works and the summary follows it. The disk tiers are the docs' (Cost-Optimized,
-// the default, Balanced and Performance). No prices: the site names none. The flow has no side menu, as in the
-// site's screenshot; Clusters in the breadcrumb, Cancel and Create Cluster go back to the list.
+// Creating a cluster or a space in the Console, as the live app shows it (cloud.qdrant.io, 2026-11-30): the three
+// deployment types (Free Cluster, Dedicated Cluster, Serverless Space), then Cluster Details (or Space Details),
+// Cluster Provider with its regions, and Cluster Settings, beside a summary that follows every control. RAM, vCPU,
+// disk and Disk Speed follow the live form's rules (content/console.ts); the GPU option and Disk Speed are AWS's
+// only, as live. Prices and Payment Information are left out: the site names no prices and the payment details are
+// an account's. The flow has no side menu (the shell's bar has Cancel); Cancel and Create go back to the list.
+
+type VcpuChoice = "base" | "more" | "gpu"
 
 type Settings = {
+  plan: Plan
   name: string
   version: string
   provider: Provider
@@ -79,55 +80,139 @@ type Settings = {
   ha: boolean
   nodes: string
   ram: number
-  vcpu: number
+  vcpu: VcpuChoice
   disk: number
-  tier: (typeof diskTiers)[number]
+  tier: DiskTier
+  space: string
 }
 
 const start: Settings = {
-  name: "test",
+  plan: "dedicated",
+  name: "calm-violet-falcon",
   version: clusterVersions[0]!.value,
   provider: "aws",
   region: "us-east-1",
   ha: true,
   nodes: "3",
-  ram: 2,
-  vcpu: 2,
-  disk: 0,
+  ram: 8,
+  vcpu: "base",
+  disk: 32,
   tier: "Cost-Optimized",
+  space: serverlessRegions[0]!.code,
 }
 
-function PlanCard() {
+const providers: Provider[] = ["aws", "google-cloud", "azure", "hybrid"]
+
+const gib = (n: number) =>
+  n >= 1024 ? `${+(n / 1024).toFixed(1)} TiB` : `${n} GiB`
+
+// The disk slider's steps: doubling from four times the RAM to 64 TiB.
+const diskSteps = (ram: number) => {
+  const steps: number[] = []
+  for (let n = ram * 4; n < diskMaxGib; n *= 2) steps.push(n)
+  return [...steps, diskMaxGib]
+}
+
+const vcpuLabel = (s: Settings) => {
+  const base = baseVcpu(s.ram)
+  return s.vcpu === "base"
+    ? `${base} vCPU`
+    : s.vcpu === "more"
+      ? `${base * 2} vCPU`
+      : `${base * 2} vCPU + GPU`
+}
+
+// Keeps the settings valid when the RAM or the provider changes: the disk at least four times the RAM, and the vCPU
+// options the RAM allows.
+const fit = (s: Settings): Settings => {
+  const steps = ramSteps[s.provider]
+  const ram = steps.includes(s.ram) ? s.ram : steps[0]!
+  const vcpu =
+    (s.vcpu === "gpu" &&
+      (s.provider !== "aws" || ram < vcpuOptions.gpuFrom)) ||
+    (s.vcpu === "more" && ram < vcpuOptions.moreFrom)
+      ? "base"
+      : s.vcpu
+  const want = Math.max(s.disk, ram * 4)
+  const disk = diskSteps(ram).find((step) => step >= want) ?? diskMaxGib
+  return { ...s, ram, vcpu, disk }
+}
+
+function Choice({
+  checked,
+  disabled,
+  onSelect,
+  className,
+  children,
+}: {
+  checked: boolean
+  disabled?: boolean
+  onSelect: () => void
+  className?: string
+  children: React.ReactNode
+}) {
   return (
-    <Card data-anchor="type" className={cn("border", selectedTint)}>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <span
-            className={cn(
-              "flex size-6 items-center justify-center rounded-sm",
-              tint,
-              indigoIcon
-            )}
+    <button
+      type="button"
+      role="radio"
+      aria-checked={checked}
+      aria-disabled={disabled || undefined}
+      onClick={() => !disabled && onSelect()}
+      className={cn(
+        "flex flex-col items-start gap-1 rounded-lg border p-3 text-left text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        checked
+          ? cn(selectedTint, "text-foreground")
+          : disabled
+            ? "cursor-default text-muted-foreground/60"
+            : "text-muted-foreground hover:bg-muted/50",
+        className
+      )}
+    >
+      {children}
+    </button>
+  )
+}
+
+function PlanPicker({
+  s,
+  set,
+}: {
+  s: Settings
+  set: (p: Partial<Settings>) => void
+}) {
+  return (
+    <div
+      data-anchor="type"
+      role="radiogroup"
+      aria-label="Deployment type"
+      className="grid grid-cols-3 gap-3 @max-[36rem]:grid-cols-1"
+    >
+      {plans.map((plan) => {
+        const Icon = icons[plan.icon]!
+        return (
+          <Choice
+            key={plan.value}
+            checked={s.plan === plan.value}
+            onSelect={() => set({ plan: plan.value })}
+            className="gap-2 p-4"
           >
-            <Rocket aria-hidden className="size-3" />
-          </span>
-          <CardTitle>Dedicated Cluster</CardTitle>
-        </div>
-        <CardDescription>
-          A production-ready cluster with everything in free and:
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ul className="grid grid-cols-2 gap-2 text-sm @max-[48rem]:grid-cols-1">
-          {dedicatedFeatures.map((feature) => (
-            <li key={feature} className="flex items-center gap-2">
-              <Check aria-hidden className="size-4 text-muted-foreground" />
-              {feature}
-            </li>
-          ))}
-        </ul>
-      </CardContent>
-    </Card>
+            <span
+              className={cn(
+                "flex size-7 items-center justify-center rounded-md",
+                tint,
+                indigoIcon
+              )}
+            >
+              <Icon aria-hidden className="size-3.5" />
+            </span>
+            <span className="font-medium text-foreground">{plan.title}</span>
+            <span className="text-xs text-muted-foreground">
+              {plan.description}
+            </span>
+          </Choice>
+        )
+      })}
+    </div>
   )
 }
 
@@ -138,10 +223,11 @@ function DetailsCard({
   s: Settings
   set: (p: Partial<Settings>) => void
 }) {
+  const space = s.plan === "serverless"
   return (
     <Card data-anchor="details">
       <CardHeader>
-        <CardTitle>Cluster Details</CardTitle>
+        <CardTitle>{space ? "Space Details" : "Cluster Details"}</CardTitle>
       </CardHeader>
       <CardContent className="grid grid-cols-2 gap-4 @max-[36rem]:grid-cols-1">
         <Field>
@@ -152,31 +238,54 @@ function DetailsCard({
             onChange={(e) => set({ name: e.target.value })}
           />
         </Field>
-        <Field>
-          <FieldLabel>Cluster Version</FieldLabel>
-          <Select
-            items={clusterVersions}
-            value={s.version}
-            onValueChange={(v) => v && set({ version: v as string })}
-          >
-            <SelectTrigger className="w-full" aria-label="Cluster Version">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {clusterVersions.map((v) => (
-                <SelectItem key={v.value} value={v.value}>
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Field>
+        {space ? (
+          <Field>
+            <FieldLabel>Region</FieldLabel>
+            <Select
+              items={serverlessRegions.map((r) => ({
+                value: r.code,
+                label: r.label,
+              }))}
+              value={s.space}
+              onValueChange={(v) => v && set({ space: v as string })}
+            >
+              <SelectTrigger className="w-full" aria-label="Region">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {serverlessRegions.map((r) => (
+                  <SelectItem key={r.code} value={r.code}>
+                    {r.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+        ) : (
+          <Field>
+            <FieldLabel>Cluster Version</FieldLabel>
+            <Select
+              items={clusterVersions}
+              value={s.version}
+              onValueChange={(v) => v && set({ version: v as string })}
+            >
+              <SelectTrigger className="w-full" aria-label="Cluster Version">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {clusterVersions.map((v) => (
+                  <SelectItem key={v.value} value={v.value}>
+                    {v.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+        )}
       </CardContent>
     </Card>
   )
 }
-
-const providers: Provider[] = ["aws", "google-cloud", "azure", "hybrid"]
 
 function ProviderCard({
   s,
@@ -185,6 +294,8 @@ function ProviderCard({
   s: Settings
   set: (p: Partial<Settings>) => void
 }) {
+  // A Free Cluster runs on the cloud providers only.
+  const shown = s.plan === "free" ? providers.slice(0, 3) : providers
   const choose = (provider: Provider) =>
     set({
       provider,
@@ -196,37 +307,38 @@ function ProviderCard({
   return (
     <Card data-anchor="provider">
       <CardHeader>
-        <CardTitle>Cloud Provider</CardTitle>
+        <CardTitle>Cluster Provider</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
-        <ToggleGroup
-          variant="outline"
-          value={[s.provider]}
-          onValueChange={(v) => v[0] && choose(v[0] as Provider)}
-          className="grid w-full grid-cols-4"
+        <div
+          role="radiogroup"
+          aria-label="Cluster Provider"
+          className="grid w-full grid-cols-4 gap-2"
         >
-          {providers.map((p) => (
-            <ToggleGroupItem
+          {shown.map((p) => (
+            <Button
               key={p}
-              value={p}
+              variant="outline"
+              role="radio"
+              aria-checked={s.provider === p}
+              aria-pressed={s.provider === p}
               aria-label={providerNames[p]}
-              className={cn(pressed, "h-12")}
+              title={providerNames[p]}
+              onClick={() => choose(p)}
+              className={cn(pressed, "h-11")}
             >
               {p === "hybrid" ? (
-                <>
-                  {/* The Console's Hybrid Cloud icon is a cyan cloud (nearest cyan-500), not Lucide: CloudSync. */}
-                  <CloudSync
-                    aria-hidden
-                    className="text-(--qd-color-cyan-400) light:text-(--qd-color-cyan-600)"
-                  />
-                  Hybrid Cloud
-                </>
+                // The Console's Hybrid Cloud icon is a cyan cloud (nearest cyan-500), not Lucide: CloudSync.
+                <CloudSync
+                  aria-hidden
+                  className="size-5 text-(--qd-color-cyan-400) light:text-(--qd-color-cyan-600)"
+                />
               ) : (
                 <CloudLogo provider={p} alt="" />
               )}
-            </ToggleGroupItem>
+            </Button>
           ))}
-        </ToggleGroup>
+        </div>
         <div className="flex flex-col gap-3">
           <CardTitle>
             {s.provider === "hybrid" ? "Hybrid Cloud Environment" : "Region"}
@@ -258,7 +370,7 @@ function ProviderCard({
             regions[s.provider].map((group) => (
               <div
                 key={group.name}
-                className="grid grid-cols-[--spacing(28)_1fr] items-center gap-2"
+                className="grid grid-cols-[--spacing(28)_1fr] items-center gap-2 @max-[36rem]:grid-cols-1"
               >
                 <span className="text-sm text-muted-foreground">
                   {group.name}
@@ -270,6 +382,7 @@ function ProviderCard({
                       variant="outline"
                       size="sm"
                       aria-pressed={s.region === option.code}
+                      title={option.code}
                       onClick={() => set({ region: option.code })}
                       className={pressed}
                     >
@@ -286,6 +399,60 @@ function ProviderCard({
   )
 }
 
+// A slider over steps, with its marks under it and the value in a box beside it.
+function StepSlider({
+  label,
+  steps,
+  value,
+  onChange,
+  marks,
+}: {
+  label: string
+  steps: number[]
+  value: number
+  onChange: (value: number) => void
+  marks: number[]
+}) {
+  const index = Math.max(0, steps.indexOf(value))
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-4">
+      <div className="flex flex-col gap-2 pt-2">
+        <Slider
+          value={[index]}
+          min={0}
+          max={steps.length - 1}
+          step={1}
+          onValueChange={(v) => onChange(steps[(v as number[])[0] ?? 0]!)}
+          aria-label={label}
+        />
+        <div className="flex justify-between text-xs text-muted-foreground">
+          {marks.map((mark) => (
+            <span
+              key={mark}
+              className={cn(mark === value && "text-foreground")}
+            >
+              {gib(mark)}
+            </span>
+          ))}
+        </div>
+      </div>
+      <InputGroup>
+        <InputGroupInput
+          inputMode="numeric"
+          aria-label={`${label}, in GiB`}
+          value={String(value)}
+          onChange={(e) => {
+            const n = Number(e.target.value.replace(/\D/g, "")) || 0
+            const next = steps.find((step) => step >= n) ?? steps.at(-1)!
+            onChange(next)
+          }}
+        />
+        <InputGroupAddon align="inline-end">GiB</InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+}
+
 function SettingsCard({
   s,
   set,
@@ -293,33 +460,35 @@ function SettingsCard({
   s: Settings
   set: (p: Partial<Settings>) => void
 }) {
-  const ramIndex = Math.max(0, ramSteps.indexOf(s.ram))
+  const ram = ramSteps[s.provider]
+  const disk = diskSteps(s.ram)
+  const base = baseVcpu(s.ram)
+  const aws = s.provider === "aws"
+  const more = s.ram >= vcpuOptions.moreFrom
+  const gpu = s.ram >= vcpuOptions.gpuFrom
   return (
     <Card data-anchor="settings">
       <CardHeader>
-        <CardTitle className="text-base">Cluster Settings</CardTitle>
+        <CardTitle>Cluster Settings</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         <div className="grid grid-cols-2 gap-6 @max-[36rem]:grid-cols-1">
           <Field>
             <InfoLabel>High Availability</InfoLabel>
-            <FieldDescription>
-              Create a highly available Qdrant Cluster
-            </FieldDescription>
             <div className="flex items-center gap-2 pt-1">
               <Switch
                 checked={s.ha}
                 onCheckedChange={(ha) => set({ ha })}
                 aria-label="High Availability"
               />
+              <span className="w-6 text-sm">{s.ha ? "On" : "Off"}</span>
               <span className="text-sm text-muted-foreground">
-                Qdrant Cluster with zero-downtime upgrades.
+                Enable zero-downtime upgrades.
               </span>
             </div>
           </Field>
           <Field>
             <InfoLabel>Nodes</InfoLabel>
-            <FieldDescription>Choose the number of Nodes</FieldDescription>
             <Select
               items={nodeCounts.map((n) => ({ value: n, label: n }))}
               value={s.nodes}
@@ -339,129 +508,109 @@ function SettingsCard({
           </Field>
         </div>
 
-        <Separator />
-
-        <div className="grid grid-cols-2 gap-6 @max-[36rem]:grid-cols-1">
-          <Field>
-            <InfoLabel>RAM</InfoLabel>
-            <FieldDescription>Set RAM per Node, in GiB</FieldDescription>
-            <Slider
-              value={[ramIndex]}
-              min={0}
-              max={ramSteps.length - 1}
-              step={1}
-              onValueChange={(v) =>
-                set({ ram: ramSteps[(v as number[])[0] ?? 0]! })
-              }
-              aria-label="RAM per node"
-              className="pt-2"
-            />
-            <div className="flex justify-between text-xs text-muted-foreground">
-              {ramSteps.map((step) => (
-                <span
-                  key={step}
-                  className={cn(step === s.ram && "text-foreground")}
-                >
-                  {step}
-                </span>
-              ))}
-            </div>
-          </Field>
-          <Field>
-            <InfoLabel>vCPU</InfoLabel>
-            <FieldDescription>
-              Select the number of virtual CPUs per Node
-            </FieldDescription>
-            <ToggleGroup
-              variant="outline"
-              value={[String(s.vcpu)]}
-              onValueChange={(v) => v[0] && set({ vcpu: Number(v[0]) })}
-              className="grid w-full grid-cols-2"
-            >
-              {vcpuOptions.map((n) => (
-                <ToggleGroupItem key={n} value={String(n)} className={pressed}>
-                  {n} vCPU
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </Field>
-        </div>
-
-        <Separator />
-
-        <div className="grid grid-cols-[minmax(0,1fr)_10rem] items-start gap-6">
-          <Field>
-            <InfoLabel>Disk Space</InfoLabel>
-            <FieldDescription>
-              Allow more data, Backups, and Hybrid mode storage
-            </FieldDescription>
-            <Slider
-              value={[s.disk]}
-              min={0}
-              max={diskMax}
-              step={1}
-              onValueChange={(v) => set({ disk: (v as number[])[0] ?? 0 })}
-              aria-label="Additional disk"
-              className="pt-2"
-            />
-            <div className="flex justify-between text-xs text-muted-foreground">
-              <span>0 GiB</span>
-              <span>{diskMax} TB</span>
-            </div>
-          </Field>
-          <Field className="pt-6">
-            <InputGroup>
-              <InputGroupInput
-                inputMode="numeric"
-                aria-label="Additional disk, in GiB"
-                value={String(s.disk * 1024)}
-                onChange={(e) => {
-                  const gib = Number(e.target.value.replace(/\D/g, "")) || 0
-                  set({ disk: Math.min(diskMax, Math.round(gib / 1024)) })
-                }}
-              />
-              <InputGroupAddon align="inline-end">GiB</InputGroupAddon>
-            </InputGroup>
-            <FieldDescription className="text-xs">
-              Additional disk
-            </FieldDescription>
-          </Field>
-        </div>
-
-        <Separator />
+        <Field>
+          <InfoLabel>RAM per Node</InfoLabel>
+          <StepSlider
+            label="RAM per Node"
+            steps={ram}
+            value={s.ram}
+            onChange={(v) => set({ ram: v })}
+            marks={ram}
+          />
+        </Field>
 
         <Field>
-          <InfoLabel>Disk Speed</InfoLabel>
-          <FieldDescription>
-            Faster disks speed up search, indexing, and startup
-          </FieldDescription>
+          <InfoLabel>{aws ? "vCPU & GPU per Node" : "vCPU per Node"}</InfoLabel>
           <div
             role="radiogroup"
-            aria-label="Disk Speed"
-            className="grid grid-cols-3 gap-3"
+            aria-label={aws ? "vCPU & GPU per Node" : "vCPU per Node"}
+            className="grid grid-cols-3 gap-3 @max-[36rem]:grid-cols-1"
           >
-            {diskTiers.map((tier, i) => (
-              <button
-                key={tier}
-                type="button"
-                role="radio"
-                aria-checked={s.tier === tier}
-                onClick={() => set({ tier })}
-                className={cn(
-                  "flex h-16 flex-col items-start justify-center gap-0.5 rounded-lg border px-3 text-left text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                  s.tier === tier
-                    ? cn(selectedTint, "text-foreground")
-                    : "text-muted-foreground hover:bg-muted/50"
-                )}
+            <Choice
+              checked={s.vcpu === "base"}
+              onSelect={() => set({ vcpu: "base" })}
+            >
+              <span className="font-medium">{base} vCPU</span>
+              <span className="text-xs text-muted-foreground">
+                {vcpuOptions.base}
+              </span>
+            </Choice>
+            <Choice
+              checked={s.vcpu === "more"}
+              disabled={!more}
+              onSelect={() => set({ vcpu: "more" })}
+            >
+              <span className="font-medium">
+                {more ? `${base * 2} vCPU` : "More vCPU"}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {more ? vcpuOptions.more : vcpuOptions.base}
+              </span>
+              {!more && (
+                <span className="text-xs">
+                  Requires at least {vcpuOptions.moreFrom} GiB RAM per node
+                </span>
+              )}
+            </Choice>
+            {aws && (
+              <Choice
+                checked={s.vcpu === "gpu"}
+                disabled={!gpu}
+                onSelect={() => set({ vcpu: "gpu" })}
               >
-                <span className="font-medium">{tier}</span>
-                {i === 0 && (
-                  <span className="text-xs text-muted-foreground">Default</span>
+                <span className="font-medium">
+                  {gpu ? `${base * 2} vCPU + GPU` : "More vCPU + GPU"}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {vcpuOptions.gpu}
+                </span>
+                {!gpu && (
+                  <span className="text-xs">
+                    Requires at least {vcpuOptions.gpuFrom} GiB RAM per node
+                  </span>
                 )}
-              </button>
-            ))}
+              </Choice>
+            )}
           </div>
         </Field>
+
+        <Field>
+          <InfoLabel>Disk Space per Node</InfoLabel>
+          <StepSlider
+            label="Disk Space per Node"
+            steps={disk}
+            value={s.disk}
+            onChange={(v) => set({ disk: v })}
+            marks={[disk[0]!, diskMaxGib]}
+          />
+        </Field>
+
+        {aws && (
+          <Field>
+            <FieldLabel>Disk Speed</FieldLabel>
+            <div
+              role="radiogroup"
+              aria-label="Disk Speed"
+              className="grid grid-cols-3 gap-3 @max-[36rem]:grid-cols-1"
+            >
+              {diskTiers.map((tier) => (
+                <Choice
+                  key={tier.value}
+                  checked={s.tier === tier.value}
+                  onSelect={() => set({ tier: tier.value })}
+                >
+                  <span className="font-medium">{tier.value}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {tier.description}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {tier.speed}
+                  </span>
+                </Choice>
+              ))}
+            </div>
+          </Field>
+        )}
       </CardContent>
     </Card>
   )
@@ -476,26 +625,46 @@ export function SummaryCard({
   onCancel?: () => void
   onCreate?: () => void
 }) {
-  const summary: [string, React.ReactNode][] = [
-    [
-      "Region",
-      <span key="region" className="flex items-center gap-1.5">
-        {s.provider === "hybrid" ? (
-          <K8sMark className="size-4" />
-        ) : (
-          <CloudLogo provider={s.provider} alt="" className="size-4" />
-        )}
-        {s.region}
-      </span>,
-    ],
-    ["Nodes", s.nodes],
-    ["High Availability", s.ha ? "Yes" : "No"],
-    ["Multi AZ", "No"],
-    ["RAM", `${s.ram} GiB`],
-    ["vCPUs", `${s.vcpu} vCPU`],
-    ["GPU", "None"],
-    ["Disk Speed", s.tier],
+  const plan = plans.find((p) => p.value === s.plan)!
+  const Icon = icons[plan.icon]!
+  const hybrid = s.provider === "hybrid"
+  const regionRow: [string, React.ReactNode] = [
+    "Region",
+    <span key="region" className="flex items-center gap-1.5">
+      <CloudLogo provider={s.provider as Exclude<Provider, "hybrid">} alt="" />
+      {s.region}
+    </span>,
   ]
+  const rows: [string, React.ReactNode][] =
+    s.plan === "serverless"
+      ? [
+          [
+            "Region",
+            serverlessRegions.find((r) => r.code === s.space)?.label ?? "",
+          ],
+        ]
+      : s.plan === "free"
+        ? [
+            regionRow,
+            ["Nodes", "1"],
+            ["High Availability", "No"],
+            ["RAM", gib(freeCluster.ram)],
+            ["vCPUs", `${freeCluster.vcpu} vCPU`],
+            ["Disk Space", gib(freeCluster.disk)],
+          ]
+        : [
+            ...(hybrid ? [] : [regionRow]),
+            ["Nodes", s.nodes],
+            ["High Availability", s.ha ? "Yes" : "No"],
+            ["RAM", gib(s.ram)],
+            ["vCPUs", vcpuLabel(s)],
+            [
+              s.provider === "aws" ? `Disk Space (${s.tier})` : "Disk Space",
+              gib(s.disk),
+            ],
+          ]
+  const title =
+    s.plan === "dedicated" && hybrid ? "Hybrid Cluster" : plan.title
   return (
     <Card className="w-72 shrink-0 self-start @max-[48rem]:w-full">
       <CardHeader className="flex flex-row items-center gap-2 border-b">
@@ -506,33 +675,29 @@ export function SummaryCard({
             indigoText
           )}
         >
-          <Rocket aria-hidden className="size-3.5" />
+          <Icon aria-hidden className="size-3.5" />
         </span>
-        <CardTitle className="text-base">Dedicated Cluster</CardTitle>
-        <Badge
-          variant="outline"
-          className="ml-auto border-transparent text-(--qd-color-orange-400) light:text-(--qd-color-orange-700)"
-        >
-          <Crown aria-hidden />
-          Premium
-        </Badge>
+        <CardTitle className="text-base">{title}</CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col gap-3">
         <dl className="flex flex-col gap-3 text-sm">
-          {summary.map(([term, value]) => (
+          {rows.map(([term, value]) => (
             <div key={term} className="flex items-center justify-between gap-3">
               <dt className="text-muted-foreground">{term}</dt>
               <dd className="text-foreground">{value}</dd>
             </div>
           ))}
         </dl>
+        {s.plan === "serverless" && (
+          <p className="text-sm text-muted-foreground">{serverlessNote}</p>
+        )}
       </CardContent>
       <CardFooter className="justify-end gap-2 border-t">
         <Button variant="outline" size="sm" onClick={onCancel}>
           Cancel
         </Button>
         <Button size="sm" onClick={onCreate} disabled={!s.name.trim()}>
-          Create Cluster
+          {s.plan === "serverless" ? "Create Space" : "Create Cluster"}
         </Button>
       </CardFooter>
     </Card>
@@ -541,38 +706,45 @@ export function SummaryCard({
 
 export function CreateClusterScreen() {
   const { route, go } = useProduct()
-  const preset = route.screen === "create-cluster" ? route.provider : undefined
-  const [s, setS] = React.useState<Settings>(
-    preset === "hybrid"
-      ? { ...start, provider: "hybrid", region: hybridEnvironment.name }
-      : start
+  const from = route.screen === "create-cluster" ? route : undefined
+  const [s, setS] = React.useState<Settings>(() =>
+    fit({
+      ...start,
+      plan: from?.plan ?? start.plan,
+      ...(from?.provider === "hybrid"
+        ? { provider: "hybrid" as const, region: hybridEnvironment.name }
+        : {}),
+    })
   )
   const set = (patch: Partial<Settings>) =>
-    setS((prev) => ({ ...prev, ...patch }))
-  const back = () => go({ screen: "clusters" })
+    setS((prev) => {
+      const next = { ...prev, ...patch }
+      // A Free Cluster can't run on Hybrid Cloud: back to the first provider.
+      if (next.plan === "free" && next.provider === "hybrid")
+        Object.assign(next, {
+          provider: "aws",
+          region: regions.aws[0]!.options[0]!.code,
+        })
+      return fit(next)
+    })
+  const back = () =>
+    go({
+      screen: s.plan === "serverless" ? "serverless-spaces" : "clusters",
+    })
   return (
     <div className="flex flex-col gap-6 px-8 pt-6 pb-12 @max-[36rem]:px-4">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm">
-        <button
-          type="button"
-          onClick={back}
-          className={cn("underline underline-offset-4", indigoText)}
-        >
-          Clusters
-        </button>
-        <ChevronRight aria-hidden className="size-3.5 text-muted-foreground" />
-        <span>Create new cluster</span>
-      </nav>
-      <h1 className="text-2xl font-semibold">Create a Cluster</h1>
-      <div className="mx-auto flex w-full max-w-[60rem] items-start gap-5 @max-[48rem]:flex-col">
-        <div className="flex min-w-0 flex-1 flex-col gap-5 @max-[48rem]:w-full">
-          <PlanCard />
-          <DetailsCard s={s} set={set} />
-          <ProviderCard s={s} set={set} />
-          <SettingsCard s={s} set={set} />
-        </div>
-        <div className="sticky top-6 self-start @max-[48rem]:static @max-[48rem]:w-full">
-          <SummaryCard s={s} onCancel={back} onCreate={back} />
+      <div className="mx-auto flex w-full max-w-[60rem] flex-col gap-5">
+        <h1 className="text-2xl font-semibold">{createTitles[s.plan]}</h1>
+        <div className="flex items-start gap-5 @max-[48rem]:flex-col">
+          <div className="flex min-w-0 flex-1 flex-col gap-5 @max-[48rem]:w-full">
+            <PlanPicker s={s} set={set} />
+            <DetailsCard s={s} set={set} />
+            {s.plan !== "serverless" && <ProviderCard s={s} set={set} />}
+            {s.plan === "dedicated" && <SettingsCard s={s} set={set} />}
+          </div>
+          <div className="sticky top-6 self-start @max-[48rem]:static @max-[48rem]:w-full">
+            <SummaryCard s={s} onCancel={back} onCreate={back} />
+          </div>
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import type { ClusterTab, Provider } from "../content/console"
+import type { ClusterTab, Plan, Provider } from "../content/console"
 
 // Where the user is in a product, kept in local state: no URL, no backend. A placement starts the app on any route
 // and the side menu, tabs, rows and buttons move between them.
@@ -10,14 +10,17 @@ export type ProductRoute =
   // Qdrant Cloud Console
   | { screen: "clusters" }
   | { screen: "cluster"; cluster: string; tab: ClusterTab }
-  // `focus` scrolls the form to one of its parts when it opens, for a placement that shows that part.
+  // `focus` scrolls the form to one of its parts when it opens, for a placement that shows that part. `plan` is the
+  // deployment type it opens on (Dedicated Cluster by default).
   | {
       screen: "create-cluster"
+      plan?: Plan
       focus?: "type" | "details" | "provider" | "settings"
       provider?: Provider
     }
   | { screen: "hybrid" }
-  | { screen: "serverless-space" }
+  | { screen: "serverless-spaces" }
+  | { screen: "serverless-space"; space?: string }
   // Qdrant Web UI (a cluster's Cluster UI)
   | { screen: "collections"; cluster?: string }
   | {
