@@ -29,6 +29,11 @@ import {
   SidebarProvider,
   SidebarSeparator,
 } from "@qdrant/design-system/components/ui/sidebar"
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+} from "@qdrant/design-system/components/ui/tabs"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Logo } from "../lib/logo"
@@ -74,6 +79,36 @@ export function StatusBadge({
       />
       {children}
     </Badge>
+  )
+}
+
+// A page's tabs in the Console: a line under the row, the active tab in indigo (visuals/console.tsx).
+export function ConsoleTabs({
+  tabs,
+  active,
+  className,
+}: {
+  tabs: string[]
+  active: string
+  className?: string
+}) {
+  return (
+    <Tabs defaultValue={active}>
+      <TabsList
+        variant="line"
+        className={cn("w-full justify-start border-b", className)}
+      >
+        {tabs.map((tab) => (
+          <TabsTrigger
+            key={tab}
+            value={tab}
+            className="flex-none after:bg-(--qd-color-indigo-400) data-active:text-(--qd-color-indigo-400) light:after:bg-(--qd-color-indigo-600) light:data-active:text-(--qd-color-indigo-700)"
+          >
+            {tab}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   )
 }
 
@@ -170,33 +205,5 @@ export function ConsoleShell({
       </Sidebar>
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </SidebarProvider>
-  )
-}
-
-// A Console screen at its own size, cropped at the bottom like a window onto the app: one image for assistive
-// tech, inert inside.
-export function ConsoleWindow({
-  label,
-  className,
-  children,
-}: {
-  label: string
-  className?: string
-  children: React.ReactNode
-}) {
-  return (
-    <div
-      role="img"
-      aria-label={label}
-      data-context="product"
-      className={cn(
-        "@container relative max-w-full overflow-hidden bg-background text-foreground",
-        className
-      )}
-    >
-      <div inert className="h-full">
-        {children}
-      </div>
-    </div>
   )
 }

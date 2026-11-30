@@ -28,7 +28,7 @@ export type FeatureTabsProps = SectionProps & {
 // it, bare for a visual with its own look (visualFrame "none"), or a placeholder until a page supplies one, like
 // feature rows (2026-11-26: the home page's tabs).
 function TabMedia({ item, framed = true }: { item?: Feature; framed?: boolean }) {
-  if (item?.visual && item.visualFrame === "none") return <div className="mx-auto w-fit max-w-full min-w-0">{item.visual}</div>
+  if (item?.visual && item.visualFrame === "none") return <div className="flex w-full min-w-0 justify-center">{item.visual}</div>
   if (item?.visual) {
     const plate = <Plate className="overflow-hidden rounded-xl">{item.visual}</Plate>
     return framed ? <div className="web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+6px)]">{plate}</div> : <div className="mx-auto w-fit max-w-full min-w-0">{plate}</div>
