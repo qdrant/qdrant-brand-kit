@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { Lock } from "lucide-react"
+
 import { cn } from "@qdrant/design-system/lib/utils"
 import { ScaleContext } from "@qdrant/product/lib/scale"
 import { PortalHost } from "@qdrant/product/lib/select"
@@ -17,6 +19,132 @@ import { PortalHost } from "@qdrant/product/lib/select"
 const BEZEL = 12 // the bezel at the app's sides, px at the app's own size
 const BAR = 40 // the top bar with the dots
 
+// The window's frame (exploring, design lead, 2026-11-30; the studio's App tab, Windows, compares them with what
+// sits around the window in window-looks.tsx). "plate" is the decided one, qdrant.tech's.
+// - plate: the website's plate as the bezel, the three dots, the app inset with rounded top corners.
+// - glass: a translucent bezel that lets the page's light through, a hairline rim and highlight.
+// - titlebar: a desktop window's title bar, the dots and the page's address in a pill, the app edge to edge.
+// - mono: the website's hairlines, square corners and a mono caption across the top, like a terminal.
+// - bare: no bar, the app alone in a rounded hairline frame.
+export type WindowChrome = "plate" | "glass" | "titlebar" | "mono" | "bare"
+
+const chromes: Record<WindowChrome, { bezel: number; bar: number }> = {
+  plate: { bezel: BEZEL, bar: BAR },
+  glass: { bezel: BEZEL, bar: BAR },
+  titlebar: { bezel: 0, bar: 44 },
+  mono: { bezel: 0, bar: 36 },
+  bare: { bezel: 0, bar: 0 },
+}
+
+function Dots() {
+  return (
+    <>
+      <span className="web-window-dot size-3 rounded-full" />
+      <span className="web-window-dot size-3 rounded-full" />
+      <span className="web-window-dot size-3 rounded-full" />
+    </>
+  )
+}
+
+// The frame around the app, by chrome.
+function Frame({
+  chrome,
+  height,
+  address,
+  caption,
+  children,
+}: {
+  chrome: WindowChrome
+  height: number
+  address: string
+  caption: string
+  children: React.ReactNode
+}) {
+  const app = (radius: string, extra?: string) => (
+    <div
+      className={cn(
+        "min-h-0 flex-1 overflow-clip bg-background",
+        radius,
+        extra
+      )}
+    >
+      {children}
+    </div>
+  )
+  switch (chrome) {
+    case "glass":
+      return (
+        <div
+          className="flex flex-col rounded-t-[28px] border border-b-0 border-white/12 bg-white/6 px-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.14)] backdrop-blur-xl light:border-black/10 light:bg-white/50 light:shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]"
+          style={{ height }}
+        >
+          <div className="flex h-10 shrink-0 items-center gap-2 px-3">
+            <Dots />
+          </div>
+          {app(
+            "rounded-t-[14px]",
+            "border border-b-0 border-white/10 light:border-black/10"
+          )}
+        </div>
+      )
+    case "titlebar":
+      return (
+        <div
+          className="flex flex-col overflow-clip rounded-t-xl border border-b-0 bg-(--qd-color-neutral-900) light:bg-(--qd-color-neutral-100)"
+          style={{ height }}
+        >
+          <div className="relative flex h-11 shrink-0 items-center gap-2 border-b px-4">
+            <Dots />
+            <span className="absolute left-1/2 flex h-7 w-80 -translate-x-1/2 items-center justify-center gap-1.5 rounded-md bg-background/70 text-xs text-muted-foreground">
+              <Lock aria-hidden className="size-3" />
+              {address}
+            </span>
+          </div>
+          {app("")}
+        </div>
+      )
+    case "mono":
+      return (
+        <div
+          className="flex flex-col border border-b-0 border-(--web-line-strong) bg-background"
+          style={{ height }}
+        >
+          <div className="flex h-9 shrink-0 items-center justify-between border-b border-(--web-line-strong) px-3 font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
+            <span className="flex items-center gap-1.5">
+              <span className="size-1.5 bg-(--web-indigo)" />
+              <span className="size-1.5 bg-(--web-line-strong)" />
+              <span className="size-1.5 bg-(--web-line-strong)" />
+            </span>
+            <span>{caption}</span>
+            <span>{address}</span>
+          </div>
+          {app("")}
+        </div>
+      )
+    case "bare":
+      return (
+        <div
+          className="flex flex-col overflow-clip rounded-t-2xl border border-b-0"
+          style={{ height }}
+        >
+          {app("")}
+        </div>
+      )
+    default:
+      return (
+        <div
+          className="web-plate flex flex-col rounded-t-[28px] border-b-0 px-3"
+          style={{ height }}
+        >
+          <div className="flex h-10 shrink-0 items-center gap-2 px-3">
+            <Dots />
+          </div>
+          {app("rounded-t-[14px]", "border border-b-0")}
+        </div>
+      )
+  }
+}
+
 export function BrowserWindow({
   label,
   width,
@@ -25,6 +153,9 @@ export function BrowserWindow({
   minScale = 0.5,
   fade = true,
   still = false,
+  chrome = "plate",
+  address = "cloud.qdrant.io",
+  caption = "Qdrant Cloud",
   className,
   children,
 }: {
@@ -35,11 +166,17 @@ export function BrowserWindow({
   minScale?: number
   fade?: boolean
   still?: boolean
+  // The frame (exploring): "plate", the website's, unless a look being compared asks for another.
+  chrome?: WindowChrome
+  // The address in the title bar, and the caption across a mono bar.
+  address?: string
+  caption?: string
   className?: string
   children: React.ReactNode
 }) {
-  const frameW = width + BEZEL * 2
-  const frameH = height + BAR
+  const { bezel, bar } = chromes[chrome]
+  const frameW = width + bezel * 2
+  const frameH = height + bar
   const ref = React.useRef<HTMLDivElement>(null)
   const [scale, setScale] = React.useState(Math.min(1, maxWidth / frameW))
 
@@ -82,21 +219,16 @@ export function BrowserWindow({
             transformOrigin: "top left",
           }}
         >
-          <div
-            className="web-plate flex flex-col rounded-t-[28px] border-b-0 px-3"
-            style={{ height: frameH }}
+          <Frame
+            chrome={chrome}
+            height={frameH}
+            address={address}
+            caption={caption}
           >
-            <div className="flex h-10 shrink-0 items-center gap-2 px-3">
-              <span className="web-window-dot size-3 rounded-full" />
-              <span className="web-window-dot size-3 rounded-full" />
-              <span className="web-window-dot size-3 rounded-full" />
-            </div>
-            <div className="min-h-0 flex-1 overflow-clip rounded-t-[14px] border border-b-0 bg-background">
-              <ScaleContext.Provider value={scale}>
-                {children}
-              </ScaleContext.Provider>
-            </div>
-          </div>
+            <ScaleContext.Provider value={scale}>
+              {children}
+            </ScaleContext.Provider>
+          </Frame>
         </div>
       </PortalHost>
       {fade && (

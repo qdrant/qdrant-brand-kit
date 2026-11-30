@@ -16,13 +16,15 @@ import {
   ProductCard,
   ProductInset,
 } from "@qdrant/web/visuals/product-frame"
+import { windowLooks } from "@qdrant/web/visuals/window-looks"
 
 // The App page (design lead, 2026-11-30): the product UI library (@qdrant/product). Screens: each screen as the
 // whole app, interactive, in dark and light (or one), at desktop or phone width; the side menu, tabs and rows move
 // between screens as in the product. Parts: each section of the UI that a card can show on its own. Containers: the
-// ways a screen sits on a website page, side by side on one screen, the recommended ones marked (exploring).
+// ways a screen sits on a website page, side by side on one screen, the recommended ones marked (exploring). Windows:
+// looks for the browser window, after sites on Mobbin, to compare (exploring, design lead, 2026-11-30).
 
-type View = "screens" | "parts" | "containers"
+type View = "screens" | "parts" | "containers" | "windows"
 type Themes = "both" | "dark" | "light"
 type Width = "desktop" | "phone"
 
@@ -30,6 +32,7 @@ const views: { value: View; label: string }[] = [
   { value: "screens", label: "Screens" },
   { value: "parts", label: "Parts" },
   { value: "containers", label: "Containers" },
+  { value: "windows", label: "Windows" },
 ]
 
 function Segmented<T extends string>({
@@ -343,6 +346,77 @@ function ContainersView({ themes, width }: { themes: Themes; width: Width }) {
   )
 }
 
+function WindowsView({ themes, width }: { themes: Themes; width: Width }) {
+  return (
+    <div className="flex flex-col gap-10 overflow-auto p-6">
+      <p className="max-w-3xl text-sm text-muted-foreground">
+        Looks for the browser window that holds a product screen on the website:
+        its frame and what sits around it, each after a site on Mobbin, in the
+        brand&apos;s palette and the website&apos;s lines. Options to compare,
+        not decisions (design lead, 2026-11-30). W-01 is the website&apos;s
+        today. The looks live in web/visuals/window-looks.tsx, the frames in
+        browser-window.tsx.
+      </p>
+      {windowLooks.map((look) => (
+        <section key={look.code} className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1">
+            <p className="flex items-center gap-2 text-lg font-semibold">
+              <span className="font-mono text-sm text-muted-foreground">
+                {look.code}
+              </span>
+              {look.name}
+            </p>
+            <p className="max-w-3xl text-sm text-muted-foreground">
+              {look.idea} After{" "}
+              <a
+                href={look.inspiration.url}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-4"
+              >
+                {look.inspiration.site}
+              </a>
+              .
+            </p>
+          </div>
+          <div className="flex flex-wrap items-start gap-4">
+            {themesOf(themes).map((theme) => (
+              <div
+                key={theme}
+                data-web
+                data-context="marketing"
+                data-theme={theme}
+                className="overflow-hidden rounded-lg border"
+                style={{ width: width === "phone" ? 390 : 660 }}
+              >
+                <div
+                  data-theme={theme}
+                  className="flex justify-center bg-background pt-8 text-foreground"
+                >
+                  {look.render({
+                    label: "Qdrant Cloud Console: a cluster's overview",
+                    width: 1200,
+                    height: 760,
+                    children: (
+                      <ProductApp
+                        start={{
+                          screen: "cluster",
+                          cluster: "specific-gecko-rose",
+                          tab: "overview",
+                        }}
+                      />
+                    ),
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  )
+}
+
 export function ProductGallery() {
   const [view, setView] = useParam<View>("view", "screens")
   const [themes, setThemes] = useParam<Themes>("theme", "both")
@@ -395,6 +469,7 @@ export function ProductGallery() {
       {view === "containers" && (
         <ContainersView themes={themes} width={width} />
       )}
+      {view === "windows" && <WindowsView themes={themes} width={width} />}
     </div>
   )
 }
