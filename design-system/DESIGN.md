@@ -52,6 +52,7 @@ The values themselves live in [`primitives/`](../primitives/). This file says ho
 | Product is the default | The design system's accent is indigo unless a root says otherwise: its components are the product's, so the primary button, `primary`, `ring`, checks, switches and focus are indigo everywhere in the studio. The website and other marketing UI set `data-context="marketing"` on their root (a website page has it next to `data-web`) and turn amaranth. The creative button keeps amaranth from `styles/components/button.css`. Replaces "Marketing is the default" in Accent by context (design lead) | 2026-11-23 |
 | Hand cursor | Everything clickable shows the hand cursor: links, buttons, tabs, menu items, options, switches, checkboxes, radios, selects and labels for a field (`styles/globals.css`, base layer). Disabled elements keep the arrow. Tailwind v4 had left buttons on the arrow (design lead) | 2026-11-26 |
 | Inactive tabs | An inactive tab's label is the muted text color in both themes (`components/ui/tabs.tsx`). Stock shadcn used the text color at 60% on light, 4.47:1 on the website's page, under AA; the muted color is 4.95:1 there and 5.26:1 on white. Dark is unchanged (design lead) | 2026-11-30 |
+| Trace description | A trace line's description (its duration or count) is the muted text color, not muted at 70%, which was 3.50:1 on dark and 2.88:1 on light, under AA (`components/ui/trace.tsx`; design lead) | 2026-11-30 |
 
 ## Open
 
