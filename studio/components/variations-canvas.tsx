@@ -6,17 +6,17 @@ import { usePathname, useRouter } from "next/navigation"
 
 import { Switch } from "@qdrant/design-system/components/ui/switch"
 import { cn } from "@qdrant/design-system/lib/utils"
+import { ProductApp } from "@qdrant/product/app"
 
 import Preview from "@/examples/preview"
-import { ServerlessSpace } from "@/product/serverless-space"
 import { variationCss, variations } from "@/lib/variations"
 
 export type VariationView = "components" | "app"
 
 const subscribe = () => () => {}
 
-// One variation of the design system (lib/variations.ts) on the Overview's components or on the App's
-// serverless space. The variation's CSS applies to the whole studio while this page is open, so menus,
+// One variation of the design system (lib/variations.ts) on the Overview's components or on the Console's
+// serverless space (@qdrant/product). The variation's CSS applies to the whole studio while this page is open, so menus,
 // popovers and dialogs (which open outside the canvas) follow it too. Product UI, so the accent is indigo,
 // the design system's default.
 export function VariationsCanvas({ id, view }: { id: string; view: VariationView }) {
@@ -58,7 +58,13 @@ export function VariationsCanvas({ id, view }: { id: string; view: VariationView
           <span className={view === "app" ? "text-foreground" : "text-muted-foreground"}>App</span>
         </div>
       </header>
-      {view === "app" ? <ServerlessSpace /> : mounted && <Preview />}
+      {view === "app" ? (
+        <div className="h-[calc(100svh-7rem)] min-h-160 border-t">
+          <ProductApp start={{ screen: "serverless-space" }} serverless scroll />
+        </div>
+      ) : (
+        mounted && <Preview />
+      )}
     </div>
   )
 }

@@ -53,6 +53,7 @@ Code packages in one pnpm workspace. Run `pnpm install` once from the repo root,
 | --- | --- | --- |
 | [`design-system/`](design-system/) | New, 2026-11-12 | The UI component library: shadcn on Base UI, styled only through the primitives. Dark by default, with a light theme |
 | [`web/`](web/) | New, empty | Sections of the marketing web pages, built from the design system |
+| [`product/`](product/) | New, 2026-11-30 | The product UI library: the Qdrant Cloud Console and Web UI rebuilt from the design system as interactive apps |
 | [`studio/`](studio/) | New, 2026-11-12 | The workshop app: every design system component with its states, the web sections, and live controls to try values. Never ships |
 
 ## Review

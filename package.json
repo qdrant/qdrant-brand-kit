@@ -8,7 +8,7 @@
     "build": "pnpm --filter studio build",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",
-    "format": "prettier --write \"design-system/**/*.{ts,tsx,css}\" \"web/**/*.{ts,tsx}\" \"studio/**/*.{ts,tsx}\"",
+    "format": "prettier --write \"design-system/**/*.{ts,tsx,css}\" \"product/**/*.{ts,tsx}\" \"web/**/*.{ts,tsx}\" \"studio/**/*.{ts,tsx}\"",
     "tokens": "node primitives/build.mjs",
     "tokens:check": "node primitives/build.mjs --check"
   },
