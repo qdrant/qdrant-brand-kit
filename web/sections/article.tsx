@@ -220,7 +220,7 @@ export function Article({
       cardPattern={cardPattern}
       spacing="compact"
       id={id}
-      className={cn("overflow-visible", className)}
+      className={className}
       innerClassName="flex flex-col gap-10 lg:gap-14"
     >
       <header className="flex max-w-3xl flex-col gap-6">

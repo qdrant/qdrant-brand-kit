@@ -95,7 +95,7 @@ function PostCard({ post, images, size = "md", className }: { post: Post; images
       )}
       <div className={cn("flex flex-1 flex-col gap-2", !row && (size === "lg" ? "p-6 lg:p-8" : "p-6"), row && "min-w-0")}>
         {post.tag && <p className={cn(type.xsmall, "font-mono uppercase")}>{post.tag}</p>}
-        <h3 className={cn(size === "lg" ? `${type.h6} md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height)` : heading.card, row && "text-(length:--qd-font-size-16) leading-snug")}>
+        <h3 className={cn(size === "lg" ? `${type.h6} md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height)` : row ? heading.item : heading.card)}>
           {/* The whole card is the link: the title's link stretches over it. */}
           <a href={post.href} className="web-link-quiet outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline">
             {post.title}
