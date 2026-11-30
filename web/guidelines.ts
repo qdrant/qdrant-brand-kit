@@ -355,8 +355,25 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Effects belong in sections, never in components",
-        text: "Glows, background lights and textures are built in the section, in palette colors, behind the content, and softer on light. The design system's components stay quiet. No effects for now: they come in a later style stage.",
-        decided: "Design lead, 2026-11-16 and 2026-11-21",
+        text: "Glows, background lights and textures are built in the section, in palette colors, behind the content, and softer on light. The design system's components stay quiet. Glow is fine in illustrations, patterns and shaders (2026-11-30); never in the design system's components, and Qbot keeps its own glow (.qd-mascot--glow).",
+        decided: "Design lead, 2026-11-16, 2026-11-21 and 2026-11-30",
+      },
+      {
+        title: "three.js for 3D",
+        text: "three.js is the website's engine for real 3D (heroes, illustrations, diagrams in depth), next to visuals/scene.tsx, which keeps the flat canvas and WebGL patterns and shaders. Every three.js scene runs on the shared stage, which loads three.js only where a scene is shown and releases it off screen. The dev team builds qdrant.tech in another repo and ships three.js there too.",
+        decided: "Design lead, 2026-11-30",
+        source: "web/patterns/explorations/three/stage.tsx",
+      },
+      {
+        title: "Patterns and illustrations may hold text",
+        text: "A pattern, illustration or shader may hold text that's part of its drawing: labels, values, tags and readouts. It never sits under a section's own text (titles, descriptions, stats, buttons), which stays clear.",
+        decided: "Design lead, 2026-11-30",
+      },
+      {
+        title: "Illustrations and shaders use the palette's other ramps",
+        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors. They stay in the palette, through the website's variables.",
+        decided: "Design lead, 2026-11-30",
+        source: "primitives/colors/",
       },
     ],
   },
@@ -394,8 +411,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Graphics are diagrams, true to the docs",
-        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels, result chips on the surface color with a hairline, connectors in indigo, the one key result marked in amaranth, the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame.",
-        decided: "Design lead, 2026-11-26",
+        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips on the surface color with a hairline, connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame.",
+        decided: "Design lead, 2026-11-26 and 2026-11-30",
         source: "web/visuals/diagrams, web/visuals/home.tsx",
       },
       {
