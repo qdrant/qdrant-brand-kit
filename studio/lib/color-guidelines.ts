@@ -132,13 +132,25 @@ export const guideSections: GuideSection[] = [
   {
     id: "pairings",
     title: "Approved pairings",
-    status: "proposed",
+    status: "decided",
+    decided: "Design lead, 2026-11-30",
+    review: "The pattern columns need the visual designer's yes",
     summary:
-      "What goes on what. Each surface has its text, its marks and its button. A pairing that isn't here needs a contrast check first.",
+      "What goes on what, for every surface we use: neutrals, the soft tints, the patterns and a light card on a pattern. A pairing that isn't here needs a contrast check first.",
     rules: [
       {
-        lead: "Text sits on neutrals or on a dark pattern.",
-        text: "White on dark surfaces and patterns, neutral-900 on light ones. Never on a flat amaranth or indigo fill.",
+        lead: "Titles and body text sit on neutrals or a dark pattern.",
+        text: "White on dark surfaces and patterns, neutral-900 on light ones and on a light card.",
+        kind: "must",
+      },
+      {
+        lead: "Small text on a soft tint, labels on a solid.",
+        text: "A kicker, chip or tag on its family's tint, in that family's text color (primary.text on primary.subtle, secondary.text on secondary.subtle). A button label on a 600 solid. Never a title or paragraph on a solid amaranth or indigo fill.",
+        kind: "must",
+      },
+      {
+        lead: "On an indigo pattern, links, marks and icons are white.",
+        text: "Indigo on indigo blends in. Indigo marks sit on neutrals, a light card or their own tint.",
         kind: "must",
       },
       {
@@ -147,12 +159,8 @@ export const guideSections: GuideSection[] = [
         kind: "never",
       },
       {
-        lead: "Indigo marks need a neutral behind them.",
-        text: "Links, nodes and icons in indigo sit on neutral surfaces. On an indigo pattern, marks and icons are white.",
-      },
-      {
-        lead: "Keep amaranth away from red.",
-        text: "The brand accent never sits next to an error, so neither reads as the other.",
+        lead: "Keep amaranth apart from red.",
+        text: "On marketing pages and forms, errors show in red text and icons through the status roles, never next to the amaranth button. In the product the accent is indigo, so they don't meet.",
         kind: "never",
       },
     ],

@@ -132,6 +132,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css",
       },
       {
+        title: "Text on color: small on a tint, labels on a solid, and amaranth apart from red",
+        text: "Titles and body text sit on neutrals. A kicker, chip or tag may sit on its family's soft tint (950 on dark, 100 on light) in that family's text color, and a button label on a 600 solid; never a title or paragraph on a solid amaranth or indigo fill. Errors on a page or form show in red text and icons through the status roles, never next to the amaranth button, so neither reads as the other. The full pairing matrix is on the studio's Color page, Guidelines.",
+        decided: "Design lead, 2026-11-30",
+        source: "studio/lib/color-guidelines.ts",
+      },
+      {
         title: "Focus is indigo",
         text: "Every focus ring and focused field on the website is indigo (indigo-600 at 30%, 40% on buttons), never amaranth: an amaranth ring next to a field reads like an error. It's the design system's ring in every context.",
         decided: "Design lead, 2026-11-24",

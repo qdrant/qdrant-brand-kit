@@ -881,12 +881,18 @@ function ThemesVisual() {
 
 // ---- 04 Approved pairings --------------------------------------------------------------------------------------------
 
+// A surface in the matrix. Tints differ by theme, so their cells show dark (950) and light (100) side by side.
 type Surface = {
   id: string
   name: string
-  style: React.CSSProperties
-  light?: boolean
+  note?: string
+  style?: React.CSSProperties
+  tint?: string
+  card?: boolean
 }
+const patternStyle = (family: string) => ({
+  background: `linear-gradient(160deg, ${c(family, 975)}, ${c(family, 800)})`,
+})
 const surfaces: Surface[] = [
   {
     id: "dark",
@@ -897,146 +903,196 @@ const surfaces: Surface[] = [
     id: "light",
     name: "Neutral, light",
     style: { background: c("neutral", 0) },
-    light: true,
   },
   {
-    id: "indigo",
-    name: "Indigo pattern",
-    style: {
-      background: `linear-gradient(160deg, ${c("indigo", 975)}, ${c("indigo", 800)})`,
-    },
+    id: "indigo-tint",
+    name: "Indigo tint",
+    note: "950 dark, 100 light",
+    tint: "indigo",
   },
   {
-    id: "amaranth",
-    name: "Amaranth pattern",
-    style: {
-      background: `linear-gradient(160deg, ${c("amaranth", 975)}, ${c("amaranth", 800)})`,
-    },
+    id: "amaranth-tint",
+    name: "Amaranth tint",
+    note: "950 dark, 100 light",
+    tint: "amaranth",
+  },
+  { id: "indigo", name: "Indigo pattern", style: patternStyle("indigo") },
+  { id: "amaranth", name: "Amaranth pattern", style: patternStyle("amaranth") },
+  {
+    id: "card",
+    name: "Light card on a pattern",
+    style: patternStyle("indigo"),
+    card: true,
   },
 ]
 
-type Cell = { ok: boolean; note?: string; render: React.ReactNode }
+// A cell: approved or never, an optional note, and what it shows (by theme for a tint).
+type Cell = {
+  ok: boolean
+  note?: string
+  render: (mode: Mode) => React.ReactNode
+}
+const on = (render: (mode: Mode) => React.ReactNode, note?: string): Cell => ({
+  ok: true,
+  render,
+  note,
+})
+const never = (
+  render: (mode: Mode) => React.ReactNode,
+  note?: string
+): Cell => ({ ok: false, render, note })
+
+const textStep = (family: string, mode: Mode) =>
+  c(family, mode === "dark" ? 400 : family === "amaranth" ? 800 : 700)
 
 function PairingsVisual() {
-  const rows: { name: string; cells: Record<string, Cell> }[] = [
+  const title = (color: string) => () => (
+    <span className="text-lg font-medium" style={{ color }}>
+      Aa
+    </span>
+  )
+  const kicker = (color: (m: Mode) => string) => (m: Mode) => (
+    <span
+      className="font-mono text-[11px] uppercase"
+      style={{ color: color(m) }}
+    >
+      Kicker
+    </span>
+  )
+  const white = c("neutral", 0)
+  const rows: { name: string; cells: Record<string, Cell | undefined> }[] = [
     {
-      name: "Text",
+      name: "Titles and body text",
       cells: {
-        dark: {
-          ok: true,
-          render: (
-            <span className="text-lg font-medium text-neutral-50">Aa</span>
-          ),
-        },
-        light: {
-          ok: true,
-          render: (
-            <span className="text-lg font-medium text-neutral-900">Aa</span>
-          ),
-        },
-        indigo: {
-          ok: true,
-          render: (
-            <span className="text-lg font-medium text-neutral-0">Aa</span>
-          ),
-        },
-        amaranth: {
-          ok: true,
-          render: (
-            <span className="text-lg font-medium text-neutral-0">Aa</span>
-          ),
-        },
+        dark: on(title(c("neutral", 50))),
+        light: on(title(c("neutral", 900))),
+        "indigo-tint": never(
+          (m) => title(textStep("indigo", m))(),
+          "Small text only"
+        ),
+        "amaranth-tint": never(
+          (m) => title(textStep("amaranth", m))(),
+          "Small text only"
+        ),
+        indigo: on(title(white)),
+        amaranth: on(title(white)),
+        card: on(title(c("neutral", 900))),
+      },
+    },
+    {
+      name: "Kicker, chip or tag",
+      cells: {
+        dark: on(kicker(() => c("indigo", 400))),
+        light: on(kicker(() => c("indigo", 700))),
+        "indigo-tint": on(
+          kicker((m) => textStep("indigo", m)),
+          "In its family's text color"
+        ),
+        "amaranth-tint": on(
+          kicker((m) => textStep("amaranth", m)),
+          "In its family's text color"
+        ),
+        indigo: on(kicker(() => white)),
+        amaranth: on(kicker(() => white)),
+        card: on(kicker(() => c("indigo", 700))),
       },
     },
     {
       name: "Button",
       cells: {
-        dark: { ok: true, render: <PairButton /> },
-        light: { ok: true, render: <PairButton /> },
-        indigo: { ok: true, render: <PairButton /> },
-        amaranth: {
-          ok: false,
-          note: "Only on the pattern's dark part",
-          render: <PairButton />,
-        },
+        dark: on(() => <PairButton />),
+        light: on(() => <PairButton />),
+        indigo: on(() => <PairButton />),
+        amaranth: never(
+          () => <PairButton />,
+          "Only on the pattern's dark part"
+        ),
+        card: on(() => <PairButton />),
       },
     },
     {
       name: "Logo",
       cells: {
-        dark: {
-          ok: true,
-          render: <Logo variant="dark" className="h-4 self-center" />,
-        },
-        light: {
-          ok: true,
-          render: <Logo variant="light" className="h-4 self-center" />,
-        },
-        indigo: {
-          ok: true,
-          render: <Logo variant="dark" className="h-4 self-center" />,
-        },
-        amaranth: {
-          ok: false,
-          note: "The White logo instead",
-          render: <Logo variant="dark" className="h-4 self-center" />,
-        },
+        dark: on(() => <Logo variant="dark" className="h-4 self-center" />),
+        light: on(() => <Logo variant="light" className="h-4 self-center" />),
+        indigo: on(() => <Logo variant="dark" className="h-4 self-center" />),
+        amaranth: never(
+          () => <Logo variant="dark" className="h-4 self-center" />,
+          "The White logo instead"
+        ),
+        card: on(() => <Logo variant="light" className="h-4 self-center" />),
       },
     },
     {
       name: "Indigo link or mark",
       cells: {
-        dark: { ok: true, render: <PairLink step={400} /> },
-        light: { ok: true, render: <PairLink step={700} /> },
-        indigo: {
-          ok: false,
-          note: "White instead",
-          render: <PairLink step={400} />,
-        },
-        amaranth: {
-          ok: false,
-          note: "White instead",
-          render: <PairLink step={400} />,
-        },
+        dark: on(() => <PairLink step={400} />),
+        light: on(() => <PairLink step={700} />),
+        "indigo-tint": on((m) => <PairLink step={m === "dark" ? 400 : 700} />),
+        "amaranth-tint": never((m) => (
+          <PairLink step={m === "dark" ? 400 : 700} />
+        )),
+        indigo: never(() => <PairLink step={400} />, "White instead"),
+        amaranth: never(() => <PairLink step={400} />, "White instead"),
+        card: on(() => <PairLink step={700} />),
       },
     },
     {
       name: "Icon in a supporting color",
       cells: {
-        dark: {
-          ok: true,
-          render: <IconTile family="teal" mode="dark" icon={Database} />,
-        },
-        light: {
-          ok: true,
-          render: <IconTile family="teal" mode="light" icon={Database} />,
-        },
-        indigo: {
-          ok: false,
-          note: "White icons on a pattern",
-          render: <IconTile family="teal" mode="dark" icon={Database} />,
-        },
-        amaranth: {
-          ok: false,
-          note: "White icons on a pattern",
-          render: <IconTile family="teal" mode="dark" icon={Database} />,
-        },
+        dark: on(() => <IconTile family="teal" mode="dark" icon={Database} />),
+        light: on(() => (
+          <IconTile family="teal" mode="light" icon={Database} />
+        )),
+        "indigo-tint": never(
+          (m) => (
+            <Database
+              className="size-4"
+              style={{ color: c("teal", m === "dark" ? 400 : 600) }}
+            />
+          ),
+          "An icon takes its tile's family"
+        ),
+        "amaranth-tint": never(
+          (m) => (
+            <Database
+              className="size-4"
+              style={{ color: c("teal", m === "dark" ? 400 : 600) }}
+            />
+          ),
+          "Never an amaranth tile"
+        ),
+        indigo: never(
+          () => <IconTile family="teal" mode="dark" icon={Database} />,
+          "White icons on a pattern"
+        ),
+        amaranth: never(
+          () => <IconTile family="teal" mode="dark" icon={Database} />,
+          "White icons on a pattern"
+        ),
+        card: on(() => <IconTile family="teal" mode="light" icon={Database} />),
       },
     },
   ]
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[760px] border-separate border-spacing-2 text-left text-sm">
+      <table className="w-full min-w-[1080px] border-separate border-spacing-2 text-left text-sm">
         <thead>
           <tr>
-            <th className="w-40" />
+            <th className="w-36" />
             {surfaces.map((s) => (
-              <th
-                key={s.id}
-                className="px-1 font-mono text-[11px] font-normal text-muted-foreground uppercase"
-              >
-                {s.name}
+              <th key={s.id} className="px-1 align-bottom font-normal">
+                <span className="flex flex-col">
+                  <span className="font-mono text-[11px] text-muted-foreground uppercase">
+                    {s.name}
+                  </span>
+                  {s.note && (
+                    <span className="text-[11px] text-muted-foreground">
+                      {s.note}
+                    </span>
+                  )}
+                </span>
               </th>
             ))}
           </tr>
@@ -1049,26 +1105,22 @@ function PairingsVisual() {
               </th>
               {surfaces.map((s) => {
                 const cell = row.cells[s.id]
-                if (!cell) return <td key={s.id} />
                 return (
                   <td key={s.id} className="align-top">
-                    <div className="flex flex-col gap-1.5">
-                      <div
-                        className={cn(
-                          "relative grid h-20 place-items-center rounded-md border",
-                          !cell.ok && "opacity-90"
+                    {cell ? (
+                      <div className="flex flex-col gap-1.5">
+                        <PairCell surface={s} cell={cell} />
+                        {cell.note && (
+                          <span className="text-[11px] text-muted-foreground">
+                            {cell.note}
+                          </span>
                         )}
-                        style={s.style}
-                      >
-                        {cell.render}
-                        <Verdict ok={cell.ok} />
                       </div>
-                      {cell.note && (
-                        <span className="text-[11px] text-muted-foreground">
-                          {cell.note}
-                        </span>
-                      )}
-                    </div>
+                    ) : (
+                      <div className="grid h-20 place-items-center rounded-md border border-dashed text-[11px] text-muted-foreground">
+                        Not used
+                      </div>
+                    )}
                   </td>
                 )
               })}
@@ -1076,6 +1128,41 @@ function PairingsVisual() {
           ))}
         </tbody>
       </table>
+    </div>
+  )
+}
+
+function PairCell({ surface, cell }: { surface: Surface; cell: Cell }) {
+  if (surface.tint) {
+    const family = surface.tint
+    return (
+      <div className="relative grid h-20 grid-cols-2 overflow-hidden rounded-md border">
+        {modes.map((m) => (
+          <span
+            key={m}
+            className="grid place-items-center"
+            style={{ background: c(family, m === "dark" ? 950 : 100) }}
+          >
+            {cell.render(m)}
+          </span>
+        ))}
+        <Verdict ok={cell.ok} />
+      </div>
+    )
+  }
+  return (
+    <div
+      className="relative grid h-20 place-items-center rounded-md border"
+      style={surface.style}
+    >
+      {surface.card ? (
+        <span className="grid h-[70%] w-[80%] place-items-center rounded-sm bg-neutral-0">
+          {cell.render("light")}
+        </span>
+      ) : (
+        cell.render(surface.id === "light" ? "light" : "dark")
+      )}
+      <Verdict ok={cell.ok} />
     </div>
   )
 }
