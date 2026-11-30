@@ -10,19 +10,21 @@
 //
 // Config (window.BG_CONFIG): { background: "#0B0F19", k: 5, milkyWay: 0 }
 //   milkyWay: 0 for plain stars; 0..1 sets a Milky Way band behind the planet at that strength.
+//   space: 0..1, how much of the space behind the planet shows (its stars, star powder and glow); 0.7 by default
+//   (2026-11-27).
 //
 // Usage: const scene = mount(heroElement, options); ... scene.destroy();
 import { createKit, responsive } from "../kit.js";
 import { createVectorKit } from "../vector-kit.js";
 import { MilkyWayGLSL } from "../milkyway-glsl.js";
 
-export const defaults = {"background": "#0B0F19", "k": 5, "milkyWay": 0.25, "interactive": true, "clicks": true, "idleMotion": true, "boostOn": null, "labels": true, "pauseButton": false, "quietZone": null, "planet": {"x": 0.5, "y": 0.68, "size": 0.17}, "breakpoints": [{"maxWidth": 699, "planet": {"y": 0.76, "size": 0.1}}]};
+export const defaults = {"background": "#0B0F19", "k": 5, "milkyWay": 0.25, "space": 0.7, "interactive": true, "clicks": true, "idleMotion": true, "boostOn": null, "labels": true, "pauseButton": false, "quietZone": null, "planet": {"x": 0.5, "y": 0.68, "size": 0.17}, "breakpoints": [{"maxWidth": 699, "planet": {"y": 0.76, "size": 0.1}}]};
 
 function mountOnce(hero, options) {
   const SpaceKit = createKit(hero, options);
   const VectorKit = createVectorKit(SpaceKit);
   const ready = (async () => {
-    const CFG = Object.assign({ background: "#0B0F19", k: 5, milkyWay: 0 }, options);
+    const CFG = Object.assign({ background: "#0B0F19", k: 5, milkyWay: 0, space: 1 }, options);
     const { hero } = SpaceKit;
     let THREE;
     try {
@@ -35,7 +37,8 @@ function mountOnce(hero, options) {
     const renderer = SpaceKit.renderer(THREE, { maxDpr: 2, antialias: true });
     if (!renderer) return SpaceKit.fallback();
 
-    const RED = new THREE.Color("#DC244C"), HOT = new THREE.Color("#8385FF"), MAIN = new THREE.Color("#6047FF");
+    // The overlay's lines in the tone's data colors (kit.js, TONES); the query's crosshair amaranth-600 (white-ish in Real).
+    const RED = new THREE.Color(SpaceKit.palette.cross), MAIN = new THREE.Color(SpaceKit.palette.lines[0]), HOT = new THREE.Color(SpaceKit.palette.lines[1]);
     const NS = 1100, NR = 3400;
     const RING_IN = 1.45, RING_OUT = 2.3, GAP_IN = 1.82, GAP_OUT = 1.9;
 
@@ -53,6 +56,7 @@ function mountOnce(hero, options) {
       u_mouse: { value: new THREE.Vector2(-999, -999) },
       u_wave: { value: new THREE.Vector3(0, 0, -99) },
       u_milky: { value: CFG.milkyWay },
+      u_space: { value: CFG.space },
       u_par: { value: new THREE.Vector2() },
       u_mwA: { value: null },
       u_mwB: { value: null },
@@ -107,7 +111,7 @@ function mountOnce(hero, options) {
       ${SpaceKit.FS_HEAD}
       ${VectorKit.GLSL}
       ${MilkyWayGLSL}
-      uniform vec2 u_center; uniform float u_R; uniform float u_milky; uniform vec2 u_par;
+      uniform vec2 u_center; uniform float u_R; uniform float u_milky; uniform float u_space; uniform vec2 u_par;
       uniform sampler2D u_mwA; uniform sampler2D u_mwB; uniform vec3 u_mwT;
       // The Milky Way's slow field, drawn at times u_mwT.x and u_mwT.y (see mwFields below), read where it holds sp.
       vec4 mwRead(sampler2D tex, vec2 sp, float tc) {
@@ -122,16 +126,17 @@ function mountOnce(hero, options) {
         if (u_milky > 0.) {
           vec2 sp = milkyWaySpace(p, cssRes(), u_time, u_par);
           vec4 f = mix(mwRead(u_mwA, sp, u_mwT.x), mwRead(u_mwB, sp, u_mwT.y), u_mwT.z);
-          col = milkyWayLight(f, sp, u_time, u_milky);
+          col = milkyWayLight(f, sp, u_time, u_milky, u_space);
         } else {
-          col = stars(p, 7., .1, 2., u_time, .35) + stars(p, 80., .14, 9., u_time, .8);
+          col = stars(p, 7., .1 * u_space, 2., u_time, .35) + stars(p, 80., .14 * u_space, 9., u_time, .8);
         }
         vec2 d = (p - u_center) / u_R;
         float r = length(d);
         vec2 l = normalize(vec2(LIGHT.x, -LIGHT.y));
         float side = .5 + .5 * dot(r > 0. ? d / r : vec2(0.), l);
-        col += mix(C_DEEP, C_MAIN, side) * exp(-max(r - 1., 0.) * 9.) * (.08 + .3 * side) * step(1., r);
-        col += C_DEEP * exp(-r * 1.4) * .25;
+        // The planet's atmosphere is the data's color; the space around it the space's (tone, 2026-11-27).
+        col += mix(D_DEEP, D_MAIN, side) * exp(-max(r - 1., 0.) * 9.) * (.08 + .3 * side) * step(1., r) * D_GAIN;
+        col += D_DEEP * exp(-r * 1.4) * .25 * D_GAIN;
         vec4 o = finish(col, p, .4);
         float body = smoothstep(1.02, .98, r);               // the planet's body hides what is behind it
       #ifdef HS_LIGHT
@@ -178,8 +183,8 @@ function mountOnce(hero, options) {
           gl_PointSize = max(size, 1.2) * u_dpr;
           vSize = size;
           float rim = pow(1. - max(v.z, 0.), 2.5) * smoothstep(.1, .7, lit);
-          vec3 col = mix(C_DEEP * .8, mix(C_MAIN, C_HOT, smoothstep(.5, 1., lit)), smoothstep(.04, .45, lit));
-          vCol = col + C_HOT * (rim * .3 + wave * .9 + aHi * .7 + hover * .3);
+          vec3 col = mix(D_DEEP * .8, mix(D_MAIN, D_HOT, smoothstep(.5, 1., lit)), smoothstep(.04, .45, lit));
+          vCol = (col + D_HOT * (rim * .3 + wave * .9 + aHi * .7 + hover * .3)) * D_GAIN;
           vA = front * (.12 + .88 * lit) + wave * .4 + aHi * .4;
         }`,
       fragmentShader: /* glsl */ `
@@ -251,7 +256,7 @@ function mountOnce(hero, options) {
           gl_Position = projectionMatrix * modelViewMatrix * vec4(s, 0., 1.);
           gl_PointSize = (1.3 + 1.6 * aRing.w + wave * 1.5 + aHi * 3.) * u_dpr;
           vA = (1. - hidden) * (shade * (.22 + .6 * aRing.w) * (1. + hover * .8) + wave * .8 + aHi);
-          vCol = mix(C_MAIN, C_HOT, .35 + .65 * aRing.w);
+          vCol = mix(D_MAIN, D_HOT, .35 + .65 * aRing.w) * D_GAIN;
         }`,
       fragmentShader: /* glsl */ `
         precision highp float;
@@ -329,10 +334,15 @@ function mountOnce(hero, options) {
     const look = { yaw: 0, tilt: 0.32 };
     const shown = new Map(); // neighbour index -> time it joined the result set
     let tagOpacity = 0;
-    const query = { x: 0, y: 0, ready: false }; // eased, so it glides between the cursor and the ring
-    // The record tag (2026-11-27): it follows the nearest record only while the cursor is around the planet. Otherwise
-    // it rests in one spot to the right of the planet, without its leader line, and never drifts on its own.
-    const tag = { x: 0, y: 0, lead: 0, ready: false };
+    // The query (the red crosshair) and the record tag always travel together (2026-11-27). While the cursor is around
+    // the planet, the query follows it and the tag sits beside the nearest record. Otherwise both rest in one spot on
+    // the front of the ring, right of the planet, the tag beside the query without its leader line, and never drift on
+    // their own; the planet keeps turning under them, so the records they show keep changing. Back to rest they glide
+    // together over RETURN seconds, easing in and out, instead of leaving at speed.
+    const query = { x: 0, y: 0, ready: false, near: false, fromX: 0, fromY: 0, since: 0 };
+    const tag = { x: 0, y: 0, lead: 0, ready: false, offX: 0, offY: 0 };
+    const RETURN = 1.1, REST_A = Math.PI / 2 - 0.85, REST_R = 2.02, TAG_DX = 58, TAG_DY = 40;
+    const inOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
     lab.chip.hidden = true; // no "KNN 5 · 4,500 POINTS" badge (2026-11-27)
 
     function render(t, dt) {
@@ -351,18 +361,28 @@ function mountOnce(hero, options) {
       U.u_yaw.value = look.yaw;
       U.u_tilt.value = look.tilt;
 
-      // The query: the pointer while it's around the planet, or a point riding the front of the ring.
-      let gx, gy;
+      // The query: the pointer while it's around the planet, or its rest spot on the front of the ring.
+      const rv = VectorKit.orient(REST_R * Math.cos(REST_A), 0, REST_R * Math.sin(REST_A), 0, 0.32);
+      const restX = c.x + rv[0] * R, restY = c.y - rv[1] * R;
+      let back = 1; // 0..1 along the glide back to rest
       if (near) {
-        gx = pointer.x; gy = pointer.y;
+        const qk = query.ready ? 1 - Math.exp(-dt * 7) : 1;
+        query.x += (pointer.x - query.x) * qk;
+        query.y += (pointer.y - query.y) * qk;
       } else {
-        const a = Math.PI / 2 + 0.75 * Math.sin(t * 0.16), r = 2.02;
-        const v = VectorKit.orient(r * Math.cos(a), 0, r * Math.sin(a), 0, look.tilt);
-        gx = c.x + v[0] * R; gy = c.y - v[1] * R;
+        // The cursor just left (or it starts at rest): glide from where the query is to the rest spot.
+        if (query.near || !query.ready) {
+          query.fromX = query.ready ? query.x : restX;
+          query.fromY = query.ready ? query.y : restY;
+          query.since = t;
+          tag.offX = tag.ready ? tag.x - query.fromX : TAG_DX;
+          tag.offY = tag.ready ? tag.y - query.fromY : TAG_DY;
+        }
+        back = inOut(Math.min(1, (t - query.since) / RETURN));
+        query.x = query.fromX + (restX - query.fromX) * back;
+        query.y = query.fromY + (restY - query.fromY) * back;
       }
-      const qk = query.ready ? 1 - Math.exp(-dt * 7) : 1;
-      query.x += (gx - query.x) * qk;
-      query.y += (gy - query.y) * qk;
+      query.near = near;
       query.ready = true;
       const qx = query.x, qy = query.y;
       U.u_mouse.value.set(qx, qy);
@@ -394,16 +414,21 @@ function mountOnce(hero, options) {
       });
       over.cross(qx, qy, RED, 0.95);
       // The nearest record's tag: beside it, joined by an elbowed leader line, while the cursor is around the planet;
-      // at rest to the right of the planet otherwise.
+      // otherwise beside the query, moving with it, and still once the query rests.
+      const tk = tag.ready ? 1 - Math.exp(-dt * 6) : 1;
+      if (near) {
+        // Beside the nearest record, or beside the query while no record is in reach (the tag is hidden then).
+        const i = res.length ? res[0][1] : -1;
+        tag.x += ((i >= 0 ? xs[i] : qx) + TAG_DX - tag.x) * tk;
+        tag.y += ((i >= 0 ? ys[i] : qy) + TAG_DY - tag.y) * tk;
+      } else {
+        tag.x = qx + tag.offX + (TAG_DX - tag.offX) * back;
+        tag.y = qy + tag.offY + (TAG_DY - tag.offY) * back;
+      }
+      tag.lead += ((near ? 1 : 0) - tag.lead) * tk;
+      tag.ready = true;
       if (res.length) {
         const [d2, i] = res[0];
-        const restX = c.x + R * 1.15 + 24, restY = c.y + R * 0.45; // right of the planet, over the ring
-        const goX = near ? xs[i] + 58 : restX, goY = near ? ys[i] + 40 : restY;
-        const tk = tag.ready ? 1 - Math.exp(-dt * 6) : 1;
-        tag.x += (goX - tag.x) * tk;
-        tag.y += (goY - tag.y) * tk;
-        tag.lead += ((near ? 1 : 0) - tag.lead) * tk;
-        tag.ready = true;
         tagOpacity += (1 - tagOpacity) * e;
         const la = 0.6 * tagOpacity * tag.lead;
         over.line(xs[i] + 4, ys[i] + 4, tag.x - 20, tag.y, MAIN, la);
