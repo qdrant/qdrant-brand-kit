@@ -32,7 +32,8 @@ export const consoleNav = [
   { label: "Settings", icon: "settings" },
 ] as const
 
-// A cluster's tabs, as the live Console shows them (2026-11-30). Rebuilt: Overview, API Keys, Metrics, Backups.
+// A cluster's tabs, as the live Console shows them (2026-11-30). Rebuilt: Overview, API Keys, Metrics, Backups,
+// Configuration.
 export const clusterTabs = [
   { value: "overview", label: "Overview" },
   { value: "api-keys", label: "API Keys" },
@@ -43,7 +44,8 @@ export const clusterTabs = [
   { value: "inference", label: "Inference" },
   { value: "alerts", label: "Alerts" },
 ] as const
-export type ClusterTab = "overview" | "api-keys" | "metrics" | "backups"
+export type ClusterTab =
+  "overview" | "api-keys" | "metrics" | "backups" | "configuration"
 
 export type Cluster = {
   name: string
@@ -489,7 +491,7 @@ export const regions: Record<
 export const freeCluster = { ram: 1, vcpu: 0.5, disk: 4 }
 
 // Cluster Settings. RAM per node in GiB, by provider; the base vCPU for each RAM step (the live form: 0.5 vCPU at
-// 2 GiB, 1 at 4, 2 at 16), and "More vCPU" doubles it from 4 GiB; the GPU option (NVIDIA T4) only on AWS, from 16
+// 2 GiB, 1 at 4 and 8, 2 at 16), and "More vCPU" doubles it from 4 GiB; the GPU option (NVIDIA T4) only on AWS, from 16
 // GiB. Disk per node starts at four times the RAM and ends at 64 TiB. Disk Speed only on AWS.
 export const nodeCounts = ["1", "2", "3", "4", "5", "6"]
 export const ramSteps: Record<Provider, number[]> = {
@@ -498,8 +500,7 @@ export const ramSteps: Record<Provider, number[]> = {
   azure: [4, 8, 16, 32, 64, 128],
   hybrid: [2, 8, 32, 128, 256, 974, 3891],
 }
-export const baseVcpu = (ram: number) =>
-  ram <= 2 ? 0.5 : ram <= 4 ? 1 : ram <= 16 ? 2 : ram / 8
+export const baseVcpu = (ram: number) => (ram <= 2 ? 0.5 : Math.max(1, ram / 8))
 export const vcpuOptions = {
   base: "Base write performance",
   more: "Improved write performance",
@@ -592,3 +593,35 @@ export const availableBackups = [
   { date: "Nov 27, 2026", size: "408.1 KiB" },
   { date: "Nov 26, 2026", size: "410.6 KiB" },
 ]
+
+// A cluster's Configuration tab (the live Console, 2026-11-30): its fields' help, word for word, and the selects'
+// options.
+export const configurationHelp = {
+  collectionDefaults:
+    "If set, these values will be applied to all newly created collections by default. Existing collections will not be affected. You can change these values on a per-collection basis when creating a collection or updating its configuration.",
+  advanced:
+    "These advanced settings will have an impact on performance and reliability. We recommend using the default values unless you are confident they are required for your use case.",
+  auditLogging:
+    "When enabled, all interactions with the cluster are recorded for security and compliance purposes. File logs are rotated automatically based on the configured schedule and retention policy.",
+  restart:
+    "Database configuration changes will result in a rolling restart of your cluster.",
+  ipRestrictions:
+    "If configured, only requests from the specified CIDRs will be able to access the cluster.",
+  restartMode:
+    "Configure how nodes in the cluster should be restarted during a manual restart or a version upgrade. For more information see the documentation.",
+  rebalance:
+    "Configure the rebalancing strategy ensuring shards are evenly distributed across nodes. For more information see the documentation.",
+}
+export const restartModes = ["Rolling", "Parallel", "Automatic"]
+export const rebalanceStrategies = [
+  "By Count",
+  "By Size",
+  "By Count and Size",
+  "Disabled",
+]
+export const auditRotations = ["Daily"]
+export const configurationDefaults = {
+  replicationFactor: "2",
+  maxLogFiles: "7",
+  cidrs: [] as string[],
+}

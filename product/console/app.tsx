@@ -9,6 +9,7 @@ import { ClusterScreen } from "./cluster"
 import { ClustersScreen } from "./clusters"
 import { CreateClusterScreen } from "./create-cluster"
 import { HybridEnvironmentScreen } from "./hybrid"
+import { ScaleClusterScreen } from "./scale-cluster"
 import { ConsoleShell } from "./shell"
 import { SpaceScreen, SpacesScreen } from "./serverless"
 
@@ -24,6 +25,8 @@ function Screen({ route }: { route: ProductRoute }) {
       return <ClusterScreen cluster={route.cluster} tab={route.tab} />
     case "create-cluster":
       return <CreateClusterScreen />
+    case "scale-cluster":
+      return <ScaleClusterScreen cluster={route.cluster} />
     case "hybrid":
       return <HybridEnvironmentScreen />
     case "serverless-spaces":
@@ -49,7 +52,11 @@ export function ConsoleApp({ scroll }: { scroll?: boolean }) {
     else root.scrollTop = 0
   }, [route])
   return (
-    <ConsoleShell menu={route.screen !== "create-cluster"}>
+    <ConsoleShell
+      menu={
+        route.screen !== "create-cluster" && route.screen !== "scale-cluster"
+      }
+    >
       <div
         ref={box}
         className={cn(

@@ -132,10 +132,14 @@ const accessTags = (key: Key) =>
 // Valid Until for a key made today (the example's today: 30 Nov 2026), in the table's format.
 const validFor = (days: string) =>
   days
-    ? new Date(Date.UTC(2026, 10, 30) + Number(days) * 864e5).toLocaleDateString(
-        "en-US",
-        { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }
-      ) + ", 12:00 AM (UTC)"
+    ? new Date(
+        Date.UTC(2026, 10, 30) + Number(days) * 864e5
+      ).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      }) + ", 12:00 AM (UTC)"
     : "-"
 
 // A dialog inside the product: the screen dims, the dialog sits over it. Esc closes it.

@@ -18,6 +18,7 @@ export type ProductRoute =
       focus?: "type" | "details" | "provider" | "settings"
       provider?: Provider
     }
+  | { screen: "scale-cluster"; cluster: string }
   | { screen: "hybrid" }
   | { screen: "serverless-spaces" }
   | { screen: "serverless-space"; space?: string }

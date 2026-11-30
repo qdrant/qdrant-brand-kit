@@ -79,13 +79,20 @@ import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
 import { ApiKeysTab } from "./api-keys"
 import { BackupsTab } from "./backups"
+import { ConfigurationTab } from "./configuration"
 import { MetricsTab } from "./metrics"
 
 // A cluster's page, as the live Console shows it (2026-11-30): its name, health and labels, Scale Cluster and
-// Cluster UI, then its tabs. Overview, API Keys, Metrics and Backups are rebuilt; Cluster UI opens the cluster's
-// Web UI. Update Cluster (for an older version) comes from the Resilience Figma and the docs' cluster-detail.png.
+// Cluster UI, then its tabs. Overview, API Keys, Metrics, Backups and Configuration are rebuilt; Scale Cluster opens
+// Scale Your Cluster and Cluster UI the cluster's Web UI. Update Cluster (for an older version) comes from the Resilience Figma and the docs' cluster-detail.png.
 
-const builtTabs: ClusterTab[] = ["overview", "api-keys", "metrics", "backups"]
+const builtTabs: ClusterTab[] = [
+  "overview",
+  "api-keys",
+  "metrics",
+  "backups",
+  "configuration",
+]
 
 export function ClusterScreen({
   cluster: name,
@@ -118,7 +125,12 @@ export function ClusterScreen({
           </div>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <Button variant="outline">
+          <Button
+            variant="outline"
+            onClick={() =>
+              go({ screen: "scale-cluster", cluster: cluster.name })
+            }
+          >
             Scale Cluster
             <ArrowUpDown aria-hidden />
           </Button>
@@ -145,6 +157,7 @@ export function ClusterScreen({
       {tab === "metrics" && <MetricsTab nodes={cluster.nodes} />}
       {tab === "api-keys" && <ApiKeysTab cluster={cluster} />}
       {tab === "backups" && <BackupsTab cluster={cluster} />}
+      {tab === "configuration" && <ConfigurationTab />}
     </div>
   )
 }

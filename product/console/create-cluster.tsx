@@ -103,11 +103,11 @@ const start: Settings = {
 
 const providers: Provider[] = ["aws", "google-cloud", "azure", "hybrid"]
 
-const gib = (n: number) =>
+export const gib = (n: number) =>
   n >= 1024 ? `${+(n / 1024).toFixed(1)} TiB` : `${n} GiB`
 
 // The disk slider's steps: doubling from four times the RAM to 64 TiB.
-const diskSteps = (ram: number) => {
+export const diskSteps = (ram: number) => {
   const steps: number[] = []
   for (let n = ram * 4; n < diskMaxGib; n *= 2) steps.push(n)
   return [...steps, diskMaxGib]
@@ -128,8 +128,7 @@ const fit = (s: Settings): Settings => {
   const steps = ramSteps[s.provider]
   const ram = steps.includes(s.ram) ? s.ram : steps[0]!
   const vcpu =
-    (s.vcpu === "gpu" &&
-      (s.provider !== "aws" || ram < vcpuOptions.gpuFrom)) ||
+    (s.vcpu === "gpu" && (s.provider !== "aws" || ram < vcpuOptions.gpuFrom)) ||
     (s.vcpu === "more" && ram < vcpuOptions.moreFrom)
       ? "base"
       : s.vcpu
@@ -138,7 +137,7 @@ const fit = (s: Settings): Settings => {
   return { ...s, ram, vcpu, disk }
 }
 
-function Choice({
+export function Choice({
   checked,
   disabled,
   onSelect,
@@ -400,7 +399,7 @@ function ProviderCard({
 }
 
 // A slider over steps, with its marks under it and the value in a box beside it.
-function StepSlider({
+export function StepSlider({
   label,
   steps,
   value,
@@ -426,10 +425,14 @@ function StepSlider({
           aria-label={label}
         />
         <div className="flex justify-between text-xs text-muted-foreground">
-          {marks.map((mark) => (
+          {/* On a phone only the ends are marked, so the steps never run together. */}
+          {marks.map((mark, i) => (
             <span
               key={mark}
-              className={cn(mark === value && "text-foreground")}
+              className={cn(
+                mark === value && "text-foreground",
+                i > 0 && i < marks.length - 1 && "@max-[36rem]:hidden"
+              )}
             >
               {gib(mark)}
             </span>
@@ -663,8 +666,7 @@ export function SummaryCard({
               gib(s.disk),
             ],
           ]
-  const title =
-    s.plan === "dedicated" && hybrid ? "Hybrid Cluster" : plan.title
+  const title = s.plan === "dedicated" && hybrid ? "Hybrid Cluster" : plan.title
   return (
     <Card className="w-72 shrink-0 self-start @max-[48rem]:w-full">
       <CardHeader className="flex flex-row items-center gap-2 border-b">

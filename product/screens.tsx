@@ -54,7 +54,8 @@ export const screens: ScreenEntry[] = [
     name: "Cluster overview",
     description:
       "A cluster's labels, details and endpoint, Update Cluster for an older version, its nodes, Access the Cluster and Use the API.",
-    source: "Live Console (cloud.qdrant.io), 2026-11-30; Update Cluster from the Resilience Figma 20251:35732",
+    source:
+      "Live Console (cloud.qdrant.io), 2026-11-30; Update Cluster from the Resilience Figma 20251:35732",
     start: {
       screen: "cluster",
       cluster: "ultimate-cluster-name",
@@ -67,7 +68,8 @@ export const screens: ScreenEntry[] = [
     name: "Cluster metrics",
     description:
       "The observability banner, then Resources for a node: RAM and CPU over a week. Hover reads every series; the legend hides one.",
-    source: "Live Console (cloud.qdrant.io), 2026-11-30; the curves from qdrant.tech metrics.png",
+    source:
+      "Live Console (cloud.qdrant.io), 2026-11-30; the curves from qdrant.tech metrics.png",
     start: {
       screen: "cluster",
       cluster: "specific-gecko-rose",
@@ -80,7 +82,8 @@ export const screens: ScreenEntry[] = [
     name: "Cluster API keys",
     description:
       "The cluster's Database API keys; Create opens Create API Key (Global or Collection Access), then API Key Created.",
-    source: "Live Console (cloud.qdrant.io), 2026-11-30; API Key Created from the docs' api-key.png",
+    source:
+      "Live Console (cloud.qdrant.io), 2026-11-30; API Key Created from the docs' api-key.png",
     start: {
       screen: "cluster",
       cluster: "ultimate-cluster-name",
@@ -99,6 +102,28 @@ export const screens: ScreenEntry[] = [
       cluster: "specific-gecko-rose",
       tab: "backups",
     },
+  },
+  {
+    id: "cluster-configuration",
+    app: "Qdrant Cloud Console",
+    name: "Cluster configuration",
+    description:
+      "Database Configuration (collection defaults, optimizations, audit logging) and Cluster Configuration (IP restrictions, restart mode, shard rebalancing), each saved on its own.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30",
+    start: {
+      screen: "cluster",
+      cluster: "specific-gecko-rose",
+      tab: "configuration",
+    },
+  },
+  {
+    id: "scale-cluster",
+    app: "Qdrant Cloud Console",
+    name: "Scale Your Cluster",
+    description:
+      "Nodes, RAM, vCPU and disk (which only grows) for an existing cluster, with its summary; Scale Cluster lights up once something changes.",
+    source: "Live Console (cloud.qdrant.io), 2026-11-30",
+    start: { screen: "scale-cluster", cluster: "test-cluster" },
   },
   {
     id: "create-cluster",

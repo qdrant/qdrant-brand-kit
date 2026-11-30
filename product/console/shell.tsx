@@ -25,7 +25,7 @@ import { type ProductRoute, useProduct } from "../lib/route"
 // with the logo, the account switcher, the Console's pages in one list, and the user and Get Support at the bottom;
 // no bar across the top. The menu moves between the rebuilt screens; its other items are there, as in the Console,
 // and stay still. Under 576px wide (a phone) the menu drops out for a bar with the logo, so the screen keeps its
-// text size. The create flow has no menu: a bar with the logo and Cancel, as in the live app.
+// text size. The create and scale flows have no menu: a bar with the logo and Cancel, as in the live app.
 
 const activeFor = (route: ProductRoute) =>
   route.screen === "hybrid"
@@ -55,7 +55,7 @@ export function ConsoleShell({
   menu = true,
   children,
 }: {
-  // The create flow has no side menu, as in the live app.
+  // The create and scale flows have no side menu, as in the live app.
   menu?: boolean
   children: React.ReactNode
 }) {
@@ -129,7 +129,19 @@ export function ConsoleShell({
       )}
       <div className="flex min-w-0 flex-1 flex-col">
         {!menu ? (
-          <TopBar onCancel={() => go({ screen: "clusters" })} />
+          <TopBar
+            onCancel={() =>
+              go(
+                route.screen === "scale-cluster"
+                  ? {
+                      screen: "cluster",
+                      cluster: route.cluster,
+                      tab: "overview",
+                    }
+                  : { screen: "clusters" }
+              )
+            }
+          />
         ) : (
           <div className="hidden @max-[36rem]:contents">
             <TopBar />
