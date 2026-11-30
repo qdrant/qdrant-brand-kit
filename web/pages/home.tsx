@@ -96,10 +96,14 @@ export function HomePage() {
     >
       <Navbar variant="full" menus={menus} {...navActions} />
       <Hero
-        layout="centered"
+        layout="split"
+        pattern={["space"]}
         {...homeHero}
         visual={<HeroPlanet />}
         visualFrame="none"
+        // 96px above on desktop and 48px below, so the proof row sits close to the logo grid and the grid shows above
+        // the fold (design lead, 2026-11-30).
+        className="lg:py-0 lg:pt-24 lg:pb-12"
       />
       <LogoCloud
         layout="grid"
@@ -175,6 +179,8 @@ export function HomePage() {
         items={homeBuilders.items.map((item, i) => ({
           ...item,
           visual: builderVisuals[i] ?? undefined,
+          // The Web UI has its own browser window.
+          visualFrame: i === 1 ? ("none" as const) : undefined,
         }))}
       />
       <FeatureTabs

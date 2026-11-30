@@ -265,8 +265,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "The hero has no rails, and its proof row is plain",
-        text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the muted text with an indigo icon, centered under the hero's visual, never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual (the home page's planet) gets more room around it, 64px above and below (2026-11-26).",
-        decided: "Design lead, 2026-11-26",
+        text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the primary text color (2026-11-30, for visibility) with an indigo icon, under the hero's visual (centered in a centered hero, from the left in a split one), never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual in a centered hero gets more room around it, 64px above and below (2026-11-26). The home page's hero is split (2026-11-30): its text on the left and the vector planet on the right (its ring tilted toward the viewer and rolled from lower left to upper right; from lg the planet reaches into the page's right margin and the hero's padding, never nearer the text), over the Space pattern (sparse square stars, a few haloed and blinking, and a faint, dark blue light at the bottom, with no grain). On desktop it has 96px above, the same 96px between the text and planet and the proof row (so the space under the buttons matches the space above the prompt), and 48px below, so the proof row sits close to the logo grid and the grid shows above the fold: the one section under the 80px minimum.",
+        decided: "Design lead, 2026-11-26 and 2026-11-30",
         source: "web/sections/hero.tsx",
       },
       {
@@ -301,9 +301,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A visual's frame hugs the visual",
-        text: "A product screen, diagram or image sits in a frame (a plate in a tray) exactly its size, never in a bigger box, and on the outer side of its row when there's room (the right when the visual is on the right). A visual with its own look, like the globe, sits bare. Product screens are set in from the frame's top-left corner and cropped at its right and bottom, so the frame's surface shows around them.",
+        text: "A product screen, diagram or image sits in a frame (a plate in a tray) exactly its size, never in a bigger box, and on the outer side of its row when there's room (the right when the visual is on the right). A visual with its own look, like the globe or a product screen in its browser window (below), sits bare. The Resilience page's product screens are set in from the frame's top-left corner and cropped at its right and bottom, so the frame's surface shows around them.",
         decided: "Design lead, 2026-11-22",
         source: "web/visuals/, web/sections/feature-rows.tsx",
+      },
+      {
+        title: "Product screens are the whole app in a browser window",
+        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a bezel of the plate with the three window dots, scaled down to fit and fading into the page at the bottom. Layout, labels and figures follow the site's screenshot; the parts are the design system's, in data-context=\"product\". On phones the window keeps half its size and crops at the right, so the app stays readable. The window is the frame, so the section shows it bare (visualFrame \"none\"). The Resilience page's screens follow its own Figma.",
+        decided: "Design lead, 2026-11-27",
+        source: "web/visuals/browser-window.tsx, web/visuals/console-*.tsx, web/visuals/web-ui.tsx",
       },
       {
         title: "A card's subject can sit in the center",
@@ -349,8 +355,25 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Effects belong in sections, never in components",
-        text: "Glows, background lights and textures are built in the section, in palette colors, behind the content, and softer on light. The design system's components stay quiet. No effects for now: they come in a later style stage.",
-        decided: "Design lead, 2026-11-16 and 2026-11-21",
+        text: "Glows, background lights and textures are built in the section, in palette colors, behind the content, and softer on light. The design system's components stay quiet. Glow is fine in illustrations, patterns and shaders (2026-11-30); never in the design system's components, and Qbot keeps its own glow (.qd-mascot--glow).",
+        decided: "Design lead, 2026-11-16, 2026-11-21 and 2026-11-30",
+      },
+      {
+        title: "The light kit first, three.js only when it can't",
+        text: "Every animation, pattern and illustration runs on the website's own kit, visuals/scene.tsx (canvas and WebGL2, nothing added to the page's weight), whenever it can give the same effect. three.js is for what the kit can't do (real 3D: heroes, illustrations, diagrams in depth), and runs on the shared stage, which loads three.js only where a scene is shown and releases it off screen. The dev team builds qdrant.tech in another repo and ships three.js there too. The home page's vector planet and the Space pattern are the reference: the hero lab's three.js Vector galaxy, rebuilt on the kit.",
+        decided: "Design lead, 2026-11-30",
+        source: "web/visuals/scene.tsx, web/visuals/vector-planet.tsx, web/patterns/explorations/three/stage.tsx",
+      },
+      {
+        title: "Patterns and illustrations may hold text",
+        text: "A pattern, illustration or shader may hold text that's part of its drawing: labels, values, tags and readouts. It never sits under a section's own text (titles, descriptions, stats, buttons), which stays clear.",
+        decided: "Design lead, 2026-11-30",
+      },
+      {
+        title: "Illustrations and shaders use the palette's other ramps",
+        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors. They stay in the palette, through the website's variables.",
+        decided: "Design lead, 2026-11-30",
+        source: "primitives/colors/",
       },
     ],
   },
@@ -388,8 +411,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Graphics are diagrams, true to the docs",
-        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels, result chips on the surface color with a hairline, connectors in indigo, the one key result marked in amaranth, the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame.",
-        decided: "Design lead, 2026-11-26",
+        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips on the surface color with a hairline, connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame.",
+        decided: "Design lead, 2026-11-26 and 2026-11-30",
         source: "web/visuals/diagrams, web/visuals/home.tsx",
       },
       {

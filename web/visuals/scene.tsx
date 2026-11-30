@@ -39,8 +39,9 @@ export type Size = { width: number; height: number; dpr: number }
 export type Pointer = { x: number; y: number; inside: boolean; clicks: number }
 
 export type CanvasScene<S> = {
-  // Builds the scene for a size and the theme's colors: on load, on resize and when the theme changes.
-  setup: (size: Size, palette: Palette) => S
+  // Builds the scene for a size and the theme's colors: on load, on resize and when the theme changes. It also gets
+  // the canvas, for a scene that reads the page around it (the Space pattern keeps its stars off the section's text).
+  setup: (size: Size, palette: Palette, canvas: HTMLCanvasElement) => S
   // Draws one frame, in CSS pixels. t is in seconds.
   draw: (
     ctx: CanvasRenderingContext2D,
@@ -247,7 +248,7 @@ export function SceneCanvas<S>({
       animate: scene.animate ?? true,
       setup(next, palette) {
         size = next
-        state = scene.setup(next, palette)
+        state = scene.setup(next, palette, canvas)
       },
       frame(t, pointer) {
         if (!state) return
