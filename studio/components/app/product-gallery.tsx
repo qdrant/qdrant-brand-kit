@@ -143,21 +143,44 @@ function ScreensView({ themes, width }: { themes: Themes; width: Width }) {
             <p className="text-xs font-medium text-muted-foreground uppercase">
               {theme}
             </p>
-            <div
-              data-theme={theme}
-              className={cn(
-                "overflow-hidden rounded-lg border",
-                width === "phone"
-                  ? "h-[760px] w-[390px]"
-                  : "h-[800px] w-full min-w-[1100px]"
-              )}
-            >
-              <ProductApp
-                key={`${entry.id}-${theme}`}
-                start={entry.start}
-                scroll
-              />
-            </div>
+            {width === "phone" ? (
+              // A phone sees the desktop app in the website's window, running off the screen's edge, never the
+              // app's own phone layout (design lead, 2026-11-30).
+              <div
+                data-web
+                data-context="marketing"
+                data-theme={theme}
+                className="w-[390px] overflow-hidden rounded-lg border"
+              >
+                <div
+                  data-theme={theme}
+                  className="bg-background py-8 pl-6 text-foreground"
+                >
+                  <BrowserWindow
+                    label={`${entry.app}: ${entry.name}`}
+                    width={1200}
+                    height={760}
+                  >
+                    <ProductApp
+                      key={`${entry.id}-${theme}`}
+                      start={entry.start}
+                      scroll
+                    />
+                  </BrowserWindow>
+                </div>
+              </div>
+            ) : (
+              <div
+                data-theme={theme}
+                className="h-[800px] w-full min-w-[1100px] overflow-hidden rounded-lg border"
+              >
+                <ProductApp
+                  key={`${entry.id}-${theme}`}
+                  start={entry.start}
+                  scroll
+                />
+              </div>
+            )}
           </section>
         ))}
       </div>

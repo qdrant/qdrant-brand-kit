@@ -9,14 +9,16 @@ import { ProductInset } from "./product-frame"
 // The Resilience page's Console screens (its Figma, "Hero" 20868:124485 and "Capabilities" 20034:36551), from the
 // product library (@qdrant/product) and framed as the Figma frames them: set in from the frame's top-left corner and
 // cut at its right and bottom, scaled down so the frame's surface (a card pattern like the depth haze) shows around
-// them. Still: at these scales they're pictures of the product, one image each for assistive tech.
+// them. Still: at these scales they're pictures of the product, one image each for assistive tech. Each draws the
+// desktop app (1100px wide or more) and lets the frame cut it, so a phone sees the desktop screen too, never the app's
+// narrow layout (design lead, 2026-11-30).
 
 // "Create a Cluster": cloud provider and region, the Console at 65%.
 export function ConsoleCreateCluster() {
   return (
     <ProductInset
       label="Qdrant Cloud console: Create a Cluster"
-      width={760}
+      width={1100}
       height={680}
       zoom={0.65}
       still
@@ -93,7 +95,7 @@ export function ConsoleClusterSetup() {
         data-context="product"
         className="absolute inset-0 overflow-hidden bg-background text-foreground"
       >
-        <div inert style={{ width: 760, height: 864, zoom: 0.6 }}>
+        <div inert style={{ width: 1100, height: 864, zoom: 0.6 }}>
           <ProductApp start={{ screen: "create-cluster" }} />
         </div>
       </div>

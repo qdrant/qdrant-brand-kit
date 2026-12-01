@@ -10,8 +10,9 @@ import { PortalHost } from "@qdrant/product/lib/select"
 // A product screen shown the way qdrant.tech shows its screenshots (design lead, 2026-11-27): the whole app in a
 // browser window, a bezel of the website's plate with the three window dots, the app at its own size inside, scaled
 // down to fit the page and fading into it at the bottom. The app is drawn at `width` by `height` CSS px; the window
-// scales to its container, up to `maxWidth`. Under `minScale` (a phone) it keeps that scale and crops at the right,
-// so the app stays readable instead of shrinking to nothing. Product UI, so it sits in data-context="product" and its
+// scales to its container, up to `maxWidth`. Under `minScale` (a phone) it keeps that scale and runs off the screen's
+// right edge, past the page's margin, like Linear's (design lead, 2026-11-30): a phone sees the desktop app from its
+// top-left corner, its side menu and the start of the screen, never the app's own phone layout. Product UI, so it sits in data-context="product" and its
 // accent is indigo. The app inside is interactive (design lead, 2026-11-30): one labelled group for assistive tech,
 // its menu, tabs and controls usable. `still` makes it one image, inert inside, for a placement that only shows it.
 
@@ -178,62 +179,78 @@ export function BrowserWindow({
   const frameH = height + bar
   const ref = React.useRef<HTMLDivElement>(null)
   const [scale, setScale] = React.useState(Math.min(1, maxWidth / frameW))
+  // How far past its container the window runs on a phone: to the screen's right edge.
+  const [bleed, setBleed] = React.useState(0)
 
   React.useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    const fit = () =>
-      setScale(
-        Math.max(minScale, Math.min(maxWidth / frameW, el.clientWidth / frameW))
+    const fit = () => {
+      const fits = Math.min(maxWidth / frameW, el.clientWidth / frameW)
+      setScale(Math.max(minScale, fits))
+      setBleed(
+        fits < minScale
+          ? Math.max(
+              0,
+              document.documentElement.clientWidth -
+                el.getBoundingClientRect().right
+            )
+          : 0
       )
+    }
     fit()
     const observer = new ResizeObserver(fit)
     observer.observe(el)
-    return () => observer.disconnect()
+    window.addEventListener("resize", fit)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", fit)
+    }
   }, [frameW, maxWidth, minScale])
 
   return (
-    <div
-      ref={ref}
-      role={still ? "img" : "group"}
-      aria-label={label}
-      // A section may turn pointer events off on a bare visual (the hero); an interactive window takes them back. Clip,
-      // not hidden: a focused control can't scroll the frame itself.
-      className={cn(
-        "relative w-full overflow-clip",
-        !still && "pointer-events-auto",
-        className
-      )}
-      style={{ maxWidth, height: frameH * scale }}
-    >
-      <PortalHost>
-        <div
-          inert={still}
-          data-context="product"
-          className="text-foreground"
-          // Scaled with a transform; its menus open in PortalHost's unscaled layer, beside their controls.
-          style={{
-            width: frameW,
-            transform: `scale(${scale})`,
-            transformOrigin: "top left",
-          }}
-        >
-          <Frame
-            chrome={chrome}
-            height={frameH}
-            address={address}
-            caption={caption}
+    // The outer box measures the page's column; the window inside runs past it to the screen's edge on a phone.
+    <div ref={ref} className={cn("w-full", className)} style={{ maxWidth }}>
+      <div
+        role={still ? "img" : "group"}
+        aria-label={label}
+        // A section may turn pointer events off on a bare visual (the hero); an interactive window takes them back. Clip,
+        // not hidden: a focused control can't scroll the frame itself.
+        className={cn(
+          "relative overflow-clip",
+          !still && "pointer-events-auto"
+        )}
+        style={{ height: frameH * scale, marginRight: -bleed }}
+      >
+        <PortalHost>
+          <div
+            inert={still}
+            data-context="product"
+            className="text-foreground"
+            // Scaled with a transform; its menus open in PortalHost's unscaled layer, beside their controls.
+            style={{
+              width: frameW,
+              transform: `scale(${scale})`,
+              transformOrigin: "top left",
+            }}
           >
-            {children}
-          </Frame>
-        </div>
-      </PortalHost>
-      {fade && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-b from-transparent to-background"
-        />
-      )}
+            <Frame
+              chrome={chrome}
+              height={frameH}
+              address={address}
+              caption={caption}
+            >
+              {children}
+            </Frame>
+          </div>
+        </PortalHost>
+        {fade && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-b from-transparent to-background"
+          />
+        )}
+      </div>
     </div>
   )
 }
