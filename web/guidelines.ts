@@ -89,10 +89,16 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/type.tsx",
       },
       {
-        title: "Mono is for eyebrows and numbers",
-        text: "Mona Sans Mono sets kickers and labels (eyebrows), numbers, code and data, never a subheading or a phrase: a result card's line (\"2-3x revenue\") is in the sans, like any heading.",
-        decided: "Design lead, 2026-11-26",
-        source: "web/sections/stats.tsx",
+        title: "A list item's title is 16px",
+        text: "Under a card or column title, the title of a list item or a row (a with-and-without list, the blog's row cards) is 16px in the heading weight (heading.item), one step under the card title's 20px, so the list stays under its title. It's still a heading for screen readers.",
+        decided: "Design lead, 2026-11-30",
+        source: "web/lib/type.tsx",
+      },
+      {
+        title: "Mono is for code, uppercase eyebrows and numbers",
+        text: "Mona Sans Mono sets code (snippets, commands, file names), uppercase kickers and labels (eyebrows) and figures. It never sets words in sentence or title case: a price line (\"Free forever\"), a note, a role, a date, a badge, a tab or a footnote is in Mona Sans, like a subheading or a result card's line (\"2-3x revenue\").",
+        decided: "Design lead, 2026-11-26; words in sentence case moved to Mona Sans 2026-11-30",
+        source: "web/sections/stats.tsx, web/sections/pricing-tiers.tsx",
       },
       {
         title: "Kickers are 12px, and their node sits on the first line",
@@ -227,10 +233,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/navbar.tsx",
       },
       {
-        title: "The selected tab stands out",
-        text: "In a row of pill tabs or a toggle (a code panel's language, a chart's option, grid or list), the selected one has a clear fill: neutral-800 on dark and neutral-100 on light, with the text color (.web-selected). The others have no fill and muted text.",
-        decided: "Design lead, 2026-11-22",
-        source: "web/styles/web.css (.web-selected)",
+        title: "Every tab is the same pill",
+        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill (neutral-800 on dark, neutral-100 on light) and the text color, the others with no fill and muted text. Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline or a raised plate. A row on its own sits in a tray that hugs it; a row in a panel's header sits on the header bar.",
+        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30",
+        source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
       },
       {
         title: "In-page links scroll with an ease",
@@ -331,9 +337,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Product screens are the whole app in a browser window",
-        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a bezel of the plate with the three window dots, scaled down to fit and fading into the page at the bottom. Layout, labels and figures follow the site's screenshot; the parts are the design system's, in data-context=\"product\". On phones the window keeps half its size and crops at the right, so the app stays readable. The window is the frame, so the section shows it bare (visualFrame \"none\"). The Resilience page's screens follow its own Figma.",
-        decided: "Design lead, 2026-11-27",
-        source: "web/visuals/browser-window.tsx, web/visuals/console-*.tsx, web/visuals/web-ui.tsx",
+        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a bezel of the plate with the three window dots, scaled down to fit and fading into the page at the bottom. The screens come from the product UI library (@qdrant/product): one app per product, started on the screen the section talks about, with labels from the real product and illustrative values from the library's content files. The parts are the design system's, in data-context=\"product\". The app is interactive: its side menu, tabs, rows, selects, sliders and switches work with local state and example data, no backend; menu items and tabs without a rebuilt screen are there, as in the product, and stay still. The window is one labelled group for assistive tech; a placement that only shows the product passes still and it becomes one image, inert inside. The app never catches the page's scroll: it's cut at the window's bottom. On phones a product screen shows the desktop app, never the app's own phone layout: the window keeps half its size and runs off the screen's right edge, past the page's margin, so a phone sees its top-left corner (the side menu and the start of the screen), as Linear's site does. Every container draws the app at a desktop width (1100px or more) and lets its frame cut it. The window is the frame, so the section shows it bare (visualFrame \"none\"). A section of a screen (a dialog, a chart, a list) can sit on its own in a card instead (product-frame.tsx; the Window, Card, Inset and Callout containers are being explored in the studio's App, Containers). The Resilience page's screens follow its own Figma: set in from the frame's corner, still.",
+        decided: "Design lead, 2026-11-27; interactive, from the product library, and the desktop app on phones, 2026-11-30",
+        source: "product/ (@qdrant/product), web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
+      },
+      {
+        title: "A product screen ends where its content ends",
+        text: "A product screen on a page never shows empty space under its content. The container (window, inset) ends just under the lowest part it shows, with the screen's own bottom padding, and the side menu, which is as tall as the app, shortens with it: its footer (the user, Get Support) sits level with the last part. Only what the frame shows counts: when the frame cuts off a column on the right (a phone, an inset), the screen ends under the column you can see. A container's height is the most it shows: a longer screen is cut there and, in a window, fades into the page. It's automatic: the app measures its screen and the container follows, also after a click opens another screen or tab.",
+        decided: "Design lead, 2026-11-30",
+        source: "product/lib/hug.tsx, web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
       },
       {
         title: "A card's subject can sit in the center",
