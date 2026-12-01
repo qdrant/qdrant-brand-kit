@@ -27,11 +27,14 @@ export type FeatureTabsProps = SectionProps & {
 // The active item's media: its visual (a product screen or diagram from web/visuals) on a plate in a tray that hugs
 // it, bare for a visual with its own look (visualFrame "none"), or a placeholder until a page supplies one, like
 // feature rows (2026-11-26: the home page's tabs).
-function TabMedia({ item, framed = true }: { item?: Feature; framed?: boolean }) {
-  if (item?.visual && item.visualFrame === "none") return <div className="flex w-full min-w-0 justify-center">{item.visual}</div>
+// `end`: from lg the visual sits at the end of its column, on the container's right edge like the header's right
+// column above it, as a feature row's media does (2026-11-30). Otherwise it's centered.
+function TabMedia({ item, framed = true, end = false }: { item?: Feature; framed?: boolean; end?: boolean }) {
+  if (item?.visual && item.visualFrame === "none") return <div className={cn("flex w-full min-w-0 justify-center", end && "lg:justify-end")}>{item.visual}</div>
   if (item?.visual) {
     const plate = <Plate className="overflow-hidden rounded-xl">{item.visual}</Plate>
-    return framed ? <div className="web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+6px)]">{plate}</div> : <div className="mx-auto w-fit max-w-full min-w-0">{plate}</div>
+    const place = cn("mx-auto w-fit max-w-full min-w-0", end && "lg:mr-0")
+    return framed ? <div className={cn("web-tray rounded-[calc(var(--radius-xl)+6px)]", place)}>{plate}</div> : <div className={place}>{plate}</div>
   }
   const frame = <MediaFrame label={item?.title ?? "Image"} className="web-plate" />
   return framed ? <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">{frame}</div> : frame
@@ -169,7 +172,7 @@ export function FeatureTabs({ header, items, layout = "vertical", theme, surface
             )
           })}
         </ul>
-        <TabMedia item={items[active]} />
+        <TabMedia item={items[active]} end />
       </div>
     </Section>
   )

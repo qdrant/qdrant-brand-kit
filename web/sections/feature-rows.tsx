@@ -3,6 +3,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import type { Feature } from "../content/sections"
 import { ArrowLink } from "../lib/arrow-link"
 import { FeaturePoints, FeatureTag } from "../lib/feature-parts"
+import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Plate } from "../lib/plate"
@@ -67,7 +68,11 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
                 )}
                 <FeatureTag tag={row.tag} />
                 {header ? <h3 className={heading.card}>{row.title}</h3> : <h2 className={heading.card}>{row.title}</h2>}
-                {row.text && <p className={type.body}>{row.text}</p>}
+                {row.text && (
+                  <p className={type.body}>
+                    <Inline text={row.text} />
+                  </p>
+                )}
                 <FeaturePoints points={row.points} className="w-full" />
                 {row.link && (
                   <ArrowLink href={row.link.href} className="text-sm">

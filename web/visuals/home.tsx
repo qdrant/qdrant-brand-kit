@@ -63,7 +63,7 @@ export function MetadataFilterCode() {
 // Native hybrid search: a sparse and a dense result list fused by reciprocal rank fusion.
 export function HybridDiagram() {
   return (
-    <DiagramFrame aspect="552 / 360">
+    <DiagramFrame aspect="552 / 320" className="max-sm:aspect-square!">
       <Hybrid />
     </DiagramFrame>
   )
@@ -72,7 +72,7 @@ export function HybridDiagram() {
 // Built-in multivector: late interaction (MaxSim) between query and document token vectors.
 export function MultivectorDiagram() {
   return (
-    <DiagramFrame aspect="552 / 400">
+    <DiagramFrame aspect="552 / 400" className="max-sm:aspect-square!">
       <LateInteraction />
     </DiagramFrame>
   )

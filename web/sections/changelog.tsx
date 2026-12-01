@@ -2,12 +2,12 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Release } from "../content/listings"
 import { ArrowLink } from "../lib/arrow-link"
+import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
-import { Inline } from "./blog-grid"
 import { Node } from "../lib/node"
 
 export type ChangelogProps = SectionProps & {

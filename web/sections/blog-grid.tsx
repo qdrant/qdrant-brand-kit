@@ -13,6 +13,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Post } from "../content/listings"
 import { Authors } from "../lib/authors"
+import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { SearchField } from "../lib/search-field"
@@ -38,28 +39,6 @@ export type BlogGridProps = SectionProps & {
   // Pages after the posts: the current one and how many there are, linked as `${base}` for the first and
   // `${base}page/N/` for the rest, like the site (2026-11-26).
   pagination?: { current: number; total: number; base: string }
-}
-
-// Text with `code` and **bold** marked, as the content files keep it. Shared with the article and legal sections.
-export function Inline({ text }: { text: string }) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).filter(Boolean)
-  return (
-    <>
-      {parts.map((part, i) =>
-        part.startsWith("`") ? (
-          <code key={i} className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em] text-foreground">
-            {part.slice(1, -1)}
-          </code>
-        ) : part.startsWith("**") ? (
-          <strong key={i} className="font-semibold text-foreground">
-            {part.slice(2, -2)}
-          </strong>
-        ) : (
-          <React.Fragment key={i}>{part}</React.Fragment>
-        )
-      )}
-    </>
-  )
 }
 
 function Meta({ post }: { post: Post }) {

@@ -10,10 +10,10 @@ import type { Link } from "../content/site"
 import { ArrowLink } from "../lib/arrow-link"
 import { Authors } from "../lib/authors"
 import { Code, languageOf } from "../lib/code"
+import { Inline } from "../lib/inline"
 import { MediaFrame } from "../lib/media-frame"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
-import { Inline } from "./blog-grid"
 
 export type TocEntry = { id: string; label: string; level?: 2 | 3 | number }
 
