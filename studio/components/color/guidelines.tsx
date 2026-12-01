@@ -267,8 +267,47 @@ function Swatches({
   )
 }
 
+// A family and its main step, the one the primitives name as its main color.
+type Ramp = [family: string, main: number]
+const RAMP_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+
+// Each family's ramp from 50 to 950, one row each, its main step marked.
+function Ramps({ ramps }: { ramps: Ramp[] }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      {ramps.map(([family, main]) => (
+        <div key={family} className="flex items-center gap-3">
+          <span className="w-12 shrink-0 text-xs text-muted-foreground capitalize">
+            {family}
+          </span>
+          <div className="flex h-6 flex-1 overflow-hidden rounded-sm border">
+            {RAMP_STEPS.map((step) => (
+              <span
+                key={step}
+                title={`${family}-${step}${step === main ? ", main" : ""}`}
+                className="flex flex-1 items-center justify-center"
+                style={{ background: c(family, step) }}
+              >
+                {step === main && (
+                  <span className="size-1.5 rounded-full bg-neutral-0 ring-1 ring-neutral-1000/40" />
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function TiersVisual() {
-  const tiers = [
+  const tiers: {
+    name: string
+    role: string
+    colors?: string[]
+    ramps?: Ramp[]
+    span?: string
+  }[] = [
     {
       name: "Neutrals",
       role: "The canvas: backgrounds, surfaces, text and borders",
@@ -290,20 +329,25 @@ function TiersVisual() {
     {
       name: "Supporting colors",
       role: "Illustration, icons, diagrams, data viz, code, product areas",
-      colors: [
-        c("teal", 600),
-        c("blue", 400),
-        c("cyan", 500),
-        c("purple", 700),
-        c("green", 600),
-        c("orange", 500),
-        c("pink", 500),
+      ramps: [
+        ["teal", 600],
+        ["blue", 400],
+        ["cyan", 500],
+        ["purple", 700],
+        ["green", 600],
+        ["orange", 500],
+        ["pink", 600],
       ],
     },
     {
       name: "Status",
       role: "Only to say how something went",
-      colors: [c("red", 500), c("orange", 500), c("blue", 400), c("teal", 600)],
+      ramps: [
+        ["red", 500],
+        ["orange", 500],
+        ["blue", 400],
+        ["teal", 600],
+      ],
     },
   ]
   return (
@@ -311,10 +355,14 @@ function TiersVisual() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {tiers.map((t) => (
           <div key={t.name} className={cn("flex flex-col gap-2", t.span)}>
-            <Swatches
-              colors={t.colors}
-              className={t.span ? "h-20" : undefined}
-            />
+            {t.ramps ? (
+              <Ramps ramps={t.ramps} />
+            ) : (
+              <Swatches
+                colors={t.colors ?? []}
+                className={t.span ? "h-20" : undefined}
+              />
+            )}
             <span className="text-sm font-semibold">{t.name}</span>
             <span className="text-xs text-muted-foreground">{t.role}</span>
           </div>
