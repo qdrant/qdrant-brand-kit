@@ -22,6 +22,7 @@ export function DiagramFigure({
   choices,
   value,
   onChange,
+  controls,
   status,
   statusLines = 2,
   caption,
@@ -33,6 +34,8 @@ export function DiagramFigure({
   choices?: FigureChoice[]
   value?: string
   onChange?: (value: string) => void
+  // More controls beside the choices: a switch, a replay button.
+  controls?: React.ReactNode
   status?: React.ReactNode
   statusLines?: 1 | 2 | 3
   caption?: string
@@ -46,27 +49,32 @@ export function DiagramFigure({
           {title}
         </p>
       )}
-      {choices && (
-        <ToggleGroup
-          aria-label={`${label}: choose`}
-          variant="outline"
-          size="sm"
-          value={value ? [value] : []}
-          onValueChange={(next: unknown[]) => {
-            const v = next[0]
-            if (typeof v === "string") onChange?.(v)
-          }}
-        >
-          {choices.map((c) => (
-            <ToggleGroupItem
-              key={c.value}
-              value={c.value}
-              className="font-mono text-xs uppercase"
+      {(choices || controls) && (
+        <div className="flex flex-wrap items-center gap-3">
+          {choices && (
+            <ToggleGroup
+              aria-label={`${label}: choose`}
+              variant="outline"
+              size="sm"
+              value={value ? [value] : []}
+              onValueChange={(next: unknown[]) => {
+                const v = next[0]
+                if (typeof v === "string") onChange?.(v)
+              }}
             >
-              {c.label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+              {choices.map((c) => (
+                <ToggleGroupItem
+                  key={c.value}
+                  value={c.value}
+                  className="font-mono text-xs uppercase"
+                >
+                  {c.label}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          )}
+          {controls}
+        </div>
       )}
       <div role="img" aria-label={label}>
         {children}

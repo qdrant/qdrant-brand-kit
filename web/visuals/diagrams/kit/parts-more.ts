@@ -775,12 +775,10 @@ export function curve(
 ) {
   const color = o.i === undefined ? p.bright : series(p, o.i)
   const n = Math.max(2, Math.ceil(values.length * clamp(o.progress ?? 1)))
-  const pts = values
-    .slice(0, n)
-    .map((v, i) => ({
-      x: b.x + (b.w * i) / (values.length - 1),
-      y: b.y + b.h * (1 - clamp(v)),
-    }))
+  const pts = values.slice(0, n).map((v, i) => ({
+    x: b.x + (b.w * i) / (values.length - 1),
+    y: b.y + b.h * (1 - clamp(v)),
+  }))
   ctx.save()
   ctx.globalAlpha = o.opacity ?? 1
   if (o.area) {
