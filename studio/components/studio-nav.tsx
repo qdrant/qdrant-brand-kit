@@ -14,6 +14,7 @@ const nav = [
   { href: "/design-system", label: "Design system" },
   { href: "/color", label: "Color" },
   { href: "/typography", label: "Typography" },
+  { href: "/diagrams", label: "Diagrams" },
   { href: "/web", label: "Web" },
   { href: "/app", label: "App" },
   { href: "/space", label: "Space" },
