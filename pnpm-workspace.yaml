@@ -3,6 +3,7 @@
 # in brand-assets/mascot keep their own package.json and aren't listed here on purpose.
 packages:
   - "design-system"
+  - "product"
   - "web"
   - "studio"
 

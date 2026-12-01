@@ -1,4 +1,4 @@
-// Lint for the code packages only: design-system, web and studio.
+// Lint for the code packages only: design-system, product, web and studio.
 // Run from the repo root with `pnpm lint`. Everything else in the repo is ignored.
 import js from "@eslint/js"
 import nextPlugin from "@next/eslint-plugin-next"
@@ -29,7 +29,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
-    files: ["design-system/**/*.{ts,tsx}", "web/**/*.{ts,tsx}", "studio/**/*.{ts,tsx}"],
+    files: ["design-system/**/*.{ts,tsx}", "product/**/*.{ts,tsx}", "web/**/*.{ts,tsx}", "studio/**/*.{ts,tsx}"],
     languageOptions: { globals: { ...globals.browser } },
   },
   {

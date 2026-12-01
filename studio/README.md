@@ -55,7 +55,7 @@ Nothing changes in the code:
 | `lib/prototypes.ts` | The space-theme prototypes: studio-only overrides of design-system tokens, switched on from the Overview heading. They stay on across pages and are saved in your browser. Not decisions |
 | `lib/variations.ts` | The variations: each one is design-system tokens overridden while its page is open, plus a little CSS for looks no token covers yet |
 | `lib/typography.ts`, `components/type-specimen.tsx` | The Typography page: the styles it shows (the `--qd-type-*` variables, and the creative and brand-component classes with the shapes that share a size) and one specimen, which measures its sample in the browser |
-| `product/` | The App pages: `cloud-shell.tsx` (the Qdrant Cloud sidebar, top bar and footer) and one file per page, shown by `app/app/` |
+| `components/app/` | The App page's views: every screen and part of the product UI library (`@qdrant/product`, the repo's `product/`) and the containers they sit in on the website, shown by `app/app/` |
 | `lib/catalog.ts` | Every component, grouped. Add new ones here; the design system page warns about any it's missing |
 | `examples/` | shadcn's demos and the Create page preview, fetched by `scripts/fetch-examples.mjs` ([its README](examples/README.md)) |
 | `components/theme-provider.tsx` | Dark and light themes with `data-theme`, dark by default |

@@ -16,6 +16,7 @@
     "target": "ES2022",
     "paths": {
       "@qdrant/design-system/*": ["../design-system/*"],
+      "@qdrant/product/*": ["../product/*"],
       "@qdrant/web/*": ["./*"]
     }
   },

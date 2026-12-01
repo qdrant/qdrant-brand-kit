@@ -3,10 +3,10 @@ import path from "node:path"
 
 // Serves the repo's brand files to the studio, read-only, at /repo/... (the same paths review/render.py
 // uses), so pages can show the real logo, patterns, Qbot and the web sections' images without copying them.
-// Only brand-assets/, primitives/ and web/assets/ are reachable. The studio runs from studio/, so the repo is
+// Only brand-assets/, primitives/, web/assets/ and product/assets/ are reachable. The studio runs from studio/, so the repo is
 // one folder up.
 const REPO = path.resolve(process.cwd(), "..")
-const ALLOWED = ["brand-assets", "primitives", "web/assets"]
+const ALLOWED = ["brand-assets", "primitives", "web/assets", "product/assets"]
 const TYPES: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".png": "image/png",

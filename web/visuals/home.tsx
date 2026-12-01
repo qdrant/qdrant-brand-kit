@@ -1,5 +1,7 @@
 "use client"
 
+import { ProductApp } from "@qdrant/product/app"
+
 import { ASSETS } from "../lib/assets"
 import { CodePanel } from "../lib/code-panel"
 import { MonoImage } from "../lib/mono-image"
@@ -18,6 +20,7 @@ import { Rag } from "./diagrams/rag"
 import { Recommend } from "./diagrams/recommend"
 import { Rerank } from "./diagrams/rerank"
 import { Storage } from "./diagrams/storage"
+import { BrowserWindow } from "./browser-window"
 import { VectorPlanet } from "./vector-planet"
 
 // The home page's visuals (design lead, 2026-11-26): diagrams drawn in the Space signatures' style instead of the
@@ -247,5 +250,23 @@ export function SsoLogos() {
         { file: "google", name: "Google" },
       ]}
     />
+  )
+}
+
+// Engineered for Builders, "Built-In Web UI & Visualizations": the Qdrant Web UI from the product library, a
+// collection drawn as a graph of its points and point 225 open in the Data Panel, interactive in a browser window as
+// the site's screenshot shows it (web-ui.png; design lead, 2026-11-27, interactive since 2026-11-30).
+export function WebUi({ className, maxWidth }: { className?: string; maxWidth?: number }) {
+  return (
+    <BrowserWindow
+      label="Qdrant Web UI: the midjourney_images collection drawn as a graph of its points, with point 225 open: its image, its payload and its vector"
+      width={1200}
+      height={780}
+      maxWidth={maxWidth}
+      minScale={0.42}
+      className={className}
+    >
+      <ProductApp start={{ screen: "collection", collection: "midjourney_images", point: 225 }} />
+    </BrowserWindow>
   )
 }

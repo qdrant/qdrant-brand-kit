@@ -1,0 +1,29 @@
+{
+  "name": "@qdrant/product",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@qdrant/design-system": "workspace:*",
+    "lucide-react": "^1.72.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.8.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  },
+  "exports": {
+    "./app": "./app.tsx",
+    "./screens": "./screens.tsx",
+    "./console/*": "./console/*.tsx",
+    "./web-ui/*": "./web-ui/*.tsx",
+    "./lib/*": "./lib/*.tsx",
+    "./content/*": "./content/*.ts"
+  }
+}

@@ -33,6 +33,9 @@
       ],
       "@qdrant/web/*": [
         "../web/*"
+      ],
+      "@qdrant/product/*": [
+        "../product/*"
       ]
     },
     "incremental": true
