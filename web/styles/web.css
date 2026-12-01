@@ -981,6 +981,31 @@
   --web-scene-plum: var(--qd-color-amaranth-100);
 }
 
+/* A diagram's series (proposal, 2026-11-30): the categorical colors for a diagram with several groups (tenants,
+   clusters, documents), in the charts' order (primitives/colors/README.md, section 7, waiting on the visual designer's
+   yes): each family's 400 on dark, 600 on light. Never amaranth; the key mark keeps it. */
+[data-web],
+[data-web] [data-theme],
+[data-web][data-theme="dark"],
+[data-web] [data-theme="dark"],
+[data-theme="dark"] [data-web] {
+  --web-scene-series-1: var(--qd-color-teal-400);
+  --web-scene-series-2: var(--qd-color-blue-400);
+  --web-scene-series-3: var(--qd-color-orange-400);
+  --web-scene-series-4: var(--qd-color-purple-400);
+  --web-scene-series-5: var(--qd-color-green-400);
+  --web-scene-series-6: var(--qd-color-cyan-400);
+}
+[data-web][data-theme="light"],
+[data-web] [data-theme="light"],
+[data-theme="light"] [data-web] {
+  --web-scene-series-1: var(--qd-color-teal-600);
+  --web-scene-series-2: var(--qd-color-blue-600);
+  --web-scene-series-3: var(--qd-color-orange-600);
+  --web-scene-series-4: var(--qd-color-purple-600);
+  --web-scene-series-5: var(--qd-color-green-600);
+  --web-scene-series-6: var(--qd-color-cyan-600);
+}
 /* A diagram's family (proposal, 2026-11-30, the diagram system): data-diagram-tone="<family>" on a diagram (or what
    holds it) gives its depth, lines and lit marks indigo or a supporting color, 950 to 600 on dark and 50 to 200 on
    light, through the scene's keys. Neutrals and amaranth (the key mark) don't change. */

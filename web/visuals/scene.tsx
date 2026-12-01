@@ -31,6 +31,14 @@ const KEYS = [
   "ramp-2",
   "ramp-3",
   "ramp-4",
+  // Categorical series for a diagram with several groups (tenants, clusters, documents), in the charts' order:
+  // teal, blue, orange, purple, green, cyan (primitives/colors/README.md, Using color, section 7; proposal).
+  "series-1",
+  "series-2",
+  "series-3",
+  "series-4",
+  "series-5",
+  "series-6",
 ] as const
 
 export type PaletteKey = (typeof KEYS)[number]

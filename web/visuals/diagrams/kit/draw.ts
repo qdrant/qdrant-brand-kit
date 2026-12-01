@@ -20,7 +20,13 @@ export function isDark(p: Palette) {
 const glowOf = (p: Palette, s: DiagramStyle, k = 1) =>
   s.glow * k * (isDark(p) ? 12 : 4)
 
-function setGlow(ctx: Ctx, p: Palette, s: DiagramStyle, color: string, k = 1) {
+export function setGlow(
+  ctx: Ctx,
+  p: Palette,
+  s: DiagramStyle,
+  color: string,
+  k = 1
+) {
   const blur = glowOf(p, s, k)
   if (blur <= 0) return
   ctx.shadowBlur = blur
@@ -50,6 +56,8 @@ export function text(
     color?: string
     align?: CanvasTextAlign
     opacity?: number
+    // A 4px ring of the surface color behind the letters, so a label stays readable over lines and points.
+    halo?: boolean
   } = {}
 ) {
   ctx.save()
@@ -58,6 +66,12 @@ export function text(
   ctx.textBaseline = "middle"
   ctx.textAlign = o.align ?? "left"
   ctx.globalAlpha = o.opacity ?? 1
+  if (o.halo) {
+    ctx.strokeStyle = p.surface
+    ctx.lineWidth = 4
+    ctx.lineJoin = "round"
+    ctx.strokeText(value, x, y)
+  }
   ctx.fillStyle = o.color ?? p.label
   ctx.fillText(value, x, y)
   ctx.restore()

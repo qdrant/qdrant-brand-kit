@@ -2,5 +2,7 @@
 // motion every diagram shares. See web/visuals/diagrams/kit/styles.ts for the looks being explored.
 export * from "./draw"
 export * from "./motion"
+export * from "./parts"
+export * from "./parts-more"
 export * from "./styles"
 export * from "./tokens"
