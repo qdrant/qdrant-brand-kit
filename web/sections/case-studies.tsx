@@ -90,7 +90,7 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
                       <AvatarFallback className="font-mono text-[10px]">{initials(story.quote.name)}</AvatarFallback>
                     </Avatar>
                     <span className="text-sm text-foreground">{story.quote.name}</span>
-                    {story.quote.role && <span className={cn(type.xsmall, "font-mono")}>{story.quote.role}</span>}
+                    {story.quote.role && <span className={type.xsmall}>{story.quote.role}</span>}
                   </figcaption>
                 )}
               </figure>

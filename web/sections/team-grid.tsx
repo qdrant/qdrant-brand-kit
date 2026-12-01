@@ -1,4 +1,3 @@
-import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Person } from "../content/company"
 import { LinkButton } from "../lib/link-button"
@@ -56,7 +55,7 @@ export function TeamGrid({ header, people, layout = "grid", theme, surface, patt
               </div>
               <div className="flex flex-col gap-1 px-4">
                 <h3 className={heading.card}>{person.name}</h3>
-                <p className={cn(type.small, "font-mono")}>{person.role}</p>
+                <p className={type.small}>{person.role}</p>
               </div>
             </Plate>
           ))}
@@ -74,7 +73,7 @@ export function TeamGrid({ header, people, layout = "grid", theme, surface, patt
               </span>
               <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <h3 className={heading.card}>{person.name}</h3>
-                <p className={cn(type.small, "font-mono")}>{person.role}</p>
+                <p className={type.small}>{person.role}</p>
               </div>
             </li>
           ))}

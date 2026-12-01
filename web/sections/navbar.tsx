@@ -231,7 +231,7 @@ function FeatureItem({
         <span className="flex items-center gap-2 text-[15px] leading-snug font-medium text-foreground">
           {item.label}
           {item.tag && (
-            <Badge variant="outline" className="font-mono">
+            <Badge variant="outline">
               {item.tag}
             </Badge>
           )}
@@ -327,7 +327,7 @@ function MegaPanel({
                               {item.label}
                             </span>
                             {item.tag && (
-                              <Badge variant="outline" className="font-mono">
+                              <Badge variant="outline">
                                 {item.tag}
                               </Badge>
                             )}
@@ -348,7 +348,7 @@ function MegaPanel({
             className="flex w-64 flex-col justify-between gap-6 rounded-lg p-4 text-sm outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)"
           >
             {featured.tag && (
-              <Badge variant="outline" className="font-mono">
+              <Badge variant="outline">
                 {featured.tag}
               </Badge>
             )}
@@ -424,7 +424,7 @@ function MobileMenu({
                             />
                             <span className="flex-1">{item.label}</span>
                             {item.tag && (
-                              <Badge variant="outline" className="font-mono">
+                              <Badge variant="outline">
                                 {item.tag}
                               </Badge>
                             )}

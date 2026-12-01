@@ -86,7 +86,7 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
                 <p className={cn(type.xl, "text-foreground")}>
                   <Inline text={block.text} />
                 </p>
-                {block.cite && <footer className={cn(type.small, "mt-3 font-mono")}>{block.cite}</footer>}
+                {block.cite && <footer className={cn(type.small, "mt-3")}>{block.cite}</footer>}
               </blockquote>
             )
           case "note":
@@ -231,7 +231,7 @@ export function Article({
           <div className={cn(type.small, "flex flex-wrap items-center gap-x-3 gap-y-1")}>
             {authors && <Authors authors={authors} size="default" />}
             {authors && date && <span aria-hidden className="size-1 rounded-full bg-(--web-line-strong)" />}
-            {date && <time className="font-mono">{date}</time>}
+            {date && <time>{date}</time>}
           </div>
         )}
       </header>

@@ -46,7 +46,7 @@ function Meta({ post }: { post: Post }) {
     <div className={cn(type.xsmall, "mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-2")}>
       <Authors authors={post.authors} />
       <span aria-hidden className="size-1 rounded-full bg-(--web-line-strong)" />
-      <time className="font-mono">{post.date}</time>
+      <time>{post.date}</time>
     </div>
   )
 }

@@ -89,10 +89,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/type.tsx",
       },
       {
-        title: "Mono is for eyebrows and numbers",
-        text: "Mona Sans Mono sets kickers and labels (eyebrows), numbers, code and data, never a subheading or a phrase: a result card's line (\"2-3x revenue\") is in the sans, like any heading.",
-        decided: "Design lead, 2026-11-26",
-        source: "web/sections/stats.tsx",
+        title: "Mono is for code, uppercase eyebrows and numbers",
+        text: "Mona Sans Mono sets code (snippets, commands, file names), uppercase kickers and labels (eyebrows) and figures. It never sets words in sentence or title case: a price line (\"Free forever\"), a note, a role, a date, a badge, a tab or a footnote is in Mona Sans, like a subheading or a result card's line (\"2-3x revenue\").",
+        decided: "Design lead, 2026-11-26; words in sentence case moved to Mona Sans 2026-11-30",
+        source: "web/sections/stats.tsx, web/sections/pricing-tiers.tsx",
       },
       {
         title: "Kickers are 12px, and their node sits on the first line",
@@ -209,10 +209,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/navbar.tsx",
       },
       {
-        title: "The selected tab stands out",
-        text: "In a row of pill tabs or a toggle (a code panel's language, a chart's option, grid or list), the selected one has a clear fill: neutral-800 on dark and neutral-100 on light, with the text color (.web-selected). Muted text inside it, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). The others have no fill and muted text.",
-        decided: "Design lead, 2026-11-22; muted text inside on 2026-11-30",
-        source: "web/styles/web.css (.web-selected)",
+        title: "Every tab is the same pill",
+        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill (neutral-800 on dark, neutral-100 on light) and the text color, the others with no fill and muted text. Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline or a raised plate. A row on its own sits in a tray that hugs it; a row in a panel's header sits on the header bar.",
+        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30",
+        source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
       },
       {
         title: "In-page links scroll with an ease",

@@ -90,7 +90,7 @@ export function WithWithout({
             ] as const).map(([column, kind]) => (
               <div key={kind}>
                 <p className="border-b border-(--web-line) bg-(--web-tray) px-5 py-2.5 text-xs text-muted-foreground">
-                  <span className="text-(--web-indigo-text)">@@</span> {column.title}{" "}
+                  <span className="text-(--web-indigo-text)">@@</span> <span className="font-sans">{column.title}</span>{" "}
                   <span className="text-(--web-indigo-text)">@@</span>
                   {column.description && <span className="ml-3 font-sans">{column.description}</span>}
                 </p>
