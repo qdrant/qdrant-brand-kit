@@ -55,7 +55,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         <ol className={cn("web-grid grid-cols-1", cols)}>
           {steps.map((s, i) => (
             <li key={i} className="flex flex-col gap-3 px-6 pt-8 pb-10">
-              <span className="font-mono text-6xl tracking-tight text-muted-foreground/45 tabular-nums">
+              <span className="font-mono text-6xl tracking-tight text-muted-foreground tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               {/* The big number is the step's label; a label of its own shows only when the step has one (2026-11-26). */}

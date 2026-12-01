@@ -21,8 +21,8 @@ export const type = {
     "text-(length:--qd-font-size-12) leading-(--qd-line-height-150) text-muted-foreground",
 } as const
 
-// Headings that step down on smaller screens (2026-11-21): a page title, a section title and a card title. Use
-// these in sections so every one scales the same way.
+// Headings that step down on smaller screens (2026-11-21): a page title, a section title and a card title, and a list
+// item's title under a card title (2026-11-30). Use these in sections so every one scales the same way.
 export const heading = {
   // The hero's H1: 40px on phones, 56px from md, 64px from lg.
   page: `${type.h4} md:text-(length:--qd-type-h2-size) md:leading-(--qd-type-h2-line-height) lg:text-(length:--qd-type-h1-size) lg:leading-(--qd-type-h1-line-height)`,
@@ -32,4 +32,6 @@ export const heading = {
   statement: `${type.h5} md:text-(length:--qd-type-h3-size) md:leading-(--qd-type-h3-line-height) lg:text-(length:--qd-type-h2-size) lg:leading-(--qd-type-h2-line-height)`,
   // A card or column title: 20px, semibold.
   card: "font-display text-(length:--qd-type-text-xl-size) leading-(--qd-type-text-xl-line-height) font-[var(--web-heading-weight,600)] text-foreground",
+  // A list item's or a row's title, under a card or column title (design lead, 2026-11-30): 16px, the heading weight.
+  item: "font-display text-(length:--qd-font-size-16) leading-(--qd-line-height-130) font-[var(--web-heading-weight,600)] text-foreground",
 } as const

@@ -13,6 +13,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Post } from "../content/listings"
 import { Authors } from "../lib/authors"
+import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { SearchField } from "../lib/search-field"
@@ -38,28 +39,6 @@ export type BlogGridProps = SectionProps & {
   // Pages after the posts: the current one and how many there are, linked as `${base}` for the first and
   // `${base}page/N/` for the rest, like the site (2026-11-26).
   pagination?: { current: number; total: number; base: string }
-}
-
-// Text with `code` and **bold** marked, as the content files keep it. Shared with the article and legal sections.
-export function Inline({ text }: { text: string }) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).filter(Boolean)
-  return (
-    <>
-      {parts.map((part, i) =>
-        part.startsWith("`") ? (
-          <code key={i} className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em] text-foreground">
-            {part.slice(1, -1)}
-          </code>
-        ) : part.startsWith("**") ? (
-          <strong key={i} className="font-semibold text-foreground">
-            {part.slice(2, -2)}
-          </strong>
-        ) : (
-          <React.Fragment key={i}>{part}</React.Fragment>
-        )
-      )}
-    </>
-  )
 }
 
 function Meta({ post }: { post: Post }) {
@@ -95,7 +74,7 @@ function PostCard({ post, images, size = "md", className }: { post: Post; images
       )}
       <div className={cn("flex flex-1 flex-col gap-2", !row && (size === "lg" ? "p-6 lg:p-8" : "p-6"), row && "min-w-0")}>
         {post.tag && <p className={cn(type.xsmall, "font-mono uppercase")}>{post.tag}</p>}
-        <h3 className={cn(size === "lg" ? `${type.h6} md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height)` : heading.card, row && "text-(length:--qd-font-size-16) leading-snug")}>
+        <h3 className={cn(size === "lg" ? `${type.h6} md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height)` : row ? heading.item : heading.card)}>
           {/* The whole card is the link: the title's link stretches over it. */}
           <a href={post.href} className="web-link-quiet outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline">
             {post.title}

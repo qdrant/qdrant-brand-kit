@@ -28,11 +28,13 @@ export type FeatureTabsProps = SectionProps & {
 // The active item's media: its visual (a product screen or diagram from web/visuals) on a plate in a tray that hugs
 // it, bare for a visual with its own look (visualFrame "none"), or a placeholder until a page supplies one, like
 // feature rows (2026-11-26: the home page's tabs).
-function TabMedia({ item }: { item?: Feature }) {
-  if (item?.visual && item.visualFrame === "none") return <div className="flex w-full min-w-0 justify-center">{item.visual}</div>
+// `end`: from lg the visual sits at the end of its column, on the container's right edge like the header's right
+// column above it, as a feature row's media does (2026-11-30). Otherwise it's centered.
+function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
+  if (item?.visual && item.visualFrame === "none") return <div className={cn("flex w-full min-w-0 justify-center", end && "lg:justify-end")}>{item.visual}</div>
   if (item?.visual) {
     return (
-      <div className="web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+6px)]">
+      <div className={cn("web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+6px)]", end && "lg:mr-0")}>
         <Plate className="overflow-hidden rounded-xl">{item.visual}</Plate>
       </div>
     )
@@ -125,7 +127,7 @@ export function FeatureTabs({ header, items, layout = "vertical", theme, surface
             )
           })}
         </ul>
-        <TabMedia item={items[active]} />
+        <TabMedia item={items[active]} end />
       </div>
     </Section>
   )

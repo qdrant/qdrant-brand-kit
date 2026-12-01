@@ -83,6 +83,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/type.tsx",
       },
       {
+        title: "A list item's title is 16px",
+        text: "Under a card or column title, the title of a list item or a row (a with-and-without list, the blog's row cards) is 16px in the heading weight (heading.item), one step under the card title's 20px, so the list stays under its title. It's still a heading for screen readers.",
+        decided: "Design lead, 2026-11-30",
+        source: "web/lib/type.tsx",
+      },
+      {
         title: "Mono is for code, uppercase eyebrows and numbers",
         text: "Mona Sans Mono sets code (snippets, commands, file names), uppercase kickers and labels (eyebrows) and figures. It never sets words in sentence or title case: a price line (\"Free forever\"), a note, a role, a date, a badge, a tab or a footnote is in Mona Sans, like a subheading or a result card's line (\"2-3x revenue\").",
         decided: "Design lead, 2026-11-26; words in sentence case moved to Mona Sans 2026-11-30",
@@ -204,8 +210,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Every tab is the same pill",
-        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill (neutral-800 on dark, neutral-100 on light) and the text color, the others with no fill and muted text. Never an underline or a raised plate. A row on its own sits in a tray that hugs it; a row in a panel's header sits on the header bar.",
-        decided: "Design lead, 2026-11-22; one pill for every tab, no underline 2026-11-30",
+        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill (neutral-800 on dark, neutral-100 on light) and the text color, the others with no fill and muted text. Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline or a raised plate. A row on its own sits in a tray that hugs it; a row in a panel's header sits on the header bar.",
+        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30",
         source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
       },
       {
