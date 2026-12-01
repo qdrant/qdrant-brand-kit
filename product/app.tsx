@@ -16,6 +16,11 @@ import { WebUiApp } from "./web-ui/app"
 
 export type { ProductRoute } from "./lib/route"
 
+// No part of a product scrolls sideways inside itself (design lead, 2026-11-30): a table fits its width, its cells
+// wrap instead of pushing it wider, so the design system's table never shows its horizontal scrollbar here.
+const fit =
+  "[&_[data-slot=table-container]]:overflow-x-visible [&_[data-slot=table-cell]]:whitespace-normal [&_[data-slot=table-head]]:whitespace-normal"
+
 // A Qdrant product as one interactive app: the Cloud Console or the Web UI, starting on `start` and moving between
 // its screens with local state and example data. It fills its parent, in data-context="product" (indigo) and as a
 // container, so a screen reflows by the app's own width, not the page's. Its container (a browser window or a card
@@ -49,6 +54,7 @@ export function ProductApp({
         data-context="product"
         className={cn(
           "@container relative h-full bg-background text-foreground",
+          fit,
           className
         )}
       >
@@ -78,7 +84,7 @@ export function ProductPart({
       <div
         ref={setRoot}
         data-context="product"
-        className={cn("@container relative text-foreground", className)}
+        className={cn("@container relative text-foreground", fit, className)}
       >
         <PortalContext.Provider value={host ?? root}>
           {children}

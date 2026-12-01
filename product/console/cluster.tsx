@@ -253,7 +253,7 @@ function NodesTable({ cluster }: { cluster: Cluster }) {
                 </TableCell>
                 {meters.map((meter) => (
                   <TableCell key={meter.label}>
-                    <div className="flex w-36 flex-col gap-1">
+                    <div className="flex min-w-20 flex-col gap-1">
                       <span className="text-xs text-muted-foreground">
                         {meter.label}
                       </span>

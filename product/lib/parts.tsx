@@ -173,7 +173,8 @@ export function K8sMark({ className }: { className?: string }) {
   )
 }
 
-// A page's tabs: a line under the row, the active tab in indigo. Tabs without a rebuilt view are shown, still.
+// A page's tabs: a line under the row, the active tab in indigo. Tabs without a rebuilt view are shown, still. On a
+// narrow screen the row wraps rather than scrolling sideways.
 export function ProductTabs<T extends string>({
   tabs,
   value,
@@ -197,7 +198,7 @@ export function ProductTabs<T extends string>({
       <TabsList
         variant="line"
         className={cn(
-          "w-full min-w-0 justify-start overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none]",
+          "h-auto w-full min-w-0 flex-wrap justify-start border-b",
           className
         )}
       >

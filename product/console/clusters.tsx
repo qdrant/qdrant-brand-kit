@@ -167,6 +167,8 @@ function ProviderCell({ cluster }: { cluster: Cluster }) {
 }
 
 const columns = ["Name", "Status", "Provider", "Nodes", "Disk", "RAM", "CPU"]
+// On a narrow screen the list keeps its name, status and provider, so it fits without scrolling sideways.
+const narrowHidden = "@max-[48rem]:hidden"
 
 // The table of clusters, shared by the Clusters page and a Hybrid Cloud environment.
 export function ClusterTable({ clusters }: { clusters: Cluster[] }) {
@@ -177,10 +179,13 @@ export function ClusterTable({ clusters }: { clusters: Cluster[] }) {
       <Table>
         <TableHeader>
           <TableRow className="text-xs uppercase hover:bg-transparent">
-            {[...columns, ...(gpu ? ["GPU"] : [])].map((h) => (
+            {[...columns, ...(gpu ? ["GPU"] : [])].map((h, i) => (
               <TableHead
                 key={h}
-                className="h-12 px-4 font-normal text-muted-foreground"
+                className={cn(
+                  "h-12 px-4 font-normal text-muted-foreground",
+                  i > 2 && narrowHidden
+                )}
               >
                 {h}
               </TableHead>
@@ -219,14 +224,14 @@ export function ClusterTable({ clusters }: { clusters: Cluster[] }) {
               <TableCell className="px-4">
                 <ProviderCell cluster={c} />
               </TableCell>
-              <TableCell className="px-4">
+              <TableCell className={cn("px-4", narrowHidden)}>
                 <span className="flex items-center gap-1.5">
                   <Box aria-hidden className={statIcon} />
                   {c.nodes}
                 </span>
               </TableCell>
               {resources(c, gpu).map((r) => (
-                <TableCell key={r.key} className="px-4">
+                <TableCell key={r.key} className={cn("px-4", narrowHidden)}>
                   <Resource icon={r.icon} total={r.total} perNode={r.perNode} />
                 </TableCell>
               ))}

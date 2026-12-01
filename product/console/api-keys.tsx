@@ -546,12 +546,14 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
           <TableHeader>
             <TableRow className="hover:bg-transparent">
               <TableHead className="px-4">Name</TableHead>
-              <TableHead>API Key</TableHead>
+              <TableHead className="@max-[48rem]:hidden">API Key</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead>Valid Until</TableHead>
+              <TableHead className="@max-[48rem]:hidden">Valid Until</TableHead>
               <TableHead>Access</TableHead>
-              <TableHead>Created By</TableHead>
-              <TableHead className="pr-4 text-right">Actions</TableHead>
+              <TableHead className="@max-[48rem]:hidden">Created By</TableHead>
+              <TableHead className="pr-4 text-right @max-[48rem]:hidden">
+                Actions
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -572,7 +574,7 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
                     </span>
                   </div>
                 </TableCell>
-                <TableCell className="font-mono text-xs">
+                <TableCell className="font-mono text-xs @max-[48rem]:hidden">
                   ********{key.tail}
                 </TableCell>
                 <TableCell>
@@ -582,7 +584,7 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
                     {key.status}
                   </StatusBadge>
                 </TableCell>
-                <TableCell className="text-muted-foreground">
+                <TableCell className="text-muted-foreground @max-[48rem]:hidden">
                   {key.validUntil}
                 </TableCell>
                 <TableCell>
@@ -594,10 +596,10 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
                     ))}
                   </div>
                 </TableCell>
-                <TableCell className="text-muted-foreground">
+                <TableCell className="text-muted-foreground @max-[48rem]:hidden">
                   {account.email}
                 </TableCell>
-                <TableCell className="pr-4 text-right">
+                <TableCell className="pr-4 text-right @max-[48rem]:hidden">
                   <Button
                     variant="ghost"
                     size="icon-xs"
