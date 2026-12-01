@@ -287,7 +287,6 @@ export function DiagramGallery({ theme }: { theme?: "dark" | "light" }) {
   return (
     <section className="flex flex-col gap-12">
       <div className="flex max-w-3xl flex-col gap-1">
-        <h2 className="text-xl font-semibold">Every diagram</h2>
         <p className="text-sm text-muted-foreground">
           The {count} diagrams on the website today, by page, as the page shows
           them, in the studio&apos;s theme (the moon and sun switch it). They

@@ -54,7 +54,7 @@ export function StylesOverview() {
       {diagramStyles.map((s, i) => (
         <li key={s.id} className="flex flex-col gap-3">
           <Link
-            href={`/web/docs/diagrams/styles/${s.id}`}
+            href={`/diagrams/styles/${s.id}`}
             className="group flex flex-col gap-3"
           >
             <SpecimenPlate style={s} specimen="search" still />
@@ -114,7 +114,7 @@ export function StyleDetail({
         {diagramStyles.map((s, i) => (
           <Link
             key={s.id}
-            href={`/web/docs/diagrams/styles/${s.id}${tone ? `?tone=${tone}` : ""}${still ? `${tone ? "&" : "?"}still=1` : ""}`}
+            href={`/diagrams/styles/${s.id}${tone ? `?tone=${tone}` : ""}${still ? `${tone ? "&" : "?"}still=1` : ""}`}
             title={s.description}
             aria-current={s.id === style.id ? "page" : undefined}
             className={pill(s.id === style.id)}
@@ -143,7 +143,7 @@ export function StyleDetail({
         {tones.map((t) => (
           <Link
             key={t}
-            href={`/web/docs/diagrams/styles/${style.id}${params({ tone: t })}`}
+            href={`/diagrams/styles/${style.id}${params({ tone: t })}`}
             aria-current={t === family ? "true" : undefined}
             className={cn(
               pill(t === family),
@@ -167,13 +167,13 @@ export function StyleDetail({
           Motion
         </span>
         <Link
-          href={`/web/docs/diagrams/styles/${style.id}${params({ still: false })}`}
+          href={`/diagrams/styles/${style.id}${params({ still: false })}`}
           className={pill(!still)}
         >
           Moving
         </Link>
         <Link
-          href={`/web/docs/diagrams/styles/${style.id}${params({ still: true })}`}
+          href={`/diagrams/styles/${style.id}${params({ still: true })}`}
           className={pill(still)}
         >
           Still (reduced motion)
