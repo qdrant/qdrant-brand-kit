@@ -36,8 +36,8 @@ import {
 
 import { BrandPattern } from "./brand-pattern"
 
-// The Color page's Guidelines tab: every color guideline in one place, with a visual for each, to review and refine
-// (design lead, 2026-11-30). The rules and numbers are in lib/color-guidelines.ts. Every color here is a palette
+// The Color page's Guidelines tab: every color guideline in one place, with a visual for each (design lead, 2026-11-30,
+// kept as v1). The rules and numbers are in lib/color-guidelines.ts. Every color here is a palette
 // variable (--qd-color-*) or a design-system token; the copy is the studio's sample sentence and placeholders.
 
 const SAMPLE = "High-Performance Vector Search at Scale"
@@ -79,7 +79,6 @@ export function ColorGuidelines({ primitives }: { primitives: Primitives }) {
               {String(i + 1).padStart(2, "0")}
             </span>
             {s.title}
-            <StatusDot status={s.status} />
           </a>
         ))}
       </nav>
@@ -93,33 +92,6 @@ export function ColorGuidelines({ primitives }: { primitives: Primitives }) {
   )
 }
 
-const statusLook = {
-  decided: {
-    label: "Decided",
-    dot: "bg-teal-500",
-    chip: "bg-(--qd-color-status-success-subtle) text-(--qd-color-status-success-text)",
-  },
-  review: {
-    label: "To review",
-    dot: "bg-blue-400",
-    chip: "bg-(--qd-color-status-info-subtle) text-(--qd-color-status-info-text)",
-  },
-  proposed: {
-    label: "Proposed",
-    dot: "bg-orange-500",
-    chip: "bg-(--qd-color-status-warning-subtle) text-(--qd-color-status-warning-text)",
-  },
-} as const
-
-function StatusDot({ status }: { status: GuideSection["status"] }) {
-  return (
-    <span
-      className={cn("size-1.5 rounded-full", statusLook[status].dot)}
-      aria-label={statusLook[status].label}
-    />
-  )
-}
-
 function GuideBlock({
   section,
   index,
@@ -129,7 +101,6 @@ function GuideBlock({
   index: number
   children: React.ReactNode
 }) {
-  const kindMark = { must: "Must", never: "Never", suggest: "Suggest" } as const
   return (
     <section
       id={section.id}
@@ -141,28 +112,10 @@ function GuideBlock({
             {String(index + 1).padStart(2, "0")}
           </span>
           <h2 className="text-xl font-semibold">{section.title}</h2>
-          <span
-            className={cn(
-              "rounded-full px-2.5 py-0.5 font-mono text-[11px] uppercase",
-              statusLook[section.status].chip
-            )}
-          >
-            {statusLook[section.status].label}
-          </span>
-          {section.decided && (
-            <span className="text-xs text-muted-foreground">
-              {section.decided}
-            </span>
-          )}
         </div>
         <p className="max-w-3xl text-sm text-muted-foreground">
           {section.summary}
         </p>
-        {section.review && (
-          <p className="w-fit rounded-md border border-dashed px-3 py-1.5 text-xs text-muted-foreground">
-            Needs review: {section.review}
-          </p>
-        )}
       </header>
 
       {section.rules.length > 0 && (
@@ -171,11 +124,6 @@ function GuideBlock({
             <li key={r.lead} className="flex gap-3">
               <span className="mt-2 size-1.5 shrink-0 rounded-full bg-indigo-400 light:bg-indigo-600" />
               <span>
-                {r.kind && (
-                  <span className="mr-1.5 font-mono text-[11px] text-muted-foreground uppercase">
-                    {kindMark[r.kind]}
-                  </span>
-                )}
                 <span className="font-semibold">{r.lead}</span>{" "}
                 <span className="text-muted-foreground">{r.text}</span>
               </span>
@@ -1450,35 +1398,30 @@ function GradientsVisual() {
       note: "Indigo 975 to 800, the indigo patterns",
       from: c("indigo", 975),
       to: c("indigo", 800),
-      state: "In use",
     },
     {
       name: "Amaranth depth",
       note: "Amaranth 975 to 800, with a yes",
       from: c("amaranth", 975),
       to: c("amaranth", 800),
-      state: "In use",
     },
     {
       name: "Night",
       note: "Neutral 1000 to 800, the dark neutral patterns",
       from: c("neutral", 1000),
       to: c("neutral", 800),
-      state: "In use",
     },
     {
       name: "Headshot, indigo",
       note: "975 to 700, the pattern's family",
       from: c("indigo", 975),
       to: c("indigo", 700),
-      state: "In use",
     },
     {
       name: "Headshot, amaranth",
       note: "975 to 700, the pattern's family",
       from: c("amaranth", 975),
       to: c("amaranth", 700),
-      state: "In use",
     },
   ]
   return (
@@ -1489,22 +1432,18 @@ function GradientsVisual() {
             key={g.name}
             name={g.name}
             note={g.note}
-            state={g.state}
             background={`linear-gradient(160deg, ${g.from}, ${g.to})`}
           />
         ))}
         <GradientCard
           name="gradient.headshot"
           note="Indigo 900 to 400 at 70%, the token"
-          state="Token"
           background="var(--qd-gradient-headshot)"
         />
         <GradientCard
           name="gradient.brand"
-          note="Amaranth to indigo. Unused, and it mixes the two accents"
-          state="Draft: drop"
+          note="Amaranth to indigo. Unused, and it mixes the two accents, so it goes"
           background="var(--qd-gradient-brand)"
-          flag
         />
       </div>
       <div className="grid gap-4 md:grid-cols-2">
@@ -1534,32 +1473,16 @@ function GradientsVisual() {
 function GradientCard({
   name,
   note,
-  state,
   background,
-  flag,
 }: {
   name: string
   note: string
-  state: string
   background: string
-  flag?: boolean
 }) {
   return (
     <div className="flex flex-col gap-2">
       <span className="h-24 rounded-lg border" style={{ background }} />
-      <span className="flex items-center justify-between gap-2">
-        <span className="font-mono text-xs font-semibold">{name}</span>
-        <span
-          className={cn(
-            "rounded-full px-2 py-0.5 font-mono text-[10px] uppercase",
-            flag
-              ? "bg-(--qd-color-status-warning-subtle) text-(--qd-color-status-warning-text)"
-              : "bg-muted text-muted-foreground"
-          )}
-        >
-          {state}
-        </span>
-      </span>
+      <span className="font-mono text-xs font-semibold">{name}</span>
       <span className="text-xs text-muted-foreground">{note}</span>
     </div>
   )
@@ -1614,13 +1537,13 @@ function IllustrationVisual() {
       ],
     },
     {
-      name: "Draft: one order for both",
+      name: "One order for both",
       bars: ["teal", "blue", "orange", "purple", "green", "cyan"].map((f) =>
         c(f, 600)
       ),
     },
     {
-      name: "Draft: a comparison, Qdrant in indigo",
+      name: "A comparison, Qdrant in indigo",
       bars: [
         c("indigo", 600),
         c("neutral", 600),

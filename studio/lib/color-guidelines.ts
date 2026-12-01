@@ -1,14 +1,10 @@
 // The Color page's Guidelines tab (design lead, 2026-11-30): how to use Qdrant's colors, for the brand, the website and
 // the product, in nine sections, built with the design lead from Docusign's and GitHub's guidelines as references.
-// Sections are decided one by one: a decided one names who decided it and when; one "to review" was drafted at the
-// design lead's request, to review here; a proposed one is a draft still open. Once a section is decided it's written
-// into primitives/colors/README.md ("Using color"), the creatives' part into guidelines/README.md (with the visual
-// designer's yes) and the website's into web/guidelines.ts.
-
-export type GuideStatus = "decided" | "review" | "proposed"
-
-// Sections the design lead asked Claude to finish, to review later in the studio (2026-11-30).
-const DRAFTED = "Drafted 2026-11-30 at the design lead's request, to review"
+// The design lead kept them as v1 on 2026-11-30, to edit as more is made. They're written into
+// primitives/colors/README.md ("Using color"), the creatives' part into guidelines/README.md and the website's into
+// web/guidelines.ts. Still waiting on the visual designer's yes, as brand rules: the Brand proportions and how often
+// each colorway is used, light in creatives, the pairings on patterns, dropping gradient.brand, and one data viz
+// order for creatives and product (it changes the primitives' dataviz roles).
 
 export type GuideRule = {
   lead: string
@@ -19,10 +15,6 @@ export type GuideRule = {
 export type GuideSection = {
   id: string
   title: string
-  status: GuideStatus
-  decided?: string
-  // Who still has to say yes, when the design lead's decision isn't enough (brand rules: the visual designer).
-  review?: string
   summary: string
   rules: GuideRule[]
 }
@@ -31,8 +23,6 @@ export const guideSections: GuideSection[] = [
   {
     id: "tiers",
     title: "Philosophy and tiers",
-    status: "decided",
-    decided: "Design lead, 2026-11-30",
     summary:
       "Qdrant is a neutral brand with two accents. Neutrals carry the page, amaranth and indigo carry the brand, and the rest of the palette is for illustration, icons, diagrams and data.",
     rules: [
@@ -66,10 +56,6 @@ export const guideSections: GuideSection[] = [
   {
     id: "proportions",
     title: "Proportions",
-    status: "decided",
-    decided: "Design lead, 2026-11-30, kept for now to review here",
-    review:
-      "The Brand rows and how often each colorway is used need the visual designer's yes",
     summary:
       "How much of the area each color takes, in three contexts. In Brand one family carries the piece, through the pattern's colorway. On the website and in the product, neutral does. Read them by eye on the finished piece: they're guides, and the never rules stay the hard limits.",
     rules: [
@@ -95,9 +81,6 @@ export const guideSections: GuideSection[] = [
   {
     id: "themes",
     title: "Dark and light",
-    status: "decided",
-    decided: "Design lead, 2026-11-30",
-    review: "Light in creatives needs the visual designer's yes",
     summary:
       "Dark is space, depth and technical confidence: where the brand starts. Light is calm, open and made for reading. The website lets the reader switch, the product follows the system, and creatives stay dark while light patterns are on hold.",
     rules: [
@@ -132,9 +115,6 @@ export const guideSections: GuideSection[] = [
   {
     id: "pairings",
     title: "Approved pairings",
-    status: "decided",
-    decided: "Design lead, 2026-11-30",
-    review: "The pattern columns need the visual designer's yes",
     summary:
       "What goes on what, for every surface we use: neutrals, the soft tints, the patterns and a light card on a pattern. A pairing that isn't here needs a contrast check first.",
     rules: [
@@ -168,8 +148,6 @@ export const guideSections: GuideSection[] = [
   {
     id: "accessibility",
     title: "Accessibility",
-    status: "review",
-    decided: DRAFTED,
     summary:
       "Every text pair passes WCAG 2.2 AA in both themes, and nothing is said by color alone. The grid below is computed from the tokens, so it can't drift from them. It found one gap: links inside a paragraph can't be told from the text by color alone.",
     rules: [
@@ -207,12 +185,8 @@ export const guideSections: GuideSection[] = [
   {
     id: "gradients",
     title: "Gradients and textures",
-    status: "review",
-    decided: DRAFTED,
-    review:
-      "Dropping gradient.brand changes a primitive, so it needs the visual designer's yes",
     summary:
-      "A gradient stays inside one family, from near-black to the family's color, like the patterns. Three are named, plus the headshot backgrounds. gradient.brand, amaranth into indigo, is unused and mixes the two accents in one large area, so the draft drops it.",
+      "A gradient stays inside one family, from near-black to the family's color, like the patterns. Three are named, plus the headshot backgrounds. gradient.brand, amaranth into indigo, is unused and mixes the two accents in one large area, so it goes.",
     rules: [
       {
         lead: "Three tonal gradients.",
@@ -241,10 +215,6 @@ export const guideSections: GuideSection[] = [
   {
     id: "illustration",
     title: "Illustration, icons and data viz",
-    status: "review",
-    decided: DRAFTED,
-    review:
-      "One data viz order for creatives changes the primitives' dataviz roles, so it needs the visual designer's yes",
     summary:
       "Where indigo and the supporting colors live. Illustration, icons and data viz can use any of them, never amaranth (design lead, 2026-11-30): icons sit on a tinted tile, diagrams keep one amaranth mark, charts take one order everywhere, and code has syntax colors.",
     rules: [
@@ -279,8 +249,6 @@ export const guideSections: GuideSection[] = [
   {
     id: "misuse",
     title: "Misuse",
-    status: "review",
-    decided: DRAFTED,
     summary:
       "The mistakes to avoid, in one place. Most are already rules somewhere in the repo; the rest come from the sections above.",
     rules: [],
@@ -288,8 +256,6 @@ export const guideSections: GuideSection[] = [
   {
     id: "website",
     title: "The website's color theme",
-    status: "review",
-    decided: DRAFTED,
     summary:
       "How color runs down a qdrant.tech page. Neutral carries it, with color at the hero and the closing call to action and quiet in between. Indigo is the thread, amaranth marks the actions, and the visuals take indigo and the supporting colors.",
     rules: [
