@@ -29,6 +29,12 @@
     "./registry/*": "./registry/*.ts",
     "./content/*": "./content/*.ts",
     "./patterns": "./patterns/index.tsx",
-    "./patterns/*": "./patterns/*.tsx"
+    "./patterns/*": "./patterns/*.tsx",
+    "./visuals/scene": "./visuals/scene.tsx",
+    "./visuals/diagrams/kit": "./visuals/diagrams/kit/index.ts",
+    "./visuals/diagrams/lib": "./visuals/diagrams/lib.ts",
+    "./visuals/diagrams/rand": "./visuals/diagrams/rand.ts",
+    "./visuals/diagrams/*": "./visuals/diagrams/*.tsx",
+    "./visuals/*": "./visuals/*.tsx"
   }
 }
