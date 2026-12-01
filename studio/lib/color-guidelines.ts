@@ -55,7 +55,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Supporting colors tell the story.",
-        text: "Teal, blue, cyan, purple, green, orange and pink are for illustration, icons, diagrams, data viz, code and product areas, never for text blocks or surfaces.",
+        text: "Teal, blue, cyan, purple, green, orange and pink are for illustration, icons, diagrams, data viz and code, never for text blocks or surfaces.",
       },
       {
         lead: "Status colors only say how something went.",
@@ -234,39 +234,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Glows are indigo.",
-        text: "A website glow or light is indigo, or the product's family on its pages, behind the content and softer on light. The Space pattern's light keeps its blues. Never a glow or colored shadow in a design-system component, and Qbot keeps its own (design lead, 2026-11-16 and 11-30).",
-      },
-    ],
-  },
-  {
-    id: "product-areas",
-    title: "Product areas",
-    status: "review",
-    decided: DRAFTED,
-    summary:
-      "Each product has one supporting family, as GitHub gives each product area its own color, in the order the Products menu uses. On that product's page, its family leads the visuals. The accents don't change: the button stays amaranth, links and nodes stay indigo.",
-    rules: [
-      {
-        lead: "One family per product, always the same.",
-        text: "Vector Search Engine indigo, Managed Cloud teal, Hybrid Cloud blue, Private Cloud purple, Edge cyan, Serverless green.",
-        kind: "must",
-      },
-      {
-        lead: "On its page, the product's family leads the visuals.",
-        text: "Its icon tiles, the hero visual's accents, and the diagrams' second color. The home page and pages about several products cycle the families instead.",
-      },
-      {
-        lead: "Never on buttons, links, nodes, text blocks or surfaces.",
-        text: "A product's family is for its visuals only.",
-        kind: "never",
-      },
-      {
-        lead: "Blue and teal are also status colors.",
-        text: "On Hybrid Cloud's and Managed Cloud's pages they stay in visuals, never on a badge that could read as info or success.",
-      },
-      {
-        lead: "Teal is on hold in creatives.",
-        text: "Managed Cloud's teal is fine on the website, but not as a pattern colorway until the council approves it.",
+        text: "A website glow or light is indigo, behind the content and softer on light. The Space pattern's light keeps its blues. Never a glow or colored shadow in a design-system component, and Qbot keeps its own (design lead, 2026-11-16 and 11-30).",
       },
     ],
   },
@@ -278,19 +246,20 @@ export const guideSections: GuideSection[] = [
     review:
       "One data viz order for creatives changes the primitives' dataviz roles, so it needs the visual designer's yes",
     summary:
-      "Where the supporting colors live. Icons sit on a tinted tile, diagrams are indigo with one amaranth mark, charts take one order everywhere, and code has syntax colors.",
+      "Where indigo and the supporting colors live. Illustration, icons and data viz can use any of them, never amaranth (design lead, 2026-11-30): icons sit on a tinted tile, diagrams keep one amaranth mark, charts take one order everywhere, and code has syntax colors.",
     rules: [
       {
-        lead: "Icons have color, never amaranth.",
-        text: "A tile tinted with a family, the icon in its solid: 400 on dark, 600 on light. Indigo by default, the product's family on its page (design lead, 2026-11-21).",
+        lead: "Any secondary or supporting color, never amaranth.",
+        text: "Illustration, icons and data viz can use indigo or any supporting color: teal, blue, cyan, purple, green, orange and pink, with neutrals. No color belongs to a product (design lead, 2026-11-30).",
+        kind: "must",
       },
       {
-        lead: "Illustrations: two supporting families at most.",
-        text: "Plus neutrals and indigo. On a product's page, its family first (illustrations use the other ramps: design lead, 2026-11-30).",
+        lead: "Icons sit on a tinted tile.",
+        text: "A tile tinted with a family, the icon in its solid: 400 on dark, 600 on light. Indigo by default; one family for a set, or cycle them for features of equal weight (design lead, 2026-11-21).",
       },
       {
-        lead: "Diagrams are indigo, with one amaranth mark.",
-        text: "Depth in indigo (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only on the one thing that matters: the top result, the anomaly. As the website's diagrams do today.",
+        lead: "Diagrams keep one amaranth mark.",
+        text: "Depth in indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only on the one thing that matters: the top result, the anomaly. The website's diagrams are indigo today.",
       },
       {
         lead: "One chart order for creatives and product.",
@@ -322,7 +291,7 @@ export const guideSections: GuideSection[] = [
     status: "review",
     decided: DRAFTED,
     summary:
-      "How color runs down a qdrant.tech page. Neutral carries it, with color at the hero and the closing call to action and quiet in between. Indigo is the thread, amaranth marks the actions, and each product's page leads its visuals with its family.",
+      "How color runs down a qdrant.tech page. Neutral carries it, with color at the hero and the closing call to action and quiet in between. Indigo is the thread, amaranth marks the actions, and the visuals take indigo and the supporting colors.",
     rules: [
       {
         lead: "Sections share the page's surface.",
@@ -340,10 +309,6 @@ export const guideSections: GuideSection[] = [
       {
         lead: "Indigo is the thread.",
         text: "Links, nodes and kickers, active tabs and steps, checks, focus, the Space pattern, glows and the diagrams' depth, on every page (design lead, 2026-11-24).",
-      },
-      {
-        lead: "Each product's page leads with its family.",
-        text: "Icon tiles, the hero visual's accents and the diagrams' second color. The home page cycles the families, since it covers every product.",
       },
     ],
   },
@@ -493,13 +458,3 @@ export const productShares: Share[] = [
   { key: "indigo", value: 5, note: "primary button, focus, selection, checks" },
   { key: "status", value: 5, note: "badges, alerts and charts" },
 ]
-
-// The product families (proposed): the order of the Products menu's tiles (web/sections/navbar.tsx, toneAt).
-export const productAreas = [
-  { name: "Vector Search Engine", family: "indigo", icon: "search" },
-  { name: "Managed Cloud", family: "teal", icon: "cloud" },
-  { name: "Hybrid Cloud", family: "blue", icon: "globe" },
-  { name: "Private Cloud", family: "purple", icon: "lock" },
-  { name: "Edge", family: "cyan", icon: "bot" },
-  { name: "Serverless", family: "green", icon: "zap" },
-] as const

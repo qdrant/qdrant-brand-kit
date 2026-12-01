@@ -8,7 +8,7 @@ import {
   Cloud,
   Database,
   Globe,
-  Lock,
+  Heart,
   Search,
   Sparkles,
   X,
@@ -25,7 +25,6 @@ import {
   brandRatios,
   feed,
   guideSections,
-  productAreas,
   productShares,
   shareLabels,
   websiteShares,
@@ -59,7 +58,6 @@ export function ColorGuidelines({ primitives }: { primitives: Primitives }) {
     pairings: <PairingsVisual />,
     accessibility: <AccessibilityVisual primitives={primitives} />,
     gradients: <GradientsVisual />,
-    "product-areas": <ProductAreasVisual />,
     illustration: <IllustrationVisual />,
     misuse: <MisuseVisual />,
     website: <WebsiteThemeVisual />,
@@ -337,7 +335,7 @@ function TiersVisual() {
     },
     {
       name: "Supporting colors",
-      role: "Illustration, icons, diagrams, data viz, code, product areas",
+      role: "Illustration, icons, diagrams, data viz and code",
       ramps: [
         ["teal", 600],
         ["blue", 400],
@@ -1567,85 +1565,7 @@ function GradientCard({
   )
 }
 
-// ---- 07 Product areas ------------------------------------------------------------------------------------------------
-
-const productIcons = {
-  search: Search,
-  cloud: Cloud,
-  globe: Globe,
-  lock: Lock,
-  bot: Bot,
-  zap: Zap,
-}
-
-function ProductAreasVisual() {
-  return (
-    <Both>
-      {(mode) => (
-        <div
-          data-context="marketing"
-          className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {productAreas.map((p) => (
-            <div key={p.name} className="flex flex-col gap-4 bg-background p-5">
-              <div className="flex items-center gap-3">
-                <IconTile
-                  family={p.family}
-                  mode={mode}
-                  icon={productIcons[p.icon]}
-                  className="size-10"
-                />
-                <span className="flex flex-col">
-                  <span className="text-sm font-semibold">{p.name}</span>
-                  <span className="font-mono text-[11px] text-muted-foreground uppercase">
-                    {p.family}
-                  </span>
-                </span>
-              </div>
-              <div className="flex h-3 overflow-hidden rounded-full">
-                {(mode === "dark"
-                  ? [975, 950, 900, 800, 700, 600, 500, 400, 300]
-                  : [50, 100, 200, 300, 400, 500, 600, 700, 800]
-                ).map((s) => (
-                  <span
-                    key={s}
-                    className="flex-1"
-                    style={{ background: c(p.family, s) }}
-                  />
-                ))}
-              </div>
-              <div className="flex items-center gap-2">
-                {[0, 1, 2].map((i) => (
-                  <span key={i} className="flex items-center gap-2">
-                    <Hex
-                      className="size-3"
-                      style={{
-                        color: c(p.family, mode === "dark" ? 400 : 600),
-                      }}
-                    />
-                    {i < 2 && (
-                      <span
-                        className="h-px w-6"
-                        style={{
-                          background: c(p.family, mode === "dark" ? 800 : 300),
-                        }}
-                      />
-                    )}
-                  </span>
-                ))}
-                <span className="ml-auto flex items-center gap-2">
-                  <Button size="sm">Button</Button>
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </Both>
-  )
-}
-
-// ---- 08 Illustration, icons and data viz -----------------------------------------------------------------------------
+// ---- 07 Illustration, icons and data viz -----------------------------------------------------------------------------
 
 const syntax = [
   ["keyword", "purple"],
@@ -1666,6 +1586,7 @@ function IllustrationVisual() {
     ["cyan", Bot],
     ["green", Zap],
     ["orange", Cloud],
+    ["pink", Heart],
   ] as const
   const heights = [72, 54, 88, 40, 64, 80, 48, 60]
   const charts = [
@@ -1842,7 +1763,7 @@ function DiagramSketch({ mode }: { mode: Mode }) {
   )
 }
 
-// ---- 09 Misuse -------------------------------------------------------------------------------------------------------
+// ---- 08 Misuse --------------------------------------------------------------------------------------------------------
 
 function MisuseVisual() {
   const items: { title: string; text: string; render: React.ReactNode }[] = [
@@ -2002,7 +1923,7 @@ function MisuseVisual() {
   )
 }
 
-// ---- 10 The website's color theme ------------------------------------------------------------------------------------
+// ---- 09 The website's color theme ------------------------------------------------------------------------------------
 
 // A qdrant.tech page from top to bottom, with where color appears in each band: color peaks at the hero and the
 // closing call to action, and stays in icon tiles, diagrams and code in between.
@@ -2080,10 +2001,10 @@ function WebsiteThemeVisual() {
           {
             name: "Features",
             colors:
-              "Neutral cards, icon tiles in the page's family, indigo links",
+              "Neutral cards, icon tiles in indigo or a supporting color, indigo links",
             body: (
               <div className="grid grid-cols-3 gap-2">
-                {["teal", "teal", "teal"].map((family, i) => (
+                {["indigo", "teal", "purple"].map((family, i) => (
                   <div
                     key={i}
                     className="flex items-center gap-2 rounded-md border bg-card p-2"
@@ -2104,7 +2025,7 @@ function WebsiteThemeVisual() {
           },
           {
             name: "Diagram",
-            colors: "Indigo depth, the page's family second, one amaranth mark",
+            colors: "Indigo depth, a supporting color, one amaranth mark",
             body: (
               <div className="flex items-center justify-center gap-3">
                 {[
