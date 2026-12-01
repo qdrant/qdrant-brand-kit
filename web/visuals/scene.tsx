@@ -31,6 +31,14 @@ const KEYS = [
   "ramp-2",
   "ramp-3",
   "ramp-4",
+  // Categorical series for a diagram with several groups (tenants, clusters, documents), in the charts' order:
+  // teal, blue, orange, purple, green, cyan (primitives/colors/README.md, Using color, section 7; proposal).
+  "series-1",
+  "series-2",
+  "series-3",
+  "series-4",
+  "series-5",
+  "series-6",
 ] as const
 
 export type PaletteKey = (typeof KEYS)[number]
@@ -208,6 +216,16 @@ export function runLoop(canvas: HTMLCanvasElement, loop: Loop) {
     attributes: true,
     attributeFilter: ["data-theme", "class"],
   })
+  // A scene also takes its colors from the elements around it: a diagram's family (data-diagram-tone) or a section's
+  // own theme. When one of those changes on an element that holds this canvas, read the colors again.
+  const around = new MutationObserver((records) => {
+    if (records.some((r) => r.target instanceof Element && r.target.contains(canvas))) build()
+  })
+  around.observe(document.body, {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ["data-diagram-tone", "data-theme", "data-web-pattern-tone"],
+  })
   host.addEventListener("pointermove", move)
   host.addEventListener("pointerleave", leave)
   host.addEventListener("click", click)
@@ -221,6 +239,7 @@ export function runLoop(canvas: HTMLCanvasElement, loop: Loop) {
     resize.disconnect()
     seen.disconnect()
     theme.disconnect()
+    around.disconnect()
     host.removeEventListener("pointermove", move)
     host.removeEventListener("pointerleave", leave)
     host.removeEventListener("click", click)
