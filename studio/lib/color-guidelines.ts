@@ -55,15 +55,11 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Supporting colors tell the story.",
-        text: "Teal, blue, cyan, purple, green and orange are for illustration, icons, diagrams, data viz, code and product areas, never for text blocks or surfaces.",
+        text: "Teal, blue, cyan, purple, green, orange and pink are for illustration, icons, diagrams, data viz, code and product areas, never for text blocks or surfaces.",
       },
       {
         lead: "Status colors only say how something went.",
         text: "Error red, warning orange, info blue, success teal, through the status roles.",
-      },
-      {
-        lead: "Pink is expressive only.",
-        text: "Never a brand mark or a call to action.",
       },
     ],
   },
