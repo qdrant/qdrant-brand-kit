@@ -76,12 +76,13 @@ const scene: CanvasScene<State> = {
       color: rand() < 0.3 ? tint() : p.star,
       ...still,
     }))
-    // A few bright ones, 2 or 3px with a soft halo, about half of them blinking.
+    // A few bright ones, 2px with a soft halo of 5 to 9px, about half of them blinking. No 3px star, and smaller halos
+    // than the first 7 to 14px: they read too large (design lead, 2026-12-01).
     add(Math.max(3, Math.round(area / BRIGHT)), () => ({
-      s: rand() < 0.4 ? 3 : 2,
+      s: 2,
       a: 0.85 + rand() * 0.15,
       color: rand() < 0.35 ? p.star : tint(),
-      halo: 7 + rand() * 7,
+      halo: 5 + rand() * 4,
       blink: rand() < 0.5 ? 1 : 0,
       speed: 0.35 + rand() * 0.6,
       phase: rand() * Math.PI * 2,
