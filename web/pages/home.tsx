@@ -171,7 +171,7 @@ export function HomePage() {
         }))}
       />
       <FeatureTabs
-        layout="window"
+        layout="top"
         header={{
           title: homeBuilders.title,
           description: homeBuilders.description,
