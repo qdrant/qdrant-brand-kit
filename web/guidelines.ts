@@ -342,6 +342,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "product/ (@qdrant/product), web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
       },
       {
+        title: "A product screen keeps its size",
+        text: "A product screen on a page is an image that works: its size never changes when a visitor clicks inside it. Moving to another screen, tab or view happens inside the same frame, so the page never jumps. The placement sets the size once: a height that fits the screen it opens on, so no empty space sits under that screen. Another screen shows in the same frame: a longer one is cut at the bottom (and fades in a window), a shorter one leaves room below. Never size a container from what's inside it at the moment.",
+        decided: "Design lead, 2026-12-01 (replaces sizing a screen to its content, 2026-11-30)",
+        source: "web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
+      },
+      {
         title: "A card's subject can sit in the center",
         text: "When the visual is what a wide card is about (the Multi-AZ globe), it sits in the center: the title above, the points around it, half on each side, each with its icon on a tile and the side's text facing the visual, and the link under it. On phones: the title, the visual, then the points.",
         decided: "Design lead, 2026-11-22",

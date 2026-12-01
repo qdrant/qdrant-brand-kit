@@ -35,8 +35,10 @@ function useFit(width: number, min: number) {
   return [ref, scale] as const
 }
 
-// The app drawn at `width` by `height` CSS px and scaled by `zoom` (a transform, so its menus line up), set into a frame `frameWidth` by `frameHeight`
-// (narrower on a phone).
+// The app drawn at `width` by `height` CSS px and scaled by `zoom` (a transform, so its menus line up), set into a
+// frame `frameWidth` wide (narrower on a phone) that ends at the app's bottom, `frameHeight` at most. Its size never
+// changes when the app inside moves to another screen or tab (design lead, 2026-12-01), so `height` is chosen to fit
+// the screen it opens on.
 export function ProductInset({
   label,
   width,
@@ -65,13 +67,14 @@ export function ProductInset({
         !still && "pointer-events-auto",
         className
       )}
-      style={{ width: frameWidth, height: frameHeight }}
+      style={{ width: frameWidth, maxHeight: frameHeight }}
     >
       <div
         role={still ? "img" : "group"}
         aria-label={label}
         data-context="product"
-        className="absolute top-8 right-0 bottom-0 left-6 overflow-clip rounded-tl-xl border-t border-l bg-background text-foreground sm:top-12 sm:left-14"
+        className="mt-8 ml-6 overflow-clip rounded-tl-xl border-t border-l bg-background text-foreground sm:mt-12 sm:ml-14"
+        style={{ height: height * zoom }}
       >
         <div
           inert={still}
