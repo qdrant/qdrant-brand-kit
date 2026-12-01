@@ -63,7 +63,7 @@ export function ProfileGrid({ header, profiles, badge = "Distinguished", columns
             </div>
             <div className="flex flex-col gap-1">
               <h3 className={heading.card}>{profile.name}</h3>
-              <p className={cn(type.small, "font-mono")}>{profile.role}</p>
+              <p className={type.small}>{profile.role}</p>
             </div>
             <p className={type.small}>{profile.bio}</p>
           </Plate>

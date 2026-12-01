@@ -65,7 +65,7 @@ export function Changelog({ layout = "timeline", header, items, theme, surface, 
           {items.map((r) => (
             <li key={r.version} className="web-rule grid gap-2 py-5 md:grid-cols-[7rem_8rem_minmax(0,1fr)_auto] md:items-baseline md:gap-6">
               <Version value={r.version} />
-              <time dateTime={r.date} className="font-mono text-sm text-muted-foreground">
+              <time dateTime={r.date} className="text-sm text-muted-foreground">
                 {formatDate(r.date)}
               </time>
               <p className={cn(type.small, "min-w-0 text-foreground")}>

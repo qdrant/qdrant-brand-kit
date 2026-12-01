@@ -145,7 +145,7 @@ export function SecurityCompliance({
             <IconTile name={f.icon} tone={tones === "mixed" ? toneAt(i) : tones} />
             <div className="flex flex-1 flex-col gap-2">
               {f.tag && (
-                <Badge variant="outline" className="font-mono">
+                <Badge variant="outline">
                   {f.tag}
                 </Badge>
               )}

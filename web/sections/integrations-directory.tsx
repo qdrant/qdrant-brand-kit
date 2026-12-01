@@ -12,6 +12,7 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
+import { tabClass, tabListClass } from "../lib/tabs"
 
 export type IntegrationsDirectoryProps = SectionProps & {
   header?: HeaderProps
@@ -90,8 +91,8 @@ export function IntegrationsDirectory({
       {header && <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />}
 
       <div className="flex flex-col gap-8">
-        <div className="web-bleed flex flex-col gap-4 border-b border-(--web-line) lg:flex-row lg:items-end lg:justify-between">
-          <div role="tablist" aria-label="Categories" className="-mb-px flex gap-1 overflow-x-auto">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div role="tablist" aria-label="Categories" className={cn(tabListClass, "self-start lg:self-auto")}>
             {tabs.map((tab) => {
               const on = tab.id === active
               return (
@@ -101,18 +102,15 @@ export function IntegrationsDirectory({
                   role="tab"
                   aria-selected={on}
                   onClick={() => setActive(tab.id)}
-                  className={cn(
-                    "flex shrink-0 items-center gap-2 border-b-2 px-3 pt-2 pb-3 text-sm whitespace-nowrap outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
-                    on ? "border-(--web-indigo) text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
-                  )}
+                  className={tabClass(on, "flex items-center gap-2")}
                 >
                   {tab.label}
-                  <span className={cn("font-mono text-xs tabular-nums", on ? "text-(--web-indigo-text)" : "text-muted-foreground")}>{tab.count}</span>
+                  <span className="tabular-nums text-muted-foreground">{tab.count}</span>
                 </button>
               )
             })}
           </div>
-          <InputGroup className="mb-3 h-10 bg-card lg:max-w-xs">
+          <InputGroup className="h-10 bg-card lg:max-w-xs">
             <InputGroupAddon>
               <Search className="size-4" aria-hidden />
             </InputGroupAddon>
