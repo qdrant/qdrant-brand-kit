@@ -58,6 +58,12 @@ export const guidelines: GuidelineGroup[] = [
         decided: "Design lead, 2026-11-21 and 2026-11-22",
         source: "web/styles/web.css",
       },
+      {
+        title: "Dark by default, and the reader can switch to light",
+        text: "qdrant.tech opens dark, the brand's space, depth and technical confidence, and offers a switch to light, calm and made for reading. Every section, pattern and visual works in both themes, so a page built from the library needs nothing more for light. The whole page switches at once (above). The color guidelines are on the studio's Color page, Guidelines.",
+        decided: "Design lead, 2026-11-30",
+        source: "studio/lib/color-guidelines.ts",
+      },
     ],
   },
   {
@@ -115,8 +121,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Links are indigo",
-        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). Menus and the footer keep their own hover. Calls to action are buttons, never links.",
-        decided: "Design lead, 2026-11-22 and 2026-11-24",
+        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). A link inside running text, in a paragraph or a note, is always underlined (underline underline-offset-4): indigo is 2.8:1 against the body text on dark and 2.1:1 on light, under the 3:1 WCAG asks when color alone sets a link apart (2026-11-30). Links that stand alone (ArrowLink, menus, card titles) underline only on hover. Menus and the footer keep their own hover. Calls to action are buttons, never links.",
+        decided: "Design lead, 2026-11-22, 2026-11-24 and 2026-11-30",
         source: "web/styles/web.css",
       },
       {
@@ -132,6 +138,18 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css",
       },
       {
+        title: "Color peaks at the hero and the closing call to action",
+        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button. On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
+        decided: "Design lead, 2026-11-30",
+        source: "studio/lib/color-guidelines.ts",
+      },
+      {
+        title: "Text on color: small on a tint, labels on a solid, and amaranth apart from red",
+        text: "Titles and body text sit on neutrals. A kicker, chip or tag may sit on its family's soft tint (950 on dark, 100 on light) in that family's text color, and a button label on a 600 solid; never a title or paragraph on a solid amaranth or indigo fill. Errors on a page or form show in red text and icons through the status roles, never next to the amaranth button, so neither reads as the other. The full pairing matrix is on the studio's Color page, Guidelines.",
+        decided: "Design lead, 2026-11-30",
+        source: "studio/lib/color-guidelines.ts",
+      },
+      {
         title: "Focus is indigo",
         text: "Every focus ring and focused field on the website is indigo (indigo-600 at 30%, 40% on buttons), never amaranth: an amaranth ring next to a field reads like an error. It's the design system's ring in every context.",
         decided: "Design lead, 2026-11-24",
@@ -142,6 +160,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "Code on the website, in panels, terminals and install lines, is colored by role, like VS Code's default themes, in the palette: keywords purple, functions and shell commands blue (VS Code's yellow; the palette has none), types and classes teal, strings orange, numbers green, constants like True, None and null indigo, parameters, properties, JSON keys and shell flags cyan, and comments in the muted text color. Names, operators and brackets keep the text color. The 300 step on dark, the 700 step on light, each at 5:1 or more on a code panel. Never amaranth or red in code. Python, TypeScript and JavaScript, JSON, shell and HTTP are recognized from a file name or a label.",
         decided: "Design lead, 2026-11-24",
         source: "web/lib/code.tsx, web/styles/web.css",
+      },
+      {
+        title: "Charts: Qdrant in indigo, never amaranth",
+        text: "A chart takes indigo and the supporting colors, never amaranth: charts aren't the brand's voice. In a comparison, like a benchmark, Qdrant's series is indigo and the others neutral, so the eye goes to it. Every chart has labels or a legend, never color alone.",
+        decided: "Design lead, 2026-11-30",
+        source: "primitives/colors/README.md (Using color)",
       },
       {
         title: "Diagrams take the palette color nearest to the Figma's",
@@ -162,8 +186,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Icons have color, never amaranth",
-        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, cyan, green and orange. One family for a set, or cycle through them for features of equal weight. The one exception is the navbar's menus (below).",
-        decided: "Design lead, 2026-11-21",
+        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, cyan, green, orange and pink (2026-11-30, when pink became a supporting color). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. The one exception is the navbar's menus (below).",
+        decided: "Design lead, 2026-11-21 and 2026-11-30",
         source: "web/lib/tone.tsx",
       },
       {
@@ -361,7 +385,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Effects belong in sections, never in components",
-        text: "Glows, background lights and textures are built in the section, in palette colors, behind the content, and softer on light. The design system's components stay quiet. Glow is fine in illustrations, patterns and shaders (2026-11-30); never in the design system's components, and Qbot keeps its own glow (.qd-mascot--glow).",
+        text: "Glows, background lights and textures are built in the section, in palette colors, behind the content, and softer on light. A glow or light is indigo (the Space pattern's light keeps its blues), and a gradient stays inside one family, from near-black to the family's color, never on text (2026-11-30). The design system's components stay quiet. Glow is fine in illustrations, patterns and shaders (2026-11-30); never in the design system's components, and Qbot keeps its own glow (.qd-mascot--glow).",
         decided: "Design lead, 2026-11-16, 2026-11-21 and 2026-11-30",
       },
       {
@@ -377,7 +401,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Illustrations and shaders use the palette's other ramps",
-        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors. They stay in the palette, through the website's variables.",
+        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors: indigo or any supporting color (teal, blue, cyan, purple, green, orange, pink), with neutrals. Never amaranth, except a diagram's one key mark. No color belongs to a product, so a product's page uses any of them (the Products menu's tiles keep their own). They stay in the palette, through the website's variables.",
         decided: "Design lead, 2026-11-30",
         source: "primitives/colors/",
       },

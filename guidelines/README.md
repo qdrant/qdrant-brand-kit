@@ -65,7 +65,7 @@ Decided in the Pattern Library review (visual designer, 2026-11-24). Everything 
 
 **Removed from the repo** (visual designer, 2026-11-25), so agents can't use them at all: the mesh patterns (Mesh-Refracted-Pattern-A to D, Mesh-Sliced-Pattern-A, Mesh-Dithered-Pattern-A), Color-Refracted-Pattern-A and Color-Dithered-Pattern-A. They stay in the Pattern Library artifact on Claude. Add one back only when the visual designer asks for it.
 
-**Color ratio: to be defined.** How often each family (amaranth, indigo, teal, neutral) is used gets a ratio after the council approves the style direction. Until then the provisional rule in section 3 applies: indigo by default, amaranth only for impact and only when the person says yes, never teal.
+**Color ratio: proposed, for the visual designer's review** (design lead, 2026-11-30). Across creatives, about 7 in 10 indigo, 2 in 10 dark neutral and 1 in 10 amaranth, with teal on hold; inside one creative, the pattern's colorway carries the piece (section 12). Until the visual designer says yes, the provisional rule in section 3 applies: indigo by default, amaranth only for impact and only when the person says yes, never teal.
 
 **Approved patterns and what an agent may combine.** Any approved pattern can be used. Agents can make new combinations of it, but only from the approved parts below. A value that isn't listed (a new angle, a new stripe, a new Pattern Studio look) is never invented in an asset: it goes through the Pattern Library review first.
 
@@ -103,7 +103,7 @@ The patterns themselves are in [`brand-assets/patterns/`](../brand-assets/patter
 
 - **Must: patterns are indigo, amaranth or dark neutral** (dark neutral added 2026-11-24; light mode is on hold). Amaranth only in its approved presets and colorways. Pattern colors and colorways use the color primitives' names (2026-11-24).
 - **On hold: teal.** Every teal colorway, in every pattern, is allowed in principle but **on hold until the council approves the sub-direction** (visual designer, 2026-11-24). Agents make no asset in teal until the status changes. Other colors stay out of pattern backgrounds.
-- **Proportions (provisional):** indigo for most creatives, amaranth rarely, no teal. A ratio for each family (amaranth, indigo, teal) will be set after the council approves the style direction (visual designer, 2026-11-24).
+- **Proportions (provisional):** indigo for most creatives, amaranth rarely, no teal. A ratio for each family (amaranth, indigo, teal) will be set after the council approves the style direction (visual designer, 2026-11-24). The design lead's proposal (2026-11-30) is in section 2a and section 12, for the visual designer's review.
 - **Must:** indigo is the default. An amaranth pattern background (an amaranth colorway) is only for creatives that need to **grab a lot of attention and be more impactful**.
 - **Ask:** never pick amaranth on your own. Offer it, and use it only when the person says yes.
 - Everywhere else, amaranth stays an accent (buttons, highlights), as [`primitives/colors/`](../primitives/colors/) says.
@@ -311,6 +311,19 @@ There are no fixed post templates. An agent lays out each creative itself, from 
 
     **The button never changes size to make room.** Never shrink text below the type scale.
 12. **Must: icons follow [`brand-assets/icons/`](../brand-assets/icons/).** Lucide only, outline, one color: a 400 on dark, a 600 on light, white on a pattern (masked or not), 3:1 or more (white on the standard mask: visual designer, 2026-11-16). **Suggest: several detail lines on wide** (a roadshow's city and date lines): run them **across, in one row**, when they fit in the text block; otherwise in **two rows**. Widen the text block to 7 or 8 columns if it needs room (Qbot gets smaller), instead of stacking every line (visual designer, 2026-11-16). **Suggest: put one before each date, time and place line by default** (calendar, clock, map pin; decided 2026-11-11). Next to supporting text (mostly the date / time / place row), the same height as that text, a `tight` gap away. Never in buttons, under any circumstance. Icons don't count as a text size (decided 2026-11-11).
+
+## 12. Color
+
+**Proposed by the design lead (2026-11-30), for the visual designer's review.** These are the creatives' part of the color guidelines ([`primitives/colors/`](../primitives/colors/), "Using color", where every rule has its reasons, and the studio's Color page, Guidelines tab, where each has a visual). Until the visual designer says yes, the rules in sections 2a to 11 hold where they differ.
+
+- **A neutral brand with two accents.** Amaranth is the brand color: the brandmark and the button, the exclamation mark on the piece. Indigo is the secondary color and carries most patterns. Teal, blue, cyan, purple, green, orange and pink are supporting colors, never a pattern or a background.
+- **One family carries the piece,** through the pattern's colorway. Measured on 16 approved creatives (2026-11-25 to 11-30): on an indigo pattern about 80% indigo, 14% neutral, 4% white text and 2% amaranth (the brandmark and the button); on dark neutral 90% neutral; on amaranth (with a yes) about 72% amaranth; with space imagery about 45% image and 37% neutral; the light card about 40% of the canvas. Across creatives, about 7 in 10 indigo, 2 in 10 dark neutral, 1 in 10 amaranth.
+- **Light only as a card or plain.** A white card on a dark pattern, or a plain light background for documents and print. Light patterns stay on hold (section 2a).
+- **On a pattern, text, marks and icons are white.** Never indigo on an indigo pattern, never amaranth on amaranth (section 3). The logo follows section 8: White on a pattern at full strength, never the red brandmark on amaranth.
+- **Small text on a tint, never a title on a solid.** A label on its family's soft tint, in its text color; a button label on a 600 solid. Titles and supporting text sit on neutrals, a dark pattern or the light card.
+- **Gradients stay in one family:** the patterns' colorways (indigo 975 to 800, amaranth 975 to 800, neutral 1000 to 800) and the headshot backgrounds (975 to 700 of the pattern's family, visual designer, 2026-11-25). `gradient.brand` (amaranth into indigo) is unused and is dropped. Never a gradient on text.
+- **Illustration, icons and charts** use indigo or any supporting color, with neutrals, never amaranth. Charts take one order: teal, blue, orange, purple, green, cyan. In a comparison, Qdrant is indigo and the others neutral.
+- **Never by color alone,** and a contrast fail is a hard stop ([`layout/checks.md`](layout/checks.md)).
 
 ## Changing these rules
 
