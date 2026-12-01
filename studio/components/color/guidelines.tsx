@@ -271,16 +271,25 @@ function Swatches({
 type Ramp = [family: string, main: number]
 const RAMP_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 
-// Each family's ramp from 50 to 950, one row each, its main step marked.
+// Each family's ramp from 50 to 950, one row each, its main step marked. A lone ramp is
+// the card's own family, drawn as tall as the neutrals' swatches and without a label.
 function Ramps({ ramps }: { ramps: Ramp[] }) {
   return (
     <div className="flex flex-col gap-1.5">
       {ramps.map(([family, main]) => (
         <div key={family} className="flex items-center gap-3">
-          <span className="w-12 shrink-0 text-xs text-muted-foreground capitalize">
-            {family}
-          </span>
-          <div className="flex h-6 flex-1 overflow-hidden rounded-sm border">
+          {/* One ramp is the card's own family: its name is the card's title. */}
+          {ramps.length > 1 && (
+            <span className="w-12 shrink-0 text-xs text-muted-foreground capitalize">
+              {family}
+            </span>
+          )}
+          <div
+            className={cn(
+              "flex flex-1 overflow-hidden border",
+              ramps.length > 1 ? "h-6 rounded-sm" : "h-12 rounded-md"
+            )}
+          >
             {RAMP_STEPS.map((step) => (
               <span
                 key={step}
@@ -319,12 +328,12 @@ function TiersVisual() {
     {
       name: "Amaranth",
       role: "The brand color: brandmark and primary call to action",
-      colors: [c("amaranth", 600)],
+      ramps: [["amaranth", 600]],
     },
     {
       name: "Indigo",
       role: "The secondary color, and the product's accent",
-      colors: [c("indigo", 600)],
+      ramps: [["indigo", 600]],
     },
     {
       name: "Supporting colors",
