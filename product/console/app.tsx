@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
-import { useHug } from "../lib/hug"
 import { type ProductRoute, scrollToAnchor, useProduct } from "../lib/route"
 import { ClusterScreen } from "./cluster"
 import { ClustersScreen } from "./clusters"
@@ -52,7 +51,6 @@ export function ConsoleApp({ scroll }: { scroll?: boolean }) {
       scrollToAnchor(root, route.focus)
     else root.scrollTop = 0
   }, [route])
-  useHug(box, !scroll, keyOf(route))
   return (
     <ConsoleShell
       menu={

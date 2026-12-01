@@ -51,7 +51,6 @@ import { Json } from "../lib/json"
 import { Logo } from "../lib/logo"
 import { icons, navButton, ProductTabs, StatusBadge } from "../lib/parts"
 import { useProduct } from "../lib/route"
-import { useHug } from "../lib/hug"
 
 // The Qdrant Web UI, a cluster's Cluster UI (the site's web-ui.png): its side menu, the cluster in the top bar, the
 // collections, and a collection drawn as a graph of its points with one point open in the Data Panel, its image,
@@ -381,7 +380,6 @@ export function WebUiApp({ scroll }: { scroll?: boolean }) {
   React.useLayoutEffect(() => {
     if (box.current) box.current.scrollTop = 0
   }, [route])
-  useHug(box, !scroll, JSON.stringify(route))
   return (
     <SidebarProvider
       className="h-full min-h-0"
