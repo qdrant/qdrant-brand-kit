@@ -342,12 +342,6 @@ export const guidelines: GuidelineGroup[] = [
         source: "product/ (@qdrant/product), web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
       },
       {
-        title: "A product screen ends where its content ends",
-        text: "A product screen on a page never shows empty space under its content. The container (window, inset) ends just under the lowest part it shows, with the screen's own bottom padding, and the side menu, which is as tall as the app, shortens with it: its footer (the user, Get Support) sits level with the last part. Only what the frame shows counts: when the frame cuts off a column on the right (a phone, an inset), the screen ends under the column you can see. A container's height is the most it shows: a longer screen is cut there and, in a window, fades into the page. It's automatic: the app measures its screen and the container follows, also after a click opens another screen or tab.",
-        decided: "Design lead, 2026-11-30",
-        source: "product/lib/hug.tsx, web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
-      },
-      {
         title: "A card's subject can sit in the center",
         text: "When the visual is what a wide card is about (the Multi-AZ globe), it sits in the center: the title above, the points around it, half on each side, each with its icon on a tile and the side's text facing the visual, and the link under it. On phones: the title, the visual, then the points.",
         decided: "Design lead, 2026-11-22",
