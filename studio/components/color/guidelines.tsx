@@ -1033,10 +1033,13 @@ function PairingsVisual() {
       cells: {
         dark: on(() => <Logo variant="dark" className="h-4 self-center" />),
         light: on(() => <Logo variant="light" className="h-4 self-center" />),
-        indigo: on(() => <Logo variant="dark" className="h-4 self-center" />),
-        amaranth: never(
-          () => <Logo variant="dark" className="h-4 self-center" />,
-          "The White logo instead"
+        indigo: on(
+          () => <Logo variant="white" className="h-4 self-center" />,
+          "White at full strength, Dark on the mask"
+        ),
+        amaranth: on(
+          () => <Logo variant="white" className="h-4 self-center" />,
+          "White, never the red brandmark"
         ),
         card: on(() => <Logo variant="light" className="h-4 self-center" />),
       },

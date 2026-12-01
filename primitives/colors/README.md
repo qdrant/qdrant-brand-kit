@@ -23,7 +23,7 @@ The Qdrant palette as tokens. The primitives come from the Figma file **Qdrant D
 | `cyan` | 500 `#00B7CF` | Charts |
 | `blue` | 400 `#59A8E7` | Info |
 | `purple` | 700 `#932EBC` | Charts |
-| `pink` | 600 `#D02E9D` | Expressive only. Never for brand marks or calls to action |
+| `pink` | 600 `#D02E9D` | A supporting color: illustration, icons, diagrams, data viz (design lead, 2026-11-30; it was expressive only). Never a brand mark or a call to action |
 
 - **Brand names:** `brand.amaranth` and `brand.indigo`, aliases of the two 600s (`--qd-color-brand-amaranth`, `--qd-color-brand-indigo`).
 - **Legacy accent steps** (`a100`, `a200`, `a400`, `a700`) in nine families are Material Design accents, kept in the JSON only for Qdrant Cloud while it runs on MUI. They're marked `$deprecated` and aren't in `colors.css`. Never use them in creatives or web work.
@@ -31,11 +31,112 @@ The Qdrant palette as tokens. The primitives come from the Figma file **Qdrant D
 
 Before 2026-11-12 the families were `primary` (red, main at 500) and `secondary` (violet, main at 500), plus Material colors for charts. The brand red and violet didn't change; they now sit at 600. The patterns keep the old names in their own token file (see [`patterns/`](../../brand-assets/patterns/)).
 
+## Using color
+
+How to use the palette for the brand, the website and the product (design lead, 2026-11-30, v1, built with Docusign's and GitHub's color guidelines as references). The studio's Color page, Guidelines tab, shows every rule with a visual: brand patterns in each colorway's proportions, a website page and a product screen in miniature, and a contrast grid computed from these tokens. Creatives have their part in [`guidelines/`](../../guidelines/) section 12, the website its rules in [`web/guidelines.ts`](../../web/guidelines.ts). Rules marked **(visual designer's yes)** are brand rules still waiting on it: until then, the rule they'd replace holds.
+
+### 1. A neutral brand with two accents
+
+| Tier | Colors | Job |
+| --- | --- | --- |
+| Canvas | Neutrals | Backgrounds, surfaces, text and borders. Dark is the default |
+| Brand color | Amaranth | In brand and marketing, the accent: the brandmark and the primary call to action, the exclamation mark on the page |
+| Secondary color | Indigo | In brand and marketing: patterns, links, nodes, active states and focus. It carries more area than amaranth. **In product, indigo is the accent**: amaranth can read as a warning in an interface, so the product uses it only in the logo |
+| Supporting colors | Teal, blue, cyan, purple, green, orange, pink | Illustration, icons, diagrams, data viz and code. Never text blocks or surfaces. Pink is one of them since 2026-11-30 (it was expressive only) |
+| Status | Red, orange, blue, teal, through the status roles | Only to say how something went: error, warning, info, success |
+
+No color belongs to a product: a product's page uses the same colors as every other page (design lead, 2026-11-30).
+
+### 2. Proportions
+
+How much of the area each color takes, read by eye on the finished piece: guides, while the never rules stay the hard limits. Amaranth is the button and the brandmark in every context, and covers large areas only in an amaranth colorway, with a yes.
+
+| Context | Shares |
+| --- | --- |
+| Brand (creatives), by colorway, measured on 16 approved creatives (2026-11-25 to 11-30) | Indigo: about 80 indigo, 14 neutral, 4 white text, 2 amaranth. Dark neutral: 90 neutral, 6 text, 2 indigo, 2 amaranth. Amaranth (with a yes): about 72 amaranth, 24 neutral, 4 text. Light card: 55 pattern, 40 card. Space imagery: 45 image, 37 neutral, 9 text, 8 indigo, 1 amaranth |
+| Brand, across creatives **(visual designer's yes)** | About 7 in 10 indigo, 2 in 10 dark neutral, 1 in 10 amaranth. Teal stays on hold |
+| Website (estimate) | About 85 neutral, 8 indigo, 5 supporting colors, 2 amaranth |
+| Product (estimate) | About 90 neutral, 5 indigo, 5 status and charts, no amaranth |
+
+### 3. Dark and light
+
+Dark is space, depth and technical confidence: where the brand starts. Light is calm, open and made for reading. A role keeps its job in both themes: colored text, links and icons take a lighter step on dark (400) and a darker one on light (700).
+
+- **Website:** dark by default, and the reader can switch to light. A page is always all one theme.
+- **Product (Qdrant Cloud):** follows the operating system's setting.
+- **Creatives:** dark. Light only as a white card on a dark pattern, or a plain light background for documents and print; light patterns stay on hold **(visual designer's yes)**.
+- **Documents and print:** light where it suits; print can be either theme (visual designer, 2026-11-26).
+
+### 4. Approved pairings
+
+A pairing that isn't here needs a contrast check first.
+
+| Surface | Titles and body | Kicker, chip, tag | Button | Logo | Indigo link or mark | Icon in a supporting color |
+| --- | --- | --- | --- | --- | --- | --- |
+| Neutral dark | `text.primary` (`neutral-50`) | Indigo 400 | Yes | Dark logo | Indigo 400 | On its tile, 400 |
+| Neutral light | `text.primary` (`neutral-900`) | Indigo 700 | Yes | Light logo | Indigo 700 | On its tile, 600 |
+| Indigo tint (`secondary.subtle`) | No, small text only | In indigo's text color | No | No | Yes, 400 on dark, 700 on light | No: an icon takes its tile's family |
+| Amaranth tint (`primary.subtle`) | No, small text only | In amaranth's text color | No | No | No | No: never an amaranth tile |
+| Indigo pattern **(visual designer's yes)** | White | White | Yes | White at full strength, Dark on the masked part ([guidelines](../../guidelines/) section 8) | No: white instead | No: white icons on a pattern |
+| Amaranth pattern **(visual designer's yes)** | White | White | Only on the pattern's dark part (guidelines section 3) | The White logo, never the red brandmark | No: white instead | No: white icons on a pattern |
+| Light card on a pattern | `neutral-900` | Indigo 700 | Yes | Light logo | Indigo 700 | On its tile, 600 |
+
+- **Text on color:** titles and paragraphs sit on neutrals or a dark pattern. A kicker, chip or tag may sit on its family's soft tint (950 on dark, 100 on light) in that family's text color; a button label on a 600 solid. Never a title or paragraph on a solid amaranth or indigo fill.
+- **Keep amaranth apart from red:** on marketing pages and forms, errors show in red text and icons through the status roles, never next to the amaranth button. In the product the accent is indigo, so they don't meet.
+
+### 5. Accessibility
+
+Every text pair passes WCAG 2.2 AA in both themes, and nothing is said by color alone.
+
+- **Body text 4.5:1 or more**, text from 24px 3:1. Placeholders and disabled text are exempt and use `text.disabled`.
+- **Controls, icons and focus rings 3:1** against what's next to them.
+- **The contrast steps** below ("Contrast"): colored text and icons 400 or lighter on dark, 700 or darker on light; white labels on a 600 fill (700 for orange, green, teal and cyan).
+- **Links in running text are underlined.** WCAG asks a link in a paragraph to differ from its text by 3:1 or by more than color, and indigo against the body text is 2.8:1 on dark and 2.1:1 on light. Links that stand alone (Read more, menus, card titles) don't need it.
+- **Never by color alone:** a status badge has its word or icon, a chart its labels or a legend, an error its message.
+- **A contrast fail is a hard stop** in a creative: never shown, recommended or delivered (visual designer, 2026-11-16).
+
+### 6. Gradients and textures
+
+A gradient stays inside one family, from near-black to the family's color, like the patterns. Never on text.
+
+| Gradient | Values | Use |
+| --- | --- | --- |
+| Indigo depth | `indigo-975` → `indigo-800` | The indigo patterns' colorway, backgrounds |
+| Amaranth depth | `amaranth-975` → `amaranth-800` | The amaranth colorway, with a yes |
+| Night | `neutral-1000` → `neutral-800` | The dark neutral colorway |
+| Headshot | 975 → 700 of the pattern's family | Behind headshot cutouts (visual designer, 2026-11-25). `gradient.headshot` stays the headshot parts' default |
+
+- **`gradient.brand` goes** **(visual designer's yes)**: nothing uses it, and amaranth into indigo puts both accents in one area, against one family carrying a piece.
+- **Glows are indigo** on the website, behind the content and softer on light; the Space pattern's light keeps its blues. Never a glow or colored shadow in a design-system component, and Qbot keeps its own.
+
+### 7. Illustration, icons and data viz
+
+Illustration, icons and data viz use indigo or any supporting color, with neutrals, never amaranth (design lead, 2026-11-30).
+
+- **Icons** sit on a tile tinted with a family, the icon in its solid: 400 on dark, 600 on light. Indigo by default; one family for a set, or cycle them for features of equal weight. In creatives, icons are one color with no tile ([`brand-assets/icons/`](../../brand-assets/icons/)).
+- **Diagrams** take their depth from indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only on the one thing that matters: the top result, the anomaly.
+- **Charts** take one order in creatives and product **(visual designer's yes)**: teal, blue, orange, purple, green, cyan, as product charts use them. No amaranth: charts aren't the brand's voice. Until the yes, `dataviz.1` to `dataviz.8` below hold.
+- **In a comparison, Qdrant is indigo** and the others neutral, so the eye goes to it.
+- **Code** is colored by role: keywords purple, functions blue, types teal, strings orange, numbers green, constants indigo, properties cyan, comments muted. Never amaranth or red (design lead, 2026-11-24).
+
+### 8. Misuse
+
+- Text on a flat amaranth fill.
+- A gradient on text.
+- Amaranth on amaranth: on an amaranth pattern, the White logo, never the red brandmark.
+- Amaranth icons, code or charts.
+- Red for emphasis: red says something went wrong.
+- A brand color faded with opacity: use a step of the ramp (amaranth-950 on dark, 100 on light).
+- Two accents side by side: one accent per context, amaranth in marketing, indigo in product.
+- Indigo marks on an indigo pattern.
+- A link in running text told only by its color.
+- A color outside the palette, or a hex value.
+
 ## Gradients
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `gradient.brand` | `amaranth-600` → `indigo-600`, 135° | Hero moments only |
+| `gradient.brand` | `amaranth-600` → `indigo-600`, 135° | Not used. Being dropped: it mixes the two accents in one area ("Using color", section 6; waiting on the visual designer's yes). It was for hero moments |
 | `gradient.headshot` | `indigo-900` → `indigo-400`, both at 70%, 204° | Only behind headshots ([`headshot-card`](../../brand-components/headshot-card/), [`headshot-circle`](../../brand-components/headshot-circle/)) |
 
 ## Roles
@@ -75,7 +176,7 @@ Use the roles, never a primitive step, unless a README names one. They're the sa
 
 ## Data visualization
 
-Use `dataviz.1` to `dataviz.8` in order: amaranth, indigo, teal, blue, orange, purple, green, cyan, each family's 600 (its solid, step 7 of the palette) in both themes.
+Use `dataviz.1` to `dataviz.8` in order: amaranth, indigo, teal, blue, orange, purple, green, cyan, each family's 600 (its solid, step 7 of the palette) in both themes. "Using color" (section 7) proposes one order for creatives and product without amaranth (teal, blue, orange, purple, green, cyan); it changes these roles once the visual designer says yes.
 
 ## Contrast
 
@@ -95,10 +196,10 @@ Supporting colors in marketing: on dark backgrounds, step 500 of any family. On 
 
 ## Rules
 
-- **Dark theme is the default.** Light for documents, light-mode UIs, and some light moments in creatives, like the [Hybrid Cloud ad](https://www.figma.com/design/EXDtNCOBfmPCWabNex7sSJ/Campaigns?node-id=2760-5635) (decided 2026-11-04).
+- **Dark theme is the default.** The website opens dark and the reader can switch to light; the product follows the system setting (design lead, 2026-11-30). Light for documents, light-mode UIs, and some light moments in creatives, like the [Hybrid Cloud ad](https://www.figma.com/design/EXDtNCOBfmPCWabNex7sSJ/Campaigns?node-id=2760-5635) (decided 2026-11-04).
 - **Print uses both themes, light or dark** (visual designer, 2026-11-26). It replaces "light for print" (2026-11-04). The other color rules hold in print too: no hex values, no gradients on text, red backgrounds only with a yes. How to choose for a printed piece is in [`guidelines/print/`](../../guidelines/print/).
 - **Amaranth is an accent** in UI and text: buttons, highlights, small marks. **Red pattern backgrounds are allowed** for creatives that need to grab attention (an amaranth colorway), as [`guidelines/`](../../guidelines/) section 3 says (decided 2026-11-04). Never a flat amaranth fill behind text.
-- **Two gradients, never on text.** `gradient.brand` for hero moments, `gradient.headshot` only behind headshot cutouts. No others: the [button](../../brand-components/button/) is a flat `amaranth-600` since 2026-11-19.
+- **Gradients stay in one family, never on text** (design lead, 2026-11-30): the tonal gradients and the headshot gradients in "Using color", section 6. `gradient.headshot` only behind headshot cutouts; `gradient.brand` is unused and being dropped. No others: the [button](../../brand-components/button/) is a flat `amaranth-600` since 2026-11-19.
 - **Never a hex value** in a creative, a component or a page. Use the variables.
 - **Contrast:** text on dark uses `text.primary` or `text.secondary`. Never light gray on medium gray. Design Lab checks WCAG AA: 4.5 for body text, 3.0 for text from 24 px.
 - **Charts:** never rely on color alone to carry meaning.

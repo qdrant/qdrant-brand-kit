@@ -272,8 +272,8 @@
 /* Tones (design lead, 2026-11-21): color for icons, in a subtle way. An icon sits on a small tile tinted with its color
    family, with a hairline edge in that family, and the icon itself in a solid color of it: on dark the 975
    (mixed into the surface) with a 400 icon, on light the 50 with a 600 icon, the icon contrast steps in
-   primitives/colors. Families: indigo (the default), teal, blue, purple, cyan, green and orange. Never amaranth
-   for icons; red stays for errors. */
+   primitives/colors. Families: indigo (the default), teal, blue, purple, cyan, green, orange and pink (added
+   2026-11-30, when pink became a supporting color). Never amaranth for icons; red stays for errors. */
 [data-web],
 [data-web] [data-theme],
 [data-web][data-theme="dark"],
@@ -300,6 +300,9 @@
   --web-tone-orange-bg: color-mix(in oklab, var(--qd-color-orange-975) 70%, var(--background));
   --web-tone-orange-edge: color-mix(in oklab, var(--qd-color-orange-900) 70%, transparent);
   --web-tone-orange-fg: var(--qd-color-orange-400);
+  --web-tone-pink-bg: color-mix(in oklab, var(--qd-color-pink-975) 70%, var(--background));
+  --web-tone-pink-edge: color-mix(in oklab, var(--qd-color-pink-900) 70%, transparent);
+  --web-tone-pink-fg: var(--qd-color-pink-400);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -325,6 +328,9 @@
   --web-tone-orange-bg: var(--qd-color-orange-50);
   --web-tone-orange-edge: var(--qd-color-orange-200);
   --web-tone-orange-fg: var(--qd-color-orange-600);
+  --web-tone-pink-bg: var(--qd-color-pink-50);
+  --web-tone-pink-edge: var(--qd-color-pink-200);
+  --web-tone-pink-fg: var(--qd-color-pink-600);
 }
 .web-tone-indigo {
   --tone-bg: var(--web-tone-indigo-bg);
@@ -360,6 +366,11 @@
   --tone-bg: var(--web-tone-orange-bg);
   --tone-edge: var(--web-tone-orange-edge);
   --tone-fg: var(--web-tone-orange-fg);
+}
+.web-tone-pink {
+  --tone-bg: var(--web-tone-pink-bg);
+  --tone-edge: var(--web-tone-pink-edge);
+  --tone-fg: var(--web-tone-pink-fg);
 }
 /* Icon lines are pixel perfect (design lead, 2026-11-22): a Lucide icon's line is always 1px, 1.5px or 2px, by the icon's
    size: 1px up to 18px (12, 14, 16, 18), 1.5px from 20 to 32px (20, 24, 32), 2px from 40px. The icon is a size
