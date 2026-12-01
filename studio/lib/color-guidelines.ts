@@ -1,10 +1,14 @@
 // The Color page's Guidelines tab (design lead, 2026-11-30): how to use Qdrant's colors, for the brand, the website and
 // the product, in nine sections, built with the design lead from Docusign's and GitHub's guidelines as references.
-// Sections are decided one by one: a decided one names who decided it and when, a proposed one is a draft to review
-// here. Once a section is decided it's written into primitives/colors/README.md ("Using color"), the creatives' part
-// into guidelines/README.md (with the visual designer's yes) and the website's into web/guidelines.ts.
+// Sections are decided one by one: a decided one names who decided it and when; one "to review" was drafted at the
+// design lead's request, to review here; a proposed one is a draft still open. Once a section is decided it's written
+// into primitives/colors/README.md ("Using color"), the creatives' part into guidelines/README.md (with the visual
+// designer's yes) and the website's into web/guidelines.ts.
 
-export type GuideStatus = "decided" | "proposed"
+export type GuideStatus = "decided" | "review" | "proposed"
+
+// Sections the design lead asked Claude to finish, to review later in the studio (2026-11-30).
+const DRAFTED = "Drafted 2026-11-30 at the design lead's request, to review"
 
 export type GuideRule = {
   lead: string
@@ -168,18 +172,19 @@ export const guideSections: GuideSection[] = [
   {
     id: "accessibility",
     title: "Accessibility",
-    status: "proposed",
+    status: "review",
+    decided: DRAFTED,
     summary:
-      "Every text pair passes WCAG 2.2 AA in both themes. The grid below is computed from the tokens, so it can't drift from them.",
+      "Every text pair passes WCAG 2.2 AA in both themes, and nothing is said by color alone. The grid below is computed from the tokens, so it can't drift from them. It found one gap: links inside a paragraph can't be told from the text by color alone.",
     rules: [
       {
         lead: "Body text at 4.5:1 or more.",
-        text: "Text from 24px at 3:1 or more.",
+        text: "Text from 24px at 3:1 or more. Placeholders and disabled text are exempt, and use text.disabled.",
         kind: "must",
       },
       {
         lead: "Controls, icons and focus rings at 3:1.",
-        text: "Against what's next to them: a field's border, an icon on its tile, a ring around a button.",
+        text: "Against what's next to them: a field's border, an icon on its tile, a button on the page.",
         kind: "must",
       },
       {
@@ -187,8 +192,18 @@ export const guideSections: GuideSection[] = [
         text: "Colored text and icons: 400 or lighter on dark, 700 or darker on light. White labels on a 600 fill (700 for orange, green, teal and cyan).",
       },
       {
+        lead: "Links in running text are underlined.",
+        text: "WCAG asks a link in a paragraph to differ from its text by 3:1 or by more than color. Indigo against the body text is 2.8:1 on dark and 2.1:1 on light, so underline links inside paragraphs. Links that stand alone (Read more, menus, card titles) stay as they are. This changes the website's links, which underline only on hover today.",
+        kind: "must",
+      },
+      {
+        lead: "Never by color alone.",
+        text: "A status badge has its word or icon, a chart its labels or a legend, an error its message.",
+        kind: "never",
+      },
+      {
         lead: "A contrast fail is a hard stop.",
-        text: "A creative that fails is never shown, recommended or delivered (visual designer, 2026-11-16). Charts never rely on color alone.",
+        text: "A creative that fails is never shown, recommended or delivered (visual designer, 2026-11-16).",
         kind: "never",
       },
     ],
@@ -196,17 +211,25 @@ export const guideSections: GuideSection[] = [
   {
     id: "gradients",
     title: "Gradients and textures",
-    status: "proposed",
+    status: "review",
+    decided: DRAFTED,
+    review:
+      "Dropping gradient.brand changes a primitive, so it needs the visual designer's yes",
     summary:
-      "Gradients stay inside one family, from near-black to the family's color, like the patterns. The amaranth to indigo gradient isn't used anywhere yet.",
+      "A gradient stays inside one family, from near-black to the family's color, like the patterns. Three are named, plus the headshot backgrounds. gradient.brand, amaranth into indigo, is unused and mixes the two accents in one large area, so the draft drops it.",
     rules: [
       {
-        lead: "One family, dark to its color.",
-        text: "Patterns run from near-black (975) to the family's 800 or 900. Headshot backgrounds run 975 to 700 in the pattern's family (visual designer, 2026-11-25).",
+        lead: "Three tonal gradients.",
+        text: "Indigo depth (indigo 975 to 800), Amaranth depth (amaranth 975 to 800, with a yes) and Night (neutral 1000 to 800): the patterns' colorways, and the only gradients for backgrounds.",
+        kind: "must",
       },
       {
-        lead: "gradient.brand is unused.",
-        text: "Amaranth to indigo, for hero moments, but nothing uses it. Keep it and say where it belongs, or drop it.",
+        lead: "Headshots take their pattern's family.",
+        text: "975 to 700, behind the cutouts (visual designer, 2026-11-25). gradient.headshot stays the headshot parts' default.",
+      },
+      {
+        lead: "Drop gradient.brand.",
+        text: "Nothing uses it, and amaranth into indigo puts both accents in one area, against one family carrying a piece.",
       },
       {
         lead: "No gradient on text.",
@@ -214,26 +237,36 @@ export const guideSections: GuideSection[] = [
         kind: "never",
       },
       {
-        lead: "Glows and textures live in sections and illustrations.",
-        text: "In palette colors, behind the content, softer on light. Never in the design system's components. Qbot keeps its own glow (design lead, 2026-11-16 and 11-30).",
+        lead: "Glows are indigo.",
+        text: "A website glow or light is indigo, or the product's family on its pages, behind the content and softer on light. The Space pattern's light keeps its blues. Never a glow or colored shadow in a design-system component, and Qbot keeps its own (design lead, 2026-11-16 and 11-30).",
       },
     ],
   },
   {
     id: "product-areas",
     title: "Product areas",
-    status: "proposed",
+    status: "review",
+    decided: DRAFTED,
     summary:
-      "Each product has one supporting family, as GitHub gives each product area its own color. It shows on that product's pages in illustrations, icon tiles and diagrams. The accents don't change: the button stays amaranth and links stay indigo.",
+      "Each product has one supporting family, as GitHub gives each product area its own color, in the order the Products menu uses. On that product's page, its family leads the visuals. The accents don't change: the button stays amaranth, links and nodes stay indigo.",
     rules: [
       {
         lead: "One family per product, always the same.",
-        text: "The order the Products menu already uses: Vector Search Engine indigo, Managed Cloud teal, Hybrid Cloud blue, Private Cloud purple, Edge cyan, Serverless green.",
+        text: "Vector Search Engine indigo, Managed Cloud teal, Hybrid Cloud blue, Private Cloud purple, Edge cyan, Serverless green.",
+        kind: "must",
       },
       {
-        lead: "Only in illustration, icon tiles and diagrams.",
-        text: "Never on buttons, links, nodes, text blocks or surfaces.",
+        lead: "On its page, the product's family leads the visuals.",
+        text: "Its icon tiles, the hero visual's accents, and the diagrams' second color. The home page and pages about several products cycle the families instead.",
+      },
+      {
+        lead: "Never on buttons, links, nodes, text blocks or surfaces.",
+        text: "A product's family is for its visuals only.",
         kind: "never",
+      },
+      {
+        lead: "Blue and teal are also status colors.",
+        text: "On Hybrid Cloud's and Managed Cloud's pages they stay in visuals, never on a badge that could read as info or success.",
       },
       {
         lead: "Teal is on hold in creatives.",
@@ -244,35 +277,79 @@ export const guideSections: GuideSection[] = [
   {
     id: "illustration",
     title: "Illustration, icons and data viz",
-    status: "proposed",
+    status: "review",
+    decided: DRAFTED,
+    review:
+      "One data viz order for creatives changes the primitives' dataviz roles, so it needs the visual designer's yes",
     summary:
-      "Where the supporting colors live. Icons sit on a tinted tile, code has syntax colors, and charts take the data viz colors in order.",
+      "Where the supporting colors live. Icons sit on a tinted tile, diagrams are indigo with one amaranth mark, charts take one order everywhere, and code has syntax colors.",
     rules: [
       {
         lead: "Icons have color, never amaranth.",
-        text: "A tile tinted with a family, the icon in its solid: 400 on dark, 600 on light. Indigo by default (design lead, 2026-11-21).",
+        text: "A tile tinted with a family, the icon in its solid: 400 on dark, 600 on light. Indigo by default, the product's family on its page (design lead, 2026-11-21).",
       },
       {
-        lead: "Illustrations use the other ramps.",
-        text: "Not only amaranth and indigo. At most two supporting families per illustration, plus neutrals and indigo (design lead, 2026-11-30; the limit is proposed).",
+        lead: "Illustrations: two supporting families at most.",
+        text: "Plus neutrals and indigo. On a product's page, its family first (illustrations use the other ramps: design lead, 2026-11-30).",
+      },
+      {
+        lead: "Diagrams are indigo, with one amaranth mark.",
+        text: "Depth in indigo (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only on the one thing that matters: the top result, the anomaly. As the website's diagrams do today.",
+      },
+      {
+        lead: "One chart order for creatives and product.",
+        text: "Teal, blue, orange, purple, green, cyan: the data viz colors after the brand ones, as product charts use them. Charts are not the brand's voice, so no amaranth.",
+        kind: "must",
+      },
+      {
+        lead: "In a comparison, Qdrant is indigo.",
+        text: "A benchmark puts Qdrant's series in indigo and the others in neutrals, so the eye goes to it.",
       },
       {
         lead: "Code is colored by role.",
         text: "Keywords purple, functions blue, types teal, strings orange, numbers green, constants indigo, properties cyan, comments muted. Never amaranth or red (design lead, 2026-11-24).",
-      },
-      {
-        lead: "One data viz order.",
-        text: "Creatives start charts with amaranth and indigo, product charts skip them. Pick one for both.",
       },
     ],
   },
   {
     id: "misuse",
     title: "Misuse",
-    status: "proposed",
+    status: "review",
+    decided: DRAFTED,
     summary:
-      "The mistakes to avoid, in one place. Most are already rules somewhere in the repo.",
+      "The mistakes to avoid, in one place. Most are already rules somewhere in the repo; the rest come from the sections above.",
     rules: [],
+  },
+  {
+    id: "website",
+    title: "The website's color theme",
+    status: "review",
+    decided: DRAFTED,
+    summary:
+      "How color runs down a qdrant.tech page. Neutral carries it, with color at the hero and the closing call to action and quiet in between. Indigo is the thread, amaranth marks the actions, and each product's page leads its visuals with its family.",
+    rules: [
+      {
+        lead: "Sections share the page's surface.",
+        text: "Rails, seams and nodes separate them, not color bands. A raised band at most once a page, to set one block apart, like the closing call to action.",
+      },
+      {
+        lead: "Color peaks at the top and the end.",
+        text: "The hero carries the Space pattern and its indigo light. The middle stays neutral, with color only in icon tiles, diagrams and code. The closing call to action is the last peak.",
+      },
+      {
+        lead: "Amaranth is the actions and the brandmark.",
+        text: "The navbar's button, and one primary button in a section that asks for an action: the hero and the closing call to action. Any other button in that section is secondary, and the sections in between have none in amaranth.",
+        kind: "must",
+      },
+      {
+        lead: "Indigo is the thread.",
+        text: "Links, nodes and kickers, active tabs and steps, checks, focus, the Space pattern, glows and the diagrams' depth, on every page (design lead, 2026-11-24).",
+      },
+      {
+        lead: "Each product's page leads with its family.",
+        text: "Icon tiles, the hero visual's accents and the diagrams' second color. The home page cycles the families, since it covers every product.",
+      },
+    ],
   },
 ]
 

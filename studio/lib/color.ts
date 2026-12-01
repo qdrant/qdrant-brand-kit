@@ -14,7 +14,7 @@ export const colorTabs = [
     id: "guidelines",
     label: "Guidelines",
     intro:
-      "How to use Qdrant's colors, for the brand, the website and the product: nine sections, each with its rules and a visual to review them by. Decided sections say who decided and when; proposed ones are drafts to refine here (design lead, 2026-11-30).",
+      "How to use Qdrant's colors, for the brand, the website and the product: ten sections, each with its rules and a visual to review them by. Decided sections say who decided and when; the ones to review were drafted at the design lead's request, to refine here (design lead, 2026-11-30).",
   },
   {
     id: "palette",

@@ -62,6 +62,7 @@ export function ColorGuidelines({ primitives }: { primitives: Primitives }) {
     "product-areas": <ProductAreasVisual />,
     illustration: <IllustrationVisual />,
     misuse: <MisuseVisual />,
+    website: <WebsiteThemeVisual />,
   }
 
   return (
@@ -94,14 +95,29 @@ export function ColorGuidelines({ primitives }: { primitives: Primitives }) {
   )
 }
 
+const statusLook = {
+  decided: {
+    label: "Decided",
+    dot: "bg-teal-500",
+    chip: "bg-(--qd-color-status-success-subtle) text-(--qd-color-status-success-text)",
+  },
+  review: {
+    label: "To review",
+    dot: "bg-blue-400",
+    chip: "bg-(--qd-color-status-info-subtle) text-(--qd-color-status-info-text)",
+  },
+  proposed: {
+    label: "Proposed",
+    dot: "bg-orange-500",
+    chip: "bg-(--qd-color-status-warning-subtle) text-(--qd-color-status-warning-text)",
+  },
+} as const
+
 function StatusDot({ status }: { status: GuideSection["status"] }) {
   return (
     <span
-      className={cn(
-        "size-1.5 rounded-full",
-        status === "decided" ? "bg-teal-500" : "bg-orange-500"
-      )}
-      aria-label={status === "decided" ? "Decided" : "Proposed"}
+      className={cn("size-1.5 rounded-full", statusLook[status].dot)}
+      aria-label={statusLook[status].label}
     />
   )
 }
@@ -130,12 +146,10 @@ function GuideBlock({
           <span
             className={cn(
               "rounded-full px-2.5 py-0.5 font-mono text-[11px] uppercase",
-              section.status === "decided"
-                ? "bg-(--qd-color-status-success-subtle) text-(--qd-color-status-success-text)"
-                : "bg-(--qd-color-status-warning-subtle) text-(--qd-color-status-warning-text)"
+              statusLook[section.status].chip
             )}
           >
-            {section.status === "decided" ? "Decided" : "Proposed"}
+            {statusLook[section.status].label}
           </span>
           {section.decided && (
             <span className="text-xs text-muted-foreground">
@@ -1211,7 +1225,8 @@ type Pair = {
   name: string
   fg: [string, string]
   on?: [string, string]
-  kind: "text" | "ui"
+  // adjacent: a link against the text around it, which needs 3:1 or an underline (WCAG 1.4.1).
+  kind: "text" | "ui" | "adjacent"
 }
 
 const pairs: Pair[] = [
@@ -1219,6 +1234,12 @@ const pairs: Pair[] = [
   { name: "Text, secondary", fg: ["neutral-500", "neutral-600"], kind: "text" },
   { name: "Link", fg: ["indigo-400", "indigo-700"], kind: "text" },
   { name: "Link, hover", fg: ["indigo-300", "indigo-600"], kind: "text" },
+  {
+    name: "Link against body text",
+    fg: ["indigo-400", "indigo-700"],
+    on: ["neutral-50", "neutral-900"],
+    kind: "adjacent",
+  },
   { name: "Amaranth text", fg: ["amaranth-400", "amaranth-800"], kind: "text" },
   {
     name: "Button label, marketing",
@@ -1293,18 +1314,41 @@ function AccessibilityVisual({ primitives }: { primitives: Primitives }) {
                       const need = p.kind === "text" ? 4.5 : 3
                       const pass = ratio >= need
                       const large = p.kind === "text" && !pass && ratio >= 3
+                      const verdict = pass
+                        ? p.kind === "text"
+                          ? "AA"
+                          : "3:1"
+                        : large
+                          ? "Large only"
+                          : p.kind === "adjacent"
+                            ? "Underline"
+                            : "Fail"
+                      const tone = pass
+                        ? "success"
+                        : large || p.kind === "adjacent"
+                          ? "warning"
+                          : "error"
                       return (
                         <td key={bg} className="px-3 py-2">
                           <span className="flex items-center gap-2">
                             <span
-                              className="grid h-7 w-10 place-items-center rounded border text-xs font-semibold"
+                              className="grid h-7 min-w-10 place-items-center rounded border px-1 text-xs font-semibold"
                               style={{
-                                background: c(...split(against)),
+                                background: c(
+                                  ...split(p.kind === "adjacent" ? bg : against)
+                                ),
                                 color: c(...split(fg)),
                               }}
                             >
                               {p.kind === "text" ? (
                                 "Aa"
+                              ) : p.kind === "adjacent" ? (
+                                <span>
+                                  <span style={{ color: c(...split(against)) }}>
+                                    Aa
+                                  </span>{" "}
+                                  Aa
+                                </span>
                               ) : (
                                 <span className="size-3 rounded-sm bg-current" />
                               )}
@@ -1315,17 +1359,11 @@ function AccessibilityVisual({ primitives }: { primitives: Primitives }) {
                             <span
                               className="rounded px-1.5 py-0.5 font-mono text-[10px] uppercase"
                               style={{
-                                background: `var(--qd-color-status-${pass ? "success" : large ? "warning" : "error"}-subtle)`,
-                                color: `var(--qd-color-status-${pass ? "success" : large ? "warning" : "error"}-text)`,
+                                background: `var(--qd-color-status-${tone}-subtle)`,
+                                color: `var(--qd-color-status-${tone}-text)`,
                               }}
                             >
-                              {pass
-                                ? p.kind === "text"
-                                  ? "AA"
-                                  : "3:1"
-                                : large
-                                  ? "Large only"
-                                  : "Fail"}
+                              {verdict}
                             </span>
                           </span>
                         </td>
@@ -1352,22 +1390,22 @@ const split = (token: string) => {
 function GradientsVisual() {
   const gradients = [
     {
-      name: "Indigo pattern",
-      note: "Near-black to 800",
+      name: "Indigo depth",
+      note: "Indigo 975 to 800, the indigo patterns",
       from: c("indigo", 975),
       to: c("indigo", 800),
       state: "In use",
     },
     {
-      name: "Amaranth pattern",
-      note: "Near-black to 800, with a yes",
+      name: "Amaranth depth",
+      note: "Amaranth 975 to 800, with a yes",
       from: c("amaranth", 975),
       to: c("amaranth", 800),
       state: "In use",
     },
     {
-      name: "Dark neutral pattern",
-      note: "1000 to 800",
+      name: "Night",
+      note: "Neutral 1000 to 800, the dark neutral patterns",
       from: c("neutral", 1000),
       to: c("neutral", 800),
       state: "In use",
@@ -1407,8 +1445,8 @@ function GradientsVisual() {
         />
         <GradientCard
           name="gradient.brand"
-          note="Amaranth to indigo, for hero moments"
-          state="Unused: keep or drop?"
+          note="Amaranth to indigo. Unused, and it mixes the two accents"
+          state="Draft: drop"
           background="var(--qd-gradient-brand)"
           flag
         />
@@ -1571,24 +1609,47 @@ function IllustrationVisual() {
     ["green", Zap],
     ["orange", Cloud],
   ] as const
-  const creatives = [
-    "amaranth",
-    "indigo",
-    "teal",
-    "blue",
-    "orange",
-    "purple",
-    "green",
-    "cyan",
-  ]
-  const product = [
-    ["teal", 600],
-    ["blue", 400],
-    ["orange", 500],
-    ["purple", 700],
-    ["green", 600],
-  ] as const
   const heights = [72, 54, 88, 40, 64, 80, 48, 60]
+  const charts = [
+    {
+      name: "Creatives today: dataviz 1 to 8",
+      bars: [
+        "amaranth",
+        "indigo",
+        "teal",
+        "blue",
+        "orange",
+        "purple",
+        "green",
+        "cyan",
+      ].map((f) => c(f, 600)),
+    },
+    {
+      name: "Product today: chart 1 to 5",
+      bars: [
+        c("teal", 600),
+        c("blue", 400),
+        c("orange", 500),
+        c("purple", 700),
+        c("green", 600),
+      ],
+    },
+    {
+      name: "Draft: one order for both",
+      bars: ["teal", "blue", "orange", "purple", "green", "cyan"].map((f) =>
+        c(f, 600)
+      ),
+    },
+    {
+      name: "Draft: a comparison, Qdrant in indigo",
+      bars: [
+        c("indigo", 600),
+        c("neutral", 600),
+        c("neutral", 600),
+        c("neutral", 600),
+      ],
+    },
+  ]
   return (
     <div className="flex flex-col gap-8">
       <Both>
@@ -1605,6 +1666,7 @@ function IllustrationVisual() {
                 />
               ))}
             </div>
+            <DiagramSketch mode={mode} />
             <div className="flex flex-wrap gap-x-4 gap-y-1 rounded-md border bg-card px-4 py-3 font-mono text-xs">
               {syntax.map(([word, family]) => (
                 <span
@@ -1620,17 +1682,8 @@ function IllustrationVisual() {
         )}
       </Both>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {[
-          {
-            name: "Creatives today: dataviz 1 to 8",
-            bars: creatives.map((f) => c(f, 600)),
-          },
-          {
-            name: "Product charts today: chart 1 to 5",
-            bars: product.map(([f, s]) => c(f, s)),
-          },
-        ].map((set) => (
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {charts.map((set) => (
           <div key={set.name} className="flex flex-col gap-3">
             <Caption>{set.name}</Caption>
             <div className="flex h-32 items-end gap-2 rounded-lg border bg-card px-4 pt-4 pb-2">
@@ -1638,17 +1691,95 @@ function IllustrationVisual() {
                 <span
                   key={i}
                   className="flex-1 rounded-t-sm"
-                  style={{ height: `${heights[i] ?? 50}%`, background: color }}
+                  style={{
+                    height: `${set.name.includes("comparison") ? [90, 55, 48, 38][i] : (heights[i] ?? 50)}%`,
+                    background: color,
+                  }}
                 />
               ))}
             </div>
           </div>
         ))}
       </div>
-      <p className="w-fit rounded-md border border-dashed px-3 py-1.5 text-xs text-muted-foreground">
-        To decide: one order for both. Creatives start with the brand colors,
-        product charts skip them.
-      </p>
+    </div>
+  )
+}
+
+// A diagram in the website's way: depth in indigo, lines and labels in neutrals, and one amaranth mark on the result
+// that matters.
+function DiagramSketch({ mode }: { mode: Mode }) {
+  const dark = mode === "dark"
+  const nodes = [
+    { x: 8, y: 50 },
+    { x: 30, y: 22 },
+    { x: 30, y: 78 },
+    { x: 54, y: 36 },
+    { x: 54, y: 66 },
+    { x: 78, y: 50, top: true },
+  ]
+  const links = [
+    [0, 1],
+    [0, 2],
+    [1, 3],
+    [2, 4],
+    [3, 5],
+    [4, 5],
+    [1, 4],
+  ]
+  return (
+    <div
+      className="relative h-32 overflow-hidden rounded-md border"
+      style={{
+        background: `radial-gradient(70% 90% at 60% 50%, ${c("indigo", dark ? 950 : 50)}, transparent)`,
+      }}
+    >
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="absolute inset-0 size-full"
+        aria-hidden
+      >
+        {links.map(([a, b], i) => {
+          const p = nodes[a!]!
+          const q = nodes[b!]!
+          return (
+            <line
+              key={i}
+              x1={p.x}
+              y1={p.y}
+              x2={q.x}
+              y2={q.y}
+              stroke={c("neutral", dark ? 700 : 300)}
+              strokeWidth={0.6}
+              vectorEffect="non-scaling-stroke"
+            />
+          )
+        })}
+      </svg>
+      {nodes.map((n, i) => (
+        <span
+          key={i}
+          className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border"
+          style={{
+            left: `${n.x}%`,
+            top: `${n.y}%`,
+            background: n.top
+              ? c("amaranth", dark ? 500 : 600)
+              : c(
+                  "indigo",
+                  dark
+                    ? [800, 600, 600, 400, 400][i]!
+                    : [200, 400, 400, 600, 600][i]!
+                ),
+            borderColor: n.top
+              ? c("amaranth", dark ? 300 : 700)
+              : c("indigo", dark ? 400 : 600),
+          }}
+        />
+      ))}
+      <span className="absolute right-[6%] bottom-2 font-mono text-[10px] text-muted-foreground uppercase">
+        Top result
+      </span>
     </div>
   )
 }
@@ -1775,6 +1906,19 @@ function MisuseVisual() {
       ),
     },
     {
+      title: "A link told only by its color",
+      text: "In running text a link is underlined: indigo alone is under 3:1 against the text around it.",
+      render: (
+        <div className="flex h-full items-center bg-neutral-0 px-5 text-sm leading-relaxed text-neutral-900">
+          <span>
+            Body text with a{" "}
+            <span style={{ color: c("indigo", 700) }}>link inside it</span> and
+            more text after it.
+          </span>
+        </div>
+      ),
+    },
+    {
       title: "A color outside the palette",
       text: "No hex values, and no color that isn't in primitives/colors. Tailwind's default palette is off.",
       render: (
@@ -1797,5 +1941,197 @@ function MisuseVisual() {
         </div>
       ))}
     </div>
+  )
+}
+
+// ---- 10 The website's color theme ------------------------------------------------------------------------------------
+
+// A qdrant.tech page from top to bottom, with where color appears in each band: color peaks at the hero and the
+// closing call to action, and stays in icon tiles, diagrams and code in between.
+function WebsiteThemeVisual() {
+  return (
+    <Both>
+      {(mode) => {
+        const dark = mode === "dark"
+        const link = c("indigo", dark ? 400 : 700)
+        const bands: {
+          name: string
+          colors: string
+          body: React.ReactNode
+          raised?: boolean
+        }[] = [
+          {
+            name: "Navbar",
+            colors: "Neutral, the amaranth button",
+            body: (
+              <div className="flex items-center gap-4">
+                <Logo
+                  variant={dark ? "dark" : "light"}
+                  className="h-4 self-center"
+                />
+                <Bar className="w-10" />
+                <Bar className="w-8" />
+                <span className="ml-auto">
+                  <Button size="sm">Button</Button>
+                </span>
+              </div>
+            ),
+          },
+          {
+            name: "Hero",
+            colors:
+              "The Space pattern's indigo light, an amaranth primary button",
+            body: (
+              <div className="relative flex items-center gap-4 py-3">
+                <span
+                  aria-hidden
+                  className="absolute inset-0"
+                  style={{
+                    background: `radial-gradient(40% 90% at 80% 60%, color-mix(in oklab, ${c("indigo", 600)} ${dark ? 40 : 20}%, transparent), transparent)`,
+                  }}
+                />
+                <div className="relative flex flex-1 flex-col gap-2">
+                  <span
+                    className="flex items-center gap-1.5 font-mono text-[10px] uppercase"
+                    style={{ color: link }}
+                  >
+                    <Hex className="size-2" /> Kicker
+                  </span>
+                  <Bar className="h-2.5 w-3/4 bg-foreground/50" />
+                  <div className="flex gap-2 pt-1">
+                    <Button size="sm">Button</Button>
+                    <Button size="sm" variant="secondary">
+                      Button
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ),
+          },
+          {
+            name: "Proof",
+            colors: "Neutral: logos in one color",
+            body: (
+              <div className="flex justify-between gap-3">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Bar key={i} className="h-2 w-12" />
+                ))}
+              </div>
+            ),
+          },
+          {
+            name: "Features",
+            colors:
+              "Neutral cards, icon tiles in the page's family, indigo links",
+            body: (
+              <div className="grid grid-cols-3 gap-2">
+                {["teal", "teal", "teal"].map((family, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-2 rounded-md border bg-card p-2"
+                  >
+                    <IconTile
+                      family={family}
+                      mode={mode}
+                      icon={Cloud}
+                      className="size-6 [&_svg]:size-3"
+                    />
+                    <span className="text-[10px]" style={{ color: link }}>
+                      Link
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+          {
+            name: "Diagram",
+            colors: "Indigo depth, the page's family second, one amaranth mark",
+            body: (
+              <div className="flex items-center justify-center gap-3">
+                {[
+                  c("indigo", dark ? 600 : 400),
+                  c("teal", dark ? 500 : 600),
+                  c("indigo", dark ? 400 : 600),
+                  c("amaranth", dark ? 500 : 600),
+                ].map((color, i, all) => (
+                  <span key={i} className="flex items-center gap-3">
+                    <span
+                      className="size-2.5 rounded-full"
+                      style={{ background: color }}
+                    />
+                    {i < all.length - 1 && (
+                      <span className="h-px w-8 bg-border" />
+                    )}
+                  </span>
+                ))}
+              </div>
+            ),
+          },
+          {
+            name: "Code",
+            colors: "Syntax colors on a neutral panel",
+            body: (
+              <div className="flex gap-2 rounded-md border bg-card px-3 py-1.5 font-mono text-[10px]">
+                {syntax.slice(0, 5).map(([word, family]) => (
+                  <span
+                    key={word}
+                    style={{ color: c(family, dark ? 300 : 700) }}
+                  >
+                    {word}
+                  </span>
+                ))}
+              </div>
+            ),
+          },
+          {
+            name: "Closing call to action",
+            colors: "The last peak: a raised band, an amaranth button",
+            raised: true,
+            body: (
+              <div className="flex items-center justify-between gap-4 py-1">
+                <Bar className="h-2.5 w-1/2 bg-foreground/50" />
+                <Button size="sm">Button</Button>
+              </div>
+            ),
+          },
+          {
+            name: "Footer",
+            colors: "Neutral",
+            body: (
+              <div className="flex gap-6">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="flex flex-col gap-1.5">
+                    <Bar className="w-10" />
+                    <Bar className="w-8" />
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+        ]
+        return (
+          <div data-context="marketing" className="flex flex-col text-sm">
+            {bands.map((b) => (
+              <div
+                key={b.name}
+                className={cn(
+                  "grid grid-cols-[132px_minmax(0,1fr)] items-center gap-4 border-b px-5 py-3 last:border-b-0",
+                  b.raised && "bg-card"
+                )}
+              >
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-xs font-semibold">{b.name}</span>
+                  <span className="text-[10px] leading-snug text-muted-foreground">
+                    {b.colors}
+                  </span>
+                </span>
+                {b.body}
+              </div>
+            ))}
+          </div>
+        )
+      }}
+    </Both>
   )
 }
