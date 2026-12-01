@@ -71,7 +71,7 @@ export function SignupForm({ layout = "application", header, benefitsTitle, bene
               ))}
             </ol>
           )}
-          {aside && <p className={cn(type.small, "font-mono")}>{aside}</p>}
+          {aside && <p className={type.small}>{aside}</p>}
         </div>
         <SiteForm form={form} />
       </div>
