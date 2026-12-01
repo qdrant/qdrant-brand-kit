@@ -35,6 +35,7 @@
 
 @source "../../studio/**/*.{ts,tsx}";
 @source "../../web/**/*.{ts,tsx}";
+@source "../../product/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
 /* shadcn's radius names, snapped to the nearest Qdrant radius (primitives/radius). Not inline, so the

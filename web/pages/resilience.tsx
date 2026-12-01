@@ -12,8 +12,12 @@ import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
 import { ClusterDiagram } from "../visuals/cluster-diagram"
-import { ConsoleBackupSchedule, ConsoleClusterOverview, ConsoleCreateCluster } from "../visuals/console"
-import { ConsoleClusterSetup } from "../visuals/console-setup"
+import {
+  ConsoleBackupSchedule,
+  ConsoleClusterOverview,
+  ConsoleClusterSetup,
+  ConsoleCreateCluster,
+} from "../visuals/resilience"
 import { ZoneGlobe } from "../visuals/zone-globe"
 
 // The Resilience page of qdrant.tech (Figma: Qdrant Web Design, "Resilience-Subpage", node 19452:25124), built

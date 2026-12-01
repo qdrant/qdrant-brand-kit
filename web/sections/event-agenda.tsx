@@ -66,7 +66,7 @@ export function EventAgenda({
         {facts.length > 0 && (
           <ul className="web-grid grid-cols-1 sm:grid-cols-3">
             {facts.map((f) => (
-              <li key={f.text} className="flex items-center gap-3 px-6 py-4 font-mono text-sm text-foreground">
+              <li key={f.text} className="flex items-center gap-3 px-6 py-4 text-sm text-foreground">
                 <IconTile name={f.icon} size="sm" />
                 {f.text}
               </li>
@@ -98,7 +98,7 @@ export function EventAgenda({
                   ))}
                 </p>
                 {s.track && (
-                  <Badge variant="outline" className="font-mono">
+                  <Badge variant="outline">
                     {s.track}
                   </Badge>
                 )}

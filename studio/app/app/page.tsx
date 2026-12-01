@@ -1,7 +1,15 @@
-import { redirect } from "next/navigation"
+import { Suspense } from "react"
 
-// The App link opens the app screen straight away (design lead, 2026-11-16): the serverless space, the only page so
-// far. With more pages, add a way to switch between them on the page, like Variations.
+import { ProductGallery } from "@/components/app/product-gallery"
+
+export const metadata = { title: "App · Qdrant Studio" }
+
+// The App page (design lead, 2026-11-30): every product screen and part from @qdrant/product, interactive, in dark
+// and light, at desktop or phone width, and the containers they sit in on the website.
 export default function App() {
-  redirect("/app/serverless-space")
+  return (
+    <Suspense>
+      <ProductGallery />
+    </Suspense>
+  )
 }

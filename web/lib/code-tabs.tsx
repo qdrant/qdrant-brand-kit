@@ -5,6 +5,7 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Code, type CodeLanguage } from "./code"
+import { tabBarClass, tabClass } from "./tabs"
 
 // The same code in more than one form, one tab each (Python and Rust, an SDK and a CLI), in the code panel's frame:
 // the tabs in its title bar, like the code showcase's (2026-11-26). For a section's visual slot; the frame around
@@ -25,10 +26,7 @@ export function CodeTabs({
         className
       )}
     >
-      <div
-        role="tablist"
-        className="flex items-center gap-1 border-b border-(--web-line) px-2 py-1.5"
-      >
+      <div role="tablist" className={tabBarClass}>
         {tabs.map((t, i) => (
           <button
             key={t.label}
@@ -36,12 +34,7 @@ export function CodeTabs({
             role="tab"
             aria-selected={i === active}
             onClick={() => setActive(i)}
-            className={cn(
-              "rounded-md px-3 py-1.5 font-mono text-xs outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
-              i === active
-                ? "web-selected"
-                : "text-muted-foreground hover:text-foreground"
-            )}
+            className={tabClass(i === active)}
           >
             {t.label}
           </button>

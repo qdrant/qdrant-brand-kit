@@ -10,6 +10,7 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { type } from "../lib/type"
+import { tabBarClass, tabClass } from "../lib/tabs"
 
 export type CodeShowcaseProps = SectionProps & {
   header: HeaderProps
@@ -30,7 +31,7 @@ export function CodeShowcase({ header, tabs, result, layout = "split", theme, su
   const panel = (
     <div className={cn("web-tray grid gap-1.5 rounded-[calc(var(--radius-xl)+6px)]", result && layout === "split" && "lg:grid-cols-2")}>
       <figure className="web-plate flex min-w-0 flex-col overflow-hidden rounded-xl">
-        <div role="tablist" className="flex items-center gap-1 border-b border-(--web-line) px-2 py-1.5">
+        <div role="tablist" className={tabBarClass}>
           {tabs.map((t, i) => (
             <button
               key={t.label}
@@ -38,10 +39,7 @@ export function CodeShowcase({ header, tabs, result, layout = "split", theme, su
               role="tab"
               aria-selected={i === active}
               onClick={() => setActive(i)}
-              className={cn(
-                "rounded-md px-3 py-1.5 font-mono text-xs outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
-                i === active ? "web-selected" : "text-muted-foreground hover:text-foreground"
-              )}
+              className={tabClass(i === active)}
             >
               {t.label}
             </button>

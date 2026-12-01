@@ -99,7 +99,7 @@ export function CloudPage() {
         ))}
       </div>
       <FeatureTabs
-        layout="window"
+        layout="top"
         header={{ kicker: cloudStack.kicker, title: cloudStack.title }}
         items={cloudStack.tabs.map((tab, i) => ({
           title: tab.title,

@@ -67,7 +67,7 @@ export function Cta({ layout = "centered", title, description, primary, secondar
                 {title}
                 <span aria-hidden className="web-caret ml-2 inline-block h-[0.8em] w-[0.45em] translate-y-[0.08em] bg-foreground" />
               </h2>
-              {description && <p className={cn(type.lead, "font-mono text-base")}># {description}</p>}
+              {description && <p className={type.lead}>{description}</p>}
             </div>
             {actions}
           </div>
