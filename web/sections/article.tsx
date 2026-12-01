@@ -10,10 +10,10 @@ import type { Link } from "../content/site"
 import { ArrowLink } from "../lib/arrow-link"
 import { Authors } from "../lib/authors"
 import { Code, languageOf } from "../lib/code"
+import { Inline } from "../lib/inline"
 import { MediaFrame } from "../lib/media-frame"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
-import { Inline } from "./blog-grid"
 
 export type TocEntry = { id: string; label: string; level?: 2 | 3 | number }
 
@@ -86,7 +86,7 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
                 <p className={cn(type.xl, "text-foreground")}>
                   <Inline text={block.text} />
                 </p>
-                {block.cite && <footer className={cn(type.small, "mt-3 font-mono")}>{block.cite}</footer>}
+                {block.cite && <footer className={cn(type.small, "mt-3")}>{block.cite}</footer>}
               </blockquote>
             )
           case "note":
@@ -220,7 +220,7 @@ export function Article({
       cardPattern={cardPattern}
       spacing="compact"
       id={id}
-      className={cn("overflow-visible", className)}
+      className={className}
       innerClassName="flex flex-col gap-10 lg:gap-14"
     >
       <header className="flex max-w-3xl flex-col gap-6">
@@ -231,7 +231,7 @@ export function Article({
           <div className={cn(type.small, "flex flex-wrap items-center gap-x-3 gap-y-1")}>
             {authors && <Authors authors={authors} size="default" />}
             {authors && date && <span aria-hidden className="size-1 rounded-full bg-(--web-line-strong)" />}
-            {date && <time className="font-mono">{date}</time>}
+            {date && <time>{date}</time>}
           </div>
         )}
       </header>

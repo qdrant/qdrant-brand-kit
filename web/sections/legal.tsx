@@ -46,7 +46,7 @@ export function Legal({
     >
       <header className="flex flex-col gap-6">
         <h1 className={heading.page}>{title}</h1>
-        {updated && <p className={cn(type.small, "font-mono")}>{updated}</p>}
+        {updated && <p className={type.small}>{updated}</p>}
       </header>
       <div className="web-rule web-bleed" />
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">

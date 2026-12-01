@@ -12,6 +12,7 @@ import type { DirectoryItem, FacetGroup } from "../content/listings"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
+import { tabClass, tabListClass } from "../lib/tabs"
 
 export type FilterableIndexProps = SectionProps & {
   // grid: the results start as cards; the reader can switch to a list.
@@ -142,7 +143,7 @@ export function FilterableIndex({
             <p className={type.small} aria-live="polite">
               <span className="font-mono text-foreground tabular-nums">{results.length}</span> {countLabel}
             </p>
-            <div role="group" aria-label="View" className="flex rounded-lg border border-(--web-line) p-0.5">
+            <div role="group" aria-label="View" className={tabListClass}>
               {(["grid", "list"] as const).map((v) => {
                 const Glyph = v === "grid" ? LayoutGrid : List
                 return (
@@ -152,10 +153,7 @@ export function FilterableIndex({
                     aria-pressed={view === v}
                     aria-label={v === "grid" ? "Grid" : "List"}
                     onClick={() => setView(v)}
-                    className={cn(
-                      "grid size-8 place-items-center rounded-md outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
-                      view === v ? "web-selected" : "text-muted-foreground hover:text-foreground"
-                    )}
+                    className={tabClass(view === v, "grid size-8 place-items-center p-0")}
                   >
                     <Glyph className="size-4" aria-hidden />
                   </button>
@@ -193,7 +191,7 @@ export function FilterableIndex({
                   </h3>
                   <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>
                     {item.facets.industry?.[0] && <span className="font-mono uppercase">{item.facets.industry[0]}</span>}
-                    {item.meta && <span className="ml-auto font-mono">{item.meta}</span>}
+                    {item.meta && <span className="ml-auto">{item.meta}</span>}
                   </div>
                 </Plate>
               </li>
