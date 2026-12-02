@@ -11,7 +11,7 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { IconTile, type Tone } from "../lib/tone"
-import { heading, type } from "../lib/type"
+import { type } from "../lib/type"
 
 export type FeatureRowsProps = SectionProps & {
   // Optional (2026-11-26): without it, each row's title is the section's heading (an h2), and a single row is the
@@ -24,7 +24,7 @@ export type FeatureRowsProps = SectionProps & {
 
 // Features one per row, text beside media, alternating sides (2026-11-21). Each row's media sits on a plate in a
 // tray: the row's `visual` (a product screen or diagram from web/visuals), or a placeholder until a page supplies
-// one. A row starts with its icon on a tile, or its number; it can carry a tag, labeled points and an id to jump to.
+// one. A row can start with its icon on a tile (never a number); it can carry a tag, labeled points and an id to jump to.
 export function FeatureRows({ header, rows, start = "media-right", theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
@@ -61,13 +61,11 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
                 </div>
               ) : (
               <div className={cn("flex flex-col items-start gap-4 lg:max-w-md", mediaLeft ? "lg:order-2 lg:justify-self-end" : "")}>
-                {row.icon ? (
-                  <IconTile name={row.icon} tone={(row.tone as Tone) ?? "indigo"} />
-                ) : (
-                  <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                )}
+                {/* No numbers before a row's title, and the title in the h5 style, 24px on the website (its trial
+                    type), a step above a card's 20px (design lead, 2026-12-01; 20px with 01, 02… before). */}
+                {row.icon && <IconTile name={row.icon} tone={(row.tone as Tone) ?? "indigo"} />}
                 <FeatureTag tag={row.tag} />
-                {header ? <h3 className={heading.card}>{row.title}</h3> : <h2 className={heading.card}>{row.title}</h2>}
+                {header ? <h3 className={type.h5}>{row.title}</h3> : <h2 className={type.h5}>{row.title}</h2>}
                 {row.text && (
                   <p className={type.body}>
                     <Inline text={row.text} />
