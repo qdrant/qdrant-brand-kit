@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Plate } from "../lib/plate"
-import { pixelDriftOpen } from "../patterns/explorations"
+import { PixelDriftOpenLayer } from "../patterns"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { Feature } from "../content/sections"
@@ -154,7 +154,7 @@ export function Bento({
               aria-hidden
               className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden rounded-b-xl [mask-image:linear-gradient(to_top,black,transparent)] opacity-70"
             >
-              <pixelDriftOpen.Layer />
+              <PixelDriftOpenLayer />
             </span>
             {list?.title && (
               <h3 className={cn(heading.card, "relative")}>{list.title}</h3>
