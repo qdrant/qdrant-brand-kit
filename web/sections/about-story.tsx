@@ -41,7 +41,7 @@ function Pair({ vision, mission }: { vision?: Statement; mission?: Statement }) 
 // sides, a closing line, and the vision and mission. Photos stay placeholders until a page supplies them.
 export function AboutStory({ header, chapters = [], statement, vision, mission, layout = "rows", theme, surface, pattern, cardPattern, id, className }: AboutStoryProps) {
   const statementEl = statement ? (
-    <p className={cn(type.xl, "max-w-4xl text-pretty text-foreground")}>{statement}</p>
+    <p className={cn(type.xl, "text-pretty text-foreground")}>{statement}</p>
   ) : null
 
   return (

@@ -11,6 +11,7 @@ import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
+import { type } from "../lib/type"
 
 export type HeroProps = SectionProps & {
   // centered: everything on one axis, media below. split: text on the left, media on the right, from lg.
@@ -112,7 +113,7 @@ export function Hero({
         </ul>
       )}
       {note && (
-        <p className={cn("text-sm text-muted-foreground", centered && "text-center")}>
+        <p className={cn(type.small, centered && "text-center")}>
           {note.text}
           {note.link && (
             <>

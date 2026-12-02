@@ -106,6 +106,12 @@ export const guidelines: GuidelineGroup[] = [
         decided: "Design lead, 2026-11-24",
         source: "web/lib/type.tsx, web/lib/section-header.tsx",
       },
+      {
+        title: "Running text keeps a reading measure",
+        text: "A left-aligned paragraph never runs the full width of its container: a line of running text holds about 60 to 75 characters, the range that reads best (66 is the classic ideal; WCAG 1.4.8 asks for 80 at most). The 20px, lead, body and small text styles stop at the reading measure, 52ch (about 585px at 18px, 520px at 16px, 455px at 14px), even when the container is wider, like a section header above a full-width visual. A narrower container keeps its own width. A left-aligned section heading block (its kicker, title and text) is one box as wide as its text's measure, so the title wraps at the same edge as the paragraph under it and the block reads as one aligned column; a page's H1 in a left-aligned hero keeps its layout's width. Centered blocks are the exception: they grow wider for balance, the title up to 1024px and its text up to 768px, so a centered hero or closing call to action doesn't stack into a narrow tower of lines. Headings outside a heading block and single-line rows (a list of chips, a price line) aren't running text.",
+        decided: "Design lead, 2026-12-01",
+        source: "web/styles/web.css (--web-measure), web/lib/type.tsx",
+      },
     ],
   },
   {
