@@ -15,7 +15,8 @@ const sizes = {
   lg: "size-12 rounded-xl [&_svg]:size-6",
 }
 
-// A Lucide icon on a small tile tinted with its color family, the icon in a solid color of the family.
+// A Lucide icon on a small tile tinted with its color family, the icon in a solid color of the family. "error" is
+// the status color, red, only for what's wrong or against (an X), never a family to cycle through (2026-12-02).
 export function IconTile({
   name,
   tone = "indigo",
@@ -23,7 +24,7 @@ export function IconTile({
   className,
 }: {
   name?: string
-  tone?: Tone
+  tone?: Tone | "error"
   size?: keyof typeof sizes
   className?: string
 }) {

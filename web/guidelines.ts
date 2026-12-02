@@ -207,8 +207,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Icons have color, never amaranth",
-        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, cyan, green, orange and pink (2026-11-30, when pink became a supporting color). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. The one exception is the navbar's menus (below).",
-        decided: "Design lead, 2026-11-21 and 2026-11-30",
+        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, cyan, green, orange and pink (2026-11-30, when pink became a supporting color). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
+        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02",
         source: "web/lib/tone.tsx",
       },
       {
@@ -305,8 +305,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Nodes are hexagons, like the brandmark",
-        text: "Where lines meet inside a section, and before a kicker, a step or an item in a vertical list of tabs, a small hexagon (7 by 8px) stands like the logo's brandmark, a point at the top and the bottom. Hollow, filled with the page's color over a line, and filled with indigo when active. Where a seam meets the rails, at a section's outer edges, the mark is a four-point star instead (design lead, 2026-11-24): each corner the two lines make is filled with a curve in the lines' own color, tangent to both lines, so the lines widen into a sharp star, 11 by 11px, centered exactly on the crossing. A corner is drawn only where both its lines run: under the navbar, where no rail comes from above, only the two lower corners. The star is still. Never a dot or another shape. A kicker's node is a fill in the node color with no outline (2026-11-24), and it's alive: it blinks like a live readout, a hard step to 25% and back every 2s, each at its own offset (design lead, 2026-11-22), and holds still for reduced motion. Every other node is still (design lead, 2026-11-24). Never in a row of tabs, like tabs on a tray: the active tab's plate marks it (design lead, 2026-11-24).",
-        decided: "Design lead, 2026-11-22 and 2026-11-24",
+        text: "Where lines meet inside a section, and before a kicker, a step or an item in a vertical list of tabs, a small hexagon (7 by 8px) stands like the logo's brandmark, a point at the top and the bottom. Every node is filled in indigo, with no outline, like the pipeline's, on steps, timelines, tabs, connectors, kickers and diagrams alike (design lead, 2026-12-02; hollow until then); in a list with a current item, like vertical tabs or a changelog, the others are filled in a softer indigo. Where a seam meets the rails, at a section's outer edges, the mark is a four-point star instead (design lead, 2026-11-24): each corner the two lines make is filled with a curve in the lines' own color, tangent to both lines, so the lines widen into a sharp star, 11 by 11px, centered exactly on the crossing. A corner is drawn only where both its lines run: under the navbar, where no rail comes from above, only the two lower corners. The star is still. Never a dot or another shape. A kicker's node is alive: it blinks like a live readout, a hard step to 25% and back every 2s, each at its own offset (design lead, 2026-11-22), and holds still for reduced motion. Every other node is still (design lead, 2026-11-24). Never in a row of tabs, like tabs on a tray: the active tab's plate marks it (design lead, 2026-11-24).",
+        decided: "Design lead, 2026-11-22 and 2026-11-24; every node filled 2026-12-02",
         source: "web/lib/node.tsx",
       },
       {
