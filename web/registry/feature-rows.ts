@@ -27,7 +27,7 @@ export const featureRows = defineSection<FeatureRowsProps>({
     use: ["Two to five features that each need a visual: a diagram, a screenshot, a short demo."],
     rules: [
       "Rows alternate sides; never two media on the same side in a row.",
-      "Each row has a title in the h5 style (24px on the website), one or two lines and a link, and no number; an icon on a tile only when the row has one (design lead, 2026-12-01).",
+      "Each row has a title one step under the section's H2 (heading.row: 20px on phones, 24px from md, 32px from lg), one or two lines and a link, and no number; an icon on a tile only when the row has one (design lead, 2026-12-01).",
       "Media sit on a plate in a tray. A placeholder is for review only.",
     ],
     anatomy: [

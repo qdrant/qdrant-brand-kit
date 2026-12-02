@@ -11,7 +11,7 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { IconTile, type Tone } from "../lib/tone"
-import { type } from "../lib/type"
+import { heading, type } from "../lib/type"
 
 export type FeatureRowsProps = SectionProps & {
   // Optional (2026-11-26): without it, each row's title is the section's heading (an h2), and a single row is the
@@ -61,11 +61,11 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
                 </div>
               ) : (
               <div className={cn("flex flex-col items-start gap-4 lg:max-w-md", mediaLeft ? "lg:order-2 lg:justify-self-end" : "")}>
-                {/* No numbers before a row's title, and the title in the h5 style, 24px on the website (its trial
-                    type), a step above a card's 20px (design lead, 2026-12-01; 20px with 01, 02… before). */}
+                {/* No numbers before a row's title (design lead, 2026-12-01), and the title one step under the
+                    section's H2 at every width: heading.row, 32px on desktop (20px with 01, 02… before). */}
                 {row.icon && <IconTile name={row.icon} tone={(row.tone as Tone) ?? "indigo"} />}
                 <FeatureTag tag={row.tag} />
-                {header ? <h3 className={type.h5}>{row.title}</h3> : <h2 className={type.h5}>{row.title}</h2>}
+                {header ? <h3 className={heading.row}>{row.title}</h3> : <h2 className={heading.row}>{row.title}</h2>}
                 {row.text && (
                   <p className={type.body}>
                     <Inline text={row.text} />

@@ -30,6 +30,9 @@ export const heading = {
   section: `${type.h5} md:text-(length:--qd-type-h4-size) md:leading-(--qd-type-h4-line-height) lg:text-(length:--qd-type-h3-size) lg:leading-(--qd-type-h3-line-height)`,
   // A large statement inside a section (a CTA): 32px on phones, 48px from md, 56px from lg.
   statement: `${type.h5} md:text-(length:--qd-type-h3-size) md:leading-(--qd-type-h3-line-height) lg:text-(length:--qd-type-h2-size) lg:leading-(--qd-type-h2-line-height)`,
+  // A feature row's title, one step under the section's H2 at every width (design lead, 2026-12-01): 20px on phones,
+  // 24px from md, 32px from lg on the website (the h6, h5 and h4 styles).
+  row: `${type.h6} md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height) lg:text-(length:--qd-type-h4-size) lg:leading-(--qd-type-h4-line-height)`,
   // A card or column title: 20px, semibold.
   card: "font-display text-(length:--qd-type-text-xl-size) leading-(--qd-type-text-xl-line-height) font-[var(--web-heading-weight,600)] text-foreground",
   // A list item's or a row's title, under a card or column title (design lead, 2026-11-30): 16px, the heading weight.
