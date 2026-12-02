@@ -14,7 +14,7 @@ import { SectionHeader } from "../lib/section-header"
 
 export type HeroProps = SectionProps & {
   // centered: everything on one axis, media below. split: text on the left, media on the right, from lg.
-  // wide (kept 2026-12-01): the title on the left and the description and actions on the right, 64px apart, from
+  // wide (kept 2026-12-01): the title on the left (60%) and the description and actions on the right (40%), 64px apart, from
   // xl (stacked below, where a 64px title would break word by word), then the media across the whole container,
   // then the proof points.
   layout?: "centered" | "split" | "wide"
@@ -151,7 +151,7 @@ export function Hero({
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-16">
         <div className="flex flex-col gap-8">
           {snippetEl && <div className="flex">{snippetEl}</div>}
-          <SectionHeader as="h1" layout="split" kicker={kicker} title={title} description={description} actions={actions} className="lg:grid-cols-1 xl:grid-cols-2 xl:gap-(--qd-spacing-64)" />
+          <SectionHeader as="h1" layout="split" kicker={kicker} title={title} description={description} actions={actions} className="lg:grid-cols-1 xl:grid-cols-[3fr_2fr] xl:gap-(--qd-spacing-64)" />
           {(pills || note) && <div className="flex flex-col items-start gap-6 lg:items-end">{extras}</div>}
         </div>
         {mediaEl && <div className="w-full [&>.web-tray]:w-full">{mediaEl}</div>}
