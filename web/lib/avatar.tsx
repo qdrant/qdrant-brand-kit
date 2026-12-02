@@ -31,7 +31,6 @@ export function Avatar({
     className
   )
   if (photo) {
-    // eslint-disable-next-line @next/next/no-img-element -- a remote photo at a fixed size, outside Next's image loader
     return (
       <img
         src={photo}
