@@ -253,7 +253,9 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   under.addColorStop(1, alpha(p.violet, 0))
   ctx.fillStyle = under
   ctx.fillRect(0, 0, w, h)
-  const air = ctx.createRadialGradient(cx - R * 0.2, cy - R * 0.2, R * 0.9, cx, cy, R * 1.18)
+  // The inner circle stays inside the outer one (0.28 off center + 0.85 < 1.18): when it pokes out, canvas draws the
+  // gradient as a cone, with a hard curved line at the top-left (2026-12-01).
+  const air = ctx.createRadialGradient(cx - R * 0.2, cy - R * 0.2, R * 0.85, cx, cy, R * 1.18)
   air.addColorStop(0, alpha(p.glow, s.dark ? 0.22 : 0.18))
   air.addColorStop(1, alpha(p.glow, 0))
   ctx.fillStyle = air
