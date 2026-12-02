@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-// The website's whole pages by their slug in the Pages tab (lib/web-pages.ts), for the frame's mobile view
+// The website's whole pages by their slug in Pages (lib/web-pages.ts), for the frame's mobile view
 // (page-view.tsx, 2026-12-01). Each loads only when it's shown, so the frames for single sections stay as light as
 // they were.
 type Page = React.LazyExoticComponent<React.ComponentType>

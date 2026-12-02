@@ -243,7 +243,7 @@ function FrameContent() {
     )
   }
 
-  // Or a whole page from the Pages tab, for its mobile view (web-page is its slug, page-view.tsx, 2026-12-01): the
+  // Or a whole page from Pages, for its mobile view (web-page is its slug, page-view.tsx, 2026-12-01): the
   // page as the site shows it, sticky parts at the frame's top.
   const webPage = params.get("web-page")
   const WebPageView = webPage ? webPageComponents[webPage] : undefined

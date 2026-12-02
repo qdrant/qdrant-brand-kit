@@ -64,17 +64,17 @@ if (opt.help) {
 // What to review
 
 function allPages() {
-  const dir = path.join(REPO, "studio/app/web/(views)/pages")
+  const dir = path.join(REPO, "studio/app/pages")
   const slugs = fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
-  // The order and names of studio/lib/web-pages.ts (the Pages tab), then any route it doesn't list.
-  const listed = [...read("studio/lib/web-pages.ts").matchAll(/href: "\/web\/pages\/([^"]+)", label: "([^"]+)"/g)]
+  // The order and names of studio/lib/web-pages.ts (the studio's Pages), then any route it doesn't list.
+  const listed = [...read("studio/lib/web-pages.ts").matchAll(/href: "\/pages\/([^"]+)", label: "([^"]+)"/g)]
   const names = Object.fromEntries(listed.map((m) => [m[1], m[2]]))
   const order = [...listed.map((m) => m[1]).filter((s) => slugs.includes(s)), ...slugs.filter((s) => !names[s])]
   return order.map((slug) => ({ slug, name: names[slug] || slug }))
 }
 const PAGES = allPages().filter((p) => (opt.pages ? opt.pages.split(",").includes(p.slug) : !SKIP[p.slug]))
 if (opt.pages) {
-  for (const s of opt.pages.split(",")) if (!PAGES.some((p) => p.slug === s)) fail(`No page "${s}" in studio/app/web/(views)/pages/`)
+  for (const s of opt.pages.split(",")) if (!PAGES.some((p) => p.slug === s)) fail(`No page "${s}" in studio/app/pages/`)
 }
 const WIDTHS = opt.widths.split(",").map(Number)
 const THEMES = opt.themes.split(",")
@@ -163,7 +163,7 @@ function findChrome() {
 
 async function answers(base) {
   try {
-    const r = await fetch(base + "/web/pages/" + PAGES[0].slug, { redirect: "manual", signal: AbortSignal.timeout(180000) })
+    const r = await fetch(base + "/pages/" + PAGES[0].slug, { redirect: "manual", signal: AbortSignal.timeout(180000) })
     return r.status < 500
   } catch {
     return false
@@ -290,9 +290,9 @@ async function render(browser, base, pg, width, theme) {
     if (r.request().resourceType() === "image") types[r.url()] = r.headers()["content-type"] || ""
   })
 
-  await page.goto(`${base}/web/pages/${pg.slug}`, { waitUntil: "load", timeout: 180000 })
+  await page.goto(`${base}/pages/${pg.slug}`, { waitUntil: "load", timeout: 180000 })
   await page.waitForSelector("main[data-web]", { timeout: 60000 })
-  // Only the website's page: hide the studio around it (its top bar, the Web tabs, Next's dev button), and let sticky
+  // Only the website's page: hide the studio around it (its top bar, the Pages bar, Next's dev button), and let sticky
   // parts stop at the top as they would on the site.
   await page.evaluate(() => {
     const main = document.querySelector("main[data-web]")
@@ -583,7 +583,7 @@ function markdown(ctx, findings, renders) {
   for (const p of PAGES) {
     const f = findings.filter((x) => x.page === p.slug)
     L.push(`## ${p.name}`, "")
-    L.push(`\`/web/pages/${p.slug}\` · renders in \`renders/${p.slug}/\`, sections in \`sections/${p.slug}/<width>-<theme>/\`, sheet \`sheets/${p.slug}.png\``, "")
+    L.push(`\`/pages/${p.slug}\` · renders in \`renders/${p.slug}/\`, sections in \`sections/${p.slug}/<width>-<theme>/\`, sheet \`sheets/${p.slug}.png\``, "")
     if (!f.length) {
       L.push("No findings from the automatic checks.", "")
       continue
