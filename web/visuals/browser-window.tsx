@@ -281,9 +281,8 @@ export function BrowserWindow({
             style={{
               border: "1px solid transparent",
               borderBottom: 0,
-              // On a phone the window runs off the screen's edge, so its right side isn't there to light.
-              borderRight: bleed ? 0 : undefined,
-              borderRadius: `${radius * scale}px ${bleed ? 0 : radius * scale}px 0 0`,
+              // Both sides lit, on a phone too, where the right side sits at the screen's edge (design lead, 2026-12-01).
+              borderRadius: `${radius * scale}px ${radius * scale}px 0 0`,
               background: `linear-gradient(to right, ${glowColors}) border-box`,
               mask: "linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0)",
               maskComposite: "exclude",
