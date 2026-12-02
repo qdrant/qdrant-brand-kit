@@ -194,3 +194,66 @@
   --qd-diagram-series-5: var(--qd-color-green-400);
   --qd-diagram-series-6: var(--qd-color-cyan-400);
 }
+
+/* The frame of an interactive diagram on a plain page (figure-dom.ts, mountFigure): choices above, the drawing, a status
+   line under it. React pages use DiagramFigure (figure.tsx), with the design system's toggle group. */
+.qd-diagram-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--qd-font-family-mono, ui-monospace, monospace);
+  color: var(--qd-diagram-star);
+}
+.qd-diagram-figure__title {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--qd-diagram-label);
+}
+.qd-diagram-figure__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.qd-diagram-figure__choice {
+  font: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--qd-diagram-line);
+  background: transparent;
+  color: var(--qd-diagram-label);
+  cursor: pointer;
+}
+.qd-diagram-figure__choice:hover {
+  color: var(--qd-diagram-star);
+}
+.qd-diagram-figure__choice[aria-pressed="true"] {
+  border-color: var(--qd-diagram-glow);
+  background: color-mix(in oklab, var(--qd-diagram-glow) 18%, transparent);
+  color: var(--qd-diagram-star);
+}
+.qd-diagram-figure__choice:focus-visible {
+  outline: 2px solid var(--qd-diagram-glow);
+  outline-offset: 2px;
+}
+.qd-diagram-figure__stage {
+  position: relative;
+  width: 100%;
+}
+.qd-diagram-figure__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.qd-diagram-figure__status {
+  margin: 0;
+  font-family: var(--qd-font-family-sans, system-ui, sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--qd-diagram-label);
+}

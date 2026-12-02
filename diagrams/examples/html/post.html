@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+  A diagram in a social post or a deck slide, on a plain page (2026-12-01): the diagram system's two files
+  (dist/diagrams.css and dist/diagrams.js) and the brand's fonts, nothing else. A 1080 x 1080 frame with a nearest
+  neighbor search drawn with the kit, still (the finished frame, for a render to an image) and at scale 2, so the
+  kit's 12px labels read at 24px. Only the diagram: the creative's title, logo and button come from its own rules.
+
+  Serve the repo and open it (module scripts don't run from file://), or render it:
+    python3 review/render.py diagrams/examples/html/post.html --root . --sizes 1080x1080 --out <a folder outside the repo>
+-->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Diagram in a post</title>
+    <link
+      rel="stylesheet"
+      href="../../../primitives/typography/fonts/fonts.css"
+    />
+    <link rel="stylesheet" href="../../dist/diagrams.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: var(--qd-color-neutral-975);
+      }
+      .post {
+        width: 1080px;
+        height: 1080px;
+        box-sizing: border-box;
+        padding: 96px;
+      }
+      .diagram {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      .diagram canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <div
+        class="diagram"
+        data-diagram
+        role="img"
+        aria-label="A query and its five nearest points in a collection, the top one marked."
+      >
+        <canvas></canvas>
+      </div>
+    </main>
+    <script type="module">
+      import {
+        mountScene,
+        clear,
+        container,
+        point,
+        query,
+        connector,
+        ring,
+        chip,
+        text,
+        diagramStyles,
+        rng,
+        gauss,
+        spread,
+        nearest,
+      } from "../../dist/diagrams.js"
+
+      const style = diagramStyles[0] // Signature, today's look
+      mountScene(
+        document.querySelector(".diagram canvas"),
+        {
+          animate: false,
+          setup: ({ width: w, height: h }, p) => {
+            const box = { x: 0, y: 24, w: w, h: h - 120 }
+            const rand = rng(41)
+            const centers = spread(4, box.w - 140, box.h - 140, rand).map(
+              (c) => ({ x: box.x + 70 + c.x, y: box.y + 70 + c.y })
+            )
+            const pts = centers.flatMap((c) =>
+              Array.from({ length: 16 }, () => ({
+                x: c.x + gauss(rand) * 26,
+                y: c.y + gauss(rand) * 22,
+              }))
+            )
+            const q = { x: centers[1].x + 30, y: centers[1].y - 20 }
+            return {
+              w,
+              h,
+              p,
+              box,
+              pts,
+              q,
+              hits: nearest(pts, (a) => Math.hypot(a.x - q.x, a.y - q.y), 5),
+            }
+          },
+          draw: (ctx, { w, h, p, box, pts, q, hits }, t) => {
+            clear(ctx, p, w, h)
+            container(ctx, p, style, box, { title: "COLLECTION" })
+            const top = new Set(hits.map((x) => x.i))
+            pts.forEach(
+              (a, i) => !top.has(i) && point(ctx, p, style, a.x, a.y, "quiet")
+            )
+            hits.forEach((hit, rank) => {
+              const a = pts[hit.i]
+              connector(ctx, p, style, q, a, {
+                emphasis: rank === 0 ? "path" : "line",
+                head: false,
+              })
+              point(ctx, p, style, a.x, a.y, rank === 0 ? "key" : "match")
+              ring(ctx, p, style, a.x, a.y, rank === 0)
+            })
+            query(ctx, p, style, q.x, q.y, t)
+            chip(
+              ctx,
+              p,
+              style,
+              ["TOP 5", ["NEAREST NEIGHBORS", p.label]],
+              0,
+              h - 40,
+              { mark: p.accent }
+            )
+          },
+        },
+        { still: true, scale: 2 }
+      )
+    </script>
+  </body>
+</html>

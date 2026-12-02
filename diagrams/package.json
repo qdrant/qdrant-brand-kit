@@ -4,7 +4,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs"
   },
   "dependencies": {
     "@qdrant/design-system": "workspace:*",
@@ -14,6 +15,7 @@
   "devDependencies": {
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "0.25.12",
     "typescript": "^5"
   },
   "exports": {
@@ -24,6 +26,9 @@
     "./rand": "./rand.ts",
     "./figure": "./figure.tsx",
     "./examples/*": "./examples/*.tsx",
-    "./diagrams.css": "./diagrams.css"
+    "./diagrams.css": "./diagrams.css",
+    "./runtime": "./runtime.ts",
+    "./figure-dom": "./figure-dom.ts",
+    "./dist/*": "./dist/*"
   }
 }

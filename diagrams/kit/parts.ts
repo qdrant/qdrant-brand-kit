@@ -1,4 +1,4 @@
-import { alpha, type Palette } from "../canvas"
+import { alpha, type Palette } from "../runtime"
 import { TAU, hexCorners, poly, type Box, type Pt } from "../lib"
 import { clamp } from "../rand"
 import {

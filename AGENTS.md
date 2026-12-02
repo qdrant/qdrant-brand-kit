@@ -21,7 +21,7 @@ This repo is the Qdrant brand system: the rules and materials for **creatives** 
 
 ## Making a diagram
 
-A diagram anywhere (the website, a deck, a social post, a docs figure, the product) is drawn with the brand's diagram system, [`diagrams/`](diagrams/) (design lead, 2026-12-01). Read [`diagrams/README.md`](diagrams/README.md) and [`diagrams/AGENTS.md`](diagrams/AGENTS.md) in full: true to the current Qdrant docs, drawn only with its kit, its colors by role (amaranth only for the one key mark), checked on the studio's Diagrams page in dark and light. It's a proposal until the design lead decides its parts. In a creative, a diagram is the main visual's supporting graphic only when the person asks for one.
+A diagram anywhere (the website, a deck, a social post, a docs figure, the product) is drawn with the brand's diagram system, [`diagrams/`](diagrams/) (design lead, 2026-12-01). Read [`diagrams/README.md`](diagrams/README.md) and [`diagrams/AGENTS.md`](diagrams/AGENTS.md) in full: true to the current Qdrant docs, drawn only with its kit, its colors by role (amaranth only for the one key mark), checked on the studio's Diagrams page in dark and light. Decks and social posts load its two plain files, `diagrams/dist/diagrams.js` and `diagrams.css` (example: `diagrams/examples/html/post.html`). It's a proposal until the design lead decides its parts. In a creative, a diagram is the main visual's supporting graphic only when the person asks for one.
 
 ## Building web UI
 

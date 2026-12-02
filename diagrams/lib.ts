@@ -1,4 +1,4 @@
-import { alpha, rgb, type Palette } from "./canvas"
+import { alpha, rgb, type Palette } from "./runtime"
 
 // Helpers the signatures share: 3D rotation and perspective, nearest neighbors, ids, polygon clipping, and
 // the marks every signature draws the same way (the query crosshair, hexagons, arrows, dimension lines and
