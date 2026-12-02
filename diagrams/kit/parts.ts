@@ -578,7 +578,7 @@ export function region(
     b.y + 0.5,
     b.w - 1,
     b.h - 1,
-    s.radius === 0 ? 0 : RADIUS.zone
+    s.radius === 0 ? 0 : (s.zoneRadius ?? RADIUS.zone)
   )
   ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.35 : 0.5)
   ctx.fill()

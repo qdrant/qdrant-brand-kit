@@ -765,7 +765,7 @@ function zone(ctx, p, s, b, title, opacity = 1) {
       y,
       Math.round(b.w) - 1,
       Math.round(b.h) - 1,
-      s.radius === 0 ? 0 : RADIUS.zone
+      s.radius === 0 ? 0 : s.zoneRadius ?? RADIUS.zone
     );
     ctx.setLineDash(s.field === "blueprint" ? [8, 3, 2, 3] : DASH.boundary);
     ctx.strokeStyle = s.field === "blueprint" ? alpha(p.glow, 0.55) : p.dim;
@@ -2416,7 +2416,7 @@ function region(ctx, p, s, b, title, o = {}) {
     b.y + 0.5,
     b.w - 1,
     b.h - 1,
-    s.radius === 0 ? 0 : RADIUS.zone
+    s.radius === 0 ? 0 : s.zoneRadius ?? RADIUS.zone
   );
   ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.35 : 0.5);
   ctx.fill();
@@ -3776,7 +3776,9 @@ var diagramStyles = [
     tone: "indigo",
     field: "dots",
     material: "plate",
-    radius: 8,
+    radius: 4,
+    // Zones and regions one step rounder than the plates they hold (design lead, 2026-12-01: plates from 8px to 4px).
+    zoneRadius: 8,
     port: "dot",
     point: "dot",
     query: "crosshair",

@@ -73,7 +73,10 @@ export type DiagramStyle = {
   tone: Tone
   field: Field
   material: Material
+  // Corner radius of containers, nodes and cards, in px.
   radius: number
+  // Corner radius of zones and regions, when the style sets its own (10 otherwise).
+  zoneRadius?: number
   port: PortStyle
   point: PointShape
   query: "crosshair" | "reticle"
@@ -260,7 +263,9 @@ export const diagramStyles: DiagramStyle[] = [
     tone: "indigo",
     field: "dots",
     material: "plate",
-    radius: 8,
+    radius: 4,
+    // Zones and regions one step rounder than the plates they hold (design lead, 2026-12-01: plates from 8px to 4px).
+    zoneRadius: 8,
     port: "dot",
     point: "dot",
     query: "crosshair",

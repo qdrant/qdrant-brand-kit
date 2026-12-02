@@ -534,7 +534,7 @@ export function zone(
       y,
       Math.round(b.w) - 1,
       Math.round(b.h) - 1,
-      s.radius === 0 ? 0 : RADIUS.zone
+      s.radius === 0 ? 0 : (s.zoneRadius ?? RADIUS.zone)
     )
     ctx.setLineDash(s.field === "blueprint" ? [8, 3, 2, 3] : DASH.boundary)
     ctx.strokeStyle = s.field === "blueprint" ? alpha(p.glow, 0.55) : p.dim
