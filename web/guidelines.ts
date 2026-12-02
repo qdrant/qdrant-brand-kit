@@ -348,6 +348,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
       },
       {
+        title: "An inset cuts cleanly",
+        text: "Where a frame cuts a product screen (an inset, the Resilience hero), its right and bottom edges never slice through a control: a button, tab, select, switch or badge the edge would cut is left out whole, and the cut moves to just before it. The cut edge fades into the frame's surface over its last 56px, as Linear's site does, so cards, text and tables end softly instead of on a hard line. Where the view is too narrow to leave every control out (a phone), the cut goes where it slices the fewest, under the fade. It's automatic and follows the screen after a click; only what shows changes, never the frame's size.",
+        decided: "Design lead, 2026-12-01",
+        source: "web/visuals/clean-cut.ts, web/visuals/product-frame.tsx (ProductInset), web/visuals/resilience.tsx",
+      },
+      {
         title: "A card's subject can sit in the center",
         text: "When the visual is what a wide card is about (the Multi-AZ globe), it sits in the center: the title above, the points around it, half on each side, each with its icon on a tile and the side's text facing the visual, and the link under it. On phones: the title, the visual, then the points.",
         decided: "Design lead, 2026-11-22",
