@@ -8,7 +8,15 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { gauss, ids, labelRow, mono, prefersStill, type Pt } from "@qdrant/diagrams/lib"
+import {
+  gauss,
+  ids,
+  labelRow,
+  mono,
+  prefersStill,
+  type Pt,
+} from "@qdrant/diagrams/lib"
+import { chipGround } from "./plated"
 
 // Reranking is a funnel (qdrant.tech/documentation/search/search-relevance): a prefetch retrieves 100 candidates
 // by a dense search (cosine, computed from clustered 16-dimension vectors), and a rerank query reorders them into
@@ -136,13 +144,7 @@ function slab(
   if (opacity <= 0) return
   ctx.save()
   ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(Math.round(x) + 0.5, Math.round(y - 11) + 0.5, width, 22, 4)
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  ctx.stroke()
+  chipGround(ctx, p, { x, y: y - 11, w: width, h: 22 })
   ctx.font = mono(p)
   ctx.textBaseline = "middle"
   const ty = Math.round(y) + 1

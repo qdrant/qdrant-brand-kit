@@ -8,7 +8,8 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { TAU, labelRow, prefersStill, readout, type Box } from "@qdrant/diagrams/lib"
+import { TAU, labelRow, prefersStill, type Box } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 import { cycleTime, panel, within } from "./edge-lib"
 
 // Sentinel (qdrant.tech/edge, the demos): twelve camera feeds, each with people moving through it, scored against
@@ -242,14 +243,14 @@ const scene: CanvasScene<State> = {
         wide
           ? [`FEED ${pad2(feed + 1)}`, [scores[feed]!.toFixed(2), p.label]]
           : [
-              [pad2(feed + 1), k === 0 ? p.accent : p.star],
+              [pad2(feed + 1), p.star],
               [scores[feed]!.toFixed(2), p.label],
             ],
         x,
         y,
         {
           opacity: show,
-          mark: wide ? (k === 0 ? p.accent : p.glow) : undefined,
+          mark: k === 0 ? p.accent : p.glow,
         }
       )
     })

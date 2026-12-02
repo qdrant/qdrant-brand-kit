@@ -14,9 +14,9 @@ import {
   labelRow,
   poly,
   prefersStill,
-  readout,
   textWidth,
 } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 import { SHARD, box, nodeName, shard } from "./cluster-marks"
 
 // Private Cloud, on-premise (qdrant.tech/documentation/private-cloud, checked 2026-11-26): Qdrant clusters run in your

@@ -38,7 +38,7 @@
         mountScene,
         clear,
         sequence,
-        diagramStyles,
+        defaultStyle,
       } from "../../dist/diagrams.js"
 
       const messages = [
@@ -69,7 +69,7 @@
           text: "Qdrant returns the nearest points, with their scores.",
         },
       ]
-      const style = diagramStyles[0]
+      const style = defaultStyle
       let step = 1
       let stop = () => {}
       const fig = mountFigure(document.getElementById("host"), {

@@ -4,6 +4,7 @@ import Link from "next/link"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 import {
+  defaultStyle,
   diagramStyles,
   tones,
   type DiagramStyle,
@@ -72,6 +73,11 @@ export function StylesOverview() {
               <span className="rounded border px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground uppercase">
                 {s.theme}
               </span>
+              {s.id === defaultStyle.id && (
+                <span className="rounded bg-foreground px-1.5 py-0.5 font-mono text-[11px] text-background uppercase">
+                  Default
+                </span>
+              )}
             </div>
           </Link>
           <p className="max-w-[552px] text-sm text-muted-foreground">
@@ -97,7 +103,7 @@ export function StyleDetail({
   tone?: Tone
   still?: boolean
 }) {
-  const style = diagramStyles.find((s) => s.id === id) ?? diagramStyles[0]!
+  const style = diagramStyles.find((s) => s.id === id) ?? defaultStyle
   const index = diagramStyles.indexOf(style)
   const family = tone ?? style.tone
   const params = (next: { tone?: Tone; still?: boolean }) => {
@@ -133,7 +139,8 @@ export function StyleDetail({
 
       <header className="flex max-w-3xl flex-col gap-2">
         <p className="font-mono text-xs text-muted-foreground uppercase">
-          {String(index + 1).padStart(2, "0")} · {style.theme} · exploring
+          {String(index + 1).padStart(2, "0")} · {style.theme} ·{" "}
+          {style.id === defaultStyle.id ? "the default" : "exploring"}
         </p>
         <h2 className="text-2xl font-semibold">{style.name}</h2>
         <p className="text-muted-foreground">{style.description}</p>

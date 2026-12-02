@@ -4,7 +4,12 @@ import Link from "next/link"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 import { articleFigures } from "@qdrant/diagrams/examples/articles"
-import { diagramStyles, tones, type Tone } from "@qdrant/diagrams/kit"
+import {
+  defaultStyle,
+  diagramStyles,
+  tones,
+  type Tone,
+} from "@qdrant/diagrams/kit"
 
 const pill = (on: boolean) =>
   cn(
@@ -21,12 +26,12 @@ export function ArticlesView({
   styleId?: string
   tone?: Tone
 }) {
-  const style = diagramStyles.find((s) => s.id === styleId) ?? diagramStyles[0]!
+  const style = diagramStyles.find((s) => s.id === styleId) ?? defaultStyle
   const family = tone ?? style.tone
   const href = (next: { style?: string; tone?: Tone | null }) => {
     const q = new URLSearchParams()
     const st = next.style ?? style.id
-    if (st !== diagramStyles[0]!.id) q.set("style", st)
+    if (st !== defaultStyle.id) q.set("style", st)
     const t = next.tone === null ? undefined : (next.tone ?? tone)
     if (t) q.set("tone", t)
     const out = q.toString()

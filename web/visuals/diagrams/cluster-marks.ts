@@ -1,5 +1,7 @@
 import { alpha, type Palette } from "../scene"
+import { solid } from "@qdrant/diagrams/kit"
 import { mono } from "@qdrant/diagrams/lib"
+import { plate } from "./plated"
 
 // The marks the cluster diagrams share (2026-11-26, the Qdrant Vector Search Engine and Private Cloud pages): a box
 // on the surface with a hairline (a cluster, a node, a perimeter) and a shard, a small indigo square.
@@ -19,6 +21,11 @@ export function box(
     radius?: number
   } = {}
 ) {
+  // A plain box is a plate in the default style; one with its own fill, edge or dash keeps it, on a solid ground.
+  if (!options.fill && !options.stroke && !options.dash) {
+    plate(ctx, p, { x, y, w, h }, { opacity: options.opacity })
+    return
+  }
   ctx.save()
   ctx.globalAlpha = options.opacity ?? 1
   ctx.beginPath()
@@ -29,7 +36,7 @@ export function box(
     Math.round(h),
     options.radius ?? 6
   )
-  ctx.fillStyle = options.fill ?? alpha(p.surface, 0.9)
+  ctx.fillStyle = options.fill ?? solid(p)
   ctx.fill()
   if (options.dash) ctx.setLineDash(options.dash)
   ctx.strokeStyle = options.stroke ?? p.line

@@ -4,6 +4,7 @@ import Link from "next/link"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 import {
+  defaultStyle,
   diagramStyles,
   kitParts,
   kitPartsMore,
@@ -24,12 +25,12 @@ const pill = (on: boolean) =>
 // The Kit tab: the marks on one sheet, then every composite part on its own example, in any style and family (the
 // style's own family unless one is picked).
 export function KitView({ styleId, tone }: { styleId?: string; tone?: Tone }) {
-  const style = diagramStyles.find((s) => s.id === styleId) ?? diagramStyles[0]!
+  const style = diagramStyles.find((s) => s.id === styleId) ?? defaultStyle
   const family = tone ?? style.tone
   const href = (next: { style?: string; tone?: Tone | null }) => {
     const q = new URLSearchParams()
     const st = next.style ?? style.id
-    if (st !== diagramStyles[0]!.id) q.set("style", st)
+    if (st !== defaultStyle.id) q.set("style", st)
     const t = next.tone === null ? undefined : (next.tone ?? tone)
     if (t) q.set("tone", t)
     const out = q.toString()

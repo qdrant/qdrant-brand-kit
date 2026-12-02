@@ -8,7 +8,14 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { TAU, arrow, labelRow, prefersStill, readout, textWidth } from "@qdrant/diagrams/lib"
+import {
+  TAU,
+  arrow,
+  labelRow,
+  prefersStill,
+  textWidth,
+} from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 import { SHARD, box, nodeName, shard } from "./cluster-marks"
 
 // Fully managed (qdrant.tech/documentation/cloud, Managed Cloud, checked 2026-11-26): Qdrant Cloud runs the cluster,
@@ -154,7 +161,7 @@ const scene: CanvasScene<State> = {
         nodesTop + 15,
         {
           opacity: on,
-          mark: n === 3 ? p.accent : undefined,
+          mark: n === 3 ? p.bright : undefined,
         }
       )
     }

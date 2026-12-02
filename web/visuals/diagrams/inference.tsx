@@ -15,10 +15,10 @@ import {
   labelRow,
   mono,
   prefersStill,
-  readout,
   textWidth,
   type Pt,
 } from "@qdrant/diagrams/lib"
+import { plate, readout } from "./plated"
 
 // Native Cloud Inference (qdrant.tech/documentation/cloud/inference): the request carries raw text or an image;
 // the cluster embeds it with a hosted model and runs the search, in one round trip. The input changes every
@@ -75,22 +75,7 @@ function box(
   h: number,
   opacity: number
 ) {
-  ctx.save()
-  ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(
-    Math.round(x) + 0.5,
-    Math.round(y) + 0.5,
-    Math.round(w),
-    Math.round(h),
-    6
-  )
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  ctx.stroke()
-  ctx.restore()
+  plate(ctx, p, { x, y, w, h }, { opacity })
 }
 
 // The image input: a small grid of pixels in the glow, framed.

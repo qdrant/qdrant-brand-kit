@@ -8,7 +8,14 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { arrow, labelRow, mono, prefersStill, type Pt } from "@qdrant/diagrams/lib"
+import {
+  arrow,
+  labelRow,
+  mono,
+  prefersStill,
+  type Pt,
+} from "@qdrant/diagrams/lib"
+import { chipGround, plate } from "./plated"
 
 // Agent memory, as in Qdrant's MCP server (mcp-server-qdrant): a semantic memory layer with two tools.
 // qdrant-store writes a piece of information with its metadata; qdrant-find takes a query and returns the most
@@ -52,23 +59,7 @@ function frame(
   opacity: number,
   stroke = p.line
 ) {
-  if (opacity <= 0) return
-  ctx.save()
-  ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(
-    Math.round(b.x) + 0.5,
-    Math.round(b.y) + 0.5,
-    Math.round(b.w),
-    Math.round(b.h),
-    4
-  )
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = stroke
-  ctx.lineWidth = 1
-  ctx.stroke()
-  ctx.restore()
+  plate(ctx, p, b, { opacity, stroke })
 }
 
 // A card of mono lines, 18px apart, each a row of parts in their own colors.
@@ -102,7 +93,10 @@ function row(
   options: { score?: number; mark?: string; ids: boolean }
 ) {
   if (opacity <= 0) return
-  frame(ctx, p, { x, y: y - 12, w: width, h: 24 }, opacity)
+  ctx.save()
+  ctx.globalAlpha = opacity
+  chipGround(ctx, p, { x, y: y - 12, w: width, h: 24 })
+  ctx.restore()
   ctx.save()
   ctx.globalAlpha = opacity
   ctx.font = mono(p)
@@ -201,7 +195,7 @@ const scene: CanvasScene<State> = {
         const current = i === step && fade > 0.5
         const y = rowY[0]! + 8 + i * 30
         if (current) {
-          ctx.fillStyle = p.accent
+          ctx.fillStyle = p.bright
           ctx.fillRect(m, y - 2, 5, 5)
         }
         labelRow(

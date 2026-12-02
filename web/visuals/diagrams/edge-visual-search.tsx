@@ -12,10 +12,10 @@ import {
   ids,
   labelRow,
   prefersStill,
-  readout,
   textWidth,
   type Box,
 } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 import {
   boundary,
   brackets,

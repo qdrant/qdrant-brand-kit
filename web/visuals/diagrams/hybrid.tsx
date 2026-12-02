@@ -8,7 +8,14 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { ids, labelRow, mono, prefersStill, type Pt } from "@qdrant/diagrams/lib"
+import {
+  ids,
+  labelRow,
+  mono,
+  prefersStill,
+  type Pt,
+} from "@qdrant/diagrams/lib"
+import { chipGround } from "./plated"
 
 // Hybrid search: the top 6 of a sparse search (BM25 scores) on the left and of a dense search (cosine) on
 // the right merge into one ranked list in the middle by reciprocal rank fusion, computed for real the way Qdrant's
@@ -90,13 +97,7 @@ function slab(
   if (opacity <= 0) return
   ctx.save()
   ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(Math.round(x) + 0.5, Math.round(y - 12) + 0.5, width, 24, 4)
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  ctx.stroke()
+  chipGround(ctx, p, { x, y: y - 12, w: width, h: 24 })
   ctx.font = mono(p)
   ctx.textBaseline = "middle"
   const ty = Math.round(y) + 1

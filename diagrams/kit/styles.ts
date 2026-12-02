@@ -5,8 +5,8 @@
 // means, the sizes in tokens.ts) or the color roles: the family (indigo or a supporting color, through
 // data-diagram-tone), neutrals for the quiet parts and amaranth for the one key mark.
 //
-// Nothing here is decided. The studio shows every style on the same specimens (Web, Docs, Diagrams, Styles); a kept
-// style becomes the kit's default, with its rule in web/guidelines.ts.
+// Plated is the default for now (design lead, 2026-12-01; `defaultStyle`); the others are options to compare in the studio
+// (Diagrams, Styles).
 
 export type Tone =
   "indigo" | "teal" | "blue" | "cyan" | "purple" | "green" | "orange" | "pink"
@@ -383,5 +383,9 @@ export const diagramStyles: DiagramStyle[] = [
   },
 ]
 
+// The default style: Plated, for every diagram that doesn't pick one (design lead, 2026-12-01). The others stay to
+// compare.
+export const defaultStyle = diagramStyles.find((s) => s.id === "plated")!
+
 export const getDiagramStyle = (id: string) =>
-  diagramStyles.find((s) => s.id === id) ?? diagramStyles[0]!
+  diagramStyles.find((s) => s.id === id) ?? defaultStyle

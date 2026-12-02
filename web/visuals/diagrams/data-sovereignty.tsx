@@ -8,7 +8,13 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { hexCorners, labelRow, poly, prefersStill, type Pt } from "@qdrant/diagrams/lib"
+import {
+  hexCorners,
+  labelRow,
+  poly,
+  prefersStill,
+  type Pt,
+} from "@qdrant/diagrams/lib"
 
 // Data privacy and sovereignty (qdrant.tech/documentation/private-cloud, checked 2026-11-26): with Private Cloud the
 // databases run in your Kubernetes, on your own storage and compute, and Qdrant has no access to your databases, data,

@@ -8,7 +8,13 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { labelRow, prefersStill, readout, textWidth, type Box } from "@qdrant/diagrams/lib"
+import {
+  labelRow,
+  prefersStill,
+  textWidth,
+  type Box,
+} from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 import {
   boundary,
   brackets,
@@ -229,7 +235,7 @@ const scene: CanvasScene<State> = {
     const chipY = col.y + col.h - chipH / 2
     const chipW = textWidth(ctx, p, "SEARCH") + 29
     readout(ctx, p, ["SEARCH"], col.x + (col.w - chipW) / 2, chipY, {
-      mark: p.accent,
+      mark: p.bright,
       opacity: search,
     })
   },

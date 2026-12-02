@@ -16,11 +16,11 @@ import {
   labelRow,
   nearest,
   prefersStill,
-  readout,
   textWidth,
   type Box,
   type Pt,
 } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 import { brackets, cycleTime, panel, travel, within } from "./edge-lib"
 
 // Edge Mission Control (qdrant.tech/edge, the demos): a robot's camera looks around a room, drawn as a wireframe;

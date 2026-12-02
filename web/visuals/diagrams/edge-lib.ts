@@ -1,6 +1,8 @@
 import { clamp } from "@qdrant/diagrams/rand"
-import { alpha, type Palette } from "../scene"
+import { solid } from "@qdrant/diagrams/kit"
+import { type Palette } from "../scene"
 import { TAU, labelRow, type Box } from "@qdrant/diagrams/lib"
+import { plate } from "./plated"
 
 // Marks the Qdrant Edge page's demo covers share (2026-11-26), so the four read as one family: the camera's frame
 // with corner brackets, a dashed device boundary, a thumbnail of an indexed frame, a dot moving along a line, and
@@ -60,6 +62,16 @@ export function panel(
     width?: number
   } = {}
 ) {
+  // A plain panel is a plate in the default style; one with its own edge, fill or dash keeps it, on a solid ground.
+  if (
+    !options.stroke &&
+    options.fill === undefined &&
+    !options.dash &&
+    !options.width
+  ) {
+    plate(ctx, p, b, { opacity: options.opacity })
+    return
+  }
   ctx.save()
   ctx.globalAlpha = options.opacity ?? 1
   ctx.beginPath()
@@ -71,7 +83,7 @@ export function panel(
     options.radius ?? 4
   )
   if (options.fill !== null) {
-    ctx.fillStyle = options.fill ?? alpha(p.surface, 0.9)
+    ctx.fillStyle = options.fill ?? solid(p)
     ctx.fill()
   }
   ctx.setLineDash(options.dash ?? [])

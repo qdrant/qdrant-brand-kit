@@ -7,15 +7,15 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 // Recall@10 of turbo4, turbo8 and float16 (blog post "Qdrant 1.20", "16-Bit and 8-Bit TurboQuant", 2026-11-26): the
 // redrawn chart, an SVG in the theme's colors. The data is the post's, exactly: HNSW on x86, six datasets ordered by
-// dimensions, on a 0 to 1 scale as in the original. turbo8, the chart's story, is the accent (as in the original),
+// dimensions, on a 0 to 1 scale as in the original. turbo8, the chart's story, is the family's bright (charts never take amaranth, design lead 2026-12-01),
 // turbo4 indigo, float16 the quiet gray it's measured against; only turbo8's values are written on the chart, every
 // value shows on hover and all are in the accessible name. Laid out for its real width (12px text at every size):
 // columns grouped by dataset when wide, horizontal bars per dataset when narrow. Static.
 
 const SERIES = [
   { key: "turbo4", color: "var(--web-scene-glow)" },
-  { key: "turbo8", color: "var(--web-scene-accent)" },
-  { key: "float16", color: "var(--qd-color-neutral-500)" },
+  { key: "turbo8", color: "var(--web-scene-bright)" },
+  { key: "float16", color: "var(--web-scene-dim)" },
 ] as const
 
 type Dataset = { name: string; dims: string; values: [number, number, number] }

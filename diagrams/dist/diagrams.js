@@ -3890,7 +3890,8 @@ var diagramStyles = [
     decor: ["caption"]
   }
 ];
-var getDiagramStyle = (id) => diagramStyles.find((s) => s.id === id) ?? diagramStyles[0];
+var defaultStyle = diagramStyles.find((s) => s.id === "plated");
+var getDiagramStyle = (id) => diagramStyles.find((s) => s.id === id) ?? defaultStyle;
 
 // diagrams/figure-dom.ts
 function mountFigure(host, o) {
@@ -3976,6 +3977,7 @@ export {
   curve,
   cycle,
   decor,
+  defaultStyle,
   diagramStyles,
   dist,
   dist3,

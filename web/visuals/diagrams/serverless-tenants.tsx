@@ -15,10 +15,10 @@ import {
   nearest,
   poly,
   prefersStill,
-  readout,
   textWidth,
   type Pt,
 } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 
 // Qdrant Serverless (qdrant.tech/serverless, coming soon): many small, isolated tenants, each its own hexagon of
 // points, with no cluster drawn around them. Each one wakes when it's used, a search lighting its points and its
@@ -241,7 +241,7 @@ const scene: CanvasScene<State> = {
       const x = clamp(cx - width / 2, 8, w - width - 8)
       readout(ctx, p, [text], x, cy + r + 24, {
         opacity: fade * ease(e / 0.4),
-        mark: step === 2 ? p.accent : p.glow,
+        mark: step === 2 ? p.bright : p.glow,
       })
     }
   },

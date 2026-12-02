@@ -9,7 +9,14 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { labelRow, mono, prefersStill, textWidth, type Pt } from "@qdrant/diagrams/lib"
+import {
+  labelRow,
+  mono,
+  prefersStill,
+  textWidth,
+  type Pt,
+} from "@qdrant/diagrams/lib"
+import { chipGround, plate } from "./plated"
 
 // Cluster operations in Qdrant Cloud (Cloud page, "Offload Operations to Qdrant Cloud", 2026-11-26), instead of the
 // site's list of four cards over a photo (infrastructure.png). One cluster, three shards with a replication factor
@@ -71,7 +78,13 @@ function box(
   dash?: number[]
 ) {
   ctx.beginPath()
-  ctx.roundRect(Math.round(x) + 0.5, Math.round(y) + 0.5, Math.round(w), Math.round(h), r)
+  ctx.roundRect(
+    Math.round(x) + 0.5,
+    Math.round(y) + 0.5,
+    Math.round(w),
+    Math.round(h),
+    r
+  )
   if (fill) {
     ctx.fillStyle = fill
     ctx.fill()
@@ -98,7 +111,8 @@ function shard(
 ) {
   ctx.save()
   ctx.globalAlpha = options.opacity ?? 1
-  box(ctx, x, y, w, 22, 4, alpha(p.surface, 0.95), options.edge ?? p.line)
+  chipGround(ctx, p, { x, y, w, h: 22 })
+  if (options.edge) box(ctx, x, y, w, 22, 4, null, options.edge)
   ctx.font = mono(p)
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"
@@ -124,9 +138,7 @@ const scene: CanvasScene<State> = {
   draw(ctx, s, t) {
     const { p, w, h } = s
     const e = s.still ? STILL : t % CYCLE
-    const fade = s.still
-      ? 1
-      : clamp(e / START) * (1 - clamp((e - FADE_AT) / 1))
+    const fade = s.still ? 1 : clamp(e / START) * (1 - clamp((e - FADE_AT) / 1))
     const stageAt = (i: number) => (e - START - i * STAGE) / STAGE // 0 to 1 while stage i runs
     const active = Math.min(
       STAGES.length - 1,
@@ -162,7 +174,7 @@ const scene: CanvasScene<State> = {
         ctx.save()
         ctx.globalAlpha = fade
         if (on) {
-          ctx.fillStyle = p.accent
+          ctx.fillStyle = p.bright
           ctx.fillRect(Math.round(x), y - 2, 5, 5)
         }
         ctx.restore()
@@ -245,9 +257,7 @@ const scene: CanvasScene<State> = {
     )
 
     // Monitoring: the RAM meters come forward, with the alert threshold.
-    const watching = s.still
-      ? 1
-      : clamp(stageAt(4) * 5)
+    const watching = s.still ? 1 : clamp(stageAt(4) * 5)
     const backing = s.still ? 0 : stageAt(3)
 
     for (let i = 0; i < 4; i++) {
@@ -258,15 +268,14 @@ const scene: CanvasScene<State> = {
       const up = upgrading(i)
       ctx.save()
       ctx.globalAlpha = fade * visible
-      box(
+      plate(
         ctx,
-        x,
-        nodeY,
-        nw,
-        nh,
-        8,
-        alpha(p.surface, 0.95),
-        up > 0 ? alpha(p.glow, 0.4 + 0.6 * up) : p.line
+        p,
+        { x, y: nodeY, w: nw, h: nh },
+        {
+          opacity: fade * visible,
+          stroke: up > 0 ? alpha(p.glow, 0.4 + 0.6 * up) : undefined,
+        }
       )
       ctx.restore()
       label(ctx, p, `NODE ${i}`, x + nw / 2, nodeY + 14, {
@@ -321,7 +330,8 @@ const scene: CanvasScene<State> = {
           ? RAM_BEFORE[i]! +
             (RAM_AFTER[i]! - RAM_BEFORE[i]!) *
               (s.still ? 1 : ease(clamp((stageAt(2) - 0.2) / 0.8)))
-          : RAM_AFTER[i]! * (s.still ? 1 : ease(clamp((stageAt(2) - 0.2) / 0.8)))
+          : RAM_AFTER[i]! *
+            (s.still ? 1 : ease(clamp((stageAt(2) - 0.2) / 0.8)))
       const wiggle = s.still ? 0 : Math.sin(t * 1.3 + i * 1.7) * 0.015
       const mx = x + 8
       const my = nodeY + nh - 16
@@ -349,12 +359,18 @@ const scene: CanvasScene<State> = {
 
       // A word under the node while something happens to it.
       const note =
-        up > 0.05 ? "UPDATING" : i === 3 && !s.still && stageAt(1) > 0 && stageAt(1) < 1 ? "JOINS" : ""
+        up > 0.05
+          ? "UPDATING"
+          : i === 3 && !s.still && stageAt(1) > 0 && stageAt(1) < 1
+            ? "JOINS"
+            : ""
       if (note)
         label(ctx, p, note, x + nw / 2, nodeY + nh + 16, {
           align: "center",
           color: p.label,
-          opacity: fade * (up > 0 ? up : clamp(stageAt(1) * 4) * clamp((1 - stageAt(1)) * 4)),
+          opacity:
+            fade *
+            (up > 0 ? up : clamp(stageAt(1) * 4) * clamp((1 - stageAt(1)) * 4)),
         })
     }
 
@@ -398,18 +414,20 @@ const scene: CanvasScene<State> = {
     const bw = Math.min(200, w - 64)
     const bx = (w - bw) / 2
     const by = frameY + frameH + 40
-    const backupsOn = s.still ? 1 : 0.55 + 0.45 * clamp(backing * 5) * clamp((1 - backing) * 5)
+    const backupsOn = s.still
+      ? 1
+      : 0.55 + 0.45 * clamp(backing * 5) * clamp((1 - backing) * 5)
     ctx.save()
     ctx.globalAlpha = fade
-    box(
+    plate(
       ctx,
-      bx,
-      by,
-      bw,
-      30,
-      6,
-      alpha(p.surface, 0.95),
-      backing > 0 && backing < 1 ? alpha(p.glow, backupsOn) : p.line
+      p,
+      { x: bx, y: by, w: bw, h: 30 },
+      {
+        opacity: fade,
+        stroke:
+          backing > 0 && backing < 1 ? alpha(p.glow, backupsOn) : undefined,
+      }
     )
     ctx.restore()
     label(ctx, p, "BACKUPS", w / 2, by + 16, {

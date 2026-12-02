@@ -16,10 +16,10 @@ import {
   labelRow,
   nearest,
   prefersStill,
-  readout,
   type Box,
   type Pt,
 } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 import { cycleTime, panel } from "./edge-lib"
 
 // Filter and facet on payload with Qdrant Edge (qdrant.tech/edge, "Filter And Facet On Payload"; the EdgeShard's

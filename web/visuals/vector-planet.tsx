@@ -233,7 +233,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   ctx.arc(cx, cy, R * 1.2, 0, TAU)
   ctx.fill()
   // The planet's body hides the stars behind it.
-  ctx.fillStyle = s.dark ? "rgb(0 0 0 / 0.55)" : alpha(p.haze, 0.9)
+  ctx.fillStyle = s.dark ? alpha(p.surface, 0.6) : alpha(p.haze, 0.9)
   ctx.beginPath()
   ctx.arc(cx, cy, R * 1.01, 0, TAU)
   ctx.fill()

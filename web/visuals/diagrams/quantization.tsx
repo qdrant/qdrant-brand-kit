@@ -193,7 +193,7 @@ const scene: CanvasScene<State> = {
       })
     })
 
-    // The followed value at each step, with the accent mark over it.
+    // The followed value at each step, with a mark in the family over it.
     const values = [
       v[follow]!.toFixed(4),
       String(q[follow]),
@@ -209,7 +209,7 @@ const scene: CanvasScene<State> = {
         opacity: on,
       })
     })
-    ctx.fillStyle = alpha(p.accent, followOn)
+    ctx.fillStyle = alpha(p.bright, followOn)
     ctx.beginPath()
     ctx.moveTo(fx - 4, rows[0] - A - 26)
     ctx.lineTo(fx + 4, rows[0] - A - 26)

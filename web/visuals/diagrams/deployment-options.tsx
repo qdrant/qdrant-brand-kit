@@ -48,11 +48,14 @@ const COLUMNS: {
 const text =
   "font-mono text-(length:--qd-font-size-12) leading-(--qd-line-height-150) font-medium uppercase"
 
+// Qdrant itself (a part named Qdrant) carries an amaranth mark, the brand's color (design lead, 2026-12-01).
+const isQdrant = (text: string) => /^qdrant\b/i.test(text)
+
 function ChipMark({ chip }: { chip: Chip }) {
   return (
     <span
       className={cn(
-        "flex min-h-9 w-full items-center justify-center rounded-md border px-2 py-1 text-center text-balance",
+        "flex min-h-9 w-full items-center justify-center gap-2 rounded-[4px] border px-2 py-1 text-center text-balance",
         chip.kind === "data" &&
           "border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_14%,var(--web-scene-surface))] text-(--web-indigo-text)",
         chip.kind === "control" &&
@@ -61,6 +64,12 @@ function ChipMark({ chip }: { chip: Chip }) {
           "border-dashed border-(--web-scene-line) text-(--web-scene-label)"
       )}
     >
+      {isQdrant(chip.text) && (
+        <span
+          aria-hidden
+          className="size-1.5 shrink-0 bg-(--web-scene-accent)"
+        />
+      )}
       {chip.text}
     </span>
   )
@@ -78,13 +87,20 @@ function Band({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 rounded-lg border p-2 @md:p-3",
+        "flex flex-col gap-3 rounded-[8px] border p-2 @md:p-3",
         yours
           ? "border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_5%,transparent)]"
-          : "border-(--web-scene-line)"
+          : isQdrant(name)
+            ? "border-(--web-scene-accent)"
+            : "border-(--web-scene-line)"
       )}
     >
-      <span className="text-(--web-scene-label)">{name}</span>
+      <span className="flex items-center gap-2 text-(--web-scene-label)">
+        {isQdrant(name) && (
+          <span aria-hidden className="size-1.5 bg-(--web-scene-accent)" />
+        )}
+        {name}
+      </span>
       <div className="grid grid-cols-3 gap-2 @md:gap-4">{children}</div>
     </div>
   )

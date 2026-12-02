@@ -15,11 +15,11 @@ import {
   labelRow,
   nearest,
   prefersStill,
-  readout,
   textWidth,
   type Box,
   type Pt,
 } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 
 // Anomaly detection with Qdrant: normal data is indexed as a baseline; each new item searches its k nearest
 // neighbors in it, and when its distance to them (the mean of the k) is past a threshold, it's flagged.
@@ -233,7 +233,7 @@ const scene: CanvasScene<State> = {
           if (!target) return
           const b = px(target)
           ctx.strokeStyle = alpha(
-            anomaly && settle > 0.5 ? p.accent : p.glow,
+            anomaly && settle > 0.5 ? p.bright : p.glow,
             0.75 * lines
           )
           ctx.beginPath()
@@ -270,9 +270,7 @@ const scene: CanvasScene<State> = {
         const right = q.x < w - 150
         const text = a.score.toFixed(3)
         const parts: (string | [string, string])[] =
-          anomaly && settle > 0.5 && wide
-            ? [["ANOMALY", p.accent], text]
-            : [text]
+          anomaly && settle > 0.5 && wide ? [["ANOMALY", p.star], text] : [text]
         readout(ctx, p, parts, right ? q.x + 14 : q.x - 14, q.y - 18, {
           opacity: label,
           align: right ? "left" : "right",
@@ -285,7 +283,7 @@ const scene: CanvasScene<State> = {
       const bar = measured
       if (bar > 0) {
         const y = barY(a.score * bar)
-        ctx.fillStyle = alpha(anomaly ? p.accent : p.glow, 0.9 * bar)
+        ctx.fillStyle = alpha(anomaly ? p.bright : p.glow, 0.9 * bar)
         ctx.fillRect(Math.round(bx - 4), y, 8, chart.y + chart.h - y)
       }
     })

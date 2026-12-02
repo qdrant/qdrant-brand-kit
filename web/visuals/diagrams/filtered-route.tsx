@@ -1,6 +1,13 @@
 "use client"
 
-import { clamp, ease, neighborGraph, rng, spread, type Point } from "@qdrant/diagrams/rand"
+import {
+  clamp,
+  ease,
+  neighborGraph,
+  rng,
+  spread,
+  type Point,
+} from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -15,9 +22,9 @@ import {
   ids,
   labelRow,
   prefersStill,
-  readout,
   textWidth,
 } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 
 // One-stage filtering (home, "Efficient, One-Stage Filtering", design lead, 2026-11-26), from the Space page's graph
 // route: a greedy search on a proximity graph that checks the filter as it goes, the way Qdrant's filterable HNSW

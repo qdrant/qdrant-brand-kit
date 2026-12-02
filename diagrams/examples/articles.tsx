@@ -17,7 +17,7 @@ import {
   connector,
   container,
   cycle,
-  diagramStyles,
+  defaultStyle,
   field,
   icon,
   graph,
@@ -104,7 +104,7 @@ const measureChip = (
   style: DiagramStyle,
   value: string
 ) => measure(ctx, p, style, value) + 16
-const sig = diagramStyles[0]!
+const sig = defaultStyle
 
 // ---- 1. Serverless search, a sequence ----------------------------------------------------------------------------
 // From documentation/headless/serverless/search-flow: one request to the serverless search function, six calls.
