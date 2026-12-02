@@ -17,6 +17,7 @@
     "paths": {
       "@qdrant/design-system/*": ["../design-system/*"],
       "@qdrant/diagrams/*": ["../diagrams/*"],
+      "@qdrant/product/*": ["../product/*"],
       "@qdrant/web/*": ["./*"]
     }
   },

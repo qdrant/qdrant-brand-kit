@@ -28,6 +28,10 @@
   --web-surface-popover: var(--qd-color-neutral-925);
   --web-surface-highlight: var(--qd-color-neutral-900);
   --web-surface-raised-card: var(--qd-color-neutral-900);
+  /* The secondary button a step lighter than the highlight, neutral-800, keeping its raised edges, so it stands apart
+     from the page (the marketing designer's proof of concept, liked by the design lead, 2026-12-01): its fill against
+     the page goes from 1.14:1 to 1.59:1, its label stays 11.2:1. Light keeps its white raised button. */
+  --qd-ui-button-secondary-fill: var(--qd-color-neutral-800);
 }
 [data-web],
 [data-web] [data-theme],
@@ -249,6 +253,20 @@
 .web-grid > * {
   background: var(--background);
 }
+/* Phones (marketing designer, 2026-12-01): no vertical line on the screen's edges. Under 768px the rails sit on the
+   edges (they move 16px in from md), so there they're hidden with their junctions, and a hairline grid drops its
+   sides; the seams and the grids' inner lines stay. Every page built from Section gets it. */
+@media (width < 48rem) {
+  .web-rails {
+    border-inline-color: transparent;
+  }
+  .web-rails > .web-node {
+    display: none;
+  }
+  .web-grid {
+    border-inline-width: 0;
+  }
+}
 /* A section that ends in a row or grid of cells sets it on the section's bottom line, with no padding under it, so no
    empty band is left below the cells (design lead, 2026-11-26). The next section's seam is the cells' bottom line, so
    the cells drop their own. Cells inside a wrapper count too, when they're its only child (the hero's proof row). */
@@ -446,15 +464,18 @@
 [data-web] [data-theme="dark"],
 [data-theme="dark"] [data-web] {
   --web-selected: var(--qd-color-neutral-800);
+  --web-selected-muted: var(--qd-color-neutral-400);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
 [data-theme="light"] [data-web] {
   --web-selected: var(--qd-color-neutral-100);
+  --web-selected-muted: var(--qd-color-neutral-700);
 }
 .web-selected {
   background: var(--web-selected);
   color: var(--foreground);
+  --muted-foreground: var(--web-selected-muted);
 }
 
 /* The three dots in a code panel's or terminal's top bar (design lead, 2026-11-22): lighter than the bar, neutral-800 on
@@ -979,4 +1000,12 @@
   --web-scene-haze: var(--qd-color-amaranth-100);
   --web-scene-violet: var(--qd-color-amaranth-200);
   --web-scene-plum: var(--qd-color-amaranth-100);
+}
+
+/* The navbar sticks to the top below lg (sections/navbar.tsx, marketing designer, 2026-12-01), 64px tall, so what else
+   sticks (an anchor bar, sections/anchor-nav.tsx) sits under it. From lg the navbar scrolls away: no offset. */
+@media (width < 64rem) {
+  [data-web] {
+    --web-nav-offset: 4rem;
+  }
 }

@@ -353,6 +353,7 @@ function mountOnce(hero, options) {
       const readout = document.createElement("div");
       readout.className = "df-readout";
       let readoutHtml = "";
+      let readoutW = 0, readoutLen = -1; // its width, read again only when its text's length changes
       readout.setAttribute("aria-hidden", "true");
       SpaceKit.append(readout);
       let builtFor = "", reveal = 0;
@@ -378,8 +379,13 @@ function mountOnce(hero, options) {
             if (Math.hypot(base[i] + par.x * 8 - pointer.x, base[i + 1] + par.y * 8 - pointer.y) < R * 0.75) count++;
           }
           const html = `<b>${count}</b><span>VECTORS</span><span>MASS ${uniforms.u_lens.value.toFixed(2)}</span>`;
-          if (html !== readoutHtml) readout.innerHTML = readoutHtml = html; // only when it changes (performance, 2026-11-27)
-          readout.style.transform = `translate(${pointer.x + R * 0.78}px, ${pointer.y + R * 0.62}px)`;
+          if (html !== readoutHtml) {
+            readout.innerHTML = readoutHtml = html; // only when it changes (performance, 2026-11-27)
+            if (html.length !== readoutLen) { readoutLen = html.length; readoutW = readout.offsetWidth; }
+          }
+          // Right of the lens, or left of it where it wouldn't fit before the edge (2026-11-30, the 50/50 hero's half).
+          const rx = pointer.x + R * 0.78 + readoutW + 12 <= W ? pointer.x + R * 0.78 : pointer.x - R * 0.78 - readoutW;
+          readout.style.transform = `translate(${rx}px, ${pointer.y + R * 0.62}px)`;
           readout.style.opacity = reveal.toFixed(2);
           renderer.autoClear = false;
           renderer.render(dscene, dcam);

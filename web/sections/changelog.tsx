@@ -2,12 +2,12 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Release } from "../content/listings"
 import { ArrowLink } from "../lib/arrow-link"
+import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
-import { Inline } from "./blog-grid"
 import { Node } from "../lib/node"
 
 export type ChangelogProps = SectionProps & {
@@ -65,7 +65,7 @@ export function Changelog({ layout = "timeline", header, items, theme, surface, 
           {items.map((r) => (
             <li key={r.version} className="web-rule grid gap-2 py-5 md:grid-cols-[7rem_8rem_minmax(0,1fr)_auto] md:items-baseline md:gap-6">
               <Version value={r.version} />
-              <time dateTime={r.date} className="font-mono text-sm text-muted-foreground">
+              <time dateTime={r.date} className="text-sm text-muted-foreground">
                 {formatDate(r.date)}
               </time>
               <p className={cn(type.small, "min-w-0 text-foreground")}>

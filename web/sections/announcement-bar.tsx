@@ -18,7 +18,7 @@ export function AnnouncementBar({ tag, text, link, theme, surface = "raised", pa
   const content = (
     <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm">
       {tag && (
-        <Badge variant="outline" className="font-mono">
+        <Badge variant="outline">
           {tag}
         </Badge>
       )}

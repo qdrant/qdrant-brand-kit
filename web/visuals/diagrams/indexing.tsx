@@ -33,20 +33,20 @@ import { plate, readout } from "./plated"
 // HNSW index in the background for that segment only, while it stays readable; the indexed segment already there
 // is left as it is. No whole-index rebuild.
 
-const CYCLE = 12
-const POINTS = 8
+export const CYCLE = 12
+export const POINTS = 8
 const OLD = 12
-const UPSERT = (i: number) => 0.6 + i * 0.5
-const QUERY = 2.4
-const OPTIMIZE = 4.8
-const BUILT = 8
+export const UPSERT = (i: number) => 0.6 + i * 0.5
+export const QUERY = 2.4
+export const OPTIMIZE = 4.8
+export const BUILT = 8
 
 type Graph = {
   nodes: Point[]
   edges: [number, number][]
   adjacency: number[][]
 }
-type Run = {
+export type Run = {
   fresh: string[]
   old: string[]
   seg1: Graph
@@ -87,7 +87,7 @@ function path(adjacency: number[][], a: number, b: number) {
   return out
 }
 
-function make(cycle: number): Run {
+export function make(cycle: number): Run {
   const rand = rng(530 + cycle)
   const names = ids(POINTS + OLD, rand)
   const seg1 = graph(OLD, rand)

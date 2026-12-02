@@ -12,6 +12,7 @@
   "dependencies": {
     "@qdrant/design-system": "workspace:*",
     "@qdrant/diagrams": "workspace:*",
+    "@qdrant/product": "workspace:*",
     "@qdrant/web": "workspace:*",
     "date-fns": "^4.4.0",
     "dialkit": "^2.2.0",

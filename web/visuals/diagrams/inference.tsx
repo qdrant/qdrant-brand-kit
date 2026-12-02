@@ -25,12 +25,12 @@ import { plate, readout } from "./plated"
 // cycle: text with mixedbread-ai/mxbai-embed-large-v1, then an image with clip-vit-b-32-vision. The vector's
 // values and the results are illustrative.
 
-const CYCLE = 11
-const TOP = 3
-const QUERY = '"wireless headphones"'
-const MODELS = ["MXBAI-EMBED-LARGE-V1", "CLIP-VIT-B-32-VISION"] as const
+export const CYCLE = 11
+export const TOP = 3
+export const QUERY = '"wireless headphones"'
+export const MODELS = ["MXBAI-EMBED-LARGE-V1", "CLIP-VIT-B-32-VISION"] as const
 
-type Run = {
+export type Run = {
   image: boolean
   vector: number[]
   pixels: number[]
@@ -47,7 +47,7 @@ type State = {
   still: boolean
 }
 
-function make(cycle: number): Run {
+export function make(cycle: number): Run {
   const rand = rng(610 + cycle)
   const vector = Array.from({ length: 16 }, () => rand() * 2 - 1)
   const pixels = Array.from({ length: 24 }, () => 0.15 + rand() * 0.7)

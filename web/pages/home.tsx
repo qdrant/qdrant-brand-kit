@@ -48,8 +48,8 @@ import {
   SemanticSearchDiagram,
   SsoLogos,
   StorageDiagram,
+  WebUi,
 } from "../visuals/home"
-import { WebUi } from "../visuals/web-ui"
 
 // The home page of qdrant.tech (read 2026-11-26), built from the section library (design lead, 2026-11-26): its copy
 // from content/home.ts and the home content the library already had, word for word, and its graphics redrawn as
@@ -171,7 +171,7 @@ export function HomePage() {
         }))}
       />
       <FeatureTabs
-        layout="window"
+        layout="top"
         header={{
           title: homeBuilders.title,
           description: homeBuilders.description,

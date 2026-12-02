@@ -16,11 +16,11 @@ import { TAU, gauss, labelRow, prefersStill } from "@qdrant/diagrams/lib"
 // bit per value, packed into four bytes). Each step reads out its size, its ratio and, for int8, the mean
 // error after decoding. One value is followed through all three. A new vector every cycle.
 
-const D = 32
-const CYCLE = 10
-const PITCH = 4
+export const D = 32
+export const CYCLE = 10
+export const PITCH = 4
 
-type Vector = {
+export type Vector = {
   v: number[]
   q: number[]
   bits: number[]
@@ -37,7 +37,7 @@ type State = {
   still: boolean
 }
 
-function make(cycle: number): Vector {
+export function make(cycle: number): Vector {
   const rand = rng(610 + cycle)
   const v = Array.from({ length: D }, () =>
     clamp(gauss(rand) * 0.36, -0.98, 0.98)

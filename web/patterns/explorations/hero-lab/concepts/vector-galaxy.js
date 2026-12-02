@@ -140,7 +140,10 @@ function mountOnce(hero, options) {
         vec4 o = finish(col, p, .4);
         float body = smoothstep(1.02, .98, r);               // the planet's body hides what is behind it
       #ifdef HS_LIGHT
-        o.rgb = mix(o.rgb, u_bg * .965, body);                // a disc a shade under the background, in light
+        // A body with volume in light (2026-11-30): a shade under the paper on its lit side, a soft wash of the data's
+        // ink toward its night side, so the night side never reads as an empty hole.
+        vec3 shade = hsSurface(u_bg, D_DEEP * (.12 + .62 * (1. - side)) * D_GAIN, 0.);
+        o.rgb = mix(o.rgb, min(u_bg * .965, shade), body);
       #else
         o.rgb *= mix(1., .55, body);
       #endif
@@ -186,6 +189,16 @@ function mountOnce(hero, options) {
           vec3 col = mix(D_DEEP * .8, mix(D_MAIN, D_HOT, smoothstep(.5, 1., lit)), smoothstep(.04, .45, lit));
           vCol = (col + D_HOT * (rim * .3 + wave * .9 + aHi * .7 + hover * .3)) * D_GAIN;
           vA = front * (.12 + .88 * lit) + wave * .4 + aHi * .4;
+        #ifdef HS_LIGHT
+          // In ink, the night side's dim points would vanish into the paper: keep them as a finer, lighter stipple, so
+          // the whole sphere reads (2026-11-30). Dark is unchanged.
+          float night = 1. - smoothstep(.04, .45, lit);
+          vCol = mix(vCol, D_MAIN * D_GAIN, night * .55);
+          vA = max(vA, front * .5);
+          float floorSize = .3 * u_max * mix(.5, 1., front);
+          gl_PointSize = max(max(size, floorSize), 1.2) * u_dpr;
+          vSize = max(size, floorSize);
+        #endif
         }`,
       fragmentShader: /* glsl */ `
         precision highp float;

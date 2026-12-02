@@ -24,14 +24,14 @@ import { chipGround } from "./plated"
 // carry each result from its source ranks to its fused rank; points that don't make the top 6 dim. New lists every
 // cycle.
 
-const TOP = 6
-const RRF_K = 2
-const CYCLE = 11
-const ROW = 34
+export const TOP = 6
+export const RRF_K = 2
+export const CYCLE = 11
+export const ROW = 34
 
 type Entry = { id: string; score: number }
 type Fused = { id: string; score: number; sparse: number; dense: number }
-type Run = { sparse: Entry[]; dense: Entry[]; fused: Fused[] }
+export type Run = { sparse: Entry[]; dense: Entry[]; fused: Fused[] }
 type State = {
   w: number
   h: number
@@ -41,7 +41,8 @@ type State = {
   still: boolean
 }
 
-function make(cycle: number): Run {
+// Exported for the kit version (styled/hybrid.tsx), which draws the same lists.
+export function make(cycle: number): Run {
   const rand = rng(720 + cycle)
   const pool = ids(9, rand)
   const shuffle = (items: string[]) => {
@@ -83,7 +84,7 @@ function make(cycle: number): Run {
   return { sparse, dense, fused }
 }
 
-// A result chip: rank, id and score, with an optional mark before the id.
+// A result chip: rank, id and score (left out when empty), with an optional mark before the id.
 function slab(
   ctx: CanvasRenderingContext2D,
   p: Palette,
@@ -111,9 +112,11 @@ function slab(
   }
   ctx.fillStyle = p.star
   ctx.fillText(parts[1], left, ty)
-  ctx.textAlign = "right"
-  ctx.fillStyle = p.label
-  ctx.fillText(parts[2], Math.round(x) + width - 8, ty)
+  if (parts[2]) {
+    ctx.textAlign = "right"
+    ctx.fillStyle = p.label
+    ctx.fillText(parts[2], Math.round(x) + width - 8, ty)
+  }
   ctx.restore()
 }
 
@@ -159,15 +162,18 @@ const scene: CanvasScene<State> = {
     const fade = 1 - clamp((e - (CYCLE - 1.2)) / 1)
     const { sparse, dense, fused } = s.run
 
-    // Chip widths: narrower in a narrow frame.
-    const CW = w < 460 ? 108 : 136
-    const FW = w < 460 ? 132 : 156
-    const gap = clamp((w - 48 - 2 * CW - FW) / 2, 16, 140)
+    // Chip widths: narrower in a narrow frame. On a phone (under 400px) the source lists keep their ranks and ids
+    // and leave out their own scores, which the fusion doesn't use: RRF only counts ranks.
+    const phone = w < 400
+    const CW = phone ? 68 : w < 460 ? 116 : 136
+    const FW = phone ? 128 : w < 460 ? 132 : 156
+    const gap = clamp((w - 48 - 2 * CW - FW) / 2, phone ? 12 : 16, 140)
     const total = 2 * CW + FW + 2 * gap
     const x1 = Math.round((w - total) / 2)
     const xf = x1 + CW + gap
     const x2 = xf + FW + gap
-    const y0 = Math.round((h - (40 + TOP * ROW + 40)) / 2)
+    // Centered on what's drawn: the labels, the six rows and the sum under them.
+    const y0 = Math.round((h - (40 + (TOP - 1) * ROW + 42)) / 2)
     const rowY = (r: number) => y0 + 40 + r * ROW
 
     clear(ctx, p, w, h)
@@ -178,7 +184,7 @@ const scene: CanvasScene<State> = {
       p,
       [
         ["SPARSE", p.star],
-        ["BM25", p.label],
+        ...(phone ? [] : ([["BM25", p.label]] as [string, string][])),
       ],
       x1,
       y0 + 8,
@@ -200,7 +206,7 @@ const scene: CanvasScene<State> = {
       p,
       [
         ["DENSE", p.star],
-        ["COS", p.label],
+        ...(phone ? [] : ([["COS", p.label]] as [string, string][])),
       ],
       x2,
       y0 + 8,
@@ -248,7 +254,7 @@ const scene: CanvasScene<State> = {
         x1,
         rowY(r),
         CW,
-        [String(r + 1), entry.id, entry.score.toFixed(2)],
+        [String(r + 1), entry.id, phone ? "" : entry.score.toFixed(2)],
         on
       )
     })
@@ -263,7 +269,7 @@ const scene: CanvasScene<State> = {
         x2,
         rowY(r),
         CW,
-        [String(r + 1), entry.id, entry.score.toFixed(3)],
+        [String(r + 1), entry.id, phone ? "" : entry.score.toFixed(3)],
         on
       )
     })

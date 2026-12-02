@@ -290,6 +290,7 @@ export type ShareKey =
   | "status"
   | "imagery"
   | "card"
+  | "warm"
 
 export type Share = { key: ShareKey; value: number; note?: string }
 
@@ -302,6 +303,7 @@ export const shareLabels: Record<ShareKey, string> = {
   status: "Status and charts",
   imagery: "Space imagery",
   card: "White card",
+  warm: "Warm light",
 }
 
 export type BrandRatio = {
@@ -384,6 +386,98 @@ export const brandRatios: BrandRatio[] = [
       { key: "amaranth", value: 1 },
     ],
   },
+]
+
+// Space imagery, measured (marketing designer, 2026-12-01): six approved space images, each pixel sorted by its OKLCH
+// color (read in the browser at 400px on the long side): neutral under 0.03 chroma (the suits, the metal, the black of
+// space, the few white highlights), indigo for hues 230 to 320 (blue to violet, the navy night skies included),
+// amaranth for 320 to 45 (red to pink: the suits' lights, the network, the glows) and warm light for 45 to 110 (fire,
+// copper). Rounded to whole percents that add up to 100. They split in two: indigo nights and amaranth.
+export type MeasuredImage = {
+  file: string
+  name: string
+  width: number
+  height: number
+  shares: Share[]
+}
+
+export const spaceImagesPath = "/color/space-imagery"
+
+export const spaceImages: MeasuredImage[] = [
+  {
+    file: "astronaut-route.jpg",
+    name: "Astronaut on a route",
+    width: 1475,
+    height: 1469,
+    shares: [
+      { key: "indigo", value: 68, note: "the night sky" },
+      { key: "neutral", value: 25, note: "the suit" },
+      { key: "amaranth", value: 7, note: "the route and the suit's lights" },
+    ],
+  },
+  {
+    file: "astronaut-screens.jpg",
+    name: "Astronaut among screens",
+    width: 2000,
+    height: 1104,
+    shares: [
+      { key: "indigo", value: 92, note: "the screens and the haze" },
+      { key: "neutral", value: 7, note: "the suit" },
+      { key: "amaranth", value: 1, note: "the suit's lights" },
+    ],
+  },
+  {
+    file: "astronaut-running.jpg",
+    name: "Astronaut running",
+    width: 2000,
+    height: 1000,
+    shares: [
+      { key: "neutral", value: 54, note: "the suit and the rocks" },
+      { key: "indigo", value: 46, note: "the night sky" },
+    ],
+  },
+  {
+    file: "astronaut-network.jpg",
+    name: "Astronaut with a network",
+    width: 1750,
+    height: 1469,
+    shares: [
+      { key: "neutral", value: 62, note: "the suit and the sky" },
+      { key: "amaranth", value: 25, note: "the network and its glow" },
+      { key: "indigo", value: 13, note: "the sky's tint" },
+    ],
+  },
+  {
+    file: "chip.jpg",
+    name: "A chip in space",
+    width: 1498,
+    height: 1470,
+    shares: [
+      { key: "neutral", value: 69, note: "the metal and the sky" },
+      { key: "amaranth", value: 22, note: "the lights and streaks" },
+      { key: "indigo", value: 8, note: "the sky's tint" },
+      { key: "warm", value: 1, note: "the copper pins" },
+    ],
+  },
+  {
+    file: "rocket-engines.jpg",
+    name: "Rocket engines",
+    width: 2000,
+    height: 1383,
+    shares: [
+      { key: "amaranth", value: 82, note: "the sky and the exhaust" },
+      { key: "neutral", value: 14, note: "the hull" },
+      { key: "warm", value: 4, note: "the fire" },
+    ],
+  },
+]
+
+// The six together, each image counted equally.
+export const spaceImagesAverage: Share[] = [
+  { key: "neutral", value: 38, note: "suits, metal, the black of space" },
+  { key: "indigo", value: 38, note: "night skies" },
+  { key: "amaranth", value: 23, note: "lights, glows, the rocket's sky" },
+  { key: "warm", value: 1, note: "fire, copper" },
 ]
 
 // How often each colorway is used, over ten creatives in a feed: pattern presets and colorway indexes, in order.

@@ -74,6 +74,12 @@ export type Exploration = {
   bandBottom?: number
   // The section's bottom padding in px, for a band under a hero's or a header's content (the frame's pad).
   pad?: number
+  // A 50/50 version to switch to (2026-11-30): the hero's split layout, its text on the left and the pattern in the
+  // right half, without the pad's band.
+  split?: boolean
+  // A hero visual instead of a pattern (2026-12-01): one of web/patterns/explorations/hero-visuals.tsx in the hero's
+  // visual slot, in its split layout (pattern is then "", none).
+  visual?: string
 }
 
 export type ExplorationGroup = { title: string; hint: string; items: Exploration[] }
@@ -81,15 +87,17 @@ export type ExplorationGroup = { title: string; hint: string; items: Exploration
 const groups: { title: string; hint: string; items: Omit<Exploration, "code">[] }[] = [
   {
     title: "Hero space: the hero lab's three.js backgrounds",
-    hint: "The marketing designer's hero lab (2026-11-27), brought in as built: Vector galaxy, Galaxy zoom and Deep field, data, each with the 340px the lab leaves between the buttons and the stats, as a band under the content (Pages Explorations adds it too). Point at it, click it, hover the main button.",
+    hint: "The marketing designer's hero lab (2026-11-27), brought in as built: Vector galaxy, Galaxy zoom and Deep field, data, each with the 340px the lab leaves between the buttons and the stats, as a band under the content (Pages Explorations adds it too). Each also has a 50/50 version (2026-11-30): the text on the left and the space in the right half. Point at it, click it, hover the main button.",
     items: [
       {
         section: "hero",
         variant: "home",
         slot: "background",
-        pattern: "hero-space-vector-galaxy",
+        // The planet on the LED field, its space taken out to keep it simple (2026-11-30).
+        pattern: "hero-space-vector-galaxy-led",
         tone: "secondary",
         pad: 340,
+        split: true,
       },
       {
         section: "hero",
@@ -98,6 +106,7 @@ const groups: { title: string; hint: string; items: Omit<Exploration, "code">[] 
         pattern: "hero-space-galaxy-zoom",
         tone: "secondary",
         pad: 340,
+        split: true,
       },
       {
         section: "hero",
@@ -106,6 +115,7 @@ const groups: { title: string; hint: string; items: Omit<Exploration, "code">[] 
         pattern: "hero-space-deep-field",
         tone: "secondary",
         pad: 340,
+        split: true,
       },
     ],
   },
@@ -689,6 +699,23 @@ const groups: { title: string; hint: string; items: Omit<Exploration, "code">[] 
         tone: "secondary",
       },
       { section: "hero", variant: "product", slot: "background", pattern: "cosmos-hex-nebula", tone: "secondary" },
+    ],
+  },
+  {
+    title: "Hero visuals: technical illustrations",
+    hint: "The client asked for a hero without planets or space that shows Qdrant as a technical world, premium and bold (2026-12-01). Three illustrations in the hero's right half, the text on the left: the Index (HNSW layers and a search route), the Engine (a processor die), the Vectors (stored embeddings and the nearest three to a query) and the Projection (a lit field of nodes rising into the brandmark rebuilt as a wireframe, after a reference; an exploration that sets aside the logo and illustration color rules). three.js.",
+    items: [
+      { section: "hero", variant: "home", slot: "background", pattern: "", visual: "hero-index", tone: "secondary" },
+      { section: "hero", variant: "home", slot: "background", pattern: "", visual: "hero-engine", tone: "secondary" },
+      { section: "hero", variant: "home", slot: "background", pattern: "", visual: "hero-vectors", tone: "secondary" },
+      {
+        section: "hero",
+        variant: "home",
+        slot: "background",
+        pattern: "",
+        visual: "hero-projection",
+        tone: "secondary",
+      },
     ],
   },
 ]

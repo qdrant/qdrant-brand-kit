@@ -27,20 +27,20 @@ import { readout } from "./plated"
 // chart below against the threshold. Normal ones join the baseline; about one in six lands far away and is
 // flagged. The distances are computed for real.
 
-const CYCLE = 12
-const K = 3
-const THRESHOLD = 0.12
-const ARRIVALS = 6
-const EVERY = 1.45
-const FIRST = 0.5
-const AR = 2.2
-const CENTERS: Pt[] = [
+export const CYCLE = 12
+export const K = 3
+export const THRESHOLD = 0.12
+export const ARRIVALS = 6
+export const EVERY = 1.45
+export const FIRST = 0.5
+export const AR = 2.2
+export const CENTERS: Pt[] = [
   { x: 0.45, y: 0.4 },
   { x: 1.1, y: 0.66 },
   { x: 1.76, y: 0.36 },
 ]
 
-type Arrival = {
+export type Arrival = {
   at: Pt
   hits: { i: number; d: number }[]
   score: number
@@ -64,7 +64,7 @@ function measure(points: Pt[], at: Pt) {
 }
 
 // The arrivals of one cycle: normal ones from the clusters, under the threshold, and one far from everything.
-function arrive(baseline: Pt[], cycle: number): Arrival[] {
+export function arrive(baseline: Pt[], cycle: number): Arrival[] {
   const rand = rng(400 + cycle * 31)
   const odd = 2 + Math.floor(rand() * 3)
   const known = [...baseline]

@@ -39,7 +39,7 @@ function FitColumn({ column, kind }: { column: Column; kind: "use" | "avoid" }) 
           <li key={item.title} className="flex gap-4 border-t border-(--web-line) py-5 last:pb-0">
             <IconTile name={kind === "use" ? "Check" : "X"} tone={kind === "use" ? "teal" : "orange"} size="sm" />
             <div className="flex flex-col gap-1.5">
-              <h4 className={cn(heading.card, "text-base")}>{item.title}</h4>
+              <h4 className={heading.item}>{item.title}</h4>
               <p className={type.small}>{item.text}</p>
             </div>
           </li>
@@ -90,7 +90,7 @@ export function WithWithout({
             ] as const).map(([column, kind]) => (
               <div key={kind}>
                 <p className="border-b border-(--web-line) bg-(--web-tray) px-5 py-2.5 text-xs text-muted-foreground">
-                  <span className="text-(--web-indigo-text)">@@</span> {column.title}{" "}
+                  <span className="text-(--web-indigo-text)">@@</span> <span className="font-sans">{column.title}</span>{" "}
                   <span className="text-(--web-indigo-text)">@@</span>
                   {column.description && <span className="ml-3 font-sans">{column.description}</span>}
                 </p>

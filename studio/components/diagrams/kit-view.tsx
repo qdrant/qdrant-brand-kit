@@ -14,6 +14,7 @@ import {
 } from "@qdrant/diagrams/kit"
 
 import { BrandCollection } from "./brand-collection"
+import { HomePreview } from "./home-preview"
 import { InteractiveExample } from "./interactive-example"
 import { PartsCatalog } from "./parts-catalog"
 import { SpecimenPlate } from "./styles-view"
@@ -76,6 +77,10 @@ export function KitView({ styleId, tone }: { styleId?: string; tone?: Tone }) {
             </Link>
           ))}
         </nav>
+        {/* The home page with every graphic in the style and family picked here (home-preview.tsx, 2026-12-01). */}
+        <div>
+          <HomePreview style={style} tone={family} />
+        </div>
       </div>
 
       <section className="flex flex-col gap-4">

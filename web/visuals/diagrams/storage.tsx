@@ -24,11 +24,11 @@ import { plate, readout } from "./plated"
 // in Gridstore on disk. The two bars are to scale: binary quantization keeps 1 bit of each 32-bit float, 1/32 of
 // the size. A query searches in RAM, then rescoring reads a few original vectors from disk for the top results.
 
-const CYCLE = 11
+export const CYCLE = 11
 const READS = 4
 const TOP = 3
 
-type Run = { slivers: number[]; results: { id: string; score: number }[] }
+export type Run = { slivers: number[]; results: { id: string; score: number }[] }
 type State = {
   w: number
   h: number
@@ -38,7 +38,7 @@ type State = {
   still: boolean
 }
 
-function make(cycle: number): Run {
+export function make(cycle: number): Run {
   const rand = rng(260 + cycle)
   const slivers = Array.from(
     { length: READS },

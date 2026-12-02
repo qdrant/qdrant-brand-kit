@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { definePattern, type PatternDefinition, type PatternNote } from "../types"
 import "./hero-lab/hero-space.css"
+import { ledFieldCalm } from "./signature"
 
 // Hero space (marketing designer, 2026-11-27): three hero backgrounds from the marketing designer's hero lab, built
 // apart on three.js and brought in as they are. hero-lab/ is the lab's export with performance changes made here
@@ -15,7 +16,13 @@ import "./hero-lab/hero-space.css"
 //   zone over the section's heading, text and buttons, and the section's main button as the boost;
 // - it places the planet and the galaxy for the room the section has: in the band under the content when the
 //   section has one (the Component Explorations add 340px, like the lab's spacer), or fitted to the hero as it is
-//   (Pages Explorations), where the band doesn't exist.
+//   (Pages Explorations), where the band doesn't exist;
+// - in a 50/50 hero (the split layout, 2026-11-30), it takes the section's right half instead, down to the bottom of
+//   the columns, so the text on the left and the proof points under the columns stay on the plain page, and centers
+//   the planet, the galaxy or the nebula there;
+// - on the LED field (2026-11-30, EX-01): Vector galaxy's planet as it is, without its space (no stars, no Milky Way),
+//   over the Signature set's LED field, blended so the LEDs show wherever the planet isn't (lighten on dark, darken on
+//   light, where the kit draws ink).
 
 type Concept = "vector-galaxy" | "galaxy-zoom" | "deep-field-data"
 type Options = Record<string, unknown>
@@ -94,8 +101,36 @@ function measure(scope: HTMLElement, layer: HTMLElement) {
   return { W, H, quietZone, band: Math.max(0, H - bottom - 24), bandTop: bottom / H }
 }
 
+// The 50/50 hero (2026-11-30): when the heading sits in the section's left half (a split hero from lg; below, the
+// columns stack and the heading spans the page), the space's box, in px from the section's edges: the right half,
+// down to 24px under the columns. Null for any other layout.
+function splitBox(scope: HTMLElement) {
+  const heading = scope.querySelector("h1, h2")
+  const columns = heading?.closest(".grid")
+  if (!heading || !columns) return null
+  const s = scope.getBoundingClientRect()
+  const h = heading.getBoundingClientRect()
+  if (h.left + h.width / 2 > s.left + s.width * 0.45) return null
+  return { left: s.width / 2, bottom: Math.max(0, s.bottom - columns.getBoundingClientRect().bottom - 24) }
+}
+
+// The color under the section: its own background, or the first one behind it.
+function pageColor(el: HTMLElement) {
+  for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+    const c = getComputedStyle(node).backgroundColor
+    if (c && c !== "transparent" && !/rgba\(.*,\s*0\)$/.test(c)) return rgbOf(c)
+  }
+  return "#0b0f19"
+}
+
 // Each concept's position for the room it has. Fractions of the layer, as in the lab's README.
-function place(concept: Concept, m: ReturnType<typeof measure>): Options {
+function place(concept: Concept, m: ReturnType<typeof measure>, split: boolean): Options {
+  // In the 50/50 hero's right half, in its middle, a little larger than in a band.
+  if (split) {
+    if (concept === "vector-galaxy") return { planet: { x: 0.5, y: 0.54, size: 0.19 } }
+    if (concept === "galaxy-zoom") return { galaxy: { x: 0.5, y: 0.52, size: 0.46 } }
+    return { nebula: { y: 0.5, angle: -30 } }
+  }
   const roomy = m.band >= 240
   const mid = m.bandTop + (1 - m.bandTop) / 2
   if (concept === "vector-galaxy") {
@@ -110,7 +145,9 @@ function place(concept: Concept, m: ReturnType<typeof measure>): Options {
   return { nebula: { y: roomy ? mid : 0.62, angle: -30 } }
 }
 
-function HeroSpaceLayer({ concept }: { concept: Concept }) {
+// extra: options over the concept's own; blend: drawn over another layer (lighten on dark, darken on light), so
+// what's under it shows wherever the scene is only its background.
+function HeroSpaceLayer({ concept, extra, blend = false }: { concept: Concept; extra?: Options; blend?: boolean }) {
   const host = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {
@@ -120,6 +157,7 @@ function HeroSpaceLayer({ concept }: { concept: Concept }) {
     let handle: Handle | null = null
     let near = false
     let run = 0
+    let split = false
 
     const stop = () => {
       run += 1
@@ -133,8 +171,16 @@ function HeroSpaceLayer({ concept }: { concept: Concept }) {
       void Promise.all([LOAD[concept](), document.fonts?.ready]).then(([{ mount }]) => {
         if (mine !== run || !near) return
         const style = getComputedStyle(layer)
-        const background = rgbOf(style.getPropertyValue("--web-scene-bg").trim() || "#0b0f19")
+        // The 50/50 hero: the right half, its left and bottom edges fading into the page.
+        const box = splitBox(scope)
+        split = box !== null
+        // On the section's own color in the 50/50 hero, so its edges melt into the page (--web-scene-bg is the cards'
+        // color, a step lighter than the page in light).
+        const background = box ? pageColor(scope) : rgbOf(style.getPropertyValue("--web-scene-bg").trim() || "#0b0f19")
         layer.style.setProperty("--hs-bg", background)
+        layer.style.left = box ? `${box.left}px` : ""
+        layer.style.bottom = box ? `${box.bottom}px` : ""
+        layer.style.maskImage = box ? "linear-gradient(to right, transparent, #000 22%)" : ""
         const m = measure(scope, layer)
         // The website's Pattern color (web.css): Primary makes the data amaranth (the planet, the galaxy, the data
         // stars and their values) and the space neutral grays (2026-11-27); Real, the colors of a real photograph
@@ -147,10 +193,17 @@ function HeroSpaceLayer({ concept }: { concept: Concept }) {
           ...(concept === "vector-galaxy" ? { neutralSpace: true } : {}),
           background,
           monoFont: style.getPropertyValue("--qd-font-family-mono").trim() || "ui-monospace, monospace",
-          quietZone: m.quietZone,
+          // No text over the right half: nothing to quiet.
+          quietZone: split ? null : m.quietZone,
           boostOn: scope.querySelector("a") ?? null,
-          ...place(concept, m),
+          ...place(concept, m, split),
+          ...extra,
         })
+        layer.style.mixBlendMode = blend ? (layer.classList.contains("hs-light") ? "darken" : "lighten") : ""
+        // The bottom edge fades on the canvas itself: two fades composited in one mask leave a hairline seam at the
+        // layer's left edge in Chrome.
+        const canvas = layer.querySelector<HTMLElement>("canvas.hs-canvas")
+        if (canvas) canvas.style.maskImage = box ? "linear-gradient(to top, transparent, #000 14%)" : ""
       })
     }
 
@@ -165,6 +218,17 @@ function HeroSpaceLayer({ concept }: { concept: Concept }) {
       { rootMargin: "200px" }
     )
     io.observe(layer)
+    // Mount again when the hero switches between 50/50 and stacked (at lg), or its columns change height.
+    let last = ""
+    const ro = new ResizeObserver(() => {
+      const box = splitBox(scope)
+      const key = box ? `${Math.round(box.left)},${Math.round(box.bottom)}` : "none"
+      if (key === last) return
+      const first = last === ""
+      last = key
+      if (!first && near && (box !== null || split)) start()
+    })
+    ro.observe(scope)
     // The background color is read once per mount: mount again when the theme changes.
     const theme = new MutationObserver(() => {
       if (near) start()
@@ -183,11 +247,12 @@ function HeroSpaceLayer({ concept }: { concept: Concept }) {
 
     return () => {
       io.disconnect()
+      ro.disconnect()
       theme.disconnect()
       tone.disconnect()
       stop()
     }
-  }, [concept])
+  }, [concept, extra, blend])
 
   return (
     <div
@@ -254,6 +319,9 @@ const make = (concept: Concept, def: Omit<PatternDefinition, "Layer" | "status" 
     Layer: () => <HeroSpaceLayer concept={concept} />,
   })
 
+// The planet with no space around it: no stars or star powder, no Milky Way (which also skips its cost).
+const NO_SPACE: Options = { space: 0, milkyWay: 0 }
+
 export const heroSpacePatterns: PatternDefinition[] = [
   make("vector-galaxy", {
     id: "hero-space-vector-galaxy",
@@ -275,5 +343,23 @@ export const heroSpacePatterns: PatternDefinition[] = [
     description:
       "A nebula band with three layers of stars and grain; the cursor bends space like a gravitational lens and the stars near it show values.",
     notes: [ENGINE, COLORS, REAL_NOTE, TEXT, GLOW, CURSOR, UNDER],
+  }),
+  // Vector galaxy on the LED field (marketing designer, 2026-11-30): the planet as it is, its space replaced by the
+  // Signature set's LED field, calm (no light under the pointer), so the composition is clean and simple. EX-01 uses it.
+  definePattern({
+    id: "hero-space-vector-galaxy-led",
+    name: "Hero space: Vector galaxy on LED field",
+    kind: "background",
+    status: "exploring",
+    tones: ["real"],
+    description:
+      "Vector galaxy's ringed planet and its kNN cursor, as they are, over the LED field instead of a starry space: the panel's dots barely there, white stars drifting across it. Only the planet answers the cursor (2026-11-30).",
+    notes: [ENGINE, COLORS, REAL_NOTE, TEXT, GLOW, CURSOR, ...(ledFieldCalm.notes ?? [])],
+    Layer: () => (
+      <>
+        <ledFieldCalm.Layer />
+        <HeroSpaceLayer concept="vector-galaxy" extra={NO_SPACE} blend />
+      </>
+    ),
   }),
 ]

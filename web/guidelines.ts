@@ -95,10 +95,16 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/type.tsx",
       },
       {
-        title: "Mono is for eyebrows and numbers",
-        text: 'Mona Sans Mono sets kickers and labels (eyebrows), numbers, code and data, never a subheading or a phrase: a result card\'s line ("2-3x revenue") is in the sans, like any heading.',
-        decided: "Design lead, 2026-11-26",
-        source: "web/sections/stats.tsx",
+        title: "A list item's title is 16px",
+        text: "Under a card or column title, the title of a list item or a row (a with-and-without list, the blog's row cards) is 16px in the heading weight (heading.item), one step under the card title's 20px, so the list stays under its title. It's still a heading for screen readers.",
+        decided: "Design lead, 2026-11-30",
+        source: "web/lib/type.tsx",
+      },
+      {
+        title: "Mono is for code, uppercase eyebrows and numbers",
+        text: "Mona Sans Mono sets code (snippets, commands, file names), uppercase kickers and labels (eyebrows) and figures. It never sets words in sentence or title case: a price line (\"Free forever\"), a note, a role, a date, a badge, a tab or a footnote is in Mona Sans, like a subheading or a result card's line (\"2-3x revenue\").",
+        decided: "Design lead, 2026-11-26; words in sentence case moved to Mona Sans 2026-11-30",
+        source: "web/sections/stats.tsx, web/sections/pricing-tiers.tsx",
       },
       {
         title: "Kickers are 12px, and their node sits on the first line",
@@ -236,10 +242,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/navbar.tsx",
       },
       {
-        title: "The selected tab stands out",
-        text: "In a row of pill tabs or a toggle (a code panel's language, a chart's option, grid or list), the selected one has a clear fill: neutral-800 on dark and neutral-100 on light, with the text color (.web-selected). The others have no fill and muted text.",
-        decided: "Design lead, 2026-11-22",
-        source: "web/styles/web.css (.web-selected)",
+        title: "Every tab is the same pill",
+        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill (neutral-800 on dark, neutral-100 on light) and the text color, the others with no fill and muted text. Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline or a raised plate. A row on its own sits in a tray that hugs it; a row in a panel's header sits on the header bar.",
+        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30",
+        source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
       },
       {
         title: "In-page links scroll with an ease",
@@ -275,8 +281,8 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Rails, seams and nodes",
-        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 24px outside the container (the rails), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23).",
-        decided: "Design lead, 2026-11-21 and 2026-11-24",
+        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 24px outside the container (the rails), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23). On phones, under 768px, there's no vertical line on the screen's edges: the rails would sit on them, so they're hidden there with the stars where they meet the seams, and the seams stay (marketing designer, 2026-12-01). Every page built from Section gets it, so a new page needs nothing of its own.",
+        decided: "Design lead, 2026-11-21 and 2026-11-24; marketing designer, 2026-12-01 (phones)",
         source: "web/styles/web.css",
       },
       {
@@ -323,8 +329,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A grid's lines are one color, inside and out",
-        text: "In a hairline grid of cells, the outer and inner lines are the same hairline as the rails and seams, and the grid's sides sit on the rails. A cell's background never covers a line.",
-        decided: "Design lead, 2026-11-22",
+        text: "In a hairline grid of cells, the outer and inner lines are the same hairline as the rails and seams, and the grid's sides sit on the rails. A cell's background never covers a line. On phones, under 768px, the grid drops its two sides, which would sit on the screen's edges, and keeps its inner lines (marketing designer, 2026-12-01).",
+        decided: "Design lead, 2026-11-22; marketing designer, 2026-12-01 (phones)",
         source: "web/styles/web.css (.web-grid)",
       },
       {
@@ -341,10 +347,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Product screens are the whole app in a browser window",
-        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a bezel of the plate with the three window dots, scaled down to fit and fading into the page at the bottom. Layout, labels and figures follow the site's screenshot; the parts are the design system's, in data-context=\"product\". On phones the window keeps half its size and crops at the right, so the app stays readable. The window is the frame, so the section shows it bare (visualFrame \"none\"). The Resilience page's screens follow its own Figma.",
-        decided: "Design lead, 2026-11-27",
-        source:
-          "web/visuals/browser-window.tsx, web/visuals/console-*.tsx, web/visuals/web-ui.tsx",
+        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a bezel of the plate with the three window dots, scaled down to fit and fading into the page at the bottom. The screens come from the product UI library (@qdrant/product): one app per product, started on the screen the section talks about, with labels from the real product and illustrative values from the library's content files. The parts are the design system's, in data-context=\"product\". The app is interactive: its side menu, tabs, rows, selects, sliders and switches work with local state and example data, no backend; menu items and tabs without a rebuilt screen are there, as in the product, and stay still. The window is one labelled group for assistive tech; a placement that only shows the product passes still and it becomes one image, inert inside. The app never catches the page's scroll: it's cut at the window's bottom. On phones a product screen shows the desktop app, never the app's own phone layout: the window keeps half its size and runs off the screen's right edge, past the page's margin, so a phone sees its top-left corner (the side menu and the start of the screen), as Linear's site does. Every container draws the app at a desktop width (1100px or more) and lets its frame cut it. The window is the frame, so the section shows it bare (visualFrame \"none\"). A section of a screen (a dialog, a chart, a list) can sit on its own in a card instead (product-frame.tsx; the Window, Card, Inset and Callout containers are being explored in the studio's App, Containers). The Resilience page's screens follow its own Figma: set in from the frame's corner, still.",
+        decided: "Design lead, 2026-11-27; interactive, from the product library, and the desktop app on phones, 2026-11-30",
+        source: "product/ (@qdrant/product), web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
+      },
+      {
+        title: "A product screen keeps its size",
+        text: "A product screen on a page is an image that works: its size never changes when a visitor clicks inside it. Moving to another screen, tab or view happens inside the same frame, so the page never jumps. The placement sets the size once: a height that fits the screen it opens on, so no empty space sits under that screen. Another screen shows in the same frame: a longer one is cut at the bottom (and fades in a window), a shorter one leaves room below. Never size a container from what's inside it at the moment.",
+        decided: "Design lead, 2026-12-01 (replaces sizing a screen to its content, 2026-11-30)",
+        source: "web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
       },
       {
         title: "A card's subject can sit in the center",
@@ -353,10 +364,9 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/feature-grid.tsx (visualPlacement)",
       },
       {
-        title:
-          "A row's icon sits with its title, and the row reads from the top",
-        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line.",
-        decided: "Design lead, 2026-11-24",
+        title: "A row's icon sits with its title, and the row reads from the top",
+        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line. Each row has a hairline under it, except, on phones (under 768px), the list's last row: the next section's seam ends the list there, so the two lines never stack (marketing designer, 2026-12-01). It holds wherever the list is used.",
+        decided: "Design lead, 2026-11-24; marketing designer, 2026-12-01 (last row on phones)",
         source: "web/sections/feature-grid.tsx (index)",
       },
       {

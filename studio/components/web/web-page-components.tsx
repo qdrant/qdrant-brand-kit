@@ -1,0 +1,53 @@
+"use client"
+
+import * as React from "react"
+
+// The website's whole pages by their slug in the Pages tab (lib/web-pages.ts), for the frame's mobile view
+// (page-view.tsx, 2026-12-01). Each loads only when it's shown, so the frames for single sections stay as light as
+// they were.
+type Page = React.LazyExoticComponent<React.ComponentType>
+const lazy = <M,>(load: () => Promise<M>, pick: (m: M) => React.ComponentType): Page =>
+  React.lazy(() => load().then((m) => ({ default: pick(m) })))
+
+export const webPageComponents: Record<string, Page> = {
+  home: lazy(
+    () => import("@qdrant/web/pages/home"),
+    (m) => m.HomePage
+  ),
+  "vector-search-engine": lazy(
+    () => import("@qdrant/web/pages/engine"),
+    (m) => m.EnginePage
+  ),
+  "managed-cloud": lazy(
+    () => import("@qdrant/web/pages/cloud"),
+    (m) => m.CloudPage
+  ),
+  "hybrid-cloud": lazy(
+    () => import("@qdrant/web/pages/hybrid-cloud"),
+    (m) => m.HybridCloudPage
+  ),
+  "private-cloud": lazy(
+    () => import("@qdrant/web/pages/private-cloud"),
+    (m) => m.PrivateCloudPage
+  ),
+  edge: lazy(
+    () => import("@qdrant/web/pages/edge"),
+    (m) => m.EdgePage
+  ),
+  serverless: lazy(
+    () => import("@qdrant/web/pages/serverless"),
+    (m) => m.ServerlessPage
+  ),
+  resilience: lazy(
+    () => import("@qdrant/web/pages/resilience"),
+    (m) => m.ResiliencePage
+  ),
+  blog: lazy(
+    () => import("@qdrant/web/pages/blog"),
+    (m) => m.BlogPage
+  ),
+  "blog-post": lazy(
+    () => import("@qdrant/web/pages/blog-post"),
+    (m) => m.BlogPostPage
+  ),
+}

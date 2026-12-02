@@ -26,12 +26,12 @@ import { chipGround } from "./plated"
 // new rank; a result from below the candidates on show comes from the "+ more" row. Candidates that don't make
 // the top 5 dim.
 
-const LIMIT = 100
-const TOP = 5
+export const LIMIT = 100
+export const TOP = 5
 const DIM = 16
-const CYCLE = 11
+export const CYCLE = 11
 const METHODS = ["COLBERT", "FORMULA", "MMR"] as const
-const DETAIL: Record<(typeof METHODS)[number], string> = {
+export const DETAIL: Record<(typeof METHODS)[number], string> = {
   COLBERT: "MAXSIM",
   FORMULA: "$SCORE + BOOST",
   MMR: "DIVERSITY 0.5",
@@ -39,7 +39,7 @@ const DETAIL: Record<(typeof METHODS)[number], string> = {
 
 type Candidate = { id: string; score: number }
 type Result = { id: string; score: string; from: number }
-type Run = {
+export type Run = {
   method: (typeof METHODS)[number]
   candidates: Candidate[]
   top: Result[]
@@ -60,7 +60,7 @@ const unit = (v: number[]) => {
 const dot = (a: number[], b: number[]) =>
   a.reduce((sum, x, i) => sum + x * b[i]!, 0)
 
-function make(cycle: number): Run {
+export function make(cycle: number): Run {
   const rand = rng(410 + cycle)
   const method = METHODS[cycle % METHODS.length]!
   // Candidates in a few clusters around the query, so the near ones are near each other too.

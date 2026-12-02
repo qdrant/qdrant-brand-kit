@@ -35,16 +35,16 @@ import { readout } from "./plated"
 // query until none is nearer. No pre-filtering pass and no post-filtering: the result already matches. The route is
 // computed, not drawn by hand.
 
-const N = 84
-const MATCH = 0.45
-const CHECK = 0.34
-const MOVE = 0.38
-const HOLD = 3.4
-const FADE = 0.8
-const FILTER = ["FILTER", "CATEGORY = ELECTRONICS"] as const
+export const N = 84
+export const MATCH = 0.45
+export const CHECK = 0.34
+export const MOVE = 0.38
+export const HOLD = 3.4
+export const FADE = 0.8
+export const FILTER = ["FILTER", "CATEGORY = ELECTRONICS"] as const
 
 type Step = { from: number; to: number; candidates: number[]; start: number }
-type Search = {
+export type Search = {
   query: Point
   steps: Step[]
   target: number
@@ -70,7 +70,7 @@ type State = {
   still: boolean
 }
 
-function plan(
+export function plan(
   s: Pick<State, "nodes" | "match" | "adjacency" | "entry">,
   aspect: number,
   cycle: number
