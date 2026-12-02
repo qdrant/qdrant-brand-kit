@@ -36,6 +36,7 @@ export const steps = defineSection<StepsProps>({
     rules: [
       "Each step has a mono label (Step 01); a title only when the steps need one.",
       "The line and nodes are the page's lines (web.css), not decoration of their own.",
+      "In a row, the steps' texts sit at least 40px apart, while their lines keep the 16px card gap (design lead, 2026-12-01).",
     ],
     anatomy: [
       { part: "Heading", note: "Above the row, or beside the list (sticky from lg)." },

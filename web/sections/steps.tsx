@@ -104,8 +104,10 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
       <ol className={cn("grid gap-10 md:gap-(--web-card-gap)", steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3")}>
+        {/* The lines keep the 16px card gap; each step's text keeps 24px clear on its right, so the texts sit 40px
+            apart (design lead, 2026-12-01). The padding sits under the line, which runs the step's full width. */}
         {steps.map((s, i) => (
-          <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-8">
+          <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-8 md:pr-6">
             <Node solid className="absolute -top-[4.5px] left-0" />
             <span className="font-mono text-xs text-muted-foreground uppercase">{label(s, i)}</span>
             {s.title && <h3 className={heading.card}>{s.title}</h3>}
