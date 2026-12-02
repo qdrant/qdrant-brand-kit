@@ -16,8 +16,8 @@ export type LogoCloudProps = SectionProps & {
   // marquee, one row that drifts slowly sideways, faded at both ends, still on hover and for reduced motion.
   layout?: "row" | "grid" | "wall" | "marquee"
   label?: string
-  // One line that says what the logos prove, on the left above them, with the action on the right (design lead,
-  // 2026-12-01).
+  // A short heading on what the logos prove, on the left above them in the h5 style, with the action on the right
+  // (design lead, 2026-12-01).
   intro?: string
   // Each logo: its company name and its id in the customer logo library (content/customer-logos.ts), or a file
   // in web/assets/logos. With neither, the name stands in, set as text. href: the customer's case study; in the
@@ -114,7 +114,7 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, theme, 
           {(label || intro) && (
             <div className="flex flex-col gap-2">
               {label && <p className={cn(type.small, "font-mono uppercase")}>{label}</p>}
-              {intro && <p className={cn(type.lead, "text-foreground")}>{intro}</p>}
+              {intro && <h2 className={type.h5}>{intro}</h2>}
             </div>
           )}
           {action && (

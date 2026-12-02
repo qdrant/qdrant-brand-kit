@@ -24,7 +24,7 @@ export const logoCloud = defineSection<LogoCloudProps>({
     {
       id: "wall",
       name: "Wall",
-      description: "A line on what the logos prove with See more customers on the right, then eighteen logos, six across in a hairline grid, each in its colors on hover.",
+      description: "A short heading on what the logos prove with See more customers on the right, then eighteen logos, six across in a hairline grid, each in its colors on hover.",
       props: { layout: "wall", intro: customers.intro, logos: wall, action: customers.action },
       proposal:
         "A denser wall for a customers page or a long home page: one neutral row after another reads calm, and hovering a logo brings back its colors, so the wall rewards a closer look. From the logo walls on GitHub's and Hashnode's developer pages, in our hairline grid.",
@@ -47,7 +47,7 @@ export const logoCloud = defineSection<LogoCloudProps>({
     ],
     anatomy: [
       { part: "Label", note: "Optional, mono capitals, quiet." },
-      { part: "Intro", note: "Optional: one line on what the logos prove, in the lead size and the text color, on the left. No customer count or superlative without an approved source." },
+      { part: "Intro", note: "Optional: a short heading on what the logos prove, on the left, an H2 in the h5 style (design lead, 2026-12-01). No customer count or superlative without an approved source." },
       { part: "Action", note: "Optional link to all customers, on the right." },
       { part: "Logos", note: "A row, or cells in a hairline grid." },
     ],
