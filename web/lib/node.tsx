@@ -15,6 +15,7 @@ export function Node({
   active,
   blink,
   filled,
+  clear,
   className,
 }: {
   solid?: boolean
@@ -22,6 +23,10 @@ export function Node({
   blink?: boolean
   // A fill in the node color with no outline, like a kicker's node (design lead, 2026-11-24).
   filled?: boolean
+  // On a line in the content (a timeline, a list of steps or tabs): the line stops --web-node-gap (8px) short of the
+  // node on each side, the same everywhere (design lead, 2026-12-01). Drawn as an outline in the section's
+  // background, so it needs no change to the line and works on horizontal and vertical lines alike.
+  clear?: boolean
   className?: string
 }) {
   const id = React.useId()
@@ -36,10 +41,35 @@ export function Node({
       aria-hidden
       viewBox="0 0 7 8"
       style={blink ? ({ "--web-node-delay": `${delay}s` } as React.CSSProperties) : undefined}
-      className={cn("web-hex block h-2 w-[7px] shrink-0 overflow-visible", solid && "web-hex-solid", active && "web-hex-active", blink && "web-hex-blink", filled && "web-hex-filled", className)}
+      className={cn("web-hex block h-2 w-[7px] shrink-0 overflow-visible", solid && "web-hex-solid", active && "web-hex-active", blink && "web-hex-blink", filled && "web-hex-filled", clear && "web-hex-clear", className)}
     >
       <polygon points={filled ? "3.5,0 7,2 7,6 3.5,8 0,6 0,2" : "3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25"} />
     </svg>
+  )
+}
+
+// A node as a stop on a line that connects cards or parts (design lead, 2026-12-01): the line runs to each side and
+// stops --web-node-gap (8px, styles/web.css) short of the node, the same on both sides, so the node never touches
+// it. Every connector with a node uses this; the page's own lines (rails, seams, timelines) keep their nodes on them.
+export function LinkNode({
+  vertical,
+  active = true,
+  className,
+}: {
+  vertical?: boolean
+  active?: boolean
+  className?: string
+}) {
+  const line = cn("flex-1 bg-(--web-line-strong)", vertical ? "w-px" : "h-px")
+  return (
+    <span
+      aria-hidden
+      className={cn("flex items-center gap-(--web-node-gap)", vertical ? "flex-col" : "flex-row", className)}
+    >
+      <span className={line} />
+      <Node solid active={active} />
+      <span className={line} />
+    </span>
   )
 }
 

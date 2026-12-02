@@ -5,7 +5,7 @@ import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { LinkButton } from "../lib/link-button"
-import { Node } from "../lib/node"
+import { LinkNode, Node } from "../lib/node"
 import { Plate } from "../lib/plate"
 
 export type StepsProps = SectionProps & {
@@ -36,7 +36,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         <ol className="flex flex-col border-l border-(--web-line)">
           {steps.map((s, i) => (
             <li key={i} className="relative flex flex-col gap-2 pb-10 pl-8 last:pb-0">
-              <Node solid className="absolute top-1.5 -left-1" />
+              <Node solid clear className="absolute top-1.5 -left-1" />
               <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
               {s.title && <h3 className={heading.card}>{s.title}</h3>}
               <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
@@ -78,15 +78,9 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         <ol className={cn("grid gap-10 md:gap-12", cols)}>
           {steps.map((s, i) => (
             <li key={i} className="relative flex">
-              {/* Every node between the plates filled, like the first one, with 4px clear of the line on each side
-                  (design lead, 2026-12-01). */}
-              {i < steps.length - 1 && (
-                <span aria-hidden className="absolute top-1/2 -right-12 hidden w-12 items-center gap-1 md:flex">
-                  <span className="h-px flex-1 bg-(--web-line-strong)" />
-                  <Node solid active className="mx-auto" />
-                  <span className="h-px flex-1 bg-(--web-line-strong)" />
-                </span>
-              )}
+              {/* Every node between the plates filled, like the first one, clear of its line (LinkNode, design lead,
+                  2026-12-01). */}
+              {i < steps.length - 1 && <LinkNode className="absolute top-1/2 -right-12 hidden w-12 md:flex" />}
               <Plate as="div" className="flex flex-1 flex-col gap-3 rounded-xl p-6">
                 {/* The label alone: no 1/3 count beside it (design lead, 2026-12-01). */}
                 <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
@@ -103,12 +97,12 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
-      <ol className={cn("grid gap-10 md:gap-(--web-card-gap)", steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3")}>
-        {/* The lines keep the 16px card gap; each step's text keeps 24px clear on its right, so the texts sit 40px
-            apart (design lead, 2026-12-01). The padding sits under the line, which runs the step's full width. */}
+      <ol className={cn("grid gap-10 md:gap-0", steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3")}>
+        {/* One line across the steps, each node 8px clear of it on both sides (Node clear); each step's text keeps
+            40px clear on its right, so the texts sit 40px apart (design lead, 2026-12-01). */}
         {steps.map((s, i) => (
-          <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-8 md:pr-6">
-            <Node solid className="absolute -top-[4.5px] left-0" />
+          <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-8 md:pr-10">
+            <Node solid clear className="absolute -top-[4.5px] left-0" />
             <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
             {s.title && <h3 className={heading.card}>{s.title}</h3>}
             <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>

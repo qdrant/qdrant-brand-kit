@@ -180,6 +180,15 @@
 .web-cells {
   border-block: 1px solid var(--web-line);
 }
+/* The space between a line and a node on it, on each side, wherever a node sits on a line in the content: steps,
+   timelines, a vertical list of tabs, a connector between cards (design lead, 2026-12-01; 4px first). A clear node
+   (Node clear) covers the line around it with an outline in the section's background. */
+[data-web] {
+  --web-node-gap: 8px;
+}
+.web-hex-clear {
+  outline: var(--web-node-gap) solid var(--background);
+}
 /* The gap between the content container and the rails (design lead, 2026-12-01; 24px before): 32px from md. On
    phones the rails are hidden and the section's 24px padding is the edge, so lines reach out 24px there. */
 [data-web] {

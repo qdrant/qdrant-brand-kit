@@ -282,10 +282,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/node.tsx",
       },
       {
-        title: "A node on a line between cards stands clear of it",
-        text: "When a line connects cards or parts with a node on it (the steps' pipeline), the node never touches the line: the line stops 4px short of it on each side, the same gap on both, so the node reads as a stop on the path. The page's own lines (rails, seams, a timeline's line) keep their nodes on them.",
-        decided: "Design lead, 2026-12-01",
-        source: "web/sections/steps.tsx (pipeline)",
+        title: "A node on a line stands 8px clear of it",
+        text: "Wherever a node sits on a line in the content, the line never touches it: it stops 8px short of the node on each side, the same gap on both sides and on every page, horizontal or vertical. That's the steps (a row, a list, a pipeline between cards), the changelog's timeline, a vertical list of tabs, and any connector to come. Use Node clear on a line, or LinkNode for a stop on a line between cards; never set the gap by hand. The page's structure (the rails and seams, with their four-point stars) is apart from this.",
+        decided: "Design lead, 2026-12-01 (4px first, then 8px, then for every node on a line)",
+        source: "web/lib/node.tsx (Node clear, LinkNode), web/styles/web.css (--web-node-gap)",
       },
       {
         title: "Logo grids answer the pointer",
