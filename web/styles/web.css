@@ -444,6 +444,8 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-300);
+  /* A feature's large number, read like an icon: a light indigo (design lead, 2026-12-01). */
+  --web-number: var(--qd-color-indigo-300);
   --web-node: color-mix(in oklab, var(--web-indigo) 60%, var(--web-line-strong));
 }
 [data-web][data-theme="light"],
@@ -453,6 +455,8 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-600);
+  /* The lightest indigo that keeps 3:1 on the light page at this size. */
+  --web-number: var(--qd-color-indigo-500);
   --web-node: color-mix(in oklab, var(--web-indigo) 55%, var(--web-line-strong));
 }
 /* The selected pill in a row of tabs or a toggle (a code panel's language, a chart's option, grid or list), design lead,
