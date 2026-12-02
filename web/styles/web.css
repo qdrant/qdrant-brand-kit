@@ -73,6 +73,9 @@
   --web-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
   --web-plate-shadow: 0 0 0 0 transparent;
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
+  /* A tray's outer line, quieter than the page's lines so the frame recedes behind what it holds (design lead,
+     2026-12-01; it was --web-line, 8% on dark and 9% on light). */
+  --web-tray-edge: color-mix(in oklab, var(--foreground) 5%, transparent);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -86,6 +89,7 @@
   --web-highlight: rgb(255 255 255 / 0.9);
   --web-plate-shadow: 0 1px 2px rgb(7 11 17 / 0.04), 0 4px 12px -4px rgb(7 11 17 / 0.05);
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
+  --web-tray-edge: color-mix(in oklab, var(--foreground) 6%, transparent);
 }
 
 /* The gap between cards side by side or stacked (bento tiles, card grids, result cards): one step under the layout's
@@ -200,7 +204,7 @@
 }
 .web-tray {
   padding: 6px;
-  border: 1px solid var(--web-line);
+  border: 1px solid var(--web-tray-edge);
   background: var(--web-tray);
 }
 /* A simple card (Plate simple: an icon, a title and a line of text) has no inner top light (design lead, 2026-11-24). */
