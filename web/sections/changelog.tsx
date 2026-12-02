@@ -114,7 +114,7 @@ function Feed({ entries, products, emptyText }: { entries: ChangelogEntry[]; pro
               return (
                 <li key={e.id} id={e.id} className="relative grid gap-3 pb-12 pl-8 last:pb-0 md:grid-cols-[8rem_minmax(0,1fr)] md:gap-0 md:pl-0">
                   <Node solid clear active={m === 0 && i === 0} className="absolute top-1.5 left-0 md:left-32" />
-                  <time dateTime={e.date} className="font-mono text-sm text-muted-foreground md:pt-0.5 md:pr-8">
+                  <time dateTime={e.date} className="text-sm text-muted-foreground md:pt-0.5 md:pr-8">
                     {dayOf(e.date)}
                   </time>
                   <div className="flex min-w-0 flex-col gap-4 md:pl-10">

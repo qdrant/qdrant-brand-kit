@@ -1,7 +1,7 @@
 import * as React from "react"
 
 // Text with `code`, **bold** and [links](href) marked, as the content files keep it: code in mono on the muted fill,
-// bold in the text color, a link as a text link (web-link). For any content text that may hold them (a post's excerpt
+// bold in the text color, a link as an underlined text link (web-link), as links in running text are. For any content text that may hold them (a post's excerpt
 // and prose, a feature row's text, a changelog entry's highlights).
 export function Inline({ text }: { text: string }) {
   const parts = text
@@ -30,7 +30,7 @@ export function Inline({ text }: { text: string }) {
         const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
         if (link) {
           return (
-            <a key={i} href={link[2]} className="web-link">
+            <a key={i} href={link[2]} className="web-link underline underline-offset-4">
               {link[1]}
             </a>
           )
