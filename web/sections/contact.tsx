@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { Button } from "@qdrant/design-system/components/ui/button"
 import { Checkbox } from "@qdrant/design-system/components/ui/checkbox"
-import { Field, FieldLabel } from "@qdrant/design-system/components/ui/field"
+import { Field, FieldLabel, FieldLegend, FieldSet } from "@qdrant/design-system/components/ui/field"
 import { Input } from "@qdrant/design-system/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@qdrant/design-system/components/ui/native-select"
 import { Textarea } from "@qdrant/design-system/components/ui/textarea"
@@ -69,15 +69,15 @@ export function SiteForm({ form, className }: { form: FormSpec; className?: stri
           // (choices, checkboxes), in a fieldset named by its label.
           if (field.type === "radio" || field.type === "choices") {
             return (
-              <fieldset key={field.name} className="flex flex-col gap-3 sm:col-span-2">
-                <legend className="mb-3 text-sm font-medium text-foreground">
+              <FieldSet key={field.name} className="gap-1 sm:col-span-2">
+                <FieldLegend variant="label">
                   {field.label}
                   {field.required && (
                     <span aria-hidden className="text-muted-foreground">
                       {" "}*
                     </span>
                   )}
-                </legend>
+                </FieldLegend>
                 {field.type === "radio" ? (
                   <RadioPills field={field} />
                 ) : (
@@ -92,7 +92,7 @@ export function SiteForm({ form, className }: { form: FormSpec; className?: stri
                     ))}
                   </div>
                 )}
-              </fieldset>
+              </FieldSet>
             )
           }
           if (field.type === "checkbox") {
@@ -148,7 +148,7 @@ export function Contact({ title, description, options = [], form, titleAs = "h1"
       <div className="flex flex-col gap-10">
         <SectionHeader as={titleAs} title={title} description={description} />
         {options.length > 0 && (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col gap-(--web-card-gap)">
             {options.map((o, i) => (
               <Plate as="li" simple key={o.title} className="flex items-start gap-4 rounded-xl p-5">
                 <IconTile name={o.icon} tone={toneAt(i)} />

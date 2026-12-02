@@ -94,24 +94,28 @@ export const servicesForm = {
         name: "firstname",
         label: "First name",
         type: "text",
+        half: true,
         required: true,
       },
       {
         name: "lastname",
         label: "Last name",
         type: "text",
+        half: true,
         required: true,
       },
       {
         name: "company",
         label: "Company name",
         type: "text",
+        half: true,
         required: true,
       },
       {
         name: "jobtitle",
         label: "Job title",
         type: "text",
+        half: true,
         required: true,
       },
       {

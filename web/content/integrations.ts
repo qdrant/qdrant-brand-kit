@@ -25,12 +25,14 @@ export const integrationsRequest = {
         name: "firstname",
         label: "First Name",
         type: "text",
+        half: true,
         required: true,
       },
       {
         name: "lastname",
         label: "Last Name",
         type: "text",
+        half: true,
         required: true,
       },
       {
@@ -43,17 +45,20 @@ export const integrationsRequest = {
         name: "company",
         label: "Company Name",
         type: "text",
+        half: true,
         required: true,
       },
       {
         name: "jobtitle",
         label: "Job Title",
         type: "text",
+        half: true,
       },
       {
         name: "category",
         label: "Category",
         type: "select",
+        half: true,
         required: true,
         options: [
           "Embeddings",
@@ -68,6 +73,7 @@ export const integrationsRequest = {
         name: "tool_or_product_name",
         label: "Tool or product name",
         type: "text",
+        half: true,
       },
     ],
     submit: "Submit",

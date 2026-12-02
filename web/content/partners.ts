@@ -127,12 +127,14 @@ export const partnersApply = {
         name: "firstname",
         label: "First Name",
         type: "text",
+        half: true,
         required: true,
       },
       {
         name: "lastname",
         label: "Last Name",
         type: "text",
+        half: true,
         required: true,
       },
       {
@@ -145,12 +147,14 @@ export const partnersApply = {
         name: "company",
         label: "Company Name",
         type: "text",
+        half: true,
         required: true,
       },
       {
         name: "jobtitle",
         label: "Job Title",
         type: "text",
+        half: true,
       },
       {
         name: "country",
