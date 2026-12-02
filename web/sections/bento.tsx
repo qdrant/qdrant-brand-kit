@@ -3,6 +3,7 @@ import { Check } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { ArrowLink } from "../lib/arrow-link"
 import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
@@ -17,7 +18,8 @@ import { toneAt, type Tone } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type BentoProps = SectionProps & {
-  header: HeaderProps
+  // Left out where the site's section has no heading (2026-12-02, the Security page's enterprise cards).
+  header?: HeaderProps
   // checklist: a large tile with a checklist beside three captioned media tiles (list and tiles). cards
   // (2026-11-24): 4, 5 or 6 cards (cards), arranged by how many there are.
   layout?: "checklist" | "cards"
@@ -26,8 +28,12 @@ export type BentoProps = SectionProps & {
   // The small tiles: a caption each, over a media slot, or over its own visual (web/visuals) when a page gives one
   // (2026-11-26, the home page's enterprise tiles).
   tiles?: (string | { title: string; visual?: React.ReactNode })[]
-  // Cards for the cards layout: an icon, a title and a line each, 3 to 6 of them.
+  // Cards for the cards layout: an icon, a title and a line each, 3 to 6 of them, with a tag and a link where the
+  // site has them; a card's own visual fills its media slot.
   cards?: Feature[]
+  // false: no placeholder in a large card's media slot; it shows only a card's own visual (2026-12-02, the Security
+  // page, which has a visual for one of its large cards).
+  media?: boolean
 }
 
 // The cards layout's arrangement on a 6-column grid, by count (design lead, 2026-11-24), and which cards are large
@@ -72,6 +78,7 @@ export function Bento({
   list,
   tiles = [],
   cards = [],
+  media = true,
   tones = "mixed",
   theme,
   surface,
@@ -90,19 +97,21 @@ export function Bento({
       className={className}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
     >
-      <SectionHeader
-        layout="action"
-        kicker={header.kicker}
-        title={header.title}
-        description={header.description}
-        actions={
-          header.action ? (
-            <LinkButton href={header.action.href} variant="secondary">
-              {header.action.label}
-            </LinkButton>
-          ) : undefined
-        }
-      />
+      {header && (
+        <SectionHeader
+          layout="action"
+          kicker={header.kicker}
+          title={header.title}
+          description={header.description}
+          actions={
+            header.action ? (
+              <LinkButton href={header.action.href} variant="secondary">
+                {header.action.label}
+              </LinkButton>
+            ) : undefined
+          }
+        />
+      )}
       {layout === "cards" ? (
         <ul className="grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-6">
           {cards.map((card, i) => {
@@ -126,13 +135,16 @@ export function Bento({
                   fullOnMd && "md:col-span-2"
                 )}
               >
-                {place.media && (
+                {card.visual ? (
+                  <div className="flex min-h-44 flex-1 items-center justify-center">{card.visual}</div>
+                ) : place.media && media && (
                   <MediaFrame
                     label="Image"
                     className="aspect-auto min-h-44 flex-1 rounded-lg border-0 bg-transparent"
                   />
                 )}
                 <div className="flex flex-col gap-3">
+                  {card.tag && <p className={cn(type.xsmall, "font-mono uppercase")}>{card.tag}</p>}
                   {/* A card's icon is bare, without a tile, in its color family, at the title's size: 20px (design
                       lead, 2026-12-01). */}
                   <div className="flex items-center gap-3">
@@ -147,6 +159,11 @@ export function Bento({
                     <p className={type.small}>
                       <Inline text={card.text} />
                     </p>
+                  )}
+                  {card.link && (
+                    <ArrowLink href={card.link.href} className="mt-1 text-sm">
+                      {card.link.label}
+                    </ArrowLink>
                   )}
                 </div>
               </Plate>

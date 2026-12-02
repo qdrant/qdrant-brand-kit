@@ -1,0 +1,81 @@
+import { securityMatrix } from "../content/conversion"
+import {
+  securityAccess,
+  securityBanners,
+  securityCta,
+  securityEnterprise,
+  securityFaq,
+  securityHero,
+  securityIsolation,
+} from "../content/security"
+import { footer, menus, navActions } from "../content/site"
+import { Bento } from "../sections/bento"
+import { ComparisonTable } from "../sections/comparison-table"
+import { Cta } from "../sections/cta"
+import { Faq } from "../sections/faq"
+import { FeatureGrid } from "../sections/feature-grid"
+import { Footer } from "../sections/footer"
+import { Hero } from "../sections/hero"
+import { Navbar } from "../sections/navbar"
+import { ComplianceBadges } from "../visuals/home"
+
+// The Security page of qdrant.tech (/security/, read 2026-12-02), built from the section library (design lead,
+// 2026-12-02): the hero, the security on each deployment model, isolation and encryption, the two banners as bands,
+// the enterprise cards (the compliance card with the home page's badges), what Qdrant can access, the FAQs and the
+// closing call to action. Its copy is in content/security.ts and conversion.ts.
+export function SecurityPage() {
+  const [readMore, compare] = securityBanners
+  return (
+    <main
+      data-web
+      data-context="marketing"
+      className="bg-background text-foreground"
+    >
+      <Navbar menus={menus} {...navActions} />
+      <Hero layout="centered" pattern={["space"]} {...securityHero} />
+      <ComparisonTable
+        layout="matrix"
+        header={{ title: securityMatrix.title }}
+        columns={securityMatrix.columns}
+        groups={securityMatrix.groups}
+      />
+      <FeatureGrid
+        header={{
+          title: securityIsolation.title,
+          description: securityIsolation.description,
+        }}
+        items={securityIsolation.items}
+        columns={2}
+        appearance="cards"
+        marker="icon"
+        tones="mixed"
+      />
+      {readMore && (
+        <Cta layout="band" title={readMore.title} primary={readMore.link} />
+      )}
+      <Bento
+        layout="cards"
+        media={false}
+        cards={securityEnterprise.cards.map((card, i) =>
+          i === 0 ? { ...card, visual: <ComplianceBadges /> } : card
+        )}
+      />
+      <ComparisonTable
+        layout="matrix"
+        header={{ title: securityAccess.title }}
+        columns={securityAccess.columns}
+        groups={securityAccess.groups}
+      />
+      {compare && (
+        <Cta layout="band" title={compare.title} primary={compare.link} />
+      )}
+      <Faq
+        layout="narrow"
+        header={{ title: securityFaq.title }}
+        items={securityFaq.items}
+      />
+      <Cta layout="centered" {...securityCta} />
+      <Footer variant="full" {...footer} />
+    </main>
+  )
+}

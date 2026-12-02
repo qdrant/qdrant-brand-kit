@@ -8,6 +8,8 @@ export const webPageGroups: WebPageGroup[] = ["Products", "Developers", "Resourc
 
 export const webPages: { href: string; label: string; group?: WebPageGroup }[] = [
   { href: "/web/pages/home", label: "Home" },
+  { href: "/web/pages/pricing", label: "Pricing" },
+  { href: "/web/pages/contact", label: "Contact Us" },
   // The Products menu's Deploy pages, in its order (design lead, 2026-11-26).
   { href: "/web/pages/vector-search-engine", label: "Vector Search Engine", group: "Products" },
   { href: "/web/pages/managed-cloud", label: "Managed Cloud", group: "Products" },
@@ -28,5 +30,6 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/web/pages/partners", label: "Partners", group: "Resources" },
   { href: "/web/pages/services", label: "Services", group: "Resources" },
   { href: "/web/pages/integrations", label: "Integrations", group: "Resources" },
+  { href: "/web/pages/security", label: "Security", group: "Resources" },
   { href: "/web/pages/bug-bounty", label: "Bug Bounty", group: "Resources" },
 ]
