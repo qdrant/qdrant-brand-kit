@@ -1,4 +1,4 @@
-import { alpha, type Palette } from "../../scene"
+import { alpha, type Palette } from "../runtime"
 import { TAU, hexCorners, poly, type Box, type Pt } from "../lib"
 import { clamp } from "../rand"
 import {
@@ -8,10 +8,14 @@ import {
   isDark,
   measure,
   port,
+  isQdrant,
   setGlow,
+  solid,
   text,
 } from "./draw"
 import type { DiagramStyle } from "./styles"
+import { brandFor, brandmark, brandWidth } from "./brands"
+import { icon } from "./icons"
 import { RADIUS, SIZE } from "./tokens"
 
 // The kit's composite parts (proposal, 2026-11-30): what Qdrant's article and docs figures (the qdrant.tech "island"
@@ -21,83 +25,7 @@ import { RADIUS, SIZE } from "./tokens"
 
 type Ctx = CanvasRenderingContext2D
 
-// ---- Glyphs and badges -------------------------------------------------------------------------------------------
-
-export type Glyph =
-  "check" | "cross" | "plus" | "minus" | "alert" | "play" | "lock" | "clock"
-
-// A small drawn glyph, 10px by default: a check (accepted), a cross (rejected, filtered out), plus and minus, an
-// alert, play, a lock and a clock. Lucide's shapes, simplified to strokes, for the inside of a diagram.
-export function glyph(
-  ctx: Ctx,
-  p: Palette,
-  kind: Glyph,
-  x: number,
-  y: number,
-  o: { size?: number; color?: string; opacity?: number } = {}
-) {
-  const r = (o.size ?? 10) / 2
-  ctx.save()
-  ctx.globalAlpha = o.opacity ?? 1
-  ctx.strokeStyle = o.color ?? p.label
-  ctx.fillStyle = o.color ?? p.label
-  ctx.lineWidth = 1.5
-  ctx.lineCap = "round"
-  ctx.lineJoin = "round"
-  ctx.beginPath()
-  switch (kind) {
-    case "check":
-      ctx.moveTo(x - r, y)
-      ctx.lineTo(x - r * 0.25, y + r * 0.7)
-      ctx.lineTo(x + r, y - r * 0.7)
-      break
-    case "cross":
-      ctx.moveTo(x - r * 0.8, y - r * 0.8)
-      ctx.lineTo(x + r * 0.8, y + r * 0.8)
-      ctx.moveTo(x + r * 0.8, y - r * 0.8)
-      ctx.lineTo(x - r * 0.8, y + r * 0.8)
-      break
-    case "plus":
-      ctx.moveTo(x - r, y)
-      ctx.lineTo(x + r, y)
-      ctx.moveTo(x, y - r)
-      ctx.lineTo(x, y + r)
-      break
-    case "minus":
-      ctx.moveTo(x - r, y)
-      ctx.lineTo(x + r, y)
-      break
-    case "alert":
-      ctx.moveTo(x, y - r)
-      ctx.lineTo(x + r, y + r * 0.8)
-      ctx.lineTo(x - r, y + r * 0.8)
-      ctx.closePath()
-      ctx.moveTo(x, y - r * 0.25)
-      ctx.lineTo(x, y + r * 0.2)
-      break
-    case "play":
-      ctx.moveTo(x - r * 0.6, y - r)
-      ctx.lineTo(x + r * 0.9, y)
-      ctx.lineTo(x - r * 0.6, y + r)
-      ctx.closePath()
-      ctx.fill()
-      break
-    case "lock":
-      ctx.rect(x - r * 0.8, y - r * 0.1, r * 1.6, r * 1.1)
-      ctx.moveTo(x - r * 0.45, y - r * 0.1)
-      ctx.arc(x, y - r * 0.45, r * 0.45, Math.PI, 0)
-      ctx.lineTo(x + r * 0.45, y - r * 0.1)
-      break
-    case "clock":
-      ctx.arc(x, y, r, 0, TAU)
-      ctx.moveTo(x, y - r * 0.55)
-      ctx.lineTo(x, y)
-      ctx.lineTo(x + r * 0.45, y + r * 0.3)
-      break
-  }
-  if (kind !== "play") ctx.stroke()
-  ctx.restore()
-}
+// ---- Badges -------------------------------------------------------------------------------------------
 
 // A step number: a 20px circle (a hexagon in hexagon styles) with its number in mono, in the family; the key step
 // in amaranth.
@@ -168,10 +96,14 @@ export function status(
   }
   ctx.restore()
   if (state === "done")
-    glyph(ctx, p, "check", x + 4, y, { color: p.bright, opacity: o.opacity })
+    icon(ctx, p, "check", x + 4, y, {
+      size: 12,
+      color: p.bright,
+      opacity: o.opacity,
+    })
   if (state === "failed")
-    glyph(ctx, p, "cross", x + 4, y, {
-      size: 8,
+    icon(ctx, p, "cross", x + 4, y, {
+      size: 11,
       color: p.label,
       opacity: o.opacity,
     })
@@ -210,17 +142,20 @@ export function nodeCard(
     accent?: "top" | "left"
     lit?: number
     key?: boolean
+    // Qdrant itself: amaranth (by default when the title names Qdrant).
+    qdrant?: boolean
     ports?: ("l" | "r" | "t" | "b")[]
     opacity?: number
     t?: number
   }
 ): Anchors {
-  container(ctx, p, s, b, { lit: o.lit, opacity: o.opacity })
+  const qdrant = o.qdrant ?? isQdrant(o.title)
+  container(ctx, p, s, b, { lit: o.lit, opacity: o.opacity, qdrant })
   const op = o.opacity ?? 1
   if (o.accent) {
     ctx.save()
     ctx.globalAlpha = op
-    ctx.fillStyle = o.key ? p.accent : p.glow
+    ctx.fillStyle = o.key || qdrant ? p.accent : p.glow
     const r = Math.min(s.radius, 6)
     ctx.beginPath()
     if (o.accent === "top")
@@ -235,7 +170,18 @@ export function nodeCard(
     text(ctx, p, s, o.kind, left, y, { size: SIZE.small, opacity: op })
     y += 16
   }
-  text(ctx, p, s, o.title, left, y, { color: p.star, opacity: op })
+  // The title leads with its brandmark when it names a tool, or Qdrant's for Qdrant itself.
+  const brand = brandFor(o.title) ?? (qdrant ? "qdrant" : undefined)
+  if (brand)
+    brandmark(ctx, p, brand, left + brandWidth(brand, 12) / 2, y, {
+      size: 12,
+      color: p.star,
+      opacity: op,
+    })
+  text(ctx, p, s, o.title, left + (brand ? brandWidth(brand, 12) + 6 : 0), y, {
+    color: p.star,
+    opacity: op,
+  })
   y += 16
   if (o.sub) {
     text(ctx, p, s, o.sub, left, y, { size: SIZE.small, opacity: op })
@@ -404,6 +350,8 @@ export function note(
   ctx.globalAlpha = op
   ctx.beginPath()
   ctx.roundRect(x + 0.5, y + 0.5, w, h, RADIUS.chip)
+  ctx.fillStyle = solid(p)
+  ctx.fill()
   ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.9 : 1)
   ctx.fill()
   ctx.strokeStyle = alpha(p.glow, 0.4)
@@ -630,9 +578,10 @@ export function region(
   s: DiagramStyle,
   b: Box,
   title: string,
-  o: { opacity?: number; aside?: string } = {}
+  o: { opacity?: number; aside?: string; qdrant?: boolean } = {}
 ) {
   const op = o.opacity ?? 1
+  const qdrant = o.qdrant ?? isQdrant(title)
   ctx.save()
   ctx.globalAlpha = op
   ctx.beginPath()
@@ -641,16 +590,17 @@ export function region(
     b.y + 0.5,
     b.w - 1,
     b.h - 1,
-    s.radius === 0 ? 0 : RADIUS.zone
+    s.radius === 0 ? 0 : (s.zoneRadius ?? RADIUS.zone)
   )
   ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.35 : 0.5)
   ctx.fill()
   if (
+    qdrant ||
     s.material === "ink" ||
     s.material === "blueprint" ||
     s.material === "brackets"
   ) {
-    ctx.strokeStyle = alpha(p.line, 0.8)
+    ctx.strokeStyle = qdrant ? p.accent : alpha(p.line, 0.8)
     ctx.lineWidth = 1
     ctx.stroke()
   }
@@ -818,7 +768,7 @@ export function bars(
   p: Palette,
   s: DiagramStyle,
   b: Box,
-  items: { label: string; value: number; shown?: string }[],
+  items: { label: string; value: number; shown?: string; qdrant?: boolean }[],
   o: {
     highlight?: number
     key?: boolean
@@ -833,7 +783,9 @@ export function bars(
   const h = Math.min(12, row * 0.45)
   items.forEach((item, i) => {
     const y = b.y + row * i + row / 2
-    const on = i === o.highlight
+    // Qdrant's bar is amaranth, the brand's color, in any comparison (design lead, 2026-12-01).
+    const qdrant = item.qdrant ?? isQdrant(item.label)
+    const on = i === o.highlight || qdrant
     text(ctx, p, s, item.label, b.x, y + 0.5, {
       size: SIZE.small,
       color: on ? p.star : p.label,
@@ -845,8 +797,9 @@ export function bars(
     ctx.globalAlpha = op
     ctx.fillStyle = alpha(p.grid, 1)
     ctx.fillRect(x0, y - h / 2, track, h)
-    ctx.fillStyle = on ? (o.key ? p.accent : p.bright) : alpha(p.dim, 0.8)
-    if (on) setGlow(ctx, p, s, o.key ? p.accent : p.bright, 0.5)
+    const barColor = qdrant || o.key ? p.accent : p.bright
+    ctx.fillStyle = on ? barColor : alpha(p.dim, 0.8)
+    if (on) setGlow(ctx, p, s, barColor, 0.5)
     ctx.beginPath()
     ctx.roundRect(
       x0,
@@ -1094,11 +1047,12 @@ export function tokens(
     ctx.globalAlpha = op
     ctx.beginPath()
     ctx.roundRect(cx + 0.5, y - 9.5, w, 19, s.radius === 0 ? 0 : 3)
-    ctx.fillStyle =
-      on || key
-        ? alpha(key ? p.accent : p.glow, isDark(p) ? 0.25 : 0.14)
-        : alpha(p.surface, 0.9)
+    ctx.fillStyle = solid(p)
     ctx.fill()
+    if (on || key) {
+      ctx.fillStyle = alpha(key ? p.accent : p.glow, isDark(p) ? 0.25 : 0.14)
+      ctx.fill()
+    }
     ctx.strokeStyle = key ? p.accent : on ? p.glow : p.line
     ctx.lineWidth = 1
     ctx.stroke()
@@ -1256,8 +1210,8 @@ export const kitParts = [
   { id: "badge", name: "Step badge", for: "A numbered step" },
   { id: "status", name: "Status", for: "On, off, busy, done, failed" },
   {
-    id: "glyph",
-    name: "Glyphs",
-    for: "Check, cross, plus, minus, alert, play, lock, clock",
+    id: "icon",
+    name: "Icons",
+    for: "Lucide's: objects and concepts (a document, a person, a model, a server) and states (check, cross, alert, pending)",
   },
 ] as const

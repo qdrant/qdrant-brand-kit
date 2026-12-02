@@ -119,7 +119,7 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
                     <MediaFrame label={block.label ?? "Image"} className="web-plate" />
                   )}
                 </div>
-                {block.caption && <figcaption className={cn(type.small, "text-center")}>{block.caption}</figcaption>}
+                {block.caption && <figcaption className={cn(type.small, "mx-auto text-center")}>{block.caption}</figcaption>}
               </figure>
             )
         }

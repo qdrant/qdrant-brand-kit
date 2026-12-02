@@ -10,8 +10,8 @@ import { Button } from "@qdrant/design-system/components/ui/button"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 const nav = [
-  { href: "/", label: "Overview" },
-  { href: "/design-system", label: "Design system" },
+  // The Design System first, opening on its Overview tab (design lead, 2026-12-01; Overview was its own page).
+  { href: "/design-system", label: "Design System" },
   { href: "/color", label: "Color" },
   { href: "/typography", label: "Typography" },
   { href: "/diagrams", label: "Diagrams" },
@@ -29,8 +29,11 @@ export function StudioNav() {
   if (pathname.startsWith("/web/frame")) return null
 
   return (
-    <header className="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-6 overflow-x-auto border-b bg-card px-4 text-card-foreground">
-      <Link href="/" className="flex shrink-0 items-center gap-2">
+    <header className="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-6 overflow-x-auto overflow-y-hidden border-b bg-card px-4 text-card-foreground">
+      {/* "Studio" set like the logo's wordmark (design lead, 2026-12-01): Mona Sans Display SemiBold in the primary text
+          color, 16px so its capitals match the wordmark's at the logo's 20px height, on the wordmark's baseline, a
+          word space after it. */}
+      <Link href="/design-system" className="flex shrink-0 items-center gap-1">
         <Image
           src="/repo/brand-assets/logo/qdrant-logo-dark.svg"
           alt="Qdrant"
@@ -47,7 +50,7 @@ export function StudioNav() {
           loading="eager"
           className="hidden h-5 w-auto light:block"
         />
-        <span className="font-mono text-xs text-muted-foreground uppercase">
+        <span className="font-display text-base leading-none font-semibold text-foreground">
           Studio
         </span>
       </Link>

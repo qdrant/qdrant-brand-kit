@@ -4,8 +4,8 @@ import * as React from "react"
 
 import type { Palette } from "../../scene"
 import { CYCLE, DOCS, ND, NQ, ROW, SCAN, makeDocs, type Doc } from "../late-interaction"
-import { chip, connector, container, heatmap, measure, point, port, setGlow, text, type DiagramStyle } from "../kit"
-import { clamp } from "../rand"
+import { chip, connector, container, heatmap, measure, point, port, setGlow, text, type DiagramStyle } from "@qdrant/diagrams/kit"
+import { clamp } from "@qdrant/diagrams/rand"
 import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 

@@ -20,7 +20,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
   return (
     <div className="flex flex-col gap-8 p-8">
       <header className="flex flex-col gap-2">
-        <Link href="/design-system" className="text-muted-foreground text-xs hover:underline">
+        <Link href="/design-system/components" className="text-muted-foreground text-xs hover:underline">
           Components
         </Link>
         <h1 className="text-2xl font-semibold">{titleOf(name)}</h1>

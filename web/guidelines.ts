@@ -16,13 +16,19 @@ export type Guideline = {
   source?: string
 }
 
-export type GuidelineGroup = { id: string; title: string; intro: string; rules: Guideline[] }
+export type GuidelineGroup = {
+  id: string
+  title: string
+  intro: string
+  rules: Guideline[]
+}
 
 export const guidelines: GuidelineGroup[] = [
   {
     id: "foundations",
     title: "Foundations",
-    intro: "The website is built from the design system and its primitives, on its own surfaces, in dark and light.",
+    intro:
+      "The website is built from the design system and its primitives, on its own surfaces, in dark and light.",
     rules: [
       {
         title: "Build from the design system",
@@ -106,12 +112,19 @@ export const guidelines: GuidelineGroup[] = [
         decided: "Design lead, 2026-11-24",
         source: "web/lib/type.tsx, web/lib/section-header.tsx",
       },
+      {
+        title: "Running text keeps a reading measure",
+        text: "A left-aligned paragraph never runs the full width of its container: a line of running text holds about 60 to 75 characters, the range that reads best (66 is the classic ideal; WCAG 1.4.8 asks for 80 at most). The 20px, lead, body and small text styles stop at the reading measure, 52ch (about 585px at 18px, 520px at 16px, 455px at 14px), even when the container is wider, like a section header above a full-width visual. A narrower container keeps its own width. A left-aligned section heading block (its kicker, title and text) is one box as wide as its text's measure, so the title wraps at the same edge as the paragraph under it and the block reads as one aligned column; a page's H1 in a left-aligned hero keeps its layout's width. Centered blocks are the exception: they grow wider for balance, the title up to 1024px and its text up to 768px, so a centered hero or closing call to action doesn't stack into a narrow tower of lines. Headings outside a heading block and single-line rows (a list of chips, a price line) aren't running text.",
+        decided: "Design lead, 2026-12-01",
+        source: "web/styles/web.css (--web-measure), web/lib/type.tsx",
+      },
     ],
   },
   {
     id: "color",
     title: "Color",
-    intro: "Amaranth is the accent, indigo the second color, and every colored text or mark follows the color guidelines.",
+    intro:
+      "Amaranth is the accent, indigo the second color, and every colored text or mark follows the color guidelines.",
     rules: [
       {
         title: "Follow the color guidelines' contrast steps",
@@ -144,7 +157,8 @@ export const guidelines: GuidelineGroup[] = [
         source: "studio/lib/color-guidelines.ts",
       },
       {
-        title: "Text on color: small on a tint, labels on a solid, and amaranth apart from red",
+        title:
+          "Text on color: small on a tint, labels on a solid, and amaranth apart from red",
         text: "Titles and body text sit on neutrals. A kicker, chip or tag may sit on its family's soft tint (950 on dark, 100 on light) in that family's text color, and a button label on a 600 solid; never a title or paragraph on a solid amaranth or indigo fill. Errors on a page or form show in red text and icons through the status roles, never next to the amaranth button, so neither reads as the other. The full pairing matrix is on the studio's Color page, Guidelines.",
         decided: "Design lead, 2026-11-30",
         source: "studio/lib/color-guidelines.ts",
@@ -162,9 +176,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/code.tsx, web/styles/web.css",
       },
       {
-        title: "Charts: Qdrant in indigo, never amaranth",
-        text: "A chart takes indigo and the supporting colors, never amaranth: charts aren't the brand's voice. In a comparison, like a benchmark, Qdrant's series is indigo and the others neutral, so the eye goes to it. Every chart has labels or a legend, never color alone.",
-        decided: "Design lead, 2026-11-30",
+        title:
+          "Charts: Qdrant in amaranth, the rest in indigo and the supporting colors",
+        text: "A chart takes indigo and the supporting colors. Amaranth is only for Qdrant itself: in a comparison, like a benchmark, Qdrant's series is amaranth, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo). Every chart has labels or a legend, never color alone.",
+        decided: "Design lead, 2026-11-30 and 2026-12-01",
         source: "primitives/colors/README.md (Using color)",
       },
       {
@@ -228,9 +243,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "The navbar's buttons are small",
-        text: "Log in, Contact Us and Start Free take the design system's sm button (32px tall), one step under the default, so the bar stays light, with 14px text like every link in the bar, the menus and Pricing included. The phone menu's button is icon-sm. Buttons in the sections keep the default size.",
+        text: "Log in, Contact Us and Start Free take the design system's sm button (32px tall), one step under the default, so the bar stays light, with 14px text like every link in the bar, the menus and Pricing included. The phone menu's button is icon-sm.",
         decided: "Design lead, 2026-11-23",
         source: "web/sections/navbar.tsx",
+      },
+      {
+        title: "Heroes and calls to action take the large button",
+        text: "The hero, the closing call to action, the 404 and the contact form's submit take the design system's lg button: 40px tall with 16px text, so its text fills it as the default's 14px fills 36px (at 14px it read as a default button with extra padding). Other buttons in a section keep the default size.",
+        decided: "Design lead, 2026-12-01",
+        source: "design-system/styles/components/button-web.css (--qd-ui-button-font-size-lg)",
       },
       {
         title: "Every tab is the same pill",
@@ -267,7 +288,8 @@ export const guidelines: GuidelineGroup[] = [
   {
     id: "lines",
     title: "Lines and material",
-    intro: "A shared, subtle structure every section draws on, instead of new borders or fills.",
+    intro:
+      "A shared, subtle structure every section draws on, instead of new borders or fills.",
     rules: [
       {
         title: "Rails, seams and nodes",
@@ -301,7 +323,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "The hero has no rails, and its proof row is plain",
-        text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the primary text color (2026-11-30, for visibility) with an indigo icon, under the hero's visual (centered in a centered hero, from the left in a split one), never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual in a centered hero gets more room around it, 64px above and below (2026-11-26). The home page's hero is split (2026-11-30): its text on the left and the vector planet on the right (its ring tilted toward the viewer and rolled from lower left to upper right; from lg the planet reaches into the page's right margin and the hero's padding, never nearer the text), over the Space pattern (sparse square stars, a few haloed and blinking, and a faint, dark blue light at the bottom, with no grain). On desktop it has 96px above, the same 96px between the text and planet and the proof row (so the space under the buttons matches the space above the prompt), and 48px below, so the proof row sits close to the logo grid and the grid shows above the fold: the one section under the 80px minimum. A wide hero (kept 2026-12-01) puts its title on the left and its text and actions on the right, 60% and 40% of the container, 64px apart, from xl (1280px), and stacks them below it, so the title never breaks word by word; its visual then takes the whole container, for a product screen or code people should read.",
+        text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the primary text color (2026-11-30, for visibility) with an indigo icon, under the hero's visual (centered in a centered hero, from the left in a split one), never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual in a centered hero gets more room around it, 64px above and below (2026-11-26). The home page's hero is split (2026-11-30): its text on the left and the vector planet on the right (its ring tilted toward the viewer and rolled from lower left to upper right; from lg the planet reaches into the page's right margin and the hero's padding, never nearer the text), over the Space pattern (sparse square stars, 2px at most, a few with a small halo and blinking (2026-12-01), and a faint, dark blue light at the bottom, with no grain). On desktop it has 120px above (the section maximum), 96px between the text and planet and the proof row, and 80px below (the minimum), for more room around the hero (2026-12-01). A wide hero (kept 2026-12-01) puts its title on the left and its text and actions on the right, 60% and 40% of the container, 64px apart, from xl (1280px), and stacks them below it, so the title never breaks word by word; its visual then takes the whole container, for a product screen or code people should read.",
         decided: "Design lead, 2026-11-26, 2026-11-30 and 2026-12-01",
         source: "web/sections/hero.tsx",
       },
@@ -343,8 +365,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Product screens are the whole app in a browser window",
-        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a bezel of the plate with the three window dots, scaled down to fit and fading into the page at the bottom. The screens come from the product UI library (@qdrant/product): one app per product, started on the screen the section talks about, with labels from the real product and illustrative values from the library's content files. The parts are the design system's, in data-context=\"product\". The app is interactive: its side menu, tabs, rows, selects, sliders and switches work with local state and example data, no backend; menu items and tabs without a rebuilt screen are there, as in the product, and stay still. The window is one labelled group for assistive tech; a placement that only shows the product passes still and it becomes one image, inert inside. The app never catches the page's scroll: it's cut at the window's bottom. On phones a product screen shows the desktop app, never the app's own phone layout: the window keeps half its size and runs off the screen's right edge, past the page's margin, so a phone sees its top-left corner (the side menu and the start of the screen), as Linear's site does. Every container draws the app at a desktop width (1100px or more) and lets its frame cut it. The window is the frame, so the section shows it bare (visualFrame \"none\"). A section of a screen (a dialog, a chart, a list) can sit on its own in a card instead (product-frame.tsx; the Window, Card, Inset and Callout containers are being explored in the studio's App, Containers). The Resilience page's screens follow its own Figma: set in from the frame's corner, still.",
-        decided: "Design lead, 2026-11-27; interactive, from the product library, and the desktop app on phones, 2026-11-30",
+        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a glass frame with the three window dots, scaled down to fit and fading into the page at the bottom. The glass has the website tray's look: sides 6px and a rim 1px on the page at any size, in the tray's line and fill colors with the plate's top highlight, and no glow or hover effect. The screens come from the product UI library (@qdrant/product): one app per product, started on the screen the section talks about, with labels from the real product and illustrative values from the library's content files. The parts are the design system's, in data-context=\"product\". The app is interactive: its side menu, tabs, rows, selects, sliders and switches work with local state and example data, no backend; menu items and tabs without a rebuilt screen are there, as in the product, and stay still. The window is one labelled group for assistive tech; a placement that only shows the product passes still and it becomes one image, inert inside. The app never catches the page's scroll: it's cut at the window's bottom. On phones a product screen shows the desktop app, never the app's own phone layout: the window keeps half its size and runs off the screen's right edge, past the page's margin, so a phone sees its top-left corner (the side menu and the start of the screen), as Linear's site does. Every container draws the app at a desktop width (1100px or more) and lets its frame cut it. The window is the frame, so the section shows it bare (visualFrame \"none\"). A section of a screen (a dialog, a chart, a list) can sit on its own in a card instead (product-frame.tsx; the Window, Card, Inset and Callout containers are being explored in the studio's App, Containers). The Resilience page's screens follow its own Figma: set in from the frame's corner, still.",
+        decided: "Design lead, 2026-11-27; interactive, from the product library, and the desktop app on phones, 2026-11-30; the glass frame, 2026-12-01",
         source: "product/ (@qdrant/product), web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
       },
       {
@@ -352,6 +374,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "A product screen on a page is an image that works: its size never changes when a visitor clicks inside it. Moving to another screen, tab or view happens inside the same frame, so the page never jumps. The placement sets the size once: a height that fits the screen it opens on, so no empty space sits under that screen. Another screen shows in the same frame: a longer one is cut at the bottom (and fades in a window), a shorter one leaves room below. Never size a container from what's inside it at the moment.",
         decided: "Design lead, 2026-12-01 (replaces sizing a screen to its content, 2026-11-30)",
         source: "web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
+      },
+      {
+        title: "An inset cuts cleanly",
+        text: "Where a frame cuts a product screen (an inset, the Resilience hero), its right and bottom edges never slice through a control: a button, tab, select, switch or badge the edge would cut is left out whole, and the cut moves to just before it. The cut edge fades into the frame's surface over its last 56px, as Linear's site does, so cards, text and tables end softly instead of on a hard line. Where the view is too narrow to leave every control out (a phone), the cut goes where it slices the fewest, under the fade. It's automatic and follows the screen after a click; only what shows changes, never the frame's size.",
+        decided: "Design lead, 2026-12-01",
+        source: "web/visuals/clean-cut.ts, web/visuals/product-frame.tsx (ProductInset), web/visuals/resilience.tsx",
       },
       {
         title: "A card's subject can sit in the center",
@@ -373,8 +401,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Cards are plates",
-        text: "Every page has the material, always, not as an option (2026-11-24). Cards and panels are a touch lighter at the top, with a 1px inner highlight and a soft shadow on light. Their edge is one step under the strong line: the text color at 11% on dark (about neutral-850) and 10% on light (about neutral-100) (--web-plate-edge, 2026-11-24). A simple card, an icon with a title and a line of text (feature, value, channel and contact cards), has no inner highlight, so its top shows one line, not two (Plate simple, 2026-11-24). Media sit in a tray, a framed holder. Rows of facts sit in a hairline grid.",
-        decided: "Design lead, 2026-11-21 and 2026-11-24",
+        text: "Every page has the material, always, not as an option (2026-11-24). Cards and panels are a touch lighter at the top, with a 1px inner highlight and a soft shadow on light. Their edge is one step under the strong line: the text color at 11% on dark (about neutral-850) and 10% on light (about neutral-100) (--web-plate-edge, 2026-11-24). A simple card, an icon with a title and a line of text (feature, value, channel and contact cards), has no inner highlight, so its top shows one line, not two (Plate simple, 2026-11-24). Media sit in a tray, a framed holder, whose outer line is quieter than the page's lines so the frame recedes behind what it holds: the text color at 5% on dark and 6% on light (--web-tray-edge, 2026-12-01). Rows of facts sit in a hairline grid.",
+        decided: "Design lead, 2026-11-21, 2026-11-24 and 2026-12-01 (the tray's edge)",
         source: "web/lib/plate.tsx",
       },
     ],
@@ -382,7 +410,8 @@ export const guidelines: GuidelineGroup[] = [
   {
     id: "patterns",
     title: "Patterns and effects",
-    intro: "Patterns bring the space, data and vector themes, chosen by hand, one at a time.",
+    intro:
+      "Patterns bring the space, data and vector themes, chosen by hand, one at a time.",
     rules: [
       {
         title: "Patterns are added by hand, with intent",
@@ -404,7 +433,8 @@ export const guidelines: GuidelineGroup[] = [
         title: "The light kit first, three.js only when it can't",
         text: "Every animation, pattern and illustration runs on the website's own kit, visuals/scene.tsx (canvas and WebGL2, nothing added to the page's weight), whenever it can give the same effect. three.js is for what the kit can't do (real 3D: heroes, illustrations, diagrams in depth), and runs on the shared stage, which loads three.js only where a scene is shown and releases it off screen. The dev team builds qdrant.tech in another repo and ships three.js there too. The home page's vector planet and the Space pattern are the reference: the hero lab's three.js Vector galaxy, rebuilt on the kit.",
         decided: "Design lead, 2026-11-30",
-        source: "web/visuals/scene.tsx, web/visuals/vector-planet.tsx, web/patterns/explorations/three/stage.tsx",
+        source:
+          "web/visuals/scene.tsx, web/visuals/vector-planet.tsx, web/patterns/explorations/three/stage.tsx",
       },
       {
         title: "Patterns and illustrations may hold text",
@@ -413,9 +443,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Illustrations and shaders use the palette's other ramps",
-        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors: indigo or any supporting color (teal, blue, cyan, purple, green, orange, pink), with neutrals. Never amaranth, except a diagram's one key mark. No color belongs to a product, so a product's page uses any of them (the Products menu's tiles keep their own). They stay in the palette, through the website's variables.",
-        decided: "Design lead, 2026-11-30",
-        source: "primitives/colors/",
+        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors: indigo or any supporting color (teal, blue, cyan, purple, green, orange, pink), with neutrals. Amaranth only where it means something: whatever stands for Qdrant itself (the product, the database: an actor, a node, a bar), and a diagram's one key mark (design lead, 2026-12-01). No color belongs to a product, so a product's page uses any of them (the Products menu's tiles keep their own). They stay in the palette, through the website's variables.",
+        decided: "Design lead, 2026-11-30 and 2026-12-01",
+        source: "primitives/colors/, diagrams/diagrams.css",
       },
     ],
   },
@@ -453,9 +483,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Graphics are diagrams, true to the docs",
-        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips on the surface color with a hairline, connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame.",
-        decided: "Design lead, 2026-11-26 and 2026-11-30",
-        source: "web/visuals/diagrams, web/visuals/home.tsx",
+        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips and every label on a solid background, never see-through, so no line or point shows through their text (design lead, 2026-12-01), icons from Lucide only, drawn by the diagram kit (design lead, 2026-12-01), a label naming a tool that works with Qdrant (Kubernetes, a cloud, a language, a framework) led by that tool's small brandmark in the label's color and Qdrant's own parts by the Qdrant brandmark in amaranth, never a competitor's mark (design lead, 2026-12-01), Qdrant itself in amaranth, the query and every status in the family or a neutral (never amaranth), all in the diagram system's default style, Plated: plates lit from above on a grid of 1px squares every 16px, never round dots, 4px corners, filled chips (design lead, 2026-12-01), connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame, and new ones are drawn with the brand's diagram system (diagrams/).",
+        decided: "Design lead, 2026-11-26, 2026-11-30 and 2026-12-01",
+        source: "diagrams/, web/visuals/diagrams, web/visuals/home.tsx",
       },
       {
         title: "Customer logos come in three versions",

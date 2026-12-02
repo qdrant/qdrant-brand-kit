@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng, spread, type Point } from "./rand"
+import { clamp, ease, rng, spread, type Point } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -17,9 +17,9 @@ import {
   mono,
   nearest,
   prefersStill,
-  readout,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
+import { chipGround, plate, readout } from "./plated"
 
 // RAG, as in Qdrant's RAG tutorials: the question is embedded (dense and sparse), Qdrant returns the top 3
 // chunks (query_points with limit=3, with a payload filter), their text goes into the prompt as context, and
@@ -56,23 +56,7 @@ function frame(
   opacity: number,
   stroke = p.line
 ) {
-  if (opacity <= 0) return
-  ctx.save()
-  ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(
-    Math.round(b.x) + 0.5,
-    Math.round(b.y) + 0.5,
-    Math.round(b.w),
-    Math.round(b.h),
-    4
-  )
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = stroke
-  ctx.lineWidth = 1
-  ctx.stroke()
-  ctx.restore()
+  plate(ctx, p, b, { opacity, stroke })
 }
 
 // A card of mono lines, 18px apart, each a row of parts in their own colors. Returns its box.
@@ -111,7 +95,10 @@ function slab(
   mark?: string
 ) {
   if (opacity <= 0) return
-  frame(ctx, p, { x, y: y - 12, w: width, h: 24 }, opacity)
+  ctx.save()
+  ctx.globalAlpha = opacity
+  chipGround(ctx, p, { x, y: y - 12, w: width, h: 24 })
+  ctx.restore()
   ctx.save()
   ctx.globalAlpha = opacity
   ctx.font = mono(p)

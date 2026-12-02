@@ -3,9 +3,9 @@
 import * as React from "react"
 
 import type { Palette } from "../../scene"
-import { connector, container, cycle, measure, point, port, step, text, SIZE, type DiagramStyle } from "../kit"
-import type { Box } from "../lib"
-import { clamp } from "../rand"
+import { connector, container, cycle, measure, point, port, step, text, SIZE, type DiagramStyle } from "@qdrant/diagrams/kit"
+import type { Box } from "@qdrant/diagrams/lib"
+import { clamp } from "@qdrant/diagrams/rand"
 import { CYCLE, DETAIL, LIMIT, TOP, make, type Run } from "../rerank"
 import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"

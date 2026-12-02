@@ -14,7 +14,7 @@ Exported as SVG from the Qdrant Brand Design System file (`8y0svqBDPZX6caRNF6ldd
 | `qdrant-logo-white.svg` | Qdrant-Logo `Color=White` (`13655:371`) | All white | Patterns: violet, red and busy ones (generative) |
 | `qdrant-logo-light.svg` | Qdrant-Logo `Color=Color4` (`13655:219`) | Red brandmark + dark wordmark. The Brand Guide calls it "Light"; Figma still says Color4 | The light card (`.qd-box--light-card`) and other light backgrounds |
 | `qdrant-logo-black.svg` | Qdrant-Logo `Color=Black` (`13655:267`) | All dark (`neutral.950`) | Not for creatives (never the monochrome Black logo, visual designer 2026-11-16) |
-| `qdrant-brandmark-primary.svg` | Qdrant-Brandmark `Color=Primary` (`13655:129`) | Red brandmark, 3 tones | Not in creatives (see below) |
+| `qdrant-brandmark-primary.svg` | Qdrant-Brandmark `Color=Primary` (`13655:129`) | Red brandmark, 3 tones | Not in creatives, except inside a diagram (see below) |
 | `qdrant-brandmark-black.svg` | Qdrant-Brandmark `Color=Black` (`13655:131`) | One color, dark | Not in creatives |
 | `qdrant-brandmark-white.svg` | Qdrant-Brandmark `Color=White` (`13655:169`) | One color, white | Not in creatives |
 
@@ -47,7 +47,7 @@ Logo height in px at each shape's reference canvas. `logo.css` scales it with `-
 
 - **Minimum:** 24 px tall (90×24) on screen, 0.84 cm tall (3.1×0.84 cm) in print. A scaled-down canvas never takes the logo under 24 px.
 - **Stickers** rotate the logo, give it a white backing and use their own minimum: see [`guidelines/print/stickers.md`](../../guidelines/print/stickers.md) section 5 (visual designer, 2026-11-27).
-- **Full logo only** in creatives. The brandmark on its own isn't used there.
+- **Full logo only** in creatives. The brandmark on its own isn't used there, except inside a diagram: a diagram's label for one of Qdrant's own parts leads with a small Qdrant brandmark, in amaranth, the same as on the website and in decks ([`diagrams/README.md`](../../diagrams/README.md), "A tool leads with its brandmark"; design lead, 2026-12-01). It never stands in for the logo.
 
 ## Clear space
 

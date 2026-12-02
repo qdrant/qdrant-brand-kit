@@ -101,9 +101,9 @@ export function HomePage() {
         {...homeHero}
         visual={<HeroPlanet />}
         visualFrame="none"
-        // 96px above on desktop and 48px below, so the proof row sits close to the logo grid and the grid shows above
-        // the fold (design lead, 2026-11-30).
-        className="lg:py-0 lg:pt-24 lg:pb-12"
+        // 120px above on desktop (the section maximum) and 80px below (the minimum), for more room around the hero
+        // (design lead, 2026-12-01).
+        className="lg:py-0 lg:pt-30 lg:pb-20"
       />
       <LogoCloud
         layout="grid"

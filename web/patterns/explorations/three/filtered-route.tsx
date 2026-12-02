@@ -15,7 +15,7 @@ import {
   Vector3,
 } from "three"
 
-import { neighborGraph, rng, spread, type Point } from "../../../visuals/diagrams/rand"
+import { neighborGraph, rng, spread, type Point } from "@qdrant/diagrams/rand"
 import type { StageSize, ThreeScene } from "./stage"
 
 // Efficient, one-stage filtering, in three.js (marketing designer, 2026-11-29): the home page's 04 graphic

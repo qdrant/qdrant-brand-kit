@@ -1,6 +1,13 @@
 "use client"
 
-import { clamp, ease, neighborGraph, rng, spread, type Point } from "./rand"
+import {
+  clamp,
+  ease,
+  neighborGraph,
+  rng,
+  spread,
+  type Point,
+} from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -15,9 +22,9 @@ import {
   ids,
   labelRow,
   prefersStill,
-  readout,
   textWidth,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
+import { plate, readout } from "./plated"
 
 // Real-time indexing (qdrant.tech/documentation/ops-optimization/optimizer and /manage-data/storage): each upsert
 // goes to the write-ahead log, then into the appendable segment, where it is searchable at once (a small segment is
@@ -109,23 +116,7 @@ function box(
   h: number,
   opacity: number
 ) {
-  if (opacity <= 0) return
-  ctx.save()
-  ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(
-    Math.round(x) + 0.5,
-    Math.round(y) + 0.5,
-    Math.round(w),
-    Math.round(h),
-    6
-  )
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  ctx.stroke()
-  ctx.restore()
+  plate(ctx, p, { x, y, w, h }, { opacity })
 }
 
 function dot(

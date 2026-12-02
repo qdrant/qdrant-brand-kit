@@ -41,7 +41,7 @@ Findings are **fail** (a rule broken) or **warn** (worth a look). The same findi
 
 What the checks leave out, on purpose:
 
-- **Section padding**: the navbar, bars (the announcement bar, the anchor nav) and the footer's bottom; a side with 0 padding whose hairline grid or row of cells sits on the section's line ("Cells sit on a section's lines"); and the home hero's 48px bottom ("The hero has no rails, and its proof row is plain").
+- **Section padding**: the navbar, bars (the announcement bar, the anchor nav) and the footer's bottom; a side with 0 padding whose hairline grid or row of cells sits on the section's line ("Cells sit on a section's lines").
 - **Link color**: buttons, the navbar, menus and the footer (they keep their own hover), whole-card links, `.web-link-quiet` titles, and links in product screens.
 - **Headings**: headings inside product screens (`data-context="product"`), which follow the product's scale.
 - **Contrast**: text in `aria-hidden` illustrations and in SVG or canvas. Text in product screens is measured and marked as such.

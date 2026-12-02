@@ -1,4 +1,4 @@
-import { alpha, rgb, type Palette } from "../scene"
+import { rgb, type Palette } from "./runtime"
 
 // Helpers the signatures share: 3D rotation and perspective, nearest neighbors, ids, polygon clipping, and
 // the marks every signature draws the same way (the query crosshair, hexagons, arrows, dimension lines and
@@ -136,7 +136,7 @@ export function poly(ctx: CanvasRenderingContext2D, points: readonly Pt[]) {
   ctx.closePath()
 }
 
-// The query: a crosshair in the accent, the same mark as the Star chart's.
+// The query: a crosshair in the family's bright, the same mark as the Star chart's (never amaranth, 2026-12-01).
 export function crosshair(
   ctx: CanvasRenderingContext2D,
   p: Palette,
@@ -146,7 +146,7 @@ export function crosshair(
 ) {
   ctx.save()
   ctx.globalAlpha = opacity
-  ctx.strokeStyle = p.accent
+  ctx.strokeStyle = p.bright
   ctx.lineWidth = 1.5
   ctx.beginPath()
   ctx.arc(x, y, 4, 0, TAU)
@@ -260,7 +260,9 @@ export function readout(
   ctx.globalAlpha = options.opacity ?? 1
   ctx.beginPath()
   ctx.roundRect(left + 0.5, Math.round(y - 12) + 0.5, width, 24, 4)
-  ctx.fillStyle = alpha(p.surface, 0.9)
+  // Solid, so nothing shows through its text (2026-12-01).
+  const [sr, sg, sb] = rgb(p.surface)
+  ctx.fillStyle = `rgb(${sr} ${sg} ${sb})`
   ctx.fill()
   ctx.strokeStyle = p.line
   ctx.lineWidth = 1

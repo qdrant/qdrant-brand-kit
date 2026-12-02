@@ -1,7 +1,7 @@
 import { Group, Scene, Vector3 } from "three"
 
-import { gauss } from "../../../visuals/diagrams/lib"
-import { rng } from "../../../visuals/diagrams/rand"
+import { gauss } from "@qdrant/diagrams/lib"
+import { rng } from "@qdrant/diagrams/rand"
 import { isoCamera, planes } from "./graphic-kit"
 import { boxes, illustrationView, shared, threads, type BoxSpec, type ThreadSpec } from "./illustration-kit"
 import type { ThreeScene } from "./stage"

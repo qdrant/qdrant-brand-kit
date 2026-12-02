@@ -13,7 +13,7 @@ import {
   DialogTrigger,
 } from "@qdrant/design-system/components/ui/dialog"
 import { ToggleGroup, ToggleGroupItem } from "@qdrant/design-system/components/ui/toggle-group"
-import type { DiagramStyle, Tone } from "@qdrant/web/visuals/diagrams/kit"
+import type { DiagramStyle, Tone } from "@qdrant/diagrams/kit"
 
 // The home page in one diagram style (marketing designer, 2026-12-01): a button on a style's page opens the home in a
 // modal with every graphic drawn in that style (web/visuals/diagrams/styled/), in the family picked on the page, at

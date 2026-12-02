@@ -5,6 +5,8 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 import { getSection } from "@qdrant/web/registry"
 
+import { useQueuedFrame } from "./frame-queue"
+
 // The frame's URL for one section variant.
 export function frameSrc(
   section: string,
@@ -68,6 +70,7 @@ export function FrameView({
   const height = useFrameHeight(key)
   const box = React.useRef<HTMLDivElement>(null)
   const [scale, setScale] = React.useState(1)
+  const [frameRef, frameUrl] = useQueuedFrame(frameSrc(section, variant, theme, key, query))
 
   React.useEffect(() => {
     const el = box.current
@@ -85,8 +88,8 @@ export function FrameView({
       >
         <iframe
           title={`${section} ${variant} ${theme}`}
-          src={frameSrc(section, variant, theme, key, query)}
-          loading="lazy"
+          ref={frameRef}
+          src={frameUrl}
           scrolling="no"
           className="origin-top-left border-0"
           style={{ width, height, transform: `scale(${scale})` }}
