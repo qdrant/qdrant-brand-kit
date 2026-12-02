@@ -56,7 +56,7 @@
 /* The website's lines and material (design lead, 2026-11-21): a subtle, shared structure every section draws on, before
    any pattern or shader. Both are always on, on every page (design lead, 2026-11-24, when their switches were
    removed).
-   - Lines: rails, a hairline down each side of the page, 24px outside the 1200px container, so content never
+   - Lines: rails, a hairline down each side of the page, 32px outside the 1200px container (--web-rail-gap), so content never
      touches them; seams, a hairline
      between sections; nodes, small hollow hexagons where a seam meets a rail, upright like the logo's brandmark (design lead,
      2026-11-22; lib/node.tsx).
@@ -180,11 +180,21 @@
 .web-cells {
   border-block: 1px solid var(--web-line);
 }
-/* A horizontal line inside a section reaches the rails, 24px out on each side of the container, so the lines meet
-   (design lead, 2026-11-21). Put it on a cell row, a divider or a band. */
+/* The gap between the content container and the rails (design lead, 2026-12-01; 24px before): 32px from md. On
+   phones the rails are hidden and the section's 24px padding is the edge, so lines reach out 24px there. */
+[data-web] {
+  --web-rail-gap: 24px;
+}
+@media (width >= 48rem) {
+  [data-web] {
+    --web-rail-gap: 32px;
+  }
+}
+/* A horizontal line inside a section reaches the rails, --web-rail-gap out on each side of the container, so the
+   lines meet (design lead, 2026-11-21). Put it on a cell row, a divider or a band. */
 .web-bleed {
-  margin-inline: -24px;
-  padding-inline: 24px;
+  margin-inline: calc(var(--web-rail-gap) * -1);
+  padding-inline: var(--web-rail-gap);
 }
 .web-rule {
   border-top: 1px solid var(--web-line);
@@ -245,7 +255,7 @@
   --web-grid-line: color-mix(in srgb, var(--foreground) var(--web-line-mix, 8%), var(--background));
   display: grid;
   gap: 1px;
-  margin-inline: -24px;
+  margin-inline: calc(var(--web-rail-gap) * -1);
   background: var(--web-grid-line);
   background-clip: padding-box;
   border: 1px solid var(--web-grid-line);
