@@ -42,7 +42,9 @@ export const customers = {
   names: ["HubSpot", "Bayer", "Tripadvisor", "OpenTable", "Bazaarvoice", "Flipkart", "Sprinklr", "Deutsche Telekom"],
   // Each name's logo in the customer logo library (content/customer-logos.ts).
   logos: ["hubspot", "bayer", "tripadvisor", "opentable", "bazaarvoice", "flipkart", "sprinklr", "telekom"],
-  // A wider selection for a wall of logos (2026-11-24), from the customer logo library: a proposal, not a decided list.
+  // A wider selection for the wall and the marquee (2026-11-24, kept 2026-12-01), from the customer logo library.
+  // Names without a published case study (Canva, Roche, Discord, ServiceNow, Zscaler) need product marketing's
+  // approval before a page ships them (qdrant-messaging, proof).
   wall: [
     "hubspot", "bayer", "tripadvisor", "opentable", "bazaarvoice", "flipkart", "sprinklr", "telekom", "canva", "roche",
     "discord", "perplexity", "cognizant", "dailymotion", "zscaler", "servicenow", "voiceflow", "deloitte",

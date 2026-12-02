@@ -767,6 +767,28 @@
   opacity: 0.8;
 }
 
+/* A marquee of logos (logo cloud, 2026-11-24, kept 2026-12-01): the row drifts left, 60s a lap, and holds still on hover and
+   for reduced motion; both ends fade into the page. The list is drawn twice, so a lap ends where it began. */
+.web-marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.web-marquee-track {
+  animation: web-marquee 60s linear infinite;
+}
+.web-marquee:hover .web-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes web-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-marquee-track {
+    animation: none;
+  }
+}
+
 /* ---------------------------------------------------------------------------------------------------------------
    Proposals (2026-11-24): visual enhancements to review, each behind its own switch in the studio's bottom bar
    (studio/components/web/blocks.tsx), off by default. They take the space, developer-tool and instrument themes
@@ -840,28 +862,6 @@
 [data-web-bevel="on"] .web-tray[class*="radius-xl"] > * {
   corner-shape: bevel;
   border-radius: 14px;
-}
-
-/* A marquee of logos (logo cloud, proposal 2026-11-24): the row drifts left, 60s a lap, and holds still on hover and
-   for reduced motion; both ends fade into the page. The list is drawn twice, so a lap ends where it began. */
-.web-marquee {
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.web-marquee-track {
-  animation: web-marquee 60s linear infinite;
-}
-.web-marquee:hover .web-marquee-track {
-  animation-play-state: paused;
-}
-@keyframes web-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .web-marquee-track {
-    animation: none;
-  }
 }
 
 /* A caret that blinks like the nodes, a hard step on and off every second (the CTA's command layout, proposal

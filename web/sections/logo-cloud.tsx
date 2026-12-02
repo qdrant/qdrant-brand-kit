@@ -12,8 +12,9 @@ import { type } from "../lib/type"
 
 export type LogoCloudProps = SectionProps & {
   // row: a quiet label above one row of logos. grid: logos in a hairline cell grid that reaches the rails.
-  // Proposals (2026-11-24): wall, a denser hairline grid of six across whose logos turn to their colors on hover;
-  // marquee, one row that drifts slowly sideways, faded at both ends, still on hover and for reduced motion.
+  // wall (kept 2026-12-01): a denser hairline grid of six across whose logos turn to their colors on hover.
+  // marquee (kept 2026-12-01): one row that drifts slowly sideways, faded at both ends, still on hover and for
+  // reduced motion.
   layout?: "row" | "grid" | "wall" | "marquee"
   label?: string
   // A short heading on what the logos prove, on the left above them in the h6 style, with the action on the right
