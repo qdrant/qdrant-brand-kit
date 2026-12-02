@@ -15,13 +15,13 @@ import { arrow, labelRow, mono, prefersStill, type Pt } from "./lib"
 // similar memories, which the agent then works with. Over three steps the agent stores two memories next to
 // the ones it already has, then, later, finds the two most relevant and uses them. Scores are illustrative.
 
-const CYCLE = 13
-const STEP = [0.3, 3.6, 6.9]
+export const CYCLE = 13
+export const STEP = [0.3, 3.6, 6.9]
 
-type Memory = { id: string; text: string; meta: string; score: number }
+export type Memory = { id: string; text: string; meta: string; score: number }
 
 // Memories already in the collection, then the two the agent stores.
-const MEMORIES: Memory[] = [
+export const MEMORIES: Memory[] = [
   { id: "#2207", text: "Timezone is CET", meta: "type: profile", score: 0.12 },
   { id: "#1384", text: "Deploys on k8s", meta: "type: infra", score: 0.31 },
   { id: "#3561", text: "Uses Postgres", meta: "type: infra", score: 0.27 },
@@ -33,13 +33,13 @@ const MEMORIES: Memory[] = [
   },
   { id: "#6031", text: "Uses FastAPI", meta: "type: project", score: 0.64 },
 ]
-const STORED = 3
-const FOUND = 2
-const QUERY = "which language?"
-const ranked = MEMORIES.map((m, i) => ({ ...m, i }))
+export const STORED = 3
+export const FOUND = 2
+export const QUERY = "which language?"
+export const ranked = MEMORIES.map((m, i) => ({ ...m, i }))
   .sort((a, b) => b.score - a.score)
   .slice(0, FOUND)
-const found = new Map(ranked.map((m, r) => [m.i, r]))
+export const found = new Map(ranked.map((m, r) => [m.i, r]))
 
 type State = { w: number; h: number; p: Palette; still: boolean }
 type Box = { x: number; y: number; w: number; h: number }

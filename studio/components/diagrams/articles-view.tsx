@@ -10,6 +10,8 @@ import {
   type Tone,
 } from "@qdrant/web/visuals/diagrams/kit"
 
+import { HomePreview } from "./home-preview"
+
 const pill = (on: boolean) =>
   cn(
     "rounded-md px-3 py-1.5 text-sm hover:bg-muted",
@@ -82,6 +84,10 @@ export function ArticlesView({
             </Link>
           ))}
         </nav>
+        {/* The home page with every graphic in the style and family picked here (home-preview.tsx, 2026-12-01). */}
+        <div>
+          <HomePreview style={style} tone={family} />
+        </div>
       </div>
       <ul className="flex flex-col gap-12">
         {articleFigures.map(({ id, name, family: kind, source, Figure }) => (

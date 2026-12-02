@@ -14,6 +14,10 @@ import { TAU, crosshair, isDark, prefersStill } from "./diagrams/lib"
 // points): its id, its score and its dense vector, a list of floats. The vector is the point's own direction on the
 // sphere (x, y, z), the rest of an embedding's dimensions left out; the score is the cosine similarity between it and
 // the query's direction. Ids are illustrative.
+// At rest (no pointer around the planet), the query stays still on the ring and searches nothing: no lines, no lit
+// points, and the tag reads zero, its id, score and vector all 0 (marketing designer, 2026-12-01). With no hover (a
+// touch screen) or at a phone's width, there's no query at all, no crosshair and no tag, as a phone would show it:
+// the planet and its ring alone.
 
 const NS = 1000 // points on the sphere
 const NR = 3400 // particles in the ring
@@ -39,6 +43,8 @@ const STEPS = 10
 const REST_A = Math.PI / 2 - 0.85
 const REST_R = 2.02
 const RETURN = 1.1
+// How long the tag's values take to count from 0 to a found point's (seconds).
+const COUNT = 0.35
 // The pointer works only inside this ellipse around the planet (in radii), so no line crosses the hero.
 const NEAR_X = 2.6
 const NEAR_Y = 1.5
@@ -92,8 +98,13 @@ type State = {
   tag: { x: number; y: number; ready: boolean; offX: number; offY: number; opacity: number }
   shown: Map<number, number>
   last: number
-  // Reduced motion: one finished frame, its highlights, lines and tag already in.
+  // Reduced motion: one finished frame.
   still: boolean
+  // No hover, or a phone's width: no query, no crosshair and no tag (2026-12-01).
+  noTag: boolean
+  // The tag's count (0 at rest, 1 showing a found point) and the last point it showed, so it counts back down.
+  count: number
+  counted: { i: number; score: number }
 }
 
 function setup({ width: w, height: h }: { width: number; height: number }, p: Palette): State {
@@ -153,6 +164,9 @@ function setup({ width: w, height: h }: { width: number; height: number }, p: Pa
     shown: new Map(),
     last: -1,
     still: prefersStill(),
+    noTag: typeof window !== "undefined" && window.matchMedia("(hover: none), (max-width: 767px)").matches,
+    count: 0,
+    counted: { i: -1, score: 0 },
   }
 }
 
@@ -172,12 +186,24 @@ function hex(path: Path2D, x: number, y: number, r: number) {
   path.closePath()
 }
 
-// The tag: the nearest point as Qdrant stores it, its id and score above its vector.
-function tagChip(ctx: CanvasRenderingContext2D, p: Palette, s: State, i: number, score: number, x: number, y: number, opacity: number) {
-  const v = [s.vs[i * 3] ?? 0, s.vs[i * 3 + 1] ?? 0, s.vs[i * 3 + 2] ?? 0]
-  const vector = `[${v.map((n) => n.toFixed(2)).join(", ")}, ...]`
-  const head = `id ${recordId(i)}`
-  const right = `score ${score.toFixed(3)}`
+// The tag: the nearest point as Qdrant stores it, its id and score above its vector. i < 0 is the tag at rest, all 0;
+// amount (0 to 1) scales the score and the vector, for the count from 0 up to the point's and back (2026-12-01). The
+// id is a label, not a quantity, so it shows as it is (scaled, it would flicker through unrelated numbers).
+function tagChip(
+  ctx: CanvasRenderingContext2D,
+  p: Palette,
+  s: State,
+  i: number,
+  score: number,
+  x: number,
+  y: number,
+  opacity: number,
+  amount = 1
+) {
+  const v = i < 0 ? [0, 0, 0] : [s.vs[i * 3] ?? 0, s.vs[i * 3 + 1] ?? 0, s.vs[i * 3 + 2] ?? 0]
+  const vector = `[${v.map((n) => (Math.abs(n * amount).toFixed(2) === "0.00" ? "0.00" : (n * amount).toFixed(2))).join(", ")}, ...]`
+  const head = `id ${i < 0 ? 0 : recordId(i)}`
+  const right = `score ${(score * amount).toFixed(3)}`
   ctx.save()
   ctx.font = `500 12px ${p.mono}`
   const width = Math.ceil(Math.max(ctx.measureText(vector).width, ctx.measureText(`${head}  ${right}`).width)) + 16
@@ -210,7 +236,9 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
 
   // The planet turns slowly, and leans toward the pointer while it's around the planet.
   const near =
-    pointer.inside && ((pointer.x - cx) / (R * NEAR_X)) ** 2 + ((pointer.y - cy) / (R * NEAR_Y)) ** 2 < 1
+    !s.noTag &&
+    pointer.inside &&
+    ((pointer.x - cx) / (R * NEAR_X)) ** 2 + ((pointer.y - cy) / (R * NEAR_Y)) ** 2 < 1
   const k = 1 - Math.exp(-dt * 2)
   const px = near ? (pointer.x - cx) / w : 0
   const py = near ? (pointer.y - cy) / h : 0
@@ -328,10 +356,11 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   q.near = near
   q.ready = true
 
-  // Its nearest points, within reach (0.9 radii), nearest first.
+  // Its nearest points, within reach (0.9 radii), nearest first: only while the pointer is around the planet. At rest
+  // the query searches nothing, so nothing changes on its own as the planet turns under it (2026-12-01).
   const reach = (R * 0.9) ** 2
   const best: [number, number][] = []
-  for (let i = 0; i < NS + NR; i++) {
+  for (let i = 0; near && i < NS + NR; i++) {
     if (!s.ok[i]) continue
     const d2 = (s.xs[i]! - q.x) ** 2 + (s.ys[i]! - q.y) ** 2
     if (d2 > reach) continue
@@ -371,7 +400,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     ctx.stroke()
   })
   ctx.restore()
-  crosshair(ctx, p, q.x, q.y, 0.95)
+  if (!s.noTag) crosshair(ctx, p, q.x, q.y, 0.95)
 
   // The nearest point's tag: beside it while the pointer is around the planet, beside the query at rest.
   const tag = s.tag
@@ -386,8 +415,9 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     tag.y = q.y + tag.offY + (40 - tag.offY) * back
   }
   tag.ready = true
-  tag.opacity += ((first ? 1 : 0) - tag.opacity) * e
-  if (first && tag.opacity > 0.02) {
+  // Always there on a screen with hover, at 0 while nothing is found; never on a touch screen or a phone.
+  tag.opacity += ((s.noTag ? 0 : 1) - tag.opacity) * e
+  if (first) {
     const i = first[1]
     // The query's direction: where it sits on the planet's front, or in the ring's plane beside it.
     const qx = (q.x - cx) / R
@@ -398,7 +428,15 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
       0.999,
       Math.max(0, (qx * s.vs[i * 3]! + qy * s.vs[i * 3 + 1]! + qz * s.vs[i * 3 + 2]!) / ql)
     )
-    tagChip(ctx, p, s, i, score, tag.x, tag.y, tag.opacity)
+    s.counted = { i, score }
+  }
+  // The score and the vector count up from 0 when a point is found (0.35 s, easing out), follow it while the pointer
+  // moves, and count back down to 0 when the pointer leaves, the id with them (2026-12-01).
+  s.count = s.still ? (first ? 1 : 0) : Math.min(1, Math.max(0, s.count + ((first ? 1 : -1) * dt) / COUNT))
+  if (tag.opacity > 0.02) {
+    const amount = 1 - (1 - s.count) ** 3
+    if (s.count > 0 && s.counted.i >= 0) tagChip(ctx, p, s, s.counted.i, s.counted.score, tag.x, tag.y, tag.opacity, amount)
+    else tagChip(ctx, p, s, -1, 0, tag.x, tag.y, tag.opacity)
   }
 }
 

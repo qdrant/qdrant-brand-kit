@@ -27,7 +27,17 @@ export function useFrameHeight(key: string, initial = 600) {
       if (e.data?.type === "qd-frame-height" && e.data.key === key) setHeight(Math.max(40, e.data.height))
     }
     window.addEventListener("message", onMessage)
-    return () => window.removeEventListener("message", onMessage)
+    // A frame that loaded before this listener (the first ones on a page, before it hydrates) reported its height to
+    // no one, and reports again only when it changes: read it once here (same origin) (2026-11-30).
+    const raf = requestAnimationFrame(() => {
+      const frame = document.querySelector<HTMLIFrameElement>(`iframe[src*="key=${key}"]`)
+      const root = frame?.contentDocument?.body?.querySelector<HTMLElement>("div[data-web]")
+      if (root) setHeight(Math.max(40, root.scrollHeight))
+    })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener("message", onMessage)
+    }
   }, [key])
   return height
 }

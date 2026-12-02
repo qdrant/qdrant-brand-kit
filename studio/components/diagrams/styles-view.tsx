@@ -10,6 +10,7 @@ import {
   type Tone,
 } from "@qdrant/web/visuals/diagrams/kit"
 
+import { HomePreview } from "./home-preview"
 import { Specimen, specimens } from "./specimens"
 
 const pill = (on: boolean) =>
@@ -131,7 +132,10 @@ export function StyleDetail({
         <p className="font-mono text-xs text-muted-foreground uppercase">
           {String(index + 1).padStart(2, "0")} · {style.theme} · exploring
         </p>
-        <h2 className="text-2xl font-semibold">{style.name}</h2>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h2 className="text-2xl font-semibold">{style.name}</h2>
+          <HomePreview style={style} tone={family} />
+        </div>
         <p className="text-muted-foreground">{style.description}</p>
         <p className="text-sm text-muted-foreground">From {style.from}.</p>
       </header>

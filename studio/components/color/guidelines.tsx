@@ -27,6 +27,9 @@ import {
   guideSections,
   productShares,
   shareLabels,
+  spaceImages,
+  spaceImagesAverage,
+  spaceImagesPath,
   websiteShares,
   type BrandRatio,
   type GuideSection,
@@ -385,6 +388,7 @@ const shareStyle: Record<ShareKey, React.CSSProperties> = {
     background: `linear-gradient(90deg, ${c("blue", 900)}, ${c("blue", 600)})`,
   },
   card: { background: c("neutral", 0) },
+  warm: { background: c("orange", 500) },
   supporting: {
     background: `linear-gradient(90deg, ${c("teal", 600)} 0 16.67%, ${c("blue", 400)} 16.67% 33.33%, ${c("purple", 700)} 33.33% 50%, ${c("orange", 500)} 50% 66.67%, ${c("cyan", 500)} 66.67% 83.33%, ${c("pink", 500)} 83.33%)`,
   },
@@ -448,7 +452,13 @@ function ProportionsVisual() {
         <Caption>Brand, by colorway</Caption>
         <div className="grid gap-x-6 gap-y-10 lg:grid-cols-2">
           {brandRatios.map((r) => (
-            <div key={r.id} className="flex flex-col gap-3">
+            <div
+              key={r.id}
+              className={cn(
+                "flex flex-col gap-3",
+                r.id === "imagery" && "lg:col-span-2"
+              )}
+            >
               <div className="flex flex-col gap-0.5">
                 <span className="text-sm font-semibold">{r.name}</span>
                 <span className="text-xs text-muted-foreground">
@@ -456,13 +466,13 @@ function ProportionsVisual() {
                 </span>
               </div>
               {r.pattern ? (
-                <CreativeMock ratio={r} />
+                <>
+                  <CreativeMock ratio={r} />
+                  <RatioBar shares={r.shares} />
+                </>
               ) : (
-                <div className="grid h-24 place-items-center rounded-md border border-dashed text-xs text-muted-foreground">
-                  A space image is generated new for each creative
-                </div>
+                <SpaceImagery creative={r.shares} />
               )}
-              <RatioBar shares={r.shares} />
             </div>
           ))}
         </div>
@@ -518,6 +528,46 @@ function ProportionsVisual() {
         <Caption>Product, one screen</Caption>
         <RatioBar shares={productShares} className="max-w-3xl" />
         <Both>{(mode) => <ProductMock mode={mode} />}</Both>
+      </div>
+    </div>
+  )
+}
+
+// Space imagery (marketing designer, 2026-12-01): the creative measured as a whole, then six approved space images,
+// each with its own colors measured pixel by pixel (lib/color-guidelines.ts says how), and the six together. A space
+// image is generated new for each creative; these show the range.
+function SpaceImagery({ creative }: { creative: Share[] }) {
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="grid gap-x-6 gap-y-4 lg:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <span className="text-xs font-medium">The creative, as a whole</span>
+          <RatioBar shares={creative} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <span className="text-xs font-medium">
+            The six images below, together
+          </span>
+          <RatioBar shares={spaceImagesAverage} />
+        </div>
+      </div>
+      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {spaceImages.map((image) => (
+          <figure key={image.file} className="flex flex-col gap-3">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border bg-neutral-950">
+              <Image
+                src={`${spaceImagesPath}/${image.file}`}
+                alt={image.name}
+                width={image.width}
+                height={image.height}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="absolute inset-0 size-full object-cover"
+              />
+            </div>
+            <figcaption className="text-xs font-medium">{image.name}</figcaption>
+            <RatioBar shares={image.shares} />
+          </figure>
+        ))}
       </div>
     </div>
   )

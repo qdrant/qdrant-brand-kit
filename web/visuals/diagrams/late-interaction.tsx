@@ -17,14 +17,14 @@ import { TAU, gauss, ids, labelRow, prefersStill, readout } from "./lib"
 // scored in turn and ranked below.
 
 const DIM = 24
-const NQ = 8
-const ND = 20
-const CYCLE = 8
-const DOCS = 3
-const ROW = 0.5
-const SCAN = 0.016
+export const NQ = 8
+export const ND = 20
+export const CYCLE = 8
+export const DOCS = 3
+export const ROW = 0.5
+export const SCAN = 0.016
 
-type Doc = {
+export type Doc = {
   id: string
   sim: number[][]
   max: number[]
@@ -45,7 +45,7 @@ function unit(v: number[]) {
   return v.map((x) => x / n)
 }
 
-function makeDocs(set: number): Doc[] {
+export function makeDocs(set: number): Doc[] {
   const rand = rng(900 + set)
   const random = () => unit(Array.from({ length: DIM }, () => gauss(rand)))
   const query = Array.from({ length: NQ }, random)

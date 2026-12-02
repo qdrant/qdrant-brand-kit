@@ -241,5 +241,69 @@ const stills = [
   }),
 ]
 
-// Each simple version right after its animated one.
-export const graphicPatterns = animated.flatMap((pattern, i) => [pattern, stills[i]!])
+// Illustrative versions (2026-11-30): the home page's four ideas as pictures, not diagrams: no numbers, no labels,
+// built from hexagons (three/illustration-kit.ts). They stretch the Graphics rule, which asks for true diagrams.
+const illustrative = (what: string): PatternNote[] => [
+  ENGINE,
+  {
+    rule: "Graphics are diagrams, true to the docs",
+    source: "web/guidelines.ts",
+    text: `An illustration, not a diagram: it shows the idea (${what}) with no data, numbers or labels. The rule asks for diagrams that show how Qdrant works; this is a trial of the other way.`,
+  },
+  {
+    rule: "Slow or still, and subtle",
+    source: "web/AGENTS.md, Adding a pattern",
+    text: "A slow loop: a light runs through it and it sways a little, drawn at 30 fps at most, and it leans slightly toward the pointer. Reduced motion shows it still, the light off.",
+  },
+]
+
+// In the same order as the home page's first four animated ones.
+const illustrations = [
+  threePattern({
+    id: "graphic-hybrid-fusion-illustrative",
+    name: "Graphic: Hybrid search, illustrative",
+    kind: "surface",
+    category: "graphic",
+    description:
+      "Hybrid search as a picture: two orbits that cross, keywords as a few large hexagons and meaning as many small ones, a light running around each, and threads carrying both into one result where they meet.",
+    notes: illustrative("two searches, keyword and meaning, fused into one result"),
+    load: () => import("./three/illustrate-hybrid"),
+  }),
+  threePattern({
+    id: "graphic-late-interaction-illustrative",
+    name: "Graphic: Multivector, illustrative",
+    kind: "surface",
+    category: "graphic",
+    description:
+      "Multivector as a picture: a query's tokens in a row and a document's tokens as a field across from it, each query token threaded to the document token that matches it best.",
+    notes: illustrative("a query as many vectors, each matched to its best token in the document"),
+    load: () => import("./three/illustrate-multivector"),
+  }),
+  threePattern({
+    id: "graphic-filtered-route-illustrative",
+    name: "Graphic: One-stage filtering, illustrative",
+    kind: "surface",
+    category: "graphic",
+    description:
+      "One-stage filtering as a picture: three layers of points, the matching ones standing as hexagons, and one lit path down through the layers that steps only on matching points, to a result that already matches.",
+    notes: illustrative("the filter applied during the search, so the path only touches matching points"),
+    load: () => import("./three/illustrate-filtering"),
+  }),
+  threePattern({
+    id: "graphic-rerank-funnel-illustrative",
+    name: "Graphic: Reranking, illustrative",
+    kind: "surface",
+    category: "graphic",
+    description:
+      "Reranking as a picture: rings of candidates, many and small outside, fewer and larger within, turning slowly, and at the center the few that win, standing tall and ranked.",
+    notes: illustrative("many candidates narrowed to the few best"),
+    load: () => import("./three/illustrate-rerank"),
+  }),
+]
+
+// Each simple version right after its animated one, then the illustrative one where there is one.
+export const graphicPatterns = animated.flatMap((pattern, i) => [
+  pattern,
+  stills[i]!,
+  ...(illustrations[i] ? [illustrations[i]] : []),
+])

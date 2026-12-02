@@ -20,11 +20,15 @@ import { Rag } from "./diagrams/rag"
 import { Recommend } from "./diagrams/recommend"
 import { Rerank } from "./diagrams/rerank"
 import { Storage } from "./diagrams/storage"
+import { StyledOr } from "./diagrams/styled"
 import { BrowserWindow } from "./browser-window"
 import { VectorPlanet } from "./vector-planet"
 
 // The home page's visuals (design lead, 2026-11-26): diagrams drawn in the Space signatures' style instead of the
 // site's PNG and JPG illustrations, each checked against the current documentation, and code from the docs.
+// Each graphic also has a version built with the diagram kit (diagrams/styled/), shown instead when a page sets a
+// diagram style: the studio's Diagrams, Styles opens the home in one style (2026-12-01, exploring). The website sets
+// none, so it shows these.
 
 // The hero: a planet of vectors in its ring, a query connected to its nearest points (instead of the site's astronaut
 // photo), on the right of the split hero (design lead, 2026-11-30).
@@ -67,7 +71,9 @@ export function MetadataFilterCode() {
 export function HybridDiagram() {
   return (
     <DiagramFrame aspect="552 / 320" className="max-sm:aspect-square!">
-      <Hybrid />
+      <StyledOr id="hybrid">
+        <Hybrid />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -76,7 +82,9 @@ export function HybridDiagram() {
 export function MultivectorDiagram() {
   return (
     <DiagramFrame aspect="552 / 400" className="max-sm:aspect-square!">
-      <LateInteraction />
+      <StyledOr id="late-interaction">
+        <LateInteraction />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -86,7 +94,9 @@ export function MultivectorDiagram() {
 export function FilteringDiagram() {
   return (
     <DiagramFrame aspect="552 / 420">
-      <FilteredRoute />
+      <StyledOr id="filtered-route">
+        <FilteredRoute />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -95,7 +105,9 @@ export function FilteringDiagram() {
 export function QuantizationDiagram() {
   return (
     <DiagramFrame aspect="1 / 1">
-      <Quantization />
+      <StyledOr id="quantization">
+        <Quantization />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -104,7 +116,9 @@ export function QuantizationDiagram() {
 export function SemanticSearchDiagram() {
   return (
     <DiagramFrame width={720} aspect="16 / 9">
-      <Projector />
+      <StyledOr id="projector">
+        <Projector />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -113,7 +127,9 @@ export function SemanticSearchDiagram() {
 export function RerankDiagram() {
   return (
     <DiagramFrame aspect="552 / 400">
-      <Rerank />
+      <StyledOr id="rerank">
+        <Rerank />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -122,7 +138,9 @@ export function RerankDiagram() {
 export function BenchmarkDiagram() {
   return (
     <DiagramFrame aspect="1 / 1">
-      <Benchmark />
+      <StyledOr id="benchmark">
+        <Benchmark />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -130,7 +148,9 @@ export function BenchmarkDiagram() {
 export function IndexingDiagram() {
   return (
     <DiagramFrame aspect="1 / 1">
-      <Indexing />
+      <StyledOr id="indexing">
+        <Indexing />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -138,7 +158,9 @@ export function IndexingDiagram() {
 export function StorageDiagram() {
   return (
     <DiagramFrame aspect="1 / 1">
-      <Storage />
+      <StyledOr id="storage">
+        <Storage />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -147,7 +169,9 @@ export function StorageDiagram() {
 export function InferenceDiagram() {
   return (
     <DiagramFrame width={720} aspect="16 / 10">
-      <Inference />
+      <StyledOr id="inference">
+        <Inference />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -156,7 +180,9 @@ export function InferenceDiagram() {
 export function RagDiagram() {
   return (
     <DiagramFrame width={720} aspect="16 / 9">
-      <Rag />
+      <StyledOr id="rag">
+        <Rag />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -164,7 +190,9 @@ export function RagDiagram() {
 export function AgentMemoryDiagram() {
   return (
     <DiagramFrame width={720} aspect="16 / 9">
-      <AgentMemory />
+      <StyledOr id="agent-memory">
+        <AgentMemory />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -172,7 +200,9 @@ export function AgentMemoryDiagram() {
 export function RecommendDiagram() {
   return (
     <DiagramFrame width={720} aspect="16 / 9">
-      <Recommend />
+      <StyledOr id="recommend">
+        <Recommend />
+      </StyledOr>
     </DiagramFrame>
   )
 }
@@ -180,7 +210,9 @@ export function RecommendDiagram() {
 export function AnomalyDiagram() {
   return (
     <DiagramFrame width={720} aspect="16 / 9">
-      <Anomaly />
+      <StyledOr id="anomaly">
+        <Anomaly />
+      </StyledOr>
     </DiagramFrame>
   )
 }

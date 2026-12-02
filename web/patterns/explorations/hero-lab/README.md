@@ -57,6 +57,14 @@
 >   class's color, blue to red-orange, by their hash; `starTint()` and `starColor()` in the kit's GLSL), a spiral galaxy with blue arms and a warm bulge (`core`, which also warms the bulge's points), and an
 >   emission nebula in brown dust, dusty rose and teal (`hero-space.tsx`, `REAL`). The crosshair takes `cross`, and
 >   `.hs-real` turns the readouts' values a warm starlight.
+> - **A 50/50 hero** (`hero-space.tsx`, `deep-field-data.js`, the marketing designer, 2026-11-30): in the website's
+>   split hero the layer takes the section's right half, down to the bottom of the columns, its left and bottom edges
+>   fading, with the planet, the galaxy or the nebula in its middle and no quiet zone (no text over it). Deep field's
+>   readout flips to the lens's left where it wouldn't fit before the right edge.
+> - **Vector galaxy's night side in light** (`vector-galaxy.js`, the marketing designer, 2026-11-30): in ink, the
+>   night side's dim points vanished into the paper and the body was a shade of the paper, so it read as an empty hole.
+>   It now keeps its points as a finer, lighter stipple (a floor on their size and ink), and the body takes a soft
+>   wash of the data's ink that deepens toward the night side. Dark is unchanged.
 
 Three animated backgrounds from the Qdrant hero lab, packaged as background layers only. They don't touch your
 title, text, buttons or stats. You place them behind your content and set their position, responsive behaviour and
