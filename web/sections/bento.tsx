@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Plate } from "../lib/plate"
-import { PatternLayers } from "../patterns"
+import { pixelDriftOpen } from "../patterns/explorations"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { Feature } from "../content/sections"
@@ -149,12 +149,12 @@ export function Bento({
         <div className="grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
           <Plate className="relative flex flex-col gap-6 rounded-xl p-8 lg:row-span-2">
             {/* A subtle pattern fills the tall tile's empty bottom: Pixel drift, faded up into the list (design lead,
-                2026-11-26). */}
+                2026-11-26), and full to the tile's bottom edge, where there's no text to quiet it for (2026-12-01). */}
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 [mask-image:linear-gradient(to_top,black,transparent)] opacity-70"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden rounded-b-xl [mask-image:linear-gradient(to_top,black,transparent)] opacity-70"
             >
-              <PatternLayers ids="pixel-drift" />
+              <pixelDriftOpen.Layer />
             </span>
             {list?.title && (
               <h3 className={cn(heading.card, "relative")}>{list.title}</h3>

@@ -83,6 +83,50 @@ const HORIZON_FIELD = {
   seed: 7,
 } as const
 
+// Pixel drift's look, shared with its open version below.
+const pixelDriftLook = {
+  id: "pixel-drift",
+  name: "Pixel drift",
+  kind: "surface",
+  description: "Dithered hexagons along a 40° gradient, thinning out as it drifts.",
+  // From: Pattern Studio, Deploy Card, 6.
+  notes: [
+    LOOPS,
+    {
+      rule: "No twinkling stars behind data",
+      source: "design-system/DESIGN.md, References: Space, subtly",
+      text: "Its dither turns single hexagons on and off as the noise drifts, which can read as twinkling.",
+    },
+  ],
+  params: {
+    layout: "grid",
+    cell: 10,
+    shape: "gradient",
+    rotation: 40,
+    size: 1,
+    shaping: "fill",
+    softness: 1.2,
+    noiseAmount: 0.45,
+    blend: "add",
+    noiseScale: 4,
+    octaves: 2,
+    warp: 0,
+    element: "hexagon",
+    orientation: "fixed",
+    elementRotation: 30,
+    scale: 0.7,
+    sizeByValue: false,
+    density: "stochastic",
+    threshold: 0,
+    seed: 7,
+  },
+} satisfies Parameters<typeof generativePattern>[0]
+
+// Pixel drift without its own fade (design lead, 2026-12-01): for a tile whose text sits above the pattern (the
+// bento's checklist), which fades the pattern up into the text itself and leaves the empty edge unshaded. Not
+// listed, so it isn't offered as a pattern of its own.
+export const pixelDriftOpen = generativePattern({ ...pixelDriftLook, id: "pixel-drift-open", fade: false })
+
 export const explorations: PatternDefinition[] = [
   // Recreated from a screenshot (2026-11-23) with what the repo already has: Hex pulse's rings of hexagons on a hex
   // grid, drawn as outlines like the brand's Generative-Hexagon patterns, over the brand backdrop's direction
@@ -304,43 +348,7 @@ export const explorations: PatternDefinition[] = [
       threshold: 0.02,
     },
   }),
-  generativePattern({
-    id: "pixel-drift",
-    name: "Pixel drift",
-    kind: "surface",
-    description: "Dithered hexagons along a 40° gradient, thinning out as it drifts.",
-    // From: Pattern Studio, Deploy Card, 6.
-    notes: [
-      LOOPS,
-      {
-        rule: "No twinkling stars behind data",
-        source: "design-system/DESIGN.md, References: Space, subtly",
-        text: "Its dither turns single hexagons on and off as the noise drifts, which can read as twinkling.",
-      },
-    ],
-    params: {
-      layout: "grid",
-      cell: 10,
-      shape: "gradient",
-      rotation: 40,
-      size: 1,
-      shaping: "fill",
-      softness: 1.2,
-      noiseAmount: 0.45,
-      blend: "add",
-      noiseScale: 4,
-      octaves: 2,
-      warp: 0,
-      element: "hexagon",
-      orientation: "fixed",
-      elementRotation: 30,
-      scale: 0.7,
-      sizeByValue: false,
-      density: "stochastic",
-      threshold: 0,
-      seed: 7,
-    },
-  }),
+  generativePattern(pixelDriftLook),
   generativePattern({
     id: "terminal",
     name: "Terminal",

@@ -307,8 +307,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A tall checklist tile ends in a pattern",
-        text: "When a bento's checklist tile is taller than its list, Pixel drift fills its bottom half, faded up into the list, so the space isn't empty.",
-        decided: "Design lead, 2026-11-26",
+        text: "When a bento's checklist tile is taller than its list, Pixel drift fills its bottom half, faded up into the list, so the space isn't empty. A pattern in a card fades only toward the card's text, to keep it clear; the card's edge with no text keeps the pattern full, with no shade over it (2026-12-01).",
+        decided: "Design lead, 2026-11-26 and 2026-12-01",
         source: "web/sections/bento.tsx",
       },
       {
