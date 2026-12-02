@@ -22,27 +22,30 @@ const BAR = 40 // the top bar with the dots
 // The window's frame (exploring, design lead, 2026-11-30; the studio's App tab, Windows, compares them with what
 // sits around the window in window-looks.tsx). "plate" is the decided one, qdrant.tech's.
 // - plate: the website's plate as the bezel, the three dots, the app inset with rounded top corners.
-// - glass: a translucent bezel that lets the page's light through, a hairline rim and highlight.
+// - glass: a translucent bezel that lets the page's light through, a hairline rim and highlight. Its sides are 6px on the
+//   page and its rim 1px at any scale, the website's tray (web-tray: 6px inside a 1px line; design lead, 2026-12-01).
 // - titlebar: a desktop window's title bar, the dots and the page's address in a pill, the app edge to edge.
 // - mono: the website's hairlines, square corners and a mono caption across the top, like a terminal.
 // - bare: no bar, the app alone in a rounded hairline frame.
 export type WindowChrome = "plate" | "glass" | "titlebar" | "mono" | "bare"
 
-// The frame's top corners, px at the app's own size, for the glow's hairline to follow.
+// Each frame's bezel and bar, px at the app's own size, or `side` in px on the page (glass); and its top corners, for
+// the hover line to follow (app px, plus the side).
 const chromes: Record<
   WindowChrome,
-  { bezel: number; bar: number; radius: number }
+  { bezel: number; bar: number; radius: number; side?: number }
 > = {
   plate: { bezel: BEZEL, bar: BAR, radius: 28 },
-  glass: { bezel: BEZEL, bar: BAR, radius: 28 },
+  glass: { bezel: 0, side: 6, bar: BAR, radius: 14 },
   titlebar: { bezel: 0, bar: 44, radius: 12 },
   mono: { bezel: 0, bar: 36, radius: 0 },
   bare: { bezel: 0, bar: 0, radius: 16 },
 }
 
-// The edge glow (W-03 in the studio's App tab, Windows; testing on the pages, design lead, 2026-12-01): a hairline
-// along the window's top and sides running indigo to purple to amaranth, and its soft glow on the page behind, fading
-// out with the window at the bottom. After Shopify Editions. The palette's colors, behind the app, aria-hidden.
+// The hover line (testing on the pages, design lead, 2026-12-01; it replaced W-03's edge glow the same day): a line
+// along the window's top and sides running indigo to purple to amaranth, behind the glass, so the glass softens it,
+// shown faintly only while the pointer is over the window. No light on the page behind. The palette's colors,
+// aria-hidden.
 const glowColors =
   "var(--qd-color-indigo-400), var(--qd-color-purple-400), var(--qd-color-amaranth-400)"
 
@@ -60,12 +63,17 @@ function Dots() {
 function Frame({
   chrome,
   height,
+  side,
+  edge,
   address,
   caption,
   children,
 }: {
   chrome: WindowChrome
   height: number
+  // The glass's sides and rim, px at the app's own size (6px and 1px on the page).
+  side: number
+  edge: number
   address: string
   caption: string
   children: React.ReactNode
@@ -85,8 +93,14 @@ function Frame({
     case "glass":
       return (
         <div
-          className="flex flex-col rounded-t-[28px] border border-b-0 border-white/12 bg-white/6 px-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.14)] backdrop-blur-xl light:border-black/10 light:bg-white/50 light:shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]"
-          style={{ height }}
+          className="flex flex-col border-white/12 bg-white/6 shadow-[inset_0_1px_0_rgb(255_255_255/0.14)] backdrop-blur-xl light:border-black/10 light:bg-white/50 light:shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]"
+          style={{
+            height,
+            paddingInline: side,
+            borderStyle: "solid",
+            borderWidth: `${edge}px ${edge}px 0`,
+            borderRadius: `${14 + side}px ${14 + side}px 0 0`,
+          }}
         >
           <div className="flex h-10 shrink-0 items-center gap-2 px-3">
             <Dots />
@@ -182,12 +196,12 @@ export function BrowserWindow({
   // The address in the title bar, and the caption across a mono bar.
   address?: string
   caption?: string
-  // The edge glow (testing): a lit hairline along the window's edge and its glow on the page.
+  // The hover line (testing): a faint line along the window's edge, behind the glass, while the pointer is over it.
   glow?: boolean
   className?: string
   children: React.ReactNode
 }) {
-  const { bezel, bar, radius } = chromes[chrome]
+  const { bezel, bar, radius, side: sidePx = 0 } = chromes[chrome]
   const frameW = width + bezel * 2
   const frameH = height + bar
   const ref = React.useRef<HTMLDivElement>(null)
@@ -199,7 +213,8 @@ export function BrowserWindow({
     const el = ref.current
     if (!el) return
     const fit = () => {
-      const fits = Math.min(maxWidth / frameW, el.clientWidth / frameW)
+      // The glass's sides are px on the page, so they come off the width before the app is fitted.
+      const fits = (Math.min(maxWidth, el.clientWidth) - sidePx * 2) / frameW
       setScale(Math.max(minScale, fits))
       setBleed(
         fits < minScale
@@ -219,38 +234,44 @@ export function BrowserWindow({
       observer.disconnect()
       window.removeEventListener("resize", fit)
     }
-  }, [frameW, maxWidth, minScale])
+  }, [frameW, maxWidth, minScale, sidePx])
+
+  // The glass's sides and rim at the app's own size, so they're 6px and 1px on the page.
+  const side = sidePx / scale
+  const edge = sidePx ? 1 / scale : 0
+  const outer = (radius + side) * scale
 
   return (
     // The outer box measures the page's column; the window inside runs past it to the screen's edge on a phone.
-    <div
-      ref={ref}
-      className={cn("w-full", glow && "relative isolate", className)}
-      style={{ maxWidth }}
-    >
-      {glow && (
-        <div
-          aria-hidden
-          // The upper part only, so the glow fades down the sides by its own blur; a mask would clip the blur.
-          className="pointer-events-none absolute top-0 left-0 -z-10 h-1/2 opacity-50 blur-2xl"
-          style={{
-            right: -bleed,
-            borderRadius: `${radius * scale}px ${radius * scale}px 0 0`,
-            background: `linear-gradient(to right, ${glowColors})`,
-          }}
-        />
-      )}
+    <div ref={ref} className={cn("w-full", className)} style={{ maxWidth }}>
       <div
         role={still ? "img" : "group"}
         aria-label={label}
         // A section may turn pointer events off on a bare visual (the hero); an interactive window takes them back. Clip,
         // not hidden: a focused control can't scroll the frame itself.
         className={cn(
-          "relative overflow-clip",
+          "group/window relative overflow-clip",
           !still && "pointer-events-auto"
         )}
         style={{ height: frameH * scale, marginRight: -bleed }}
       >
+        {glow && (
+          // The line: a gradient band on the window's top and sides, its middle masked out, drawn first so the glass
+          // sits over it and softens it. Hidden until the pointer is over the window.
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/window:opacity-60"
+            style={{
+              // As wide as the glass's side and rim, so it tints the glass faintly; a thin line vanishes in its blur.
+              border: `${sidePx ? sidePx + 1 : 2}px solid transparent`,
+              borderBottom: 0,
+              borderRadius: `${outer}px ${outer}px 0 0`,
+              background: `linear-gradient(to right, ${glowColors}) border-box`,
+              mask: "linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0)",
+              maskComposite: "exclude",
+            }}
+          />
+        )}
         <PortalHost>
           <div
             inert={still}
@@ -258,7 +279,7 @@ export function BrowserWindow({
             className="text-foreground"
             // Scaled with a transform; its menus open in PortalHost's unscaled layer, beside their controls.
             style={{
-              width: frameW,
+              width: frameW + side * 2,
               transform: `scale(${scale})`,
               transformOrigin: "top left",
             }}
@@ -266,6 +287,8 @@ export function BrowserWindow({
             <Frame
               chrome={chrome}
               height={frameH}
+              side={side}
+              edge={edge}
               address={address}
               caption={caption}
             >
@@ -273,22 +296,6 @@ export function BrowserWindow({
             </Frame>
           </div>
         </PortalHost>
-        {glow && (
-          // The hairline: a gradient border on the window's top and sides, its middle masked out.
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              border: "1px solid transparent",
-              borderBottom: 0,
-              // Both sides lit, on a phone too, where the right side sits at the screen's edge (design lead, 2026-12-01).
-              borderRadius: `${radius * scale}px ${radius * scale}px 0 0`,
-              background: `linear-gradient(to right, ${glowColors}) border-box`,
-              mask: "linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0)",
-              maskComposite: "exclude",
-            }}
-          />
-        )}
         {fade && (
           <div
             aria-hidden
