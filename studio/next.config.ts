@@ -2,7 +2,7 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   // The design system and the web sections are workspace packages written in TypeScript.
-  transpilePackages: ["@qdrant/design-system", "@qdrant/web"],
+  transpilePackages: ["@qdrant/design-system", "@qdrant/web", "@qdrant/diagrams"],
   // Don't let `next dev` write its own block into AGENTS.md: this repo's agent rules are kept by hand.
   agentRules: false,
   // Some shadcn example demos show remote avatars and photos. The studio never ships, so skip optimizing.

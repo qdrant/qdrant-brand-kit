@@ -10,7 +10,7 @@ import {
   clear,
   type CanvasScene,
   type Palette,
-} from "../scene"
+} from "../canvas"
 import {
   cells,
   chip,
@@ -37,10 +37,10 @@ import {
   text,
   type DiagramStyle,
   type PointBar,
-} from "./kit"
-import { DiagramFigure } from "./kit/figure"
-import { nearest, prefersStill, type Pt } from "./lib"
-import { neighborGraph, rng, spread } from "./rand"
+} from "../kit"
+import { DiagramFigure } from "../figure"
+import { nearest, prefersStill, type Pt } from "../lib"
+import { neighborGraph, rng, spread } from "../rand"
 
 // Reference figures (2026-11-30, the design lead's request): seven of qdrant.tech's article and docs figures (the
 // "island" figures in qdrant/landing_page), one per family, rebuilt with the diagram kit so the team has a model for

@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng, spread, type Point } from "./rand"
+import { clamp, ease, rng, spread, type Point } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -18,7 +18,7 @@ import {
   readout,
   textWidth,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 
 // Native Cloud Inference (qdrant.tech/documentation/cloud/inference): the request carries raw text or an image;
 // the cluster embeds it with a hosted model and runs the search, in one round trip. The input changes every

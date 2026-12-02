@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease } from "./rand"
+import { clamp, ease } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -8,7 +8,7 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { arrow, labelRow, mono, prefersStill, type Pt } from "./lib"
+import { arrow, labelRow, mono, prefersStill, type Pt } from "@qdrant/diagrams/lib"
 
 // Agent memory, as in Qdrant's MCP server (mcp-server-qdrant): a semantic memory layer with two tools.
 // qdrant-store writes a piece of information with its metadata; qdrant-find takes a query and returns the most

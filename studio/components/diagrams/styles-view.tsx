@@ -8,7 +8,7 @@ import {
   tones,
   type DiagramStyle,
   type Tone,
-} from "@qdrant/web/visuals/diagrams/kit"
+} from "@qdrant/diagrams/kit"
 
 import { Specimen, specimens } from "./specimens"
 
@@ -37,9 +37,13 @@ export function SpecimenPlate({
       data-web
       data-context="marketing"
       data-theme={theme}
-      className="w-fit max-w-full overflow-hidden rounded-lg border bg-card text-foreground"
+      className="w-fit max-w-full overflow-hidden rounded-lg border bg-(--card) text-foreground"
     >
-      <div data-theme={theme} data-diagram-tone={tone ?? style.tone}>
+      <div
+        data-theme={theme}
+        data-diagram-tone={tone ?? style.tone}
+        className="bg-(--card)"
+      >
         <Specimen style={style} specimen={specimen} still={still} />
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -19,7 +19,7 @@ import {
   textWidth,
   type Box,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 
 // Anomaly detection with Qdrant: normal data is indexed as a baseline; each new item searches its k nearest
 // neighbors in it, and when its distance to them (the mean of the k) is past a threshold, it's flagged.

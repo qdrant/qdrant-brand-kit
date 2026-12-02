@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng, spread, type Point } from "./rand"
+import { clamp, ease, rng, spread, type Point } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -19,7 +19,7 @@ import {
   prefersStill,
   readout,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 
 // RAG, as in Qdrant's RAG tutorials: the question is embedded (dense and sparse), Qdrant returns the top 3
 // chunks (query_points with limit=3, with a payload filter), their text goes into the prompt as context, and

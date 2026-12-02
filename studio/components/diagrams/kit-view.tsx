@@ -9,7 +9,7 @@ import {
   kitPartsMore,
   tones,
   type Tone,
-} from "@qdrant/web/visuals/diagrams/kit"
+} from "@qdrant/diagrams/kit"
 
 import { InteractiveExample } from "./interactive-example"
 import { PartsCatalog } from "./parts-catalog"
@@ -127,8 +127,8 @@ export function KitView({ styleId, tone }: { styleId?: string; tone?: Tone }) {
             line under it that says in words what the drawing shows, read out to
             screen readers and keeping its height so the page never jumps.{" "}
             <code className="font-mono text-xs">DiagramFigure</code>{" "}
-            (web/visuals/diagrams/kit/figure.tsx) gives any diagram that frame,
-            with the design system&apos;s toggle group.
+            (diagrams/figure.tsx) gives any diagram that frame, with the design
+            system&apos;s toggle group.
           </p>
         </div>
         <InteractiveExample style={style} tone={family} />

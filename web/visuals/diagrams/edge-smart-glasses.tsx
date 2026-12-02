@@ -1,6 +1,6 @@
 "use client"
 
-import { ease } from "./rand"
+import { ease } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -8,7 +8,7 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { labelRow, prefersStill, readout, textWidth, type Box } from "./lib"
+import { labelRow, prefersStill, readout, textWidth, type Box } from "@qdrant/diagrams/lib"
 import {
   boundary,
   brackets,

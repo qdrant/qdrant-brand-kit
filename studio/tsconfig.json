@@ -33,6 +33,9 @@
       ],
       "@qdrant/web/*": [
         "../web/*"
+      ],
+      "@qdrant/diagrams/*": [
+        "../diagrams/*"
       ]
     },
     "incremental": true

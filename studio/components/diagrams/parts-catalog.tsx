@@ -60,17 +60,17 @@ import {
   vectorText,
   type DiagramStyle,
   type Glyph,
-} from "@qdrant/web/visuals/diagrams/kit"
-import { gauss } from "@qdrant/web/visuals/diagrams/lib"
-import { neighborGraph, rng, spread } from "@qdrant/web/visuals/diagrams/rand"
+} from "@qdrant/diagrams/kit"
+import { gauss } from "@qdrant/diagrams/lib"
+import { neighborGraph, rng, spread } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   clear,
   type CanvasScene,
   type Palette,
-} from "@qdrant/web/visuals/scene"
+} from "@qdrant/diagrams/canvas"
 
-// The kit's catalog (studio, Diagrams, Kit; 2026-11-30): every composite part (web/visuals/diagrams/kit/parts.ts) on
+// The kit's catalog (studio, Diagrams, Kit; 2026-11-30): every composite part (diagrams/kit/parts.ts) on
 // a small example, in the chosen style and family. Values are illustrative unless they say otherwise: the quantization
 // sizes are real (float32 4 bytes a dimension, int8 1 byte, binary 1 bit; docs: guides/quantization), 384 is
 // all-MiniLM-L6-v2's dimension count, and RRF's k = 2 is Qdrant's default (docs: search/hybrid-queries).
@@ -859,7 +859,7 @@ export function PartsCatalog({
           <div
             data-web
             data-context="marketing"
-            className="w-fit overflow-hidden rounded-lg border bg-card text-foreground"
+            className="w-fit overflow-hidden rounded-lg border bg-(--card) text-foreground"
           >
             <div data-diagram-tone={tone ?? style.tone}>
               <PartCanvas style={style} id={part.id} />

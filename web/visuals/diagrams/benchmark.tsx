@@ -8,8 +8,8 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { labelRow, mono, prefersStill, textWidth } from "./lib"
-import { clamp, ease } from "./rand"
+import { labelRow, mono, prefersStill, textWidth } from "@qdrant/diagrams/lib"
+import { clamp, ease } from "@qdrant/diagrams/rand"
 
 // The single node benchmark (home page, "Performance by Design", "Highest-Performance Vector Search Engine";
 // design lead, 2026-11-26), instead of the site's chart image. Only the published figures in content/platform.ts,

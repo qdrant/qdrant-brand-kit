@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease } from "./rand"
+import { clamp, ease } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -16,7 +16,7 @@ import {
   prefersStill,
   readout,
   textWidth,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 import { SHARD, box, nodeName, shard } from "./cluster-marks"
 
 // Private Cloud, on-premise (qdrant.tech/documentation/private-cloud, checked 2026-11-26): Qdrant clusters run in your

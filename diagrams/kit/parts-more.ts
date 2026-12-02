@@ -1,4 +1,4 @@
-import { alpha, type Palette } from "../../scene"
+import { alpha, type Palette } from "../canvas"
 import { TAU, poly, type Box, type Pt } from "../lib"
 import { clamp } from "../rand"
 import { chip, isDark, measure, setGlow, text } from "./draw"

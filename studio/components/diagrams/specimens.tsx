@@ -19,7 +19,7 @@ import {
   vectorBars,
   zone,
   type DiagramStyle,
-} from "@qdrant/web/visuals/diagrams/kit"
+} from "@qdrant/diagrams/kit"
 import {
   gauss,
   ids,
@@ -27,17 +27,17 @@ import {
   prefersStill,
   type Box,
   type Pt,
-} from "@qdrant/web/visuals/diagrams/lib"
-import { rng, spread } from "@qdrant/web/visuals/diagrams/rand"
+} from "@qdrant/diagrams/lib"
+import { rng, spread } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   clear,
   type CanvasScene,
   type Palette,
-} from "@qdrant/web/visuals/scene"
+} from "@qdrant/diagrams/canvas"
 
 // The specimens every diagram style is shown on (studio, Web, Docs, Diagrams, Styles; 2026-11-30): the same four
-// diagrams, drawn only with the kit (web/visuals/diagrams/kit), so a style changes all of them at once.
+// diagrams, drawn only with the kit (diagrams/kit), so a style changes all of them at once.
 // - Search: a query and its 5 nearest points in a collection, computed for real, the top one the key mark.
 // - Pipeline: a document embedded by a model into a vector, stored as a point (id, vector, payload) in a collection
 //   (docs: concepts/points, checked 2026-11-30).

@@ -1,6 +1,6 @@
-import { clamp } from "./rand"
+import { clamp } from "@qdrant/diagrams/rand"
 import { alpha, type Palette } from "../scene"
-import { TAU, labelRow, type Box } from "./lib"
+import { TAU, labelRow, type Box } from "@qdrant/diagrams/lib"
 
 // Marks the Qdrant Edge page's demo covers share (2026-11-26), so the four read as one family: the camera's frame
 // with corner brackets, a dashed device boundary, a thumbnail of an indexed frame, a dot moving along a line, and

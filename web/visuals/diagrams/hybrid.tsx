@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -8,7 +8,7 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { ids, labelRow, mono, prefersStill, type Pt } from "./lib"
+import { ids, labelRow, mono, prefersStill, type Pt } from "@qdrant/diagrams/lib"
 
 // Hybrid search: the top 6 of a sparse search (BM25 scores) on the left and of a dense search (cosine) on
 // the right merge into one ranked list in the middle by reciprocal rank fusion, computed for real the way Qdrant's

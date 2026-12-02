@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -9,7 +9,7 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { TAU, gauss, labelRow, prefersStill } from "./lib"
+import { TAU, gauss, labelRow, prefersStill } from "@qdrant/diagrams/lib"
 
 // Quantization: one vector of 32 values, compressed step by step. Float32 bars first, then scalar
 // quantization to int8 (round(v / max * 127), drawn as dot stacks), then binary quantization (the sign, one

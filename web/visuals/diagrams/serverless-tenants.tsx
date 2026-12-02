@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng, spread } from "./rand"
+import { clamp, ease, rng, spread } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -18,7 +18,7 @@ import {
   readout,
   textWidth,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 
 // Qdrant Serverless (qdrant.tech/serverless, coming soon): many small, isolated tenants, each its own hexagon of
 // points, with no cluster drawn around them. Each one wakes when it's used, a search lighting its points and its

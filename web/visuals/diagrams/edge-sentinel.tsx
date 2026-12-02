@@ -1,6 +1,6 @@
 "use client"
 
-import { ease, rng } from "./rand"
+import { ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -8,7 +8,7 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { TAU, labelRow, prefersStill, readout, type Box } from "./lib"
+import { TAU, labelRow, prefersStill, readout, type Box } from "@qdrant/diagrams/lib"
 import { cycleTime, panel, within } from "./edge-lib"
 
 // Sentinel (qdrant.tech/edge, the demos): twelve camera feeds, each with people moving through it, scored against

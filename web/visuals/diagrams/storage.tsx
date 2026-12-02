@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -16,7 +16,7 @@ import {
   prefersStill,
   readout,
   textWidth,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 
 // Memory-efficient storage (qdrant.tech/documentation/manage-data/storage): vectors always live in a memory-mapped
 // file on disk, and memory tiers decide what stays in RAM. A common setup, drawn here: binary-quantized vectors

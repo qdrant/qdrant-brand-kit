@@ -3,12 +3,8 @@
 import Link from "next/link"
 
 import { cn } from "@qdrant/design-system/lib/utils"
-import { articleFigures } from "@qdrant/web/visuals/diagrams/articles"
-import {
-  diagramStyles,
-  tones,
-  type Tone,
-} from "@qdrant/web/visuals/diagrams/kit"
+import { articleFigures } from "@qdrant/diagrams/examples/articles"
+import { diagramStyles, tones, type Tone } from "@qdrant/diagrams/kit"
 
 const pill = (on: boolean) =>
   cn(
@@ -17,7 +13,7 @@ const pill = (on: boolean) =>
   )
 
 // The Articles tab: seven of qdrant.tech's article and docs figures, one per family, rebuilt with the kit as models
-// for the team (web/visuals/diagrams/articles.tsx). In any style and family, in the studio's theme.
+// for the team (diagrams/examples/articles.tsx). In any style and family, in the studio's theme.
 export function ArticlesView({
   styleId,
   tone,
@@ -98,7 +94,7 @@ export function ArticlesView({
             <div
               data-web
               data-context="marketing"
-              className="w-fit max-w-full rounded-lg border bg-card p-5 text-foreground"
+              className="w-fit max-w-full rounded-lg border bg-(--card) p-5 text-foreground"
             >
               <Figure
                 key={`${style.id}-${family}`}

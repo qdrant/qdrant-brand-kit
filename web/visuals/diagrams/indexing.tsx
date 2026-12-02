@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, neighborGraph, rng, spread, type Point } from "./rand"
+import { clamp, ease, neighborGraph, rng, spread, type Point } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -17,7 +17,7 @@ import {
   prefersStill,
   readout,
   textWidth,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 
 // Real-time indexing (qdrant.tech/documentation/ops-optimization/optimizer and /manage-data/storage): each upsert
 // goes to the write-ahead log, then into the appendable segment, where it is searchable at once (a small segment is

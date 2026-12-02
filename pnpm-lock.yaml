@@ -121,11 +121,36 @@ importers:
         specifier: ^5
         version: 5.9.3
 
+  diagrams:
+    dependencies:
+      '@qdrant/design-system':
+        specifier: workspace:*
+        version: link:../design-system
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: ^19
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+
   studio:
     dependencies:
       '@qdrant/design-system':
         specifier: workspace:*
         version: link:../design-system
+      '@qdrant/diagrams':
+        specifier: workspace:*
+        version: link:../diagrams
       '@qdrant/web':
         specifier: workspace:*
         version: link:../web
@@ -193,6 +218,9 @@ importers:
       '@qdrant/design-system':
         specifier: workspace:*
         version: link:../design-system
+      '@qdrant/diagrams':
+        specifier: workspace:*
+        version: link:../diagrams
       lucide-react:
         specifier: ^1.72.0
         version: 1.72.0(@types/react@19.3.0)(react@19.3.1)

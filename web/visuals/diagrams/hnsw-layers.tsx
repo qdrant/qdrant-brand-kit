@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, neighborGraph, rng, spread, type Point } from "./rand"
+import { clamp, ease, neighborGraph, rng, spread, type Point } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -16,7 +16,7 @@ import {
   prefersStill,
   readout,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 
 // The HNSW search (qdrant.tech/documentation/concepts/indexing, "Vector Index", checked 2026-11-26): the index is a
 // multi-layer navigation structure, sparse at the top, where nodes are far apart, and dense at the bottom. A search

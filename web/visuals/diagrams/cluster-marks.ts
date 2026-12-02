@@ -1,5 +1,5 @@
 import { alpha, type Palette } from "../scene"
-import { mono } from "./lib"
+import { mono } from "@qdrant/diagrams/lib"
 
 // The marks the cluster diagrams share (2026-11-26, the Qdrant Vector Search Engine and Private Cloud pages): a box
 // on the surface with a hairline (a cluster, a node, a perimeter) and a shard, a small indigo square.

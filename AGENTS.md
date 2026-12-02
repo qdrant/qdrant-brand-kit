@@ -1,6 +1,6 @@
 # Start here (for agents)
 
-This repo is the Qdrant brand system: the rules and materials for **creatives** (social posts, ads, banners, event graphics), and the **design system** for web UI (shadcn), with the web sections built from it and a studio to review them. Product UI comes later. This page is a map: it tells you what to read and the rules you must never break. The values live in the linked files. **For any part, asset or rule you use, read its README in full.**
+This repo is the Qdrant brand system: the rules and materials for **creatives** (social posts, ads, banners, event graphics), the **design system** for web UI (shadcn), with the web sections built from it, the **diagram system** for every medium, and a studio to review them. Product UI comes later. This page is a map: it tells you what to read and the rules you must never break. The values live in the linked files. **For any part, asset or rule you use, read its README in full.**
 
 ## Making a creative
 
@@ -18,6 +18,10 @@ This repo is the Qdrant brand system: the rules and materials for **creatives** 
 3. **Build** in HTML/CSS with the repo's CSS and classes. Never redraw the logo, a part or a pattern.
 4. **Review it** with [`review/`](review/): `render.py`, `check.py`, `sheet.py`. Fix every fail, then look at each render yourself (the checker lists what it can't judge).
 5. **Show** the contact sheet and the images, nothing else. Don't say what you'd ask or change: the person decides, and asks for changes if they want any (visual designer, 2026-11-20).
+
+## Making a diagram
+
+A diagram anywhere (the website, a deck, a social post, a docs figure, the product) is drawn with the brand's diagram system, [`diagrams/`](diagrams/) (design lead, 2026-12-01). Read [`diagrams/README.md`](diagrams/README.md) and [`diagrams/AGENTS.md`](diagrams/AGENTS.md) in full: true to the current Qdrant docs, drawn only with its kit, its colors by role (amaranth only for the one key mark), checked on the studio's Diagrams page in dark and light. It's a proposal until the design lead decides its parts. In a creative, a diagram is the main visual's supporting graphic only when the person asks for one.
 
 ## Building web UI
 

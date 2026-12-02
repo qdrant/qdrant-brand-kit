@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp } from "./rand"
+import { clamp } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -9,7 +9,7 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { arrow, labelRow, mono, prefersStill, readout, textWidth } from "./lib"
+import { arrow, labelRow, mono, prefersStill, readout, textWidth } from "@qdrant/diagrams/lib"
 
 // Who runs what in Hybrid Cloud (Hybrid Cloud page, "Hybrid Cloud Puts Kubernetes Operations in Your Hands",
 // 2026-11-26), instead of the site's two-column PNG (hybrid-cloud-agentic.png). Drawn as layers, not as the

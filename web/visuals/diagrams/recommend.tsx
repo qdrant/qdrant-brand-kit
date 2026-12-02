@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -21,7 +21,7 @@ import {
   prefersStill,
   type Box,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 
 // Recommendations with the Query API's recommend query and its default strategy, average_vector: the target
 // is avg(positive) + (avg(positive) - avg(negative)), then an ordinary nearest-neighbor search runs from it,

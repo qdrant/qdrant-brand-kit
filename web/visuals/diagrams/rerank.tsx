@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -8,7 +8,7 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { gauss, ids, labelRow, mono, prefersStill, type Pt } from "./lib"
+import { gauss, ids, labelRow, mono, prefersStill, type Pt } from "@qdrant/diagrams/lib"
 
 // Reranking is a funnel (qdrant.tech/documentation/search/search-relevance): a prefetch retrieves 100 candidates
 // by a dense search (cosine, computed from clustered 16-dimension vectors), and a rerank query reorders them into

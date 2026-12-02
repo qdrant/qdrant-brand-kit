@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease } from "./rand"
+import { clamp, ease } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -9,7 +9,7 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { labelRow, mono, prefersStill, textWidth, type Pt } from "./lib"
+import { labelRow, mono, prefersStill, textWidth, type Pt } from "@qdrant/diagrams/lib"
 
 // Cluster operations in Qdrant Cloud (Cloud page, "Offload Operations to Qdrant Cloud", 2026-11-26), instead of the
 // site's list of four cards over a photo (infrastructure.png). One cluster, three shards with a replication factor
