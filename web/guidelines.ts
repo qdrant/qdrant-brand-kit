@@ -234,8 +234,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Every tab is the same pill",
-        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill (neutral-800 on dark, neutral-100 on light) and the text color, the others with no fill and muted text. Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline or a raised plate. A row on its own sits in a tray that hugs it; a row in a panel's header sits on the header bar.",
-        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30",
+        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill and the text color, the others with no fill and muted text. The fill is neutral-850 on dark, a step quieter than the secondary button, and white on light with the secondary button's raised edge and shadow, as the secondary button is on light (2026-12-01; neutral-800 and neutral-100 before). Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline. A row on its own sits in a tray that hugs it, its corners 16px around the tab's 8px so the two curves run parallel (2026-12-01); a row in a panel's header sits on the header bar.",
+        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30; the quieter dark fill, the white raised light fill and the tray's corners 2026-12-01",
         source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
       },
       {
