@@ -84,7 +84,7 @@ export function ResourceCards({ layout = "grid", header, items, theme, surface, 
       {layout === "grid" ? (
         <ul className="grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => {
-            const kind = kinds[item.type] ?? { icon: "File", tone: "indigo" as Tone }
+            const kind = item.icon ? { icon: item.icon, tone: kinds[item.type]?.tone ?? ("indigo" as Tone) } : (kinds[item.type] ?? { icon: "File", tone: "indigo" as Tone })
             return (
               <li key={item.href} className="flex">
                 <Plate as="a" href={item.href} className="group flex flex-1 flex-col gap-4 rounded-xl p-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)">
@@ -106,7 +106,7 @@ export function ResourceCards({ layout = "grid", header, items, theme, surface, 
       ) : (
         <ul className="flex flex-col gap-3">
           {items.map((item) => {
-            const kind = kinds[item.type] ?? { icon: "File", tone: "indigo" as Tone }
+            const kind = item.icon ? { icon: item.icon, tone: kinds[item.type]?.tone ?? ("indigo" as Tone) } : (kinds[item.type] ?? { icon: "File", tone: "indigo" as Tone })
             return (
               <li key={item.href}>
                 <Plate

@@ -62,4 +62,16 @@ export const webPageComponents: Record<string, Page> = {
     () => import("@qdrant/web/pages/bug-bounty"),
     (m) => m.BugBountyPage
   ),
+  community: lazy(
+    () => import("@qdrant/web/pages/community"),
+    (m) => m.CommunityPage
+  ),
+  stars: lazy(
+    () => import("@qdrant/web/pages/stars"),
+    (m) => m.StarsPage
+  ),
+  startups: lazy(
+    () => import("@qdrant/web/pages/startups"),
+    (m) => m.StartupsPage
+  ),
 }

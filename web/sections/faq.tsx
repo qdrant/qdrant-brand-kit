@@ -12,6 +12,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Faq as FaqItem } from "../content/conversion"
 import { LinkButton } from "../lib/link-button"
+import { Inline } from "../lib/inline"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
@@ -37,7 +38,22 @@ function Questions({ items }: { items: FaqItem[] }) {
           <AccordionTrigger className="py-5 text-(length:--qd-font-size-16) leading-(--qd-line-height-150) font-medium text-foreground hover:no-underline hover:text-(--web-link) aria-expanded:text-foreground">
             {item.question}
           </AccordionTrigger>
-          <AccordionContent className={cn(type.body, "pb-6")}>{item.answer}</AccordionContent>
+          <AccordionContent className={cn(type.body, "flex flex-col gap-3 pb-6")}>
+            {item.answer && (
+              <p>
+                <Inline text={item.answer} />
+              </p>
+            )}
+            {item.list && (
+              <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-(--web-line-strong)">
+                {item.list.map((li) => (
+                  <li key={li}>
+                    <Inline text={li} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>
