@@ -282,6 +282,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/node.tsx",
       },
       {
+        title: "A node on a line between cards stands clear of it",
+        text: "When a line connects cards or parts with a node on it (the steps' pipeline), the node never touches the line: the line stops 4px short of it on each side, the same gap on both, so the node reads as a stop on the path. The page's own lines (rails, seams, a timeline's line) keep their nodes on them.",
+        decided: "Design lead, 2026-12-01",
+        source: "web/sections/steps.tsx (pipeline)",
+      },
+      {
         title: "Logo grids answer the pointer",
         text: "In a grid of customer logos, every logo turns to the text color on hover. A logo with a case study is a link: the whole cell is clickable with the hand cursor, and on hover an arrow appears in its top-right corner and a subtle indigo light rises from the bottom (the arrow only on hover, and no label, since 2026-11-26). The wall (kept 2026-12-01) is a denser grid, six across, for a customers page or a long home page: a short heading in the h6 style on the left and See more customers on the right above it, its logos in one muted color that turn to their own colors on hover. The marquee (kept 2026-12-01) shows more logos in the space of one row: it drifts left at 60s a lap, fades into the rails at both ends, and holds still under the pointer and for reduced motion. A logo grid's cells hold only logos, never a link like See more customers, and it never shows an empty cell: its logos fill its rows (the home page shows twelve: six across, three on tablets, two on phones, with Zscaler left out of the site's thirteen), and where a row comes up short at some width, the last cell spans the rest of it (2026-12-01; until then the grid's last cell was See more customers). Result cards show the customer's logo, not its name, and link to the case study.",
         decided: "Design lead, 2026-11-26",

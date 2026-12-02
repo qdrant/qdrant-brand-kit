@@ -78,10 +78,11 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         <ol className={cn("grid gap-10 md:gap-12", cols)}>
           {steps.map((s, i) => (
             <li key={i} className="relative flex">
+              {/* Every node between the plates filled, like the first one, with 4px clear of the line on each side
+                  (design lead, 2026-12-01). */}
               {i < steps.length - 1 && (
-                <span aria-hidden className="absolute top-1/2 -right-12 hidden w-12 items-center md:flex">
+                <span aria-hidden className="absolute top-1/2 -right-12 hidden w-12 items-center gap-1 md:flex">
                   <span className="h-px flex-1 bg-(--web-line-strong)" />
-                  {/* Every node between the plates filled, like the first one (design lead, 2026-12-01). */}
                   <Node solid active className="mx-auto" />
                   <span className="h-px flex-1 bg-(--web-line-strong)" />
                 </span>
