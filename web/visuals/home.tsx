@@ -297,6 +297,8 @@ export function WebUi({ className, maxWidth }: { className?: string; maxWidth?: 
       maxWidth={maxWidth}
       minScale={0.42}
       className={className}
+      // The edge glow, being tested on the pages (design lead, 2026-12-01).
+      glow
     >
       <ProductApp start={{ screen: "collection", collection: "midjourney_images", point: 225 }} />
     </BrowserWindow>

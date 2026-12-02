@@ -28,13 +28,23 @@ const BAR = 40 // the top bar with the dots
 // - bare: no bar, the app alone in a rounded hairline frame.
 export type WindowChrome = "plate" | "glass" | "titlebar" | "mono" | "bare"
 
-const chromes: Record<WindowChrome, { bezel: number; bar: number }> = {
-  plate: { bezel: BEZEL, bar: BAR },
-  glass: { bezel: BEZEL, bar: BAR },
-  titlebar: { bezel: 0, bar: 44 },
-  mono: { bezel: 0, bar: 36 },
-  bare: { bezel: 0, bar: 0 },
+// The frame's top corners, px at the app's own size, for the glow's hairline to follow.
+const chromes: Record<
+  WindowChrome,
+  { bezel: number; bar: number; radius: number }
+> = {
+  plate: { bezel: BEZEL, bar: BAR, radius: 28 },
+  glass: { bezel: BEZEL, bar: BAR, radius: 28 },
+  titlebar: { bezel: 0, bar: 44, radius: 12 },
+  mono: { bezel: 0, bar: 36, radius: 0 },
+  bare: { bezel: 0, bar: 0, radius: 16 },
 }
+
+// The edge glow (W-03 in the studio's App tab, Windows; testing on the pages, design lead, 2026-12-01): a hairline
+// along the window's top and sides running indigo to purple to amaranth, and its soft glow on the page behind, fading
+// out with the window at the bottom. After Shopify Editions. The palette's colors, behind the app, aria-hidden.
+const glowColors =
+  "var(--qd-color-indigo-400), var(--qd-color-purple-400), var(--qd-color-amaranth-400)"
 
 function Dots() {
   return (
@@ -156,6 +166,7 @@ export function BrowserWindow({
   chrome = "plate",
   address = "cloud.qdrant.io",
   caption = "Qdrant Cloud",
+  glow = false,
   className,
   children,
 }: {
@@ -171,10 +182,12 @@ export function BrowserWindow({
   // The address in the title bar, and the caption across a mono bar.
   address?: string
   caption?: string
+  // The edge glow (testing): a lit hairline along the window's edge and its glow on the page.
+  glow?: boolean
   className?: string
   children: React.ReactNode
 }) {
-  const { bezel, bar } = chromes[chrome]
+  const { bezel, bar, radius } = chromes[chrome]
   const frameW = width + bezel * 2
   const frameH = height + bar
   const ref = React.useRef<HTMLDivElement>(null)
@@ -210,7 +223,23 @@ export function BrowserWindow({
 
   return (
     // The outer box measures the page's column; the window inside runs past it to the screen's edge on a phone.
-    <div ref={ref} className={cn("w-full", className)} style={{ maxWidth }}>
+    <div
+      ref={ref}
+      className={cn("w-full", glow && "relative isolate", className)}
+      style={{ maxWidth }}
+    >
+      {glow && (
+        <div
+          aria-hidden
+          // The upper part only, so the glow fades down the sides by its own blur; a mask would clip the blur.
+          className="pointer-events-none absolute top-0 left-0 -z-10 h-1/2 opacity-50 blur-2xl"
+          style={{
+            right: -bleed,
+            borderRadius: `${radius * scale}px ${radius * scale}px 0 0`,
+            background: `linear-gradient(to right, ${glowColors})`,
+          }}
+        />
+      )}
       <div
         role={still ? "img" : "group"}
         aria-label={label}
@@ -244,6 +273,23 @@ export function BrowserWindow({
             </Frame>
           </div>
         </PortalHost>
+        {glow && (
+          // The hairline: a gradient border on the window's top and sides, its middle masked out.
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              border: "1px solid transparent",
+              borderBottom: 0,
+              // On a phone the window runs off the screen's edge, so its right side isn't there to light.
+              borderRight: bleed ? 0 : undefined,
+              borderRadius: `${radius * scale}px ${bleed ? 0 : radius * scale}px 0 0`,
+              background: `linear-gradient(to right, ${glowColors}) border-box`,
+              mask: "linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0)",
+              maskComposite: "exclude",
+            }}
+          />
+        )}
         {fade && (
           <div
             aria-hidden

@@ -21,6 +21,8 @@ export function HybridHero() {
       width={1200}
       height={800}
       maxWidth={1000}
+      // The edge glow, being tested on the pages (design lead, 2026-12-01).
+      glow
     >
       <ProductApp start={{ screen: "hybrid" }} />
     </BrowserWindow>
