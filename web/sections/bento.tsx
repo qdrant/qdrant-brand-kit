@@ -11,7 +11,8 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { Feature } from "../content/sections"
 import type { HeaderProps } from "../lib/section-props"
-import { IconTile, toneAt, type Tone } from "../lib/tone"
+import { Icon } from "../lib/icon"
+import { toneAt, type Tone } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type BentoProps = SectionProps & {
@@ -128,8 +129,14 @@ export function Bento({
                   />
                 )}
                 <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-4">
-                    {card.icon && <IconTile name={card.icon} tone={tone} />}
+                  {/* A card's icon is bare, without a tile, in its color family, at the title's size: 20px (design
+                      lead, 2026-12-01). */}
+                  <div className="flex items-center gap-3">
+                    {card.icon && (
+                      <span className={cn(`web-tone-${tone}`, "flex shrink-0 text-(--tone-fg) [&_svg]:size-5")}>
+                        <Icon name={card.icon} />
+                      </span>
+                    )}
                     <h3 className={heading.card}>{card.title}</h3>
                   </div>
                   {card.text && <p className={type.small}>{card.text}</p>}

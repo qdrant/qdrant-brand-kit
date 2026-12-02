@@ -47,7 +47,7 @@ export const bento = defineSection<BentoProps>({
     rules: [
       "Checklist: one large tile and three small ones. Cards: 4, 5 or 6, arranged by count; for more, use the feature grid. Every tile is a plate.",
       "In the cards layout, the large cards hold media above their text, and the first cards are the large ones: put the most important first.",
-      "A card's icon sits beside its title, centered on it.",
+      "A card's icon sits beside its title, centered on it: the icon alone, no tile, in its color family, at the title's size (20px) (design lead, 2026-12-01).",
       "Media slots hold real screenshots or diagrams; the placeholder is for review only.",
       "Captions are short labels, not sentences.",
     ],
@@ -55,7 +55,7 @@ export const bento = defineSection<BentoProps>({
       { part: "Heading", note: "With an action on the right." },
       { part: "Checklist tile", note: "Spans two rows." },
       { part: "Media tiles", note: "A media slot and a caption each; the first spans two columns." },
-      { part: "Cards", note: "Cards layout: an icon tile beside the title, a line of text, and media on the large ones." },
+      { part: "Cards", note: "Cards layout: a bare icon beside the title, a line of text, and media on the large ones." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block." },
