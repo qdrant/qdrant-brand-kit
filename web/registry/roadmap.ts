@@ -1,4 +1,4 @@
-import { roadmapEmpty, roadmapHeader, roadmapStages, updateProducts } from "../content/roadmap"
+import { roadmapEmpty, roadmapHeader, roadmapProducts, roadmapStages } from "../content/roadmap"
 import { Roadmap, type RoadmapProps } from "../sections/roadmap"
 import { defineSection } from "./types"
 
@@ -14,13 +14,13 @@ export const roadmap = defineSection<RoadmapProps>({
       id: "stages",
       name: "Stages",
       description: "qdrant.tech's roadmap: In Progress and Planned, for Qdrant and Qdrant Cloud.",
-      props: { products: updateProducts, stages: roadmapStages, emptyText: roadmapEmpty },
+      props: { products: roadmapProducts, stages: roadmapStages, emptyText: roadmapEmpty },
     },
     {
       id: "stages-header",
       name: "With a heading",
       description: "The same with the page's heading above it, for a page with no page header.",
-      props: { header: { kicker: roadmapHeader.kicker, title: roadmapHeader.title, description: roadmapHeader.description }, products: updateProducts, stages: roadmapStages, emptyText: roadmapEmpty },
+      props: { header: { kicker: roadmapHeader.kicker, title: roadmapHeader.title, description: roadmapHeader.description }, products: roadmapProducts, stages: roadmapStages, emptyText: roadmapEmpty },
     },
   ],
   docs: {

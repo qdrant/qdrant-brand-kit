@@ -4,7 +4,12 @@
 import type { RoadmapStage } from "../sections/roadmap"
 import type { Link } from "./site"
 
-export { updateProducts } from "./changelog"
+import { updateProducts } from "./changelog"
+
+// The roadmap covers two of the products, as on the site.
+export const roadmapProducts = updateProducts.filter(
+  (p) => p.id !== "private-cloud"
+)
 
 export const roadmapHeader = {
   kicker: "Roadmap",

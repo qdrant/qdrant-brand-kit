@@ -3,7 +3,7 @@ import {
   roadmapEmpty,
   roadmapHeader,
   roadmapStages,
-  updateProducts,
+  roadmapProducts,
 } from "../content/roadmap"
 import { footer, menus, navActions } from "../content/site"
 import { Cta } from "../sections/cta"
@@ -25,7 +25,7 @@ export function RoadmapPage() {
       <Navbar menus={menus} {...navActions} />
       <PageHeader {...roadmapHeader} />
       <Roadmap
-        products={updateProducts}
+        products={roadmapProducts}
         stages={roadmapStages}
         emptyText={roadmapEmpty}
       />

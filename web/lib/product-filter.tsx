@@ -89,7 +89,7 @@ export function FilterTabs<T extends string>({
         >
           {o.tone && <ProductDot tone={o.tone} />}
           {o.label}
-          <span className="font-mono text-xs opacity-70">{o.count}</span>
+          <span className="font-mono text-xs">{o.count}</span>
         </button>
       ))}
     </div>
