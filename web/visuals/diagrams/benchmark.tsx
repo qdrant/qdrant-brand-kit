@@ -20,10 +20,10 @@ import { clamp, ease } from "./rand"
 // others quiet. Reduced motion shows the 0.99 stop, still.
 
 const DATASET = "dbpedia-openai-1M-1536-angular"
-const STOPS = benchmark.data.precisions
-const STEP = 3.6
-const MOVE = 0.9
-const ENGINES = Object.keys(benchmark.data.engines) as BenchmarkEngine[]
+export const STOPS = benchmark.data.precisions
+export const STEP = 3.6
+export const MOVE = 0.9
+export const ENGINES = Object.keys(benchmark.data.engines) as BenchmarkEngine[]
 
 type Row = { engine: BenchmarkEngine; value: number; rank: number }
 
@@ -34,11 +34,11 @@ function rows(stop: string): Row[] {
     .map(([engine, value], rank) => ({ engine, value, rank }))
 }
 
-const byStop = STOPS.map(rows)
+export const byStop = STOPS.map(rows)
 // One scale for every stop, so a bar's change in length is the real change.
-const MAX = Math.max(...byStop.flat().map((r) => r.value))
+export const MAX = Math.max(...byStop.flat().map((r) => r.value))
 
-const rps = (value: number) =>
+export const rps = (value: number) =>
   value.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -201,7 +201,7 @@ const scene: CanvasScene<State> = {
 }
 
 // What the chart shows, for screen readers: every figure at every stop.
-const summary = STOPS.map(
+export const summary = STOPS.map(
   (stop, i) =>
     `Precision ${stop} or higher: ${(byStop[i] ?? []).map((r) => `${benchmark.data.engines[r.engine]} ${rps(r.value)}`).join(", ")}.`
 ).join(" ")

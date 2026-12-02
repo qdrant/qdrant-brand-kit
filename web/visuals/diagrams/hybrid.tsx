@@ -17,14 +17,14 @@ import { ids, labelRow, mono, prefersStill, type Pt } from "./lib"
 // carry each result from its source ranks to its fused rank; points that don't make the top 6 dim. New lists every
 // cycle.
 
-const TOP = 6
-const RRF_K = 2
-const CYCLE = 11
-const ROW = 34
+export const TOP = 6
+export const RRF_K = 2
+export const CYCLE = 11
+export const ROW = 34
 
 type Entry = { id: string; score: number }
 type Fused = { id: string; score: number; sparse: number; dense: number }
-type Run = { sparse: Entry[]; dense: Entry[]; fused: Fused[] }
+export type Run = { sparse: Entry[]; dense: Entry[]; fused: Fused[] }
 type State = {
   w: number
   h: number
@@ -34,7 +34,8 @@ type State = {
   still: boolean
 }
 
-function make(cycle: number): Run {
+// Exported for the kit version (styled/hybrid.tsx), which draws the same lists.
+export function make(cycle: number): Run {
   const rand = rng(720 + cycle)
   const pool = ids(9, rand)
   const shuffle = (items: string[]) => {

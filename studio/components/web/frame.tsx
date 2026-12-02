@@ -9,6 +9,9 @@ import { Section } from "@qdrant/web/lib/section"
 import { getPattern } from "@qdrant/web/patterns"
 
 import { decodeMix, getPageExploration, getWorld, renderedKeys, worldPage, worlds } from "./page-explorations"
+import { webPageComponents } from "./web-page-components"
+import { DiagramStyleProvider } from "@qdrant/web/visuals/diagrams/styled/context"
+import { getHeroVisual } from "@qdrant/web/patterns/explorations/hero-visuals"
 import {
   RenderBlock,
   defaultStyle,
@@ -229,6 +232,31 @@ export function WebFrame() {
     )
   }
 
+  // Or a whole page from the Pages tab, for its mobile view (web-page is its slug, page-view.tsx, 2026-12-01): the
+  // page as the site shows it, sticky parts at the frame's top.
+  const webPage = params.get("web-page")
+  const WebPageView = webPage ? webPageComponents[webPage] : undefined
+  if (WebPageView) {
+    return (
+      <div
+        ref={root}
+        data-web
+        data-context="marketing"
+        data-theme={theme}
+        className="bg-background text-foreground"
+        style={{ "--web-sticky-top": "0px" } as React.CSSProperties}
+      >
+        {/* diagram-style (and diagram-tone): every graphic in one diagram style, for Diagrams, Styles' home preview
+            (2026-12-01); without it, the page's own graphics. */}
+        <DiagramStyleProvider id={params.get("diagram-style")} tone={params.get("diagram-tone")}>
+          <React.Suspense fallback={null}>
+            <WebPageView />
+          </React.Suspense>
+        </DiagramStyleProvider>
+      </div>
+    )
+  }
+
   // A pattern on its own, for the Patterns tab: a background behind an empty section, or a surface in three cards.
   // pattern-tone=primary shows it in amaranth (web.css, Pattern color), and fill=1 makes a background fill the
   // frame, for the tab's detail view (2026-11-24).
@@ -270,6 +298,7 @@ export function WebFrame() {
     )
   }
 
+  const heroVisual = params.get("visual") ? getHeroVisual(params.get("visual") ?? "") : undefined
   const block: Block = {
     uid: "frame",
     section: params.get("section") ?? "",
@@ -280,6 +309,16 @@ export function WebFrame() {
     // comma-separated list, card-pattern one id ("" for none), and pattern-tone=primary turns them amaranth.
     ...(params.has("pattern") ? { pattern: (params.get("pattern") ?? "").split(",").filter(Boolean) } : {}),
     ...(params.has("card-pattern") ? { cardPattern: params.get("card-pattern") ?? "" } : {}),
+    // A layout over the variant's own, for the Explorations' layout switch (the heroes' 50/50, 2026-11-30), and a hero
+    // visual in the section's visual slot, bare, in the split layout (the technical hero illustrations, 2026-12-01).
+    ...(params.has("layout") || heroVisual
+      ? {
+          overrides: {
+            ...(params.has("layout") ? { layout: params.get("layout") } : {}),
+            ...(heroVisual ? { layout: "split", visual: <heroVisual.Visual />, visualFrame: "none" } : {}),
+          },
+        }
+      : {}),
   }
   const min = Number(params.get("min") ?? 0)
   // room adds px above the section's last row (the footer's legal bar), for a pattern drawn in a band there, and
