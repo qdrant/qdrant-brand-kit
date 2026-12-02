@@ -1,9 +1,12 @@
 "use client"
 
+import * as React from "react"
+
 import { ProductApp, ProductPart } from "@qdrant/product/app"
 import { BackupScheduleCard } from "@qdrant/product/console/backups"
 
 import { type } from "../lib/type"
+import { useCleanCut } from "./clean-cut"
 import { ProductInset } from "./product-frame"
 
 // The Resilience page's Console screens (its Figma, "Hero" 20868:124485 and "Capabilities" 20034:36551), from the
@@ -85,15 +88,21 @@ export function ConsoleBackupSchedule() {
 }
 
 // The hero's "Create a Cluster": the plan, the details and the provider, at 60% in a 440×518 window that crops the
-// screen (its summary falls outside) and fades into the page at the bottom.
+// screen (its summary falls outside) and fades into the page at the bottom. Its right edge cuts cleanly, never
+// through a control, and fades into the page (clean-cut.ts).
 export function ConsoleClusterSetup() {
+  const frame = React.useRef<HTMLDivElement>(null)
+  const box = React.useRef<HTMLDivElement>(null)
+  const cut = useCleanCut(box, frame)
   return (
-    <div className="relative h-[518px] w-[440px] max-w-full">
+    <div ref={frame} className="relative h-[518px] w-[440px] max-w-full">
       <div
+        ref={box}
         role="img"
         aria-label="Qdrant Cloud console: Create a Cluster"
         data-context="product"
         className="absolute inset-0 overflow-hidden bg-background text-foreground"
+        style={cut}
       >
         <div inert style={{ width: 1100, height: 864, zoom: 0.6 }}>
           <ProductApp start={{ screen: "create-cluster" }} />
