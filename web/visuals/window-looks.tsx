@@ -10,7 +10,8 @@ import { BrowserWindow, type WindowChrome } from "./browser-window"
 // Looks for the browser window that holds a product screen on the website (exploring, design lead, 2026-11-30):
 // the window's frame (BrowserWindow's `chrome`) and what sits around it (a backdrop, a glow, a plate, a tilt), each
 // after a site on Mobbin and in the brand's palette and the website's lines. Options to compare in the studio's App
-// tab, Windows, not decisions: W-01, the plate, is the website's today. Effects are CSS in the palette's colors,
+// tab, Windows, not decisions. The glass frame (W-02's, without its backdrop) is the website's since 2026-12-01; W-01,
+// the plate, was before. Effects are CSS in the palette's colors,
 // behind the window, aria-hidden; none lives in a design-system component.
 
 export type WindowLook = {
@@ -32,8 +33,9 @@ type LookProps = {
 
 const mobbin = (id: string) => `https://mobbin.com/sites/sections/${id}`
 
+// The looks are drawn on the plate unless they name another frame, as they were made.
 function Window({
-  chrome,
+  chrome = "plate",
   fade = false,
   className,
   ...props
@@ -91,7 +93,7 @@ export const windowLooks: WindowLook[] = [
   {
     code: "W-01",
     name: "Plate",
-    idea: "The website's today: the plate as the bezel, the three dots, fading into the page.",
+    idea: "The website's until 2026-12-01: the plate as the bezel, the three dots, fading into the page.",
     inspiration: { site: "qdrant.tech", url: "https://qdrant.tech/cloud/" },
     render: (p) => <Window {...p} fade />,
   },

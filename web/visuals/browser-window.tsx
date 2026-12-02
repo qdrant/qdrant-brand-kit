@@ -8,7 +8,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { PortalHost } from "@qdrant/product/lib/select"
 
 // A product screen shown the way qdrant.tech shows its screenshots (design lead, 2026-11-27): the whole app in a
-// browser window, a bezel of the website's plate with the three window dots, the app at its own size inside, scaled
+// browser window, a glass frame with the three window dots (design lead, 2026-12-01; the plate until then), the app at its own size inside, scaled
 // down to fit the page and fading into it at the bottom. The app is drawn at `width` by `height` CSS px; the window
 // scales to its container, up to `maxWidth`. Under `minScale` (a phone) it keeps that scale and runs off the screen's
 // right edge, past the page's margin, like Linear's (design lead, 2026-11-30): a phone sees the desktop app from its
@@ -20,7 +20,8 @@ const BEZEL = 12 // the bezel at the app's sides, px at the app's own size
 const BAR = 40 // the top bar with the dots
 
 // The window's frame (exploring, design lead, 2026-11-30; the studio's App tab, Windows, compares them with what
-// sits around the window in window-looks.tsx). "plate" is the decided one, qdrant.tech's.
+// sits around the window in window-looks.tsx). "glass" is the decided one (design lead, 2026-12-01); "plate" was
+// qdrant.tech's until then.
 // - plate: the website's plate as the bezel, the three dots, the app inset with rounded top corners.
 // - glass: a translucent bezel that lets the page's light through, a hairline rim and highlight. Its sides are 6px on the
 //   page and its rim 1px at any scale, the website's tray (web-tray: 6px inside a 1px line; design lead, 2026-12-01).
@@ -168,7 +169,7 @@ export function BrowserWindow({
   minScale = 0.5,
   fade = true,
   still = false,
-  chrome = "plate",
+  chrome = "glass",
   address = "cloud.qdrant.io",
   caption = "Qdrant Cloud",
   className,
@@ -181,7 +182,7 @@ export function BrowserWindow({
   minScale?: number
   fade?: boolean
   still?: boolean
-  // The frame (exploring): "plate", the website's, unless a look being compared asks for another.
+  // The frame: "glass", the website's, unless a look being compared asks for another.
   chrome?: WindowChrome
   // The address in the title bar, and the caption across a mono bar.
   address?: string

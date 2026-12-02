@@ -21,8 +21,6 @@ export function HybridHero() {
       width={1200}
       height={800}
       maxWidth={1000}
-      // Glass, being tested on the pages (design lead, 2026-12-01).
-      chrome="glass"
     >
       <ProductApp start={{ screen: "hybrid" }} />
     </BrowserWindow>
