@@ -4,13 +4,16 @@ import Link from "next/link"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 import {
+  brands,
+  defaultStyle,
   diagramStyles,
   kitParts,
   kitPartsMore,
   tones,
   type Tone,
-} from "@qdrant/web/visuals/diagrams/kit"
+} from "@qdrant/diagrams/kit"
 
+import { BrandCollection } from "./brand-collection"
 import { HomePreview } from "./home-preview"
 import { InteractiveExample } from "./interactive-example"
 import { PartsCatalog } from "./parts-catalog"
@@ -25,12 +28,12 @@ const pill = (on: boolean) =>
 // The Kit tab: the marks on one sheet, then every composite part on its own example, in any style and family (the
 // style's own family unless one is picked).
 export function KitView({ styleId, tone }: { styleId?: string; tone?: Tone }) {
-  const style = diagramStyles.find((s) => s.id === styleId) ?? diagramStyles[0]!
+  const style = diagramStyles.find((s) => s.id === styleId) ?? defaultStyle
   const family = tone ?? style.tone
   const href = (next: { style?: string; tone?: Tone | null }) => {
     const q = new URLSearchParams()
     const st = next.style ?? style.id
-    if (st !== diagramStyles[0]!.id) q.set("style", st)
+    if (st !== defaultStyle.id) q.set("style", st)
     const t = next.tone === null ? undefined : (next.tone ?? tone)
     if (t) q.set("tone", t)
     const out = q.toString()
@@ -125,6 +128,23 @@ export function KitView({ styleId, tone }: { styleId?: string; tone?: Tone }) {
 
       <section className="flex flex-col gap-4">
         <div className="flex max-w-3xl flex-col gap-1">
+          <h2 className="text-xl font-semibold">
+            Brandmarks · {Object.keys(brands).length}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            When a diagram names a tool that works with Qdrant, its label leads
+            with that tool&apos;s mark, in the label&apos;s color; Qdrant&apos;s
+            own parts lead with the Qdrant brandmark, in amaranth. Only tools
+            developers use with Qdrant, never a competitor. A label calls a mark
+            up by its name (hover a mark for the names and its source); a tool
+            that isn&apos;t here keeps a plain label.
+          </p>
+        </div>
+        <BrandCollection />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex max-w-3xl flex-col gap-1">
           <h2 className="text-xl font-semibold">Interactive figure</h2>
           <p className="text-sm text-muted-foreground">
             About 110 of the 180 figures on qdrant.tech work like this: a row of
@@ -132,8 +152,8 @@ export function KitView({ styleId, tone }: { styleId?: string; tone?: Tone }) {
             line under it that says in words what the drawing shows, read out to
             screen readers and keeping its height so the page never jumps.{" "}
             <code className="font-mono text-xs">DiagramFigure</code>{" "}
-            (web/visuals/diagrams/kit/figure.tsx) gives any diagram that frame,
-            with the design system&apos;s toggle group.
+            (diagrams/figure.tsx) gives any diagram that frame, with the design
+            system&apos;s toggle group.
           </p>
         </div>
         <InteractiveExample style={style} tone={family} />

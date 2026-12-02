@@ -42,7 +42,7 @@ export function WebTabs() {
   const inPages = pathname.startsWith("/web/pages")
   return (
     <div className="flex items-center gap-3 border-b px-6 py-2">
-      <nav aria-label="Web" className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+      <nav aria-label="Web" className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto overflow-y-hidden py-px">
         {tabs.map((tab) => (
           <Tab key={tab.href} {...tab} active={pathname.startsWith(tab.href)} />
         ))}

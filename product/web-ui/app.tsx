@@ -380,17 +380,19 @@ export function WebUiApp({ scroll }: { scroll?: boolean }) {
   React.useLayoutEffect(() => {
     if (box.current) box.current.scrollTop = 0
   }, [route])
+  // The Console's scale (design lead, 2026-12-01): the same side menu width, logo, menu items, top bar and buttons,
+  // so a Web UI screen and a Console screen side by side read at one size.
   return (
     <SidebarProvider
       className="h-full min-h-0"
-      style={{ "--sidebar-width": "15rem" } as React.CSSProperties}
+      style={{ "--sidebar-width": "13.5rem" } as React.CSSProperties}
     >
       <Sidebar collapsible="none" className="border-r @max-[36rem]:hidden">
-        <SidebarHeader className="h-16 justify-center px-5">
-          <Logo height={32} />
+        <SidebarHeader className="h-14 justify-center px-3">
+          <Logo height={24} className="px-1" />
         </SidebarHeader>
         <SidebarContent>
-          <SidebarGroup className="px-3 pt-4">
+          <SidebarGroup>
             <SidebarMenu>
               {webUiNav.map((item) => {
                 const Icon = icons[item.icon]!
@@ -404,7 +406,7 @@ export function WebUiApp({ scroll }: { scroll?: boolean }) {
                         live &&
                         go({ screen: "collections", cluster: clusterName })
                       }
-                      className={cn(navButton, "h-10 text-sm")}
+                      className={navButton}
                     >
                       <Icon />
                       <span>{item.label}</span>
@@ -415,7 +417,7 @@ export function WebUiApp({ scroll }: { scroll?: boolean }) {
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter className="border-t px-3 py-4">
+        <SidebarFooter className="border-t px-3 py-3">
           <SidebarMenu>
             {webUiFooterNav.map((item) => {
               const Icon = icons[item.icon]!
@@ -423,11 +425,7 @@ export function WebUiApp({ scroll }: { scroll?: boolean }) {
                 <SidebarMenuItem key={item.label}>
                   <SidebarMenuButton
                     aria-disabled
-                    className={cn(
-                      navButton,
-                      "h-10 text-sm",
-                      "muted" in item && "opacity-60"
-                    )}
+                    className={cn(navButton, "muted" in item && "opacity-60")}
                   >
                     <Icon />
                     <span>{item.label}</span>
@@ -440,7 +438,7 @@ export function WebUiApp({ scroll }: { scroll?: boolean }) {
       </Sidebar>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 shrink-0 items-center gap-3 border-b px-6 text-base">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-6 text-sm">
           <button
             type="button"
             className="text-muted-foreground hover:text-foreground"
@@ -458,14 +456,14 @@ export function WebUiApp({ scroll }: { scroll?: boolean }) {
           >
             HEALTHY
           </Badge>
-          <div className="ml-auto flex items-center gap-4 @max-[48rem]:hidden">
-            <Button>
+          <div className="ml-auto flex items-center gap-3 @max-[48rem]:hidden">
+            <Button size="sm">
               Upgrade Cluster
               <Rocket aria-hidden />
             </Button>
-            <Bell aria-hidden className="size-5 text-muted-foreground" />
+            <Bell aria-hidden className="size-4 text-muted-foreground" />
             <span className="flex items-center gap-2">
-              <Avatar className="size-8">
+              <Avatar className="size-7">
                 <AvatarFallback className="bg-(--qd-color-indigo-600) text-xs text-(--qd-color-neutral-0)">
                   {account.initials}
                 </AvatarFallback>

@@ -1,6 +1,7 @@
-import { alpha, rgb, type Palette } from "../../scene"
+import { alpha, rgb, type Palette } from "../runtime"
 import { TAU, hexCorners, poly, type Box, type Pt } from "../lib"
 import { clamp, rng } from "../rand"
+import { brandFor, brandmark, brandWidth, type BrandName } from "./brands"
 import type { DiagramStyle } from "./styles"
 import { DASH, RADIUS, SIZE } from "./tokens"
 
@@ -38,6 +39,23 @@ function track(ctx: Ctx, s: DiagramStyle, size = SIZE.label) {
   if ("letterSpacing" in c)
     c.letterSpacing = `${(s.tracking * size) / SIZE.label}px`
 }
+
+// The surface as a solid color, with no transparency: what every label sits on, so nothing behind it (a line, a point,
+// the field) ever shows through its text (design lead, 2026-12-01). A tint goes on top of it, never instead of it.
+export function solid(p: Palette) {
+  const base = p.surface && p.surface !== "transparent" ? p.surface : p.bg
+  const [r, g, b] = rgb(base === "transparent" ? "#000" : base)
+  return `rgb(${r} ${g} ${b})`
+}
+
+// Whether a label names Qdrant itself (the product, the database): "QDRANT", "Qdrant Cloud", "QDRANT NODE". Whatever
+// stands for Qdrant in a diagram takes amaranth, the brand's color (design lead, 2026-12-01). Parts color it by its
+// label; a part with no label takes `qdrant: true`.
+export const isQdrant = (label?: string) =>
+  !!label && /^qdrant\b/i.test(label.trim())
+
+// The size of a brandmark before a label.
+const BRAND = 12
 
 export const font = (p: Palette, size = SIZE.label) => `500 ${size}px ${p.mono}`
 
@@ -105,6 +123,8 @@ export function chip(
     mark?: string
     align?: "left" | "right" | "center"
     opacity?: number
+    // The brandmark before the text: by default the one its first part names (brands.ts), or none with false.
+    brand?: BrandName | false
   } = {}
 ) {
   ctx.save()
@@ -115,7 +135,16 @@ export function chip(
     typeof part === "string" ? [part, p.star] : part
   )
   const widths = texts.map(([t]) => ctx.measureText(t).width)
-  const markW = o.mark ? SIZE.chipMark + 8 : 0
+  // A chip that names a tool leads with its brandmark (Qdrant's in amaranth); one that names Qdrant otherwise
+  // carries its amaranth mark.
+  const brand =
+    o.brand === false ? undefined : (o.brand ?? brandFor(texts[0]?.[0]))
+  if (!brand && !o.mark && isQdrant(texts[0]?.[0])) o = { ...o, mark: p.accent }
+  const markW = brand
+    ? brandWidth(brand, BRAND) + 6
+    : o.mark
+      ? SIZE.chipMark + 8
+      : 0
   const pad =
     s.chip === "ink" || s.chip === "underline"
       ? 0
@@ -132,22 +161,28 @@ export function chip(
   const top = Math.round(y - h / 2)
   ctx.globalAlpha = o.opacity ?? 1
 
+  // Every chip is solid: the surface first, then its tint, so its text is always fully legible.
+  const base = solid(p)
   ctx.beginPath()
   switch (s.chip) {
     case "hairline":
       ctx.roundRect(left + 0.5, top + 0.5, w, h, RADIUS.chip)
-      ctx.fillStyle = alpha(p.surface, 0.9)
+      ctx.fillStyle = base
       ctx.fill()
       ctx.strokeStyle = p.line
       ctx.stroke()
       break
     case "filled":
       ctx.roundRect(left, top, w, h, RADIUS.chip)
+      ctx.fillStyle = base
+      ctx.fill()
       ctx.fillStyle = alpha(p.violet, isDark(p) ? 0.55 : 0.7)
       ctx.fill()
       break
     case "pill":
       ctx.roundRect(left + 0.5, top + 0.5, w, h, h / 2)
+      ctx.fillStyle = base
+      ctx.fill()
       ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.8 : 0.9)
       ctx.fill()
       ctx.strokeStyle = alpha(p.glow, 0.4)
@@ -155,7 +190,7 @@ export function chip(
       break
     case "tab":
       ctx.rect(left + 0.5, top + 0.5, w, h)
-      ctx.fillStyle = alpha(p.surface, 0.92)
+      ctx.fillStyle = base
       ctx.fill()
       ctx.strokeStyle = p.line
       ctx.stroke()
@@ -164,7 +199,7 @@ export function chip(
       break
     case "bracket": {
       ctx.rect(left, top, w, h)
-      ctx.fillStyle = alpha(p.surface, 0.75)
+      ctx.fillStyle = base
       ctx.fill()
       ctx.beginPath()
       const b = 4
@@ -180,18 +215,38 @@ export function chip(
       ctx.stroke()
       break
     }
+    // The boxless chips still knock out what's behind their text, in the surface color.
     case "underline":
+      ctx.fillStyle = base
+      ctx.fillRect(left - 4, top + 2, w + 8, h - 4)
+      ctx.beginPath()
       ctx.moveTo(left, top + h - 4.5)
       ctx.lineTo(left + w, top + h - 4.5)
       ctx.strokeStyle = alpha(p.glow, 0.8)
       ctx.stroke()
       break
     case "ink":
+      ctx.fillStyle = base
+      ctx.fillRect(left - 4, top + 3, w + 8, h - 6)
       break
   }
 
   let cursor = left + pad + (s.chip === "tab" ? 4 : 0)
-  if (o.mark) {
+  if (brand) {
+    brandmark(
+      ctx,
+      p,
+      brand,
+      cursor + brandWidth(brand, BRAND) / 2,
+      Math.round(y),
+      {
+        size: BRAND,
+        color: texts[0]?.[1],
+        opacity: o.opacity,
+      }
+    )
+    cursor += markW
+  } else if (o.mark) {
     ctx.fillStyle = o.mark
     ctx.fillRect(cursor, Math.round(y) - 2, SIZE.chipMark, SIZE.chipMark)
     cursor += markW
@@ -276,10 +331,18 @@ export function container(
   p: Palette,
   s: DiagramStyle,
   b: Box,
-  o: { title?: string; lit?: number; opacity?: number } = {}
+  o: {
+    title?: string
+    lit?: number
+    opacity?: number
+    qdrant?: boolean
+    // The brandmark before the title: by default the one the title names, or Qdrant's for Qdrant's parts.
+    brand?: BrandName | false
+  } = {}
 ) {
   const dark = isDark(p)
   const lit = o.lit ?? 0
+  const qdrant = o.qdrant ?? isQdrant(o.title)
   const r = Math.min(s.radius, b.h / 2, b.w / 2)
   const x = Math.round(b.x) + 0.5
   const y = Math.round(b.y) + 0.5
@@ -299,7 +362,7 @@ export function container(
   switch (s.material) {
     case "hairline":
       shape()
-      ctx.fillStyle = alpha(p.surface, 0.92)
+      ctx.fillStyle = solid(p)
       ctx.fill()
       ctx.strokeStyle = litStroke(p.line)
       ctx.lineWidth = 1
@@ -353,13 +416,6 @@ export function container(
       ctx.strokeStyle = litStroke(p.line)
       ctx.lineWidth = 1
       ctx.stroke()
-      if (dark) {
-        ctx.beginPath()
-        ctx.moveTo(x + r, y + 1)
-        ctx.lineTo(x + w - r, y + 1)
-        ctx.strokeStyle = alpha(p.star, 0.14)
-        ctx.stroke()
-      }
       break
     }
     case "glass": {
@@ -460,23 +516,44 @@ export function container(
       ctx.stroke()
       break
   }
+  // Qdrant's own outline, in amaranth, over the material's.
+  if (qdrant) {
+    shape()
+    ctx.setLineDash([])
+    ctx.shadowBlur = 0
+    ctx.strokeStyle = p.accent
+    ctx.lineWidth = 1.25
+    ctx.stroke()
+  }
   ctx.restore()
 
   if (o.title) {
     const outside = s.material === "ink" || s.material === "orbit"
     const inset = s.material === "tint" && r > 12 ? r * 0.6 : 10
-    text(
-      ctx,
-      p,
-      s,
-      o.title,
-      x + (outside ? 0 : inset),
-      outside ? y - 10 : y + 14,
-      {
-        color: outside ? p.label : p.star,
-        opacity: o.opacity,
-      }
-    )
+    const tx = x + (outside ? 0 : inset)
+    const ty = outside ? y - 10 : y + 14
+    const brand =
+      o.brand === false
+        ? undefined
+        : (o.brand ?? brandFor(o.title) ?? (qdrant ? "qdrant" : undefined))
+    const lead = brand ? brandWidth(brand, BRAND) + 6 : 0
+    if (brand)
+      brandmark(
+        ctx,
+        p,
+        brand,
+        tx + brandWidth(brand, BRAND) / 2,
+        Math.round(ty),
+        {
+          size: BRAND,
+          color: outside ? p.label : p.star,
+          opacity: o.opacity,
+        }
+      )
+    text(ctx, p, s, o.title, tx + lead, ty, {
+      color: outside ? p.label : p.star,
+      opacity: o.opacity,
+    })
   }
 }
 
@@ -502,7 +579,7 @@ export function zone(
       y,
       Math.round(b.w) - 1,
       Math.round(b.h) - 1,
-      s.radius === 0 ? 0 : RADIUS.zone
+      s.radius === 0 ? 0 : (s.zoneRadius ?? RADIUS.zone)
     )
     ctx.setLineDash(s.field === "blueprint" ? [8, 3, 2, 3] : DASH.boundary)
     ctx.strokeStyle = s.field === "blueprint" ? alpha(p.glow, 0.55) : p.dim
@@ -1066,6 +1143,7 @@ export function field(
     case "none":
       break
     case "dots":
+      // 1px squares every 16px, never round dots (design lead, 2026-12-01).
       ctx.fillStyle = alpha(p.line, dark ? 0.55 : 0.7)
       for (let x = 8; x < w; x += 16)
         for (let y = 8; y < h; y += 16) ctx.fillRect(x, y, 1, 1)

@@ -3,16 +3,16 @@
 import * as React from "react"
 
 import { alpha, type Palette } from "../../scene"
-import { connector, container, cycle, glyph, measure, point, query, ring, step, text, type DiagramStyle } from "../kit"
-import { gauss, hexCorners, ids, markBox, placeLabel, poly, type Box, type Pt } from "../lib"
-import { rng } from "../rand"
+import { connector, container, cycle, icon, measure, point, query, ring, step, text, type DiagramStyle } from "@qdrant/diagrams/kit"
+import { gauss, hexCorners, ids, markBox, placeLabel, poly, type Box, type Pt } from "@qdrant/diagrams/lib"
+import { rng } from "@qdrant/diagrams/rand"
 import { AR, CLUSTERS, CYCLE, TOP, plan, type Plan } from "../recommend"
 import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 
 // Recommendations in the kit (2026-12-01): the same recommend query as ../recommend.tsx (the average_vector strategy:
 // target = avg(positive) + (avg(positive) - avg(negative)), then a nearest-neighbor search from it that leaves out the
-// examples, computed for real), drawn in the page's style. The examples are plus and minus glyphs, the averages
+// examples, computed for real), drawn in the page's style. The examples are plus and minus icons (Lucide), the averages
 // outlined marks, the push a connector to the query at the target, the top 5 matched points in rings; the list is a
 // container, its top result the key mark.
 
@@ -203,11 +203,11 @@ function scene(s: DiagramStyle): StyledDraw<State> {
       // The examples' signs, over the lines.
       positive.forEach((i, r) => {
         const q = px(st.points[i]!)
-        glyph(ctx, p, "plus", q.x, q.y, { color: p.star, opacity: posOn[r] })
+        icon(ctx, p, "plus", q.x, q.y, { size: 16, color: p.star, opacity: posOn[r] })
       })
       negative.forEach((i, r) => {
         const q = px(st.points[i]!)
-        glyph(ctx, p, "minus", q.x, q.y, { color: p.label, opacity: negOn[r] })
+        icon(ctx, p, "minus", q.x, q.y, { size: 16, color: p.label, opacity: negOn[r] })
       })
 
       // Labels, kept clear of the marks and of each other.

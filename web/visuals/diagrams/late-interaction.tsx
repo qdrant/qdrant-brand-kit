@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, rng } from "./rand"
+import { clamp, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -9,7 +9,8 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { TAU, gauss, ids, labelRow, prefersStill, readout } from "./lib"
+import { TAU, gauss, ids, labelRow, prefersStill } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 
 // Late interaction: 8 query token vectors against the 20 token vectors of a document, as a dot-matrix
 // heatmap of their cosine similarities (24 dimensions, computed). Each row is scanned for its maximum, the

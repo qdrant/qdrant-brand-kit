@@ -1,10 +1,6 @@
 import { notFound } from "next/navigation"
 
-import {
-  diagramStyles,
-  tones,
-  type Tone,
-} from "@qdrant/web/visuals/diagrams/kit"
+import { diagramStyles, tones, type Tone } from "@qdrant/diagrams/kit"
 
 import { StyleDetail } from "@/components/diagrams/styles-view"
 

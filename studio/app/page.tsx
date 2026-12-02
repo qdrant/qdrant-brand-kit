@@ -1,6 +1,6 @@
-import { OverviewCanvas } from "@/components/overview-canvas"
+import { redirect } from "next/navigation"
 
-// Almost every component at once, in shadcn's Create page layout, to judge the look as a whole.
-export default function Overview() {
-  return <OverviewCanvas />
+// The studio opens on the Design System, whose first tab is the Overview (design lead, 2026-12-01).
+export default function Home() {
+  redirect("/design-system")
 }

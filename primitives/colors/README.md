@@ -111,12 +111,12 @@ A gradient stays inside one family, from near-black to the family's color, like 
 
 ### 7. Illustration, icons and data viz
 
-Illustration, icons and data viz use indigo or any supporting color, with neutrals, never amaranth (design lead, 2026-11-30).
+Illustration, icons and data viz use indigo or any supporting color, with neutrals (design lead, 2026-11-30). Amaranth only where it means something: whatever stands for Qdrant itself (the product, the database), and a diagram's one key mark (design lead, 2026-12-01).
 
 - **Icons** sit on a tile tinted with a family, the icon in its solid: 400 on dark, 600 on light. Indigo by default; one family for a set, or cycle them for features of equal weight. In creatives, icons are one color with no tile ([`brand-assets/icons/`](../../brand-assets/icons/)).
-- **Diagrams** take their depth from indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only on the one thing that matters: the top result, the anomaly.
+- **Diagrams** take their depth from indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only for Qdrant itself and the one thing that matters: the top result, the anomaly. Every label sits on a solid background. The diagram system is [`diagrams/`](../../diagrams/) (design lead, 2026-12-01).
 - **Charts** take one order in creatives and product **(visual designer's yes)**: teal, blue, orange, purple, green, cyan, as product charts use them. No amaranth: charts aren't the brand's voice. Until the yes, `dataviz.1` to `dataviz.8` below hold.
-- **In a comparison, Qdrant is indigo** and the others neutral, so the eye goes to it.
+- **In a comparison, Qdrant is amaranth**, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo).
 - **Code** is colored by role: keywords purple, functions blue, types teal, strings orange, numbers green, constants indigo, properties cyan, comments muted. Never amaranth or red (design lead, 2026-11-24).
 
 ### 8. Misuse

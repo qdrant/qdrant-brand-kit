@@ -1,6 +1,6 @@
 import { Group, Scene, Vector3 } from "three"
 
-import { rng } from "../../../visuals/diagrams/rand"
+import { rng } from "@qdrant/diagrams/rand"
 import { isoCamera, planes } from "./graphic-kit"
 import {
   boxes,

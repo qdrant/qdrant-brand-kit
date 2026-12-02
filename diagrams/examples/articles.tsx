@@ -10,16 +10,16 @@ import {
   clear,
   type CanvasScene,
   type Palette,
-} from "../scene"
+} from "../canvas"
 import {
   cells,
   chip,
   connector,
   container,
   cycle,
-  diagramStyles,
+  defaultStyle,
   field,
-  glyph,
+  icon,
   graph,
   measure,
   note,
@@ -37,10 +37,10 @@ import {
   text,
   type DiagramStyle,
   type PointBar,
-} from "./kit"
-import { DiagramFigure } from "./kit/figure"
-import { nearest, prefersStill, type Pt } from "./lib"
-import { neighborGraph, rng, spread } from "./rand"
+} from "../kit"
+import { DiagramFigure } from "../figure"
+import { nearest, prefersStill, type Pt } from "../lib"
+import { neighborGraph, rng, spread } from "../rand"
 
 // Reference figures (2026-11-30, the design lead's request): seven of qdrant.tech's article and docs figures (the
 // "island" figures in qdrant/landing_page), one per family, rebuilt with the diagram kit so the team has a model for
@@ -104,7 +104,7 @@ const measureChip = (
   style: DiagramStyle,
   value: string
 ) => measure(ctx, p, style, value) + 16
-const sig = diagramStyles[0]!
+const sig = defaultStyle
 
 // ---- 1. Serverless search, a sequence ----------------------------------------------------------------------------
 // From documentation/headless/serverless/search-flow: one request to the serverless search function, six calls.
@@ -311,7 +311,7 @@ export function WriteConsistency({ style = sig, tone }: FigureProps) {
               36,
               { align: "right", opacity: f }
             )
-            glyph(
+            icon(
               ctx,
               p,
               "cross",

@@ -17,9 +17,9 @@ import {
   text,
   threshold,
   type DiagramStyle,
-} from "../kit"
-import { gauss, type Box, type Pt } from "../lib"
-import { rng } from "../rand"
+} from "@qdrant/diagrams/kit"
+import { gauss, type Box, type Pt } from "@qdrant/diagrams/lib"
+import { rng } from "@qdrant/diagrams/rand"
 import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 

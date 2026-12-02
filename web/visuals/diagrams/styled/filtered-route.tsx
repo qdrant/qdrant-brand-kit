@@ -4,9 +4,9 @@ import * as React from "react"
 
 import { alpha, type Palette } from "../../scene"
 import { CHECK, FADE, FILTER, HOLD, MATCH, MOVE, N, plan, type Search } from "../filtered-route"
-import { chip, connector, graph, measure, point, query, reject, ring, text, SIZE, type DiagramStyle } from "../kit"
-import { TAU, hexCorners, ids, poly } from "../lib"
-import { clamp, ease, neighborGraph, rng, spread, type Point } from "../rand"
+import { chip, connector, graph, measure, point, query, reject, ring, text, SIZE, type DiagramStyle } from "@qdrant/diagrams/kit"
+import { TAU, hexCorners, ids, poly } from "@qdrant/diagrams/lib"
+import { clamp, ease, neighborGraph, rng, spread, type Point } from "@qdrant/diagrams/rand"
 import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 

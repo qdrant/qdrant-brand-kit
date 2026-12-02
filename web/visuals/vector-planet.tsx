@@ -1,8 +1,8 @@
 "use client"
 
 import { SceneCanvas, alpha, rgb, type CanvasScene, type Palette, type Pointer } from "./scene"
-import { rng } from "./diagrams/rand"
-import { TAU, crosshair, isDark, prefersStill } from "./diagrams/lib"
+import { rng } from "@qdrant/diagrams/rand"
+import { TAU, crosshair, isDark, prefersStill } from "@qdrant/diagrams/lib"
 
 // The vector planet (home page hero, design lead, 2026-11-30): the hero lab's Vector galaxy (EX-01) rebuilt on the
 // website's own canvas runner (visuals/scene.tsx) instead of three.js, so it adds nothing to the page's weight.
@@ -253,7 +253,9 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   under.addColorStop(1, alpha(p.violet, 0))
   ctx.fillStyle = under
   ctx.fillRect(0, 0, w, h)
-  const air = ctx.createRadialGradient(cx - R * 0.2, cy - R * 0.2, R * 0.9, cx, cy, R * 1.18)
+  // The inner circle stays inside the outer one (0.28 off center + 0.85 < 1.18): when it pokes out, canvas draws the
+  // gradient as a cone, with a hard curved line at the top-left (2026-12-01).
+  const air = ctx.createRadialGradient(cx - R * 0.2, cy - R * 0.2, R * 0.85, cx, cy, R * 1.18)
   air.addColorStop(0, alpha(p.glow, s.dark ? 0.22 : 0.18))
   air.addColorStop(1, alpha(p.glow, 0))
   ctx.fillStyle = air
@@ -261,7 +263,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   ctx.arc(cx, cy, R * 1.2, 0, TAU)
   ctx.fill()
   // The planet's body hides the stars behind it.
-  ctx.fillStyle = s.dark ? "rgb(0 0 0 / 0.55)" : alpha(p.haze, 0.9)
+  ctx.fillStyle = s.dark ? alpha(p.surface, 0.6) : alpha(p.haze, 0.9)
   ctx.beginPath()
   ctx.arc(cx, cy, R * 1.01, 0, TAU)
   ctx.fill()

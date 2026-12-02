@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { getDiagramStyle, tones, type DiagramStyle, type Tone } from "../kit"
+import { getDiagramStyle, tones, type DiagramStyle, type Tone } from "@qdrant/diagrams/kit"
 
 // A diagram style for a whole page (marketing designer, 2026-12-01, exploring): the studio's Diagrams, Styles opens
 // the home page with one style applied to every graphic, to judge a style on a real page. Nothing on the website sets
