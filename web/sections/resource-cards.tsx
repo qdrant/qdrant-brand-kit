@@ -104,7 +104,7 @@ export function ResourceCards({ layout = "grid", header, items, theme, surface, 
           })}
         </ul>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-(--web-card-gap)">
           {items.map((item) => {
             const kind = item.icon ? { icon: item.icon, tone: kinds[item.type]?.tone ?? ("indigo" as Tone) } : (kinds[item.type] ?? { icon: "File", tone: "indigo" as Tone })
             return (

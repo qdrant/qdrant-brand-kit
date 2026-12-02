@@ -1,5 +1,6 @@
 // qdrant.tech's /qdrant-for-startups/ (read 2026-12-02), word for word: the hero, the three benefits, the application
-// form (the site's HubSpot form, its fields in content/conversion.ts) and the eight questions. The hero's illustration
+// form (the site's HubSpot form, its fields in content/conversion.ts) and the eight questions. The benefits sit beside
+// the form, so their own Apply Now button, which points to the form, isn't used. The hero's illustration
 // and the benefits' images aren't used (rasters and illustrations become the website's own visuals).
 
 import { startups, type Faq } from "./conversion"
@@ -15,7 +16,6 @@ export const startupsHero = {
 
 export const startupsBenefits = {
   title: "Why join Qdrant for Startups?",
-  action: { label: "Apply Now", href: "#form" } as Link,
   cards: [
     {
       icon: "BadgePercent",
