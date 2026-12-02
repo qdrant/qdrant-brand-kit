@@ -18,7 +18,8 @@ export type StepsProps = SectionProps & {
 }
 
 // Steps in order (2026-11-21), joined by a line with a node at each step, the same node as where the page's lines
-// meet. Each step has a mono label (Step 01), an optional title and its text.
+// meet. Each step has a mono label (Step 01), an optional title and its text. The label is indigo, like the large
+// numbers (design lead, 2026-12-01), in the indigo text role so it keeps AA at 12px: indigo-400 on dark, 700 on light.
 export function Steps({ header, steps, layout = "row", theme, surface, pattern, cardPattern, id, className }: StepsProps) {
   const label = (s: StepsProps["steps"][number], i: number) => s.label ?? `Step ${String(i + 1).padStart(2, "0")}`
   // The heading's action, a button beside or under the text (2026-11-26).
@@ -36,7 +37,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
           {steps.map((s, i) => (
             <li key={i} className="relative flex flex-col gap-2 pb-10 pl-8 last:pb-0">
               <Node solid className="absolute top-1.5 -left-1" />
-              <span className="font-mono text-xs text-muted-foreground uppercase">{label(s, i)}</span>
+              <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
               {s.title && <h3 className={heading.card}>{s.title}</h3>}
               <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
             </li>
@@ -60,7 +61,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
                 {String(i + 1).padStart(2, "0")}
               </span>
               {/* The big number is the step's label; a label of its own shows only when the step has one (2026-11-26). */}
-              {s.label && <span className="mt-6 font-mono text-xs text-muted-foreground uppercase">{s.label}</span>}
+              {s.label && <span className="mt-6 font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
               {s.title && <h3 className={heading.card}>{s.title}</h3>}
               <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
             </li>
@@ -87,7 +88,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
               )}
               <Plate as="div" className="flex flex-1 flex-col gap-3 rounded-xl p-6">
                 {/* The label alone: no 1/3 count beside it (design lead, 2026-12-01). */}
-                <span className="font-mono text-xs text-muted-foreground uppercase">{label(s, i)}</span>
+                <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
                 {s.title && <h3 className={heading.card}>{s.title}</h3>}
                 <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
               </Plate>
@@ -107,7 +108,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         {steps.map((s, i) => (
           <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-8 md:pr-6">
             <Node solid className="absolute -top-[4.5px] left-0" />
-            <span className="font-mono text-xs text-muted-foreground uppercase">{label(s, i)}</span>
+            <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
             {s.title && <h3 className={heading.card}>{s.title}</h3>}
             <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
           </li>
