@@ -10,6 +10,7 @@ import { sectionsByCategory } from "@qdrant/web/registry"
 
 import { defaultStyle, styleQuery, styleSwitches, type Style } from "./blocks"
 import { frameSrc, useFrameHeight, useFrameKey } from "./frame-view"
+import { useQueuedFrame } from "./frame-queue"
 import { sectionBrief } from "./section-brief"
 
 type Mode = "dark" | "light" | "both"
@@ -37,6 +38,7 @@ function CanvasFrame({
 }) {
   const key = useFrameKey()
   const height = useFrameHeight(key, 700)
+  const [frameRef, frameUrl] = useQueuedFrame(frameSrc(section, variant, theme, key, { canvas: "1", ...query }))
   const [copied, setCopied] = React.useState(false)
   const copy = () =>
     navigator.clipboard
@@ -72,8 +74,8 @@ function CanvasFrame({
       <iframe
         title={`${label} ${theme}`}
         data-frame-key={key}
-        src={frameSrc(section, variant, theme, key, { canvas: "1", ...query })}
-        loading="lazy"
+        ref={frameRef}
+        src={frameUrl}
         scrolling="no"
         className={cn("w-[1440px] rounded-md border-0 shadow-[0_0_0_2px_var(--border)]", !interact && "pointer-events-none")}
         style={{ height }}
