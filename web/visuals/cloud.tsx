@@ -19,9 +19,8 @@ export function CloudHero() {
       width={1200}
       height={700}
       maxWidth={1000}
-      // Glass, and the hover line behind it, being tested on the pages (design lead, 2026-12-01).
+      // Glass, being tested on the pages (design lead, 2026-12-01).
       chrome="glass"
-      glow
     >
       <ProductApp start={{ screen: "create-cluster", focus: "settings" }} />
     </BrowserWindow>
@@ -35,9 +34,8 @@ export function CloudConsoleTab() {
       label="Qdrant Cloud Console: a cluster's Metrics tab, with its RAM and CPU over a week"
       width={1200}
       height={760}
-      // Glass, and the hover line behind it, being tested on the pages (design lead, 2026-12-01).
+      // Glass, being tested on the pages (design lead, 2026-12-01).
       chrome="glass"
-      glow
     >
       <ProductApp
         start={{

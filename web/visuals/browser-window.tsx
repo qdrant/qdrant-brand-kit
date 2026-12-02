@@ -29,24 +29,17 @@ const BAR = 40 // the top bar with the dots
 // - bare: no bar, the app alone in a rounded hairline frame.
 export type WindowChrome = "plate" | "glass" | "titlebar" | "mono" | "bare"
 
-// Each frame's bezel and bar, px at the app's own size, or `side` in px on the page (glass); and its top corners, for
-// the hover glow to follow (app px, plus the side).
+// Each frame's bezel and bar, px at the app's own size, or `side` in px on the page (glass).
 const chromes: Record<
   WindowChrome,
-  { bezel: number; bar: number; radius: number; side?: number }
+  { bezel: number; bar: number; side?: number }
 > = {
-  plate: { bezel: BEZEL, bar: BAR, radius: 28 },
-  glass: { bezel: 0, side: 6, bar: BAR, radius: 14 },
-  titlebar: { bezel: 0, bar: 44, radius: 12 },
-  mono: { bezel: 0, bar: 36, radius: 0 },
-  bare: { bezel: 0, bar: 0, radius: 16 },
+  plate: { bezel: BEZEL, bar: BAR },
+  glass: { bezel: 0, side: 6, bar: BAR },
+  titlebar: { bezel: 0, bar: 44 },
+  mono: { bezel: 0, bar: 36 },
+  bare: { bezel: 0, bar: 0 },
 }
-
-// The hover glow (testing on the pages, design lead, 2026-12-01; after W-03's edge glow and a line along the whole
-// frame, the same day): an indigo light that follows the pointer, behind the glass, so the glass softens it, lighting
-// only the glass (its bar and sides) near the pointer while it's over the window. No light on the page behind.
-// The palette's indigo, aria-hidden.
-const GLOW_RADIUS = 220 // px on the page
 
 function Dots() {
   return (
@@ -92,7 +85,9 @@ function Frame({
     case "glass":
       return (
         <div
-          className="flex flex-col border-white/12 bg-white/6 shadow-[inset_0_1px_0_rgb(255_255_255/0.14)] backdrop-blur-xl light:border-black/10 light:bg-white/50 light:shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]"
+          // The website tray's colors (its line and fill, and the plate's top highlight), so the glass reads like the
+          // frames around the site's other media, not tinted by white (design lead, 2026-12-01).
+          className="flex flex-col border-(--web-line) bg-(--web-tray) shadow-[inset_0_1px_0_var(--web-highlight)] backdrop-blur-xl"
           style={{
             height,
             paddingInline: side,
@@ -104,10 +99,7 @@ function Frame({
           <div className="flex h-10 shrink-0 items-center gap-2 px-3">
             <Dots />
           </div>
-          {app(
-            "rounded-t-[14px]",
-            "border border-b-0 border-white/10 light:border-black/10"
-          )}
+          {app("rounded-t-[14px]", "border border-b-0 border-(--web-line)")}
         </div>
       )
     case "titlebar":
@@ -179,7 +171,6 @@ export function BrowserWindow({
   chrome = "plate",
   address = "cloud.qdrant.io",
   caption = "Qdrant Cloud",
-  glow = false,
   className,
   children,
 }: {
@@ -195,16 +186,13 @@ export function BrowserWindow({
   // The address in the title bar, and the caption across a mono bar.
   address?: string
   caption?: string
-  // The hover glow (testing): an indigo light in the glass that follows the pointer while it's over the window.
-  glow?: boolean
   className?: string
   children: React.ReactNode
 }) {
-  const { bezel, bar, radius, side: sidePx = 0 } = chromes[chrome]
+  const { bezel, bar, side: sidePx = 0 } = chromes[chrome]
   const frameW = width + bezel * 2
   const frameH = height + bar
   const ref = React.useRef<HTMLDivElement>(null)
-  const light = React.useRef<HTMLDivElement>(null)
   const [scale, setScale] = React.useState(Math.min(1, maxWidth / frameW))
   // How far past its container the window runs on a phone: to the screen's right edge.
   const [bleed, setBleed] = React.useState(0)
@@ -239,7 +227,6 @@ export function BrowserWindow({
   // The glass's sides and rim at the app's own size, so they're 6px and 1px on the page.
   const side = sidePx / scale
   const edge = sidePx ? 1 / scale : 0
-  const outer = (radius + side) * scale
 
   return (
     // The outer box measures the page's column; the window inside runs past it to the screen's edge on a phone.
@@ -250,42 +237,11 @@ export function BrowserWindow({
         // A section may turn pointer events off on a bare visual (the hero); an interactive window takes them back. Clip,
         // not hidden: a focused control can't scroll the frame itself.
         className={cn(
-          "group/window relative overflow-clip",
+          "relative overflow-clip",
           !still && "pointer-events-auto"
         )}
         style={{ height: frameH * scale, marginRight: -bleed }}
-        // The glow follows the pointer: its place goes straight into the light's style, with no render.
-        onPointerMove={
-          glow
-            ? (e) => {
-                const el = light.current
-                if (!el) return
-                const box = e.currentTarget.getBoundingClientRect()
-                el.style.setProperty("--glow-x", `${e.clientX - box.left}px`)
-                el.style.setProperty("--glow-y", `${e.clientY - box.top}px`)
-              }
-            : undefined
-        }
       >
-        {glow && (
-          // The light: an indigo glow at the pointer, shown only in the glass (the bar and the sides; the app's area
-          // masked out), drawn first so the glass sits over it and softens it. Hidden until the pointer is over the
-          // window.
-          <div
-            ref={light}
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/window:opacity-100"
-            style={{
-              borderStyle: "solid",
-              borderColor: "transparent",
-              borderWidth: `${bar * scale + edge * scale}px ${sidePx ? sidePx + 1 : 2}px 0`,
-              borderRadius: `${outer}px ${outer}px 0 0`,
-              background: `radial-gradient(${GLOW_RADIUS}px circle at var(--glow-x, -999px) var(--glow-y, -999px), color-mix(in oklab, var(--qd-color-indigo-400) 70%, transparent), transparent 70%) border-box`,
-              mask: "linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0)",
-              maskComposite: "exclude",
-            }}
-          />
-        )}
         <PortalHost>
           <div
             inert={still}

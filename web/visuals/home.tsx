@@ -297,9 +297,8 @@ export function WebUi({ className, maxWidth }: { className?: string; maxWidth?: 
       maxWidth={maxWidth}
       minScale={0.42}
       className={className}
-      // Glass, and the hover line behind it, being tested on the pages (design lead, 2026-12-01).
+      // Glass, being tested on the pages (design lead, 2026-12-01).
       chrome="glass"
-      glow
     >
       <ProductApp start={{ screen: "collection", collection: "midjourney_images", point: 225 }} />
     </BrowserWindow>
