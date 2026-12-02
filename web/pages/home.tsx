@@ -94,7 +94,7 @@ export function HomePage() {
       data-context="marketing"
       className="bg-background text-foreground"
     >
-      <Navbar variant="full" menus={menus} {...navActions} />
+      <Navbar menus={menus} {...navActions} />
       <Hero
         layout="split"
         pattern={["space"]}
@@ -108,7 +108,6 @@ export function HomePage() {
       <LogoCloud
         layout="grid"
         logos={customers.home}
-        action={customers.action}
       />
       <FeatureRows
         header={{

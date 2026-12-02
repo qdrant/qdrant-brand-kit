@@ -17,10 +17,11 @@ export type FeatureGridProps = SectionProps & {
   items: Feature[]
   columns?: 2 | 3 | 4
   // cards: each feature on a plate. cells: features in a hairline grid, no cards.
-  // Proposal (2026-11-24): index, the heading held on the left while the features run down the right as rows of a
+  // index (kept 2026-12-01): the heading held on the left while the features run down the right as rows of a
   // hairline list, each with its marker, title, text and link on one line, like a spec sheet.
   appearance?: "cards" | "cells" | "index"
-  // icon: a Lucide icon on a tinted tile. number: 01, 02… in mono. none: the title alone.
+  // icon: a Lucide icon on a tinted tile. number: 01, 02… in mono, 40px and light indigo in cards and cells (14px
+  // and muted in the index's rows). none: the title alone.
   marker?: "icon" | "number" | "none"
   // The icons' color: one family for all (indigo by default), or mixed, each item the next family (web.css, Tones).
   tones?: Tone | "mixed"
@@ -135,8 +136,12 @@ export function FeatureGrid({
               {marker === "icon" && item.icon && (
                 <IconTile name={item.icon} tone={tone} />
               )}
+              {/* The number reads like a large icon: 40px, twice the card title, in indigo (--web-number; design lead,
+                  2026-12-01). */}
               {marker === "number" && (
-                <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-(length:--qd-font-size-40) leading-none tracking-tight text-(--web-number) tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
               )}
             </>
           )

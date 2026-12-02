@@ -43,7 +43,7 @@ export const pageHeader = defineSection<PageHeaderProps>({
       { part: "Kicker", note: "Mono capitals with the node. Optional." },
       { part: "Title", note: "The page's H1." },
       { part: "Description", note: "A line or two. Optional." },
-      { part: "Search or actions", note: "A search field (search layout), or up to two buttons." },
+      { part: "Search or actions", note: "A search field (search layout; lib/search-field.tsx, 40px tall, the icon 12px in), or up to two buttons." },
     ],
     props: [
       { name: "layout", type: '"simple" | "search"', note: "Left-aligned, or centered with search." },

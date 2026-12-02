@@ -10,6 +10,7 @@ import { getPattern } from "@qdrant/web/patterns"
 
 import { decodeMix, getPageExploration, getWorld, renderedKeys, worldPage, worlds } from "./page-explorations"
 import { webPageComponents } from "./web-page-components"
+import { SiteHomeProvider } from "@qdrant/web/lib/site-home"
 import { DiagramStyleProvider } from "@qdrant/web/visuals/diagrams/styled/context"
 import { getHeroVisual } from "@qdrant/web/patterns/explorations/hero-visuals"
 import {
@@ -27,7 +28,17 @@ import {
 // page=builder for the page the builder sends by postMessage. It keeps <html> on the frame's theme (menus and
 // sheets open in a portal on <body>, outside the sections), marks <body> as the website (web.css), and reports
 // its height to the parent so the frame can be sized to fit.
+// In a frame (canvas, docs, builder, a page's phone view) the logo goes nowhere: the frame is a preview, and "/" would
+// open the studio inside it.
 export function WebFrame() {
+  return (
+    <SiteHomeProvider href="#">
+      <FrameContent />
+    </SiteHomeProvider>
+  )
+}
+
+function FrameContent() {
   const params = useSearchParams()
   const key = params.get("key") ?? ""
   const isBuilder = params.get("page") === "builder"

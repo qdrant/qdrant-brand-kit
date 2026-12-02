@@ -56,7 +56,7 @@
 /* The website's lines and material (design lead, 2026-11-21): a subtle, shared structure every section draws on, before
    any pattern or shader. Both are always on, on every page (design lead, 2026-11-24, when their switches were
    removed).
-   - Lines: rails, a hairline down each side of the page, 24px outside the 1200px container, so content never
+   - Lines: rails, a hairline down each side of the page, 32px outside the 1200px container (--web-rail-gap), so content never
      touches them; seams, a hairline
      between sections; nodes, small hollow hexagons where a seam meets a rail, upright like the logo's brandmark (design lead,
      2026-11-22; lib/node.tsx).
@@ -191,11 +191,30 @@
 .web-cells {
   border-block: 1px solid var(--web-line);
 }
-/* A horizontal line inside a section reaches the rails, 24px out on each side of the container, so the lines meet
-   (design lead, 2026-11-21). Put it on a cell row, a divider or a band. */
+/* The space between a line and a node on it, on each side, wherever a node sits on a line in the content: steps,
+   timelines, a vertical list of tabs, a connector between cards (design lead, 2026-12-01; 4px first). A clear node
+   (Node clear) covers the line around it with an outline in the section's background. */
+[data-web] {
+  --web-node-gap: 8px;
+}
+.web-hex-clear {
+  outline: var(--web-node-gap) solid var(--background);
+}
+/* The gap between the content container and the rails (design lead, 2026-12-01; 24px before): 32px from md. On
+   phones the rails are hidden and the section's 24px padding is the edge, so lines reach out 24px there. */
+[data-web] {
+  --web-rail-gap: 24px;
+}
+@media (width >= 48rem) {
+  [data-web] {
+    --web-rail-gap: 32px;
+  }
+}
+/* A horizontal line inside a section reaches the rails, --web-rail-gap out on each side of the container, so the
+   lines meet (design lead, 2026-11-21). Put it on a cell row, a divider or a band. */
 .web-bleed {
-  margin-inline: -24px;
-  padding-inline: 24px;
+  margin-inline: calc(var(--web-rail-gap) * -1);
+  padding-inline: var(--web-rail-gap);
 }
 .web-rule {
   border-top: 1px solid var(--web-line);
@@ -256,7 +275,7 @@
   --web-grid-line: color-mix(in srgb, var(--foreground) var(--web-line-mix, 8%), var(--background));
   display: grid;
   gap: 1px;
-  margin-inline: -24px;
+  margin-inline: calc(var(--web-rail-gap) * -1);
   background: var(--web-grid-line);
   background-clip: padding-box;
   border: 1px solid var(--web-grid-line);
@@ -455,6 +474,9 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-300);
+  /* A large number, read like an icon (a feature's, a step's in cells): indigo-400 on dark (design lead,
+     2026-12-01; 300 first). */
+  --web-number: var(--qd-color-indigo-400);
   --web-node: color-mix(in oklab, var(--web-indigo) 60%, var(--web-line-strong));
 }
 [data-web][data-theme="light"],
@@ -464,6 +486,8 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-600);
+  /* The lightest indigo that keeps 3:1 on the light page at this size. */
+  --web-number: var(--qd-color-indigo-500);
   --web-node: color-mix(in oklab, var(--web-indigo) 55%, var(--web-line-strong));
 }
 /* The selected pill in a row of tabs or a toggle (a code panel's language, a chart's option, grid or list), design lead,
@@ -474,17 +498,22 @@
 [data-web][data-theme="dark"],
 [data-web] [data-theme="dark"],
 [data-theme="dark"] [data-web] {
-  --web-selected: var(--qd-color-neutral-800);
+  /* The selected tab one step quieter than the secondary button's neutral-800 (design lead, 2026-12-01). */
+  --web-selected: var(--qd-color-neutral-850);
   --web-selected-muted: var(--qd-color-neutral-400);
+  --web-selected-edge: none;
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
 [data-theme="light"] [data-web] {
-  --web-selected: var(--qd-color-neutral-100);
+  /* White and raised, like the secondary button on light (design lead, 2026-12-01; neutral-100 before). */
+  --web-selected: var(--qd-color-neutral-0);
   --web-selected-muted: var(--qd-color-neutral-700);
+  --web-selected-edge: var(--qd-ui-button-raised);
 }
 .web-selected {
   background: var(--web-selected);
+  box-shadow: var(--web-selected-edge);
   color: var(--foreground);
   --muted-foreground: var(--web-selected-muted);
 }
@@ -779,6 +808,28 @@
   opacity: 0.8;
 }
 
+/* A marquee of logos (logo cloud, 2026-11-24, kept 2026-12-01): the row drifts left, 60s a lap, and holds still on hover and
+   for reduced motion; both ends fade into the page. The list is drawn twice, so a lap ends where it began. */
+.web-marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.web-marquee-track {
+  animation: web-marquee 60s linear infinite;
+}
+.web-marquee:hover .web-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes web-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-marquee-track {
+    animation: none;
+  }
+}
+
 /* ---------------------------------------------------------------------------------------------------------------
    Proposals (2026-11-24): visual enhancements to review, each behind its own switch in the studio's bottom bar
    (studio/components/web/blocks.tsx), off by default. They take the space, developer-tool and instrument themes
@@ -852,28 +903,6 @@
 [data-web-bevel="on"] .web-tray[class*="radius-xl"] > * {
   corner-shape: bevel;
   border-radius: 14px;
-}
-
-/* A marquee of logos (logo cloud, proposal 2026-11-24): the row drifts left, 60s a lap, and holds still on hover and
-   for reduced motion; both ends fade into the page. The list is drawn twice, so a lap ends where it began. */
-.web-marquee {
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.web-marquee-track {
-  animation: web-marquee 60s linear infinite;
-}
-.web-marquee:hover .web-marquee-track {
-  animation-play-state: paused;
-}
-@keyframes web-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .web-marquee-track {
-    animation: none;
-  }
 }
 
 /* A caret that blinks like the nodes, a hard step on and off every second (the CTA's command layout, proposal

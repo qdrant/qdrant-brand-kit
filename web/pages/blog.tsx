@@ -24,7 +24,7 @@ export function BlogPage() {
       data-context="marketing"
       className="bg-background text-foreground"
     >
-      <Navbar variant="full" menus={menus} {...navActions} />
+      <Navbar menus={menus} {...navActions} />
       <BlogGrid
         layout="featured"
         header={{ title: blogPage.heading }}

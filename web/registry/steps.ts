@@ -28,14 +28,15 @@ export const steps = defineSection<StepsProps>({
       description: "Each step on a plate, the plates joined by a line through a node.",
       props: { header, steps: hybridSteps.steps, layout: "pipeline" },
       proposal:
-        "Steps as the stages of a pipeline, the way a CI run or a deploy is drawn in developer tools: each a plate with its position (1/3), joined by the page's own line and node, the first node lit. Combines Railway's build-and-deploy cards with our rails.",
+        "Steps as the stages of a pipeline, the way a CI run or a deploy is drawn in developer tools: each a plate with its label, joined by the page's own line and a filled node. Combines Railway's build-and-deploy cards with our rails.",
     },
   ],
   docs: {
     use: ["How to get started or how something works, in three or four steps."],
     rules: [
-      "Each step has a mono label (Step 01); a title only when the steps need one.",
+      "Each step has a mono label (Step 01) in indigo (--web-indigo-text); a title only when the steps need one.",
       "The line and nodes are the page's lines (web.css), not decoration of their own.",
+      "In a row, the steps' texts sit at least 40px apart, while their lines keep the 16px card gap (design lead, 2026-12-01).",
     ],
     anatomy: [
       { part: "Heading", note: "Above the row, or beside the list (sticky from lg)." },

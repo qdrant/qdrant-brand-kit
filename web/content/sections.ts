@@ -42,20 +42,27 @@ export const customers = {
   names: ["HubSpot", "Bayer", "Tripadvisor", "OpenTable", "Bazaarvoice", "Flipkart", "Sprinklr", "Deutsche Telekom"],
   // Each name's logo in the customer logo library (content/customer-logos.ts).
   logos: ["hubspot", "bayer", "tripadvisor", "opentable", "bazaarvoice", "flipkart", "sprinklr", "telekom"],
-  // A wider selection for a wall of logos (2026-11-24), from the customer logo library: a proposal, not a decided list.
+  // A wider selection for the wall and the marquee (2026-11-24, kept 2026-12-01), from the customer logo library.
+  // Names without a published case study (Canva, Roche, Discord, ServiceNow, Zscaler) need product marketing's
+  // approval before a page ships them (qdrant-messaging, proof).
   wall: [
     "hubspot", "bayer", "tripadvisor", "opentable", "bazaarvoice", "flipkart", "sprinklr", "telekom", "canva", "roche",
     "discord", "perplexity", "cognizant", "dailymotion", "zscaler", "servicenow", "voiceflow", "deloitte",
   ],
   action: { label: "See more customers", href: "/customers/" },
-  // The home page's logos in the site's order (read 2026-11-26): thirteen, eight of them with a case study.
+  // The heading above a wall of logos (design lead, 2026-12-01): not on qdrant.tech; written on request, shortened
+  // from the approved narrative ("Teams from first prototypes to household names run Qdrant in production",
+  // qdrant-messaging), with no customer count, since none is approved.
+  intro: "From First Prototypes to Household Names",
+  // The home page's logos in the site's order (read 2026-11-26): thirteen on the site, eight of them with a case study.
+  // Twelve here, so the grid fills its rows at every width (6, 3 and 2 across): Zscaler is left out (design lead,
+  // 2026-12-01).
   home: [
     { name: "Disney", logo: "disney" },
     { name: "ServiceNow", logo: "servicenow" },
     { name: "HubSpot", logo: "hubspot", href: "/blog/case-study-hubspot/" },
     { name: "Discord", logo: "discord" },
     { name: "Canva", logo: "canva" },
-    { name: "Zscaler", logo: "zscaler" },
     { name: "Bayer", logo: "bayer", href: "/blog/case-study-bayer/" },
     { name: "Tripadvisor", logo: "tripadvisor", href: "/blog/case-study-tripadvisor/" },
     { name: "OpenTable", logo: "opentable", href: "/blog/case-study-opentable/" },

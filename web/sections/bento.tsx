@@ -6,12 +6,13 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Plate } from "../lib/plate"
-import { PatternLayers } from "../patterns"
+import { PixelDriftOpenLayer } from "../patterns"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { Feature } from "../content/sections"
 import type { HeaderProps } from "../lib/section-props"
-import { IconTile, toneAt, type Tone } from "../lib/tone"
+import { Icon } from "../lib/icon"
+import { toneAt, type Tone } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type BentoProps = SectionProps & {
@@ -128,8 +129,14 @@ export function Bento({
                   />
                 )}
                 <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-4">
-                    {card.icon && <IconTile name={card.icon} tone={tone} />}
+                  {/* A card's icon is bare, without a tile, in its color family, at the title's size: 20px (design
+                      lead, 2026-12-01). */}
+                  <div className="flex items-center gap-3">
+                    {card.icon && (
+                      <span className={cn(`web-tone-${tone}`, "flex shrink-0 text-(--tone-fg) [&_svg]:size-5")}>
+                        <Icon name={card.icon} />
+                      </span>
+                    )}
                     <h3 className={heading.card}>{card.title}</h3>
                   </div>
                   {card.text && <p className={type.small}>{card.text}</p>}
@@ -142,12 +149,12 @@ export function Bento({
         <div className="grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
           <Plate className="relative flex flex-col gap-6 rounded-xl p-8 lg:row-span-2">
             {/* A subtle pattern fills the tall tile's empty bottom: Pixel drift, faded up into the list (design lead,
-                2026-11-26). */}
+                2026-11-26), and full to the tile's bottom edge, where there's no text to quiet it for (2026-12-01). */}
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 [mask-image:linear-gradient(to_top,black,transparent)] opacity-70"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden rounded-b-xl [mask-image:linear-gradient(to_top,black,transparent)] opacity-70"
             >
-              <PatternLayers ids="pixel-drift" />
+              <PixelDriftOpenLayer />
             </span>
             {list?.title && (
               <h3 className={cn(heading.card, "relative")}>{list.title}</h3>

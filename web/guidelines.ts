@@ -255,8 +255,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Every tab is the same pill",
-        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill (neutral-800 on dark, neutral-100 on light) and the text color, the others with no fill and muted text. Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline or a raised plate. A row on its own sits in a tray that hugs it; a row in a panel's header sits on the header bar.",
-        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30",
+        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill and the text color, the others with no fill and muted text. The fill is neutral-850 on dark, a step quieter than the secondary button, and white on light with the secondary button's raised edge and shadow, as the secondary button is on light (2026-12-01; neutral-800 and neutral-100 before). Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline. A row on its own sits in a tray that hugs it, its corners 16px around the tab's 8px so the two curves run parallel (2026-12-01); a row in a panel's header sits on the header bar. Feature tabs with their tabs on top (kept 2026-12-01) use this row centered above the media, the active tab's line under it, when the media matters more than the list.",
+        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30; the quieter dark fill, the white raised light fill and the tray's corners 2026-12-01",
         source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
       },
       {
@@ -293,7 +293,7 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Rails, seams and nodes",
-        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 24px outside the container (the rails), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23). On phones, under 768px, there's no vertical line on the screen's edges: the rails would sit on them, so they're hidden there with the stars where they meet the seams, and the seams stay (marketing designer, 2026-12-01). Every page built from Section gets it, so a new page needs nothing of its own.",
+        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 32px outside the container (the rails; 24px until 2026-12-01), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23). On phones, under 768px, there's no vertical line on the screen's edges: the rails would sit on them, so they're hidden there with the stars where they meet the seams, and the seams stay (marketing designer, 2026-12-01). Every page built from Section gets it, so a new page needs nothing of its own.",
         decided: "Design lead, 2026-11-21 and 2026-11-24; marketing designer, 2026-12-01 (phones)",
         source: "web/styles/web.css",
       },
@@ -304,8 +304,14 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/node.tsx",
       },
       {
+        title: "A node on a line stands 8px clear of it",
+        text: "Wherever a node sits on a line in the content, the line never touches it: it stops 8px short of the node on each side, the same gap on both sides and on every page, horizontal or vertical. That's the steps (a row, a list, a pipeline between cards), the changelog's timeline, a vertical list of tabs, and any connector to come. Use Node clear on a line, or LinkNode for a stop on a line between cards; never set the gap by hand. The page's structure (the rails and seams, with their four-point stars) is apart from this.",
+        decided: "Design lead, 2026-12-01 (4px first, then 8px, then for every node on a line)",
+        source: "web/lib/node.tsx (Node clear, LinkNode), web/styles/web.css (--web-node-gap)",
+      },
+      {
         title: "Logo grids answer the pointer",
-        text: "In a grid of customer logos, every logo turns to the text color on hover. A logo with a case study is a link: the whole cell is clickable with the hand cursor, and on hover an arrow appears in its top-right corner and a subtle indigo light rises from the bottom (the arrow only on hover, and no label, since 2026-11-26). The grid's last cell is its action (See more customers), not a link floating above. Result cards show the customer's logo, not its name, and link to the case study.",
+        text: "In a grid of customer logos, every logo turns to the text color on hover. A logo with a case study is a link: the whole cell is clickable with the hand cursor, and on hover an arrow appears in its top-right corner and a subtle indigo light rises from the bottom (the arrow only on hover, and no label, since 2026-11-26). The wall (kept 2026-12-01) is a denser grid, six across, for a customers page or a long home page: a short heading in the h6 style on the left and See more customers on the right above it, its logos in one muted color that turn to their own colors on hover. The marquee (kept 2026-12-01) shows more logos in the space of one row: it drifts left at 60s a lap, fades into the rails at both ends, and holds still under the pointer and for reduced motion. A logo grid's cells hold only logos, never a link like See more customers, and it never shows an empty cell: its logos fill its rows (the home page shows twelve: six across, three on tablets, two on phones, with Zscaler left out of the site's thirteen), and where a row comes up short at some width, the last cell spans the rest of it (2026-12-01; until then the grid's last cell was See more customers). Result cards show the customer's logo, not its name, and link to the case study.",
         decided: "Design lead, 2026-11-26",
         source: "web/sections/logo-cloud.tsx, web/sections/stats.tsx",
       },
@@ -317,7 +323,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "The hero has no rails, and its proof row is plain",
-        text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the primary text color (2026-11-30, for visibility) with an indigo icon, under the hero's visual (centered in a centered hero, from the left in a split one), never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual in a centered hero gets more room around it, 64px above and below (2026-11-26). The home page's hero is split (2026-11-30): its text on the left and the vector planet on the right (its ring tilted toward the viewer and rolled from lower left to upper right; from lg the planet reaches into the page's right margin and the hero's padding, never nearer the text), over the Space pattern (sparse square stars, 2px at most, a few with a small halo and blinking (2026-12-01), and a faint, dark blue light at the bottom, with no grain). On desktop it has 120px above (the section maximum), 96px between the text and planet and the proof row, and 80px below (the minimum), for more room around the hero (2026-12-01).",
+        text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the primary text color (2026-11-30, for visibility) with an indigo icon, under the hero's visual (centered in a centered hero, from the left in a split one), never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual in a centered hero gets more room around it, 64px above and below (2026-11-26). The home page's hero is split (2026-11-30): its text on the left and the vector planet on the right (its ring tilted toward the viewer and rolled from lower left to upper right; from lg the planet reaches into the page's right margin and the hero's padding, never nearer the text), over the Space pattern (sparse square stars, 2px at most, a few with a small halo and blinking (2026-12-01), and a faint, dark blue light at the bottom, with no grain). On desktop it has 120px above (the section maximum), 96px between the text and planet and the proof row, and 80px below (the minimum), for more room around the hero (2026-12-01). A wide hero (kept 2026-12-01) puts its title on the left and its text and actions on the right, 60% and 40% of the container, 64px apart, from xl (1280px), and stacks them below it, so the title never breaks word by word; its visual then takes the whole container, for a product screen or code people should read.",
         decided: "Design lead, 2026-11-26, 2026-11-30 and 2026-12-01",
         source: "web/sections/hero.tsx",
       },
@@ -329,8 +335,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A tall checklist tile ends in a pattern",
-        text: "When a bento's checklist tile is taller than its list, Pixel drift fills its bottom half, faded up into the list, so the space isn't empty.",
-        decided: "Design lead, 2026-11-26",
+        text: "When a bento's checklist tile is taller than its list, Pixel drift fills its bottom half, faded up into the list, so the space isn't empty. A pattern in a card fades only toward the card's text, to keep it clear; the card's edge with no text keeps the pattern full, with no shade over it (2026-12-01).",
+        decided: "Design lead, 2026-11-26 and 2026-12-01",
         source: "web/sections/bento.tsx",
       },
       {
@@ -383,13 +389,13 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A row's icon sits with its title, and the row reads from the top",
-        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line. Each row has a hairline under it, except, on phones (under 768px), the list's last row: the next section's seam ends the list there, so the two lines never stack (marketing designer, 2026-12-01). It holds wherever the list is used.",
-        decided: "Design lead, 2026-11-24; marketing designer, 2026-12-01 (last row on phones)",
+        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line. Each row has a hairline under it, except, on phones (under 768px), the list's last row: the next section's seam ends the list there, so the two lines never stack (marketing designer, 2026-12-01). It holds wherever the list is used. The feature grid's index layout (kept 2026-12-01) is this list for a long run of capabilities: the heading held on the left, the rows on the right.",
+        decided: "Design lead, 2026-11-24 and 2026-12-01 (the index kept); marketing designer, 2026-12-01 (last row on phones)",
         source: "web/sections/feature-grid.tsx (index)",
       },
       {
         title: "A bento of 4, 5 or 6 cards is arranged by count",
-        text: "On a 6-column grid. Four: wide and narrow, then narrow and wide. Five: two halves, then three thirds. Six: a wide card and a tall one beside it, two small cards under the wide one, then two halves. The large cards hold media above their text, so the most important come first. Each card's icon sits beside its title. For more than six, use the feature grid.",
+        text: "On a 6-column grid. Four: wide and narrow, then narrow and wide. Five: two halves, then three thirds. Six: a wide card and a tall one beside it, two small cards under the wide one, then two halves. The large cards hold media above their text, so the most important come first. Each card's icon sits beside its title, alone with no tile, in its color family, at the title's 20px (2026-12-01). For more than six, use the feature grid.",
         decided: "Design lead, 2026-11-24",
         source: "web/sections/bento.tsx",
       },

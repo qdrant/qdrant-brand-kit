@@ -6,7 +6,8 @@ import { Section, type SectionProps } from "../lib/section"
 import type { Link } from "../content/site"
 
 export type AnnouncementBarProps = SectionProps & {
-  // A short mono tag before the text, like a release number.
+  // A short mono tag, like a release number. When the text names it ("Qdrant 1.20: …"), the tag takes its place
+  // there, so the number shows once (design lead, 2026-12-01); otherwise it leads the line.
   tag?: string
   text: string
   link?: Link
@@ -15,14 +16,22 @@ export type AnnouncementBarProps = SectionProps & {
 // One line above the navbar for the news of the moment, usually a release (2026-11-21). The whole bar is the
 // link. Keep the text to one line on desktop; on phones it wraps.
 export function AnnouncementBar({ tag, text, link, theme, surface = "raised", pattern, cardPattern, id, className }: AnnouncementBarProps) {
+  const badge = tag && <Badge variant="outline">{tag}</Badge>
+  const at = tag ? text.indexOf(tag) : -1
   const content = (
     <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm">
-      {tag && (
-        <Badge variant="outline">
-          {tag}
-        </Badge>
-      )}
-      <span className="text-foreground">{text}</span>
+      {at < 0 && badge}
+      <span className="text-foreground">
+        {at < 0 ? (
+          text
+        ) : (
+          <>
+            {text.slice(0, at)}
+            <span className="mr-0.5 inline-flex align-middle">{badge}</span>
+            {text.slice(at + tag!.length)}
+          </>
+        )}
+      </span>
       {link && (
         <span className="inline-flex items-center gap-1 font-medium text-(--web-link)">
           {link.label}

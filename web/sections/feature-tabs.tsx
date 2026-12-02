@@ -20,7 +20,7 @@ export type FeatureTabsProps = SectionProps & {
   header: HeaderProps
   items: Feature[]
   // vertical: the list on the left, the media on the right.
-  // Proposal (2026-11-24): top, the titles as a row of tabs on a tray above the media, the active one's text
+  // top (kept 2026-12-01): the titles as a row of tabs on a tray above the media, the active one's text
   // beside them. The app window layout was dropped (design lead, 2026-11-30).
   layout?: "vertical" | "top"
 }
@@ -105,7 +105,7 @@ export function FeatureTabs({ header, items, layout = "vertical", theme, surface
             const on = i === active
             return (
               <li key={item.title} className="relative">
-                <Node solid active={on} className="absolute top-5 -left-1" />
+                <Node solid clear active={on} className="absolute top-5 -left-1" />
                 <button
                   type="button"
                   role="tab"

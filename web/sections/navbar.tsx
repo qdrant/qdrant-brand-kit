@@ -36,11 +36,10 @@ import { toneAt } from "../lib/tone"
 import { Plate } from "../lib/plate"
 import { LinkButton } from "../lib/link-button"
 import { Logo } from "../lib/logo"
+import { useSiteHome } from "../lib/site-home"
 import { Section, type SectionProps } from "../lib/section"
 
 export type NavbarProps = SectionProps & {
-  // full: the menus, Pricing and three actions. minimal: the logo and two actions, for landing pages.
-  variant?: "full" | "minimal"
   menus?: Menu[]
   login?: Link
   contact?: Link
@@ -60,7 +59,6 @@ export type NavbarProps = SectionProps & {
 // opened it (design lead, 2026-11-23, like Cloudflare's). Below lg, the menus fold into a full-screen sheet with one
 // accordion per menu (full screen since 2026-12-01). The logo follows the theme.
 export function Navbar({
-  variant = "full",
   menus: allMenus = [],
   login,
   contact,
@@ -77,6 +75,7 @@ export function Navbar({
   className,
 }: NavbarProps) {
   const shown = allMenus.filter((menu) => !menu.hidden)
+  const home = useSiteHome()
   // The panels are placed against the whole bar, not the menu that opened them, so they're always centered.
   const bar = React.useRef<HTMLElement>(null)
   return (
@@ -97,63 +96,57 @@ export function Navbar({
         "max-lg:sticky max-lg:top-(--web-sticky-top,0px) max-lg:z-40 max-lg:bg-background/85 max-lg:backdrop-blur-md",
         className
       )}
-      // From lg the full bar is three columns, the logo's and the actions' always the same width, so the menus sit
-      // at the center of the page (design lead, 2026-11-23). Every link and button in the bar is 14px.
-      innerClassName={cn(
-        "flex h-16 items-center gap-6 lg:h-18",
-        variant === "full" &&
-          "lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
-      )}
+      // From lg the bar is three columns, the logo's and the actions' always the same width, so the menus sit at
+      // the center of the page (design lead, 2026-11-23). Every link and button in the bar is 14px.
+      innerClassName="flex h-16 items-center gap-6 lg:h-18 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
     >
       <a
-        href="/"
+        href={home}
         className="flex shrink-0 items-center justify-self-start"
         aria-label="Qdrant home"
       >
         <Logo className="h-7" />
       </a>
 
-      {variant === "full" && (
-        <NavigationMenu
-          anchor={bar}
-          align="center"
-          sideOffset={8}
-          // The tray's double border (web.css .web-tray): the popup is the outer frame and its 6px band, and the
-          // panel inside has its own line (design lead, 2026-11-23).
-          popupClassName="rounded-[calc(var(--radius-xl)+6px)] bg-[linear-gradient(var(--web-tray),var(--web-tray))] ring-(--web-line)"
-          className="hidden lg:flex"
-          defaultValue={openMenu}
-        >
-          <NavigationMenuList className="gap-1">
-            {shown.map((menu, i) =>
-              menu.groups ? (
-                <NavigationMenuItem key={menu.label} value={menu.label}>
-                  <NavigationMenuTrigger className="text-sm">
-                    {menu.label}
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent className="p-1.5">
-                    <MegaPanel
-                      groups={menu.groups}
-                      featured={i === 0 ? featured : undefined}
-                      markStyle={markStyle}
-                      highlight={menu.highlight}
-                    />
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-              ) : (
-                <NavigationMenuItem key={menu.label}>
-                  <NavigationMenuLink
-                    href={menu.href}
-                    className={cn(navigationMenuTriggerStyle(), "text-sm")}
-                  >
-                    {menu.label}
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              )
-            )}
-          </NavigationMenuList>
-        </NavigationMenu>
-      )}
+      <NavigationMenu
+        anchor={bar}
+        align="center"
+        sideOffset={8}
+        // The tray's double border (web.css .web-tray): the popup is the outer frame and its 6px band, and the
+        // panel inside has its own line (design lead, 2026-11-23).
+        popupClassName="rounded-[calc(var(--radius-xl)+6px)] bg-[linear-gradient(var(--web-tray),var(--web-tray))] ring-(--web-line)"
+        className="hidden lg:flex"
+        defaultValue={openMenu}
+      >
+        <NavigationMenuList className="gap-1">
+          {shown.map((menu, i) =>
+            menu.groups ? (
+              <NavigationMenuItem key={menu.label} value={menu.label}>
+                <NavigationMenuTrigger className="text-sm">
+                  {menu.label}
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="p-1.5">
+                  <MegaPanel
+                    groups={menu.groups}
+                    featured={i === 0 ? featured : undefined}
+                    markStyle={markStyle}
+                    highlight={menu.highlight}
+                  />
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            ) : (
+              <NavigationMenuItem key={menu.label}>
+                <NavigationMenuLink
+                  href={menu.href}
+                  className={cn(navigationMenuTriggerStyle(), "text-sm")}
+                >
+                  {menu.label}
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            )
+          )}
+        </NavigationMenuList>
+      </NavigationMenu>
 
       <div className="ml-auto flex items-center gap-2 justify-self-end">
         {login && (
@@ -166,7 +159,7 @@ export function Navbar({
             {login.label}
           </LinkButton>
         )}
-        {variant === "full" && contact && (
+        {contact && (
           <LinkButton
             href={contact.href}
             variant="secondary"
@@ -179,9 +172,7 @@ export function Navbar({
         <LinkButton href={start.href} size="sm" className="text-sm">
           {start.label}
         </LinkButton>
-        {variant === "full" && (
-          <MobileMenu menus={shown} login={login} contact={contact} markStyle={markStyle} />
-        )}
+        <MobileMenu menus={shown} login={login} contact={contact} markStyle={markStyle} />
       </div>
     </Section>
   )
@@ -379,6 +370,7 @@ function MobileMenu({
   contact?: Link
   markStyle: HexStyle
 }) {
+  const home = useSiteHome()
   return (
     <Sheet>
       <SheetTrigger
@@ -408,7 +400,7 @@ function MobileMenu({
         {/* The bar's row: 64px tall, the logo 28px tall and 24px in, as in the bar, so it doesn't move when the menu
             opens; the close button sits on the right of the same row. */}
         <div className="flex h-16 shrink-0 items-center px-6">
-          <a href="/" className="flex shrink-0 items-center" aria-label="Qdrant home">
+          <a href={home} className="flex shrink-0 items-center" aria-label="Qdrant home">
             <Logo className="h-7" />
           </a>
         </div>
