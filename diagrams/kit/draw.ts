@@ -39,6 +39,20 @@ function track(ctx: Ctx, s: DiagramStyle, size = SIZE.label) {
     c.letterSpacing = `${(s.tracking * size) / SIZE.label}px`
 }
 
+// The surface as a solid color, with no transparency: what every label sits on, so nothing behind it (a line, a point,
+// the field) ever shows through its text (design lead, 2026-12-01). A tint goes on top of it, never instead of it.
+export function solid(p: Palette) {
+  const base = p.surface && p.surface !== "transparent" ? p.surface : p.bg
+  const [r, g, b] = rgb(base === "transparent" ? "#000" : base)
+  return `rgb(${r} ${g} ${b})`
+}
+
+// Whether a label names Qdrant itself (the product, the database): "QDRANT", "Qdrant Cloud", "QDRANT NODE". Whatever
+// stands for Qdrant in a diagram takes amaranth, the brand's color (design lead, 2026-12-01). Parts color it by its
+// label; a part with no label takes `qdrant: true`.
+export const isQdrant = (label?: string) =>
+  !!label && /^qdrant\b/i.test(label.trim())
+
 export const font = (p: Palette, size = SIZE.label) => `500 ${size}px ${p.mono}`
 
 // ---- Text --------------------------------------------------------------------------------------------------------
@@ -115,6 +129,8 @@ export function chip(
     typeof part === "string" ? [part, p.star] : part
   )
   const widths = texts.map(([t]) => ctx.measureText(t).width)
+  // A chip that names Qdrant carries its amaranth mark.
+  if (!o.mark && isQdrant(texts[0]?.[0])) o = { ...o, mark: p.accent }
   const markW = o.mark ? SIZE.chipMark + 8 : 0
   const pad =
     s.chip === "ink" || s.chip === "underline"
@@ -132,22 +148,28 @@ export function chip(
   const top = Math.round(y - h / 2)
   ctx.globalAlpha = o.opacity ?? 1
 
+  // Every chip is solid: the surface first, then its tint, so its text is always fully legible.
+  const base = solid(p)
   ctx.beginPath()
   switch (s.chip) {
     case "hairline":
       ctx.roundRect(left + 0.5, top + 0.5, w, h, RADIUS.chip)
-      ctx.fillStyle = alpha(p.surface, 0.9)
+      ctx.fillStyle = base
       ctx.fill()
       ctx.strokeStyle = p.line
       ctx.stroke()
       break
     case "filled":
       ctx.roundRect(left, top, w, h, RADIUS.chip)
+      ctx.fillStyle = base
+      ctx.fill()
       ctx.fillStyle = alpha(p.violet, isDark(p) ? 0.55 : 0.7)
       ctx.fill()
       break
     case "pill":
       ctx.roundRect(left + 0.5, top + 0.5, w, h, h / 2)
+      ctx.fillStyle = base
+      ctx.fill()
       ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.8 : 0.9)
       ctx.fill()
       ctx.strokeStyle = alpha(p.glow, 0.4)
@@ -155,7 +177,7 @@ export function chip(
       break
     case "tab":
       ctx.rect(left + 0.5, top + 0.5, w, h)
-      ctx.fillStyle = alpha(p.surface, 0.92)
+      ctx.fillStyle = base
       ctx.fill()
       ctx.strokeStyle = p.line
       ctx.stroke()
@@ -164,7 +186,7 @@ export function chip(
       break
     case "bracket": {
       ctx.rect(left, top, w, h)
-      ctx.fillStyle = alpha(p.surface, 0.75)
+      ctx.fillStyle = base
       ctx.fill()
       ctx.beginPath()
       const b = 4
@@ -180,13 +202,19 @@ export function chip(
       ctx.stroke()
       break
     }
+    // The boxless chips still knock out what's behind their text, in the surface color.
     case "underline":
+      ctx.fillStyle = base
+      ctx.fillRect(left - 4, top + 2, w + 8, h - 4)
+      ctx.beginPath()
       ctx.moveTo(left, top + h - 4.5)
       ctx.lineTo(left + w, top + h - 4.5)
       ctx.strokeStyle = alpha(p.glow, 0.8)
       ctx.stroke()
       break
     case "ink":
+      ctx.fillStyle = base
+      ctx.fillRect(left - 4, top + 3, w + 8, h - 6)
       break
   }
 
@@ -276,10 +304,11 @@ export function container(
   p: Palette,
   s: DiagramStyle,
   b: Box,
-  o: { title?: string; lit?: number; opacity?: number } = {}
+  o: { title?: string; lit?: number; opacity?: number; qdrant?: boolean } = {}
 ) {
   const dark = isDark(p)
   const lit = o.lit ?? 0
+  const qdrant = o.qdrant ?? isQdrant(o.title)
   const r = Math.min(s.radius, b.h / 2, b.w / 2)
   const x = Math.round(b.x) + 0.5
   const y = Math.round(b.y) + 0.5
@@ -299,7 +328,7 @@ export function container(
   switch (s.material) {
     case "hairline":
       shape()
-      ctx.fillStyle = alpha(p.surface, 0.92)
+      ctx.fillStyle = solid(p)
       ctx.fill()
       ctx.strokeStyle = litStroke(p.line)
       ctx.lineWidth = 1
@@ -453,23 +482,33 @@ export function container(
       ctx.stroke()
       break
   }
+  // Qdrant's own outline, in amaranth, over the material's.
+  if (qdrant) {
+    shape()
+    ctx.setLineDash([])
+    ctx.shadowBlur = 0
+    ctx.strokeStyle = p.accent
+    ctx.lineWidth = 1.25
+    ctx.stroke()
+  }
   ctx.restore()
 
   if (o.title) {
     const outside = s.material === "ink" || s.material === "orbit"
     const inset = s.material === "tint" && r > 12 ? r * 0.6 : 10
-    text(
-      ctx,
-      p,
-      s,
-      o.title,
-      x + (outside ? 0 : inset),
-      outside ? y - 10 : y + 14,
-      {
-        color: outside ? p.label : p.star,
-        opacity: o.opacity,
-      }
-    )
+    const tx = x + (outside ? 0 : inset)
+    const ty = outside ? y - 10 : y + 14
+    if (qdrant) {
+      ctx.save()
+      ctx.globalAlpha = o.opacity ?? 1
+      ctx.fillStyle = p.accent
+      ctx.fillRect(Math.round(tx), Math.round(ty) - 3, 6, 6)
+      ctx.restore()
+    }
+    text(ctx, p, s, o.title, tx + (qdrant ? 11 : 0), ty, {
+      color: outside ? p.label : p.star,
+      opacity: o.opacity,
+    })
   }
 }
 

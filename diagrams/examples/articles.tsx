@@ -19,7 +19,7 @@ import {
   cycle,
   diagramStyles,
   field,
-  glyph,
+  icon,
   graph,
   measure,
   note,
@@ -311,7 +311,7 @@ export function WriteConsistency({ style = sig, tone }: FigureProps) {
               36,
               { align: "right", opacity: f }
             )
-            glyph(
+            icon(
               ctx,
               p,
               "cross",

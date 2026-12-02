@@ -359,6 +359,12 @@ function track(ctx, s, size = SIZE.label) {
   if ("letterSpacing" in c)
     c.letterSpacing = `${s.tracking * size / SIZE.label}px`;
 }
+function solid(p) {
+  const base = p.surface && p.surface !== "transparent" ? p.surface : p.bg;
+  const [r, g, b] = rgb(base === "transparent" ? "#000" : base);
+  return `rgb(${r} ${g} ${b})`;
+}
+var isQdrant = (label) => !!label && /^qdrant\b/i.test(label.trim());
 var font = (p, size = SIZE.label) => `500 ${size}px ${p.mono}`;
 function text(ctx, p, s, value, x, y, o = {}) {
   ctx.save();
@@ -394,6 +400,7 @@ function chip(ctx, p, s, parts, x, y, o = {}) {
     (part) => typeof part === "string" ? [part, p.star] : part
   );
   const widths = texts.map(([t]) => ctx.measureText(t).width);
+  if (!o.mark && isQdrant(texts[0]?.[0])) o = { ...o, mark: p.accent };
   const markW = o.mark ? SIZE.chipMark + 8 : 0;
   const pad = s.chip === "ink" || s.chip === "underline" ? 0 : s.chip === "bracket" ? 12 : SIZE.chipPad;
   const inner = widths.reduce((a, w2) => a + w2, 0) + gap * (parts.length - 1) + markW;
@@ -404,22 +411,27 @@ function chip(ctx, p, s, parts, x, y, o = {}) {
   );
   const top = Math.round(y - h / 2);
   ctx.globalAlpha = o.opacity ?? 1;
+  const base = solid(p);
   ctx.beginPath();
   switch (s.chip) {
     case "hairline":
       ctx.roundRect(left + 0.5, top + 0.5, w, h, RADIUS.chip);
-      ctx.fillStyle = alpha(p.surface, 0.9);
+      ctx.fillStyle = base;
       ctx.fill();
       ctx.strokeStyle = p.line;
       ctx.stroke();
       break;
     case "filled":
       ctx.roundRect(left, top, w, h, RADIUS.chip);
+      ctx.fillStyle = base;
+      ctx.fill();
       ctx.fillStyle = alpha(p.violet, isDark(p) ? 0.55 : 0.7);
       ctx.fill();
       break;
     case "pill":
       ctx.roundRect(left + 0.5, top + 0.5, w, h, h / 2);
+      ctx.fillStyle = base;
+      ctx.fill();
       ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.8 : 0.9);
       ctx.fill();
       ctx.strokeStyle = alpha(p.glow, 0.4);
@@ -427,7 +439,7 @@ function chip(ctx, p, s, parts, x, y, o = {}) {
       break;
     case "tab":
       ctx.rect(left + 0.5, top + 0.5, w, h);
-      ctx.fillStyle = alpha(p.surface, 0.92);
+      ctx.fillStyle = base;
       ctx.fill();
       ctx.strokeStyle = p.line;
       ctx.stroke();
@@ -436,7 +448,7 @@ function chip(ctx, p, s, parts, x, y, o = {}) {
       break;
     case "bracket": {
       ctx.rect(left, top, w, h);
-      ctx.fillStyle = alpha(p.surface, 0.75);
+      ctx.fillStyle = base;
       ctx.fill();
       ctx.beginPath();
       const b = 4;
@@ -452,13 +464,19 @@ function chip(ctx, p, s, parts, x, y, o = {}) {
       ctx.stroke();
       break;
     }
+    // The boxless chips still knock out what's behind their text, in the surface color.
     case "underline":
+      ctx.fillStyle = base;
+      ctx.fillRect(left - 4, top + 2, w + 8, h - 4);
+      ctx.beginPath();
       ctx.moveTo(left, top + h - 4.5);
       ctx.lineTo(left + w, top + h - 4.5);
       ctx.strokeStyle = alpha(p.glow, 0.8);
       ctx.stroke();
       break;
     case "ink":
+      ctx.fillStyle = base;
+      ctx.fillRect(left - 4, top + 3, w + 8, h - 6);
       break;
   }
   let cursor = left + pad + (s.chip === "tab" ? 4 : 0);
@@ -535,6 +553,7 @@ function brackets(ctx, b, color, l = 10, width = 1.5) {
 function container(ctx, p, s, b, o = {}) {
   const dark = isDark(p);
   const lit = o.lit ?? 0;
+  const qdrant = o.qdrant ?? isQdrant(o.title);
   const r = Math.min(s.radius, b.h / 2, b.w / 2);
   const x = Math.round(b.x) + 0.5;
   const y = Math.round(b.y) + 0.5;
@@ -552,7 +571,7 @@ function container(ctx, p, s, b, o = {}) {
   switch (s.material) {
     case "hairline":
       shape();
-      ctx.fillStyle = alpha(p.surface, 0.92);
+      ctx.fillStyle = solid(p);
       ctx.fill();
       ctx.strokeStyle = litStroke(p.line);
       ctx.lineWidth = 1;
@@ -705,22 +724,31 @@ function container(ctx, p, s, b, o = {}) {
       ctx.stroke();
       break;
   }
+  if (qdrant) {
+    shape();
+    ctx.setLineDash([]);
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = p.accent;
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+  }
   ctx.restore();
   if (o.title) {
     const outside = s.material === "ink" || s.material === "orbit";
     const inset = s.material === "tint" && r > 12 ? r * 0.6 : 10;
-    text(
-      ctx,
-      p,
-      s,
-      o.title,
-      x + (outside ? 0 : inset),
-      outside ? y - 10 : y + 14,
-      {
-        color: outside ? p.label : p.star,
-        opacity: o.opacity
-      }
-    );
+    const tx = x + (outside ? 0 : inset);
+    const ty = outside ? y - 10 : y + 14;
+    if (qdrant) {
+      ctx.save();
+      ctx.globalAlpha = o.opacity ?? 1;
+      ctx.fillStyle = p.accent;
+      ctx.fillRect(Math.round(tx), Math.round(ty) - 3, 6, 6);
+      ctx.restore();
+    }
+    text(ctx, p, s, o.title, tx + (qdrant ? 11 : 0), ty, {
+      color: outside ? p.label : p.star,
+      opacity: o.opacity
+    });
   }
 }
 function zone(ctx, p, s, b, title, opacity = 1) {
@@ -1360,6 +1388,640 @@ function decor(ctx, p, s, w, h, t = 0, caption) {
   }
 }
 
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/app-window.mjs
+var AppWindow = [
+  ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2" }],
+  ["path", { d: "M10 4v4" }],
+  ["path", { d: "M2 8h20" }],
+  ["path", { d: "M6 4v4" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/audio-lines.mjs
+var AudioLines = [
+  ["path", { d: "M2 10v3" }],
+  ["path", { d: "M6 6v11" }],
+  ["path", { d: "M10 3v18" }],
+  ["path", { d: "M14 8v7" }],
+  ["path", { d: "M18 5v13" }],
+  ["path", { d: "M22 10v3" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/blocks.mjs
+var Blocks = [
+  [
+    "path",
+    {
+      d: "M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"
+    }
+  ],
+  ["rect", { x: "14", y: "2", width: "8", height: "8", rx: "1" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/bot.mjs
+var Bot = [
+  ["path", { d: "M12 8V4H8" }],
+  ["rect", { width: "16", height: "12", x: "4", y: "8", rx: "2" }],
+  ["path", { d: "M2 14h2" }],
+  ["path", { d: "M20 14h2" }],
+  ["path", { d: "M15 13v2" }],
+  ["path", { d: "M9 13v2" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/box.mjs
+var Box = [
+  [
+    "path",
+    {
+      d: "M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
+    }
+  ],
+  ["path", { d: "m3.3 7 8.7 5 8.7-5" }],
+  ["path", { d: "M12 22V12" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/brain-circuit.mjs
+var BrainCircuit = [
+  ["path", { d: "M12 13h4" }],
+  ["path", { d: "M12 18h6a2 2 0 012 2v1" }],
+  ["path", { d: "M12 8h8" }],
+  ["path", { d: "M12 9a4.17 4.17 0 01-3 4" }],
+  ["path", { d: "M16 8V5a2 2 0 012-2" }],
+  ["path", { d: "M6 18a4 4 0 01-2-7.465" }],
+  ["path", { d: "M6.004 5.125a4 4 0 00-2.526 5.77" }],
+  ["path", { d: "M6.294 6.294A3 3 0 1112 5v13a4 4 0 11-7.967-.518" }],
+  ["circle", { cx: "16", cy: "13", r: "0.5", fill: "currentColor" }],
+  ["circle", { cx: "18", cy: "3", r: "0.5", fill: "currentColor" }],
+  ["circle", { cx: "20", cy: "21", r: "0.5", fill: "currentColor" }],
+  ["circle", { cx: "20", cy: "8", r: "0.5", fill: "currentColor" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/building-complex.mjs
+var BuildingComplex = [
+  ["path", { d: "M10 12h4" }],
+  ["path", { d: "M10 8h4" }],
+  ["path", { d: "M14 21v-3a2 2 0 0 0-4 0v3" }],
+  ["path", { d: "M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" }],
+  ["path", { d: "M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/check.mjs
+var Check = [["path", { d: "M20 6 9 17l-5-5" }]];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/clock.mjs
+var Clock = [
+  ["circle", { cx: "12", cy: "12", r: "10" }],
+  ["path", { d: "M12 6v6l4 2" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/cloud.mjs
+var Cloud = [["path", { d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" }]];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/code.mjs
+var Code = [
+  ["path", { d: "m16 18 6-6-6-6" }],
+  ["path", { d: "m8 6-6 6 6 6" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/cpu.mjs
+var Cpu = [
+  ["path", { d: "M12 20v2" }],
+  ["path", { d: "M12 2v2" }],
+  ["path", { d: "M17 20v2" }],
+  ["path", { d: "M17 2v2" }],
+  ["path", { d: "M2 12h2" }],
+  ["path", { d: "M2 17h2" }],
+  ["path", { d: "M2 7h2" }],
+  ["path", { d: "M20 12h2" }],
+  ["path", { d: "M20 17h2" }],
+  ["path", { d: "M20 7h2" }],
+  ["path", { d: "M7 20v2" }],
+  ["path", { d: "M7 2v2" }],
+  ["rect", { x: "4", y: "4", width: "16", height: "16", rx: "2" }],
+  ["rect", { x: "8", y: "8", width: "8", height: "8", rx: "1" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/database.mjs
+var Database = [
+  ["ellipse", { cx: "12", cy: "5", rx: "9", ry: "3" }],
+  ["path", { d: "M3 5V19A9 3 0 0 0 21 19V5" }],
+  ["path", { d: "M3 12A9 3 0 0 0 21 12" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/download.mjs
+var Download = [
+  ["path", { d: "M12 15V3" }],
+  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }],
+  ["path", { d: "m7 10 5 5 5-5" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/file-text.mjs
+var FileText = [
+  [
+    "path",
+    {
+      d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+    }
+  ],
+  ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5" }],
+  ["path", { d: "M10 9H8" }],
+  ["path", { d: "M16 13H8" }],
+  ["path", { d: "M16 17H8" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/file.mjs
+var File = [
+  [
+    "path",
+    {
+      d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+    }
+  ],
+  ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/folder.mjs
+var Folder = [
+  [
+    "path",
+    {
+      d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+    }
+  ]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/funnel.mjs
+var Funnel = [
+  [
+    "path",
+    {
+      d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"
+    }
+  ]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/git-branch.mjs
+var GitBranch = [
+  ["path", { d: "M15 6a9 9 0 0 0-9 9V3" }],
+  ["circle", { cx: "18", cy: "6", r: "3" }],
+  ["circle", { cx: "6", cy: "18", r: "3" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/globe.mjs
+var Globe = [
+  ["circle", { cx: "12", cy: "12", r: "10" }],
+  ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" }],
+  ["path", { d: "M2 12h20" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/hard-drive.mjs
+var HardDrive = [
+  ["path", { d: "M10 16h.01" }],
+  [
+    "path",
+    {
+      d: "M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+    }
+  ],
+  ["path", { d: "M21.946 12.013H2.054" }],
+  ["path", { d: "M6 16h.01" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/hourglass.mjs
+var Hourglass = [
+  ["path", { d: "M5 22h14" }],
+  ["path", { d: "M5 2h14" }],
+  ["path", { d: "M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" }],
+  ["path", { d: "M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/image.mjs
+var Image = [
+  ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2" }],
+  ["circle", { cx: "9", cy: "9", r: "2" }],
+  ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/key-round.mjs
+var KeyRound = [
+  [
+    "path",
+    {
+      d: "M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"
+    }
+  ],
+  ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/laptop.mjs
+var Laptop = [
+  [
+    "path",
+    {
+      d: "M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"
+    }
+  ],
+  ["path", { d: "M20.054 15.987H3.946" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/layers.mjs
+var Layers = [
+  [
+    "path",
+    {
+      d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+    }
+  ],
+  ["path", { d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" }],
+  ["path", { d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/list-ordered.mjs
+var ListOrdered = [
+  ["path", { d: "M11 5h10" }],
+  ["path", { d: "M11 12h10" }],
+  ["path", { d: "M11 19h10" }],
+  ["path", { d: "M4 4h1v5" }],
+  ["path", { d: "M4 9h2" }],
+  ["path", { d: "M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/lock.mjs
+var Lock = [
+  ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2" }],
+  ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/memory-stick.mjs
+var MemoryStick = [
+  ["path", { d: "M12 12v-2" }],
+  ["path", { d: "M12 18v-2" }],
+  ["path", { d: "M16 12v-2" }],
+  ["path", { d: "M16 18v-2" }],
+  ["path", { d: "M2 11h1.5" }],
+  ["path", { d: "M20 18v-2" }],
+  ["path", { d: "M20.5 11H22" }],
+  ["path", { d: "M4 18v-2" }],
+  ["path", { d: "M8 12v-2" }],
+  ["path", { d: "M8 18v-2" }],
+  ["rect", { x: "2", y: "6", width: "20", height: "10", rx: "2" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/merge.mjs
+var Merge = [
+  ["path", { d: "m8 6 4-4 4 4" }],
+  ["path", { d: "M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22" }],
+  ["path", { d: "m20 22-5-5" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/message-square.mjs
+var MessageSquare = [
+  [
+    "path",
+    {
+      d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
+    }
+  ]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/microchip.mjs
+var Microchip = [
+  ["path", { d: "M10 12h4" }],
+  ["path", { d: "M10 17h4" }],
+  ["path", { d: "M10 7h4" }],
+  ["path", { d: "M18 12h2" }],
+  ["path", { d: "M18 18h2" }],
+  ["path", { d: "M18 6h2" }],
+  ["path", { d: "M4 12h2" }],
+  ["path", { d: "M4 18h2" }],
+  ["path", { d: "M4 6h2" }],
+  ["rect", { x: "6", y: "2", width: "12", height: "20", rx: "2" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/minus.mjs
+var Minus = [["path", { d: "M5 12h14" }]];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/network.mjs
+var Network = [
+  ["rect", { x: "16", y: "16", width: "6", height: "6", rx: "1" }],
+  ["rect", { x: "2", y: "16", width: "6", height: "6", rx: "1" }],
+  ["rect", { x: "9", y: "2", width: "6", height: "6", rx: "1" }],
+  ["path", { d: "M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" }],
+  ["path", { d: "M12 12V8" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/pause.mjs
+var Pause = [
+  ["rect", { x: "14", y: "3", width: "5", height: "18", rx: "1" }],
+  ["rect", { x: "5", y: "3", width: "5", height: "18", rx: "1" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/play.mjs
+var Play = [
+  [
+    "path",
+    { d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" }
+  ]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/plus.mjs
+var Plus = [
+  ["path", { d: "M5 12h14" }],
+  ["path", { d: "M12 5v14" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/refresh-cw.mjs
+var RefreshCw = [
+  ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" }],
+  ["path", { d: "M21 3v5h-5" }],
+  ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" }],
+  ["path", { d: "M8 16H3v5" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/scan-search.mjs
+var ScanSearch = [
+  ["path", { d: "M3 7V5a2 2 0 0 1 2-2h2" }],
+  ["path", { d: "M17 3h2a2 2 0 0 1 2 2v2" }],
+  ["path", { d: "M21 17v2a2 2 0 0 1-2 2h-2" }],
+  ["path", { d: "M7 21H5a2 2 0 0 1-2-2v-2" }],
+  ["circle", { cx: "12", cy: "12", r: "3" }],
+  ["path", { d: "m16 16-1.9-1.9" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/search.mjs
+var Search = [
+  ["path", { d: "m21 21-4.34-4.34" }],
+  ["circle", { cx: "11", cy: "11", r: "8" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/server.mjs
+var Server = [
+  ["rect", { width: "20", height: "8", x: "2", y: "2", rx: "2", ry: "2" }],
+  ["rect", { width: "20", height: "8", x: "2", y: "14", rx: "2", ry: "2" }],
+  ["line", { x1: "6", x2: "6.01", y1: "6", y2: "6" }],
+  ["line", { x1: "6", x2: "6.01", y1: "18", y2: "18" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/shield.mjs
+var Shield = [
+  [
+    "path",
+    {
+      d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+    }
+  ]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/smartphone.mjs
+var Smartphone = [
+  ["rect", { width: "14", height: "20", x: "5", y: "2", rx: "2", ry: "2" }],
+  ["path", { d: "M12 18h.01" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/split.mjs
+var Split = [
+  ["path", { d: "M16 3h5v5" }],
+  ["path", { d: "M8 3H3v5" }],
+  ["path", { d: "M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" }],
+  ["path", { d: "m15 9 6-6" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/square-terminal.mjs
+var SquareTerminal = [
+  ["path", { d: "m7 11 2-2-2-2" }],
+  ["path", { d: "M11 13h4" }],
+  ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/table.mjs
+var Table = [
+  ["path", { d: "M12 3v18" }],
+  ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }],
+  ["path", { d: "M3 9h18" }],
+  ["path", { d: "M3 15h18" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/tag.mjs
+var Tag = [
+  [
+    "path",
+    {
+      d: "M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+    }
+  ],
+  ["circle", { cx: "7.5", cy: "7.5", r: ".5", fill: "currentColor" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/triangle-exclamation-point.mjs
+var TriangleExclamationPoint = [
+  ["path", { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" }],
+  ["path", { d: "M12 9v4" }],
+  ["path", { d: "M12 17h.01" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/type.mjs
+var Type = [
+  ["path", { d: "M12 4v16" }],
+  ["path", { d: "M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" }],
+  ["path", { d: "M9 20h6" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/upload.mjs
+var Upload = [
+  ["path", { d: "M12 3v12" }],
+  ["path", { d: "m17 8-5-5-5 5" }],
+  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/user.mjs
+var User = [
+  ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" }],
+  ["circle", { cx: "12", cy: "7", r: "4" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/users.mjs
+var Users = [
+  ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" }],
+  ["path", { d: "M16 3.128a4 4 0 0 1 0 7.744" }],
+  ["path", { d: "M22 21v-2a4 4 0 0 0-3-3.87" }],
+  ["circle", { cx: "9", cy: "7", r: "4" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/video.mjs
+var Video = [
+  ["path", { d: "m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" }],
+  ["rect", { x: "2", y: "6", width: "14", height: "12", rx: "2" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/waypoints.mjs
+var Waypoints = [
+  ["path", { d: "m10.586 5.414-5.172 5.172" }],
+  ["path", { d: "m18.586 13.414-5.172 5.172" }],
+  ["path", { d: "M6 12h12" }],
+  ["circle", { cx: "12", cy: "20", r: "2" }],
+  ["circle", { cx: "12", cy: "4", r: "2" }],
+  ["circle", { cx: "20", cy: "12", r: "2" }],
+  ["circle", { cx: "4", cy: "12", r: "2" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/workflow.mjs
+var Workflow = [
+  ["rect", { width: "8", height: "8", x: "3", y: "3", rx: "2" }],
+  ["path", { d: "M7 11v4a2 2 0 0 0 2 2h4" }],
+  ["rect", { width: "8", height: "8", x: "13", y: "13", rx: "2" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/x.mjs
+var X = [
+  ["path", { d: "M18 6 6 18" }],
+  ["path", { d: "m6 6 12 12" }]
+];
+
+// node_modules/.pnpm/lucide@1.72.0/node_modules/lucide/dist/esm/icons/zap.mjs
+var Zap = [
+  [
+    "path",
+    {
+      d: "M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"
+    }
+  ]
+];
+
+// diagrams/kit/icons.ts
+var icons = {
+  // Data and inputs.
+  document: FileText,
+  file: File,
+  text: Type,
+  image: Image,
+  video: Video,
+  audio: AudioLines,
+  table: Table,
+  folder: Folder,
+  tag: Tag,
+  // People and apps.
+  person: User,
+  people: Users,
+  app: AppWindow,
+  laptop: Laptop,
+  phone: Smartphone,
+  agent: Bot,
+  message: MessageSquare,
+  company: BuildingComplex,
+  // Models and compute.
+  model: BrainCircuit,
+  cpu: Cpu,
+  gpu: Microchip,
+  memory: MemoryStick,
+  disk: HardDrive,
+  server: Server,
+  cloud: Cloud,
+  network: Network,
+  globe: Globe,
+  // Storage and search.
+  database: Database,
+  collection: Layers,
+  blocks: Blocks,
+  box: Box,
+  search: Search,
+  scan: ScanSearch,
+  filter: Funnel,
+  ranking: ListOrdered,
+  route: Waypoints,
+  workflow: Workflow,
+  branch: GitBranch,
+  merge: Merge,
+  split: Split,
+  // Code and security.
+  code: Code,
+  terminal: SquareTerminal,
+  key: KeyRound,
+  lock: Lock,
+  shield: Shield,
+  // States and actions.
+  check: Check,
+  cross: X,
+  plus: Plus,
+  minus: Minus,
+  alert: TriangleExclamationPoint,
+  pending: Hourglass,
+  clock: Clock,
+  play: Play,
+  pause: Pause,
+  sync: RefreshCw,
+  upload: Upload,
+  download: Download,
+  fast: Zap
+};
+var num = (v) => Number(v ?? 0);
+function icon(ctx, p, which, x, y, o = {}) {
+  const node = typeof which === "string" ? icons[which] : which;
+  const size = o.size ?? 16;
+  const k = size / 24;
+  ctx.save();
+  ctx.globalAlpha = o.opacity ?? 1;
+  ctx.translate(x - size / 2, y - size / 2);
+  ctx.scale(k, k);
+  ctx.strokeStyle = o.color ?? p.label;
+  ctx.lineWidth = (o.stroke ?? 1.5) / k;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  for (const [tag, a] of node) {
+    switch (tag) {
+      case "path":
+        ctx.stroke(new Path2D(String(a.d)));
+        break;
+      case "circle":
+        ctx.beginPath();
+        ctx.arc(num(a.cx), num(a.cy), num(a.r), 0, Math.PI * 2);
+        ctx.stroke();
+        break;
+      case "ellipse":
+        ctx.beginPath();
+        ctx.ellipse(
+          num(a.cx),
+          num(a.cy),
+          num(a.rx),
+          num(a.ry),
+          0,
+          0,
+          Math.PI * 2
+        );
+        ctx.stroke();
+        break;
+      case "rect":
+        ctx.beginPath();
+        ctx.roundRect(
+          num(a.x),
+          num(a.y),
+          num(a.width),
+          num(a.height),
+          num(a.rx)
+        );
+        ctx.stroke();
+        break;
+      case "line":
+        ctx.beginPath();
+        ctx.moveTo(num(a.x1), num(a.y1));
+        ctx.lineTo(num(a.x2), num(a.y2));
+        ctx.stroke();
+        break;
+      case "polyline":
+      case "polygon": {
+        const pts = String(a.points).trim().split(/[\s,]+/).map(Number);
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i += 2) {
+          if (i === 0) ctx.moveTo(pts[0], pts[1]);
+          else ctx.lineTo(pts[i], pts[i + 1]);
+        }
+        if (tag === "polygon") ctx.closePath();
+        ctx.stroke();
+        break;
+      }
+    }
+  }
+  ctx.restore();
+}
+
 // diagrams/kit/motion.ts
 function cycle(t, length, still) {
   if (still) return { e: length - 1.6, n: 0, fade: 1 };
@@ -1373,69 +2035,6 @@ function cycle(t, length, still) {
 var step = (e, start, duration = 0.6) => ease(clamp((e - start) / duration));
 
 // diagrams/kit/parts.ts
-function glyph(ctx, p, kind, x, y, o = {}) {
-  const r = (o.size ?? 10) / 2;
-  ctx.save();
-  ctx.globalAlpha = o.opacity ?? 1;
-  ctx.strokeStyle = o.color ?? p.label;
-  ctx.fillStyle = o.color ?? p.label;
-  ctx.lineWidth = 1.5;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.beginPath();
-  switch (kind) {
-    case "check":
-      ctx.moveTo(x - r, y);
-      ctx.lineTo(x - r * 0.25, y + r * 0.7);
-      ctx.lineTo(x + r, y - r * 0.7);
-      break;
-    case "cross":
-      ctx.moveTo(x - r * 0.8, y - r * 0.8);
-      ctx.lineTo(x + r * 0.8, y + r * 0.8);
-      ctx.moveTo(x + r * 0.8, y - r * 0.8);
-      ctx.lineTo(x - r * 0.8, y + r * 0.8);
-      break;
-    case "plus":
-      ctx.moveTo(x - r, y);
-      ctx.lineTo(x + r, y);
-      ctx.moveTo(x, y - r);
-      ctx.lineTo(x, y + r);
-      break;
-    case "minus":
-      ctx.moveTo(x - r, y);
-      ctx.lineTo(x + r, y);
-      break;
-    case "alert":
-      ctx.moveTo(x, y - r);
-      ctx.lineTo(x + r, y + r * 0.8);
-      ctx.lineTo(x - r, y + r * 0.8);
-      ctx.closePath();
-      ctx.moveTo(x, y - r * 0.25);
-      ctx.lineTo(x, y + r * 0.2);
-      break;
-    case "play":
-      ctx.moveTo(x - r * 0.6, y - r);
-      ctx.lineTo(x + r * 0.9, y);
-      ctx.lineTo(x - r * 0.6, y + r);
-      ctx.closePath();
-      ctx.fill();
-      break;
-    case "lock":
-      ctx.rect(x - r * 0.8, y - r * 0.1, r * 1.6, r * 1.1);
-      ctx.moveTo(x - r * 0.45, y - r * 0.1);
-      ctx.arc(x, y - r * 0.45, r * 0.45, Math.PI, 0);
-      ctx.lineTo(x + r * 0.45, y - r * 0.1);
-      break;
-    case "clock":
-      ctx.arc(x, y, r, 0, TAU);
-      ctx.moveTo(x, y - r * 0.55);
-      ctx.lineTo(x, y);
-      ctx.lineTo(x + r * 0.45, y + r * 0.3);
-      break;
-  }
-  if (kind !== "play") ctx.stroke();
-  ctx.restore();
-}
 function badge(ctx, p, s, n, x, y, o = {}) {
   const lit = o.lit ?? 1;
   const color = o.key ? p.accent : p.glow;
@@ -1481,10 +2080,14 @@ function status(ctx, p, s, state, label, x, y, o = {}) {
   }
   ctx.restore();
   if (state === "done")
-    glyph(ctx, p, "check", x + 4, y, { color: p.bright, opacity: o.opacity });
+    icon(ctx, p, "check", x + 4, y, {
+      size: 12,
+      color: p.bright,
+      opacity: o.opacity
+    });
   if (state === "failed")
-    glyph(ctx, p, "cross", x + 4, y, {
-      size: 8,
+    icon(ctx, p, "cross", x + 4, y, {
+      size: 11,
       color: p.label,
       opacity: o.opacity
     });
@@ -1501,12 +2104,13 @@ var anchorsOf = (b) => ({
   b: { x: b.x + b.w / 2, y: b.y + b.h }
 });
 function nodeCard(ctx, p, s, b, o) {
-  container(ctx, p, s, b, { lit: o.lit, opacity: o.opacity });
+  const qdrant = o.qdrant ?? isQdrant(o.title);
+  container(ctx, p, s, b, { lit: o.lit, opacity: o.opacity, qdrant });
   const op = o.opacity ?? 1;
   if (o.accent) {
     ctx.save();
     ctx.globalAlpha = op;
-    ctx.fillStyle = o.key ? p.accent : p.glow;
+    ctx.fillStyle = o.key || qdrant ? p.accent : p.glow;
     const r = Math.min(s.radius, 6);
     ctx.beginPath();
     if (o.accent === "top")
@@ -1649,6 +2253,8 @@ function note(ctx, p, s, x, y, lines, o = {}) {
   ctx.globalAlpha = op;
   ctx.beginPath();
   ctx.roundRect(x + 0.5, y + 0.5, w, h, RADIUS.chip);
+  ctx.fillStyle = solid(p);
+  ctx.fill();
   ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.9 : 1);
   ctx.fill();
   ctx.strokeStyle = alpha(p.glow, 0.4);
@@ -1801,6 +2407,7 @@ function lanes(ctx, p, s, b, titles, o = {}) {
 }
 function region(ctx, p, s, b, title, o = {}) {
   const op = o.opacity ?? 1;
+  const qdrant = o.qdrant ?? isQdrant(title);
   ctx.save();
   ctx.globalAlpha = op;
   ctx.beginPath();
@@ -1813,8 +2420,8 @@ function region(ctx, p, s, b, title, o = {}) {
   );
   ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.35 : 0.5);
   ctx.fill();
-  if (s.material === "ink" || s.material === "blueprint" || s.material === "brackets") {
-    ctx.strokeStyle = alpha(p.line, 0.8);
+  if (qdrant || s.material === "ink" || s.material === "blueprint" || s.material === "brackets") {
+    ctx.strokeStyle = qdrant ? p.accent : alpha(p.line, 0.8);
     ctx.lineWidth = 1;
     ctx.stroke();
   }
@@ -1931,7 +2538,8 @@ function bars(ctx, p, s, b, items, o = {}) {
   const h = Math.min(12, row * 0.45);
   items.forEach((item, i) => {
     const y = b.y + row * i + row / 2;
-    const on = i === o.highlight;
+    const qdrant = item.qdrant ?? isQdrant(item.label);
+    const on = i === o.highlight || qdrant;
     text(ctx, p, s, item.label, b.x, y + 0.5, {
       size: SIZE.small,
       color: on ? p.star : p.label,
@@ -1943,8 +2551,9 @@ function bars(ctx, p, s, b, items, o = {}) {
     ctx.globalAlpha = op;
     ctx.fillStyle = alpha(p.grid, 1);
     ctx.fillRect(x0, y - h / 2, track2, h);
-    ctx.fillStyle = on ? o.key ? p.accent : p.bright : alpha(p.dim, 0.8);
-    if (on) setGlow(ctx, p, s, o.key ? p.accent : p.bright, 0.5);
+    const barColor = qdrant || o.key ? p.accent : p.bright;
+    ctx.fillStyle = on ? barColor : alpha(p.dim, 0.8);
+    if (on) setGlow(ctx, p, s, barColor, 0.5);
     ctx.beginPath();
     ctx.roundRect(
       x0,
@@ -2111,8 +2720,12 @@ function tokens(ctx, p, s, words, x, y, o = {}) {
     ctx.globalAlpha = op;
     ctx.beginPath();
     ctx.roundRect(cx + 0.5, y - 9.5, w, 19, s.radius === 0 ? 0 : 3);
-    ctx.fillStyle = on || key ? alpha(key ? p.accent : p.glow, isDark(p) ? 0.25 : 0.14) : alpha(p.surface, 0.9);
+    ctx.fillStyle = solid(p);
     ctx.fill();
+    if (on || key) {
+      ctx.fillStyle = alpha(key ? p.accent : p.glow, isDark(p) ? 0.25 : 0.14);
+      ctx.fill();
+    }
     ctx.strokeStyle = key ? p.accent : on ? p.glow : p.line;
     ctx.lineWidth = 1;
     ctx.stroke();
@@ -2239,109 +2852,14 @@ var kitParts = [
   { id: "badge", name: "Step badge", for: "A numbered step" },
   { id: "status", name: "Status", for: "On, off, busy, done, failed" },
   {
-    id: "glyph",
-    name: "Glyphs",
-    for: "Check, cross, plus, minus, alert, play, lock, clock"
+    id: "icon",
+    name: "Icons",
+    for: "Lucide's: objects and concepts (a document, a person, a model, a server) and states (check, cross, alert, pending)"
   }
 ];
 
 // diagrams/kit/parts-more.ts
 var series = (p, i) => p[`series-${(i % 6 + 6) % 6 + 1}`];
-function pictogram(ctx, p, kind, x, y, o = {}) {
-  const r = (o.size ?? 20) / 2;
-  ctx.save();
-  ctx.globalAlpha = o.opacity ?? 1;
-  ctx.strokeStyle = o.color ?? p.label;
-  ctx.fillStyle = o.color ?? p.label;
-  ctx.lineWidth = 1.25;
-  ctx.lineJoin = "round";
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  switch (kind) {
-    case "document": {
-      const f = r * 0.4;
-      ctx.moveTo(x - r * 0.7, y - r);
-      ctx.lineTo(x + r * 0.7 - f, y - r);
-      ctx.lineTo(x + r * 0.7, y - r + f);
-      ctx.lineTo(x + r * 0.7, y + r);
-      ctx.lineTo(x - r * 0.7, y + r);
-      ctx.closePath();
-      ctx.moveTo(x + r * 0.7 - f, y - r);
-      ctx.lineTo(x + r * 0.7 - f, y - r + f);
-      ctx.lineTo(x + r * 0.7, y - r + f);
-      for (const k of [-0.2, 0.15, 0.5]) {
-        ctx.moveTo(x - r * 0.4, y + r * k);
-        ctx.lineTo(x + r * 0.4, y + r * k);
-      }
-      break;
-    }
-    case "person":
-      ctx.arc(x, y - r * 0.4, r * 0.35, 0, TAU);
-      ctx.moveTo(x - r * 0.75, y + r);
-      ctx.quadraticCurveTo(x - r * 0.75, y + r * 0.1, x, y + r * 0.1);
-      ctx.quadraticCurveTo(x + r * 0.75, y + r * 0.1, x + r * 0.75, y + r);
-      break;
-    case "database":
-      ctx.ellipse(x, y - r * 0.65, r * 0.75, r * 0.3, 0, 0, TAU);
-      ctx.moveTo(x - r * 0.75, y - r * 0.65);
-      ctx.lineTo(x - r * 0.75, y + r * 0.65);
-      ctx.ellipse(x, y + r * 0.65, r * 0.75, r * 0.3, 0, Math.PI, 0, true);
-      ctx.lineTo(x + r * 0.75, y - r * 0.65);
-      ctx.moveTo(x - r * 0.75, y);
-      ctx.ellipse(x, y, r * 0.75, r * 0.3, 0, Math.PI, 0, true);
-      break;
-    case "hourglass":
-      ctx.moveTo(x - r * 0.6, y - r);
-      ctx.lineTo(x + r * 0.6, y - r);
-      ctx.lineTo(x - r * 0.6, y + r);
-      ctx.lineTo(x + r * 0.6, y + r);
-      ctx.closePath();
-      break;
-    case "image":
-      ctx.rect(x - r, y - r * 0.75, r * 2, r * 1.5);
-      ctx.moveTo(x - r, y + r * 0.5);
-      ctx.lineTo(x - r * 0.3, y - r * 0.1);
-      ctx.lineTo(x + r * 0.2, y + r * 0.35);
-      ctx.lineTo(x + r * 0.5, y + r * 0.1);
-      ctx.lineTo(x + r, y + r * 0.5);
-      ctx.moveTo(x + r * 0.55, y - r * 0.35);
-      ctx.arc(x + r * 0.45, y - r * 0.35, r * 0.12, 0, TAU);
-      break;
-    case "model": {
-      const nodes = [
-        [-0.7, -0.6],
-        [-0.7, 0.6],
-        [0, -0.8],
-        [0, 0],
-        [0, 0.8],
-        [0.7, 0]
-      ];
-      for (const [a, b] of [
-        [0, 2],
-        [0, 3],
-        [1, 3],
-        [1, 4],
-        [2, 5],
-        [3, 5],
-        [4, 5]
-      ]) {
-        ctx.moveTo(x + nodes[a][0] * r, y + nodes[a][1] * r);
-        ctx.lineTo(x + nodes[b][0] * r, y + nodes[b][1] * r);
-      }
-      ctx.stroke();
-      ctx.beginPath();
-      for (const [nx, ny] of nodes) {
-        ctx.moveTo(x + nx * r + 2, y + ny * r);
-        ctx.arc(x + nx * r, y + ny * r, 2, 0, TAU);
-      }
-      ctx.fill();
-      ctx.restore();
-      return;
-    }
-  }
-  ctx.stroke();
-  ctx.restore();
-}
 function sequence(ctx, p, s, b, actors, messages, o = {}) {
   const op = o.opacity ?? 1;
   const n = actors.length;
@@ -2350,8 +2868,9 @@ function sequence(ctx, p, s, b, actors, messages, o = {}) {
   const top = b.y + 16;
   const row = Math.min(40, (b.h - 52) / Math.max(1, messages.length));
   const shown = o.step ?? messages.length;
+  const color = (i) => isQdrant(actors[i]) ? p.accent : series(p, i);
   actors.forEach((name, i) => {
-    const c = series(p, i);
+    const c = color(i);
     const w = Math.min(col - 12, measure(ctx, p, s, name) + 24);
     ctx.save();
     ctx.globalAlpha = op;
@@ -2389,7 +2908,7 @@ function sequence(ctx, p, s, b, actors, messages, o = {}) {
     const current = i === shown - 1;
     ctx.save();
     ctx.globalAlpha = op;
-    ctx.strokeStyle = m.reply ? alpha(series(p, m.from), 0.8) : series(p, m.from);
+    ctx.strokeStyle = m.reply ? alpha(color(m.from), 0.8) : color(m.from);
     ctx.lineWidth = current ? 2 : 1.25;
     if (m.reply) ctx.setLineDash([6, 4]);
     ctx.beginPath();
@@ -2436,7 +2955,7 @@ function resultRows(ctx, p, s, b, results, o = {}) {
       rh - 4,
       s.radius === 0 ? 0 : RADIUS.chip
     );
-    ctx.fillStyle = alpha(p.surface, 0.9);
+    ctx.fillStyle = solid(p);
     ctx.fill();
     ctx.strokeStyle = key ? alpha(p.accent, 0.8) : alpha(p.line, 0.8);
     ctx.lineWidth = 1;
@@ -2519,6 +3038,8 @@ function numberCells(ctx, p, s, values, x, y, o = {}) {
       h - 1,
       s.radius === 0 ? 0 : 3
     );
+    ctx.fillStyle = solid(p);
+    ctx.fill();
     ctx.fillStyle = lit ? alpha(p.bright, 0.35) : alpha(group ? p.bright : p.glow, isDark(p) ? 0.16 : 0.12);
     ctx.fill();
     ctx.strokeStyle = lit ? p.bright : alpha(p.glow, 0.5);
@@ -2583,7 +3104,7 @@ function segment(ctx, p, s, b, points, o = {}) {
       opacity: op
     });
   if (state === "pending")
-    pictogram(ctx, p, "hourglass", b.x + b.w - 12, b.y + 12, {
+    icon(ctx, p, "pending", b.x + b.w - 12, b.y + 12, {
       size: 10,
       opacity: op
     });
@@ -3000,7 +3521,7 @@ function measureLine(ctx, p, s, a, b, label, o = {}) {
     halo: true
   });
 }
-var reject = (ctx, p, at, o = {}) => glyph(ctx, p, "cross", at.x, at.y, {
+var reject = (ctx, p, at, o = {}) => icon(ctx, p, "cross", at.x, at.y, {
   size: 9,
   color: p.label,
   opacity: o.opacity
@@ -3080,11 +3601,6 @@ var kitPartsMore = [
     for: "A distribution you can count: values before quantization"
   },
   { id: "measure-line", name: "Measure", for: "A margin, a distance" },
-  {
-    id: "pictogram",
-    name: "Pictograms",
-    for: "Document, person, database, hourglass, image, model"
-  },
   {
     id: "series",
     name: "Series",
@@ -3471,13 +3987,15 @@ export {
   gauss,
   getDiagramStyle,
   ghost,
-  glyph,
   graph,
   heatmap,
   hexCorners,
   hyperplane,
+  icon,
+  icons,
   ids,
   isDark,
+  isQdrant,
   kitParts,
   kitPartsMore,
   lanes,
@@ -3496,7 +4014,6 @@ export {
   numberCells,
   numberLine,
   packet,
-  pictogram,
   pile,
   placeLabel,
   plot,
@@ -3521,6 +4038,7 @@ export {
   series,
   setGlow,
   shard,
+  solid,
   span,
   sparkline,
   spread,

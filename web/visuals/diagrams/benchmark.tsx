@@ -16,7 +16,7 @@ import { clamp, ease } from "@qdrant/diagrams/rand"
 // read from qdrant.tech/benchmarks ("Updated: January/June 2024", raw data 2024-06-15): requests per second with
 // 100 threads on dbpedia-openai-1M-1536-angular, for each engine its best configuration at or above a precision.
 // The library has them at three precision stops, not as curves, so they're drawn as bars, one per engine, the
-// fastest first, stepping through the stops: 0.9, 0.95, 0.99. Qdrant's bar is indigo with the accent's mark, the
+// fastest first, stepping through the stops: 0.9, 0.95, 0.99. Qdrant's bar is amaranth, the brand's color (design lead, 2026-12-01), the
 // others quiet. Reduced motion shows the 0.99 stop, still.
 
 const DATASET = "dbpedia-openai-1M-1536-angular"
@@ -152,16 +152,6 @@ const scene: CanvasScene<State> = {
         y + 9,
         { opacity: text }
       )
-      if (qdrant) {
-        // The accent's mark, in the gap between the rank and the name.
-        ctx.fillStyle = alpha(p.accent, text)
-        ctx.fillRect(
-          Math.round(pad + textWidth(ctx, p, place) + gap / 2 - 2.5),
-          Math.round(y + 9) - 3,
-          5,
-          5
-        )
-      }
       labelRow(
         ctx,
         p,
@@ -183,7 +173,7 @@ const scene: CanvasScene<State> = {
         barH,
         [0, 4, 4, 0]
       )
-      ctx.fillStyle = qdrant ? p.glow : p.line
+      ctx.fillStyle = qdrant ? p.accent : p.line
       ctx.fill()
     }
 

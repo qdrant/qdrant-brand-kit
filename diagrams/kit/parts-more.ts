@@ -1,15 +1,16 @@
 import { alpha, type Palette } from "../runtime"
 import { TAU, poly, type Box, type Pt } from "../lib"
 import { clamp } from "../rand"
-import { chip, isDark, measure, setGlow, text } from "./draw"
-import { badge, glyph } from "./parts"
+import { chip, isDark, isQdrant, measure, setGlow, solid, text } from "./draw"
+import { icon } from "./icons"
+import { badge } from "./parts"
 import type { DiagramStyle } from "./styles"
 import { DASH, RADIUS, SIZE } from "./tokens"
 
 // More of the kit's parts (proposal, 2026-11-30), from the 180 figures in qdrant.tech's articles and docs (the
 // "island" figures in qdrant/landing_page): the ones that recur there and that the first set didn't cover. Sequence
 // diagrams, ranked result rows, vectors as number cells, segments and shards holding points, plots, venns,
-// hyperplanes, number lines, ring buffers, piles, ghosts, series colors and a few more glyphs.
+// hyperplanes, number lines, ring buffers, piles, ghosts and series colors.
 
 type Ctx = CanvasRenderingContext2D
 
@@ -19,116 +20,6 @@ type Ctx = CanvasRenderingContext2D
 // orange, purple, green, cyan. Never amaranth: the key mark keeps it. Replaces the figures' hard-coded palettes.
 export const series = (p: Palette, i: number) =>
   p[`series-${(((i % 6) + 6) % 6) + 1}` as "series-1"]
-
-// ---- Glyphs ------------------------------------------------------------------------------------------------------
-
-export type Pictogram =
-  "document" | "person" | "database" | "hourglass" | "image" | "model"
-
-// A pictogram, 20px by default, for an input or an actor: a document with a folded corner, a person, a database
-// cylinder, an hourglass (pending), an image frame, a model (a small mesh of nodes). Strokes in the given color.
-export function pictogram(
-  ctx: Ctx,
-  p: Palette,
-  kind: Pictogram,
-  x: number,
-  y: number,
-  o: { size?: number; color?: string; opacity?: number } = {}
-) {
-  const r = (o.size ?? 20) / 2
-  ctx.save()
-  ctx.globalAlpha = o.opacity ?? 1
-  ctx.strokeStyle = o.color ?? p.label
-  ctx.fillStyle = o.color ?? p.label
-  ctx.lineWidth = 1.25
-  ctx.lineJoin = "round"
-  ctx.lineCap = "round"
-  ctx.beginPath()
-  switch (kind) {
-    case "document": {
-      const f = r * 0.4
-      ctx.moveTo(x - r * 0.7, y - r)
-      ctx.lineTo(x + r * 0.7 - f, y - r)
-      ctx.lineTo(x + r * 0.7, y - r + f)
-      ctx.lineTo(x + r * 0.7, y + r)
-      ctx.lineTo(x - r * 0.7, y + r)
-      ctx.closePath()
-      ctx.moveTo(x + r * 0.7 - f, y - r)
-      ctx.lineTo(x + r * 0.7 - f, y - r + f)
-      ctx.lineTo(x + r * 0.7, y - r + f)
-      for (const k of [-0.2, 0.15, 0.5]) {
-        ctx.moveTo(x - r * 0.4, y + r * k)
-        ctx.lineTo(x + r * 0.4, y + r * k)
-      }
-      break
-    }
-    case "person":
-      ctx.arc(x, y - r * 0.4, r * 0.35, 0, TAU)
-      ctx.moveTo(x - r * 0.75, y + r)
-      ctx.quadraticCurveTo(x - r * 0.75, y + r * 0.1, x, y + r * 0.1)
-      ctx.quadraticCurveTo(x + r * 0.75, y + r * 0.1, x + r * 0.75, y + r)
-      break
-    case "database":
-      ctx.ellipse(x, y - r * 0.65, r * 0.75, r * 0.3, 0, 0, TAU)
-      ctx.moveTo(x - r * 0.75, y - r * 0.65)
-      ctx.lineTo(x - r * 0.75, y + r * 0.65)
-      ctx.ellipse(x, y + r * 0.65, r * 0.75, r * 0.3, 0, Math.PI, 0, true)
-      ctx.lineTo(x + r * 0.75, y - r * 0.65)
-      ctx.moveTo(x - r * 0.75, y)
-      ctx.ellipse(x, y, r * 0.75, r * 0.3, 0, Math.PI, 0, true)
-      break
-    case "hourglass":
-      ctx.moveTo(x - r * 0.6, y - r)
-      ctx.lineTo(x + r * 0.6, y - r)
-      ctx.lineTo(x - r * 0.6, y + r)
-      ctx.lineTo(x + r * 0.6, y + r)
-      ctx.closePath()
-      break
-    case "image":
-      ctx.rect(x - r, y - r * 0.75, r * 2, r * 1.5)
-      ctx.moveTo(x - r, y + r * 0.5)
-      ctx.lineTo(x - r * 0.3, y - r * 0.1)
-      ctx.lineTo(x + r * 0.2, y + r * 0.35)
-      ctx.lineTo(x + r * 0.5, y + r * 0.1)
-      ctx.lineTo(x + r, y + r * 0.5)
-      ctx.moveTo(x + r * 0.55, y - r * 0.35)
-      ctx.arc(x + r * 0.45, y - r * 0.35, r * 0.12, 0, TAU)
-      break
-    case "model": {
-      const nodes = [
-        [-0.7, -0.6],
-        [-0.7, 0.6],
-        [0, -0.8],
-        [0, 0],
-        [0, 0.8],
-        [0.7, 0],
-      ] as const
-      for (const [a, b] of [
-        [0, 2],
-        [0, 3],
-        [1, 3],
-        [1, 4],
-        [2, 5],
-        [3, 5],
-        [4, 5],
-      ] as const) {
-        ctx.moveTo(x + nodes[a][0] * r, y + nodes[a][1] * r)
-        ctx.lineTo(x + nodes[b][0] * r, y + nodes[b][1] * r)
-      }
-      ctx.stroke()
-      ctx.beginPath()
-      for (const [nx, ny] of nodes) {
-        ctx.moveTo(x + nx * r + 2, y + ny * r)
-        ctx.arc(x + nx * r, y + ny * r, 2, 0, TAU)
-      }
-      ctx.fill()
-      ctx.restore()
-      return
-    }
-  }
-  ctx.stroke()
-  ctx.restore()
-}
 
 // ---- Sequence ----------------------------------------------------------------------------------------------------
 
@@ -158,8 +49,10 @@ export function sequence(
   const top = b.y + 16
   const row = Math.min(40, (b.h - 52) / Math.max(1, messages.length))
   const shown = o.step ?? messages.length
+  // Each actor in a series color; Qdrant in amaranth, the brand's color.
+  const color = (i: number) => (isQdrant(actors[i]) ? p.accent : series(p, i))
   actors.forEach((name, i) => {
-    const c = series(p, i)
+    const c = color(i)
     const w = Math.min(col - 12, measure(ctx, p, s, name) + 24)
     ctx.save()
     ctx.globalAlpha = op
@@ -197,9 +90,7 @@ export function sequence(
     const current = i === shown - 1
     ctx.save()
     ctx.globalAlpha = op
-    ctx.strokeStyle = m.reply
-      ? alpha(series(p, m.from), 0.8)
-      : series(p, m.from)
+    ctx.strokeStyle = m.reply ? alpha(color(m.from), 0.8) : color(m.from)
     ctx.lineWidth = current ? 2 : 1.25
     if (m.reply) ctx.setLineDash([6, 4])
     ctx.beginPath()
@@ -271,7 +162,7 @@ export function resultRows(
       rh - 4,
       s.radius === 0 ? 0 : RADIUS.chip
     )
-    ctx.fillStyle = alpha(p.surface, 0.9)
+    ctx.fillStyle = solid(p)
     ctx.fill()
     ctx.strokeStyle = key ? alpha(p.accent, 0.8) : alpha(p.line, 0.8)
     ctx.lineWidth = 1
@@ -375,6 +266,8 @@ export function numberCells(
       h - 1,
       s.radius === 0 ? 0 : 3
     )
+    ctx.fillStyle = solid(p)
+    ctx.fill()
     ctx.fillStyle = lit
       ? alpha(p.bright, 0.35)
       : alpha(group ? p.bright : p.glow, isDark(p) ? 0.16 : 0.12)
@@ -464,7 +357,7 @@ export function segment(
       opacity: op,
     })
   if (state === "pending")
-    pictogram(ctx, p, "hourglass", b.x + b.w - 12, b.y + 12, {
+    icon(ctx, p, "pending", b.x + b.w - 12, b.y + 12, {
       size: 10,
       opacity: op,
     })
@@ -1032,7 +925,7 @@ export const reject = (
   at: Pt,
   o: { opacity?: number } = {}
 ) =>
-  glyph(ctx, p, "cross", at.x, at.y, {
+  icon(ctx, p, "cross", at.x, at.y, {
     size: 9,
     color: p.label,
     opacity: o.opacity,
@@ -1122,11 +1015,6 @@ export const kitPartsMore = [
     for: "A distribution you can count: values before quantization",
   },
   { id: "measure-line", name: "Measure", for: "A margin, a distance" },
-  {
-    id: "pictogram",
-    name: "Pictograms",
-    for: "Document, person, database, hourglass, image, model",
-  },
   {
     id: "series",
     name: "Series",

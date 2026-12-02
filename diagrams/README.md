@@ -12,7 +12,7 @@ A drawing that shows how Qdrant really works, true to the current Qdrant docs. I
 
 | File | What it is |
 |---|---|
-| [`diagrams.css`](diagrams.css) | The colors, as `--qd-diagram-*` variables, for dark and light, from the primitives. Neutrals for the quiet parts, one family for depth and lit marks (indigo, or a supporting color through `data-diagram-tone`), series colors for groups, amaranth only for the one key mark. |
+| [`diagrams.css`](diagrams.css) | The colors, as `--qd-diagram-*` variables, for dark and light, from the primitives. Neutrals for the quiet parts, one family for depth and lit marks (indigo, or a supporting color through `data-diagram-tone`), series colors for groups, amaranth for Qdrant itself and the one key mark. |
 | [`runtime.ts`](runtime.ts), [`canvas.tsx`](canvas.tsx) | The runtime: draws a scene on a canvas, reads the colors, follows the theme and the family, draws only on screen, holds still for reduced motion or when asked (`still`), and can draw at any `scale`. `runtime.ts` needs no framework (`mountScene`); `canvas.tsx` adds `SceneCanvas` for React. The website's own scenes (its patterns, the globe) run on it too. |
 | [`kit/`](kit/) | The kit: `tokens.ts` (sizes, radii, dashes, frames), `styles.ts` (13 looks to compare), `draw.ts` (marks: point, query, result, vector, shard, container, zone; connectors; chips; fields; decor), `parts.ts` and `parts-more.ts` (41 composite parts: cards, tables, sequences, result rows, segments, plots, timelines, venns and more), `motion.ts` (build, hold, fade). |
 | [`lib.ts`](lib.ts), [`rand.ts`](rand.ts) | The math: 3D turns and perspective, nearest neighbors, ids, polygon clipping, label placement; a seeded random, spread points, neighbor graphs, easing. |
@@ -63,7 +63,7 @@ Every part takes the style and the palette, so one diagram can be drawn in any s
 - **Layout and time:** lanes, regions, axes, waterfall spans, markers, sequence diagrams.
 - **Data:** result rows, bars, stacks, sparklines, meters, heatmaps, cells, tokens, vectors as numbers or cells, graphs, plots with bands and thresholds, curves, venns, hyperplanes, number lines, dot histograms.
 - **Storage:** segments and shards holding points, ring buffers, piles, ghosts.
-- **Glyphs and pictograms:** check, cross, plus, minus, alert, play, lock, clock; document, person, database, hourglass, image, model.
+- **Icons:** Lucide's, drawn on the canvas: a named set for the objects and concepts diagrams show most (document, image, person, agent, model, server, database, collection, search, filter, check, cross, alert, pending and more), or any Lucide icon.
 
 ## Styles
 
@@ -71,4 +71,11 @@ Thirteen looks to compare, from sci-fi, space and modern references: Signature (
 
 ## Rules
 
-None decided yet. The proposals waiting on the design lead: the kit's structure; the marks; connectors and arrows; labels and chips; the color roles (the query in the family's bright, not amaranth; connectors in the family, frames neutral; status in the family); motion (build, hold, fade, cycles of 10 to 12 seconds, the finished frame for reduced motion); four frame sizes (row 552×400, square 552×552, wide 720×405, band 1200×300); every diagram with an accessible name; the series order (with the visual designer's yes); one style.
+Decided:
+
+- **Diagrams are a brand system** for every medium, in this folder, not only the website's (design lead, 2026-12-01).
+- **Labels are always solid.** Every chip, edge label, readout, token, note and result row sits on a solid background (the surface color, a tint laid on top of it, never instead of it), so no line, point or field ever shows through its text: full legibility and contrast in every style. Labels without a box (the Ink and Underline chips) still knock out what's behind them in the surface color. The kit does it (`solid()` in `kit/draw.ts`); never draw a see-through label (design lead, 2026-12-01).
+- **Qdrant is amaranth.** Whatever stands for Qdrant itself in a diagram, the product or the database (an actor in a sequence, a node or a box named Qdrant, Qdrant's bar in a comparison, a chip naming it), takes amaranth, the brand's color: an amaranth outline and mark on a container, an amaranth pill and messages for an actor, an amaranth bar. The kit does it by the label (`isQdrant()`: any label that starts with "Qdrant"), or with `qdrant: true`. Amaranth's only other use is the one key mark (the top result, the anomaly). In a comparison, Qdrant was indigo; it's amaranth now (design lead, 2026-12-01).
+- **Icons are Lucide's**, the brand's only icon set, drawn by the kit from Lucide's own shapes (`icon()` and the named set `icons` in `kit/icons.ts`, or any Lucide icon passed as is). Never a hand-drawn pictogram or glyph (design lead, 2026-12-01).
+
+Waiting on the design lead: the kit's structure; the marks; connectors and arrows; label and chip sizes; the rest of the color roles (the query in the family's bright; connectors in the family, frames neutral; status in the family); motion (build, hold, fade, cycles of 10 to 12 seconds, the finished frame for reduced motion); four frame sizes (row 552×400, square 552×552, wide 720×405, band 1200×300); every diagram with an accessible name; the series order (with the visual designer's yes); one style.
