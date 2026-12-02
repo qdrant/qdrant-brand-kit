@@ -16,8 +16,8 @@ import {
   step,
   text,
   type DiagramStyle,
-} from "../kit"
-import { clamp } from "../rand"
+} from "@qdrant/diagrams/kit"
+import { clamp } from "@qdrant/diagrams/rand"
 import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 

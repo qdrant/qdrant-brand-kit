@@ -8,7 +8,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { PortalHost } from "@qdrant/product/lib/select"
 
 // A product screen shown the way qdrant.tech shows its screenshots (design lead, 2026-11-27): the whole app in a
-// browser window, a bezel of the website's plate with the three window dots, the app at its own size inside, scaled
+// browser window, a glass frame with the three window dots (design lead, 2026-12-01; the plate until then), the app at its own size inside, scaled
 // down to fit the page and fading into it at the bottom. The app is drawn at `width` by `height` CSS px; the window
 // scales to its container, up to `maxWidth`. Under `minScale` (a phone) it keeps that scale and runs off the screen's
 // right edge, past the page's margin, like Linear's (design lead, 2026-11-30): a phone sees the desktop app from its
@@ -20,17 +20,23 @@ const BEZEL = 12 // the bezel at the app's sides, px at the app's own size
 const BAR = 40 // the top bar with the dots
 
 // The window's frame (exploring, design lead, 2026-11-30; the studio's App tab, Windows, compares them with what
-// sits around the window in window-looks.tsx). "plate" is the decided one, qdrant.tech's.
+// sits around the window in window-looks.tsx). "glass" is the decided one (design lead, 2026-12-01); "plate" was
+// qdrant.tech's until then.
 // - plate: the website's plate as the bezel, the three dots, the app inset with rounded top corners.
-// - glass: a translucent bezel that lets the page's light through, a hairline rim and highlight.
+// - glass: a translucent bezel that lets the page's light through, a hairline rim and highlight. Its sides are 6px on the
+//   page and its rim 1px at any scale, the website's tray (web-tray: 6px inside a 1px line; design lead, 2026-12-01).
 // - titlebar: a desktop window's title bar, the dots and the page's address in a pill, the app edge to edge.
 // - mono: the website's hairlines, square corners and a mono caption across the top, like a terminal.
 // - bare: no bar, the app alone in a rounded hairline frame.
 export type WindowChrome = "plate" | "glass" | "titlebar" | "mono" | "bare"
 
-const chromes: Record<WindowChrome, { bezel: number; bar: number }> = {
+// Each frame's bezel and bar, px at the app's own size, or `side` in px on the page (glass).
+const chromes: Record<
+  WindowChrome,
+  { bezel: number; bar: number; side?: number }
+> = {
   plate: { bezel: BEZEL, bar: BAR },
-  glass: { bezel: BEZEL, bar: BAR },
+  glass: { bezel: 0, side: 6, bar: BAR },
   titlebar: { bezel: 0, bar: 44 },
   mono: { bezel: 0, bar: 36 },
   bare: { bezel: 0, bar: 0 },
@@ -50,12 +56,17 @@ function Dots() {
 function Frame({
   chrome,
   height,
+  side,
+  edge,
   address,
   caption,
   children,
 }: {
   chrome: WindowChrome
   height: number
+  // The glass's sides and rim, px at the app's own size (6px and 1px on the page).
+  side: number
+  edge: number
   address: string
   caption: string
   children: React.ReactNode
@@ -75,16 +86,21 @@ function Frame({
     case "glass":
       return (
         <div
-          className="flex flex-col rounded-t-[28px] border border-b-0 border-white/12 bg-white/6 px-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.14)] backdrop-blur-xl light:border-black/10 light:bg-white/50 light:shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]"
-          style={{ height }}
+          // The website tray's colors (its line and fill, and the plate's top highlight), so the glass reads like the
+          // frames around the site's other media, not tinted by white (design lead, 2026-12-01).
+          className="flex flex-col border-(--web-line) bg-(--web-tray) shadow-[inset_0_1px_0_var(--web-highlight)] backdrop-blur-xl"
+          style={{
+            height,
+            paddingInline: side,
+            borderStyle: "solid",
+            borderWidth: `${edge}px ${edge}px 0`,
+            borderRadius: `${14 + side}px ${14 + side}px 0 0`,
+          }}
         >
           <div className="flex h-10 shrink-0 items-center gap-2 px-3">
             <Dots />
           </div>
-          {app(
-            "rounded-t-[14px]",
-            "border border-b-0 border-white/10 light:border-black/10"
-          )}
+          {app("rounded-t-[14px]", "border border-b-0 border-(--web-line)")}
         </div>
       )
     case "titlebar":
@@ -153,7 +169,7 @@ export function BrowserWindow({
   minScale = 0.5,
   fade = true,
   still = false,
-  chrome = "plate",
+  chrome = "glass",
   address = "cloud.qdrant.io",
   caption = "Qdrant Cloud",
   className,
@@ -166,7 +182,7 @@ export function BrowserWindow({
   minScale?: number
   fade?: boolean
   still?: boolean
-  // The frame (exploring): "plate", the website's, unless a look being compared asks for another.
+  // The frame: "glass", the website's, unless a look being compared asks for another.
   chrome?: WindowChrome
   // The address in the title bar, and the caption across a mono bar.
   address?: string
@@ -174,7 +190,7 @@ export function BrowserWindow({
   className?: string
   children: React.ReactNode
 }) {
-  const { bezel, bar } = chromes[chrome]
+  const { bezel, bar, side: sidePx = 0 } = chromes[chrome]
   const frameW = width + bezel * 2
   const frameH = height + bar
   const ref = React.useRef<HTMLDivElement>(null)
@@ -186,7 +202,8 @@ export function BrowserWindow({
     const el = ref.current
     if (!el) return
     const fit = () => {
-      const fits = Math.min(maxWidth / frameW, el.clientWidth / frameW)
+      // The glass's sides are px on the page, so they come off the width before the app is fitted.
+      const fits = (Math.min(maxWidth, el.clientWidth) - sidePx * 2) / frameW
       setScale(Math.max(minScale, fits))
       setBleed(
         fits < minScale
@@ -206,7 +223,11 @@ export function BrowserWindow({
       observer.disconnect()
       window.removeEventListener("resize", fit)
     }
-  }, [frameW, maxWidth, minScale])
+  }, [frameW, maxWidth, minScale, sidePx])
+
+  // The glass's sides and rim at the app's own size, so they're 6px and 1px on the page.
+  const side = sidePx / scale
+  const edge = sidePx ? 1 / scale : 0
 
   return (
     // The outer box measures the page's column; the window inside runs past it to the screen's edge on a phone.
@@ -229,7 +250,7 @@ export function BrowserWindow({
             className="text-foreground"
             // Scaled with a transform; its menus open in PortalHost's unscaled layer, beside their controls.
             style={{
-              width: frameW,
+              width: frameW + side * 2,
               transform: `scale(${scale})`,
               transformOrigin: "top left",
             }}
@@ -237,6 +258,8 @@ export function BrowserWindow({
             <Frame
               chrome={chrome}
               height={frameH}
+              side={side}
+              edge={edge}
               address={address}
               caption={caption}
             >

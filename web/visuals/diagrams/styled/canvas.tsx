@@ -3,8 +3,8 @@
 import * as React from "react"
 
 import { SceneCanvas, clear, type CanvasScene, type Palette } from "../../scene"
-import { decor, field, type DiagramStyle, type Tone } from "../kit"
-import { prefersStill } from "../lib"
+import { decor, field, type DiagramStyle, type Tone } from "@qdrant/diagrams/kit"
+import { prefersStill } from "@qdrant/diagrams/lib"
 
 // The canvas a home graphic draws in when a page sets a diagram style (styled/context.tsx): the style's field behind
 // the marks and its decor over them, the family on the box (data-diagram-tone, which sets the --web-scene-* colors),

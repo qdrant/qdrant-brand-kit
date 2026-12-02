@@ -308,7 +308,7 @@ export function DiagramGallery({ theme }: { theme?: "dark" | "light" }) {
                   data-web
                   data-context="marketing"
                   data-theme={theme}
-                  className="max-w-full overflow-hidden rounded-lg border bg-card text-foreground"
+                  className="max-w-full overflow-hidden rounded-lg border bg-(--card) text-foreground"
                 >
                   <div className={e.box ? `relative ${e.box}` : undefined}>
                     {e.render()}

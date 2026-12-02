@@ -1,7 +1,7 @@
 import { Group, Scene, Vector3 } from "three"
 
-import { ids } from "../../../visuals/diagrams/lib"
-import { rng } from "../../../visuals/diagrams/rand"
+import { ids } from "@qdrant/diagrams/lib"
+import { rng } from "@qdrant/diagrams/rand"
 import { arcs, bars, clamp01, fitOrtho, isoCamera, labels, planes, type ArcSpec, type BarSpec } from "./graphic-kit"
 import type { ThreeScene } from "./stage"
 

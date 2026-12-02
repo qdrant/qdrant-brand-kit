@@ -20,7 +20,7 @@ import {
   Vector3,
 } from "three"
 
-import { rng } from "../../../visuals/diagrams/rand"
+import { rng } from "@qdrant/diagrams/rand"
 import { fitOrtho, isoCamera } from "./graphic-kit"
 import { cssColor, type ThreeScene } from "./stage"
 

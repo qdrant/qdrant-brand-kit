@@ -193,7 +193,7 @@ export function FeatureGrid({
                   {markerEl}
                   <FeatureTag tag={item.tag} />
                   <h3 className={heading.card}>{item.title}</h3>
-                  {item.text && <p className={cn(type.small, "max-w-xl")}>{item.text}</p>}
+                  {item.text && <p className={type.small}>{item.text}</p>}
                 </div>
                 <div className="grid w-full grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-(--qd-layout-column-gap)">
                   <div className="w-fit max-w-full justify-self-center sm:col-span-2 lg:order-2 lg:col-span-1">{item.visual}</div>

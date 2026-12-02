@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp } from "./rand"
+import { clamp } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -9,7 +9,15 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { arrow, labelRow, mono, prefersStill, readout, textWidth } from "./lib"
+import { brandFor, brandmark, brandWidth, solid } from "@qdrant/diagrams/kit"
+import {
+  arrow,
+  labelRow,
+  mono,
+  prefersStill,
+  textWidth,
+} from "@qdrant/diagrams/lib"
+import { plate, readout } from "./plated"
 
 // Who runs what in Hybrid Cloud (Hybrid Cloud page, "Hybrid Cloud Puts Kubernetes Operations in Your Hands",
 // 2026-11-26), instead of the site's two-column PNG (hybrid-cloud-agentic.png). Drawn as layers, not as the
@@ -37,7 +45,13 @@ function rect(
   stroke: string | null
 ) {
   ctx.beginPath()
-  ctx.roundRect(Math.round(b.x) + 0.5, Math.round(b.y) + 0.5, Math.round(b.w), Math.round(b.h), r)
+  ctx.roundRect(
+    Math.round(b.x) + 0.5,
+    Math.round(b.y) + 0.5,
+    Math.round(b.w),
+    Math.round(b.h),
+    r
+  )
   if (fill) {
     ctx.fillStyle = fill
     ctx.fill()
@@ -66,27 +80,47 @@ function part(
   const one = textWidth(ctx, p, text) + 20 <= maxW
   const lines = one
     ? [text]
-    : [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")]
-  const width = fullWidth
-    ? maxW
-    : Math.min(maxW, Math.max(...lines.map((l) => textWidth(ctx, p, l))) + 20)
+    : [
+        words.slice(0, Math.ceil(words.length / 2)).join(" "),
+        words.slice(Math.ceil(words.length / 2)).join(" "),
+      ]
+  // A part leads with its brandmark: Kubernetes for the Kubernetes operator, Qdrant's for the parts Qdrant operates
+  // (design lead, 2026-12-01).
+  const brand = brandFor(text) ?? (qdrant ? "qdrant" : undefined)
+  const lead = brand ? brandWidth(brand, 12) + 8 : 0
+  const textW = Math.max(...lines.map((l) => textWidth(ctx, p, l)))
+  const width = fullWidth ? maxW : Math.min(maxW, textW + 20 + lead)
   const height = lines.length === 1 ? 26 : 40
   const b = { x: cx - width / 2, y: cy - height / 2, w: width, h: height }
   ctx.save()
   ctx.globalAlpha = opacity
-  rect(
-    ctx,
-    b,
-    5,
-    qdrant ? alpha(p.glow, 0.1) : alpha(p.surface, 0.95),
-    qdrant ? p.glow : p.line
-  )
+  // Qdrant's parts in amaranth, the brand's color; the customer's as plates. Both solid.
+  rect(ctx, b, 4, solid(p), null)
+  if (qdrant) rect(ctx, b, 4, alpha(p.accent, 0.12), p.accent)
+  else plate(ctx, p, b, { opacity })
   ctx.font = mono(p)
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"
   ctx.fillStyle = p.star
+  if (brand)
+    brandmark(
+      ctx,
+      p,
+      brand,
+      cx - (textW + lead) / 2 + brandWidth(brand, 12) / 2,
+      cy,
+      {
+        size: 12,
+        color: p.star,
+        opacity,
+      }
+    )
   lines.forEach((l, i) =>
-    ctx.fillText(l, Math.round(cx), Math.round(cy + 1 + (i - (lines.length - 1) / 2) * 15))
+    ctx.fillText(
+      l,
+      Math.round(cx + lead / 2),
+      Math.round(cy + 1 + (i - (lines.length - 1) / 2) * 15)
+    )
   )
   ctx.restore()
   return b
@@ -115,17 +149,41 @@ const scene: CanvasScene<State> = {
     const gapY = narrow ? 84 : 76
     const yours = { x: m, y: cloud.y + cloud.h + gapY, w: w - 2 * m, h: 0 }
     yours.h = legendY - 22 - yours.y
-    const rowsY = [0.29, 0.52, 0.73, 0.9].map((k) => Math.round(yours.y + yours.h * k))
+    const rowsY = [0.29, 0.52, 0.73, 0.9].map((k) =>
+      Math.round(yours.y + yours.h * k)
+    )
 
     // Qdrant Cloud.
     ctx.save()
     ctx.globalAlpha = show(0)
-    rect(ctx, cloud, 10, null, alpha(p.line, 0.9))
+    rect(ctx, cloud, 8, null, p.accent)
     ctx.restore()
-    label(ctx, p, "QDRANT CLOUD", w / 2, cloud.y + 16, { align: "center", color: p.star, opacity: show(0) })
+    label(ctx, p, "QDRANT CLOUD", w / 2, cloud.y + 16, {
+      align: "center",
+      color: p.star,
+      opacity: show(0),
+    })
     const partY = cloud.y + cloud.h - (narrow ? 26 : 22)
-    const controlPlane = part(ctx, p, "CONTROL PLANE", colA, partY, colW, true, show(0.2))
-    const registry = part(ctx, p, "CONTAINER REGISTRY", colB, partY, colW, true, show(0.3))
+    const controlPlane = part(
+      ctx,
+      p,
+      "CONTROL PLANE",
+      colA,
+      partY,
+      colW,
+      true,
+      show(0.2)
+    )
+    const registry = part(
+      ctx,
+      p,
+      "CONTAINER REGISTRY",
+      colB,
+      partY,
+      colW,
+      true,
+      show(0.3)
+    )
 
     // The customer's Kubernetes cluster.
     ctx.save()
@@ -135,7 +193,9 @@ const scene: CanvasScene<State> = {
     // Its name, centered between the two connections, on two lines when one would reach them.
     const name = "YOUR KUBERNETES CLUSTER"
     const nameLines =
-      textWidth(ctx, p, name) + 32 <= colB - colA ? [name] : ["YOUR KUBERNETES", "CLUSTER"]
+      textWidth(ctx, p, name) + 32 <= colB - colA
+        ? [name]
+        : ["YOUR KUBERNETES", "CLUSTER"]
     nameLines.forEach((line, i) =>
       label(ctx, p, line, w / 2, yours.y + 16 + i * 15, {
         align: "center",
@@ -143,13 +203,50 @@ const scene: CanvasScene<State> = {
         opacity: show(0.5),
       })
     )
-    const agent = part(ctx, p, "CLOUD AGENT", colA, rowsY[0]!, colW, true, show(0.7))
-    const operator = part(ctx, p, "KUBERNETES OPERATOR", colB, rowsY[0]!, colW, true, show(0.8))
-    part(ctx, p, "QDRANT CLUSTERS", w / 2, rowsY[1]!, w - 2 * m - 28, true, show(0.9), true)
+    const agent = part(
+      ctx,
+      p,
+      "CLOUD AGENT",
+      colA,
+      rowsY[0]!,
+      colW,
+      true,
+      show(0.7)
+    )
+    const operator = part(
+      ctx,
+      p,
+      "KUBERNETES OPERATOR",
+      colB,
+      rowsY[0]!,
+      colW,
+      true,
+      show(0.8)
+    )
+    part(
+      ctx,
+      p,
+      "QDRANT CLUSTERS",
+      w / 2,
+      rowsY[1]!,
+      w - 2 * m - 28,
+      true,
+      show(0.9),
+      true
+    )
     part(ctx, p, "LOAD BALANCERS", colA, rowsY[2]!, colW, false, show(1.1))
     part(ctx, p, "BLOCK STORAGE", colB, rowsY[2]!, colW, false, show(1.15))
-    part(ctx, p, "KUBERNETES ENVIRONMENT", w / 2, rowsY[3]!, w - 2 * m - 28, false, show(1.2), true)
-
+    part(
+      ctx,
+      p,
+      "KUBERNETES ENVIRONMENT",
+      w / 2,
+      rowsY[3]!,
+      w - 2 * m - 28,
+      false,
+      show(1.2),
+      true
+    )
 
     // The two connections, opened from inside: arrows point up, to where they connect.
     const links = [
@@ -193,7 +290,7 @@ const scene: CanvasScene<State> = {
     const portY = Math.round(cloud.y + cloud.h + gapY / 2 - 8)
     readout(ctx, p, [["OUTBOUND", p.label], "443"], w / 2 - portW / 2, portY, {
       opacity: show(1.5),
-      mark: p.accent,
+      mark: p.glow,
       align: "left",
     })
     labelRow(
@@ -223,11 +320,14 @@ const scene: CanvasScene<State> = {
         ctx,
         { x, y: legendY - 5, w: 10, h: 10 },
         2,
-        qdrant ? alpha(p.glow, 0.1) : alpha(p.surface, 0.95),
-        qdrant ? p.glow : p.line
+        qdrant ? alpha(p.accent, 0.12) : solid(p),
+        qdrant ? p.accent : p.line
       )
       ctx.restore()
-      label(ctx, p, text, x + 18, legendY, { color: p.label, opacity: show(1.6) })
+      label(ctx, p, text, x + 18, legendY, {
+        color: p.label,
+        opacity: show(1.6),
+      })
       x += widths[i]! + 24
     })
   },

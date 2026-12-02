@@ -117,7 +117,7 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
               )}
               {group.rows.map((row) => (
                 <tr key={row.label} className="border-b border-(--web-line) last:border-b-0">
-                  <th scope="row" className={cn(type.small, "py-4 pr-6 align-top font-normal text-foreground")}>
+                  <th scope="row" className={cn(type.small, "max-w-none py-4 pr-6 align-top font-normal text-foreground")}>
                     {row.label}
                   </th>
                   {columns.map((col, ci) => (
@@ -125,7 +125,7 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
                       key={col.label}
                       className={cn(
                         type.small,
-                        "px-4 py-4 align-top",
+                        "max-w-none px-4 py-4 align-top",
                         col.highlight && "bg-(--web-tray) text-foreground"
                       )}
                     >

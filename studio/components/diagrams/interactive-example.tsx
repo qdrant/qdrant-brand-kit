@@ -2,18 +2,14 @@
 
 import * as React from "react"
 
-import {
-  field,
-  sequence,
-  type DiagramStyle,
-} from "@qdrant/web/visuals/diagrams/kit"
-import { DiagramFigure } from "@qdrant/web/visuals/diagrams/kit/figure"
+import { field, sequence, type DiagramStyle } from "@qdrant/diagrams/kit"
+import { DiagramFigure } from "@qdrant/diagrams/figure"
 import {
   SceneCanvas,
   clear,
   type CanvasScene,
   type Palette,
-} from "@qdrant/web/visuals/scene"
+} from "@qdrant/diagrams/canvas"
 
 // The interactive figure (proposal, 2026-11-30) at work: a step-through sequence diagram, the most common interactive
 // pattern in qdrant.tech's figures. FastEmbed computes embeddings on the app's side, then the app queries Qdrant with
@@ -68,7 +64,7 @@ export function InteractiveExample({
     <div
       data-web
       data-context="marketing"
-      className="w-fit max-w-full rounded-lg border bg-card p-4 text-foreground"
+      className="w-fit max-w-full rounded-lg border bg-(--card) p-4 text-foreground"
     >
       <DiagramFigure
         label="A search with FastEmbed and Qdrant, step by step"

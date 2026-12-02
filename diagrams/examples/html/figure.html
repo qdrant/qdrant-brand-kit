@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  An interactive diagram on a plain page (2026-12-01), as a docs page or an article would place one: mountFigure gives
+  the choices, the drawing and the status line; mountScene draws a sequence from the kit and redraws on each choice.
+  FastEmbed computes the embedding on the app's side, then the app queries Qdrant with the vector (docs: FastEmbed,
+  checked 2026-11-30). Light or dark with data-theme on <html>.
+
+  Serve the repo and open it (module scripts don't run from file://).
+-->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Interactive diagram</title>
+    <link
+      rel="stylesheet"
+      href="../../../primitives/typography/fonts/fonts.css"
+    />
+    <link rel="stylesheet" href="../../dist/diagrams.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 48px;
+        background: var(--qd-color-neutral-975);
+      }
+      html[data-theme="light"] body {
+        background: var(--qd-color-neutral-0);
+      }
+      main {
+        max-width: 720px;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="host"></main>
+    <script type="module">
+      import {
+        mountFigure,
+        mountScene,
+        clear,
+        sequence,
+        defaultStyle,
+      } from "../../dist/diagrams.js"
+
+      const messages = [
+        {
+          from: 0,
+          to: 1,
+          label: "TEXT",
+          text: "The app gives FastEmbed the text; FastEmbed runs the embedding model locally.",
+        },
+        {
+          from: 1,
+          to: 0,
+          label: "VECTOR",
+          reply: true,
+          text: "FastEmbed returns the vector.",
+        },
+        {
+          from: 0,
+          to: 2,
+          label: "QUERY",
+          text: "The app sends the vector to Qdrant in a query.",
+        },
+        {
+          from: 2,
+          to: 0,
+          label: "POINTS",
+          reply: true,
+          text: "Qdrant returns the nearest points, with their scores.",
+        },
+      ]
+      const style = defaultStyle
+      let step = 1
+      let stop = () => {}
+      const fig = mountFigure(document.getElementById("host"), {
+        label: "A search with FastEmbed and Qdrant, step by step",
+        title: "Embed, then search",
+        choices: messages.map((m, i) => ({
+          value: String(i + 1),
+          label: `${i + 1} ${m.label}`,
+        })),
+        value: "1",
+        status: messages[0].text,
+        height: 260,
+        onChange: (v) => {
+          step = Number(v)
+          fig.setStatus(messages[step - 1].text)
+          draw()
+        },
+      })
+      function draw() {
+        stop()
+        stop = mountScene(fig.canvas, {
+          animate: false,
+          setup: ({ width: w, height: h }, p) => ({ w, h, p }),
+          draw: (ctx, { w, h, p }) => {
+            clear(ctx, p, w, h)
+            sequence(
+              ctx,
+              p,
+              style,
+              { x: 8, y: 8, w: w - 16, h: h - 16 },
+              ["APP", "FASTEMBED", "QDRANT"],
+              messages,
+              { step }
+            )
+          },
+        })
+      }
+      draw()
+    </script>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import type { DiagramStyle, Tone } from "../kit"
+import type { DiagramStyle, Tone } from "@qdrant/diagrams/kit"
 import { usePageDiagramStyle } from "./context"
 
 // The home page's graphics rebuilt with the diagram kit (marketing designer, 2026-12-01, exploring), one file each,

@@ -32,7 +32,7 @@ export function CardSvg({
     >
       <span
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(circle,var(--web-scene-line)_1px,transparent_1.5px)] bg-size-[14px_14px] bg-center opacity-50"
+        className="absolute inset-0 bg-[conic-gradient(at_1px_1px,transparent_75%,var(--web-scene-line)_0)] bg-size-[14px_14px] bg-center opacity-50"
       />
       <svg
         aria-hidden

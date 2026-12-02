@@ -14,7 +14,7 @@ import {
   container,
   edgeLabel,
   field,
-  glyph,
+  icon,
   graph,
   heatmap,
   kitParts,
@@ -28,7 +28,6 @@ import {
   numberCells,
   numberLine,
   packet,
-  pictogram,
   pile,
   plot,
   resultRows,
@@ -59,18 +58,17 @@ import {
   vectorBars,
   vectorText,
   type DiagramStyle,
-  type Glyph,
-} from "@qdrant/web/visuals/diagrams/kit"
-import { gauss } from "@qdrant/web/visuals/diagrams/lib"
-import { neighborGraph, rng, spread } from "@qdrant/web/visuals/diagrams/rand"
+} from "@qdrant/diagrams/kit"
+import { gauss } from "@qdrant/diagrams/lib"
+import { neighborGraph, rng, spread } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   clear,
   type CanvasScene,
   type Palette,
-} from "@qdrant/web/visuals/scene"
+} from "@qdrant/diagrams/canvas"
 
-// The kit's catalog (studio, Diagrams, Kit; 2026-11-30): every composite part (web/visuals/diagrams/kit/parts.ts) on
+// The kit's catalog (studio, Diagrams, Kit; 2026-11-30): every composite part (diagrams/kit/parts.ts) on
 // a small example, in the chosen style and family. Values are illustrative unless they say otherwise: the quantization
 // sizes are real (float32 4 bytes a dimension, int8 1 byte, binary 1 bit; docs: guides/quantization), 384 is
 // all-MiniLM-L6-v2's dimension count, and RRF's k = 2 is Qdrant's default (docs: search/hybrid-queries).
@@ -547,27 +545,25 @@ const demos: Record<PartId, Draw> = {
       status(ctx, p, s, st, st.toUpperCase(), 24, 36 + i * 28, { t })
     )
   },
-  glyph: (ctx, p, s, w) => {
-    const all: Glyph[] = [
-      "check",
-      "cross",
-      "plus",
-      "minus",
+  icon: (ctx, p, s, w) => {
+    const names = [
+      "document",
+      "image",
+      "person",
+      "agent",
+      "model",
+      "server",
+      "database",
+      "search",
+      "filter",
       "alert",
-      "play",
-      "lock",
-      "clock",
-    ]
-    all.forEach((g, i) =>
-      glyph(
-        ctx,
-        p,
-        g,
-        30 + (i % 4) * ((w - 60) / 3),
-        60 + Math.floor(i / 4) * 60,
-        { size: 14, color: p.star }
-      )
-    )
+    ] as const
+    names.forEach((n, i) => {
+      const x = 40 + (i % 5) * ((w - 80) / 4)
+      const y = 60 + Math.floor(i / 5) * 76
+      icon(ctx, p, n, x, y, { size: 24, color: p.star })
+      text(ctx, p, s, n.toUpperCase(), x, y + 26, { size: 10, align: "center" })
+    })
   },
   sequence: (ctx, p, s, w, h, t) => {
     const step = 1 + (Math.floor(t / 1.2) % 4)
@@ -787,16 +783,6 @@ const demos: Record<PartId, Draw> = {
       "MARGIN"
     )
   },
-  pictogram: (ctx, p, s, w) => {
-    ;(
-      ["document", "person", "database", "hourglass", "image", "model"] as const
-    ).forEach((k, i) => {
-      const x = 40 + (i % 3) * ((w - 80) / 2)
-      const y = 60 + Math.floor(i / 3) * 76
-      pictogram(ctx, p, k, x, y, { size: 26, color: p.star })
-      text(ctx, p, s, k.toUpperCase(), x, y + 26, { size: 10, align: "center" })
-    })
-  },
   series: (ctx, p, s, w) => {
     for (let i = 0; i < 6; i++) {
       ctx.fillStyle = series(p, i)
@@ -815,6 +801,20 @@ const demos: Record<PartId, Draw> = {
     const pts = connector(ctx, p, s, a, b, { head: true })
     for (let i = 0; i < 3; i++)
       packet(ctx, p, s, pts, (t * 0.35 + i / 3) % 1, { i })
+  },
+  brandmark: (ctx, p, s, w) => {
+    chip(ctx, p, s, ["KUBERNETES OPERATOR"], 20, 40)
+    chip(ctx, p, s, ["QDRANT CLOUD"], 20, 80)
+    chip(ctx, p, s, ["PYTHON", ["SDK", p.label]], 20, 120)
+    chip(ctx, p, s, ["LANGCHAIN"], 20, 160)
+    container(ctx, p, s, { x: w - 160, y: 30, w: 140, h: 60 }, { title: "AWS" })
+    container(
+      ctx,
+      p,
+      s,
+      { x: w - 160, y: 110, w: 140, h: 60 },
+      { title: "DOCKER" }
+    )
   },
 }
 
@@ -859,7 +859,7 @@ export function PartsCatalog({
           <div
             data-web
             data-context="marketing"
-            className="w-fit overflow-hidden rounded-lg border bg-card text-foreground"
+            className="w-fit overflow-hidden rounded-lg border bg-(--card) text-foreground"
           >
             <div data-diagram-tone={tone ?? style.tone}>
               <PartCanvas style={style} id={part.id} />

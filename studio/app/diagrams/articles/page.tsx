@@ -1,4 +1,4 @@
-import { tones, type Tone } from "@qdrant/web/visuals/diagrams/kit"
+import { tones, type Tone } from "@qdrant/diagrams/kit"
 
 import { ArticlesView } from "@/components/diagrams/articles-view"
 

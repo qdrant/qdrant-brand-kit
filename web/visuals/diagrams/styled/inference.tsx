@@ -18,10 +18,10 @@ import {
   vectorBars,
   SIZE,
   type DiagramStyle,
-} from "../kit"
+} from "@qdrant/diagrams/kit"
 import { CYCLE, MODELS, QUERY, TOP, make, type Run } from "../inference"
-import type { Box, Pt } from "../lib"
-import { clamp, ease } from "../rand"
+import type { Box, Pt } from "@qdrant/diagrams/lib"
+import { clamp, ease } from "@qdrant/diagrams/rand"
 import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 

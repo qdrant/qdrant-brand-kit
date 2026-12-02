@@ -3,10 +3,10 @@
 import * as React from "react"
 
 import type { Palette } from "../../scene"
-import { chip, connector, point, query, ring, text, SIZE, type DiagramStyle } from "../kit"
-import { dist3, gauss, ids, nearest, project, turn, type V3 } from "../lib"
+import { chip, connector, point, query, ring, text, SIZE, type DiagramStyle } from "@qdrant/diagrams/kit"
+import { dist3, gauss, ids, nearest, project, turn, type V3 } from "@qdrant/diagrams/lib"
 import { CLUSTERS, CYCLE, FLOOR, HALF, K, PER, QUERIES, type Search } from "../projector"
-import { clamp, rng } from "../rand"
+import { clamp, rng } from "@qdrant/diagrams/rand"
 import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 

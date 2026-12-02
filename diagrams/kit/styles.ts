@@ -5,8 +5,8 @@
 // means, the sizes in tokens.ts) or the color roles: the family (indigo or a supporting color, through
 // data-diagram-tone), neutrals for the quiet parts and amaranth for the one key mark.
 //
-// Nothing here is decided. The studio shows every style on the same specimens (Web, Docs, Diagrams, Styles); a kept
-// style becomes the kit's default, with its rule in web/guidelines.ts.
+// Plated is the default for now (design lead, 2026-12-01; `defaultStyle`); the others are options to compare in the studio
+// (Diagrams, Styles).
 
 export type Tone =
   "indigo" | "teal" | "blue" | "cyan" | "purple" | "green" | "orange" | "pink"
@@ -73,7 +73,10 @@ export type DiagramStyle = {
   tone: Tone
   field: Field
   material: Material
+  // Corner radius of containers, nodes and cards, in px.
   radius: number
+  // Corner radius of zones and regions, when the style sets its own (10 otherwise).
+  zoneRadius?: number
   port: PortStyle
   point: PointShape
   query: "crosshair" | "reticle"
@@ -255,12 +258,14 @@ export const diagramStyles: DiagramStyle[] = [
     name: "Plated",
     theme: "Modern",
     description:
-      "Machined plates on a dot grid: containers lit from above with a bright top edge and a soft shadow, dot ports, filled chips, curves with dots running along.",
+      "Machined plates on a grid of 1px squares: containers lit from above with a soft shadow, dot ports, filled chips, curves with dots running along.",
     from: "Railway, Laravel Cloud and Supabase's canvases (Mobbin), the design system's Plated variation",
     tone: "indigo",
     field: "dots",
     material: "plate",
-    radius: 8,
+    radius: 4,
+    // Zones and regions one step rounder than the plates they hold (design lead, 2026-12-01: plates from 8px to 4px).
+    zoneRadius: 8,
     port: "dot",
     point: "dot",
     query: "crosshair",
@@ -378,5 +383,9 @@ export const diagramStyles: DiagramStyle[] = [
   },
 ]
 
+// The default style: Plated, for every diagram that doesn't pick one (design lead, 2026-12-01). The others stay to
+// compare.
+export const defaultStyle = diagramStyles.find((s) => s.id === "plated")!
+
 export const getDiagramStyle = (id: string) =>
-  diagramStyles.find((s) => s.id === id) ?? diagramStyles[0]!
+  diagramStyles.find((s) => s.id === id) ?? defaultStyle
