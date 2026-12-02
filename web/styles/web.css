@@ -63,11 +63,15 @@
    - Material: plates, a card whose fill is a touch lighter at the top, with a 1px inner highlight; trays, a framed
      holder around media (code, a screenshot); cells, hairline grids for rows of facts. */
 [data-web] {
-  /* The reading measure (design lead, 2026-12-01): running text is never wider than this, so a line holds about 65 to
-     75 characters, the range typography holds best for reading (WCAG 1.4.8 asks for 80 at most). ch is the width of
-     the font's zero, so it scales with each paragraph's own size (lib/type.tsx). Mona Sans's letters are narrower than
-     its zero: 52ch holds about 66 characters of marketing copy and under 80 of dense prose (65ch held 80 to 84). */
+  /* The reading measure (design lead, 2026-12-01; in characters, 2026-12-02): a line of running text holds about 65
+     to 75 characters, the range that reads best (WCAG 1.4.8 asks for 80 at most). The limits are in ch, the width of
+     the font's zero, so they count characters at each text's own size and never pixels (lib/type.tsx). Mona Sans's
+     letters are narrower than its zero, about 0.73ch each: 52ch holds 66 to 72 characters (65ch held 80 to 84). */
   --web-measure: 52ch;
+  /* Centered blocks grow wider for balance (2026-12-01): their text up to about 77 characters, still under 80, and
+     their title up to about 45, counted at the title's own size. */
+  --web-measure-centered: 56ch;
+  --web-measure-title: 34ch;
 }
 [data-web],
 [data-web] [data-theme] {

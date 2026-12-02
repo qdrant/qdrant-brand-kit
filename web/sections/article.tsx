@@ -223,7 +223,9 @@ export function Article({
       className={className}
       innerClassName="flex flex-col gap-10 lg:gap-14"
     >
-      <header className="flex max-w-3xl flex-col gap-6">
+      {/* The post's title is a page's H1, so it takes the whole container; text-balance keeps its lines even
+          (design lead, 2026-12-02). The prose under it keeps the reading measure. */}
+      <header className="flex flex-col gap-6">
         <h1 className={cn(heading.page, "text-balance")}>
           {title}
         </h1>
@@ -249,7 +251,12 @@ export function Article({
         )
       )}
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
-        <article className="flex max-w-3xl min-w-0 flex-col gap-10">
+        {/* A post's prose fills its column, like its code and figures, instead of stopping at the reading measure
+            (design lead, 2026-12-02): the column is the post's measure. */}
+        <article
+          className="flex max-w-3xl min-w-0 flex-col gap-10"
+          style={{ "--web-measure": "none" } as React.CSSProperties}
+        >
           <Prose blocks={blocks} />
           {share && share.length > 0 && <Share links={share} className="web-rule pt-6" />}
         </article>
