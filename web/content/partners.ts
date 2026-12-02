@@ -1,0 +1,185 @@
+// qdrant.tech's /partners/ (read 2026-12-02), word for word: the hero (the site's page has no H1; its title is the
+// H1 here), the partner directory with each partner's full line, and the partner form (the site's HubSpot form, its
+// fields read from the form). Partners are their names until their makers' SVG logos are in the repo; the hero's
+// logo collage isn't used.
+
+import { countries, type FormSpec } from "./conversion"
+import type { PartnerGroup } from "./company"
+import type { Link } from "./site"
+
+export const partnersHero = {
+  title: "Global Partner Ecosystem",
+  description:
+    "Benefit from our collaborations with major cloud service providers, leading AI transformation experts, and local resell partners.",
+  primary: { label: "Find a partner", href: "#partner-directory" } as Link,
+  secondary: { label: "Become a partner", href: "#become-a-partner" } as Link,
+}
+
+export const partnersDirectory = {
+  title: "Partner Directory",
+  description:
+    "Our global network of cloud service providers, implementation partners, and local resellers.",
+  groups: [
+    {
+      title: "Cloud Service Providers",
+      text: "Run Qdrant on the cloud platform your team already uses.",
+      partners: [
+        {
+          name: "AWS",
+          text: "Run Qdrant Cloud on Amazon Web Services, and choose to subscribe through AWS Marketplace.",
+          link: {
+            label: "Get started for free",
+            href: "https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg?sr=0-1&ref_=beagle&applicationId=AWS-Marketplace-Console",
+          },
+        },
+        {
+          name: "Google Cloud",
+          text: "Run Qdrant Cloud on Google Cloud, and choose to subscribe through Google Cloud Marketplace.",
+          link: {
+            label: "Get started for free",
+            href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant?project=qdrant-public",
+          },
+        },
+        {
+          name: "Microsoft Azure",
+          text: "Run Qdrant Cloud on Microsoft Azure, and choose to subscribe through Azure Marketplace.",
+          link: {
+            label: "Get started for free",
+            href: "https://azuremarketplace.microsoft.com/en-en/marketplace/apps/qdrantsolutionsgmbh1698769709989.qdrant-db",
+          },
+        },
+      ],
+    },
+    {
+      title: "Implementation Partners",
+      text: "Experts who design, build, and ship vector search and AI applications with Qdrant.",
+      partners: [
+        {
+          name: "Airnauts",
+          text: "Airnauts is a digital product agency with offices in Warsaw, New York, and Paris that combines strategy, design, and technology. Its AI practice builds agents, copilots, and retrieval-augmented generation solutions on clients' own data.",
+        },
+        {
+          name: "Antz AI",
+          text: "Antz AI is an agentic AI consulting and automation company based in Hyderabad, India. It builds enterprise systems for document intelligence and enterprise search that automate compliance, decisioning, and other knowledge-heavy work.",
+        },
+        {
+          name: "Bloomteq",
+          text: "Bloomteq is an enterprise software and product development company based in Sarajevo, Bosnia and Herzegovina. It helps organizations modernize their systems and build products with integrated AI, search, and data capabilities.",
+        },
+        {
+          name: "dida",
+          text: "dida is a Berlin-based AI company that develops tailor-made AI software for process automation. Its team has deep experience in training machine learning models, semantic search, and turning large document collections into searchable knowledge.",
+        },
+        {
+          name: "LAB3",
+          text: "LAB3 is an AI and cloud consulting company headquartered in Seongnam, South Korea, serving public sector and enterprise customers. Its team designs RAG architectures, covering data ingestion, embedding, vector search, and Kubernetes-based deployment on private cloud and on-premises infrastructure.",
+        },
+        {
+          name: "Pento",
+          text: "Pento is an AI and machine learning consulting company serving clients across the Americas. Its engineers build production-ready LLM applications, AI agents, and search and recommendation systems, along with the infrastructure to run them.",
+        },
+      ],
+    },
+    {
+      title: "Resell Partners",
+      text: "Local partners who sell, license, and support Qdrant in your region.",
+      partners: [
+        {
+          name: "Aman Group",
+          text: "Aman Group is an international IT group with offices in Israel, Europe, the United States, and Australia. Through its subsidiaries, it delivers data and analytics, cloud, cybersecurity, and AI-driven digital transformation solutions to enterprises.",
+        },
+        {
+          name: "boxxe",
+          text: "boxxe is a UK tech solutions provider based in York, England, serving public and corporate sector organizations. It supplies software licensing, hardware, and managed IT services, with expertise in cloud, hybrid infrastructure, and cybersecurity.",
+        },
+        {
+          name: "Genesis Data Culture",
+          text: "Genesis Data Culture is an AI and data analytics company based in São José dos Campos, Brazil. It delivers machine learning, data engineering, and custom AI solutions for public and private sector organizations.",
+        },
+        {
+          name: "Hewlett Packard Enterprise",
+          text: "Hewlett Packard Enterprise (HPE) is a global technology company that helps organizations use AI, cloud, and networking to turn data into results. It supports enterprises across industries in building and running AI workloads in the cloud and on premises.",
+        },
+        {
+          name: "Tata Communications",
+          text: "Tata Communications, part of the Tata Group, is a global digital ecosystem enabler serving enterprises in more than 190 countries and territories. It supports digital transformation with connectivity, cloud, cybersecurity, collaboration, and IoT services.",
+        },
+        {
+          name: "Tegara Corporation",
+          text: "Tegara Corporation is a research and development platform company based in Hamamatsu, Japan, that has supported developers since 1991. It sources specialized software and hardware from around the world for research and engineering teams in Japan.",
+        },
+        {
+          name: "tkxel",
+          text: "tkxel is a technology partner with offices in the United States, Saudi Arabia, Portugal, and Pakistan. It helps businesses modernize systems, integrate AI, and build custom software, with services spanning AI and data, cloud, and engineering.",
+        },
+      ],
+    },
+  ] as PartnerGroup[],
+}
+
+export const partnersApply = {
+  title: "Become a Partner",
+  description:
+    "Tell us about your company and the type of partnership you have in mind. We'll review your application and get back to you.",
+  form: {
+    fields: [
+      {
+        name: "firstname",
+        label: "First Name",
+        type: "text",
+        required: true,
+      },
+      {
+        name: "lastname",
+        label: "Last Name",
+        type: "text",
+        required: true,
+      },
+      {
+        name: "email",
+        label: "Work Email",
+        type: "email",
+        required: true,
+      },
+      {
+        name: "company",
+        label: "Company Name",
+        type: "text",
+        required: true,
+      },
+      {
+        name: "jobtitle",
+        label: "Job Title",
+        type: "text",
+      },
+      {
+        name: "country",
+        label: "Country/Region",
+        type: "select",
+        required: true,
+        options: countries,
+      },
+      {
+        name: "what_type_of_partnership",
+        label: "What type of partnership are you looking for?",
+        type: "radio",
+        required: true,
+        options: [
+          "Cloud service provider",
+          "Implementation partner",
+          "Resell partner",
+          "Other",
+        ],
+      },
+      {
+        name: "message",
+        label:
+          "Tell us about your company and how you would like to partner with Qdrant",
+        type: "textarea",
+        required: true,
+      },
+    ],
+    submit: "Submit",
+    note: "Qdrant needs the contact information you provide to us to contact you about our products and services. You may unsubscribe from these communications at any time. For information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, please review our Privacy Policy.",
+  } as FormSpec,
+}
