@@ -216,10 +216,10 @@ export const guideSections: GuideSection[] = [
     id: "illustration",
     title: "Illustration, icons and data viz",
     summary:
-      "Where indigo and the supporting colors live. Illustration, icons and data viz can use any of them, never amaranth (design lead, 2026-11-30): icons sit on a tinted tile, diagrams keep one amaranth mark, charts take one order everywhere, and code has syntax colors.",
+      "Where indigo and the supporting colors live. Illustration, icons and data viz can use any of them (design lead, 2026-11-30), and amaranth only for Qdrant itself and a diagram's one key mark (design lead, 2026-12-01): icons sit on a tinted tile, charts take one order everywhere, and code has syntax colors.",
     rules: [
       {
-        lead: "Any secondary or supporting color, never amaranth.",
+        lead: "Any secondary or supporting color; amaranth only for Qdrant and the key mark.",
         text: "Illustration, icons and data viz can use indigo or any supporting color: teal, blue, cyan, purple, green, orange and pink, with neutrals. No color belongs to a product (design lead, 2026-11-30).",
         kind: "must",
       },
@@ -228,8 +228,8 @@ export const guideSections: GuideSection[] = [
         text: "A tile tinted with a family, the icon in its solid: 400 on dark, 600 on light. Indigo by default; one family for a set, or cycle them for features of equal weight (design lead, 2026-11-21).",
       },
       {
-        lead: "Diagrams keep one amaranth mark.",
-        text: "Depth in indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only on the one thing that matters: the top result, the anomaly. The website's diagrams are indigo today.",
+        lead: "Diagrams: amaranth for Qdrant and the one key mark.",
+        text: "Depth in indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only for Qdrant itself and the one thing that matters: the top result, the anomaly. Every label sits on a solid background (design lead, 2026-12-01).",
       },
       {
         lead: "One chart order for creatives and product.",
@@ -237,8 +237,8 @@ export const guideSections: GuideSection[] = [
         kind: "must",
       },
       {
-        lead: "In a comparison, Qdrant is indigo.",
-        text: "A benchmark puts Qdrant's series in indigo and the others in neutrals, so the eye goes to it.",
+        lead: "In a comparison, Qdrant is amaranth.",
+        text: "A benchmark puts Qdrant's series in amaranth, the brand's color, and the others in neutrals, so the eye goes to it (design lead, 2026-12-01; it was indigo).",
       },
       {
         lead: "Code is colored by role.",

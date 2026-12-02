@@ -1,6 +1,6 @@
 # Start here (for agents)
 
-This repo is the Qdrant brand system: the rules and materials for **creatives** (social posts, ads, banners, event graphics), and the **design system** for web UI (shadcn), with the web sections and the product screens built from it and a studio to review them. This page is a map: it tells you what to read and the rules you must never break. The values live in the linked files. **For any part, asset or rule you use, read its README in full.**
+This repo is the Qdrant brand system: the rules and materials for **creatives** (social posts, ads, banners, event graphics), the **design system** for web UI (shadcn), with the web sections and the product screens built from it, the **diagram system** for every medium, and a studio to review them. This page is a map: it tells you what to read and the rules you must never break. The values live in the linked files. **For any part, asset or rule you use, read its README in full.**
 
 ## Making a creative
 
@@ -18,6 +18,10 @@ This repo is the Qdrant brand system: the rules and materials for **creatives** 
 3. **Build** in HTML/CSS with the repo's CSS and classes. Never redraw the logo, a part or a pattern.
 4. **Review it** with [`review/`](review/): `render.py`, `check.py`, `sheet.py`. Fix every fail, then look at each render yourself (the checker lists what it can't judge).
 5. **Show** the contact sheet and the images, nothing else. Don't say what you'd ask or change: the person decides, and asks for changes if they want any (visual designer, 2026-11-20).
+
+## Making a diagram
+
+A diagram anywhere (the website, a deck, a social post, a docs figure, the product) is drawn with the brand's diagram system, [`diagrams/`](diagrams/) (design lead, 2026-12-01). Read [`diagrams/README.md`](diagrams/README.md) and [`diagrams/AGENTS.md`](diagrams/AGENTS.md) in full: true to the current Qdrant docs, drawn only with its kit, its colors by role (amaranth for Qdrant itself and the one key mark), every label on a solid background, icons from Lucide only, a tool it names led by that tool's brandmark (Qdrant's in amaranth, allowed inside a diagram in creatives too, never in place of the logo; design lead, 2026-12-01), checked on the studio's Diagrams page in dark and light. Decks and social posts load its two plain files, `diagrams/dist/diagrams.js` and `diagrams.css` (example: `diagrams/examples/html/post.html`). It's a proposal until the design lead decides its parts. In a creative, a diagram is the main visual's supporting graphic only when the person asks for one.
 
 ## Building web UI
 

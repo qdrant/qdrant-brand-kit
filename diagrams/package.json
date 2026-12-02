@@ -1,0 +1,37 @@
+{
+  "name": "@qdrant/diagrams",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@qdrant/design-system": "workspace:*",
+    "lucide": "1.72.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "simple-icons": "16.39.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "0.25.12",
+    "typescript": "^5"
+  },
+  "exports": {
+    "./canvas": "./canvas.tsx",
+    "./kit": "./kit/index.ts",
+    "./kit/*": "./kit/*.ts",
+    "./lib": "./lib.ts",
+    "./rand": "./rand.ts",
+    "./figure": "./figure.tsx",
+    "./examples/*": "./examples/*.tsx",
+    "./diagrams.css": "./diagrams.css",
+    "./runtime": "./runtime.ts",
+    "./figure-dom": "./figure-dom.ts",
+    "./dist/*": "./dist/*",
+    "./brandmark": "./brandmark.tsx"
+  }
+}

@@ -1,8 +1,8 @@
 "use client"
 
 import { SceneCanvas, alpha, rgb, type CanvasScene, type Palette, type Pointer } from "./scene"
-import { rng } from "./diagrams/rand"
-import { TAU, crosshair, isDark, prefersStill } from "./diagrams/lib"
+import { rng } from "@qdrant/diagrams/rand"
+import { TAU, crosshair, isDark, prefersStill } from "@qdrant/diagrams/lib"
 
 // The vector planet (home page hero, design lead, 2026-11-30): the hero lab's Vector galaxy (EX-01) rebuilt on the
 // website's own canvas runner (visuals/scene.tsx) instead of three.js, so it adds nothing to the page's weight.
@@ -261,7 +261,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   ctx.arc(cx, cy, R * 1.2, 0, TAU)
   ctx.fill()
   // The planet's body hides the stars behind it.
-  ctx.fillStyle = s.dark ? "rgb(0 0 0 / 0.55)" : alpha(p.haze, 0.9)
+  ctx.fillStyle = s.dark ? alpha(p.surface, 0.6) : alpha(p.haze, 0.9)
   ctx.beginPath()
   ctx.arc(cx, cy, R * 1.01, 0, TAU)
   ctx.fill()

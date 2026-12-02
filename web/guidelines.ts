@@ -16,13 +16,19 @@ export type Guideline = {
   source?: string
 }
 
-export type GuidelineGroup = { id: string; title: string; intro: string; rules: Guideline[] }
+export type GuidelineGroup = {
+  id: string
+  title: string
+  intro: string
+  rules: Guideline[]
+}
 
 export const guidelines: GuidelineGroup[] = [
   {
     id: "foundations",
     title: "Foundations",
-    intro: "The website is built from the design system and its primitives, on its own surfaces, in dark and light.",
+    intro:
+      "The website is built from the design system and its primitives, on its own surfaces, in dark and light.",
     rules: [
       {
         title: "Build from the design system",
@@ -117,7 +123,8 @@ export const guidelines: GuidelineGroup[] = [
   {
     id: "color",
     title: "Color",
-    intro: "Amaranth is the accent, indigo the second color, and every colored text or mark follows the color guidelines.",
+    intro:
+      "Amaranth is the accent, indigo the second color, and every colored text or mark follows the color guidelines.",
     rules: [
       {
         title: "Follow the color guidelines' contrast steps",
@@ -150,7 +157,8 @@ export const guidelines: GuidelineGroup[] = [
         source: "studio/lib/color-guidelines.ts",
       },
       {
-        title: "Text on color: small on a tint, labels on a solid, and amaranth apart from red",
+        title:
+          "Text on color: small on a tint, labels on a solid, and amaranth apart from red",
         text: "Titles and body text sit on neutrals. A kicker, chip or tag may sit on its family's soft tint (950 on dark, 100 on light) in that family's text color, and a button label on a 600 solid; never a title or paragraph on a solid amaranth or indigo fill. Errors on a page or form show in red text and icons through the status roles, never next to the amaranth button, so neither reads as the other. The full pairing matrix is on the studio's Color page, Guidelines.",
         decided: "Design lead, 2026-11-30",
         source: "studio/lib/color-guidelines.ts",
@@ -168,9 +176,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/code.tsx, web/styles/web.css",
       },
       {
-        title: "Charts: Qdrant in indigo, never amaranth",
-        text: "A chart takes indigo and the supporting colors, never amaranth: charts aren't the brand's voice. In a comparison, like a benchmark, Qdrant's series is indigo and the others neutral, so the eye goes to it. Every chart has labels or a legend, never color alone.",
-        decided: "Design lead, 2026-11-30",
+        title:
+          "Charts: Qdrant in amaranth, the rest in indigo and the supporting colors",
+        text: "A chart takes indigo and the supporting colors. Amaranth is only for Qdrant itself: in a comparison, like a benchmark, Qdrant's series is amaranth, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo). Every chart has labels or a legend, never color alone.",
+        decided: "Design lead, 2026-11-30 and 2026-12-01",
         source: "primitives/colors/README.md (Using color)",
       },
       {
@@ -279,7 +288,8 @@ export const guidelines: GuidelineGroup[] = [
   {
     id: "lines",
     title: "Lines and material",
-    intro: "A shared, subtle structure every section draws on, instead of new borders or fills.",
+    intro:
+      "A shared, subtle structure every section draws on, instead of new borders or fills.",
     rules: [
       {
         title: "Rails, seams and nodes",
@@ -394,7 +404,8 @@ export const guidelines: GuidelineGroup[] = [
   {
     id: "patterns",
     title: "Patterns and effects",
-    intro: "Patterns bring the space, data and vector themes, chosen by hand, one at a time.",
+    intro:
+      "Patterns bring the space, data and vector themes, chosen by hand, one at a time.",
     rules: [
       {
         title: "Patterns are added by hand, with intent",
@@ -416,7 +427,8 @@ export const guidelines: GuidelineGroup[] = [
         title: "The light kit first, three.js only when it can't",
         text: "Every animation, pattern and illustration runs on the website's own kit, visuals/scene.tsx (canvas and WebGL2, nothing added to the page's weight), whenever it can give the same effect. three.js is for what the kit can't do (real 3D: heroes, illustrations, diagrams in depth), and runs on the shared stage, which loads three.js only where a scene is shown and releases it off screen. The dev team builds qdrant.tech in another repo and ships three.js there too. The home page's vector planet and the Space pattern are the reference: the hero lab's three.js Vector galaxy, rebuilt on the kit.",
         decided: "Design lead, 2026-11-30",
-        source: "web/visuals/scene.tsx, web/visuals/vector-planet.tsx, web/patterns/explorations/three/stage.tsx",
+        source:
+          "web/visuals/scene.tsx, web/visuals/vector-planet.tsx, web/patterns/explorations/three/stage.tsx",
       },
       {
         title: "Patterns and illustrations may hold text",
@@ -425,9 +437,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Illustrations and shaders use the palette's other ramps",
-        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors: indigo or any supporting color (teal, blue, cyan, purple, green, orange, pink), with neutrals. Never amaranth, except a diagram's one key mark. No color belongs to a product, so a product's page uses any of them (the Products menu's tiles keep their own). They stay in the palette, through the website's variables.",
-        decided: "Design lead, 2026-11-30",
-        source: "primitives/colors/",
+        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors: indigo or any supporting color (teal, blue, cyan, purple, green, orange, pink), with neutrals. Amaranth only where it means something: whatever stands for Qdrant itself (the product, the database: an actor, a node, a bar), and a diagram's one key mark (design lead, 2026-12-01). No color belongs to a product, so a product's page uses any of them (the Products menu's tiles keep their own). They stay in the palette, through the website's variables.",
+        decided: "Design lead, 2026-11-30 and 2026-12-01",
+        source: "primitives/colors/, diagrams/diagrams.css",
       },
     ],
   },
@@ -465,9 +477,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Graphics are diagrams, true to the docs",
-        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips on the surface color with a hairline, connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame.",
-        decided: "Design lead, 2026-11-26 and 2026-11-30",
-        source: "web/visuals/diagrams, web/visuals/home.tsx",
+        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips and every label on a solid background, never see-through, so no line or point shows through their text (design lead, 2026-12-01), icons from Lucide only, drawn by the diagram kit (design lead, 2026-12-01), a label naming a tool that works with Qdrant (Kubernetes, a cloud, a language, a framework) led by that tool's small brandmark in the label's color and Qdrant's own parts by the Qdrant brandmark in amaranth, never a competitor's mark (design lead, 2026-12-01), Qdrant itself in amaranth, the query and every status in the family or a neutral (never amaranth), all in the diagram system's default style, Plated: plates lit from above on a grid of 1px squares every 16px, never round dots, 4px corners, filled chips (design lead, 2026-12-01), connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame, and new ones are drawn with the brand's diagram system (diagrams/).",
+        decided: "Design lead, 2026-11-26, 2026-11-30 and 2026-12-01",
+        source: "diagrams/, web/visuals/diagrams, web/visuals/home.tsx",
       },
       {
         title: "Customer logos come in three versions",

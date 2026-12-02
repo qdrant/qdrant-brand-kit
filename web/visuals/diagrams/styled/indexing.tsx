@@ -21,9 +21,9 @@ import {
   text,
   type CellState,
   type DiagramStyle,
-} from "../kit"
-import type { Point } from "../rand"
-import { clamp, ease } from "../rand"
+} from "@qdrant/diagrams/kit"
+import type { Point } from "@qdrant/diagrams/rand"
+import { clamp, ease } from "@qdrant/diagrams/rand"
 import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 
