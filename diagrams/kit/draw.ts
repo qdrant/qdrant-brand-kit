@@ -1143,6 +1143,7 @@ export function field(
     case "none":
       break
     case "dots":
+      // 1px squares every 16px, never round dots (design lead, 2026-12-01).
       ctx.fillStyle = alpha(p.line, dark ? 0.55 : 0.7)
       for (let x = 8; x < w; x += 16)
         for (let y = 8; y < h; y += 16) ctx.fillRect(x, y, 1, 1)
