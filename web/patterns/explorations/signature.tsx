@@ -737,42 +737,60 @@ function drawField(ctx: CanvasRenderingContext2D, f: Field, e: Env, ox = 0, oy =
   red.fill(ctx, p.accent, strength)
 }
 
-const ledField = cosmos({
+// The LED field, with the pointer's light or without it (calm, 2026-11-30: EX-01's planet on the LED field, where only
+// the planet answers the cursor).
+const ledFieldOf = (
+  calm: boolean,
+  def: Pick<Parameters<typeof cosmos>[0], "id" | "name" | "description" | "notes">
+) =>
+  cosmos({
+    ...def,
+    kind: "background",
+    seed: 301,
+    spec: {
+      init: (w, h) => ({ f: field(w, h, 301) }),
+      frame(ctx, s, e) {
+        const { w, h, p } = e
+        if (s.f.cols !== Math.ceil(w / PITCH) + 1 || s.f.rows !== Math.ceil(h / PITCH) + 1) s.f = field(w, h, 301)
+        const f = s.f
+        const fade = Math.exp(-e.dt * 1.6)
+        for (let i = 0; i < f.lit.length; i += 1) f.lit[i] = (f.lit[i] ?? 0) * fade
+        for (const q of f.stars) {
+          q.x -= e.dt * q.v
+          if (q.x < 0) q.x += f.cols
+          const i = Math.floor(q.y) * f.cols + Math.floor(q.x)
+          if (q.b > (f.lit[i] ?? 0)) {
+            f.lit[i] = q.b
+            f.hue[i] = 0
+          }
+        }
+        if (!calm) touch(f, e)
+        const grid = offGrid(ctx, PITCH, 1.1, p.line)
+        if (grid) {
+          ctx.globalAlpha = 0.5
+          ctx.fillStyle = grid
+          ctx.fillRect(0, 0, w, h)
+          ctx.globalAlpha = 1
+        }
+        drawField(ctx, f, e)
+      },
+    },
+  })
+
+const ledField = ledFieldOf(false, {
   id: "sig-led-field",
   name: "LED field",
-  kind: "background",
   description:
     "The section as an LED panel, Qbot's visor material: its dots barely there, white stars drifting across, and amaranth light where the pointer touches it, fading like phosphor.",
   notes: [LED, MOVE],
-  seed: 301,
-  spec: {
-    init: (w, h) => ({ f: field(w, h, 301) }),
-    frame(ctx, s, e) {
-      const { w, h, p } = e
-      if (s.f.cols !== Math.ceil(w / PITCH) + 1 || s.f.rows !== Math.ceil(h / PITCH) + 1) s.f = field(w, h, 301)
-      const f = s.f
-      const fade = Math.exp(-e.dt * 1.6)
-      for (let i = 0; i < f.lit.length; i += 1) f.lit[i] = (f.lit[i] ?? 0) * fade
-      for (const q of f.stars) {
-        q.x -= e.dt * q.v
-        if (q.x < 0) q.x += f.cols
-        const i = Math.floor(q.y) * f.cols + Math.floor(q.x)
-        if (q.b > (f.lit[i] ?? 0)) {
-          f.lit[i] = q.b
-          f.hue[i] = 0
-        }
-      }
-      touch(f, e)
-      const grid = offGrid(ctx, PITCH, 1.1, p.line)
-      if (grid) {
-        ctx.globalAlpha = 0.5
-        ctx.fillStyle = grid
-        ctx.fillRect(0, 0, w, h)
-        ctx.globalAlpha = 1
-      }
-      drawField(ctx, f, e)
-    },
-  },
+})
+
+// Not in the Library on its own: it's the background of Hero space: Vector galaxy on LED field (hero-space.tsx).
+export const ledFieldCalm = ledFieldOf(true, {
+  id: "sig-led-field-calm",
+  name: "LED field, calm",
+  description: "The LED field without the pointer's light: its dots barely there and white stars drifting across.",
+  notes: [LED],
 })
 
 // ---- The LED monolith -------------------------------------------------------------------------------------------------
@@ -935,21 +953,33 @@ const ledMonolith = cosmos({
 })
 
 // ---- The LED card ------------------------------------------------------------------------------------------------------
-// The panel in a card: its dots across the card's top, a few stars drifting, and the pointer lighting it in amaranth.
+// The panel in a card: its dots across the card's top, dissolving toward the card's copy, and a few white stars
+// drifting through it. No pointer light (marketing designer, 2026-12-01: the red hover is gone); it moves on its own.
+
+// Where the dots dissolve, as shares of the card's height: an eased fade inside the surfaces' own mask (full to 30%,
+// gone by 62%, cosmos.tsx), so the panel ends softly instead of along a line.
+const LED_CARD_FADE: [number, number][] = [
+  [0, 1],
+  [0.2, 1],
+  [0.34, 0.86],
+  [0.46, 0.52],
+  [0.56, 0.2],
+  [0.64, 0],
+]
 
 const ledCard = cosmos({
   id: "sig-led-card",
   name: "LED card",
   kind: "surface",
   description:
-    "An LED panel across the card's top, Qbot's visor material: a few white stars drifting, and amaranth light where the pointer touches it, fading like phosphor.",
+    "An LED panel across the card's top, Qbot's visor material: its dots dissolving softly toward the card's copy, and a few white stars drifting through it. It doesn't react to the pointer.",
   notes: [LED],
   seed: 311,
   spec: {
-    init: (w, h) => ({ f: field(w, h, 311, 90) }),
+    init: (w, h) => ({ f: ledCardField(w, h) }),
     frame(ctx, s, e) {
       const { w, h, p } = e
-      if (s.f.cols !== Math.ceil(w / PITCH) + 1 || s.f.rows !== Math.ceil(h / PITCH) + 1) s.f = field(w, h, 311, 90)
+      if (s.f.cols !== Math.ceil(w / PITCH) + 1 || s.f.rows !== Math.ceil(h / PITCH) + 1) s.f = ledCardField(w, h)
       const f = s.f
       const fade = Math.exp(-e.dt * 1.4)
       for (let i = 0; i < f.lit.length; i += 1) f.lit[i] = (f.lit[i] ?? 0) * fade
@@ -962,18 +992,33 @@ const ledCard = cosmos({
           f.hue[i] = 0
         }
       }
-      touch(f, e, 0, 0, 3.8)
       const grid = offGrid(ctx, PITCH, 1.15, p.line)
       if (grid) {
-        ctx.globalAlpha = 1
         ctx.fillStyle = grid
         ctx.fillRect(0, 0, w, h)
-        ctx.globalAlpha = 1
       }
       drawField(ctx, f, e)
+      // The soft end of the panel.
+      const mask = ctx.createLinearGradient(0, 0, 0, h)
+      for (const [at, a] of LED_CARD_FADE) mask.addColorStop(at, `rgb(0 0 0 / ${a})`)
+      ctx.globalCompositeOperation = "destination-in"
+      ctx.fillStyle = mask
+      ctx.fillRect(0, 0, w, h)
+      ctx.globalCompositeOperation = "source-over"
     },
   },
 })
+
+// The card's field: its stars only where the panel shows (the top 55%), a little brighter than the section's, so the
+// panel stays alive without the pointer.
+function ledCardField(w: number, h: number) {
+  const f = field(w, h, 311, 90)
+  for (const q of f.stars) {
+    q.y *= 0.55
+    q.b = Math.min(1, q.b * 1.25)
+  }
+  return f
+}
 
 // ---- The noise: the brand's own patterns -------------------------------------------------------------------------------
 // An approved pattern, drawn by the brand's pattern engine at the section's size (once per size, as web/AGENTS.md
