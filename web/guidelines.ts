@@ -228,9 +228,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "The navbar's buttons are small",
-        text: "Log in, Contact Us and Start Free take the design system's sm button (32px tall), one step under the default, so the bar stays light, with 14px text like every link in the bar, the menus and Pricing included. The phone menu's button is icon-sm. Buttons in the sections keep the default size.",
+        text: "Log in, Contact Us and Start Free take the design system's sm button (32px tall), one step under the default, so the bar stays light, with 14px text like every link in the bar, the menus and Pricing included. The phone menu's button is icon-sm.",
         decided: "Design lead, 2026-11-23",
         source: "web/sections/navbar.tsx",
+      },
+      {
+        title: "Heroes and calls to action take the large button",
+        text: "The hero, the closing call to action, the 404 and the contact form's submit take the design system's lg button: 40px tall with 16px text, so its text fills it as the default's 14px fills 36px (at 14px it read as a default button with extra padding). Other buttons in a section keep the default size.",
+        decided: "Design lead, 2026-12-01",
+        source: "design-system/styles/components/button-web.css (--qd-ui-button-font-size-lg)",
       },
       {
         title: "Every tab is the same pill",
