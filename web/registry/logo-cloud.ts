@@ -47,7 +47,7 @@ export const logoCloud = defineSection<LogoCloudProps>({
     ],
     anatomy: [
       { part: "Label", note: "Optional, mono capitals, quiet." },
-      { part: "Intro", note: "Optional: a short heading on what the logos prove, on the left, an H2 in the h5 style (design lead, 2026-12-01). No customer count or superlative without an approved source." },
+      { part: "Intro", note: "Optional: a short heading on what the logos prove, on the left, an H2 in the h6 style (design lead, 2026-12-01). No customer count or superlative without an approved source." },
       { part: "Action", note: "Optional link to all customers, on the right." },
       { part: "Logos", note: "A row, or cells in a hairline grid." },
     ],
