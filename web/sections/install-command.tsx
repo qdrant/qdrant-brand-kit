@@ -167,7 +167,7 @@ export function InstallCommand({
             </span>
             <span className="ml-2">Terminal</span>
           </figcaption>
-          <div className={cn("flex flex-col gap-5 py-5 pr-3 pl-5", type.small)}>
+          <div className={cn("flex flex-col gap-5 py-5 pr-3 pl-5", type.small, "max-w-none")}>
             {lines.map((line) => (
               <CommandLine key={line.command} line={line} />
             ))}

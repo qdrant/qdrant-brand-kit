@@ -109,7 +109,7 @@ export function PricingTiers({ layout = "grid", header, groups, calculator, them
   ) : null
 
   const calculatorEl = calculator ? (
-    <p className={cn(type.body, "flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center")}>
+    <p className={cn(type.body, "flex max-w-none flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center")}>
       <span className="text-foreground">{calculator.text}</span>
       {calculator.prefix && <span>{calculator.prefix}</span>}
       <ArrowLink href={calculator.link.href}>{calculator.link.label}</ArrowLink>
