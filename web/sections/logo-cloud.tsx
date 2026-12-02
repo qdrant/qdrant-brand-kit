@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
@@ -77,21 +77,39 @@ function Logo({ name, logo, src, hoverColor }: { name: string; logo?: string; sr
   )
 }
 
+// The grid's columns on phones, tablets (md) and desktops (lg), from its number of cells.
 function gridColumns(cells: number) {
-  if (cells % 6 === 0) return "md:grid-cols-3 lg:grid-cols-6"
-  if (cells % 5 === 0) return "md:grid-cols-5"
-  return "md:grid-cols-4 lg:grid-cols-7"
+  if (cells % 6 === 0) return { md: 3, lg: 6, className: "md:grid-cols-3 lg:grid-cols-6" }
+  if (cells % 5 === 0) return { md: 5, lg: 5, className: "md:grid-cols-5" }
+  return { md: 4, lg: 7, className: "md:grid-cols-4 lg:grid-cols-7" }
+}
+
+// Spans, written out so Tailwind finds them: index n is a span of n + 1 columns.
+const SPAN = {
+  base: ["", "col-span-2"],
+  md: ["md:col-span-1", "md:col-span-2", "md:col-span-3", "md:col-span-4", "md:col-span-5", "md:col-span-6"],
+  lg: ["lg:col-span-1", "lg:col-span-2", "lg:col-span-3", "lg:col-span-4", "lg:col-span-5", "lg:col-span-6", "lg:col-span-7"],
+}
+
+// A grid never shows an empty cell (design lead, 2026-12-01): the last cell spans what its row has left, at each width.
+function lastCellSpan(cells: number, columns: { md: number; lg: number }) {
+  const left = (cols: number) => (cols - (cells % cols)) % cols
+  return cn(SPAN.base[left(2)], SPAN.md[left(columns.md)], SPAN.lg[left(columns.lg)])
 }
 
 // Customer or partner logos (2026-11-21). A logo is never redrawn; it's shown in one color (the customer logo
 // library's mono version) or in its own colors.
 export function LogoCloud({ layout = "row", label, logos, action, theme, surface, pattern, cardPattern, id, className }: LogoCloudProps) {
+  // A grid's cells hold only logos: never a link or an empty cell (design lead, 2026-12-01).
+  const cells = logos.length
+  const columns = gridColumns(cells)
+  const lastSpan = lastCellSpan(cells, columns)
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className} innerClassName="flex flex-col gap-10">
-      {(label || (action && layout !== "grid")) && (
+      {(label || action) && (
         <div className="flex flex-wrap items-center justify-between gap-4">
           {label && <p className={cn(type.small, "font-mono uppercase")}>{label}</p>}
-          {action && layout !== "grid" && (
+          {action && (
             <ArrowLink href={action.href} className="text-sm">
               {action.label}
             </ArrowLink>
@@ -100,13 +118,13 @@ export function LogoCloud({ layout = "row", label, logos, action, theme, surface
       )}
       {layout === "grid" ? (
         // Every logo turns to the text color on hover. A logo with a case study is a link: the whole cell, with an
-        // arrow in its corner and a subtle indigo light from the bottom on hover. The action is
-        // the grid's last cell (design lead, 2026-11-26).
-        // Columns follow the number of cells (2026-11-26), so the last row is full from lg: 14 cells in rows of 7, 10 in
-        // rows of 5, 18 in rows of 6 (3 on tablets).
-        <ul className={cn("web-grid grid-cols-2", gridColumns(logos.length + (action ? 1 : 0)))}>
-          {logos.map((logo) => (
-            <li key={logo.name} className="group/cell relative grid h-24 place-items-center px-6">
+        // arrow in its corner and a subtle indigo light from the bottom on hover (design lead, 2026-11-26). The cells
+        // hold only logos (2026-12-01): an action shows above the grid, as in the other layouts.
+        // Columns follow the number of logos (2026-11-26): 14 in rows of 7, 10 in rows of 5, 12 or 18 in rows of 6
+        // (3 on tablets). Where a row comes up short at some width, the last cell spans the rest.
+        <ul className={cn("web-grid grid-cols-2", columns.className)}>
+          {logos.map((logo, i) => (
+            <li key={logo.name} className={cn("group/cell relative grid h-24 place-items-center px-6", i === logos.length - 1 && lastSpan)}>
               {logo.href ? (
                 <a href={logo.href} aria-label={`${logo.name} case study`} className="absolute inset-0 grid place-items-center px-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) focus-visible:ring-inset">
                   <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--web-indigo)_16%,transparent),transparent_75%)] opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
@@ -118,21 +136,6 @@ export function LogoCloud({ layout = "row", label, logos, action, theme, surface
               )}
             </li>
           ))}
-          {action && (
-            <li className="group/cell relative">
-              {/* The label centered, its arrow kept with the last word, so it follows the text when it wraps
-                  (design lead, 2026-11-26). */}
-              <a href={action.href} className="absolute inset-0 grid place-items-center px-4 text-center text-sm text-muted-foreground transition-colors group-hover/cell:text-foreground">
-                <span className="text-balance">
-                  {action.label.split(" ").slice(0, -1).join(" ")}{" "}
-                  <span className="whitespace-nowrap">
-                    {action.label.split(" ").at(-1)}
-                    <ArrowRight aria-hidden className="ml-1 inline size-4 align-[-3px]" />
-                  </span>
-                </span>
-              </a>
-            </li>
-          )}
         </ul>
       ) : layout === "wall" ? (
         <ul className="web-grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">

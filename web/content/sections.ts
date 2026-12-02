@@ -48,14 +48,15 @@ export const customers = {
     "discord", "perplexity", "cognizant", "dailymotion", "zscaler", "servicenow", "voiceflow", "deloitte",
   ],
   action: { label: "See more customers", href: "/customers/" },
-  // The home page's logos in the site's order (read 2026-11-26): thirteen, eight of them with a case study.
+  // The home page's logos in the site's order (read 2026-11-26): thirteen on the site, eight of them with a case study.
+  // Twelve here, so the grid fills its rows at every width (6, 3 and 2 across): Zscaler is left out (design lead,
+  // 2026-12-01).
   home: [
     { name: "Disney", logo: "disney" },
     { name: "ServiceNow", logo: "servicenow" },
     { name: "HubSpot", logo: "hubspot", href: "/blog/case-study-hubspot/" },
     { name: "Discord", logo: "discord" },
     { name: "Canva", logo: "canva" },
-    { name: "Zscaler", logo: "zscaler" },
     { name: "Bayer", logo: "bayer", href: "/blog/case-study-bayer/" },
     { name: "Tripadvisor", logo: "tripadvisor", href: "/blog/case-study-tripadvisor/" },
     { name: "OpenTable", logo: "opentable", href: "/blog/case-study-opentable/" },

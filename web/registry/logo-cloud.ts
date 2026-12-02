@@ -18,8 +18,8 @@ export const logoCloud = defineSection<LogoCloudProps>({
     {
       id: "grid",
       name: "Cell grid",
-      description: "Logos in a hairline grid that reaches the rails, with a link to all customers.",
-      props: { layout: "grid", logos, action: customers.action },
+      description: "The home page's logos in a hairline grid that reaches the rails, only logos in its cells.",
+      props: { layout: "grid", logos: customers.home },
     },
     {
       id: "wall",
@@ -43,7 +43,7 @@ export const logoCloud = defineSection<LogoCloudProps>({
     rules: [
       "Logos come from the customer logo library (content/customer-logos.ts), shown in one muted color; never redraw one.",
       "A company without a logo in the library stands in as its name, set as text. Replace it before a page ships.",
-      "Eight logos at most in a row; the grid takes multiples of four.",
+      "Eight logos at most in a row. The grid never shows an empty cell: pick a count that fills its rows (14 in rows of 7, 10 in rows of 5, 12 or 18 in rows of 6); its cells hold only logos, never a link, and where a row still comes up short at some width, the last cell spans the rest (design lead, 2026-12-01).",
     ],
     anatomy: [
       { part: "Label", note: "Optional, mono capitals, quiet." },

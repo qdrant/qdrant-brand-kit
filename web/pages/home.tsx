@@ -108,7 +108,6 @@ export function HomePage() {
       <LogoCloud
         layout="grid"
         logos={customers.home}
-        action={customers.action}
       />
       <FeatureRows
         header={{
