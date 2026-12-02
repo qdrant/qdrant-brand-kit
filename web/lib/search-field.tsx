@@ -24,8 +24,9 @@ export function SearchField({
       action={action}
       className={cn("w-full max-w-xl", className)}
     >
-      <InputGroup className="h-12 bg-card">
-        <InputGroupAddon>
+      {/* 40px tall, the icon 12px from the edge (design lead, 2026-12-01; 48px and 8px before). */}
+      <InputGroup className="h-(--qd-spacing-40) bg-card">
+        <InputGroupAddon className="pl-(--qd-spacing-12)">
           <Search className="size-4" aria-hidden />
         </InputGroupAddon>
         <InputGroupInput
