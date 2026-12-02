@@ -4,6 +4,7 @@ import Link from "next/link"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 import {
+  brands,
   defaultStyle,
   diagramStyles,
   kitParts,
@@ -12,6 +13,7 @@ import {
   type Tone,
 } from "@qdrant/diagrams/kit"
 
+import { BrandCollection } from "./brand-collection"
 import { InteractiveExample } from "./interactive-example"
 import { PartsCatalog } from "./parts-catalog"
 import { SpecimenPlate } from "./styles-view"
@@ -117,6 +119,23 @@ export function KitView({ styleId, tone }: { styleId?: string; tone?: Tone }) {
           </p>
         </div>
         <PartsCatalog style={style} tone={family} />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex max-w-3xl flex-col gap-1">
+          <h2 className="text-xl font-semibold">
+            Brandmarks · {Object.keys(brands).length}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            When a diagram names a tool that works with Qdrant, its label leads
+            with that tool&apos;s mark, in the label&apos;s color; Qdrant&apos;s
+            own parts lead with the Qdrant brandmark, in amaranth. Only tools
+            developers use with Qdrant, never a competitor. A label calls a mark
+            up by its name (hover a mark for the names and its source); a tool
+            that isn&apos;t here keeps a plain label.
+          </p>
+        </div>
+        <BrandCollection />
       </section>
 
       <section className="flex flex-col gap-4">

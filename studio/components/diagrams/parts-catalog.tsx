@@ -802,6 +802,20 @@ const demos: Record<PartId, Draw> = {
     for (let i = 0; i < 3; i++)
       packet(ctx, p, s, pts, (t * 0.35 + i / 3) % 1, { i })
   },
+  brandmark: (ctx, p, s, w) => {
+    chip(ctx, p, s, ["KUBERNETES OPERATOR"], 20, 40)
+    chip(ctx, p, s, ["QDRANT CLOUD"], 20, 80)
+    chip(ctx, p, s, ["PYTHON", ["SDK", p.label]], 20, 120)
+    chip(ctx, p, s, ["LANGCHAIN"], 20, 160)
+    container(ctx, p, s, { x: w - 160, y: 30, w: 140, h: 60 }, { title: "AWS" })
+    container(
+      ctx,
+      p,
+      s,
+      { x: w - 160, y: 110, w: 140, h: 60 },
+      { title: "DOCKER" }
+    )
+  },
 }
 
 const W = 360

@@ -1,6 +1,7 @@
 import type * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
+import { BrandMark } from "@qdrant/diagrams/brandmark"
 
 // Where each deployment runs (qdrant.tech/documentation/cloud, hybrid-cloud and private-cloud, checked 2026-11-26), in
 // HTML so it follows the theme. Three columns, Managed, Hybrid and Private Cloud, over two bands: Qdrant Cloud and your
@@ -48,7 +49,7 @@ const COLUMNS: {
 const text =
   "font-mono text-(length:--qd-font-size-12) leading-(--qd-line-height-150) font-medium uppercase"
 
-// Qdrant itself (a part named Qdrant) carries an amaranth mark, the brand's color (design lead, 2026-12-01).
+// Qdrant itself (a part named Qdrant) leads with the Qdrant brandmark, in amaranth (design lead, 2026-12-01).
 const isQdrant = (text: string) => /^qdrant\b/i.test(text)
 
 function ChipMark({ chip }: { chip: Chip }) {
@@ -65,9 +66,10 @@ function ChipMark({ chip }: { chip: Chip }) {
       )}
     >
       {isQdrant(chip.text) && (
-        <span
-          aria-hidden
-          className="size-1.5 shrink-0 bg-(--web-scene-accent)"
+        <BrandMark
+          name="qdrant"
+          size={12}
+          className="shrink-0 text-(--web-scene-accent)"
         />
       )}
       {chip.text}
@@ -97,7 +99,11 @@ function Band({
     >
       <span className="flex items-center gap-2 text-(--web-scene-label)">
         {isQdrant(name) && (
-          <span aria-hidden className="size-1.5 bg-(--web-scene-accent)" />
+          <BrandMark
+            name="qdrant"
+            size={12}
+            className="text-(--web-scene-accent)"
+          />
         )}
         {name}
       </span>

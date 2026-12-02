@@ -14,6 +14,7 @@ import {
   text,
 } from "./draw"
 import type { DiagramStyle } from "./styles"
+import { brandFor, brandmark, brandWidth } from "./brands"
 import { icon } from "./icons"
 import { RADIUS, SIZE } from "./tokens"
 
@@ -169,7 +170,18 @@ export function nodeCard(
     text(ctx, p, s, o.kind, left, y, { size: SIZE.small, opacity: op })
     y += 16
   }
-  text(ctx, p, s, o.title, left, y, { color: p.star, opacity: op })
+  // The title leads with its brandmark when it names a tool, or Qdrant's for Qdrant itself.
+  const brand = brandFor(o.title) ?? (qdrant ? "qdrant" : undefined)
+  if (brand)
+    brandmark(ctx, p, brand, left + brandWidth(brand, 12) / 2, y, {
+      size: 12,
+      color: p.star,
+      opacity: op,
+    })
+  text(ctx, p, s, o.title, left + (brand ? brandWidth(brand, 12) + 6 : 0), y, {
+    color: p.star,
+    opacity: op,
+  })
   y += 16
   if (o.sub) {
     text(ctx, p, s, o.sub, left, y, { size: SIZE.small, opacity: op })

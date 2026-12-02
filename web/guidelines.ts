@@ -16,13 +16,19 @@ export type Guideline = {
   source?: string
 }
 
-export type GuidelineGroup = { id: string; title: string; intro: string; rules: Guideline[] }
+export type GuidelineGroup = {
+  id: string
+  title: string
+  intro: string
+  rules: Guideline[]
+}
 
 export const guidelines: GuidelineGroup[] = [
   {
     id: "foundations",
     title: "Foundations",
-    intro: "The website is built from the design system and its primitives, on its own surfaces, in dark and light.",
+    intro:
+      "The website is built from the design system and its primitives, on its own surfaces, in dark and light.",
     rules: [
       {
         title: "Build from the design system",
@@ -90,7 +96,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Mono is for eyebrows and numbers",
-        text: "Mona Sans Mono sets kickers and labels (eyebrows), numbers, code and data, never a subheading or a phrase: a result card's line (\"2-3x revenue\") is in the sans, like any heading.",
+        text: 'Mona Sans Mono sets kickers and labels (eyebrows), numbers, code and data, never a subheading or a phrase: a result card\'s line ("2-3x revenue") is in the sans, like any heading.',
         decided: "Design lead, 2026-11-26",
         source: "web/sections/stats.tsx",
       },
@@ -105,7 +111,8 @@ export const guidelines: GuidelineGroup[] = [
   {
     id: "color",
     title: "Color",
-    intro: "Amaranth is the accent, indigo the second color, and every colored text or mark follows the color guidelines.",
+    intro:
+      "Amaranth is the accent, indigo the second color, and every colored text or mark follows the color guidelines.",
     rules: [
       {
         title: "Follow the color guidelines' contrast steps",
@@ -138,7 +145,8 @@ export const guidelines: GuidelineGroup[] = [
         source: "studio/lib/color-guidelines.ts",
       },
       {
-        title: "Text on color: small on a tint, labels on a solid, and amaranth apart from red",
+        title:
+          "Text on color: small on a tint, labels on a solid, and amaranth apart from red",
         text: "Titles and body text sit on neutrals. A kicker, chip or tag may sit on its family's soft tint (950 on dark, 100 on light) in that family's text color, and a button label on a 600 solid; never a title or paragraph on a solid amaranth or indigo fill. Errors on a page or form show in red text and icons through the status roles, never next to the amaranth button, so neither reads as the other. The full pairing matrix is on the studio's Color page, Guidelines.",
         decided: "Design lead, 2026-11-30",
         source: "studio/lib/color-guidelines.ts",
@@ -156,7 +164,8 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/code.tsx, web/styles/web.css",
       },
       {
-        title: "Charts: Qdrant in amaranth, the rest in indigo and the supporting colors",
+        title:
+          "Charts: Qdrant in amaranth, the rest in indigo and the supporting colors",
         text: "A chart takes indigo and the supporting colors. Amaranth is only for Qdrant itself: in a comparison, like a benchmark, Qdrant's series is amaranth, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo). Every chart has labels or a legend, never color alone.",
         decided: "Design lead, 2026-11-30 and 2026-12-01",
         source: "primitives/colors/README.md (Using color)",
@@ -261,7 +270,8 @@ export const guidelines: GuidelineGroup[] = [
   {
     id: "lines",
     title: "Lines and material",
-    intro: "A shared, subtle structure every section draws on, instead of new borders or fills.",
+    intro:
+      "A shared, subtle structure every section draws on, instead of new borders or fills.",
     rules: [
       {
         title: "Rails, seams and nodes",
@@ -333,7 +343,8 @@ export const guidelines: GuidelineGroup[] = [
         title: "Product screens are the whole app in a browser window",
         text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a bezel of the plate with the three window dots, scaled down to fit and fading into the page at the bottom. Layout, labels and figures follow the site's screenshot; the parts are the design system's, in data-context=\"product\". On phones the window keeps half its size and crops at the right, so the app stays readable. The window is the frame, so the section shows it bare (visualFrame \"none\"). The Resilience page's screens follow its own Figma.",
         decided: "Design lead, 2026-11-27",
-        source: "web/visuals/browser-window.tsx, web/visuals/console-*.tsx, web/visuals/web-ui.tsx",
+        source:
+          "web/visuals/browser-window.tsx, web/visuals/console-*.tsx, web/visuals/web-ui.tsx",
       },
       {
         title: "A card's subject can sit in the center",
@@ -342,7 +353,8 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/feature-grid.tsx (visualPlacement)",
       },
       {
-        title: "A row's icon sits with its title, and the row reads from the top",
+        title:
+          "A row's icon sits with its title, and the row reads from the top",
         text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line.",
         decided: "Design lead, 2026-11-24",
         source: "web/sections/feature-grid.tsx (index)",
@@ -364,7 +376,8 @@ export const guidelines: GuidelineGroup[] = [
   {
     id: "patterns",
     title: "Patterns and effects",
-    intro: "Patterns bring the space, data and vector themes, chosen by hand, one at a time.",
+    intro:
+      "Patterns bring the space, data and vector themes, chosen by hand, one at a time.",
     rules: [
       {
         title: "Patterns are added by hand, with intent",
@@ -386,7 +399,8 @@ export const guidelines: GuidelineGroup[] = [
         title: "The light kit first, three.js only when it can't",
         text: "Every animation, pattern and illustration runs on the website's own kit, visuals/scene.tsx (canvas and WebGL2, nothing added to the page's weight), whenever it can give the same effect. three.js is for what the kit can't do (real 3D: heroes, illustrations, diagrams in depth), and runs on the shared stage, which loads three.js only where a scene is shown and releases it off screen. The dev team builds qdrant.tech in another repo and ships three.js there too. The home page's vector planet and the Space pattern are the reference: the hero lab's three.js Vector galaxy, rebuilt on the kit.",
         decided: "Design lead, 2026-11-30",
-        source: "web/visuals/scene.tsx, web/visuals/vector-planet.tsx, web/patterns/explorations/three/stage.tsx",
+        source:
+          "web/visuals/scene.tsx, web/visuals/vector-planet.tsx, web/patterns/explorations/three/stage.tsx",
       },
       {
         title: "Patterns and illustrations may hold text",
@@ -435,7 +449,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Graphics are diagrams, true to the docs",
-        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips and every label on a solid background, never see-through, so no line or point shows through their text (design lead, 2026-12-01), icons from Lucide only, drawn by the diagram kit (design lead, 2026-12-01), Qdrant itself in amaranth, the query and every status in the family or a neutral (never amaranth), all in the diagram system's default style, Plated: plates lit from above on a dot grid, 4px corners, filled chips (design lead, 2026-12-01), connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame, and new ones are drawn with the brand's diagram system (diagrams/).",
+        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips and every label on a solid background, never see-through, so no line or point shows through their text (design lead, 2026-12-01), icons from Lucide only, drawn by the diagram kit (design lead, 2026-12-01), a label naming a tool that works with Qdrant (Kubernetes, a cloud, a language, a framework) led by that tool's small brandmark in the label's color and Qdrant's own parts by the Qdrant brandmark in amaranth, never a competitor's mark (design lead, 2026-12-01), Qdrant itself in amaranth, the query and every status in the family or a neutral (never amaranth), all in the diagram system's default style, Plated: plates lit from above on a dot grid, 4px corners, filled chips (design lead, 2026-12-01), connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame, and new ones are drawn with the brand's diagram system (diagrams/).",
         decided: "Design lead, 2026-11-26, 2026-11-30 and 2026-12-01",
         source: "diagrams/, web/visuals/diagrams, web/visuals/home.tsx",
       },

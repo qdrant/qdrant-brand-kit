@@ -1,6 +1,7 @@
 import { alpha, rgb, type Palette } from "../runtime"
 import { TAU, hexCorners, poly, type Box, type Pt } from "../lib"
 import { clamp, rng } from "../rand"
+import { brandFor, brandmark, brandWidth, type BrandName } from "./brands"
 import type { DiagramStyle } from "./styles"
 import { DASH, RADIUS, SIZE } from "./tokens"
 
@@ -52,6 +53,9 @@ export function solid(p: Palette) {
 // label; a part with no label takes `qdrant: true`.
 export const isQdrant = (label?: string) =>
   !!label && /^qdrant\b/i.test(label.trim())
+
+// The size of a brandmark before a label.
+const BRAND = 12
 
 export const font = (p: Palette, size = SIZE.label) => `500 ${size}px ${p.mono}`
 
@@ -119,6 +123,8 @@ export function chip(
     mark?: string
     align?: "left" | "right" | "center"
     opacity?: number
+    // The brandmark before the text: by default the one its first part names (brands.ts), or none with false.
+    brand?: BrandName | false
   } = {}
 ) {
   ctx.save()
@@ -129,9 +135,16 @@ export function chip(
     typeof part === "string" ? [part, p.star] : part
   )
   const widths = texts.map(([t]) => ctx.measureText(t).width)
-  // A chip that names Qdrant carries its amaranth mark.
-  if (!o.mark && isQdrant(texts[0]?.[0])) o = { ...o, mark: p.accent }
-  const markW = o.mark ? SIZE.chipMark + 8 : 0
+  // A chip that names a tool leads with its brandmark (Qdrant's in amaranth); one that names Qdrant otherwise
+  // carries its amaranth mark.
+  const brand =
+    o.brand === false ? undefined : (o.brand ?? brandFor(texts[0]?.[0]))
+  if (!brand && !o.mark && isQdrant(texts[0]?.[0])) o = { ...o, mark: p.accent }
+  const markW = brand
+    ? brandWidth(brand, BRAND) + 6
+    : o.mark
+      ? SIZE.chipMark + 8
+      : 0
   const pad =
     s.chip === "ink" || s.chip === "underline"
       ? 0
@@ -219,7 +232,21 @@ export function chip(
   }
 
   let cursor = left + pad + (s.chip === "tab" ? 4 : 0)
-  if (o.mark) {
+  if (brand) {
+    brandmark(
+      ctx,
+      p,
+      brand,
+      cursor + brandWidth(brand, BRAND) / 2,
+      Math.round(y),
+      {
+        size: BRAND,
+        color: texts[0]?.[1],
+        opacity: o.opacity,
+      }
+    )
+    cursor += markW
+  } else if (o.mark) {
     ctx.fillStyle = o.mark
     ctx.fillRect(cursor, Math.round(y) - 2, SIZE.chipMark, SIZE.chipMark)
     cursor += markW
@@ -304,7 +331,14 @@ export function container(
   p: Palette,
   s: DiagramStyle,
   b: Box,
-  o: { title?: string; lit?: number; opacity?: number; qdrant?: boolean } = {}
+  o: {
+    title?: string
+    lit?: number
+    opacity?: number
+    qdrant?: boolean
+    // The brandmark before the title: by default the one the title names, or Qdrant's for Qdrant's parts.
+    brand?: BrandName | false
+  } = {}
 ) {
   const dark = isDark(p)
   const lit = o.lit ?? 0
@@ -498,14 +532,25 @@ export function container(
     const inset = s.material === "tint" && r > 12 ? r * 0.6 : 10
     const tx = x + (outside ? 0 : inset)
     const ty = outside ? y - 10 : y + 14
-    if (qdrant) {
-      ctx.save()
-      ctx.globalAlpha = o.opacity ?? 1
-      ctx.fillStyle = p.accent
-      ctx.fillRect(Math.round(tx), Math.round(ty) - 3, 6, 6)
-      ctx.restore()
-    }
-    text(ctx, p, s, o.title, tx + (qdrant ? 11 : 0), ty, {
+    const brand =
+      o.brand === false
+        ? undefined
+        : (o.brand ?? brandFor(o.title) ?? (qdrant ? "qdrant" : undefined))
+    const lead = brand ? brandWidth(brand, BRAND) + 6 : 0
+    if (brand)
+      brandmark(
+        ctx,
+        p,
+        brand,
+        tx + brandWidth(brand, BRAND) / 2,
+        Math.round(ty),
+        {
+          size: BRAND,
+          color: outside ? p.label : p.star,
+          opacity: o.opacity,
+        }
+      )
+    text(ctx, p, s, o.title, tx + lead, ty, {
       color: outside ? p.label : p.star,
       opacity: o.opacity,
     })

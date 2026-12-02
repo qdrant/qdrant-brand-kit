@@ -2,6 +2,7 @@ import { alpha, type Palette } from "../runtime"
 import { TAU, poly, type Box, type Pt } from "../lib"
 import { clamp } from "../rand"
 import { chip, isDark, isQdrant, measure, setGlow, solid, text } from "./draw"
+import { brandFor, brandmark, brandWidth } from "./brands"
 import { icon } from "./icons"
 import { badge } from "./parts"
 import type { DiagramStyle } from "./styles"
@@ -53,7 +54,10 @@ export function sequence(
   const color = (i: number) => (isQdrant(actors[i]) ? p.accent : series(p, i))
   actors.forEach((name, i) => {
     const c = color(i)
-    const w = Math.min(col - 12, measure(ctx, p, s, name) + 24)
+    // The actor leads with its brandmark when it names a tool (Lambda, Kubernetes) or Qdrant.
+    const brand = brandFor(name)
+    const lead = brand ? brandWidth(brand, 12) + 6 : 0
+    const w = Math.min(col - 12, measure(ctx, p, s, name) + 24 + lead)
     ctx.save()
     ctx.globalAlpha = op
     ctx.beginPath()
@@ -64,6 +68,8 @@ export function sequence(
       24,
       s.radius === 0 ? 0 : 12
     )
+    ctx.fillStyle = solid(p)
+    ctx.fill()
     ctx.fillStyle = alpha(c, isDark(p) ? 0.2 : 0.14)
     ctx.fill()
     ctx.strokeStyle = c
@@ -76,7 +82,20 @@ export function sequence(
     ctx.lineTo(Math.round(xs[i]!) + 0.5, b.y + b.h)
     ctx.stroke()
     ctx.restore()
-    text(ctx, p, s, name, xs[i]!, top + 0.5, {
+    if (brand)
+      brandmark(
+        ctx,
+        p,
+        brand,
+        xs[i]! - w / 2 + 12 + brandWidth(brand, 12) / 2,
+        top,
+        {
+          size: 12,
+          color: p.star,
+          opacity: op,
+        }
+      )
+    text(ctx, p, s, name, xs[i]! + lead / 2, top + 0.5, {
       align: "center",
       color: p.star,
       opacity: op,
@@ -1021,4 +1040,9 @@ export const kitPartsMore = [
     for: "Colors for groups: tenants, clusters, documents, actors",
   },
   { id: "packet", name: "Packet", for: "Data moving along a connector" },
+  {
+    id: "brandmark",
+    name: "Brandmarks",
+    for: "A tool's mark before its name: Kubernetes, a cloud, a framework; Qdrant's in amaranth",
+  },
 ] as const

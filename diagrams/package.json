@@ -11,7 +11,8 @@
     "@qdrant/design-system": "workspace:*",
     "lucide": "1.72.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "simple-icons": "16.39.0"
   },
   "devDependencies": {
     "@types/react": "^19",
@@ -30,6 +31,7 @@
     "./diagrams.css": "./diagrams.css",
     "./runtime": "./runtime.ts",
     "./figure-dom": "./figure-dom.ts",
-    "./dist/*": "./dist/*"
+    "./dist/*": "./dist/*",
+    "./brandmark": "./brandmark.tsx"
   }
 }

@@ -9,7 +9,7 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { solid } from "@qdrant/diagrams/kit"
+import { brandFor, brandmark, brandWidth, solid } from "@qdrant/diagrams/kit"
 import {
   arrow,
   labelRow,
@@ -84,9 +84,12 @@ function part(
         words.slice(0, Math.ceil(words.length / 2)).join(" "),
         words.slice(Math.ceil(words.length / 2)).join(" "),
       ]
-  const width = fullWidth
-    ? maxW
-    : Math.min(maxW, Math.max(...lines.map((l) => textWidth(ctx, p, l))) + 20)
+  // A part leads with its brandmark: Kubernetes for the Kubernetes operator, Qdrant's for the parts Qdrant operates
+  // (design lead, 2026-12-01).
+  const brand = brandFor(text) ?? (qdrant ? "qdrant" : undefined)
+  const lead = brand ? brandWidth(brand, 12) + 8 : 0
+  const textW = Math.max(...lines.map((l) => textWidth(ctx, p, l)))
+  const width = fullWidth ? maxW : Math.min(maxW, textW + 20 + lead)
   const height = lines.length === 1 ? 26 : 40
   const b = { x: cx - width / 2, y: cy - height / 2, w: width, h: height }
   ctx.save()
@@ -99,10 +102,23 @@ function part(
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"
   ctx.fillStyle = p.star
+  if (brand)
+    brandmark(
+      ctx,
+      p,
+      brand,
+      cx - (textW + lead) / 2 + brandWidth(brand, 12) / 2,
+      cy,
+      {
+        size: 12,
+        color: p.star,
+        opacity,
+      }
+    )
   lines.forEach((l, i) =>
     ctx.fillText(
       l,
-      Math.round(cx),
+      Math.round(cx + lead / 2),
       Math.round(cy + 1 + (i - (lines.length - 1) / 2) * 15)
     )
   )
