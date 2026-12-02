@@ -1,15 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { Check, Copy } from "lucide-react"
 
-import { Button } from "@qdrant/design-system/components/ui/button"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
 import type { TerminalLine } from "../content/platform"
 import { ArrowLink } from "../lib/arrow-link"
 import { Code } from "../lib/code"
+import { CopyButton } from "../lib/copy-button"
 import { LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
@@ -29,27 +28,6 @@ export type InstallCommandProps = SectionProps & {
   layout?: "terminal" | "inline"
 }
 
-// The same copy button as CopySnippet (lib/copy-snippet.tsx), for a command that may run over several lines.
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = React.useState(false)
-  return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      aria-label={copied ? "Copied" : "Copy"}
-      className="shrink-0"
-      onClick={() => {
-        navigator.clipboard?.writeText(text).then(() => {
-          setCopied(true)
-          setTimeout(() => setCopied(false), 2000)
-        })
-      }}
-    >
-      {copied ? <Check /> : <Copy />}
-    </Button>
-  )
-}
-
 // One command: a prompt sign, the command in mono (scrolling sideways in its own box when it's long), and a copy
 // button.
 function CommandLine({ line }: { line: TerminalLine }) {
@@ -63,7 +41,7 @@ function CommandLine({ line }: { line: TerminalLine }) {
         <pre className="min-w-0 flex-1 overflow-x-auto pt-1 font-mono text-[13px] leading-relaxed text-foreground">
           <Code code={line.command} language="shell" />
         </pre>
-        <CopyButton text={line.command} />
+        <CopyButton text={line.command} label="Copy command" />
       </div>
     </div>
   )
