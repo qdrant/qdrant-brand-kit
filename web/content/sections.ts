@@ -48,6 +48,10 @@ export const customers = {
     "discord", "perplexity", "cognizant", "dailymotion", "zscaler", "servicenow", "voiceflow", "deloitte",
   ],
   action: { label: "See more customers", href: "/customers/" },
+  // The line above a wall of logos (design lead, 2026-12-01): not on qdrant.tech; written on request from the
+  // approved narrative ("Teams from first prototypes to household names run Qdrant in production", qdrant-messaging),
+  // with no customer count, since none is approved.
+  intro: "From first prototypes to household names, teams run Qdrant in production.",
   // The home page's logos in the site's order (read 2026-11-26): thirteen on the site, eight of them with a case study.
   // Twelve here, so the grid fills its rows at every width (6, 3 and 2 across): Zscaler is left out (design lead,
   // 2026-12-01).

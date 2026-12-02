@@ -24,8 +24,8 @@ export const logoCloud = defineSection<LogoCloudProps>({
     {
       id: "wall",
       name: "Wall",
-      description: "Eighteen logos, six across in a hairline grid, each in its colors on hover.",
-      props: { layout: "wall", logos: wall, action: customers.action },
+      description: "A line on what the logos prove with See more customers on the right, then eighteen logos, six across in a hairline grid, each in its colors on hover.",
+      props: { layout: "wall", intro: customers.intro, logos: wall, action: customers.action },
       proposal:
         "A denser wall for a customers page or a long home page: one neutral row after another reads calm, and hovering a logo brings back its colors, so the wall rewards a closer look. From the logo walls on GitHub's and Hashnode's developer pages, in our hairline grid.",
     },
@@ -47,17 +47,19 @@ export const logoCloud = defineSection<LogoCloudProps>({
     ],
     anatomy: [
       { part: "Label", note: "Optional, mono capitals, quiet." },
+      { part: "Intro", note: "Optional: one line on what the logos prove, in the lead size and the text color, on the left. No customer count or superlative without an approved source." },
       { part: "Action", note: "Optional link to all customers, on the right." },
       { part: "Logos", note: "A row, or cells in a hairline grid." },
     ],
     props: [
       { name: "layout", type: '"row" | "grid" | "wall" | "marquee"', note: "Row, cell grid, wall or marquee (the last two proposed)." },
-      { name: "logos", type: "{ name, logo?, src?, href? }[]", note: "Company names, with their id in the customer logo library. In the grid, its columns follow the number of cells (with the action), so the last row is full from lg: 10 in rows of 5, 18 in rows of 6, 14 in rows of 7." },
-      { name: "label, action", type: "string, { label, href }", note: "Optional." },
+      { name: "logos", type: "{ name, logo?, src?, href? }[]", note: "Company names, with their id in the customer logo library. In the grid, its columns follow the number of logos: 10 in rows of 5, 12 or 18 in rows of 6, 14 in rows of 7; a short row's last cell spans the rest." },
+      { name: "label, intro, action", type: "string, string, { label, href }", note: "Optional. The label and intro on the left, the action on the right, above the logos." },
     ],
   },
   fields: [
     { prop: "label", label: "Label", kind: "text" },
+    { prop: "intro", label: "Intro", kind: "text" },
     { prop: "layout", label: "Layout", kind: "select", options: [{ value: "row", label: "Row" }, { value: "grid", label: "Cell grid" }, { value: "wall", label: "Wall" }, { value: "marquee", label: "Marquee" }] },
   ],
 })

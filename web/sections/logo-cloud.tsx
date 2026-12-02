@@ -16,6 +16,9 @@ export type LogoCloudProps = SectionProps & {
   // marquee, one row that drifts slowly sideways, faded at both ends, still on hover and for reduced motion.
   layout?: "row" | "grid" | "wall" | "marquee"
   label?: string
+  // One line that says what the logos prove, on the left above them, with the action on the right (design lead,
+  // 2026-12-01).
+  intro?: string
   // Each logo: its company name and its id in the customer logo library (content/customer-logos.ts), or a file
   // in web/assets/logos. With neither, the name stands in, set as text. href: the customer's case study; in the
   // grid its cell is a link, marked with an arrow (design lead, 2026-11-26).
@@ -99,18 +102,23 @@ function lastCellSpan(cells: number, columns: { md: number; lg: number }) {
 
 // Customer or partner logos (2026-11-21). A logo is never redrawn; it's shown in one color (the customer logo
 // library's mono version) or in its own colors.
-export function LogoCloud({ layout = "row", label, logos, action, theme, surface, pattern, cardPattern, id, className }: LogoCloudProps) {
+export function LogoCloud({ layout = "row", label, intro, logos, action, theme, surface, pattern, cardPattern, id, className }: LogoCloudProps) {
   // A grid's cells hold only logos: never a link or an empty cell (design lead, 2026-12-01).
   const cells = logos.length
   const columns = gridColumns(cells)
   const lastSpan = lastCellSpan(cells, columns)
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className} innerClassName="flex flex-col gap-10">
-      {(label || action) && (
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          {label && <p className={cn(type.small, "font-mono uppercase")}>{label}</p>}
+      {(label || intro || action) && (
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          {(label || intro) && (
+            <div className="flex flex-col gap-2">
+              {label && <p className={cn(type.small, "font-mono uppercase")}>{label}</p>}
+              {intro && <p className={cn(type.lead, "text-foreground")}>{intro}</p>}
+            </div>
+          )}
           {action && (
-            <ArrowLink href={action.href} className="text-sm">
+            <ArrowLink href={action.href} className="text-sm md:ml-auto">
               {action.label}
             </ArrowLink>
           )}
