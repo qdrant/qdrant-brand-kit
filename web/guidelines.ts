@@ -355,8 +355,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A row's icon sits with its title, and the row reads from the top",
-        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line. Each row has a hairline under it, except, on phones (under 768px), the list's last row: the next section's seam ends the list there, so the two lines never stack (marketing designer, 2026-12-01). It holds wherever the list is used.",
-        decided: "Design lead, 2026-11-24; marketing designer, 2026-12-01 (last row on phones)",
+        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line. Each row has a hairline under it, except, on phones (under 768px), the list's last row: the next section's seam ends the list there, so the two lines never stack (marketing designer, 2026-12-01). It holds wherever the list is used. The feature grid's index layout (kept 2026-12-01) is this list for a long run of capabilities: the heading held on the left, the rows on the right.",
+        decided: "Design lead, 2026-11-24 and 2026-12-01 (the index kept); marketing designer, 2026-12-01 (last row on phones)",
         source: "web/sections/feature-grid.tsx (index)",
       },
       {
