@@ -353,13 +353,6 @@ export function container(
       ctx.strokeStyle = litStroke(p.line)
       ctx.lineWidth = 1
       ctx.stroke()
-      if (dark) {
-        ctx.beginPath()
-        ctx.moveTo(x + r, y + 1)
-        ctx.lineTo(x + w - r, y + 1)
-        ctx.strokeStyle = alpha(p.star, 0.14)
-        ctx.stroke()
-      }
       break
     }
     case "glass": {

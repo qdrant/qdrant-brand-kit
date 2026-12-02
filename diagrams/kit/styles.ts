@@ -255,7 +255,7 @@ export const diagramStyles: DiagramStyle[] = [
     name: "Plated",
     theme: "Modern",
     description:
-      "Machined plates on a dot grid: containers lit from above with a bright top edge and a soft shadow, dot ports, filled chips, curves with dots running along.",
+      "Machined plates on a dot grid: containers lit from above with a soft shadow, dot ports, filled chips, curves with dots running along.",
     from: "Railway, Laravel Cloud and Supabase's canvases (Mobbin), the design system's Plated variation",
     tone: "indigo",
     field: "dots",
