@@ -136,7 +136,7 @@ export function FeatureGrid({
               {marker === "icon" && item.icon && (
                 <IconTile name={item.icon} tone={tone} />
               )}
-              {/* The number reads like a large icon: 40px, twice the card title, in a light indigo (design lead,
+              {/* The number reads like a large icon: 40px, twice the card title, in indigo (--web-number; design lead,
                   2026-12-01). */}
               {marker === "number" && (
                 <span className="font-mono text-(length:--qd-font-size-40) leading-none tracking-tight text-(--web-number) tabular-nums">

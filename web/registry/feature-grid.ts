@@ -55,7 +55,7 @@ export const featureGrid = defineSection<FeatureGridProps>({
     ],
     rules: [
       "Cards when each feature links somewhere; cells for a dense list without links.",
-      "Icons are Lucide, one per feature, on a small plate. Numbers only when the order means something; in cards and cells they read like a large icon, 40px mono in a light indigo (--web-number), twice the card title (design lead, 2026-12-01).",
+      "Icons are Lucide, one per feature, on a small plate. Numbers only when the order means something; in cards and cells they read like a large icon, 40px mono in indigo (--web-number: 400 on dark, 500 on light), twice the card title (design lead, 2026-12-01).",
       "Titles are card titles (20px, the heading weight); text is one or two lines.",
     ],
     anatomy: [

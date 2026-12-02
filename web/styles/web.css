@@ -444,8 +444,8 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-300);
-  /* A feature's large number, read like an icon: a light indigo (design lead, 2026-12-01). */
-  --web-number: var(--qd-color-indigo-300);
+  /* A feature's large number, read like an icon: indigo-400 on dark (design lead, 2026-12-01; 300 first). */
+  --web-number: var(--qd-color-indigo-400);
   --web-node: color-mix(in oklab, var(--web-indigo) 60%, var(--web-line-strong));
 }
 [data-web][data-theme="light"],
