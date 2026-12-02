@@ -5,13 +5,12 @@ import * as React from "react"
 import { Lock } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
-import { HugContext } from "@qdrant/product/lib/hug"
 import { PortalHost } from "@qdrant/product/lib/select"
 
 // A product screen shown the way qdrant.tech shows its screenshots (design lead, 2026-11-27): the whole app in a
 // browser window, a bezel of the website's plate with the three window dots, the app at its own size inside, scaled
 // down to fit the page and fading into it at the bottom. The app is drawn at `width` by `height` CSS px; the window
-// scales to its container, up to `maxWidth`, and ends just under the screen's content when that's shorter than `height`. Under `minScale` (a phone) it keeps that scale and runs off the screen's
+// scales to its container, up to `maxWidth`. Under `minScale` (a phone) it keeps that scale and runs off the screen's
 // right edge, past the page's margin, like Linear's (design lead, 2026-11-30): a phone sees the desktop app from its
 // top-left corner, its side menu and the start of the screen, never the app's own phone layout. Product UI, so it sits in data-context="product" and its
 // accent is indigo. The app inside is interactive (design lead, 2026-11-30): one labelled group for assistive tech,
@@ -177,13 +176,7 @@ export function BrowserWindow({
 }) {
   const { bezel, bar } = chromes[chrome]
   const frameW = width + bezel * 2
-  // The app hugs its screen (design lead, 2026-11-30): the window ends just under the screen's last part, up to
-  // `height`; a longer screen is cut there and fades into the page.
-  const [screen, setScreen] = React.useState<number>()
-  const clip = React.useRef<HTMLDivElement>(null)
-  const hug = React.useMemo(() => ({ report: setScreen, clip }), [])
-  const cut = screen === undefined || screen > height
-  const frameH = (cut ? height : screen) + bar
+  const frameH = height + bar
   const ref = React.useRef<HTMLDivElement>(null)
   const [scale, setScale] = React.useState(Math.min(1, maxWidth / frameW))
   // How far past its container the window runs on a phone: to the screen's right edge.
@@ -219,7 +212,6 @@ export function BrowserWindow({
     // The outer box measures the page's column; the window inside runs past it to the screen's edge on a phone.
     <div ref={ref} className={cn("w-full", className)} style={{ maxWidth }}>
       <div
-        ref={clip}
         role={still ? "img" : "group"}
         aria-label={label}
         // A section may turn pointer events off on a bare visual (the hero); an interactive window takes them back. Clip,
@@ -248,11 +240,11 @@ export function BrowserWindow({
               address={address}
               caption={caption}
             >
-              <HugContext.Provider value={hug}>{children}</HugContext.Provider>
+              {children}
             </Frame>
           </div>
         </PortalHost>
-        {fade && cut && (
+        {fade && (
           <div
             aria-hidden
             className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-b from-transparent to-background"

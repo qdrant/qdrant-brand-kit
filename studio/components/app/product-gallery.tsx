@@ -282,7 +282,7 @@ const containers: {
       <ProductInset
         label="Qdrant Cloud Console: a cluster's overview"
         width={1100}
-        height={900}
+        height={810}
         zoom={0.5}
       >
         <ProductApp

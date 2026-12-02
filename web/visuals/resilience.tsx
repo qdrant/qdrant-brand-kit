@@ -34,7 +34,7 @@ export function ConsoleClusterOverview() {
     <ProductInset
       label="Qdrant Cloud console: a cluster's overview"
       width={1100}
-      height={900}
+      height={810}
       zoom={0.5}
       still
     >
