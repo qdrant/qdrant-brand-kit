@@ -30,7 +30,7 @@ export function ResiliencePage() {
 
   return (
     <main data-web data-context="marketing" className="bg-background text-foreground">
-      <Navbar variant="full" menus={menus} {...navActions} />
+      <Navbar menus={menus} {...navActions} />
       <Hero layout="split" {...resilienceHero} visual={<ConsoleClusterSetup />} />
       <FeatureGrid
         header={resilienceHowItWorks.header}
