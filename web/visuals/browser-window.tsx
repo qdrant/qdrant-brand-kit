@@ -30,7 +30,7 @@ const BAR = 40 // the top bar with the dots
 export type WindowChrome = "plate" | "glass" | "titlebar" | "mono" | "bare"
 
 // Each frame's bezel and bar, px at the app's own size, or `side` in px on the page (glass); and its top corners, for
-// the hover line to follow (app px, plus the side).
+// the hover glow to follow (app px, plus the side).
 const chromes: Record<
   WindowChrome,
   { bezel: number; bar: number; radius: number; side?: number }
@@ -42,12 +42,11 @@ const chromes: Record<
   bare: { bezel: 0, bar: 0, radius: 16 },
 }
 
-// The hover line (testing on the pages, design lead, 2026-12-01; it replaced W-03's edge glow the same day): a line
-// along the window's top and sides running indigo to purple to amaranth, behind the glass, so the glass softens it,
-// shown faintly only while the pointer is over the window. No light on the page behind. The palette's colors,
-// aria-hidden.
-const glowColors =
-  "var(--qd-color-indigo-400), var(--qd-color-purple-400), var(--qd-color-amaranth-400)"
+// The hover glow (testing on the pages, design lead, 2026-12-01; after W-03's edge glow and a line along the whole
+// frame, the same day): an indigo light that follows the pointer, behind the glass, so the glass softens it, lighting
+// only the glass (its bar and sides) near the pointer while it's over the window. No light on the page behind.
+// The palette's indigo, aria-hidden.
+const GLOW_RADIUS = 220 // px on the page
 
 function Dots() {
   return (
@@ -196,7 +195,7 @@ export function BrowserWindow({
   // The address in the title bar, and the caption across a mono bar.
   address?: string
   caption?: string
-  // The hover line (testing): a faint line along the window's edge, behind the glass, while the pointer is over it.
+  // The hover glow (testing): an indigo light in the glass that follows the pointer while it's over the window.
   glow?: boolean
   className?: string
   children: React.ReactNode
@@ -205,6 +204,7 @@ export function BrowserWindow({
   const frameW = width + bezel * 2
   const frameH = height + bar
   const ref = React.useRef<HTMLDivElement>(null)
+  const light = React.useRef<HTMLDivElement>(null)
   const [scale, setScale] = React.useState(Math.min(1, maxWidth / frameW))
   // How far past its container the window runs on a phone: to the screen's right edge.
   const [bleed, setBleed] = React.useState(0)
@@ -254,19 +254,33 @@ export function BrowserWindow({
           !still && "pointer-events-auto"
         )}
         style={{ height: frameH * scale, marginRight: -bleed }}
+        // The glow follows the pointer: its place goes straight into the light's style, with no render.
+        onPointerMove={
+          glow
+            ? (e) => {
+                const el = light.current
+                if (!el) return
+                const box = e.currentTarget.getBoundingClientRect()
+                el.style.setProperty("--glow-x", `${e.clientX - box.left}px`)
+                el.style.setProperty("--glow-y", `${e.clientY - box.top}px`)
+              }
+            : undefined
+        }
       >
         {glow && (
-          // The line: a gradient band on the window's top and sides, its middle masked out, drawn first so the glass
-          // sits over it and softens it. Hidden until the pointer is over the window.
+          // The light: an indigo glow at the pointer, shown only in the glass (the bar and the sides; the app's area
+          // masked out), drawn first so the glass sits over it and softens it. Hidden until the pointer is over the
+          // window.
           <div
+            ref={light}
             aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/window:opacity-60"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/window:opacity-100"
             style={{
-              // As wide as the glass's side and rim, so it tints the glass faintly; a thin line vanishes in its blur.
-              border: `${sidePx ? sidePx + 1 : 2}px solid transparent`,
-              borderBottom: 0,
+              borderStyle: "solid",
+              borderColor: "transparent",
+              borderWidth: `${bar * scale + edge * scale}px ${sidePx ? sidePx + 1 : 2}px 0`,
               borderRadius: `${outer}px ${outer}px 0 0`,
-              background: `linear-gradient(to right, ${glowColors}) border-box`,
+              background: `radial-gradient(${GLOW_RADIUS}px circle at var(--glow-x, -999px) var(--glow-y, -999px), color-mix(in oklab, var(--qd-color-indigo-400) 70%, transparent), transparent 70%) border-box`,
               mask: "linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0)",
               maskComposite: "exclude",
             }}
