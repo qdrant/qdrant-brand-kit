@@ -49,7 +49,6 @@ function CanvasFrame({
     <figure className="flex w-[1440px] shrink-0 flex-col gap-4">
       <figcaption className="flex items-baseline gap-4 text-[28px] text-muted-foreground">
         <span className="font-medium text-foreground">{label}</span>
-        <span className="font-mono text-[22px] uppercase">{theme}</span>
         {proposal && (
           <span className="rounded-md border-2 border-dashed border-current px-3 font-mono text-[22px] text-(--qd-color-secondary) uppercase">
             Proposal
