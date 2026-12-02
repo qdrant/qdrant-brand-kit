@@ -65,11 +65,13 @@ export function FeatureGrid({
             const tone = (item.tone as Tone) ?? (tones === "mixed" ? toneAt(i) : tones)
             return (
               // The icon and the heading side by side, centered on each other; the description beside them, 48px
-              // away, and all of it aligned to the top of the row (design lead, 2026-11-24).
+              // away, and all of it aligned to the top of the row (design lead, 2026-11-24). On phones the last row
+              // has no line under it: the next section's seam is the list's end, so there'd be two (marketing
+              // designer, 2026-12-01).
               <li
                 key={item.id ?? `${item.title}-${i}`}
                 id={item.id}
-                className="group/row grid scroll-mt-24 gap-y-4 border-b border-(--web-line) py-7 sm:grid-cols-2 sm:items-start sm:gap-x-12"
+                className="group/row grid scroll-mt-24 gap-y-4 border-b border-(--web-line) py-7 max-md:last:border-b-0 sm:grid-cols-2 sm:items-start sm:gap-x-12"
               >
                 <div className="flex items-center gap-4">
                   {marker === "icon" && item.icon ? (

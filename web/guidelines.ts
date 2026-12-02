@@ -271,8 +271,8 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Rails, seams and nodes",
-        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 24px outside the container (the rails), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23).",
-        decided: "Design lead, 2026-11-21 and 2026-11-24",
+        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 24px outside the container (the rails), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23). On phones, under 768px, there's no vertical line on the screen's edges: the rails would sit on them, so they're hidden there with the stars where they meet the seams, and the seams stay (marketing designer, 2026-12-01). Every page built from Section gets it, so a new page needs nothing of its own.",
+        decided: "Design lead, 2026-11-21 and 2026-11-24; marketing designer, 2026-12-01 (phones)",
         source: "web/styles/web.css",
       },
       {
@@ -319,8 +319,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A grid's lines are one color, inside and out",
-        text: "In a hairline grid of cells, the outer and inner lines are the same hairline as the rails and seams, and the grid's sides sit on the rails. A cell's background never covers a line.",
-        decided: "Design lead, 2026-11-22",
+        text: "In a hairline grid of cells, the outer and inner lines are the same hairline as the rails and seams, and the grid's sides sit on the rails. A cell's background never covers a line. On phones, under 768px, the grid drops its two sides, which would sit on the screen's edges, and keeps its inner lines (marketing designer, 2026-12-01).",
+        decided: "Design lead, 2026-11-22; marketing designer, 2026-12-01 (phones)",
         source: "web/styles/web.css (.web-grid)",
       },
       {
@@ -355,8 +355,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A row's icon sits with its title, and the row reads from the top",
-        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line.",
-        decided: "Design lead, 2026-11-24",
+        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line. Each row has a hairline under it, except, on phones (under 768px), the list's last row: the next section's seam ends the list there, so the two lines never stack (marketing designer, 2026-12-01). It holds wherever the list is used.",
+        decided: "Design lead, 2026-11-24; marketing designer, 2026-12-01 (last row on phones)",
         source: "web/sections/feature-grid.tsx (index)",
       },
       {
