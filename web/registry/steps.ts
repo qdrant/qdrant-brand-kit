@@ -28,7 +28,7 @@ export const steps = defineSection<StepsProps>({
       description: "Each step on a plate, the plates joined by a line through a node.",
       props: { header, steps: hybridSteps.steps, layout: "pipeline" },
       proposal:
-        "Steps as the stages of a pipeline, the way a CI run or a deploy is drawn in developer tools: each a plate with its position (1/3), joined by the page's own line and node, the first node lit. Combines Railway's build-and-deploy cards with our rails.",
+        "Steps as the stages of a pipeline, the way a CI run or a deploy is drawn in developer tools: each a plate with its label, joined by the page's own line and a filled node. Combines Railway's build-and-deploy cards with our rails.",
     },
   ],
   docs: {

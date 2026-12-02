@@ -55,7 +55,8 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         <ol className={cn("web-grid grid-cols-1", cols)}>
           {steps.map((s, i) => (
             <li key={i} className="flex flex-col gap-3 px-6 pt-8 pb-10">
-              <span className="font-mono text-6xl tracking-tight text-muted-foreground tabular-nums">
+              {/* In the indigo of every large number on the site, --web-number (design lead, 2026-12-01). */}
+              <span className="font-mono text-6xl tracking-tight text-(--web-number) tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               {/* The big number is the step's label; a label of its own shows only when the step has one (2026-11-26). */}
@@ -79,17 +80,14 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
               {i < steps.length - 1 && (
                 <span aria-hidden className="absolute top-1/2 -right-12 hidden w-12 items-center md:flex">
                   <span className="h-px flex-1 bg-(--web-line-strong)" />
-                  <Node solid active={i === 0} className="mx-auto" />
+                  {/* Every node between the plates filled, like the first one (design lead, 2026-12-01). */}
+                  <Node solid active className="mx-auto" />
                   <span className="h-px flex-1 bg-(--web-line-strong)" />
                 </span>
               )}
               <Plate as="div" className="flex flex-1 flex-col gap-3 rounded-xl p-6">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-muted-foreground uppercase">{label(s, i)}</span>
-                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                    {i + 1}/{steps.length}
-                  </span>
-                </div>
+                {/* The label alone: no 1/3 count beside it (design lead, 2026-12-01). */}
+                <span className="font-mono text-xs text-muted-foreground uppercase">{label(s, i)}</span>
                 {s.title && <h3 className={heading.card}>{s.title}</h3>}
                 <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
               </Plate>
