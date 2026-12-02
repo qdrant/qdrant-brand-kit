@@ -9,7 +9,7 @@ import { definePattern } from "./types"
 // - Stars as little squares, crisp on the pixel grid like LEDs, sparse and placed at random, in three depths: faint dust,
 //   plain stars, and a few bright ones with a soft halo in the palette's blues, indigo and purple. Only some of the
 //   bright ones blink, slowly. A few out-of-focus discs, barely there, give depth.
-// - A very subtle, dark light at the bottom, in the palette's blue, rising from the bottom edge.
+// - A very subtle, dark light at the bottom, in the palette's blue, rising softly from the bottom edge.
 // No star sits under the section's own text, buttons or prompt (web/guidelines.ts, "Patterns and illustrations may
 // hold text"). Its colors are in web.css (.web-space), dark and light.
 
@@ -99,15 +99,23 @@ const scene: CanvasScene<State> = {
   },
   draw(ctx, s, t, _pointer, { width, height }) {
     ctx.clearRect(0, 0, width, height)
-    // The light at the bottom: the palette's blue rising from the bottom edge over the lower third.
-    const top = height - Math.min(height * 0.45, 300)
-    const light = ctx.createLinearGradient(0, top, 0, height)
+    // The light at the bottom: the palette's blue rising from the bottom edge over the lower 60% (480px at most), on a
+    // smoothstep curve so it starts softly and reaches its full strength at the bottom edge without a band; the
+    // brighter edge color only blends in over the lower half (design lead, 2026-12-01: subtler and more gradual,
+    // still blue at the very bottom; it was the lower 45%, 300px at most, at full strength in the edge color).
+    const top = height - Math.min(height * 0.6, 480)
     const { deep, near, strength } = s.light
-    light.addColorStop(0, alpha(deep, 0))
-    light.addColorStop(0.55, alpha(deep, strength * 0.25))
-    light.addColorStop(0.85, alpha(deep, strength * 0.7))
-    light.addColorStop(1, alpha(near, strength))
+    const ease = (x: number) => x * x * (3 - 2 * x)
+    const light = ctx.createLinearGradient(0, top, 0, height)
+    const edge = ctx.createLinearGradient(0, top, 0, height)
+    for (let i = 0; i <= 20; i += 1) {
+      const x = i / 20
+      light.addColorStop(x, alpha(deep, strength * ease(x)))
+      edge.addColorStop(x, alpha(near, strength * 0.5 * ease(Math.max(0, (x - 0.5) / 0.5))))
+    }
     ctx.fillStyle = light
+    ctx.fillRect(0, top, width, height - top)
+    ctx.fillStyle = edge
     ctx.fillRect(0, top, width, height - top)
     for (const b of s.blurs) {
       const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r)
