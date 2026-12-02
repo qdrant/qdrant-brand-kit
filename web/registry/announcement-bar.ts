@@ -13,7 +13,7 @@ export const announcementBar = defineSection<AnnouncementBarProps>({
     {
       id: "release",
       name: "Release",
-      description: "A mono version tag, the news and a link. The whole bar is the link.",
+      description: "The news with its version as a mono tag, and a link. The whole bar is the link.",
       props: announcement,
     },
     {
@@ -32,9 +32,10 @@ export const announcementBar = defineSection<AnnouncementBarProps>({
       "One line on desktop. If it wraps at 1200px, shorten the text.",
       "The link names where it goes (Read the release notes), never Click here.",
       "It sits on the raised surface, one step from the page, with a hairline below.",
+      "The version shows once: when the text names the tag (Qdrant 1.20), the tag takes its place in the line; otherwise it leads it (design lead, 2026-12-01).",
     ],
     anatomy: [
-      { part: "Tag", note: "Optional. Mono, in an outline badge: a version number or a one-word label." },
+      { part: "Tag", note: "Optional. Mono, in an outline badge: a version number or a one-word label. In the text where the text names it, before it otherwise." },
       { part: "Text", note: "The news, in the text color." },
       { part: "Link", note: "In primary/text with an arrow that nudges on hover." },
     ],
