@@ -353,9 +353,18 @@ async function render(browser, base, pg, width, theme) {
 // The checks: each turns a render into findings. A finding: check, severity (fail or warn), where, what, a detail.
 
 const RASTER = /\.(png|jpe?g|webp|avif|gif|bmp)(\?|#|$)/i
-// Photos of people stay photos, loaded from qdrant.tech (design lead, 2026-12-02): only these folders on qdrant.tech
-// pass the raster check, so a screenshot or an icon from the site still fails.
-const PEOPLE = ["/img/stars/", "/img/stars-program/hero-portrait-", "/img/customers/"]
+// Photos of people stay photos, and so do the Demo page's screenshots, loaded from qdrant.tech (design lead,
+// 2026-12-02): only these folders on qdrant.tech pass the raster check, so any other screenshot or an icon from the
+// site still fails.
+const PEOPLE = [
+  "/img/stars/",
+  "/img/stars-program/hero-portrait-",
+  "/img/customers/",
+  "/img/leadership/",
+  "/img/about-us/team",
+  "/img/carousel/qdrant-people-",
+]
+const DEMOS = ["/img/demos/"]
 const near = (a, b) => {
   const p = (s) => (s.match(/[\d.]+/g) || []).map(Number)
   const x = p(a), y = p(b)
@@ -429,7 +438,7 @@ function checks(r) {
     const raster = url.startsWith("data:") ? /^data:image\/(png|jpe?g|webp|avif|gif)/i.test(url) : RASTER.test(inner) || /image\/(png|jpe?g|webp|avif|gif)/.test(type)
     if (!raster) continue
     if (u.hostname === "avatars.githubusercontent.com") continue
-    if (u.hostname === "qdrant.tech" && PEOPLE.some((p) => inner.startsWith(p))) continue
+    if (u.hostname === "qdrant.tech" && [...PEOPLE, ...DEMOS].some((p) => inner.startsWith(p))) continue
     if (inner.includes("/web/assets/blog/") && blogPage) continue
     const name = url.startsWith("data:") ? url.slice(0, 40) + "…" : inner.split("/").slice(-3).join("/")
     add("raster", "fail", im.section, `Raster image ${name} (${im.how} on \`${im.el}\`)${im.inProduct ? " in a product screen" : ""}`, null)
