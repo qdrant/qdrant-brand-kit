@@ -1,10 +1,10 @@
-// Partner and integration logos (design lead, 2026-12-02: "use their logos in SVG"), in web/assets/logos/partners and
-// web/assets/logos/integrations, shown in one color that follows the theme (lib/brand-logo.tsx), like the customer
+// Partner, integration and investor logos (design lead, 2026-12-02: "use their logos in SVG"), in web/assets/logos/partners,
+// web/assets/logos/integrations and web/assets/logos/investors, shown in one color that follows the theme (lib/brand-logo.tsx), like the customer
 // logos. Each file is the company's own: qdrant.tech's SVG where it had one, or else, for the PNGs and the logos
 // qdrant.tech draws inside a tile, the company's press kit, brand page, site, GitHub, or a public-domain file on Wikimedia
 // Commons (read 2026-12-02; never a logo site), trimmed to the artwork and minified with SVGO, paths and shapes as
 // published. `from` is where each one came from. A company whose logo has no vector file of its own, or exists only
-// inside a tile, an outlined script or a traced raster, or whose mark turns solid in one color (its white knock-outs fill in), keeps its name as text: AutoGen, CrewAI, LangChain4j, Microsoft GraphRAG, Microsoft NLWeb, Semantic-Router, txtai, VoltAgent, Chonkie, CocoIndex, Kotaemon, Pipedream, Vectorize.io, OpenLIT, Antz AI, Genesis Data Culture, Tegara Corporation, FiftyOne, LlamaIndex, Testcontainers, Power Apps, Mixedbread (a traced raster) and OpenLLMetry (the only file is Traceloop's wordmark) (the review, 2026-12-03).
+// inside a tile, an outlined script or a traced raster, or whose mark turns solid in one color (its white knock-outs fill in), keeps its name as text: AutoGen, CrewAI, LangChain4j, Microsoft GraphRAG, Microsoft NLWeb, Semantic-Router, txtai, VoltAgent, Chonkie, CocoIndex, Kotaemon, Pipedream, Vectorize.io, OpenLIT, Antz AI, Genesis Data Culture, Tegara Corporation; the investors IBB Ventures (its three overlapping circles merge into one shape) and 42CAP (its file wraps a raster image); FiftyOne, LlamaIndex, Testcontainers, Power Apps, Mixedbread (a traced raster) and OpenLLMetry (the only file is Traceloop's wordmark) (the review, 2026-12-03).
 
 export type BrandLogoData = {
   id: string
@@ -76,6 +76,10 @@ export const brandLogos: BrandLogoData[] = [
   { id: "integrations/tooljet", name: "ToolJet", width: 154.92, height: 24, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/ToolJet/ToolJet/develop/docs/static/img/Logomark.svg" } },
   { id: "integrations/datadog", name: "Datadog", width: 22.42, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/datadog.svg" } },
   { id: "integrations/newrelic", name: "New Relic", width: 20.78, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/newrelic.svg" } },
+  { id: "investors/avp", name: "AVP", width: 61.52, height: 28, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/investors/avp.svg" } },
+  { id: "investors/bosch-ventures", name: "Bosch Ventures", width: 111.21, height: 44, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/investors/bosch-ventures.svg" } },
+  { id: "investors/spark-capital", name: "Spark Capital", width: 307.6, height: 40, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/investors/spark-capital.svg" } },
+  { id: "investors/unusual-ventures", name: "Unusual Ventures", width: 166.47, height: 35.85, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/investors/unusual-ventures.svg" } },
   { id: "partners/aws", name: "Amazon Web Services", width: 478.05, height: 295.83, from: { kind: "Company site", url: "https://aws.amazon.com/" } },
   { id: "partners/google-cloud", name: "Google Cloud", width: 176.87, height: 27.71, from: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Google_Cloud_logo.svg" } },
   { id: "partners/azure", name: "Microsoft Azure", width: 87.99, height: 82.91, from: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Microsoft_Azure.svg" } },

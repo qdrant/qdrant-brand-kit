@@ -1,8 +1,7 @@
 // Copy from the current qdrant.tech (read 2026-11-21), verbatim, for the listings and content sections: page
 // headers (/blog/, /customers/, /integrations/), blog posts (/blog/), articles (/articles/) and courses (/course/),
-// the customer directory with its filters (/customers/, each card's own industry, product, size, geography and use
-// cases), the integrations directory (/integrations/), events (/events/), the opening of a post
-// (/blog/qdrant-1.20.x/), the first sections of the privacy policy (/legal/privacy-policy/), releases (the
+// the integrations directory (/integrations/), events (/events/), the opening of a post
+// (/blog/qdrant-1.20.x/), releases (the
 // qdrant/qdrant GitHub releases) and the 404 page (/404). Where a passage was long, only its first full sentence is
 // used, never a paraphrase. Inline code is marked with backticks and bold with **, as on the pages. Labels the site
 // has no copy for (a result count, an empty state, a placeholder quote) are marked as placeholders where they're set.
@@ -14,7 +13,9 @@ import type { Link } from "./site"
 // A block of long-form text, for the article and legal sections. Text can mark `code` and **bold**.
 export type ProseBlock =
   | { type: "h2" | "h3"; id: string; text: string }
-  | { type: "p"; text: string }
+  // A "\n" in a paragraph reads as a space, as in HTML; `lines` keeps each one as a line break, for text that is
+  // set in lines, like an address.
+  | { type: "p"; text: string; lines?: boolean }
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "code"; code: string; title?: string }
   | { type: "quote"; text: string; cite?: string }
@@ -25,13 +26,6 @@ export type ProseBlock =
 
 // ---------------------------------------------------------------------------------------------------------------
 // Page headers
-
-// /customers/: the hero's label, title and button.
-export const customersHeader = {
-  kicker: "Customer Case Studies",
-  title: "Explore What Leading Teams Build with Qdrant",
-  primary: { label: "Talk to Sales", href: "/contact-us/" } as Link,
-}
 
 // /integrations/: the title, the line under it and its two links.
 export const integrationsHeader = {
@@ -184,70 +178,9 @@ export type DirectoryItem = {
   title: string
   meta?: string
   href: string
+  // A customer's logo: an id in content/customer-logos.ts.
+  logo?: string
   facets: Record<string, string[]>
-}
-
-export const customerDirectory = {
-  filterTitle: "Filter and Sort",
-  searchPlaceholder: "Search Customer Stories",
-  clearLabel: "Clear Filters",
-  groups: [
-    { id: "industry", label: "Industry", options: ["Customer support", "Developer tools", "E-commerce", "Financial services", "GovTech", "Healthcare", "Hospitality", "Legal tech", "Media and entertainment", "Security", "Technology", "Telecommunications"] },
-    { id: "product", label: "Product", options: ["Hybrid", "Qdrant Cloud", "Qdrant Enterprise", "Self-managed"] },
-    { id: "size", label: "Size", options: ["1-50", "51-200", "201-1000", "1000+"] },
-    { id: "geography", label: "Geography", options: ["Asia Pacific", "Europe", "Global", "North America"] },
-    { id: "useCase", label: "Use Case(s)", options: ["Customer support", "E-commerce discovery", "Generative AI", "Graph RAG", "Hybrid search", "Media search", "Multimodal search", "Patent and legal research", "RAG", "Real-time analytics", "Recommendations", "Semantic search", "Threat detection"] },
-  ] as FacetGroup[],
-  items: [
-    { name: "Alhena AI", title: "How Alhena AI unified its AI stack and improved ecommerce conversions with Qdrant", meta: "6 min read", href: "/blog/case-study-alhena/", facets: { industry: ["E-commerce"], product: ["Qdrant Cloud"], size: ["51-200"], geography: ["Europe"], useCase: ["Customer support", "E-commerce discovery", "Generative AI"] } },
-    { name: "&AI", title: "How &AI scaled global legal retrieval with Qdrant", meta: "5 min read", href: "/blog/case-study-and-ai/", facets: { industry: ["Legal tech"], product: ["Qdrant Cloud"], size: ["51-200"], geography: ["Europe"], useCase: ["Patent and legal research", "RAG", "Hybrid search"] } },
-    { name: "Anima Health", title: "How Anima Health scaled clinical document intelligence with Qdrant", meta: "5 min read", href: "/blog/case-study-anima-health/", facets: { industry: ["Healthcare"], product: ["Self-managed"], size: ["51-200"], geography: ["Europe"], useCase: ["RAG", "Customer support", "Real-time analytics"] } },
-    { name: "Aracor", title: "Precision at Scale: How Aracor Accelerated Legal Due Diligence with Hybrid Vector Search", meta: "3 min read", href: "/blog/case-study-aracor/", facets: { industry: ["Legal tech"], product: ["Hybrid"], size: ["1-50"], geography: ["North America"], useCase: ["Patent and legal research", "Hybrid search", "RAG"] } },
-    { name: "Bazaarvoice", title: "How Bazaarvoice scaled AI-powered product insights with Qdrant", meta: "6 min read", href: "/blog/case-study-bazaarvoice/", facets: { industry: ["E-commerce"], product: ["Hybrid"], size: ["1000+"], geography: ["North America"], useCase: ["E-commerce discovery", "Recommendations", "Real-time analytics"] } },
-    { name: "Bloop", title: "Powering Bloop semantic code search", meta: "4 min read", href: "/blog/case-study-bloop/", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["1-50"], geography: ["Europe"], useCase: ["Semantic search", "RAG"] } },
-    { name: "Cosmos", title: "How Cosmos delivered editorial-grade visual search with Qdrant", meta: "5 min read", href: "/blog/case-study-cosmos/", facets: { industry: ["Media and entertainment"], product: ["Qdrant Cloud"], size: ["1-50"], geography: ["North America"], useCase: ["Multimodal search", "Hybrid search", "Media search"] } },
-    { name: "Dailymotion", title: "Dailymotion's Journey to Crafting the Ultimate Content-Driven Video Recommendation Engine with Qdrant Vector Search", meta: "7 min read", href: "/blog/case-study-dailymotion/", facets: { industry: ["Media and entertainment"], product: ["Self-managed"], size: ["201-1000"], geography: ["Europe"], useCase: ["Recommendations", "Media search", "Real-time analytics"] } },
-    { name: "Data Graphs", title: "How Data Graphs Built a True Hybrid Graph RAG Platform - Qdrant", meta: "6 min read", href: "/blog/case-study-datagraphs/", facets: { industry: ["Developer tools"], product: ["Hybrid"], size: ["51-200"], geography: ["Europe"], useCase: ["Customer support", "Graph RAG", "Generative AI"] } },
-    { name: "Deutsche Telekom", title: "How Deutsche Telekom Built a Multi-Agent Enterprise Platform Leveraging Qdrant", meta: "6 min read", href: "/blog/case-study-deutsche-telekom/", facets: { industry: ["Telecommunications"], product: ["Qdrant Enterprise"], size: ["1000+"], geography: ["Europe"], useCase: ["Customer support", "RAG", "Generative AI"] } },
-    { name: "Dragonfruit AI", title: "How Dragonfruit AI scaled real-time computer vision with Qdrant", meta: "4 min read", href: "/blog/case-study-dragonfruit/", facets: { industry: ["Security"], product: ["Self-managed"], size: ["51-200"], geography: ["North America"], useCase: ["Multimodal search", "Real-time analytics", "Threat detection"] } },
-    { name: "Dust", title: "How Dust Scaled to 5,000+ Data Sources with Qdrant", meta: "4 min read", href: "/blog/case-study-dust-v2/", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["51-200"], geography: ["Europe"], useCase: ["RAG", "Semantic search", "Customer support"] } },
-    { name: "FAZ", title: "How FAZ unlocked 75 years of journalism with Qdrant", meta: "6 min read", href: "/blog/case-study-faz/", facets: { industry: ["Media and entertainment"], product: ["Hybrid"], size: ["1000+"], geography: ["Europe"], useCase: ["Hybrid search", "Media search", "Semantic search"] } },
-    { name: "Fieldy AI", title: "How Fieldy AI Achieved Reliable AI Memory with Qdrant", meta: "4 min read", href: "/blog/case-study-fieldy/", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["1-50"], geography: ["Europe"], useCase: ["RAG", "Hybrid search", "Semantic search"] } },
-    { name: "Flipkart", title: "Building real-time multimodal similarity search in Flipkart Trust & Safety with Qdrant", meta: "3 min read", href: "/blog/case-study-flipkart/", facets: { industry: ["E-commerce"], product: ["Self-managed"], size: ["1000+"], geography: ["Asia Pacific"], useCase: ["Threat detection", "Multimodal search", "Real-time analytics"] } },
-    { name: "Garden", title: "How Garden Scaled Patent Intelligence with Qdrant", meta: "3 min read", href: "/blog/case-study-garden-intel/", facets: { industry: ["Legal tech"], product: ["Qdrant Cloud"], size: ["1-50"], geography: ["North America"], useCase: ["Patent and legal research", "Semantic search", "Real-time analytics"] } },
-    { name: "GlassDollar", title: "How GlassDollar improved high-recall sourcing by migrating from Elasticsearch to Qdrant", meta: "5 min read", href: "/blog/case-study-glassdollar/", facets: { industry: ["Financial services"], product: ["Self-managed"], size: ["51-200"], geography: ["Europe"], useCase: ["Semantic search", "RAG", "Recommendations"] } },
-    { name: "GoodData", title: "How GoodData turbocharged AI analytics with Qdrant", meta: "3 min read", href: "/blog/case-study-gooddata/", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["201-1000"], geography: ["Europe"], useCase: ["Real-time analytics", "RAG", "Generative AI"] } },
-    { name: "Himalayas", title: "How Himalayas Built Semantic Job Matching for 100,000+ Remote Listings with Qdrant", meta: "5 min read", href: "/blog/case-study-himalayas/", facets: { industry: ["Technology"], product: ["Qdrant Cloud"], size: ["1-50"], geography: ["Global"], useCase: ["Semantic search", "Recommendations", "Hybrid search"] } },
-    { name: "HubSpot", title: "HubSpot & Qdrant: Scaling an Intelligent AI Assistant", meta: "3 min read", href: "/blog/case-study-hubspot/", facets: { industry: ["Customer support"], product: ["Qdrant Enterprise"], size: ["1000+"], geography: ["North America"], useCase: ["Customer support", "Recommendations", "RAG"] } },
-    { name: "Kairoswealth", title: "Kairoswealth & Qdrant: Transforming Wealth Management with AI-Driven Insights and Scalable Vector Search", meta: "3 min read", href: "/blog/case-study-kairoswealth/", facets: { industry: ["Financial services"], product: ["Self-managed"], size: ["1-50"], geography: ["Europe"], useCase: ["Recommendations", "RAG", "Generative AI"] } },
-    { name: "Kakao", title: "How Kakao Built an AI-Powered Internal Service Desk with Qdrant", meta: "5 min read", href: "/blog/case-study-kakao/", facets: { industry: ["Technology"], product: ["Self-managed"], size: ["1000+"], geography: ["Asia Pacific"], useCase: ["Customer support", "Hybrid search", "RAG"] } },
-    { name: "Kern AI", title: "Kern AI & Qdrant: Precision AI Solutions for Finance and Insurance", meta: "4 min read", href: "/blog/case-study-kern/", facets: { industry: ["Financial services"], product: ["Self-managed"], size: ["51-200"], geography: ["Europe"], useCase: ["Customer support", "RAG", "Semantic search"] } },
-    { name: "Lawme", title: "How Lawme Scaled AI Legal Assistants and Significantly Cut Costs with Qdrant", meta: "4 min read", href: "/blog/case-study-lawme/", facets: { industry: ["Legal tech"], product: ["Hybrid"], size: ["1-50"], geography: ["Asia Pacific"], useCase: ["Patent and legal research", "Hybrid search", "RAG"] } },
-    { name: "Lettria", title: "GraphRAG: How Lettria Unlocked 20% Accuracy Gains with Qdrant and Neo4j", meta: "13 min read", href: "/blog/case-study-lettria-v2/", facets: { industry: ["Legal tech"], product: ["Self-managed"], size: ["51-200"], geography: ["Europe"], useCase: ["RAG", "Hybrid search", "Patent and legal research"] } },
-    { name: "Lyzr", title: "How Lyzr Supercharged AI Agent Performance with Qdrant", meta: "5 min read", href: "/blog/case-study-lyzr/", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["51-200"], geography: ["Asia Pacific"], useCase: ["RAG", "Generative AI", "Customer support"] } },
-    { name: "Mixpeek", title: "How Mixpeek Uses Qdrant for Efficient Multimodal Feature Stores", meta: "4 min read", href: "/blog/case-study-mixpeek/", facets: { industry: ["Media and entertainment"], product: ["Self-managed"], size: ["1-50"], geography: ["North America"], useCase: ["Multimodal search", "RAG", "Media search"] } },
-    { name: "My AskAI", title: "How My AskAI Built Self-Improving Support Agents", meta: "6 min read", href: "/blog/case-study-my-askai/", facets: { industry: ["Customer support"], product: ["Qdrant Cloud"], size: ["1-50"], geography: ["Europe"], useCase: ["Customer support", "RAG", "Hybrid search"] } },
-    { name: "Nyris", title: "Nyris & Qdrant: How Vectors are the Future of Visual Search", meta: "6 min read", href: "/blog/case-study-nyris/", facets: { industry: ["E-commerce"], product: ["Self-managed"], size: ["51-200"], geography: ["Europe"], useCase: ["Multimodal search", "E-commerce discovery", "Media search"] } },
-    { name: "OpenTable", title: "How OpenTable Reinvented Restaurant Discovery with Qdrant", meta: "3 min read", href: "/blog/case-study-opentable/", facets: { industry: ["Hospitality"], product: ["Qdrant Cloud"], size: ["1000+"], geography: ["North America"], useCase: ["Generative AI", "RAG", "Semantic search"] } },
-    { name: "Pariti", title: "How Pariti Doubled Its Fill Rate with Qdrant", meta: "4 min read", href: "/blog/case-study-pariti/", facets: { industry: ["Technology"], product: ["Qdrant Cloud"], size: ["1-50"], geography: ["Global"], useCase: ["Recommendations", "Semantic search", "Real-time analytics"] } },
-    { name: "Pathwork", title: "Pathwork Optimizes Life Insurance Underwriting with Precision Vector Search", meta: "3 min read", href: "/blog/case-study-pathwork/", facets: { industry: ["Financial services"], product: ["Qdrant Cloud"], size: ["1-50"], geography: ["North America"], useCase: ["RAG", "Recommendations", "Real-time analytics"] } },
-    { name: "Pento", title: "How Pento modeled aesthetic taste with Qdrant", meta: "9 min read", href: "/blog/case-study-pento/", facets: { industry: ["Technology"], product: ["Self-managed"], size: ["1-50"], geography: ["Europe"], useCase: ["Recommendations", "Semantic search", "Multimodal search"] } },
-    { name: "Pienso", title: "Pienso & Qdrant: Future Proofing Generative AI for Enterprise-Level Customers", meta: "4 min read", href: "/blog/case-study-pienso/", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["51-200"], geography: ["North America"], useCase: ["Generative AI", "RAG", "Semantic search"] } },
-    { name: "Poliscope", title: "How Poliscope Made All of Germany's Local Politics Searchable on One Server with Qdrant", meta: "9 min read", href: "/blog/case-study-poliscope/", facets: { industry: ["GovTech"], product: ["Self-managed"], size: ["1-50"], geography: ["Europe"], useCase: ["Semantic search", "Hybrid search", "RAG"] } },
-    { name: "PortfolioMind", title: "How PortfolioMind Delivered Real-Time Crypto Intelligence with Qdrant", meta: "2 min read", href: "/blog/case-study-portfolio-mind/", facets: { industry: ["Financial services"], product: ["Qdrant Cloud"], size: ["1-50"], geography: ["Global"], useCase: ["Real-time analytics", "Recommendations", "Semantic search"] } },
-    { name: "QA.tech", title: "Empowering QA.tech’s Testing Agents with Real-Time Precision and Scale", meta: "4 min read", href: "/blog/case-study-qatech/", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["1-50"], geography: ["Europe"], useCase: ["Real-time analytics", "RAG", "Threat detection"] } },
-    { name: "Qovery", title: "How Qovery Accelerated Developer Autonomy with Qdrant", meta: "3 min read", href: "/blog/case-study-qovery/", facets: { industry: ["Developer tools"], product: ["Qdrant Cloud"], size: ["51-200"], geography: ["Europe"], useCase: ["Customer support", "RAG", "Real-time analytics"] } },
-    { name: "SayOne", title: "How SayOne Enhanced Government AI Services with Qdrant", meta: "3 min read", href: "/blog/case-study-sayone/", facets: { industry: ["Technology"], product: ["Hybrid"], size: ["201-1000"], geography: ["Asia Pacific"], useCase: ["Customer support", "RAG", "Real-time analytics"] } },
-    { name: "Shakudo", title: "Qdrant and Shakudo: Secure & Performant Vector Search in VPC Environments", meta: "3 min read", href: "/blog/case-study-shakudo/", facets: { industry: ["Developer tools"], product: ["Hybrid"], size: ["51-200"], geography: ["North America"], useCase: ["Semantic search", "RAG", "Recommendations"] } },
-    { name: "Sprinklr", title: "How Sprinklr Leverages Qdrant to Enhance AI-Driven Customer Experience Solutions", meta: "7 min read", href: "/blog/case-study-sprinklr/", facets: { industry: ["Customer support"], product: ["Qdrant Enterprise"], size: ["1000+"], geography: ["North America"], useCase: ["Customer support", "RAG", "Real-time analytics"] } },
-    { name: "Tavus", title: "How Tavus used Qdrant Edge to create conversational AI", meta: "4 min read", href: "/blog/case-study-tavus/", facets: { industry: ["Media and entertainment"], product: ["Self-managed"], size: ["51-200"], geography: ["North America"], useCase: ["Generative AI", "RAG", "Real-time analytics"] } },
-    { name: "Tripadvisor", title: "How Tripadvisor Drives 2 to 3x More Revenue with Qdrant-Powered AI", meta: "4 min read", href: "/blog/case-study-tripadvisor/", facets: { industry: ["Hospitality"], product: ["Qdrant Enterprise"], size: ["1000+"], geography: ["North America"], useCase: ["Recommendations", "Generative AI", "Multimodal search"] } },
-    { name: "TrustGraph", title: "How TrustGraph built enterprise-grade agentic AI with Qdrant", meta: "4 min read", href: "/blog/case-study-trustgraph/", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["1-50"], geography: ["Europe"], useCase: ["RAG", "Generative AI", "Semantic search"] } },
-    { name: "VISUA", title: "Using vector search for quality control and anomaly detection in computer vision.", meta: "5 min read", href: "/blog/case-study-visua/", facets: { industry: ["Security"], product: ["Self-managed"], size: ["51-200"], geography: ["Europe"], useCase: ["Multimodal search", "Threat detection", "Media search"] } },
-    { name: "Voiceflow", title: "Voiceflow & Qdrant: Powering No-Code AI Agent Creation with Scalable Vector Search", meta: "5 min read", href: "/blog/case-study-voiceflow/", facets: { industry: ["Customer support"], product: ["Qdrant Cloud"], size: ["201-1000"], geography: ["North America"], useCase: ["Customer support", "RAG", "Generative AI"] } },
-    { name: "Xaver", title: "How Xaver scaled personalized financial advice with Qdrant", meta: "5 min read", href: "/blog/case-study-xaver/", facets: { industry: ["Financial services"], product: ["Self-managed"], size: ["51-200"], geography: ["Europe"], useCase: ["Customer support", "RAG", "Recommendations"] } },
-    { name: "IrisAgent", title: "IrisAgent and Qdrant: Redefining Customer Support with AI", meta: "5 min read", href: "/blog/iris-agent-qdrant/", facets: { industry: ["Customer support"], product: ["Self-managed"], size: ["51-200"], geography: ["North America"], useCase: ["Customer support", "RAG", "Generative AI"] } },
-  ] as DirectoryItem[],
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -432,49 +365,6 @@ export const releasePost = {
     { type: "h3", id: "turbo8-datatype", text: "`turbo8` Datatype" },
     { type: "p", text: "`turbo8` stores each dimension in 1 byte, half the size of `float16`. We benchmarked it separately, on 11 datasets. The following chart shows recall@10 for `turbo8` compared to `turbo4` and `float16` on six of them. Benchmarks ran on x86 with HNSW configured with `m=16` and `ef_construct=100`, searching with `hnsw_ef=128`." },
     { type: "figure", label: "Chart", caption: "Recall@10 for turbo4, turbo8, and float16 on six datasets, ordered by vector dimensions." },
-  ] as ProseBlock[],
-}
-
-// ---------------------------------------------------------------------------------------------------------------
-// Legal: /legal/privacy-policy/ from its start through 1.5, and the first three paragraphs of section 2, verbatim
-// (links kept as their text). The policy goes on from there; a page supplies the rest.
-
-export const privacyPolicy = {
-  title: "Privacy Policy",
-  contentsTitle: "Contents",
-  blocks: [
-    { type: "h2", id: "1-introduction", text: "1. Introduction" },
-    { type: "p", text: "In the following, we provide information about the collection of personal data when using:" },
-    { type: "list", items: ["our website (https://qdrant.tech)", "our Cloud Panel (https://cloud.qdrant.io/)", "Qdrant’s social media profiles."] },
-    { type: "p", text: "Personal data is any data that can be related to a specific natural person, such as their name or IP address." },
-    { type: "h3", id: "11-contact-details", text: "1.1. Contact details" },
-    { type: "p", text: "The controller within the meaning of Art. 4 para. 7 EU General Data Protection Regulation (GDPR) is Qdrant Solutions GmbH, Chausseestraße 86, 10115 Berlin, Germany, email: info@qdrant.com. We are legally represented by André Zayarni." },
-    { type: "p", text: "Our data protection officer can be reached via heyData GmbH, Schützenstraße 5, 10117 Berlin, www.heydata.eu, E-Mail: datenschutz@heydata.eu." },
-    { type: "h3", id: "12-scope-of-data-processing-processing-purposes-and-legal-bases", text: "1.2. Scope of data processing, processing purposes and legal bases" },
-    { type: "p", text: "We detail the scope of data processing, processing purposes and legal bases below. In principle, the following come into consideration as the legal basis for data processing:" },
-    {
-      type: "list",
-      items: [
-        "Art. 6 para. 1 s. 1 lit. a GDPR serves as our legal basis for processing operations for which we obtain consent.",
-        "Art. 6 para. 1 s. 1 lit. b GDPR is the legal basis insofar as the processing of personal data is necessary for the performance of a contract, e.g. if a site visitor purchases a product from us or we perform a service for him. This legal basis also applies to processing that is necessary for pre-contractual measures, such as in the case of inquiries about our products or services.",
-        "Art. 6 para. 1 s. 1 lit. c GDPR applies if we fulfill a legal obligation by processing personal data, as may be the case, for example, in tax law.",
-        "Art. 6 para. 1 s. 1 lit. f GDPR serves as the legal basis when we can rely on legitimate interests to process personal data, e.g. for cookies that are necessary for the technical operation of our website.",
-      ],
-    },
-    { type: "h3", id: "13-data-processing-outside-the-eea", text: "1.3. Data processing outside the EEA" },
-    { type: "p", text: "Insofar as we transfer data to service providers or other third parties outside the EEA, the security of the data during the transfer is guaranteed by adequacy decisions of the EU Commission, insofar as they exist (e.g. for Great Britain, Canada and Israel) (Art. 45 para. 3 GDPR)." },
-    { type: "p", text: "In the case of data transfer to service providers in the USA, the legal basis for the data transfer is an adequacy decision of the EU Commission if the service provider has also certified itself under the EU US Data Privacy Framework." },
-    { type: "p", text: "In other cases (e.g. if no adequacy decision exists), the legal basis for the data transfer are usually, i.e. unless we indicate otherwise, standard contractual clauses. These are a set of rules adopted by the EU Commission and are part of the contract with the respective third party. According to Art. 46 para. 2 lit. b GDPR, they ensure the security of the data transfer. Many of the providers have given contractual guarantees that go beyond the standard contractual clauses to protect the data. These include, for example, guarantees regarding the encryption of data or regarding an obligation on the part of the third party to notify data subjects if law enforcement agencies wish to access the respective data." },
-    { type: "h3", id: "14-storage-duration", text: "1.4. Storage duration" },
-    { type: "p", text: "Unless expressly stated in this privacy policy, the data stored by us will be deleted as soon as they are no longer required for their intended purpose and no legal obligations to retain data conflict with the deletion. If the data are not deleted because they are required for other and legally permissible purposes, their processing is restricted, i.e. the data are blocked and not processed for other purposes. This applies, for example, to data that must be retained for commercial or tax law reasons." },
-    { type: "h3", id: "15-rights-of-data-subjects", text: "1.5. Rights of data subjects" },
-    { type: "p", text: "Data subjects have the following rights against us with regard to their personal data:" },
-    { type: "list", items: ["Right of access,", "Right to correction or deletion,", "Right to limit processing,", "Right to object to the processing,", "Right to data transferability,", "Right to revoke a given consent at any time."] },
-    { type: "p", text: "Data subjects also have the right to complain to a data protection supervisory authority about the processing of their personal data. Contact details of the data protection supervisory authorities are available at https://www.bfdi.bund.de/EN/Service/Anschriften/Laender/Laender-node.html." },
-    { type: "h2", id: "2-newsletter", text: "2. Newsletter" },
-    { type: "p", text: "We reserve the right to inform customers who have already used services from us or purchased goods from time to time by e-mail or other means about our offers, if they have not objected to this. The legal basis for this data processing is Art. 6 para. 1 s. 1 lit. f GDPR. Our legitimate interest is to conduct direct advertising (recital 47 GDPR). Customers can object to the use of their e-mail address for advertising purposes at any time without incurring additional costs, for example via the link at the end of each e-mail or by sending an e-mail to our above-mentioned e-mail address." },
-    { type: "p", text: "Interested parties have the option to subscribe to a free newsletter. We process the data provided during registration exclusively for sending the newsletter. Subscription takes place by selecting the corresponding field on our website, by ticking the corresponding field in a paper document or by another clear action, whereby interested parties declare their consent to the processing of their data, so that the legal basis is Art. 6 para. p. 1 lit. a GDPR. Consent can be revoked at any time, e.g. by clicking the corresponding link in the newsletter or notifying our e-mail address given above. The processing of the data until revocation remains lawful even in the event of revocation." },
-    { type: "p", text: "Based on the consent of the recipients (Art. 6 para. 1 s. 1 lit. a GDPR), we also measure the opening and click-through rate of our newsletters to understand what is relevant for our audience." },
   ] as ProseBlock[],
 }
 
