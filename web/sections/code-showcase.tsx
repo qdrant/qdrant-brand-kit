@@ -5,6 +5,7 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Code, languageOf } from "../lib/code"
+import { CopyButton } from "../lib/copy-button"
 import { LinkButton } from "../lib/link-button"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -31,20 +32,26 @@ export function CodeShowcase({ header, tabs, result, layout = "split", theme, su
   const panel = (
     <div className={cn("web-tray grid gap-1.5 rounded-[calc(var(--radius-xl)+6px)]", result && layout === "split" && "lg:grid-cols-2")}>
       <figure className="web-plate flex min-w-0 flex-col overflow-hidden rounded-xl">
-        <div role="tablist" className={tabBarClass}>
-          {tabs.map((t, i) => (
-            <button
-              key={t.label}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              onClick={() => setActive(i)}
-              className={tabClass(i === active)}
-            >
-              {t.label}
-            </button>
-          ))}
-          {tab.file && <span className="ml-auto pr-2 font-mono text-xs text-muted-foreground">{tab.file}</span>}
+        {/* The tabs scroll on their own when they don't fit; the file name and the copy button sit outside them, so
+            the button stays in view and the tab group holds only tabs. */}
+        <div className={cn(tabBarClass, "overflow-visible")}>
+          <div role="tablist" className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+            {tabs.map((t, i) => (
+              <button
+                key={t.label}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                onClick={() => setActive(i)}
+                className={tabClass(i === active)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          {tab.file && <span className="shrink-0 pr-1 font-mono text-xs text-muted-foreground">{tab.file}</span>}
+          {/* Copies the open tab's code, at the bar's right (design lead, 2026-12-02). */}
+          <CopyButton text={tab.code} label={`Copy ${tab.label} code`} />
         </div>
         <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
           <Code code={tab.code} language={languageOf(tab.file) !== "text" ? languageOf(tab.file) : languageOf(tab.label)} />

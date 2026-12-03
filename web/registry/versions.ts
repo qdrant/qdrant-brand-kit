@@ -44,6 +44,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
+    { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title."] },
     { version: "1.5", date: "2026-12-01", changes: ["Small text now wraps at the reading measure, so a figure's caption is centered under its figure."] },
     { version: "1.4", date: "2026-11-30", changes: ["The post's date and a pull quote's credit are set in the sans instead of mono.", "The blog post no longer scrolls sideways on phones, and the On this page list still sticks."] },
     { version: "1.3", date: "2026-11-26", changes: ["The title at the page heading's size: 40px on phones, 56px from md, 64px from lg.", "Authors show with their avatars beside their names.", "The hero can show the post's own image, a figure can hold a drawn visual, and a note block sets text and bullets on a plate with an info icon."] },
@@ -85,6 +86,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "code-showcase": [
+    { version: "1.4", date: "2026-12-02", changes: ["A copy button at the tab bar's right copies the open tab's code; it sits outside the tabs, so it stays in view when they scroll on phones."] },
     { version: "1.3", date: "2026-11-30", changes: ["The code tabs are pills in Mona Sans at 14px instead of mono 12px, and the tab row scrolls sideways when the tabs don't fit."] },
     { version: "1.2", date: "2026-11-24", changes: ["The code and its JSON result show syntax colors, VS Code's token roles in the palette."] },
     { version: "1.1", date: "2026-11-22", changes: ["The selected tab stands out, neutral-800 on dark and 100 on light."] },
@@ -167,6 +169,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
+    { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the wide layout, the title and the text sit side by side 64px apart from 1280px, the title taking 60% and the text 40%; below that the text stacks under the title.", "The note under the buttons uses the small text style, so it wraps at the reading measure."] },
     { version: "1.4", date: "2026-11-30", changes: ["Proof points in the text color instead of muted.", "In the split layout, the proof row sits 96px under the text and visual on desktop, up from 48px."] },
     { version: "1.3", date: "2026-11-26", changes: ["The agent prompt sits above the title instead of under the buttons, 16px above it in the centered layout.", "Proof points are a plain row of an indigo icon and a label, 48px apart, instead of a grid of cells, and the hero has no rails.", "A visual can sit bare, with no tray or plate, across the full width with 64px above and below it."] },
