@@ -74,7 +74,8 @@ function parse(text: string): React.ReactNode[] {
   return out
 }
 
-// "[label](href)" from `start`: the label's brackets balanced (code spans skipped), the href with no space or paren.
+// "[label](href)" from `start`: the label's brackets balanced (code spans skipped), the href with no space and its
+// parentheses balanced, so ".../Foo_(bar)" stays whole.
 function matchLink(text: string, start: number) {
   let depth = 0
   let i = start
@@ -88,7 +89,15 @@ function matchLink(text: string, start: number) {
     else if (ch === "]" && --depth === 0) break
   }
   if (depth !== 0 || text[i + 1] !== "(") return null
-  const href = text.slice(i + 2).match(/^([^)\s]+)\)/)
-  if (!href?.[1]) return null
-  return { label: text.slice(start + 1, i), href: href[1], end: i + 2 + href[0].length }
+  let open = 0
+  let j = i + 2
+  for (; j < text.length; j++) {
+    const ch = text[j]!
+    if (/\s/.test(ch)) return null
+    if (ch === "(") open++
+    else if (ch === ")" && open-- === 0) break
+  }
+  const href = text.slice(i + 2, j)
+  if (j >= text.length || !href) return null
+  return { label: text.slice(start + 1, i), href, end: j + 1 }
 }

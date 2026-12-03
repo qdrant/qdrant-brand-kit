@@ -57,13 +57,13 @@ export function ProfileGrid({ header, profiles, badge = "Distinguished", columns
             {(profile.location || profile.linkedin) && (
               <div className="mt-auto flex items-center justify-between gap-4 border-t border-(--web-line) pt-4">
                 {profile.location && (
-                  <span className={cn(type.small, "flex items-center gap-1.5")}>
-                    <MapPin aria-hidden className="size-3.5 text-muted-foreground" />
+                  <span className={cn(type.small, "flex items-center gap-2")}>
+                    <MapPin aria-hidden className="size-4 text-muted-foreground" />
                     {profile.location}
                   </span>
                 )}
                 {profile.linkedin && (
-                  <a href={profile.linkedin} className="ml-auto text-muted-foreground hover:text-(--web-link)" aria-label={`${profile.name} on LinkedIn`}>
+                  <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="ml-auto text-muted-foreground hover:text-(--web-link)" aria-label={`${profile.name} on LinkedIn`}>
                     <MonoImage src={`${ASSETS}/social/linkedin.svg`} label="LinkedIn" className="size-4" />
                   </a>
                 )}
