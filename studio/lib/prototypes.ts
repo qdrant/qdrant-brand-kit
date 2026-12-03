@@ -16,7 +16,7 @@ export const prototypes: Prototype[] = [
     id: "bluer-indigo",
     label: "Bluer indigo",
     description:
-      "Indigo turned 5° toward blue: indigo-600 at HSB hue 241° instead of 248° (design lead, 2026-12-03, exploring). Shown beside today's on the Color page, Palette.",
+      "Indigo turned 4° toward blue: indigo-600 at HSB hue 242° instead of 248° (design lead, 2026-12-03, exploring). Shown beside today's on the Color page, Palette.",
     css: bluerIndigoCss,
   },
 ]

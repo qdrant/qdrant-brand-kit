@@ -1,5 +1,5 @@
-// A bluer indigo, to explore (design lead, 2026-12-03): option A, indigo-600 at HSB hue 241° (Figma) instead of 248°.
-// Each step keeps its OKLCH lightness and chroma and turns 5° toward blue (OKLCH hue 280 to 275 at 600), with the
+// A bluer indigo, to explore (design lead, 2026-12-03): indigo-600 at HSB hue 242° (Figma) instead of 248° (241° was
+// tried first). Each step keeps its OKLCH lightness and chroma and turns 4° toward blue (OKLCH hue 280 to 276 at 600), with the
 // chroma lowered only where the color would leave the screen's gamut. Not decided: it's a prototype the studio can
 // switch on (lib/prototypes.ts). If it's kept, the values go into primitives/colors/colors.tokens.json (and Figma),
 // with the visual designer's yes, and this file goes.
@@ -9,17 +9,17 @@ export type IndigoStep = { step: number; today: string; bluer: string }
 // Today's hex from primitives/colors (2026-12-03), beside the bluer one.
 export const indigoSteps: IndigoStep[] = [
   { step: 50, today: "#EFF2FF", bluer: "#EEF2FF" },
-  { step: 100, today: "#E1E7FF", bluer: "#DFE8FF" },
-  { step: 200, today: "#C9D1FF", bluer: "#C5D2FF" },
-  { step: 300, today: "#A8B2FF", bluer: "#A2B4FF" },
-  { step: 400, today: "#8385FF", bluer: "#7989FF" },
-  { step: 500, today: "#695DFD", bluer: "#5B62FF" },
-  { step: 600, today: "#6047FF", bluer: "#514EFF" },
-  { step: 700, today: "#4A2CD3", bluer: "#3D32D5" },
-  { step: 800, today: "#3D29A9", bluer: "#332DAB" },
-  { step: 900, today: "#352B83", bluer: "#2E2E84" },
-  { step: 950, today: "#201A4B", bluer: "#1C1B4C" },
-  { step: 975, today: "#100D26", bluer: "#0E0E27" },
+  { step: 100, today: "#E1E7FF", bluer: "#E0E8FF" },
+  { step: 200, today: "#C9D1FF", bluer: "#C6D2FF" },
+  { step: 300, today: "#A8B2FF", bluer: "#A3B4FF" },
+  { step: 400, today: "#8385FF", bluer: "#7B88FF" },
+  { step: 500, today: "#695DFD", bluer: "#5E61FF" },
+  { step: 600, today: "#6047FF", bluer: "#544DFF" },
+  { step: 700, today: "#4A2CD3", bluer: "#4031D5" },
+  { step: 800, today: "#3D29A9", bluer: "#352CAA" },
+  { step: 900, today: "#352B83", bluer: "#2F2D84" },
+  { step: 950, today: "#201A4B", bluer: "#1D1B4C" },
+  { step: 975, today: "#100D26", bluer: "#0E0E26" },
 ]
 
 // HSB hue in degrees, as Figma's color picker shows it.

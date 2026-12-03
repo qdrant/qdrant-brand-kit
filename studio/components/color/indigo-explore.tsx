@@ -11,7 +11,7 @@ export function IndigoExplore() {
   const on = useActivePrototypes().includes("bluer-indigo")
   const rows = [
     { name: "Today", key: "today" as const, note: "indigo-600 at HSB hue 248°" },
-    { name: "Bluer (A)", key: "bluer" as const, note: "indigo-600 at HSB hue 241°, every step 5° toward blue in OKLCH" },
+    { name: "Bluer", key: "bluer" as const, note: "indigo-600 at HSB hue 242°, every step 4° toward blue in OKLCH" },
   ]
   return (
     <section className="flex flex-col gap-4 rounded-lg border p-5">
