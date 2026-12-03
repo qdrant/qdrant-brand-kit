@@ -177,7 +177,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Every piece of code has a copy button",
-        text: "Every code sample a visitor might run or paste has a copy button: code panels, code tabs, a code showcase, an article's code, install commands and one-line snippets. It's the same quiet icon button everywhere (Copy, then a check for two seconds), and it copies the code exactly as shown, the open tab's when there are tabs. In a panel with a title bar or tabs it sits at the bar's right end, without making the bar taller; a panel with no bar has it in the code's top-right corner; a one-line snippet or a command has it at the line's end. A response or output shown beside code isn't code to run, so it has none.",
+        text: "Every code sample a visitor might run or paste has a copy button: code panels, code tabs, a code showcase, an article's code, install commands and one-line snippets. It's the same quiet icon button everywhere (Copy, then a check for two seconds), and it copies the code exactly as shown, the open tab's when there are tabs. In a panel with a title bar or tabs it sits at the bar's right end, outside the tabs so it stays in view when they scroll, without making the bar taller; a panel with no bar has it in the code's top-right corner; a one-line snippet or a command has it at the line's end. If the browser can't copy, it shows an x in the error color for two seconds and says to select the code instead. A screen reader hears Copied or Couldn't copy. A response or output shown beside code isn't code to run, so it has none.",
         decided: "Design lead, 2026-12-02",
         source: "web/lib/copy-button.tsx",
       },

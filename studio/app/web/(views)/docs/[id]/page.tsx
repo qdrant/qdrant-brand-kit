@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 
-import { categories, getSection, releases, sections, sectionVersion } from "@qdrant/web/registry"
+import { categories, getSection, sectionReleases, sections, sectionVersion } from "@qdrant/web/registry"
 
 import { DocsSidebar } from "@/components/web/docs-sidebar"
 import { VariantsView } from "@/components/web/variants-view"
@@ -113,7 +113,7 @@ export default async function SectionDocs({ params }: { params: Promise<{ id: st
         <section id="versions" className="flex max-w-5xl scroll-mt-8 flex-col gap-3">
           <h2 className="text-lg font-semibold">Versions</h2>
           <ol className="divide-y rounded-lg border text-sm">
-            {(releases[def.id] ?? [{ version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] }]).map((r) => (
+            {sectionReleases(def.id).map((r) => (
               <li key={r.version} className="grid gap-x-4 gap-y-1 px-4 py-2.5 sm:grid-cols-[4rem_6.5rem_1fr]">
                 <span className="font-mono text-xs font-semibold">v{r.version}</span>
                 <span className="font-mono text-xs text-muted-foreground">{r.date}</span>
