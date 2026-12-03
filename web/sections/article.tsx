@@ -35,7 +35,9 @@ export type ArticleProps = SectionProps & {
 
 // Long-form text from blocks: headings (with ids for the contents), paragraphs, lists, code, a quote and a figure.
 // Shared with the legal section.
-export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?: string }) {
+// size: the text's size, body (16px) by default; a blog post reads at lead (18px).
+export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock[]; size?: "body" | "lead"; className?: string }) {
+  const text = type[size]
   return (
     <div className={cn("flex flex-col gap-5 [overflow-wrap:anywhere]", className)}>
       {blocks.map((block, i) => {
@@ -54,14 +56,14 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
             )
           case "p":
             return (
-              <p key={i} className={cn(type.body, "text-pretty")}>
+              <p key={i} className={cn(text, "text-pretty")}>
                 <Inline text={block.text} />
               </p>
             )
           case "list": {
             const List = block.ordered ? "ol" : "ul"
             return (
-              <List key={i} className={cn(type.body, "flex flex-col gap-2 pl-5", block.ordered ? "list-decimal" : "list-disc marker:text-(--web-indigo-text)")}>
+              <List key={i} className={cn(text, "flex flex-col gap-2 pl-5", block.ordered ? "list-decimal" : "list-disc marker:text-(--web-indigo-text)")}>
                 {block.items.map((item) => (
                   <li key={item} className="pl-1">
                     <Inline text={item} />
@@ -101,11 +103,11 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
               <aside key={i} className="web-plate my-2 flex gap-4 rounded-xl p-5">
                 <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-(--web-indigo)" />
                 <div className="flex flex-col gap-3">
-                  <p className={cn(type.body, "text-foreground")}>
+                  <p className={cn(text, "text-foreground")}>
                     <Inline text={block.text} />
                   </p>
                   {block.items && (
-                    <ul className={cn(type.body, "flex list-disc flex-col gap-2 pl-5 marker:text-muted-foreground")}>
+                    <ul className={cn(text, "flex list-disc flex-col gap-2 pl-5 marker:text-muted-foreground")}>
                       {block.items.map((item) => (
                         <li key={item} className="pl-1">
                           <Inline text={item} />
@@ -230,7 +232,9 @@ export function Article({
       className={className}
       innerClassName="flex flex-col gap-10 lg:gap-14"
     >
-      <header className="flex max-w-3xl flex-col gap-6">
+      {/* The post's title is a page's H1, so it takes the whole container; text-balance keeps its lines even
+          (design lead, 2026-12-02). The prose under it keeps the reading measure. */}
+      <header className="flex flex-col gap-6">
         <h1 className={cn(heading.page, "text-balance")}>
           {title}
         </h1>
@@ -256,8 +260,14 @@ export function Article({
         )
       )}
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
-        <article className="flex max-w-3xl min-w-0 flex-col gap-10">
-          <Prose blocks={blocks} />
+        {/* A post reads at 18px in a 640px column, 66 characters a line on average and under 80 (design lead, 2026-12-02;
+            640px since 2026-12-03, 680px ran to 85), and its prose fills the column like its code and figures, instead
+            of stopping at the reading measure. */}
+        <article
+          className="flex max-w-[640px] min-w-0 flex-col gap-10"
+          style={{ "--web-measure": "none" } as React.CSSProperties}
+        >
+          <Prose blocks={blocks} size="lead" />
           {share && share.length > 0 && <Share links={share} className="web-rule pt-6" />}
         </article>
         {entries.length > 0 && (

@@ -45,7 +45,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
-    { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
+    { version: "1.7", date: "2026-12-03", changes: ["The post's column is 640px instead of 680px, so its 18px text runs 66 characters a line on average and stays under 80."] },
+    { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The post's title takes the whole container, balanced across its lines, instead of stopping at 768px.", "The post's text is 18px instead of 16px, in a 680px column instead of 768px, and fills it like its code and figures instead of stopping at the reading measure."] },
     { version: "1.5", date: "2026-12-01", changes: ["Small text now wraps at the reading measure, so a figure's caption is centered under its figure."] },
     { version: "1.4", date: "2026-11-30", changes: ["The post's date and a pull quote's credit are set in the sans instead of mono.", "The blog post no longer scrolls sideways on phones, and the On this page list still sticks."] },
     { version: "1.3", date: "2026-11-26", changes: ["The title at the page heading's size: 40px on phones, 56px from md, 64px from lg.", "Authors show with their avatars beside their names.", "The hero can show the post's own image, a figure can hold a drawn visual, and a note block sets text and bullets on a plate with an info icon."] },
@@ -115,6 +116,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   cta: [
+    { version: "1.4", date: "2026-12-02", changes: ["In the centered layout, the title wraps at 34ch of its own size, about 45 characters, instead of 1024px, and the description at 56ch, about 77 characters (about 630px at 18px), instead of 768px."] },
     { version: "1.3", date: "2026-12-01", changes: ["In the centered layout, the title can run up to 1024px wide instead of 896px and the description up to 768px instead of 672px."] },
     { version: "1.2", date: "2026-11-30", changes: ["The command layout's description is set in the sans, without the # comment mark."] },
     { version: "1.1", date: "2026-11-24", changes: ["A proposed command layout, off by default: the title as a command at a prompt in a terminal window with a blinking caret, the description as a comment under it, then the actions."] },
@@ -134,6 +136,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   faq: [
+    { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.2", date: "2026-11-30", changes: ["Category tabs are pills in a tray that hugs them, the selected one filled, instead of an underlined row across the width."] },
     { version: "1.1", date: "2026-11-22", changes: ["A question turns the link color on hover instead of indigo.", "A question without an answer can't be opened."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -153,7 +156,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-tabs": [
-    { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo."] },
+    { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.6", date: "2026-12-01", changes: ["Feature tabs' tabs-on-top layout kept.", "In the vertical layout the rail stops 8px short of each node on both sides."] },
     { version: "1.5", date: "2026-11-30", changes: ["The app window layout dropped.", "The top layout's tabs use the website's one pill: Mona Sans at 14px, the selected one filled with the text color.", "From lg the vertical layout's visual sits on the container's right edge instead of centered in its column."] },
     { version: "1.4", date: "2026-11-27", changes: ["A visual with its own look gets the column's full width, centered, instead of shrinking to fit."] },
@@ -173,7 +176,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
-    { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
+    { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The centered layout's description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the wide layout, the title and the text sit side by side 64px apart from 1280px, the title taking 60% and the text 40%; below that the text stacks under the title.", "The note under the buttons uses the small text style, so it wraps at the reading measure."] },
     { version: "1.4", date: "2026-11-30", changes: ["Proof points in the text color instead of muted.", "In the split layout, the proof row sits 96px under the text and visual on desktop, up from 48px."] },
     { version: "1.3", date: "2026-11-26", changes: ["The agent prompt sits above the title instead of under the buttons, 16px above it in the centered layout.", "Proof points are a plain row of an indigo icon and a label, 48px apart, instead of a grid of cells, and the hero has no rails.", "A visual can sit bare, with no tray or plate, across the full width with 64px above and below it."] },
@@ -182,7 +185,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "install-command": [
-    { version: "1.5", date: "2026-12-02", changes: ["Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
+    { version: "1.5", date: "2026-12-02", changes: ["Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.4", date: "2026-12-01", changes: ["In the terminal window, the command lines keep their full width; the new reading measure for small text doesn't apply."] },
     { version: "1.3", date: "2026-11-26", changes: ["Stacked command rows 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Commands shown with shell syntax colors."] },
@@ -223,6 +226,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "page-header": [
+    { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters, instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.2", date: "2026-11-24", changes: ["No breadcrumbs above the kicker and title."] },
     { version: "1.1", date: "2026-11-22", changes: ["Breadcrumb links in the quiet color, turning indigo only on hover."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -236,6 +240,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "pricing-tiers": [
+    { version: "1.5", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.4", date: "2026-12-01", changes: ["Tier text wraps at the reading measure (52ch); the calculator line keeps its full width, centered."] },
     { version: "1.3", date: "2026-11-30", changes: ["Prices and tier notes in Mona Sans instead of mono.", "The deployment tabs use the website's one pill: the selected one filled with the text color, no indigo underline, no mono."] },
     { version: "1.2", date: "2026-11-26", changes: ["Enterprise tier cards 16px apart instead of 24px."] },
@@ -279,7 +284,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   steps: [
-    { version: "1.6", date: "2026-12-02", changes: ["Every node filled in indigo, like the pipeline's.", "Cells and Pipeline kept: no longer proposals."] },
+    { version: "1.6", date: "2026-12-02", changes: ["Every node filled in indigo, like the pipeline's.", "Cells and Pipeline kept: no longer proposals.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the row layout, one line runs across all the steps, and each step's text keeps 40px clear on its right.", "Every node stands 8px clear of its line on each side, and each step's mono label is indigo; the cells layout's large numbers are indigo too.", "The pipeline's plates drop the 1/3 count, and every node between them is filled."] },
     { version: "1.4", date: "2026-11-30", changes: ["The cells layout's large numbers in the full muted color instead of a faded one, for contrast."] },
     { version: "1.3", date: "2026-11-26", changes: ["The heading can carry a secondary button in every layout.", "In the cells layout, the large number is the step's label; a label of its own shows only when the step has one.", "In the row layout, steps sit 16px apart instead of 24px."] },
@@ -293,6 +298,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   testimonials: [
+    { version: "1.5", date: "2026-12-02", changes: ["The single layout's heading block is centered at the new widths: its description up to 56ch, about 77 characters, and its title up to 34ch, about 45."] },
     { version: "1.4", date: "2026-11-30", changes: ["The author's role and company in the sans instead of mono."] },
     { version: "1.3", date: "2026-11-26", changes: ["Quote cards 16px apart instead of 24px in the wall and lead layouts."] },
     { version: "1.2", date: "2026-11-24", changes: ["A lead layout to review: the first quote large on a wide plate and the next three in a row under it.", "A company shows as its logo in one muted color when the customer logo library has it, and as its name otherwise."] },
