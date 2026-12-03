@@ -15,6 +15,7 @@ import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { Node } from "../lib/node"
 import { tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type FeatureTabsProps = SectionProps & {
   header: HeaderProps
@@ -50,6 +51,7 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
 export function FeatureTabs({ header, items, layout = "vertical", theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+  const tabRow = useTabRow()
   const [active, setActive] = React.useState(0)
   const current = items[active]
   const headerAction = header.action ? (
@@ -63,7 +65,7 @@ export function FeatureTabs({ header, items, layout = "vertical", theme, surface
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} align="center" className="mx-auto" />
         <div className="flex flex-col gap-8">
-          <div role="tablist" className={cn(tabListClass, "self-center")}>
+          <div role="tablist" ref={tabRow} className={cn(tabListClass, "self-center")}>
             {items.map((item, i) => {
               const on = i === active
               return (
