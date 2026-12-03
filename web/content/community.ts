@@ -70,7 +70,7 @@ export const communityPrograms = {
 export const communityNewsletter = {
   title: "Subscribe",
   description:
-    "Stay up to date on product news, technical articles,and upcoming educational webinars.",
+    "Stay up to date on product news, technical articles, and upcoming educational webinars.",
   placeholder: "Enter your email",
   submit: "Subscribe",
 }
