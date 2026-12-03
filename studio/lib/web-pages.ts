@@ -15,6 +15,12 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/web/pages/private-cloud", label: "Private Cloud", group: "Products" },
   { href: "/web/pages/edge", label: "Edge", group: "Products" },
   { href: "/web/pages/serverless", label: "Serverless", group: "Products" },
+  // The Products menu's Updates (design lead, 2026-12-02).
+  { href: "/web/pages/changelog", label: "Changelog", group: "Products" },
+  { href: "/web/pages/roadmap", label: "Roadmap", group: "Products" },
   { href: "/web/pages/blog", label: "Blog", group: "Developers" },
   { href: "/web/pages/blog-post", label: "Blog post", group: "Developers" },
+  { href: "/web/pages/events", label: "Events", group: "Developers" },
+  // The Resources menu's Trust (design lead, 2026-12-02).
+  { href: "/web/pages/bug-bounty", label: "Bug Bounty", group: "Resources" },
 ]
