@@ -1,6 +1,7 @@
 import {
   BufferGeometry,
   CatmullRomCurve3,
+  Color,
   EllipseCurve,
   Float32BufferAttribute,
   Group,
@@ -19,7 +20,8 @@ import type { ThreeScene } from "./stage"
 // launch, as data. A planet of points, lit on one side, with an orbit around it; a vector trail leaves the orbit and
 // climbs away up and to the right, its head bright and its tail fading, starting again every seven seconds. Square
 // points like the Space pattern's stars; scene colors only (--web-scene-*), no amaranth. For reduced motion, one still
-// frame with the trail at full length (the stage's t = 12).
+// frame with the trail at full length (the stage's t = 12). Only the planet's points turn; the orbit stays put, so the
+// trail leaves from a point on it in every frame. Point sizes follow the canvas's pixel ratio (resize).
 
 const DOTS = 1300
 const GOLDEN = Math.PI * (3 - Math.sqrt(5))
@@ -53,7 +55,8 @@ const scene: ThreeScene = {
     const sphere = new BufferGeometry()
     sphere.setAttribute("position", new Float32BufferAttribute(pos, 3))
     sphere.setAttribute("color", new Float32BufferAttribute(col, 3))
-    planet.add(new Points(sphere, new PointsMaterial({ size: 1.6 * size.dpr, sizeAttenuation: false, vertexColors: true })))
+    const sphereMaterial = new PointsMaterial({ size: 1.6 * size.dpr, sizeAttenuation: false, vertexColors: true })
+    planet.add(new Points(sphere, sphereMaterial))
 
     // The orbit, a tilted ellipse around the planet.
     const ring = new EllipseCurve(0, 0, 2.0, 2.0, 0, Math.PI * 2, false, 0).getPoints(160)
@@ -62,8 +65,8 @@ const scene: ThreeScene = {
       new LineBasicMaterial({ color: color("line"), transparent: true, opacity: 0.9 })
     )
     orbit.rotation.set(0.32, 0, 0.24)
-    planet.add(orbit)
-    world.add(planet)
+    orbit.position.copy(planet.position)
+    world.add(planet, orbit)
 
     // The trail: from a point on the orbit, out and up to the top right.
     const start = new Vector3(2.0, 0, 0).applyEuler(orbit.rotation).add(planet.position)
@@ -81,19 +84,22 @@ const scene: ThreeScene = {
     const trailColors = new Float32BufferAttribute(new Float32Array(TRAIL * 3), 3)
     trailGeometry.setAttribute("color", trailColors)
     world.add(new Line(trailGeometry, new LineBasicMaterial({ vertexColors: true })))
-    const head = new Points(new BufferGeometry().setFromPoints([along[0]!]), new PointsMaterial({ color: color("bright"), size: 5 * size.dpr, sizeAttenuation: false }))
+    const headMaterial = new PointsMaterial({ color: color("bright"), size: 5 * size.dpr, sizeAttenuation: false })
+    const head = new Points(new BufferGeometry().setFromPoints([along[0]!]), headMaterial)
     world.add(head)
 
     const camera = new PerspectiveCamera(34, size.width / Math.max(1, size.height), 0.1, 100)
     camera.position.set(0.9, 0.9, 10.8)
     camera.lookAt(0.9, 0.75, 0)
 
-    // The trail as far as u (0 to 1): bright at the head, fading to the line color, hidden beyond it.
+    // The trail as far as u (0 to 1): bright at the head, fading to the line color, hidden beyond it. One scratch
+    // color, so a frame allocates nothing.
+    const c = new Color()
     const draw = (u: number) => {
       const n = Math.max(1, Math.round(u * (TRAIL - 1)))
       for (let i = 0; i < TRAIL; i++) {
-        const k = i <= n ? i / n : 0
-        const c = i <= n ? tail.clone().lerp(glow, k * k) : tail.clone().multiplyScalar(0)
+        if (i <= n) c.copy(tail).lerp(glow, (i / n) * (i / n))
+        else c.setRGB(0, 0, 0)
         trailColors.setXYZ(i, c.r, c.g, c.b)
       }
       trailColors.needsUpdate = true
@@ -106,6 +112,10 @@ const scene: ThreeScene = {
     return {
       scene: root,
       camera,
+      resize(s) {
+        sphereMaterial.size = 1.6 * s.dpr
+        headMaterial.size = 5 * s.dpr
+      },
       frame({ t, still, pointer }) {
         const phase = still ? 1 : Math.min(1, (t % CYCLE) / (CYCLE * 0.8))
         draw(1 - Math.pow(1 - phase, 2))

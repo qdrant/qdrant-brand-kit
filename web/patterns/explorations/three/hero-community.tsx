@@ -21,6 +21,7 @@ import type { ThreeScene } from "./stage"
 // brighter, and those link to their nearest neighbors into constellations, which breathe slowly; at the center, a
 // hexagon, the website's node shape (not the brandmark), faces the viewer. The galaxy turns and leans with the
 // pointer. Scene colors only (--web-scene-*), no amaranth. One still frame for reduced motion (the stage's t = 12).
+// Point sizes follow the canvas's pixel ratio (resize).
 
 const N = 1500
 const HUBS = 40
@@ -52,7 +53,8 @@ const scene: ThreeScene = {
     const field = new BufferGeometry()
     field.setAttribute("position", new Float32BufferAttribute(pos, 3))
     field.setAttribute("color", new Float32BufferAttribute(col, 3))
-    world.add(new Points(field, new PointsMaterial({ size: 2 * size.dpr, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.85 })))
+    const fieldMaterial = new PointsMaterial({ size: 2 * size.dpr, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.85 })
+    world.add(new Points(field, fieldMaterial))
 
     // Constellations: each bright point to its two nearest bright points, once per pair.
     const seen = new Set<string>()
@@ -76,7 +78,8 @@ const scene: ThreeScene = {
     const linkMaterial = new LineBasicMaterial({ color: color("glow"), transparent: true, opacity: 0.5 })
     world.add(new LineSegments(links, linkMaterial))
     const hubGeometry = new BufferGeometry().setFromPoints(hubs)
-    world.add(new Points(hubGeometry, new PointsMaterial({ color: color("bright"), size: 4 * size.dpr, sizeAttenuation: false })))
+    const hubMaterial = new PointsMaterial({ color: color("bright"), size: 4 * size.dpr, sizeAttenuation: false })
+    world.add(new Points(hubGeometry, hubMaterial))
 
     // The hexagon at the center, upright and facing the viewer, inside a fainter one.
     const camera = new PerspectiveCamera(36, size.width / Math.max(1, size.height), 0.1, 100)
@@ -98,6 +101,10 @@ const scene: ThreeScene = {
     return {
       scene: root,
       camera,
+      resize(s) {
+        fieldMaterial.size = 2 * s.dpr
+        hubMaterial.size = 4 * s.dpr
+      },
       frame({ t, still, pointer }) {
         world.rotation.y = (still ? 0.6 : t * 0.035) + pointer.x * 0.18
         world.rotation.x = -pointer.y * 0.06

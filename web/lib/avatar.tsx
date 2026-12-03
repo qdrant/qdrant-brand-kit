@@ -1,7 +1,14 @@
+import {
+  Avatar as AvatarRoot,
+  AvatarFallback,
+  AvatarImage,
+} from "@qdrant/design-system/components/ui/avatar"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 // A person's round picture: their photo when the content gives one (photos of people stay photos, loaded from
-// qdrant.tech; design lead, 2026-12-02), or their initials on the muted fill until it does.
+// qdrant.tech; design lead, 2026-12-02), or their initials on the muted fill until it does. Built on the design
+// system's Avatar, so a photo that fails to load (qdrant.tech down, a file renamed) falls back to the initials. The
+// name always sits beside it, so the picture itself is silent to screen readers.
 const initials = (name: string) =>
   name
     .replace(/^@/, "")
@@ -25,32 +32,27 @@ export function Avatar({
   size?: keyof typeof sizes
   className?: string
 }) {
-  const box = cn(
-    "shrink-0 rounded-full border border-(--web-line)",
-    sizes[size],
-    className
-  )
-  if (photo) {
-    return (
-      <img
-        src={photo}
-        alt={`Photo of ${name}`}
-        loading="lazy"
-        decoding="async"
-        className={cn(box, "bg-muted object-cover")}
-      />
-    )
-  }
   return (
-    <span
-      role="img"
-      aria-label={`Photo of ${name}`}
+    <AvatarRoot
+      aria-hidden
       className={cn(
-        box,
-        "grid place-items-center bg-muted font-mono text-muted-foreground"
+        "border border-(--web-line) after:hidden",
+        sizes[size],
+        className
       )}
     >
-      {initials(name)}
-    </span>
+      {photo && (
+        <AvatarImage
+          src={photo}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="bg-muted"
+        />
+      )}
+      <AvatarFallback className="bg-muted font-mono text-[length:inherit] text-muted-foreground">
+        {initials(name)}
+      </AvatarFallback>
+    </AvatarRoot>
   )
 }

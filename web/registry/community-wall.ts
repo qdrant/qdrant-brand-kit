@@ -33,7 +33,7 @@ export const communityWall = defineSection<CommunityWallProps>({
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block." },
-      { name: "quotes", type: "{ name, handle, quote }[]", note: "The posts, in the site's order." },
+      { name: "quotes", type: "{ name, handle, quote, photo? }[]", note: "The posts, in the site's order. photo: the person's picture from qdrant.tech, shown round (initials until there is one, or if it fails to load)." },
       { name: "layout", type: '"masonry"', note: "Uneven columns, one to three by width." },
     ],
   },

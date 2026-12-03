@@ -20,6 +20,9 @@ import { heading, type } from "../lib/type"
 export type BentoProps = SectionProps & {
   // Left out where the site's section has no heading (2026-12-02, the Security page's enterprise cards).
   header?: HeaderProps
+  // With no header, an H2 that only screen readers read, so the cards' H3s don't fall under the section before
+  // (2026-12-03, the review of the Security page).
+  label?: string
   // checklist: a large tile with a checklist beside three captioned media tiles (list and tiles). cards
   // (2026-11-24): 4, 5 or 6 cards (cards), arranged by how many there are.
   layout?: "checklist" | "cards"
@@ -28,7 +31,7 @@ export type BentoProps = SectionProps & {
   // The small tiles: a caption each, over a media slot, or over its own visual (web/visuals) when a page gives one
   // (2026-11-26, the home page's enterprise tiles).
   tiles?: (string | { title: string; visual?: React.ReactNode })[]
-  // Cards for the cards layout: an icon, a title and a line each, 3 to 6 of them, with a tag and a link where the
+  // Cards for the cards layout: an icon, a title and a line each, 4 to 6 of them, with a tag and a link where the
   // site has them; a card's own visual fills its media slot.
   cards?: Feature[]
   // false: no placeholder in a large card's media slot; it shows only a card's own visual (2026-12-02, the Security
@@ -38,14 +41,11 @@ export type BentoProps = SectionProps & {
 
 // The cards layout's arrangement on a 6-column grid, by count (design lead, 2026-11-24), and which cards are large
 // enough for a media slot above their text:
-// - 3 (2026-12-02, qdrant.tech's startup benefits): a full-width card, then two halves; no media, so the cards are
-//   text and icon only until a page has visuals for them.
 // - 4: wide and narrow, then narrow and wide; the wide ones have media.
 // - 5: two halves, then three thirds; the halves have media.
 // - 6: a wide card and a tall one beside it, two small cards under the wide one, then two halves; the wide and the
 //   tall ones have media.
 const arrangements: Record<number, { span: string; media?: boolean }[]> = {
-  3: [{ span: "lg:col-span-6" }, { span: "lg:col-span-3" }, { span: "lg:col-span-3" }],
   4: [
     { span: "lg:col-span-4", media: true },
     { span: "lg:col-span-2" },
@@ -70,7 +70,7 @@ const arrangements: Record<number, { span: string; media?: boolean }[]> = {
 }
 
 // Tiles of different sizes in one grid (2026-11-21). checklist: a large tile with a checklist beside smaller tiles,
-// each a caption over a media slot. cards: 3 to 6 cards arranged by count (see arrangements). Every tile is a
+// each a caption over a media slot. cards: 4 to 6 cards arranged by count (see arrangements). Every tile is a
 // plate; the media slots are placeholders until a page supplies them.
 export function Bento({
   header,
@@ -78,6 +78,7 @@ export function Bento({
   list,
   tiles = [],
   cards = [],
+  label,
   media = true,
   tones = "mixed",
   theme,
@@ -97,6 +98,7 @@ export function Bento({
       className={className}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
     >
+      {!header && label && <h2 className="sr-only">{label}</h2>}
       {header && (
         <SectionHeader
           layout="action"

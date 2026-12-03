@@ -40,7 +40,7 @@ export const profileGrid = defineSection<ProfileGridProps>({
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block. The action is a text link." },
-      { name: "profiles", type: "{ name, role, bio, distinguished? }[]", note: "The profiles, in the site's order." },
+      { name: "profiles", type: "{ name, role, bio?, distinguished?, photo?, location?, linkedin? }[]", note: "The profiles, in the site's order. photo: a photo URL from qdrant.tech, shown round (initials until there is one, or if it fails to load). location: a line under the role. linkedin: a profile URL, shown as a LinkedIn mark. bio is optional when the site gives none." },
       { name: "badge", type: "string", note: "The words on a distinguished profile's badge." },
       { name: "columns", type: "3 | 4", note: "From lg; two at md, one on phones." },
     ],
