@@ -1,4 +1,3 @@
-
 import type { FormSpec } from "../content/conversion"
 import { Inline } from "../lib/inline"
 import { Plate } from "../lib/plate"
