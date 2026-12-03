@@ -202,9 +202,9 @@ export const guidelines: GuidelineGroup[] = [
       {
         title:
           "Charts: Qdrant in amaranth, the rest in indigo and the supporting colors",
-        text: "A chart takes indigo and the supporting colors. Amaranth is only for Qdrant itself: in a comparison, like a benchmark, Qdrant's series is amaranth, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo). Every chart has labels or a legend, never color alone.",
-        decided: "Design lead, 2026-11-30 and 2026-12-01",
-        source: "primitives/colors/README.md (Using color)",
+        text: "A chart takes indigo and the supporting colors. Amaranth is only for Qdrant itself: in a comparison, like a benchmark, Qdrant's series is amaranth, the brand's color (--web-chart-qdrant: 500 on dark, 600 on light), so the eye goes to it (design lead, 2026-12-01; it was indigo). The other brands' series are one neutral that keeps 3:1 on the card (--web-chart-other: neutral-600 on dark, 500 on light), so they read as data, never as disabled (2026-12-03). Every chart has labels or a legend, never color alone.",
+        decided: "Design lead, 2026-11-30, 2026-12-01 and 2026-12-03",
+        source: "primitives/colors/README.md (Using color), web/styles/web.css (--web-chart-*)",
       },
       {
         title: "Diagrams take the palette color nearest to the Figma's",

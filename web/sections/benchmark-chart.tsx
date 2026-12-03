@@ -17,7 +17,7 @@ import { tabBarClass, tabClass, tabListClass } from "../lib/tabs"
 export type BenchmarkChartProps = SectionProps & {
   header: HeaderProps
   data: BenchmarkData
-  // The engine drawn in indigo; the others stay neutral.
+  // The engine drawn in amaranth (Qdrant); the others in a neutral that keeps 3:1.
   highlight?: BenchmarkEngine
   // How the page explains its method, and where its raw data is.
   methodology?: Link
@@ -65,7 +65,8 @@ function Switch<T extends string>({
 }
 
 // An interactive benchmark (2026-11-21): dataset tabs, a metric and a precision switch, and one horizontal bar per
-// engine, the best first. The highlighted engine is indigo, the others neutral; never the accent. Only published
+// engine, the best first. Qdrant, the highlighted engine, is amaranth, the brand's color, and the others a neutral that
+// keeps 3:1 on the card, so they don't read as disabled (design lead, 2026-12-01 and 2026-12-03). Only published
 // figures, with a link to how they were measured.
 export function BenchmarkChart({
   header,
@@ -180,7 +181,7 @@ export function BenchmarkChart({
                     <span
                       className={cn(
                         "block h-full rounded-xs transition-[width] duration-500 ease-out",
-                        on ? "bg-(--web-indigo)" : "bg-(--web-line-strong)"
+                        on ? "bg-(--web-chart-qdrant)" : "bg-(--web-chart-other)"
                       )}
                       style={{ width: `${width}%` }}
                     />

@@ -491,6 +491,10 @@
   /* A large number, read like an icon (a feature's, a step's in cells): indigo-400 on dark (design lead,
      2026-12-01; 300 first). */
   --web-number: var(--qd-color-indigo-400);
+  /* A comparison chart (a benchmark): Qdrant's series in amaranth, the brand's color, and every other engine's in a
+     neutral that keeps 3:1 on the card, so they read as data, not as disabled (design lead, 2026-12-03). */
+  --web-chart-qdrant: var(--qd-color-amaranth-500);
+  --web-chart-other: var(--qd-color-neutral-600);
   --web-node: color-mix(in oklab, var(--web-indigo) 60%, var(--web-line-strong));
 }
 [data-web][data-theme="light"],
@@ -502,6 +506,8 @@
   --web-link-hover: var(--qd-color-indigo-600);
   /* The lightest indigo that keeps 3:1 on the light page at this size. */
   --web-number: var(--qd-color-indigo-500);
+  --web-chart-qdrant: var(--qd-color-amaranth-600);
+  --web-chart-other: var(--qd-color-neutral-500);
   --web-node: color-mix(in oklab, var(--web-indigo) 55%, var(--web-line-strong));
 }
 /* The selected pill in a row of tabs or a toggle (a code panel's language, a chart's option, grid or list), design lead,
