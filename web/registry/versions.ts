@@ -63,7 +63,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   bento: [
-    { version: "1.4", date: "2026-12-02", changes: ["The six-card bento rearranged after the design lead's reference: a tall card, a wide one over two small ones, then a wide and a small one, every card with media and the rows the same height."] },
+    { version: "1.4", date: "2026-12-02", changes: ["The six-card bento rearranged after the design lead's reference: a tall card, a wide one over two small ones, then a wide and a small one, every card with media and the rows the same height.", "A card's line can mark links and code."] },
     { version: "1.3", date: "2026-12-01", changes: ["A bento card's icon bare, without a tile, at its title's 20px.", "The checklist tile's Pixel drift runs full to the tile's bottom edge, fading only up toward the list."] },
     { version: "1.2", date: "2026-11-26", changes: ["A small tile in the checklist layout can show its own visual instead of the image placeholder.", "Pixel drift fills the bottom half of the checklist tile, faded up into the list.", "Cards and tiles 16px apart instead of 24px, in both layouts."] },
     { version: "1.1", date: "2026-11-24", changes: ["Bento layouts for 4, 5 and 6 cards, arranged by count."] },
@@ -82,7 +82,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   changelog: [
-    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo."] },
+    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab."] },
+    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo.", "The feed layout, qdrant.tech's /changelog/: several products in one line, a product and a year filter with counts, months as headings, and each entry's product, kind, highlights and links, its date in Mona Sans."] },
     { version: "1.3", date: "2026-12-01", changes: ["The timeline stops 8px short of each release's node on both sides."] },
     { version: "1.2", date: "2026-11-30", changes: ["Release dates in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["Each release's node on the timeline is a hexagon like the brandmark instead of a circle, the latest filled in indigo."] },
@@ -101,6 +102,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "community-wall": [
+    { version: "1.3", date: "2026-12-03", changes: ["A photo that fails to load falls back to the initials, and the avatar is silent to screen readers, since the name sits beside it."] },
+    { version: "1.2", date: "2026-12-02", changes: ["A person's photo from qdrant.tech in the round avatar, their initials until there is one."] },
     { version: "1.1", date: "2026-11-26", changes: ["The quote columns sit 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
@@ -136,7 +139,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   faq: [
-    { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
+    { version: "1.4", date: "2026-12-03", changes: ["A question with only a list opens."] },
+    { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "An answer can mark links, code and bold, and a question can have a list of points under its answer or in its place."] },
     { version: "1.2", date: "2026-11-30", changes: ["Category tabs are pills in a tray that hugs them, the selected one filled, instead of an underlined row across the width."] },
     { version: "1.1", date: "2026-11-22", changes: ["A question turns the link color on hover instead of indigo.", "A question without an answer can't be opened."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -248,6 +252,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "profile-grid": [
+    { version: "1.4", date: "2026-12-03", changes: ["A photo that fails to load falls back to the initials, and the avatar is silent to screen readers, since the name sits beside it."] },
+    { version: "1.3", date: "2026-12-02", changes: ["A profile can show a photo from qdrant.tech, and a location with a pin and a LinkedIn link under a line; the bio is optional."] },
     { version: "1.2", date: "2026-11-30", changes: ["A profile's role is in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-26", changes: ["Profile cards 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -256,8 +262,13 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "resource-cards": [
+    { version: "1.2", date: "2026-12-02", changes: ["A card can take its own Lucide icon when its type isn't one the section knows.", "The list layout's cards sit 16px apart, the card gap, instead of 12px."] },
     { version: "1.1", date: "2026-11-26", changes: ["Cards in the grid 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
+  ],
+  roadmap: [
+    { version: "1.1", date: "2026-12-03", changes: ["The indigo node stays on the stage being built: a product with nothing in progress no longer gives Planned the indigo node, and the other stages' nodes are quiet.", "A product tag's dot sits 8px from its name instead of 6px."] },
+    { version: "1.0", date: "2026-12-02", changes: ["First built for the section library (qdrant.tech's /roadmap/): a product filter with counts, then each stage with its count and line over a grid of plans."] },
   ],
   "sdk-grid": [
     { version: "1.2", date: "2026-11-30", changes: ["In the tabbed layout, the language tabs are pills in Mona Sans at 14px instead of mono 12px, the selected one filled instead of underlined in indigo."] },
@@ -269,6 +280,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "signup-form": [
+    { version: "1.5", date: "2026-12-02", changes: ["Benefit titles at the card heading's size instead of 18px, and a benefit's line can mark links."] },
     { version: "1.4", date: "2026-11-30", changes: ["The closing line under the benefits is in Mona Sans instead of mono."] },
     { version: "1.3", date: "2026-11-26", changes: ["Without benefits, the heading takes the left column beside the form and stays in view as the page scrolls on desktop.", "Benefit cards 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Benefit cards drop the inner top highlight, so their top shows one line."] },
