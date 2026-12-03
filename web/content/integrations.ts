@@ -1,7 +1,7 @@
 // qdrant.tech's /integrations/ (read 2026-12-02), word for word: the header and the directory are the library's
 // (content/listings.ts: integrationsHeader, integrationDirectory, all 81 integrations); this file adds the request
-// form (the site's HubSpot form, its fields read from the form). Integrations are their names until their makers'
-// SVG logos are in the repo.
+// form (the site's HubSpot form, its fields read from the form). Integrations show their logos (content/brand-logos.ts)
+// where the company has a vector file; the others show their names.
 
 import type { FormSpec } from "./conversion"
 

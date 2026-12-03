@@ -1,5 +1,5 @@
-// qdrant.tech's /services/ (read 2026-12-02), word for word: the hero, the certified partners (their names until
-// their makers' SVG logos are in the repo), what they help build, how it works and the project form (the site's
+// qdrant.tech's /services/ (read 2026-12-02), word for word: the hero, the certified partners (their logos, from
+// content/brand-logos.ts; Antz AI has no vector logo, so its name stands in), what they help build, how it works and the project form (the site's
 // HubSpot form, its fields read from the form).
 
 import { countries, type FormSpec } from "./conversion"
@@ -17,12 +17,12 @@ export const servicesHero = {
 export const servicesPartners = {
   intro: "Our Certified Implementation Partners",
   logos: [
-    { name: "Airnauts" },
+    { name: "Airnauts", brand: "partners/airnauts" },
     { name: "Antz AI" },
-    { name: "Bloomteq" },
-    { name: "dida" },
-    { name: "LAB3" },
-    { name: "Pento" },
+    { name: "Bloomteq", brand: "partners/bloomteq" },
+    { name: "dida", brand: "partners/dida" },
+    { name: "LAB3", brand: "partners/lab3" },
+    { name: "Pento", brand: "partners/pento" },
   ],
 }
 

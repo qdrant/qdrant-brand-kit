@@ -5,6 +5,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
 import { ArrowLink } from "../lib/arrow-link"
+import { BrandLogo, hasBrandLogo } from "../lib/brand-logo"
 import { customerLogos } from "../content/customer-logos"
 import { CustomerLogo } from "../lib/customer-logo"
 import { Section, type SectionProps } from "../lib/section"
@@ -23,7 +24,8 @@ export type LogoCloudProps = SectionProps & {
   // Each logo: its company name and its id in the customer logo library (content/customer-logos.ts), or a file
   // in web/assets/logos. With neither, the name stands in, set as text. href: the customer's case study; in the
   // grid its cell is a link, marked with an arrow (design lead, 2026-11-26).
-  logos: { name: string; logo?: string; src?: string; href?: string }[]
+  // `brand`: a partner's or integration's logo, its id in content/brand-logos.ts (2026-12-02).
+  logos: { name: string; logo?: string; brand?: string; src?: string; href?: string }[]
   action?: Link
 }
 
@@ -41,7 +43,10 @@ function logoSize(id: string): React.CSSProperties {
   return { height, width: "auto" }
 }
 
-function Logo({ name, logo, src, hoverColor }: { name: string; logo?: string; src?: string; hoverColor?: boolean }) {
+function Logo({ name, logo, brand, src, hoverColor }: { name: string; logo?: string; brand?: string; src?: string; hoverColor?: boolean }) {
+  if (brand && hasBrandLogo(brand)) {
+    return <BrandLogo id={brand} optical={{ area: 2000, max: 40 }} className="block max-w-32 text-muted-foreground transition-colors duration-200 group-hover/cell:text-foreground" />
+  }
   if (logo) {
     const size = logoSize(logo)
     return hoverColor ? (
