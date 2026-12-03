@@ -1,5 +1,5 @@
-// Partner and integration logos (design lead, 2026-12-02: "use their logos in SVG"), in web/assets/logos/partners and
-// web/assets/logos/integrations, shown in one color that follows the theme (lib/brand-logo.tsx), like the customer
+// Partner, integration and investor logos (design lead, 2026-12-02: "use their logos in SVG"), in web/assets/logos/partners,
+// web/assets/logos/integrations and web/assets/logos/investors, shown in one color that follows the theme (lib/brand-logo.tsx), like the customer
 // logos. Each file is the company's own: qdrant.tech's SVG where it had one, or else, for the PNGs and the logos
 // qdrant.tech draws inside a tile, the company's press kit, brand page, site, GitHub, or a public-domain file on Wikimedia
 // Commons (read 2026-12-02; never a logo site), trimmed to the artwork and minified with SVGO, paths and shapes as
@@ -82,6 +82,10 @@ export const brandLogos: BrandLogoData[] = [
   { id: "integrations/datadog", name: "Datadog", width: 22.42, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/datadog.svg" } },
   { id: "integrations/newrelic", name: "New Relic", width: 20.78, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/newrelic.svg" } },
   { id: "integrations/openllmetry", name: "OpenLLMetry", width: 841.24, height: 145, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/traceloop/jest-opentelemetry/main/docs/logo/light.svg" } },
+  { id: "investors/avp", name: "AVP", width: 61.52, height: 28, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/investors/avp.svg" } },
+  { id: "investors/bosch-ventures", name: "Bosch Ventures", width: 111.21, height: 44, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/investors/bosch-ventures.svg" } },
+  { id: "investors/spark-capital", name: "Spark Capital", width: 307.6, height: 40, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/investors/spark-capital.svg" } },
+  { id: "investors/unusual-ventures", name: "Unusual Ventures", width: 166.47, height: 35.85, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/investors/unusual-ventures.svg" } },
   { id: "partners/aws", name: "Amazon Web Services", width: 478.05, height: 295.83, from: { kind: "Company site", url: "https://aws.amazon.com/" } },
   { id: "partners/google-cloud", name: "Google Cloud", width: 176.87, height: 27.71, from: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Google_Cloud_logo.svg" } },
   { id: "partners/azure", name: "Microsoft Azure", width: 87.99, height: 82.91, from: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Microsoft_Azure.svg" } },

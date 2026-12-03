@@ -52,9 +52,15 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
               </h3>
             )
           case "p":
+            // A line break inside a paragraph (an address in the Impressum) is a "\n" in the content, kept as a <br>.
             return (
               <p key={i} className={cn(type.body, "text-pretty")}>
-                <Inline text={block.text} />
+                {block.text.split("\n").map((line, l) => (
+                  <React.Fragment key={l}>
+                    {l > 0 && <br />}
+                    <Inline text={line} />
+                  </React.Fragment>
+                ))}
               </p>
             )
           case "list": {

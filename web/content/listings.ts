@@ -367,10 +367,6 @@ export const releasePost = {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Legal: /legal/privacy-policy/ from its start through 1.5, and the first three paragraphs of section 2, verbatim
-// (links kept as their text). The policy goes on from there; a page supplies the rest.
-
-// ---------------------------------------------------------------------------------------------------------------
 // Releases: the latest qdrant/qdrant GitHub releases, with their dates and the first changes of each group from the
 // release notes, verbatim. The minor releases take the title of their blog post. "Release notes" is a link label the
 // page sets (the site has none).
