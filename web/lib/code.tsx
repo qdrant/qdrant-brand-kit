@@ -232,6 +232,9 @@ export function languageOf(hint?: string): CodeLanguage {
   return "text"
 }
 
+// A tab stop every 4 columns, as .web-code's tab-size in web/styles/web.css.
+const TAB = 4
+
 // Splits a line's tokens after its first n characters.
 function splitAt(line: Token[], n: number): [Token[], Token[]] {
   const head: Token[] = []
@@ -280,12 +283,16 @@ export function Code({ code, language, block, className }: { code: string; langu
   return (
     <code className={className}>
       {lines.map((line, i) => {
-        const lead = line.map((t) => t.text).join("").match(/^ */)?.[0].length ?? 0
+        // The line's indent, spaces and tabs, and how many columns it takes, a tab reaching the next stop of 4
+        // (.web-code's tab-size).
+        const lead = line.map((t) => t.text).join("").match(/^[ \t]*/)?.[0] ?? ""
+        let columns = 0
+        for (const c of lead) columns = c === "\t" ? columns + TAB - (columns % TAB) : columns + 1
         // The indent and the first character stay together (web-code-lead), so a long line never wraps right after
         // its indent and leaves an empty line.
-        const [head, tail] = lead > 0 ? splitAt(line, lead + 1) : [[], line]
+        const [head, tail] = lead ? splitAt(line, lead.length + 1) : [[], line]
         return (
-          <span key={i} className="web-code-line" style={{ "--indent": lead + 2 } as React.CSSProperties}>
+          <span key={i} className="web-code-line" style={{ "--indent": columns + 2 } as React.CSSProperties}>
             {head.length > 0 && <span className="web-code-lead">{head.map((t, j) => piece(t, `h${j}`))}</span>}
             {tail.map((t, j) => piece(t, j))}
             {/* An empty line holds its line break, so copying the code by hand keeps it. */}

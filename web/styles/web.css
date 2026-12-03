@@ -481,7 +481,6 @@
   /* A large number, read like an icon (a feature's, a step's in cells): indigo-400 on dark (design lead,
      2026-12-01; 300 first). */
   --web-number: var(--qd-color-indigo-400);
-  --web-node: color-mix(in oklab, var(--web-indigo) 60%, var(--web-line-strong));
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -492,7 +491,6 @@
   --web-link-hover: var(--qd-color-indigo-600);
   /* The lightest indigo that keeps 3:1 on the light page at this size. */
   --web-number: var(--qd-color-indigo-500);
-  --web-node: color-mix(in oklab, var(--web-indigo) 55%, var(--web-line-strong));
 }
 /* The selected pill in a row of tabs or a toggle (a code panel's language, a chart's option, grid or list), design lead,
    2026-11-22: a clear fill that stands out on a card, neutral-800 on dark and neutral-100 on light, with the text
@@ -587,8 +585,9 @@
 
 /* Code never scrolls sideways (design lead, 2026-12-02): a long line wraps, at a space when it can and anywhere in a
    long word or URL, and its wrapped part hangs two characters in from where the line's text starts, so it reads as
-   the same line. Each line is a span from Code's `block` mode (lib/code.tsx), --indent its leading spaces plus 2. */
-.web-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+   the same line. Each line is a span from Code's `block` mode (lib/code.tsx), --indent its indent's columns plus 2, a tab to the
+   next stop of 4. */
+.web-code { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
 .web-code-line {
   display: block;
   min-height: 1lh;
