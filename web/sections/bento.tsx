@@ -3,6 +3,7 @@ import { Check } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { ArrowLink } from "../lib/arrow-link"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Plate } from "../lib/plate"
@@ -20,10 +21,12 @@ export type BentoProps = SectionProps & {
   // (2026-11-24): 4, 5 or 6 cards (cards), arranged by how many there are.
   layout?: "checklist" | "cards"
   // The large tile: a title and a checklist.
-  list?: { title?: string; items: string[] }
+  // link (proposal, PMM 2026-12-03): an arrow link under the checklist, for the page that covers it.
+  list?: { title?: string; items: string[]; link?: { label: string; href: string } }
   // The small tiles: a caption each, over a media slot, or over its own visual (web/visuals) when a page gives one
   // (2026-11-26, the home page's enterprise tiles).
-  tiles?: (string | { title: string; visual?: React.ReactNode })[]
+  // href (proposal, PMM 2026-12-03): the caption links to the tile's page.
+  tiles?: (string | { title: string; visual?: React.ReactNode; href?: string })[]
   // Cards for the cards layout: an icon, a title and a line each, 4 to 6 of them.
   cards?: Feature[]
 }
@@ -164,10 +167,16 @@ export function Bento({
                 </li>
               ))}
             </ul>
+            {list?.link && (
+              <ArrowLink href={list.link.href} className="relative">
+                {list.link.label}
+              </ArrowLink>
+            )}
           </Plate>
           {tiles.map((entry, i) => {
             const tile = typeof entry === "string" ? entry : entry.title
             const visual = typeof entry === "string" ? undefined : entry.visual
+            const href = typeof entry === "string" ? undefined : entry.href
             return (
               <Plate
                 key={tile}
@@ -192,7 +201,7 @@ export function Bento({
                     "px-2 pb-1 font-medium text-foreground"
                   )}
                 >
-                  {tile}
+                  {href ? <a href={href} className="web-link-quiet">{tile}</a> : tile}
                 </p>
               </Plate>
             )

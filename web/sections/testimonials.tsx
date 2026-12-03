@@ -43,6 +43,11 @@ function Author({ quote, size = "default" }: { quote: Quote; size?: "default" | 
       <span className="flex min-w-0 flex-col">
         <span className="text-sm font-medium text-foreground">{quote.name}</span>
         {detail && <span className={cn(type.xsmall, "font-mono")}>{detail}</span>}
+        {quote.link && (
+          <ArrowLink href={quote.link.href} className="mt-1 text-sm">
+            {quote.link.label}
+          </ArrowLink>
+        )}
       </span>
     </figcaption>
   )
