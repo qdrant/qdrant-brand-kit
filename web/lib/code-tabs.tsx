@@ -5,6 +5,7 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Code, type CodeLanguage } from "./code"
+import { CopyButton } from "./copy-button"
 import { tabBarClass, tabClass } from "./tabs"
 
 // The same code in more than one form, one tab each (Python and Rust, an SDK and a CLI), in the code panel's frame:
@@ -39,6 +40,8 @@ export function CodeTabs({
             {t.label}
           </button>
         ))}
+        {/* Copies the open tab's code (design lead, 2026-12-02). */}
+        {tab && <CopyButton text={tab.code} label={`Copy ${tab.label} code`} className="ml-auto" />}
       </div>
       <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
         {tab && <Code code={tab.code} language={tab.language ?? "text"} />}

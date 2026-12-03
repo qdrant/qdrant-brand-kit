@@ -5,6 +5,7 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Code, languageOf } from "../lib/code"
+import { CopyButton } from "../lib/copy-button"
 import { LinkButton } from "../lib/link-button"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -44,7 +45,9 @@ export function CodeShowcase({ header, tabs, result, layout = "split", theme, su
               {t.label}
             </button>
           ))}
-          {tab.file && <span className="ml-auto pr-2 font-mono text-xs text-muted-foreground">{tab.file}</span>}
+          {tab.file && <span className="ml-auto pr-1 font-mono text-xs text-muted-foreground">{tab.file}</span>}
+          {/* Copies the open tab's code, at the bar's right (design lead, 2026-12-02). */}
+          <CopyButton text={tab.code} label={`Copy ${tab.label} code`} className={tab.file ? undefined : "ml-auto"} />
         </div>
         <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
           <Code code={tab.code} language={languageOf(tab.file) !== "text" ? languageOf(tab.file) : languageOf(tab.label)} />
