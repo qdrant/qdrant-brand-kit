@@ -269,7 +269,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Amaranth is the actions and the brandmark.",
-        text: "The navbar's button, and one primary button in a section that asks for an action: the hero and the closing call to action. Any other button in that section is secondary, and the sections in between have none in amaranth.",
+        text: "The navbar's button, and one primary button in a section that asks for an action: the hero and the closing call to action. Any other button in that section is secondary, and the sections in between have none in amaranth, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action (design lead, 2026-12-02).",
         kind: "must",
       },
       {

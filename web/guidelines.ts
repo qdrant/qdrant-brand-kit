@@ -55,8 +55,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Use the breakpoints from the primitives",
-        text: "Every section works from phone (390px) to desktop. Grids collapse to one column on phones, and nothing scrolls sideways.",
-        source: "primitives/breakpoints/",
+        text: "Every section works from phone (390px) to desktop. Grids collapse to one column on phones, and nothing scrolls sideways, not even inside its own box, except a row of tabs: on phones it stays on one line, scrolls and swipes, snapping to a tab, with no scrollbar, fading out over its last 32px on the side with more tabs, and the selected tab scrolls into view when it changes (design lead, 2026-12-03). That covers a filter's categories too, which were a select on phones, and every row of tabs, which wrapped onto more lines (2026-12-02). A row of options in a form (radio pills) still wraps. On phones a comparison table shows one column at a time, picked in a row of tabs over its rows, with that column's button under them (design lead, 2026-12-02).",
+        source: "primitives/breakpoints/, web/sections/comparison-table.tsx, web/lib/tabs.ts, web/lib/use-tab-row.ts",
       },
       {
         title: "A page is all dark or all light",
@@ -152,8 +152,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Color peaks at the hero and the closing call to action",
-        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button. On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
-        decided: "Design lead, 2026-11-30",
+        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
+        decided: "Design lead, 2026-11-30; primary buttons where qdrant.tech has them mid-page 2026-12-02",
         source: "studio/lib/color-guidelines.ts",
       },
       {

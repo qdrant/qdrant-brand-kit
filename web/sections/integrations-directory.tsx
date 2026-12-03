@@ -14,6 +14,7 @@ import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type IntegrationsDirectoryProps = SectionProps & {
   header?: HeaderProps
@@ -75,6 +76,7 @@ export function IntegrationsDirectory({
   className,
 }: IntegrationsDirectoryProps) {
   const [active, setActive] = React.useState<string>("all")
+  const tabRow = useTabRow()
   const [query, setQuery] = React.useState("")
   const q = query.trim().toLowerCase()
 
@@ -99,7 +101,7 @@ export function IntegrationsDirectory({
 
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="tablist" aria-label="Categories" className={cn(tabListClass, "self-start lg:self-auto")}>
+          <div role="tablist" aria-label="Categories" ref={tabRow} className={cn(tabListClass, "self-start lg:self-auto")}>
             {tabs.map((tab) => {
               const on = tab.id === active
               return (

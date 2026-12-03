@@ -13,6 +13,7 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
 import { tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type FilterableIndexProps = SectionProps & {
   // grid: the results start as cards; the reader can switch to a list.
@@ -49,6 +50,7 @@ export function FilterableIndex({
   id,
   className,
 }: FilterableIndexProps) {
+  const tabRow = useTabRow()
   const [selected, setSelected] = React.useState<Selection>({})
   const [query, setQuery] = React.useState("")
   const [view, setView] = React.useState<"grid" | "list">("grid")
@@ -143,7 +145,7 @@ export function FilterableIndex({
             <p className={type.small} aria-live="polite">
               <span className="font-mono text-foreground tabular-nums">{results.length}</span> {countLabel}
             </p>
-            <div role="group" aria-label="View" className={tabListClass}>
+            <div role="group" aria-label="View" ref={tabRow} className={tabListClass}>
               {(["grid", "list"] as const).map((v) => {
                 const Glyph = v === "grid" ? LayoutGrid : List
                 return (

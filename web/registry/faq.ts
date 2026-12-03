@@ -37,7 +37,7 @@ export const faq = defineSection<FaqProps>({
       "The site's questions and answers, word for word.",
       "Questions sit on hairlines, without a box; the open one stays in the page's color, never a fill.",
       "The active category is marked in indigo; inactive ones are muted.",
-      "Tabs scroll sideways on phones instead of wrapping into a wall.",
+      "On phones the category tabs stay on one line and scroll and swipe, the selected one kept in view (design lead, 2026-12-03).",
     ],
     anatomy: [
       { part: "Heading", note: "Title, optional line and action." },

@@ -58,12 +58,15 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "benchmark-chart": [
+    { version: "1.4", date: "2026-12-03", changes: ["On phones the option switches stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03)."] },
+    { version: "1.3", date: "2026-12-02", changes: ["The option switches wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.2", date: "2026-11-30", changes: ["The dataset tabs and the option switches are pills in Mona Sans at 14px instead of mono 12px, the selected one filled, with no indigo underline.", "The option switches sit in a tray.", "The dataset facts and the note under the chart are in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["The selected option in the chart's switches is filled neutral-800 on dark and neutral-100 on light."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   bento: [
-    { version: "1.4", date: "2026-12-02", changes: ["The six-card bento rearranged after the design lead's reference: a tall card, a wide one over two small ones, then a wide and a small one, every card with media and the rows the same height.", "A card's line can mark links and code."] },
+    { version: "1.5", date: "2026-12-03", changes: ["With no heading, a label gives the cards an H2 that only screen readers read."] },
+    { version: "1.4", date: "2026-12-02", changes: ["The six-card bento rearranged after the design lead's reference: a tall card, a wide one over two small ones, then a wide and a small one, every card with media and the rows the same height.", "A card's line can mark links and code.", "The heading is optional; a card can have a tag above its title, a link under its text and its own visual in its media slot; with media={false}, a slot without a visual stays empty."] },
     { version: "1.3", date: "2026-12-01", changes: ["A bento card's icon bare, without a tile, at its title's 20px.", "The checklist tile's Pixel drift runs full to the tile's bottom edge, fading only up toward the list."] },
     { version: "1.2", date: "2026-11-26", changes: ["A small tile in the checklist layout can show its own visual instead of the image placeholder.", "Pixel drift fills the bottom half of the checklist tile, faded up into the list.", "Cards and tiles 16px apart instead of 24px, in both layouts."] },
     { version: "1.1", date: "2026-11-24", changes: ["Bento layouts for 4, 5 and 6 cards, arranged by count."] },
@@ -82,8 +85,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   changelog: [
-    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab.", "A link stays underlined, since it sits in running text, and code inside it takes the link's color.", "A link whose address holds parentheses, like a Wikipedia page's, stays whole."] },
-    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo.", "The feed layout, qdrant.tech's /changelog/: several products in one line, a product and a year filter with counts, months as headings, and each entry's product, kind, highlights and links, its date in Mona Sans."] },
+    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab.", "A link stays underlined, since it sits in running text, and code inside it takes the link's color.", "On phones the product filter stays on one line and scrolls and swipes, the selected product kept in view, instead of wrapping (design lead, 2026-12-03).", "A link whose address holds parentheses, like a Wikipedia page's, stays whole.", "A link stays underlined, since it sits in running text, and code inside it takes the link's color."] },
+    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo.", "The feed layout, qdrant.tech's /changelog/: several products in one line, a product and a year filter with counts, months as headings, and each entry's product, kind, highlights and links, its date in Mona Sans.", "The product filter wraps onto another line on phones instead of scrolling sideways."] },
     { version: "1.3", date: "2026-12-01", changes: ["The timeline stops 8px short of each release's node on both sides."] },
     { version: "1.2", date: "2026-11-30", changes: ["Release dates in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["Each release's node on the timeline is a hexagon like the brandmark instead of a circle, the latest filled in indigo."] },
@@ -108,6 +111,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "comparison-table": [
+    { version: "1.4", date: "2026-12-03", changes: ["On phones the column tabs stay on one line and scroll and swipe, the picked column kept in view, instead of wrapping (design lead, 2026-12-03)."] },
+    { version: "1.3", date: "2026-12-02", changes: ["On phones, one column at a time, picked in a row of tabs (the highlighted plan first): each row is its label beside that column's value, with the column's button under them. The table shows from 768px (1024px for the versus layout), so nothing scrolls sideways."] },
     { version: "1.2", date: "2026-12-01", changes: ["Row labels and cells keep their full width; the new reading measure for small text doesn't apply inside the table."] },
     { version: "1.1", date: "2026-11-22", changes: ["A link inside a cell takes the link color instead of the text color."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -141,13 +146,14 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   faq: [
-    { version: "1.4", date: "2026-12-03", changes: ["A question with only a list opens.", "A list in an answer has 8px between its items instead of 6px."] },
-    { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "An answer can mark links, code and bold, and a question can have a list of points under its answer or in its place."] },
+    { version: "1.4", date: "2026-12-03", changes: ["A question with only a list opens.", "On phones the category tabs stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03).", "A list in an answer has 8px between its items instead of 6px."] },
+    { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "An answer can mark links, code and bold, and a question can have a list of points under its answer or in its place.", "The category tabs wrap onto another line instead of scrolling sideways."] },
     { version: "1.2", date: "2026-11-30", changes: ["Category tabs are pills in a tray that hugs them, the selected one filled, instead of an underlined row across the width."] },
     { version: "1.1", date: "2026-11-22", changes: ["A question turns the link color on hover instead of indigo.", "A question without an answer can't be opened."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-grid": [
+    { version: "1.5", date: "2026-12-02", changes: ["A card's line can mark links and code."] },
     { version: "1.4", date: "2026-12-01", changes: ["The index layout kept, and on phones its last row has no line under it, so it doesn't double the next section's seam.", "In cards and cells a feature's number reads like a large icon: 40px mono in indigo (400 on dark, 500 on light), up from 14px in the muted color.", "Feature text wraps at the reading measure (52ch); the centered wide card's text drops its own wider cap."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards 16px apart instead of 24px; cells unchanged.", "A card's title can be its link, a card can hold several links in a row, and a cover drawing can top a card edge to edge in a hairline frame."] },
     { version: "1.2", date: "2026-11-24", changes: ["An index layout proposed, off by default: the heading held on the left, the features as rows of a hairline list on the right.", "Simple cards drop the plate's inner top light, so their top shows one line.", "Index rows put the icon beside its title, top-align the row, and leave 48px before the description."] },
@@ -162,7 +168,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-tabs": [
-    { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
+    { version: "1.8", date: "2026-12-03", changes: ["On phones the tabs on top stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03)."] },
+    { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "The tabs on top wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.6", date: "2026-12-01", changes: ["Feature tabs' tabs-on-top layout kept.", "In the vertical layout the rail stops 8px short of each node on both sides."] },
     { version: "1.5", date: "2026-11-30", changes: ["The app window layout dropped.", "The top layout's tabs use the website's one pill: Mona Sans at 14px, the selected one filled with the text color.", "From lg the vertical layout's visual sits on the container's right edge instead of centered in its column."] },
     { version: "1.4", date: "2026-11-27", changes: ["A visual with its own look gets the column's full width, centered, instead of shrinking to fit."] },
@@ -172,6 +179,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "filterable-index": [
+    { version: "1.4", date: "2026-12-03", changes: ["On phones the grid or list toggle scrolls and swipes like every row of tabs, if it ever runs past the screen (design lead, 2026-12-03)."] },
     { version: "1.3", date: "2026-11-30", changes: ["The grid or list toggle sits in a filled tray instead of an outlined box.", "A result's meta at the end of its footer is in Mona Sans instead of mono; the industry stays in mono capitals."] },
     { version: "1.2", date: "2026-11-24", changes: ["Every result shows on one page; the numbered pages under the cards are gone."] },
     { version: "1.1", date: "2026-11-22", changes: ["The selected grid or list button is filled neutral-800 on dark and neutral-100 on light, its icon in the text color instead of indigo.", "A result's title on hover and the current page number use indigo's text step, 800 on light instead of 600."] },
@@ -199,8 +207,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "integrations-directory": [
-    { version: "1.4", date: "2026-12-03", changes: ["The logo is silent to screen readers, since the name follows it."] },
-    { version: "1.3", date: "2026-12-02", changes: ["Each card shows its logo in one color above its name, at an even optical size in a 32px row; the name at the card heading's size."] },
+    { version: "1.4", date: "2026-12-03", changes: ["The logo is silent to screen readers, since the name follows it.", "On phones the categories are tabs again, on one line, scrolling and swiping, the selected one kept in view, instead of a select (design lead, 2026-12-03)."] },
+    { version: "1.3", date: "2026-12-02", changes: ["Each card shows its logo in one color above its name, at an even optical size in a 32px row; the name at the card heading's size.", "On phones the categories are a select with their counts; the tabs show from 768px and wrap instead of scrolling sideways."] },
     { version: "1.2", date: "2026-11-30", changes: ["The category tabs are pills in a tray, the selected one filled, instead of underlined tabs on a line.", "Each tab's count is plain muted text instead of mono, and the search field lines up with the tabs."] },
     { version: "1.1", date: "2026-11-22", changes: ["A card's name turns the link color on hover, and the selected tab's count uses the indigo text color."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -251,7 +259,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "pricing-tiers": [
-    { version: "1.5", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
+    { version: "1.6", date: "2026-12-03", changes: ["On phones the deployment tabs stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03)."] },
+    { version: "1.5", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "The deployment tabs wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.4", date: "2026-12-01", changes: ["Tier text wraps at the reading measure (52ch); the calculator line keeps its full width, centered."] },
     { version: "1.3", date: "2026-11-30", changes: ["Prices and tier notes in Mona Sans instead of mono.", "The deployment tabs use the website's one pill: the selected one filled with the text color, no indigo underline, no mono."] },
     { version: "1.2", date: "2026-11-26", changes: ["Enterprise tier cards 16px apart instead of 24px."] },
@@ -274,7 +283,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   roadmap: [
-    { version: "1.1", date: "2026-12-03", changes: ["The indigo node stays on the stage being built: a product with nothing in progress no longer gives Planned the indigo node, and the other stages' nodes are quiet.", "A product tag's dot sits 8px from its name instead of 6px."] },
+    { version: "1.1", date: "2026-12-03", changes: ["The indigo node stays on the stage being built: a product with nothing in progress no longer gives Planned the indigo node, and the other stages' nodes are quiet.", "A product tag's dot sits 8px from its name instead of 6px.", "On phones the product filter stays on one line and scrolls and swipes, the selected product kept in view, instead of wrapping (design lead, 2026-12-03)."] },
     { version: "1.0", date: "2026-12-02", changes: ["First built for the section library (qdrant.tech's /roadmap/): a product filter with counts, then each stage with its count and line over a grid of plans."] },
   ],
   "sdk-grid": [
