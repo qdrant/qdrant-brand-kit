@@ -228,6 +228,17 @@
   border: 1px solid var(--web-tray-edge);
   background: var(--web-tray);
 }
+/* A row of tabs that scrolls on phones (useTabRow sets data-more) fades out over its last 32px on the side with more
+   tabs, so the row shows it goes on (design lead, 2026-12-03). */
+.web-tray[data-more="end"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+.web-tray[data-more="start"] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
+}
+.web-tray[data-more="both"] {
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
 /* A simple card (Plate simple: an icon, a title and a line of text) has no inner top light (design lead, 2026-11-24). */
 .web-plate-simple {
   box-shadow: var(--web-plate-shadow);

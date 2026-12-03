@@ -55,8 +55,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Use the breakpoints from the primitives",
-        text: "Every section works from phone (390px) to desktop. Grids collapse to one column on phones, and nothing scrolls sideways, not even inside its own box, where a column or tab would be cut at the screen's edge. On phones a comparison table shows one column at a time, picked in a row of tabs over its rows, with that column's button under them; a row of tabs wraps onto another line; and a filter with more than five options becomes a select (design lead, 2026-12-02).",
-        source: "primitives/breakpoints/, web/sections/comparison-table.tsx, web/lib/tabs.ts",
+        text: "Every section works from phone (390px) to desktop. Grids collapse to one column on phones, and nothing scrolls sideways, not even inside its own box, except a row of tabs: on phones it stays on one line, scrolls and swipes, snapping to a tab, with no scrollbar, fading out over its last 32px on the side with more tabs, and the selected tab scrolls into view when it changes (design lead, 2026-12-03). That covers a filter's categories too, which were a select on phones, and every row of tabs, which wrapped onto more lines (2026-12-02). A row of options in a form (radio pills) still wraps. On phones a comparison table shows one column at a time, picked in a row of tabs over its rows, with that column's button under them (design lead, 2026-12-02).",
+        source: "primitives/breakpoints/, web/sections/comparison-table.tsx, web/lib/tabs.ts, web/lib/use-tab-row.ts",
       },
       {
         title: "A page is all dark or all light",
