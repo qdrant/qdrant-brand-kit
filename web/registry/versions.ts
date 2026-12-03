@@ -141,7 +141,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   faq: [
-    { version: "1.4", date: "2026-12-03", changes: ["A question with only a list opens."] },
+    { version: "1.4", date: "2026-12-03", changes: ["A question with only a list opens.", "A list in an answer has 8px between its items instead of 6px."] },
     { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "An answer can mark links, code and bold, and a question can have a list of points under its answer or in its place."] },
     { version: "1.2", date: "2026-11-30", changes: ["Category tabs are pills in a tray that hugs them, the selected one filled, instead of an underlined row across the width."] },
     { version: "1.1", date: "2026-11-22", changes: ["A question turns the link color on hover instead of indigo.", "A question without an answer can't be opened."] },
@@ -256,7 +256,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "profile-grid": [
-    { version: "1.4", date: "2026-12-03", changes: ["A photo that fails to load falls back to the initials, and the avatar is silent to screen readers, since the name sits beside it."] },
+    { version: "1.4", date: "2026-12-03", changes: ["A photo that fails to load falls back to the initials, and the avatar is silent to screen readers, since the name sits beside it.", "The place's pin is 16px with 8px beside it, instead of 14px and 6px.", "The LinkedIn link opens in a new tab."] },
     { version: "1.3", date: "2026-12-02", changes: ["A profile can show a photo from qdrant.tech, and a location with a pin and a LinkedIn link under a line; the bio is optional."] },
     { version: "1.2", date: "2026-11-30", changes: ["A profile's role is in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-26", changes: ["Profile cards 16px apart instead of 24px."] },
@@ -309,6 +309,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "team-grid": [
+    { version: "1.3", date: "2026-12-03", changes: ["The initials circle is silent to screen readers, since the name sits beside it, instead of announcing \"Photo of\" the name."] },
     { version: "1.2", date: "2026-11-30", changes: ["Roles in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-26", changes: ["Cards in the grid 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
