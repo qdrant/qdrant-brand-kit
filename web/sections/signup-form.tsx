@@ -1,6 +1,5 @@
-import { cn } from "@qdrant/design-system/lib/utils"
-
 import type { FormSpec } from "../content/conversion"
+import { Inline } from "../lib/inline"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -52,8 +51,12 @@ export function SignupForm({ layout = "application", header, benefitsTitle, bene
                 <Plate as="li" simple key={b.title} className="flex items-start gap-4 rounded-xl p-5">
                   {b.icon && <IconTile name={b.icon} tone={toneAt(i)} />}
                   <div className="flex flex-col gap-1">
-                    <h4 className={cn(heading.card, "text-lg")}>{b.title}</h4>
-                    {b.text && <p className={type.small}>{b.text}</p>}
+                    <h4 className={heading.card}>{b.title}</h4>
+                    {b.text && (
+                      <p className={type.small}>
+                        <Inline text={b.text} />
+                      </p>
+                    )}
                   </div>
                 </Plate>
               ))}
@@ -64,8 +67,12 @@ export function SignupForm({ layout = "application", header, benefitsTitle, bene
                 <li key={b.title} className="flex gap-5 border-b border-(--web-line) py-6">
                   <span className="font-mono text-sm text-(--web-indigo-text)">{String(i + 1).padStart(2, "0")}</span>
                   <div className="flex flex-col gap-1">
-                    <h4 className={cn(heading.card, "text-lg")}>{b.title}</h4>
-                    {b.text && <p className={type.small}>{b.text}</p>}
+                    <h4 className={heading.card}>{b.title}</h4>
+                    {b.text && (
+                      <p className={type.small}>
+                        <Inline text={b.text} />
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}

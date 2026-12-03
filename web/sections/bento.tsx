@@ -3,6 +3,7 @@ import { Check } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Plate } from "../lib/plate"
@@ -158,7 +159,11 @@ export function Bento({
                     )}
                     <h3 className={heading.card}>{card.title}</h3>
                   </div>
-                  {card.text && <p className={type.small}>{card.text}</p>}
+                  {card.text && (
+                    <p className={type.small}>
+                      <Inline text={card.text} />
+                    </p>
+                  )}
                 </div>
                 {place.media === "below" && media}
               </Plate>

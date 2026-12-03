@@ -7,12 +7,14 @@
 import type { Link } from "./site"
 
 export type Person = { name: string; role: string }
-export type Profile = Person & { bio: string; distinguished?: boolean }
+// A community profile. `photo` is a photo of the person, loaded from qdrant.tech (photos of people stay photos;
+// design lead, 2026-12-02); without one the card shows initials. `location` and `linkedin` as the site gives them.
+export type Profile = Person & { bio?: string; distinguished?: boolean; photo?: string; location?: string; linkedin?: string }
 export type Partner = { name: string; text: string; link?: Link }
 export type PartnerGroup = { title: string; text: string; partners: Partner[] }
 // A way to join: a Lucide icon, or `mark`, a social mark in web/assets/social (github, discord, x).
 export type Channel = { title: string; text: string; icon?: string; mark?: string; link?: Link }
-export type CommunityQuote = { name: string; handle: string; quote: string }
+export type CommunityQuote = { name: string; handle: string; quote: string; photo?: string }
 export type Principle = { title: string; text: string; icon?: string }
 
 // About: "Leadership".

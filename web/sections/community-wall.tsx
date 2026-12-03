@@ -2,6 +2,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { CommunityQuote } from "../content/company"
 import { LinkButton } from "../lib/link-button"
+import { Avatar } from "../lib/avatar"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -14,16 +15,6 @@ export type CommunityWallProps = SectionProps & {
   // masonry: quote cards in columns of uneven height, one on phones, two at md, three from lg.
   layout?: "masonry"
 }
-
-const initials = (name: string) =>
-  name
-    .replace(/^@/, "")
-    .split(/\s+/)
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase()
 
 // What community members say (2026-11-21): short posts on cards in uneven columns, each with an avatar slot (the
 // initials until a photo is supplied), the name and handle as written, and the quote, cut to its first full
@@ -53,13 +44,7 @@ export function CommunityWall({ header, quotes, theme, surface, pattern, cardPat
           >
             <blockquote className={cn(type.lead, "text-foreground")}>{item.quote}</blockquote>
             <div className="flex items-center gap-3">
-              <span
-                role="img"
-                aria-label={`Avatar of ${item.name}`}
-                className="grid size-10 shrink-0 place-items-center rounded-full border border-(--web-line) bg-muted font-mono text-xs text-muted-foreground"
-              >
-                {initials(item.name)}
-              </span>
+              <Avatar name={item.name} photo={item.photo} />
               <div className="flex min-w-0 flex-col">
                 <span className="truncate text-sm font-medium text-foreground">{item.name}</span>
                 <span className={cn(type.xsmall, "truncate font-mono")}>{item.handle}</span>

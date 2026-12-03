@@ -135,6 +135,8 @@ export const blogPosts: Post[] = [
 export type Resource = {
   // What it is, in the tag: Article, Course.
   type: string
+  // A Lucide icon for the tag, when its type isn't one the section knows (2026-12-02).
+  icon?: string
   // Its topic, when the site gives one.
   topic?: string
   title: string
