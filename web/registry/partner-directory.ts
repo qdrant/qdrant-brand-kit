@@ -8,7 +8,7 @@ export const partnerDirectory = defineSection<PartnerDirectoryProps>({
   id: "partner-directory",
   name: "Partner directory",
   category: "company",
-  summary: "Partners by category, each with its name as a text logo, a line and a link where there is one.",
+  summary: "Partners by category, each with its logo and name, a line and a link where there is one.",
   file: "partner-directory",
   component: PartnerDirectory,
   variants: [
@@ -31,17 +31,17 @@ export const partnerDirectory = defineSection<PartnerDirectoryProps>({
     ],
     rules: [
       "Categories and their order as the site has them.",
-      "A partner's logo is its name as text until its logo file is exported. Never redraw a logo.",
+      "A partner's logo comes from the brand logo library (content/brand-logos.ts, design lead, 2026-12-02), in one color above its name; a partner without a file there shows only its name. Never redraw a logo.",
       "A card links out only where the site does. Its line is the site's first full sentence.",
     ],
     anatomy: [
       { part: "Heading", note: "Title, description and an action on the right." },
       { part: "Category", note: "Grouped: a title and a line beside its cards. Grid: a mono tag on each cell." },
-      { part: "Partner", note: "Name as a text logo, a line, and an optional link." },
+      { part: "Partner", note: "Its logo (silent to screen readers), its name (an H4 under the category's H3, an H3 in the grid), a line, and an optional link." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block." },
-      { name: "groups", type: "{ title, text, partners: { name, text, link? }[] }[]", note: "The categories and their partners." },
+      { name: "groups", type: "{ title, text, partners: { name, text, link?, logo? }[] }[]", note: "The categories and their partners. logo: its id in content/brand-logos.ts (\"partners/aws\")." },
       { name: "layout", type: '"grouped" | "grid"', note: "Rows by category, or one grid." },
     ],
   },
