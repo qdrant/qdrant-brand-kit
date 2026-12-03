@@ -340,6 +340,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/logo-cloud.tsx, web/sections/stats.tsx",
       },
       {
+        title: "A language leads with its brandmark on a bordered tile",
+        text: "Where the website lists languages or client libraries, each leads with its brandmark from the diagram system's collection (Simple Icons, exact paths, never redrawn), in the text color, 20px on a 40px tile with a border and no fill, then its name as a plain card title, never set on a tile.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/sdk-grid.tsx, diagrams/brandmark.tsx",
+      },
+      {
         title: "A case study names its company by its logo",
         text: "A case study card and the featured story show the company's logo from the customer logo library, in the mono version and the primary text color, like the card's title, not muted. The name is set as text only while the logo isn't in the library.",
         decided: "Design lead, 2026-12-03",

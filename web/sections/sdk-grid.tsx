@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { cn } from "@qdrant/design-system/lib/utils"
+import { BrandMark } from "@qdrant/diagrams/brandmark"
 
 import type { Sdk } from "../content/platform"
 import { ArrowLink } from "../lib/arrow-link"
@@ -21,12 +21,18 @@ export type SdkGridProps = SectionProps & {
   layout?: "grid" | "tabs"
 }
 
-// The library's name set as text on a small tile, until the languages' logos are exported.
-function NameTile({ name }: { name: string }) {
+// The library's name as a plain card title, after its language's marks, each on a small tile with only a border
+// (design lead, 2026-12-03): the marks from the diagram system's collection, in the text color.
+function Name({ sdk }: { sdk: Sdk }) {
   return (
-    <h3 className={cn(heading.card, "inline-flex h-10 w-fit items-center rounded-lg border border-(--web-line-strong) bg-muted px-3 text-base")}>
-      {name}
-    </h3>
+    <div className="flex items-center gap-3">
+      {sdk.marks?.map((mark) => (
+        <span key={mark} className="grid size-10 shrink-0 place-items-center rounded-lg border border-(--web-line-strong) text-foreground">
+          <BrandMark name={mark} size={20} />
+        </span>
+      ))}
+      <h3 className={heading.card}>{sdk.name}</h3>
+    </div>
   )
 }
 
@@ -54,8 +60,8 @@ function Links({ sdk }: { sdk: Sdk }) {
   )
 }
 
-// Qdrant's official client libraries (2026-11-21): each language with its install line as the docs give it, and
-// links to its repository, docs and releases. Names stand as text until the languages' logos are exported.
+// Qdrant's official client libraries (2026-11-21): each language with its marks and name, its install line as the
+// docs give it, and links to its repository, docs and releases.
 export function SdkGrid({ header, items, layout = "grid", theme, surface, pattern, cardPattern, id, className }: SdkGridProps) {
   const [active, setActive] = React.useState(0)
   const current = items[active] ?? items[0]
@@ -105,7 +111,7 @@ export function SdkGrid({ header, items, layout = "grid", theme, surface, patter
             </div>
             {current && (
               <div role="tabpanel" className="flex flex-col gap-5 p-5 md:p-6">
-                <h3 className={heading.card}>{current.name}</h3>
+                <Name sdk={current} />
                 <Install sdk={current} />
                 <Links sdk={current} />
               </div>
@@ -116,7 +122,7 @@ export function SdkGrid({ header, items, layout = "grid", theme, surface, patter
         <ul className="web-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {items.map((sdk) => (
             <li key={sdk.name} className="flex min-w-0 flex-col gap-5 px-6 py-8">
-              <NameTile name={sdk.name} />
+              <Name sdk={sdk} />
               <div className="flex min-h-10 items-center">
                 <Install sdk={sdk} />
               </div>

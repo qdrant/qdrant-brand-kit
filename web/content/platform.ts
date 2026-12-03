@@ -5,6 +5,7 @@
 // Cloud capabilities tabs (/cloud/) and Vector Space Day San Francisco (/vector-space-day-sf-26/). Where a passage
 // was longer than fits a card, only its first full sentence is used, never a paraphrase.
 
+import type { BrandName } from "@qdrant/diagrams/kit/brands"
 import type { Link } from "./site"
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -115,7 +116,9 @@ export const installCommand = {
 // Client libraries (/documentation/interfaces/, "Client Libraries"), in the docs' order, with the install lines as
 // documented. Java has no install line there, only its Maven Central link.
 
-export type Sdk = { name: string; install?: string; repo: Link; docs?: Link; release: Link; registry?: Link }
+// marks: the language's brandmarks from the diagram system's collection (Simple Icons, exact paths), one tile each
+// (design lead, 2026-12-03); Java's is OpenJDK's.
+export type Sdk = { name: string; marks?: BrandName[]; install?: string; repo: Link; docs?: Link; release: Link; registry?: Link }
 
 export const sdks = {
   header: {
@@ -127,6 +130,7 @@ export const sdks = {
   items: [
     {
       name: "Python",
+      marks: ["python"],
       install: "pip install qdrant-client[fastembed]",
       repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-client" },
       docs: { label: "Docs", href: "https://python-client.qdrant.tech/" },
@@ -134,30 +138,35 @@ export const sdks = {
     },
     {
       name: "JavaScript / Typescript",
+      marks: ["javascript", "typescript"],
       install: "npm install @qdrant/js-client-rest",
       repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-js" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-js/releases" },
     },
     {
       name: "Rust",
+      marks: ["rust"],
       install: "cargo add qdrant-client",
       repo: { label: "GitHub", href: "https://github.com/qdrant/rust-client" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/rust-client/releases" },
     },
     {
       name: "Go",
+      marks: ["go"],
       install: "go get github.com/qdrant/go-client",
       repo: { label: "GitHub", href: "https://github.com/qdrant/go-client" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/go-client/releases" },
     },
     {
       name: ".NET",
+      marks: ["dotnet"],
       install: "dotnet add package Qdrant.Client",
       repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-dotnet" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-dotnet/releases" },
     },
     {
       name: "Java",
+      marks: ["java"],
       repo: { label: "GitHub", href: "https://github.com/qdrant/java-client" },
       registry: { label: "Available on Maven Central", href: "https://central.sonatype.com/artifact/io.qdrant/client" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/java-client/releases" },

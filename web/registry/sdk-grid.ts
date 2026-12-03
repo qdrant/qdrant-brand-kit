@@ -27,18 +27,18 @@ export const sdkGrid = defineSection<SdkGridProps>({
     use: ["On developer pages and the docs' landing, to show which languages have an official client and how to install it."],
     rules: [
       "Install lines exactly as the docs give them. A library the docs give no line for shows its registry link instead.",
-      "Languages in the docs' order. Names stand as text until the languages' logos are exported.",
+      "Languages in the docs' order. Each leads with its brandmark from the diagram system's collection (Simple Icons, exact paths, never redrawn) in the text color, on a 40px tile with only a border, then its name as a plain card title, never on a tile (design lead, 2026-12-03). JavaScript / TypeScript has both marks; Java has OpenJDK's.",
       "Links go to the repository, docs and releases the docs list, and nowhere else.",
     ],
     anatomy: [
       { part: "Heading", note: "Kicker, title, a line and an action on the right." },
-      { part: "Name", note: "The language on a small text tile (Grid) or a tab (Tabs)." },
+      { part: "Name", note: "The language's marks on bordered tiles, then its name as a card title; in Tabs, a tab and the same title in the panel." },
       { part: "Install line", note: "Mono, with a copy button." },
       { part: "Links", note: "Repository, docs and latest release." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block." },
-      { name: "items", type: "{ name, install?, repo, docs?, release, registry? }[]", note: "The libraries." },
+      { name: "items", type: "{ name, marks?, install?, repo, docs?, release, registry? }[]", note: "The libraries." },
       { name: "layout", type: '"grid" | "tabs"', note: "Cells or tabs." },
     ],
   },
