@@ -119,7 +119,7 @@ export function Hero({
           {note.link && (
             <>
               {" "}
-              <a href={note.link.href} className="web-link">
+              <a href={note.link.href} className="web-link underline underline-offset-4">
                 {note.link.label}
               </a>
             </>
