@@ -47,7 +47,7 @@ export const resourceCards = defineSection<ResourceCardsProps>({
     ],
     props: [
       { name: "layout", type: '"grid" | "list"', note: "Three columns, or rows." },
-      { name: "items", type: "{ type, topic?, title, text?, meta: { label?, value }[], href }[]", note: "The resources." },
+      { name: "items", type: "{ type, icon?, topic?, title, text?, meta: { label?, value }[], href }[]", note: "The resources. icon: a Lucide icon for the tag, when the type isn't one the section knows (Article, Course, Guide, Video)." },
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "Optional." },
     ],
   },

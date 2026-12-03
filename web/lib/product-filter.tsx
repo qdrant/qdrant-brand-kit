@@ -44,7 +44,7 @@ export function ProductDot({
 // A product's tag on an entry or a card: its dot and its name.
 export function ProductTag({ product }: { product: ProductOption }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-sm text-foreground">
+    <span className="inline-flex items-center gap-2 text-sm text-foreground">
       <ProductDot tone={product.tone} />
       {product.label}
     </span>
