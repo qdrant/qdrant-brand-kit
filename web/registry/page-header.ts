@@ -1,5 +1,6 @@
 import { PageHeader, type PageHeaderProps } from "../sections/page-header"
-import { blogHeader, customersHeader, integrationsHeader } from "../content/listings"
+import { customersHeader } from "../content/customers"
+import { blogHeader, integrationsHeader } from "../content/listings"
 import { defineSection } from "./types"
 
 export const pageHeader = defineSection<PageHeaderProps>({

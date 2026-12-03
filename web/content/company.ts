@@ -18,28 +18,6 @@ export type Channel = { title: string; text: string; icon?: string; mark?: strin
 export type CommunityQuote = { name: string; handle: string; quote: string; photo?: string }
 export type Principle = { title: string; text: string; icon?: string }
 
-// About: "Leadership".
-export const leadership = {
-  title: "Leadership",
-  people: [
-    { name: "André Zayarni", role: "CEO & Co-Founder" },
-    { name: "Andrey Vasnetsov", role: "CTO & Co-Founder" },
-    { name: "David Stockton", role: "VP of Engineering" },
-    { name: "Bastian Hofmann", role: "Head of Product" },
-    { name: "Dominik Alberts", role: "Finance" },
-    { name: "Manuel Meyer", role: "COO" },
-    { name: "Randy Petkoff", role: "Sales" },
-    { name: "Neil Kanungo", role: "Head of Growth & DevRel" },
-  ] as Person[],
-}
-
-// About: "Join our team", the careers link under the investors.
-export const joinTeam = {
-  title: "Join our team",
-  description: "Take a look at our open roles.",
-  action: { label: "Get Started", href: "https://qdrant.to/jobs" },
-}
-
 // Stars: "Meet our Stars", the first twelve of the site's 23, in its order. The first three carry the site's "Distinguished Ambassador" badge.
 export const stars = {
   title: "Meet our Stars",
@@ -104,46 +82,6 @@ export const partnerDirectory = {
   ] as PartnerGroup[],
 }
 
-// About: "Our story", its three passages (each beside a team photo on the site), the closing line, and the
-// vision and mission.
-export const ourStory = {
-  title: "Our story",
-  description:
-    "In 2021, André Zayarni and Andrey Vasnetsov collaborated on a project aimed at leveraging vector similarity search to build a matching engine for unstructured data objects.",
-  chapters: [
-    {
-      text: [
-        "After exploring available options, including libraries like FAISS, it became clear that none of them met the requirements of features and scalability.",
-      ],
-      media: "Qdrant Team",
-    },
-    {
-      text: [
-        "As a result, Andrey decided to develop his own vision for a production-ready vector search engine from scratch.",
-        "The first version was published on GitHub, quickly attracting significant interest from developers. The overwhelming feedback and questions from developers and startups confirmed that there was a shared need for such a tool.",
-      ],
-      media: "Team",
-    },
-    {
-      text: [
-        "As the project gained traction, the decision was made to formally establish Qdrant and continue developing the vector search engine into its current form.",
-        "Today, Qdrant is the backbone of the most ambitious AI applications, powering everything from groundbreaking startups to enterprise-scale deployments with the best open-source vector search and enterprise-ready solutions.",
-      ],
-      media: "Team",
-    },
-  ],
-  statement:
-    "Our team has grown to 100+ experts across 20+ countries, but our mission remains unchanged: building the most scalable, high-performance vector search engine to fuel the future of AI and machine learning.",
-  vision: {
-    title: "Our Vision",
-    text: "To build the most efficient, scalable vector search engine, available as open source and managed cloud services, giving engineers explicit control over how they index, search, and retrieve high-dimensional data.",
-  },
-  mission: {
-    title: "Our Mission",
-    text: "To deliver cutting-edge vector search software, available as open-source and scalable cloud services, empowering developers and businesses to unlock the full potential of high-dimensional data.",
-  },
-}
-
 // Community: the hero's heading and button, and "Discover our Programs". Events has no link on the site.
 export const communityPrograms = {
   title: "Join the Qdrant Community",
@@ -183,19 +121,6 @@ export const communityWall = {
     { name: "sengpt", handle: "@sengpt", quote: "Qdrant is awesome" },
     { name: "Charlie Greenman", handle: "@razroo_chief", quote: "I am so inspired by Qdrant's performance." },
   ] as CommunityQuote[],
-}
-
-// About: "Our Investors". The site shows logos only (alt "Logo"); the names come from their file names
-// (avp, bosch-ventures, spark-capital, unusual-ventures, ibb-ventures, 42cap). The funding line is the site's three
-// links under them.
-export const investors = {
-  title: "Our Investors",
-  names: ["AVP", "Bosch Ventures", "Spark Capital", "Unusual Ventures", "IBB Ventures", "42CAP"],
-  links: [
-    { label: "We're Celebrating Series B", href: "/blog/series-b-announcement/" },
-    { label: "Read Our Series A Story", href: "/blog/series-a-funding-round/" },
-    { label: "Read About Our Seed Funding", href: "/blog/seed-round/" },
-  ] as Link[],
 }
 
 // Startups: "Why join Qdrant for Startups?", the three benefits.

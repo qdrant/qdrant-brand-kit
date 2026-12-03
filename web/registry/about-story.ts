@@ -1,5 +1,5 @@
 import { AboutStory, type AboutStoryProps } from "../sections/about-story"
-import { ourStory } from "../content/company"
+import { ourStory } from "../content/about"
 import { defineSection } from "./types"
 
 export const aboutStory = defineSection<AboutStoryProps>({

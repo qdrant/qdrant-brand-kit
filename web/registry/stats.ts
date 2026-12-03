@@ -1,5 +1,6 @@
 import { Stats, type StatsProps } from "../sections/stats"
-import { aboutStats, applications } from "../content/sections"
+import { aboutStats } from "../content/about"
+import { applications } from "../content/sections"
 import { defineSection } from "./types"
 
 export const stats = defineSection<StatsProps>({
