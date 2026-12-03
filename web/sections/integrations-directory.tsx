@@ -34,10 +34,11 @@ function Card({ item, showCategory }: { item: Integration; showCategory: boolean
         href={item.href}
         className="group flex flex-1 flex-col gap-3 rounded-xl p-5 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)"
       >
-        {/* Its logo in one color, at an even optical size in a 32px row (design lead, 2026-12-02), above the name. */}
+        {/* Its logo in one color, at an even optical size in a 32px row (design lead, 2026-12-02), above the name, so
+            silent to screen readers. */}
         {item.logo && hasBrandLogo(item.logo) && (
           <span className="flex h-8 items-center">
-            <BrandLogo id={item.logo} optical={{ area: 1000, max: 32 }} className="max-w-36 text-foreground" />
+            <BrandLogo id={item.logo} decorative optical={{ area: 1000, max: 32 }} className="max-w-36 text-foreground" />
           </span>
         )}
         <div className="flex items-start justify-between gap-3">
