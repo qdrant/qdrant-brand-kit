@@ -12,10 +12,11 @@ export function tabClass(on: boolean, className?: string) {
   )
 }
 
-// A row of tabs on its own: a tray that hugs them, scrolling sideways on phones when they don't fit. Its corners are
+// A row of tabs on its own: a tray that hugs them, wrapping onto another line when they don't fit, never scrolling
+// sideways where a tab would be cut at the screen's edge (design lead, 2026-12-02). Its corners are
 // the tab's 8px plus the 7px between them (6px padding and the border), rounded to 16px, so the two curves run
 // parallel (design lead, 2026-12-01; 8px both before).
-export const tabListClass = "web-tray inline-flex max-w-full gap-1 overflow-x-auto rounded-(--qd-radius-md)"
+export const tabListClass = "web-tray inline-flex max-w-full flex-wrap gap-1 rounded-(--qd-radius-md)"
 
 // A row of tabs in a panel's header (a code panel, the benchmark chart, the SDK grid): the header bar with a hairline under it.
 export const tabBarClass = "flex items-center gap-1 overflow-x-auto border-b border-(--web-line) px-2 py-1.5"

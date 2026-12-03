@@ -55,8 +55,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Use the breakpoints from the primitives",
-        text: "Every section works from phone (390px) to desktop. Grids collapse to one column on phones, and nothing scrolls sideways.",
-        source: "primitives/breakpoints/",
+        text: "Every section works from phone (390px) to desktop. Grids collapse to one column on phones, and nothing scrolls sideways, not even inside its own box, where a column or tab would be cut at the screen's edge. On phones a comparison table shows one column at a time, picked in a row of tabs over its rows, with that column's button under them; a row of tabs wraps onto another line; and a filter with more than five options becomes a select (design lead, 2026-12-02).",
+        source: "primitives/breakpoints/, web/sections/comparison-table.tsx, web/lib/tabs.ts",
       },
       {
         title: "A page is all dark or all light",
@@ -152,7 +152,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Color peaks at the hero and the closing call to action",
-        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button. On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
+        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
         decided: "Design lead, 2026-11-30",
         source: "studio/lib/color-guidelines.ts",
       },
@@ -483,7 +483,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "No PNG or JPG",
-        text: "The website uses no raster images: no PNG, JPG or WebP, and no photos. A graphic is SVG, HTML or a canvas drawing. Product screens are rebuilt in HTML with the design system's components (web/visuals, data-context=\"product\"), illustrations become diagrams (below), and a raster file found in web/ is replaced or removed (the unused rocket illustration went first). The one exception is blog post thumbnails, which are JPGs in web/assets/blog, cut from the Lightspeed concept (Figma: Qdrant Brand Design, Concept 2) and used only on the blog and as a post's hero; a partner post gets the concept's partner card instead, drawn in HTML with both logos (design lead, 2026-11-26). Authors' avatars are the other exception: their GitHub pictures, loaded from GitHub (below).",
+        text: "The website uses no raster images: no PNG, JPG or WebP, and no photos. A graphic is SVG, HTML or a canvas drawing. Product screens are rebuilt in HTML with the design system's components (web/visuals, data-context=\"product\"), illustrations become diagrams (below), and a raster file found in web/ is replaced or removed (the unused rocket illustration went first). The one exception is blog post thumbnails, which are JPGs in web/assets/blog, cut from the Lightspeed concept (Figma: Qdrant Brand Design, Concept 2) and used only on the blog and as a post's hero; a partner post gets the concept's partner card instead, drawn in HTML with both logos (design lead, 2026-11-26). Authors' avatars are another exception: their GitHub pictures, loaded from GitHub (below). Photos of people are the last (design lead, 2026-12-02): the Stars' portraits and community members' pictures stay photos, loaded from qdrant.tech and shown round through lib/avatar.tsx (initials until there's one); every other PNG or JPG on a page, an icon, illustration, screenshot or logo, is rebuilt.",
         decided: "Design lead, 2026-11-26",
         source: "web/visuals",
       },

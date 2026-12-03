@@ -16,6 +16,8 @@ const nav = [
   { href: "/typography", label: "Typography" },
   { href: "/diagrams", label: "Diagrams" },
   { href: "/web", label: "Web" },
+  // The website's pages, out of Web so their list gets the bar under the menu (design lead, 2026-12-02).
+  { href: "/pages", label: "Pages" },
   { href: "/app", label: "App" },
   { href: "/space", label: "Space" },
 ]

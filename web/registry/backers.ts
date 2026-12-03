@@ -1,5 +1,5 @@
 import { Backers, type BackersProps } from "../sections/backers"
-import { investors } from "../content/company"
+import { investors } from "../content/about"
 import { defineSection } from "./types"
 
 export const backers = defineSection<BackersProps>({

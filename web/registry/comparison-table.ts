@@ -54,7 +54,7 @@ export const comparisonTable = defineSection<ComparisonTableProps>({
       "A real table with row and column headers, so it reads aloud correctly.",
       "Checks are small indigo marks, dashes are quiet; each has a screen-reader label.",
       "Cell text is the site's own words, never shortened into a check.",
-      "On phones the table scrolls sideways inside its own box; the page never scrolls sideways.",
+      "On phones the table shows one column at a time, picked in a row of tabs over its rows (the highlighted plan first), with that column's button under them (design lead, 2026-12-02); nothing scrolls sideways.",
       "One column at most is highlighted (Qdrant's, in Versus): a tray fill and an indigo mark on top.",
     ],
     anatomy: [

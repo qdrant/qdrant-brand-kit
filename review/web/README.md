@@ -13,7 +13,7 @@ pnpm review:web
 pnpm review:web --pages home,blog --widths 1440 --themes dark --out ~/qdrant-web-review/home-only
 ```
 
-- **Pages**: every page in `studio/lib/web-pages.ts` (the studio's Pages tab, `/web/pages/<slug>`), except Resilience, a test page. `--pages` takes slugs.
+- **Pages**: every page in `studio/lib/web-pages.ts` (the studio's Pages, `/pages/<slug>`). Resilience, a test page, is hidden from the studio (2026-12-02), and the script still skips it if its route comes back. `--pages` takes slugs.
 - **Server**: it reuses the studio on port 3000 (`--port`) when that server runs from this checkout, and otherwise starts `pnpm dev` on 3400 or the next free port and stops it at the end (`--keep-server` leaves it running). `--url` uses any server you give it.
 - **Renders**: 1440, 1024 and 390 wide (`--widths`), dark and light (`--themes`, set through the studio's `theme` in localStorage), with reduced motion so diagrams show their finished state (`--motion` turns motion on). Only the website's page is rendered: the studio's bars are hidden.
 - **Output**, in `--out` (default `~/qdrant-web-review/<date-time>`; never inside the repo): `report.md` and `report.json`, `contact-sheet.png` (every page's first screen in every render), `sheets/<page>.png` (each page full length, all renders), `renders/<page>/<page>-<width>-<theme>.png`, and `sections/<page>/<width>-<theme>/<nn>-<section>.png`, one image per section, numbered as in the report.
