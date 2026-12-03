@@ -83,19 +83,19 @@ const scene: CanvasScene<State> = {
     ctx.arc(cx, cy, R, 0, Math.PI * 2)
     ctx.stroke()
 
-    // The dots on the near side, brighter toward the viewer (the far side, nearly invisible, isn't drawn): one path
-    // per step of opacity.
-    ctx.fillStyle = p.star
-    for (let step = 0; step < STEPS; step++) {
-      ctx.beginPath()
-      for (const [x, y, z] of s.dots) {
-        const at = project(x, y, z)
-        if (at.z < 0 || Math.min(STEPS - 1, Math.floor(at.z * STEPS)) !== step) continue
-        ctx.rect(at.x - 0.6, at.y - 0.6, 1.2, 1.2)
-      }
-      ctx.globalAlpha = 0.12 + 0.6 * ((step + 0.5) / STEPS)
-      ctx.fill()
+    // The dots on the near side, brighter toward the viewer (the far side, nearly invisible, isn't drawn): each dot
+    // is projected once and goes into the path for its step of opacity, and each path is filled once.
+    const specks = Array.from({ length: STEPS }, () => new Path2D())
+    for (const [x, y, z] of s.dots) {
+      const at = project(x, y, z)
+      if (at.z < 0) continue
+      specks[Math.min(STEPS - 1, Math.floor(at.z * STEPS))]!.rect(at.x - 0.6, at.y - 0.6, 1.2, 1.2)
     }
+    ctx.fillStyle = p.star
+    specks.forEach((path, step) => {
+      ctx.globalAlpha = 0.12 + 0.6 * ((step + 0.5) / STEPS)
+      ctx.fill(path)
+    })
 
     // The arcs between neighbors, lifted off the sphere, fading where they pass behind it: every segment of every
     // arc goes into the path for its step of opacity, and each path is stroked once. Each arc carries a pulse.

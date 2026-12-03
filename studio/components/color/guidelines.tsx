@@ -1861,8 +1861,8 @@ function MisuseVisual() {
       ),
     },
     {
-      title: "A link told only by its color",
-      text: "In running text a link is underlined: indigo alone is under 3:1 against the text around it.",
+      title: "A link with no underline on hover",
+      text: "Every text link underlines on hover, a link in running text too (design lead, 2026-12-03): indigo alone is under 3:1 against the text around it.",
       render: (
         <div className="flex h-full items-center bg-neutral-0 px-5 text-sm leading-relaxed text-neutral-900">
           <span>
