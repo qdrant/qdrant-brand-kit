@@ -15,8 +15,7 @@ import { type } from "../lib/type"
 
 export type TestimonialsProps = SectionProps & {
   // single: one large quote, centered. wall: quote cards in columns. metric: a quote beside a result figure.
-  // Proposal (2026-11-24): lead, the first quote large on a wide plate and the next three in a row under it.
-  layout?: "single" | "wall" | "metric" | "lead"
+  layout?: "single" | "wall" | "metric"
   header?: HeaderProps
   quotes: Quote[]
   // The result beside the quote, for the metric layout.
@@ -105,43 +104,6 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
     )
   }
 
-  if (layout === "lead") {
-    const [first, ...rest] = quotes
-    return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
-        {headerEl}
-        <div className="flex flex-col gap-(--web-card-gap)">
-          {first && (
-            <Plate as="figure" className="flex flex-col gap-10 rounded-2xl p-8 md:p-12">
-              <blockquote className={cn(largeQuote, "max-w-4xl text-pretty")}>
-                <span aria-hidden className="mr-1 font-mono text-(--web-indigo-text)">
-                  “
-                </span>
-                {first.quote}
-              </blockquote>
-              <div className="flex flex-wrap items-center justify-between gap-6">
-                <Author quote={first} size="lg" />
-                {first.company && <CompanyMark name={first.company} />}
-              </div>
-            </Plate>
-          )}
-          {rest.length > 0 && (
-            <ul className="grid gap-(--web-card-gap) md:grid-cols-3">
-              {rest.slice(0, 3).map((q) => (
-                <Plate as="li" key={q.quote} className="rounded-xl p-6">
-                  <figure className="flex h-full flex-col justify-between gap-6">
-                    <blockquote className={cn(type.body, "text-foreground")}>{q.quote}</blockquote>
-                    <Author quote={q} />
-                  </figure>
-                </Plate>
-              ))}
-            </ul>
-          )}
-        </div>
-      </Section>
-    )
-  }
-
   if (layout === "metric") {
     const q = quotes[0]
     return (
@@ -160,7 +122,8 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
           {metric && (
             <div className="flex flex-col justify-between gap-10 px-6 py-10 lg:py-12">
               <div className="flex flex-col gap-2">
-                <span className="font-mono text-5xl tracking-tight text-foreground tabular-nums md:text-6xl">{metric.value}</span>
+                {/* In the indigo of every large number on the site, --web-number (design lead, 2026-12-03). */}
+                <span className="font-mono text-5xl tracking-tight text-(--web-number) tabular-nums md:text-6xl">{metric.value}</span>
                 <span className={cn(type.small, "font-mono uppercase")}>{metric.label}</span>
               </div>
               <div className="flex flex-col items-start gap-4">

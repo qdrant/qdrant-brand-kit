@@ -102,7 +102,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A large quote is one weight under the headings",
-        text: "A quote set large (a testimonial's single quote or a lead quote over cards) is set one level under the row headings, H6 (20px) up to lg and H5 (24px) from lg (2026-12-03), and one weight lighter: Regular (400) with the trial type's Medium headings, Medium (500) with the current type's SemiBold, so a long quote reads as someone speaking, not as a heading.",
+        text: "A quote set large (a testimonial's single quote or a quote beside a result) is set one level under the row headings, H6 (20px) up to lg and H5 (24px) from lg (2026-12-03), and one weight lighter: Regular (400) with the trial type's Medium headings, Medium (500) with the current type's SemiBold, so a long quote reads as someone speaking, not as a heading.",
         decided: "Design lead, 2026-12-03",
         source: "web/sections/testimonials.tsx (largeQuote)",
       },
@@ -158,8 +158,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Indigo is the second color",
-        text: "A thread through the website: nodes, the active state of tabs and steps, links and checkmarks. Marks use --web-indigo (indigo-400 on dark, 600 on light), text uses --web-indigo-text (400 on dark, 700 on light). It's the secondary color, so the website carries it strongly, always, not as an option (2026-11-24). Never a flat fill behind text.",
-        decided: "Design lead, 2026-11-21 and 2026-11-24",
+        text: "A thread through the website: nodes, the active state of tabs and steps, links and checkmarks. Marks use --web-indigo (indigo-400 on dark, 600 on light), text uses --web-indigo-text (400 on dark, 700 on light), and a large number (a step's, a feature's, a result's figure) uses --web-number (400 on dark, 500 on light; 2026-12-01, a result's figure 2026-12-03). It's the secondary color, so the website carries it strongly, always, not as an option (2026-11-24). Never a flat fill behind text.",
+        decided: "Design lead, 2026-11-21, 2026-11-24 and 2026-12-03",
         source: "web/styles/web.css",
       },
       {

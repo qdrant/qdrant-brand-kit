@@ -294,7 +294,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   testimonials: [
-    { version: "1.5", date: "2026-12-03", changes: ["The large quote one weight lighter than the headings: 400 instead of 500.", "The single quote's opening mark is a square quote mark in indigo, in place of the typed one.", "The large quote one size smaller: H6 up to lg, H5 from lg (was H5 from md, H4 from lg)."] },
+    { version: "1.5", date: "2026-12-03", changes: ["The large quote one weight lighter than the headings: 400 instead of 500.", "The single quote's opening mark is a square quote mark in indigo, in place of the typed one.", "The large quote one size smaller: H6 up to lg, H5 from lg (was H5 from md, H4 from lg).", "Quote and result's figure in the indigo of the large numbers, --web-number.", "The lead quote proposal discarded."] },
     { version: "1.4", date: "2026-11-30", changes: ["The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards one step closer: 16px between cards side by side or stacked, 8px between small stacked option cards, through a new --web-card-gap; layout columns keep 24px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Proposals to review, 15 new layouts and 6 visual switches, off by default."] },

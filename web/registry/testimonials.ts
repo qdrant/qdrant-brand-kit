@@ -32,18 +32,6 @@ export const testimonials = defineSection<TestimonialsProps>({
       description: "A customer's quote beside the result it led to, in a hairline grid (Deutsche Telekom).",
       props: { layout: "metric", quotes: [telekomResult.quote], metric: telekomResult.metric },
     },
-    {
-      id: "lead",
-      name: "Lead quote",
-      description: "The first quote large on a wide plate, the next three in a row under it (Community).",
-      props: {
-        layout: "lead",
-        header: { title: communityQuotes.title, action: communityQuotes.action },
-        quotes: communityQuotes.quotes,
-      },
-      proposal:
-        "Between one quote and a wall: one voice leads at a size that carries the section, three more back it up, so the section has a clear first read instead of a grid of equals. From Replit's testimonials, on our plates.",
-    },
   ],
   docs: {
     use: [
@@ -55,6 +43,7 @@ export const testimonials = defineSection<TestimonialsProps>({
       "Cut a long quote to its first full sentence, never a reworded one.",
       "No photos until the site has them: an initials avatar stands in. A company without a logo file is set as text.",
       "A large quote is H6 (20px) up to lg and H5 (24px) from lg, and one weight under the headings: 400 with the trial type, 500 with the current one (design lead, 2026-12-03).",
+      "A result's figure is in the indigo of every large number on the site, --web-number (design lead, 2026-12-03).",
       "The single quote opens with a square quote mark, each half a narrow block with a slanted tail, in indigo, 44px on phones and 52px from tablets up (design lead, 2026-12-03).",
     ],
     anatomy: [
@@ -64,7 +53,7 @@ export const testimonials = defineSection<TestimonialsProps>({
       { part: "Result", note: "Quote and result only: the figure in mono, its label, its line and a link." },
     ],
     props: [
-      { name: "layout", type: '"single" | "wall" | "metric" | "lead"', note: "The arrangement. Lead (proposed): one large quote over three." },
+      { name: "layout", type: '"single" | "wall" | "metric"', note: "The arrangement." },
       { name: "quotes", type: "{ quote, name?, role?, company?, handle? }[]", note: "Single and result use the first." },
       { name: "metric", type: "{ value, label, text?, link? }", note: "The result beside the quote." },
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "Optional." },
@@ -79,7 +68,6 @@ export const testimonials = defineSection<TestimonialsProps>({
         { value: "single", label: "Single quote" },
         { value: "wall", label: "Quote wall" },
         { value: "metric", label: "Quote and result" },
-        { value: "lead", label: "Lead quote" },
       ],
     },
   ],
