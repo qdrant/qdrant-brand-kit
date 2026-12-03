@@ -308,6 +308,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "with-without": [
+    { version: "1.5", date: "2026-12-03", changes: ["The diff layout, a proposal, discarded: the two lists stay side by side on plates, and the layout prop is gone."] },
     { version: "1.4", date: "2026-12-02", changes: ["The check and X icons at 14px on 24px tiles, the height of the items' title line; the X in the error color, red."] },
     { version: "1.3", date: "2026-11-30", changes: ["The review's fixes.", "The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.2", date: "2026-11-26", changes: ["Cards one step closer: 16px between cards side by side or stacked, 8px between small stacked option cards, through a new --web-card-gap; layout columns keep 24px."] },
