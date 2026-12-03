@@ -105,7 +105,7 @@ export function FeatureTabs({ header, items, layout = "vertical", theme, surface
             const on = i === active
             return (
               <li key={item.title} className="relative">
-                <Node solid clear active={on} className="absolute top-5 -left-1" />
+                <Node clear quiet={!on} className="absolute top-5 -left-1" />
                 <button
                   type="button"
                   role="tab"
