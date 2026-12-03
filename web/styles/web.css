@@ -58,7 +58,7 @@
    removed).
    - Lines: rails, a hairline down each side of the page, 32px outside the 1200px container (--web-rail-gap), so content never
      touches them; seams, a hairline
-     between sections; nodes, small hollow hexagons where a seam meets a rail, upright like the logo's brandmark (design lead,
+     between sections; nodes, small hexagons filled in indigo (2026-12-02) where a seam meets a rail, upright like the logo's brandmark (design lead,
      2026-11-22; lib/node.tsx).
    - Material: plates, a card whose fill is a touch lighter at the top, with a 1px inner highlight; trays, a framed
      holder around media (code, a screenshot); cells, hairline grids for rows of facts. */
