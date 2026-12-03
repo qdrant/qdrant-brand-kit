@@ -15,6 +15,7 @@ import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type PricingTiersProps = SectionProps & {
   // grid: tiers side by side in a hairline grid, with a toggle between groups. enterprise: wide cards with
@@ -83,6 +84,7 @@ function TierCell({ tier }: { tier: Tier }) {
 // Pricing tiers (2026-11-21): the price lines exactly as the site writes them, never a figure made up for the
 // layout. Tiers sit side by side split by hairlines, not on floating cards; a toggle switches the group.
 export function PricingTiers({ layout = "grid", header, groups, calculator, theme, surface, pattern, cardPattern, id, className }: PricingTiersProps) {
+  const tabRow = useTabRow()
   const [active, setActive] = React.useState(0)
   const group = groups[active] ?? groups[0]
   const tabsId = React.useId()
@@ -154,7 +156,7 @@ export function PricingTiers({ layout = "grid", header, groups, calculator, them
       {headerEl}
       <div className="flex flex-col gap-10">
         {groups.length > 1 && (
-          <div role="tablist" aria-label="Deployment" className={cn(tabListClass, "self-center")}>
+          <div role="tablist" aria-label="Deployment" ref={tabRow} className={cn(tabListClass, "self-center")}>
             {groups.map((g, i) => (
               <button
                 key={g.label}
