@@ -5,13 +5,29 @@ import { useTheme } from "next-themes"
 import { Check, Copy, Hand, Maximize, Minus, MousePointer2, Plus } from "lucide-react"
 
 import { Button } from "@qdrant/design-system/components/ui/button"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@qdrant/design-system/components/ui/tooltip"
 import { cn } from "@qdrant/design-system/lib/utils"
-import { sectionsByCategory } from "@qdrant/web/registry"
+import { sectionReleases, sectionsByCategory, sectionVersion } from "@qdrant/web/registry"
 
 import { defaultStyle, styleQuery, styleSwitches, type Style } from "./blocks"
 import { frameSrc, useFrameHeight, useFrameKey } from "./frame-view"
 import { useQueuedFrame } from "./frame-queue"
 import { sectionBrief } from "./section-brief"
+
+// The latest release's date and changes, in the version's tooltip.
+function ReleaseNote({ id }: { id: string }) {
+  const r = sectionReleases(id)[0]!
+  return (
+    <span className="flex flex-col gap-1 py-1">
+      <span className="font-mono">
+        v{r.version}, {r.date}
+      </span>
+      {r.changes.map((c) => (
+        <span key={c}>{c}</span>
+      ))}
+    </span>
+  )
+}
 
 type Mode = "dark" | "light" | "both"
 // Which layouts the canvas shows: all, only the proposals (with each section's current layouts beside them, so
@@ -225,7 +241,28 @@ export function WebCanvas() {
               <p className="font-mono text-[40px] tracking-wider text-muted-foreground uppercase">{g.label}</p>
               {sections.map((s) => (
                 <div key={s.id} className="flex flex-col gap-10">
-                  <h2 className="text-[56px] font-semibold">{s.name}</h2>
+                  <h2 className="flex items-baseline gap-5 text-[56px] font-semibold">
+                    {s.name}
+                    {/* The section's version, right of its name; it opens its releases in Docs (design lead, 2026-12-02).
+                        Its latest release shows in a tooltip on hover and on keyboard focus; on touch, the tap opens
+                        Docs, which lists them all. */}
+                    <Tooltip>
+                      <TooltipTrigger
+                        render={
+                          <a
+                            href={`/web/docs/${s.id}#versions`}
+                            aria-label={`Version ${sectionVersion(s.id)}: see its releases in Docs`}
+                            className="font-mono text-[32px] font-normal text-muted-foreground hover:text-foreground"
+                          />
+                        }
+                      >
+                        v{sectionVersion(s.id)}
+                      </TooltipTrigger>
+                      <TooltipContent side="right" className="max-w-sm">
+                        <ReleaseNote id={s.id} />
+                      </TooltipContent>
+                    </Tooltip>
+                  </h2>
                   <div className="flex items-start gap-24">
                     {s.variants.filter((v) => layouts !== "current" || !v.proposal).flatMap((v) =>
                       themes.map((t) => (

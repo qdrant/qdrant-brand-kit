@@ -30,33 +30,36 @@ export type BentoProps = SectionProps & {
   cards?: Feature[]
 }
 
-// The cards layout's arrangement on a 6-column grid, by count (design lead, 2026-11-24), and which cards are large
-// enough for a media slot above their text:
-// - 4: wide and narrow, then narrow and wide; the wide ones have media.
-// - 5: two halves, then three thirds; the halves have media.
-// - 6: a wide card and a tall one beside it, two small cards under the wide one, then two halves; the wide and the
-//   tall ones have media.
-const arrangements: Record<number, { span: string; media?: boolean }[]> = {
+// The cards layout's arrangement on a 6-column grid, by count (design lead, 2026-11-24), and where each card's media
+// slot sits: "top" above its text, "side" beside it (text left, media right, from 1024px; under it before), "below"
+// under it.
+// - 4: wide and narrow, then narrow and wide; the wide ones have media on top.
+// - 5: two halves, then three thirds; the halves have media on top.
+// - 6 (design lead, 2026-12-02): a tall card on the left, a wide one beside it with two small ones under it, then a
+//   wide card and a small one. Every card has media: the tall one on top of its text, the wide ones beside it, the
+//   small ones under their text. On tablets the tall and the first wide card take the full row, the rest pair up.
+type Place = { span: string; media?: "top" | "side" | "below"; md?: string }
+const arrangements: Record<number, Place[]> = {
   4: [
-    { span: "lg:col-span-4", media: true },
+    { span: "lg:col-span-4", media: "top" },
     { span: "lg:col-span-2" },
     { span: "lg:col-span-2" },
-    { span: "lg:col-span-4", media: true },
+    { span: "lg:col-span-4", media: "top" },
   ],
   5: [
-    { span: "lg:col-span-3", media: true },
-    { span: "lg:col-span-3", media: true },
+    { span: "lg:col-span-3", media: "top" },
+    { span: "lg:col-span-3", media: "top" },
     { span: "lg:col-span-2" },
     { span: "lg:col-span-2" },
     { span: "lg:col-span-2" },
   ],
   6: [
-    { span: "lg:col-span-4", media: true },
-    { span: "lg:col-span-2 lg:row-span-2", media: true },
-    { span: "lg:col-span-2" },
-    { span: "lg:col-span-2" },
-    { span: "lg:col-span-3" },
-    { span: "lg:col-span-3" },
+    { span: "lg:col-span-2 lg:row-span-2", media: "top", md: "md:col-span-2" },
+    { span: "lg:col-span-4", media: "side", md: "md:col-span-2" },
+    { span: "lg:col-span-2", media: "below", md: "" },
+    { span: "lg:col-span-2", media: "below", md: "" },
+    { span: "lg:col-span-4", media: "side", md: "" },
+    { span: "lg:col-span-2", media: "below", md: "" },
   ],
 }
 
@@ -101,17 +104,33 @@ export function Bento({
         }
       />
       {layout === "cards" ? (
-        <ul className="grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-6">
+        <ul
+          className={cn(
+            "grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-6",
+            // Six cards: the three rows the same height, like the reference (design lead, 2026-12-02).
+            cards.length === 6 && "lg:auto-rows-fr"
+          )}
+        >
           {cards.map((card, i) => {
-            const place = arrangements[cards.length]?.[i] ?? {
+            const place: Place = arrangements[cards.length]?.[i] ?? {
               span: "lg:col-span-2",
             }
             const tone =
               (card.tone as Tone) ?? (tones === "mixed" ? toneAt(i) : tones)
-            // On tablets two columns: the first card, and the last when the rest don't pair up, take the full row.
+            // On tablets two columns: the first card, and the last when the rest don't pair up, take the full row,
+            // unless the arrangement says otherwise.
             const fullOnMd =
               i === 0 ||
               (i === cards.length - 1 && (cards.length - 1) % 2 === 1)
+            const media = place.media && (
+              <MediaFrame
+                label="Image"
+                className={cn(
+                  "aspect-auto min-h-44 flex-1 rounded-lg border-0 bg-transparent",
+                  place.media === "side" && "lg:min-h-56"
+                )}
+              />
+            )
             return (
               <Plate
                 as="li"
@@ -120,16 +139,16 @@ export function Bento({
                 className={cn(
                   "flex flex-col gap-6 rounded-xl p-6",
                   place.span,
-                  fullOnMd && "md:col-span-2"
+                  place.md ?? (fullOnMd && "md:col-span-2"),
+                  place.media === "side" && "lg:flex-row lg:items-end"
                 )}
               >
-                {place.media && (
-                  <MediaFrame
-                    label="Image"
-                    className="aspect-auto min-h-44 flex-1 rounded-lg border-0 bg-transparent"
-                  />
+                {(place.media === "top" || place.media === "side") && (
+                  <div className={cn("flex flex-1 flex-col", place.media === "side" && "order-last lg:self-stretch")}>
+                    {media}
+                  </div>
                 )}
-                <div className="flex flex-col gap-3">
+                <div className={cn("flex flex-col gap-3", place.media === "side" && "lg:w-2/5 lg:shrink-0")}>
                   {/* A card's icon is bare, without a tile, in its color family, at the title's size: 20px (design
                       lead, 2026-12-01). */}
                   <div className="flex items-center gap-3">
@@ -146,6 +165,7 @@ export function Bento({
                     </p>
                   )}
                 </div>
+                {place.media === "below" && media}
               </Plate>
             )
           })}

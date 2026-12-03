@@ -29,7 +29,7 @@ export const featureTabs = defineSection<FeatureTabsProps>({
       "Tabs on top when the media matters more than the list: the titles become one row of tabs on a tray, the active one's line under them, and the media takes the full width.",
     ],
     rules: [
-      "The active item shows its text and a filled node on the line; the others show their title only.",
+      "The active item shows its text and an indigo node on the line; the others show their title only, their nodes a softer indigo (design lead, 2026-12-02).",
       "Keep titles to one line at 1200px.",
     ],
     anatomy: [

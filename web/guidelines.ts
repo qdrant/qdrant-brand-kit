@@ -114,9 +114,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Running text keeps a reading measure",
-        text: "A left-aligned paragraph never runs the full width of its container: a line of running text holds about 60 to 75 characters, the range that reads best (66 is the classic ideal; WCAG 1.4.8 asks for 80 at most). The 20px, lead, body and small text styles stop at the reading measure, 52ch (about 585px at 18px, 520px at 16px, 455px at 14px), even when the container is wider, like a section header above a full-width visual. A narrower container keeps its own width. A left-aligned section heading block (its kicker, title and text) is one box as wide as its text's measure, so the title wraps at the same edge as the paragraph under it and the block reads as one aligned column; a page's H1 in a left-aligned hero keeps its layout's width. Centered blocks are the exception: they grow wider for balance, the title up to 1024px and its text up to 768px, so a centered hero or closing call to action doesn't stack into a narrow tower of lines. Headings outside a heading block and single-line rows (a list of chips, a price line) aren't running text.",
-        decided: "Design lead, 2026-12-01",
-        source: "web/styles/web.css (--web-measure), web/lib/type.tsx",
+        text: "A left-aligned paragraph never runs the full width of its container: a line of running text holds about 60 to 75 characters, the range that reads best (66 is the classic ideal; WCAG 1.4.8 asks for 80 at most). The measure counts characters, never pixels (2026-12-02): it's set in ch, the width of the font's zero, so it holds the same number of characters at every text size. The 20px, lead, body and small text styles stop at 52ch, which holds 66 to 72 characters of Mona Sans, even when the container is wider, like a section header above a full-width visual. A narrower container keeps its own width. A left-aligned section heading block (its kicker, title and text) is one box as wide as its text's measure, so the title wraps at the same edge as the paragraph under it and the block reads as one aligned column; a page's H1 in a left-aligned hero keeps its layout's width. A blog post doesn't take the measure (2026-12-02): its title takes the whole container, balanced across its lines, and its prose reads at 18px across the post's 640px column (2026-12-03; 680px ran to 85 characters), 66 characters a line on average and under 80, inside WCAG's limit, filling it like its code and figures do. Centered blocks are the exception: they grow wider for balance, the title up to about 45 characters (34ch at its own size) and its text up to about 77 (56ch), still under 80, so a centered hero or closing call to action doesn't stack into a narrow tower of lines. Headings outside a heading block and single-line rows (a list of chips, a price line) aren't running text.",
+        decided: "Design lead, 2026-12-01, 2026-12-02 (in characters, blog posts) and 2026-12-03 (the 640px post column)",
+        source: "web/styles/web.css (--web-measure, --web-measure-centered, --web-measure-title), web/lib/type.tsx",
       },
     ],
   },
@@ -176,6 +176,18 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/code.tsx, web/styles/web.css",
       },
       {
+        title: "Every piece of code has a copy button",
+        text: "Every code sample a visitor might run or paste has a copy button: code panels, code tabs, a code showcase, an article's code, install commands and one-line snippets. It's the same quiet icon button everywhere (Copy, then a check for two seconds), and it copies the code exactly as shown, the open tab's when there are tabs. In a panel with a title bar or tabs it sits at the bar's right end, outside the tabs so it stays in view when they scroll, without making the bar taller; a panel with no bar has it in the code's top-right corner; a one-line snippet or a command has it at the line's end. If the browser can't copy, it shows an x in the error color for two seconds and says to select the code instead. A screen reader hears Copied or Couldn't copy. A response or output shown beside code isn't code to run, so it has none.",
+        decided: "Design lead, 2026-12-02",
+        source: "web/lib/copy-button.tsx",
+      },
+      {
+        title: "Code never scrolls sideways",
+        text: "No code on the website scrolls sideways, at any width: code panels, code tabs, a code showcase and its response, an article's code and install commands. A line too long for its panel wraps, at a space when it can and inside a long word or URL when it can't, and its wrapped part hangs two characters in from where the line's text starts, so it reads as the same line and the indentation still shows the structure. The code itself is never changed to fit: no line breaks added, nothing cut, and copying it, by the button or by hand, gives the exact code. Where a copy button sits in the code's corner, the code keeps clear of it. One-line snippets (CopySnippet: the hero's prompt for agents, install lines) are the exception: they stay on one line and end in an ellipsis when they don't fit, since their copy button copies the whole command (design lead, 2026-12-03).",
+        decided: "Design lead, 2026-12-02",
+        source: "web/lib/code.tsx (Code's block mode), web/styles/web.css (.web-code)",
+      },
+      {
         title:
           "Charts: Qdrant in amaranth, the rest in indigo and the supporting colors",
         text: "A chart takes indigo and the supporting colors. Amaranth is only for Qdrant itself: in a comparison, like a benchmark, Qdrant's series is amaranth, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo). Every chart has labels or a legend, never color alone.",
@@ -201,8 +213,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Icons have color, never amaranth",
-        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, cyan, green, orange and pink (2026-11-30, when pink became a supporting color). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. The one exception is the navbar's menus (below).",
-        decided: "Design lead, 2026-11-21 and 2026-11-30",
+        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, cyan, green, orange and pink (2026-11-30, when pink became a supporting color). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
+        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02",
         source: "web/lib/tone.tsx",
       },
       {
@@ -299,8 +311,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Nodes are hexagons, like the brandmark",
-        text: "Where lines meet inside a section, and before a kicker, a step or an item in a vertical list of tabs, a small hexagon (7 by 8px) stands like the logo's brandmark, a point at the top and the bottom. Hollow, filled with the page's color over a line, and filled with indigo when active. Where a seam meets the rails, at a section's outer edges, the mark is a four-point star instead (design lead, 2026-11-24): each corner the two lines make is filled with a curve in the lines' own color, tangent to both lines, so the lines widen into a sharp star, 11 by 11px, centered exactly on the crossing. A corner is drawn only where both its lines run: under the navbar, where no rail comes from above, only the two lower corners. The star is still. Never a dot or another shape. A kicker's node is a fill in the node color with no outline (2026-11-24), and it's alive: it blinks like a live readout, a hard step to 25% and back every 2s, each at its own offset (design lead, 2026-11-22), and holds still for reduced motion. Every other node is still (design lead, 2026-11-24). Never in a row of tabs, like tabs on a tray: the active tab's plate marks it (design lead, 2026-11-24).",
-        decided: "Design lead, 2026-11-22 and 2026-11-24",
+        text: "Where lines meet inside a section, and before a kicker, a step or an item in a vertical list of tabs, a small hexagon (7 by 8px) stands like the logo's brandmark, a point at the top and the bottom. Every node is filled in indigo, with no outline, like the pipeline's, on steps, timelines, tabs, connectors, kickers and diagrams alike (design lead, 2026-12-02; hollow until then); in a list with a current item, like vertical tabs or a changelog, the others are filled in a softer indigo. Where a seam meets the rails, at a section's outer edges, the mark is a four-point star instead (design lead, 2026-11-24): each corner the two lines make is filled with a curve in the lines' own color, tangent to both lines, so the lines widen into a sharp star, 11 by 11px, centered exactly on the crossing. A corner is drawn only where both its lines run: under the navbar, where no rail comes from above, only the two lower corners. The star is still. Never a dot or another shape. A kicker's node is alive: it blinks like a live readout, a hard step to 25% and back every 2s, each at its own offset (design lead, 2026-11-22), and holds still for reduced motion. Every other node is still (design lead, 2026-11-24). Never in a row of tabs, like tabs on a tray: the active tab's plate marks it (design lead, 2026-11-24).",
+        decided: "Design lead, 2026-11-22 and 2026-11-24; every node filled 2026-12-02",
         source: "web/lib/node.tsx",
       },
       {
@@ -395,8 +407,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A bento of 4, 5 or 6 cards is arranged by count",
-        text: "On a 6-column grid. Four: wide and narrow, then narrow and wide. Five: two halves, then three thirds. Six: a wide card and a tall one beside it, two small cards under the wide one, then two halves. The large cards hold media above their text, so the most important come first. Each card's icon sits beside its title, alone with no tile, in its color family, at the title's 20px (2026-12-01). For more than six, use the feature grid.",
-        decided: "Design lead, 2026-11-24",
+        text: "On a 6-column grid. Four: wide and narrow, then narrow and wide. Five: two halves, then three thirds. Four and five: the large cards hold media above their text, so the most important come first. Six (2026-12-02): a tall card on the left, a wide card beside it with two small ones under it, then a wide card and a small one, every row the same height; every card holds media, the tall one above its text, the wide ones to the right of it (under it below 1024px), the small ones under it. Each card's icon sits beside its title, alone with no tile, in its color family, at the title's 20px (2026-12-01). For more than six, use the feature grid.",
+        decided: "Design lead, 2026-11-24; six cards rearranged, with media in every card, 2026-12-02",
         source: "web/sections/bento.tsx",
       },
       {
