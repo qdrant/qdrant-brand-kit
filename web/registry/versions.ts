@@ -113,6 +113,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   contact: [
+    { version: "1.5", date: "2026-12-03", changes: ["A required group of checkboxes is checked on submit: with none ticked, it says so and takes the focus.", "Radio pills start with none chosen, so the form never sends an answer nobody picked; a required one is checked by the browser."] },
+    { version: "1.4", date: "2026-12-02", changes: ["A form can ask for a choice of one, radio pills in a tray, or of any, checkboxes, each in a fieldset labeled like the other fields.", "The title can be an H2 where the form closes another page.", "The option cards sit 16px apart instead of 8px."] },
     { version: "1.3", date: "2026-11-26", changes: ["The stacked option cards sit 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["The option cards drop the plate's inner top light, so their top shows one line."] },
     { version: "1.1", date: "2026-11-22", changes: ["A link in an option card is in the indigo link color instead of the text color."] },
@@ -197,6 +199,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "integrations-directory": [
+    { version: "1.4", date: "2026-12-03", changes: ["The logo is silent to screen readers, since the name follows it."] },
+    { version: "1.3", date: "2026-12-02", changes: ["Each card shows its logo in one color above its name, at an even optical size in a 32px row; the name at the card heading's size."] },
     { version: "1.2", date: "2026-11-30", changes: ["The category tabs are pills in a tray, the selected one filled, instead of underlined tabs on a line.", "Each tab's count is plain muted text instead of mono, and the search field lines up with the tabs."] },
     { version: "1.1", date: "2026-11-22", changes: ["A card's name turns the link color on hover, and the selected tab's count uses the indigo text color."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -207,6 +211,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "logo-cloud": [
+    { version: "1.4", date: "2026-12-02", changes: ["Takes a partner's or an integration's logo (brand), in one muted color, the text color on hover."] },
     { version: "1.3", date: "2026-12-01", changes: ["An optional short heading in the h6 style sits on the left above the logos, with the link on the right.", "The grid holds only logos: its link moves above the grid, and the last logo spans what its row has left, so no cell is empty.", "Columns count the logos only, so twelve logos sit six across."] },
     { version: "1.2", date: "2026-11-26", changes: ["In the grid, a logo with a case study is a link: on hover its cell shows an arrow in the corner and a soft indigo light from the bottom.", "The grid's link is its last cell, centered, and its columns follow the number of cells so the last row is full; cells are 96px tall instead of 112px.", "Logos are sized by area instead of height, from 16 to 40px tall, so a wide wordmark sits shorter than a square mark."] },
     { version: "1.1", date: "2026-11-24", changes: ["Logos come from the customer logo library in one muted color, sized by shape from 28 to 40px tall.", "Two proposed layouts, off by default: wall, a denser hairline grid six across whose logos turn to their colors on hover, and marquee, one row drifting sideways, faded at both ends."] },
@@ -236,6 +241,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "partner-directory": [
+    { version: "1.3", date: "2026-12-03", changes: ["The logo is silent to screen readers, since the name follows it, and partner names are H4s under a category's H3."] },
+    { version: "1.2", date: "2026-12-02", changes: ["Each partner shows its logo in one color above its name, at an even optical size in a 40px row."] },
     { version: "1.1", date: "2026-11-26", changes: ["Partner cards 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
