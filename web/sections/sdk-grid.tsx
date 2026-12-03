@@ -40,15 +40,20 @@ const markColors: Partial<Record<BrandName, { dark?: string; light?: string }>> 
 function Name({ sdk }: { sdk: Sdk }) {
   return (
     <div className="flex items-center gap-3">
-      {sdk.marks?.map((mark) => (
-        <span
-          key={mark}
-          className="web-brand-mark grid size-8 shrink-0 place-items-center rounded-md border border-(--web-line-strong)"
-          style={{ "--mark-dark": markColors[mark]?.dark, "--mark-light": markColors[mark]?.light } as React.CSSProperties}
-        >
-          <BrandMark name={mark} size={16} />
-        </span>
-      ))}
+      {/* Two marks sit 8px apart, one step closer than the 12px to the name (design lead, 2026-12-03). */}
+      {sdk.marks && sdk.marks.length > 0 && (
+        <div className="flex shrink-0 gap-2">
+          {sdk.marks.map((mark) => (
+            <span
+              key={mark}
+              className="web-brand-mark grid size-8 place-items-center rounded-md border border-(--web-line-strong)"
+              style={{ "--mark-dark": markColors[mark]?.dark, "--mark-light": markColors[mark]?.light } as React.CSSProperties}
+            >
+              <BrandMark name={mark} size={16} />
+            </span>
+          ))}
+        </div>
+      )}
       <h3 className={heading.card}>{sdk.name}</h3>
     </div>
   )

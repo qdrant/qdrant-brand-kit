@@ -257,7 +257,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "sdk-grid": [
-    { version: "1.3", date: "2026-12-03", changes: ["Each language's brandmark on a small bordered tile, and its name as a plain title instead of a filled tile.", "The tiles 32px to match the title, and each mark in its language's color where it keeps 3:1."] },
+    { version: "1.3", date: "2026-12-03", changes: ["Each language's brandmark on a small bordered tile, and its name as a plain title instead of a filled tile.", "The tiles 32px to match the title, and each mark in its language's color where it keeps 3:1.", "Two marks 8px apart."] },
     { version: "1.2", date: "2026-11-30", changes: ["The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.1", date: "2026-11-24", changes: ["Syntax colors for code, VS Code's roles in the palette."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
