@@ -27,21 +27,25 @@ export function CodeTabs({
         className
       )}
     >
-      <div role="tablist" className={tabBarClass}>
-        {tabs.map((t, i) => (
-          <button
-            key={t.label}
-            type="button"
-            role="tab"
-            aria-selected={i === active}
-            onClick={() => setActive(i)}
-            className={tabClass(i === active)}
-          >
-            {t.label}
-          </button>
-        ))}
+      {/* The tabs scroll on their own when they don't fit; the copy button sits outside them, so it stays in view and
+          the tab group holds only tabs. */}
+      <div className={cn(tabBarClass, "overflow-visible")}>
+        <div role="tablist" className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+          {tabs.map((t, i) => (
+            <button
+              key={t.label}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              onClick={() => setActive(i)}
+              className={tabClass(i === active)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
         {/* Copies the open tab's code (design lead, 2026-12-02). */}
-        {tab && <CopyButton text={tab.code} label={`Copy ${tab.label} code`} className="ml-auto" />}
+        {tab && <CopyButton text={tab.code} label={`Copy ${tab.label} code`} />}
       </div>
       <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
         {tab && <Code code={tab.code} language={tab.language ?? "text"} />}
