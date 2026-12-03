@@ -82,7 +82,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   changelog: [
-    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo."] },
+    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab."] },
+    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo.", "The feed layout, qdrant.tech's /changelog/: several products in one line, a product and a year filter with counts, months as headings, and each entry's product, kind, highlights and links, its date in Mona Sans."] },
     { version: "1.3", date: "2026-12-01", changes: ["The timeline stops 8px short of each release's node on both sides."] },
     { version: "1.2", date: "2026-11-30", changes: ["Release dates in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["Each release's node on the timeline is a hexagon like the brandmark instead of a circle, the latest filled in indigo."] },
@@ -258,6 +259,10 @@ export const releases: Record<string, SectionRelease[]> = {
   "resource-cards": [
     { version: "1.1", date: "2026-11-26", changes: ["Cards in the grid 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
+  ],
+  roadmap: [
+    { version: "1.1", date: "2026-12-03", changes: ["The indigo node stays on the stage being built: a product with nothing in progress no longer gives Planned the indigo node, and the other stages' nodes are quiet.", "A product tag's dot sits 8px from its name instead of 6px."] },
+    { version: "1.0", date: "2026-12-02", changes: ["First built for the section library (qdrant.tech's /roadmap/): a product filter with counts, then each stage with its count and line over a grid of plans."] },
   ],
   "sdk-grid": [
     { version: "1.2", date: "2026-11-30", changes: ["In the tabbed layout, the language tabs are pills in Mona Sans at 14px instead of mono 12px, the selected one filled instead of underlined in indigo."] },
