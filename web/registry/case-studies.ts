@@ -38,7 +38,7 @@ export const caseStudies = defineSection<CaseStudiesProps>({
     ],
     rules: [
       "Only figures and lines the site states, each with its case study link.",
-      "The figure is mono and large; never in the accent.",
+      "The figure is large, in the indigo of every large number, --web-number, never in the accent (design lead, 2026-12-03).",
       "Company names are text until their logo files are exported from the Figma.",
       "The featured story's media is a placeholder until the page supplies the image.",
     ],

@@ -16,7 +16,8 @@ export type StatsProps = SectionProps & {
   items: { value: string; label?: string; company?: string; logo?: string; text?: string; href?: string }[]
 }
 
-// Numbers that prove a claim (2026-11-21): figures in mono, so they read as data, each with its label or source.
+// Numbers that prove a claim (2026-11-21): figures in mono, so they read as data, each with its label or source,
+// in the indigo of every large number on the site, --web-number (design lead, 2026-12-03). A card's value is a line, not a figure, and stays in the foreground.
 // Only real figures, with a source; never a round number made up for the layout.
 export function Stats({ layout = "cells", header, items, theme, surface, pattern, cardPattern, id, className }: StatsProps) {
   return (
@@ -36,7 +37,7 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
             >
               <span
                 className={cn(
-                  "font-mono tracking-tight text-foreground tabular-nums",
+                  "font-mono tracking-tight text-(--web-number) tabular-nums",
                   i === 0 ? "text-6xl md:text-8xl" : "text-4xl"
                 )}
               >
@@ -58,7 +59,7 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
           {items.map((item) => {
             const inner = (
               <>
-                <span className="font-mono text-4xl tracking-tight text-foreground tabular-nums md:text-5xl">{item.value}</span>
+                <span className="font-mono text-4xl tracking-tight text-(--web-number) tabular-nums md:text-5xl">{item.value}</span>
                 {item.label && <span className={type.small}>{item.label}</span>}
               </>
             )

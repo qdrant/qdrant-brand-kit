@@ -48,7 +48,8 @@ const initials = (name: string) =>
     .toUpperCase()
 
 // Customer stories with their results (2026-11-21): the company, the figure it reached, the line it comes from and
-// a link to the case study. Only figures and lines the site states.
+// a link to the case study. Only figures and lines the site states. Figures in the indigo of every large number on
+// the site, --web-number (design lead, 2026-12-03).
 export function CaseStudies({ layout = "cards", header, items = [], story, theme, surface, pattern, cardPattern, id, className }: CaseStudiesProps) {
   const headerEl = header ? (
     <SectionHeader
@@ -100,7 +101,7 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
                 {story.metrics.map((m) => (
                   <div key={m.label} className="flex flex-col-reverse gap-1 px-4 py-5 first:pl-0">
                     <dt className={cn(type.xsmall, "font-mono uppercase")}>{m.label}</dt>
-                    <dd className="font-mono text-3xl tracking-tight text-foreground tabular-nums">{m.value}</dd>
+                    <dd className="font-mono text-3xl tracking-tight text-(--web-number) tabular-nums">{m.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -123,7 +124,7 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
                 <div className="flex flex-col gap-1">
                   {/* The figure in the sans, like a heading: mono is for eyebrows and plain numbers, and a figure
                       like "7x Faster" carries words (design lead, 2026-11-26). */}
-                  <span className="font-display text-4xl font-medium tracking-tight text-foreground tabular-nums">{item.metric}</span>
+                  <span className="font-display text-4xl font-medium tracking-tight text-(--web-number) tabular-nums">{item.metric}</span>
                   {item.metricLabel && <h3 className={heading.card}>{item.metricLabel}</h3>}
                 </div>
                 <p className={cn(type.small, "flex-1")}>{item.text}</p>
