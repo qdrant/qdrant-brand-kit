@@ -353,9 +353,9 @@ async function render(browser, base, pg, width, theme) {
 // The checks: each turns a render into findings. A finding: check, severity (fail or warn), where, what, a detail.
 
 const RASTER = /\.(png|jpe?g|webp|avif|gif|bmp)(\?|#|$)/i
-// Photos of people stay photos, and so do the Demo page's screenshots, loaded from qdrant.tech (design lead,
-// 2026-12-02): only these folders on qdrant.tech pass the raster check, so any other screenshot or an icon from the
-// site still fails.
+// Photos of people stay photos, and so do the Demo page's six screenshots, loaded from qdrant.tech (design lead,
+// 2026-12-02): only these folders on qdrant.tech pass the raster check, and the demo screenshots only on the Demo
+// page, so any other screenshot or an icon from the site still fails.
 const PEOPLE = [
   "/img/stars/",
   "/img/stars-program/hero-portrait-",
@@ -364,7 +364,7 @@ const PEOPLE = [
   "/img/about-us/team",
   "/img/carousel/qdrant-people-",
 ]
-const DEMOS = ["/img/demos/"]
+const DEMOS = [0, 1, 2, 3, 4, 5].map((n) => `/img/demos/demo-${n}.png`)
 const near = (a, b) => {
   const p = (s) => (s.match(/[\d.]+/g) || []).map(Number)
   const x = p(a), y = p(b)
@@ -421,9 +421,9 @@ function checks(r) {
     }
   }
 
-  // Raster images. Blog thumbnails (web/assets/blog, on the blog and a post), GitHub avatars and photos of people
-  // (the Stars, community members), which load from qdrant.tech (design lead, 2026-12-02), are the exceptions. Nothing
-  // but those photos loads from qdrant.tech.
+  // Raster images. The exceptions: blog thumbnails (web/assets/blog, on the blog and a post), GitHub avatars, and,
+  // loaded from qdrant.tech (design lead, 2026-12-02), photos of people (the Stars, community members, the About
+  // page's team) and the Demo page's six screenshots, on the Demo page only. Nothing else loads from qdrant.tech.
   const blogPage = r.page === "blog" || r.page === "blog-post"
   for (const im of m.images) {
     const url = im.url
@@ -438,7 +438,8 @@ function checks(r) {
     const raster = url.startsWith("data:") ? /^data:image\/(png|jpe?g|webp|avif|gif)/i.test(url) : RASTER.test(inner) || /image\/(png|jpe?g|webp|avif|gif)/.test(type)
     if (!raster) continue
     if (u.hostname === "avatars.githubusercontent.com") continue
-    if (u.hostname === "qdrant.tech" && [...PEOPLE, ...DEMOS].some((p) => inner.startsWith(p))) continue
+    if (u.hostname === "qdrant.tech" && PEOPLE.some((p) => inner.startsWith(p))) continue
+    if (u.hostname === "qdrant.tech" && r.page === "demo" && DEMOS.includes(inner)) continue
     if (inner.includes("/web/assets/blog/") && blogPage) continue
     const name = url.startsWith("data:") ? url.slice(0, 40) + "…" : inner.split("/").slice(-3).join("/")
     add("raster", "fail", im.section, `Raster image ${name} (${im.how} on \`${im.el}\`)${im.inProduct ? " in a product screen" : ""}`, null)
