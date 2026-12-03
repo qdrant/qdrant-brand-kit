@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { BrandMark } from "@qdrant/diagrams/brandmark"
+import type { BrandName } from "@qdrant/diagrams/kit/brands"
 
 import type { Sdk } from "../content/platform"
 import { ArrowLink } from "../lib/arrow-link"
@@ -21,14 +22,31 @@ export type SdkGridProps = SectionProps & {
   layout?: "grid" | "tabs"
 }
 
-// The library's name as a plain card title, after its language's marks, each on a small tile with only a border
-// (design lead, 2026-12-03): the marks from the diagram system's collection, in the text color.
+// Each language's own color, from Simple Icons (the same source as the marks), per theme: a color that would fall
+// under 3:1 on the page is left out, and the mark takes the text color there (design lead, 2026-12-03). Rust's and
+// Java's marks are black, so they always take the text color; .NET's purple on dark and JavaScript's yellow and Go's
+// blue on light fall under 3:1.
+const markColors: Partial<Record<BrandName, { dark?: string; light?: string }>> = {
+  python: { dark: "#3776AB", light: "#3776AB" },
+  javascript: { dark: "#F7DF1E" },
+  typescript: { dark: "#3178C6", light: "#3178C6" },
+  go: { dark: "#00ADD8" },
+  dotnet: { light: "#512BD4" },
+}
+
+// The library's name as a plain card title, after its language's marks, each on a small tile with only a border,
+// about as tall as the title's line (design lead, 2026-12-03): the marks from the diagram system's collection, in
+// their language's color.
 function Name({ sdk }: { sdk: Sdk }) {
   return (
     <div className="flex items-center gap-3">
       {sdk.marks?.map((mark) => (
-        <span key={mark} className="grid size-10 shrink-0 place-items-center rounded-lg border border-(--web-line-strong) text-foreground">
-          <BrandMark name={mark} size={20} />
+        <span
+          key={mark}
+          className="web-brand-mark grid size-8 shrink-0 place-items-center rounded-md border border-(--web-line-strong)"
+          style={{ "--mark-dark": markColors[mark]?.dark, "--mark-light": markColors[mark]?.light } as React.CSSProperties}
+        >
+          <BrandMark name={mark} size={16} />
         </span>
       ))}
       <h3 className={heading.card}>{sdk.name}</h3>

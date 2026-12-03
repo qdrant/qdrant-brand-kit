@@ -341,9 +341,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A language leads with its brandmark on a bordered tile",
-        text: "Where the website lists languages or client libraries, each leads with its brandmark from the diagram system's collection (Simple Icons, exact paths, never redrawn), in the text color, 20px on a 40px tile with a border and no fill, then its name as a plain card title, never set on a tile.",
+        text: "Where the website lists languages or client libraries, each leads with its brandmark from the diagram system's collection (Simple Icons, exact paths, never redrawn), 16px on a 32px tile with a border and no fill, about as tall as the title's line, then its name as a plain card title, never set on a tile. The mark is in its language's own color from Simple Icons, per theme; where that color falls under 3:1 on the page it takes the text color instead: Rust and Java always (their marks are black), .NET on dark, JavaScript and Go on light (.web-brand-mark in web.css).",
         decided: "Design lead, 2026-12-03",
-        source: "web/sections/sdk-grid.tsx, diagrams/brandmark.tsx",
+        source: "web/sections/sdk-grid.tsx, web/styles/web.css (.web-brand-mark), diagrams/brandmark.tsx",
       },
       {
         title: "A case study names its company by its logo",

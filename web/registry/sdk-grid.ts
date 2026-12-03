@@ -27,7 +27,7 @@ export const sdkGrid = defineSection<SdkGridProps>({
     use: ["On developer pages and the docs' landing, to show which languages have an official client and how to install it."],
     rules: [
       "Install lines exactly as the docs give them. A library the docs give no line for shows its registry link instead.",
-      "Languages in the docs' order. Each leads with its brandmark from the diagram system's collection (Simple Icons, exact paths, never redrawn) in the text color, on a 40px tile with only a border, then its name as a plain card title, never on a tile (design lead, 2026-12-03). JavaScript / TypeScript has both marks; Java has OpenJDK's.",
+      "Languages in the docs' order. Each leads with its brandmark from the diagram system's collection (Simple Icons, exact paths, never redrawn) in its language's color (the text color where that color falls under 3:1 on the theme), 16px on a 32px tile with only a border, then its name as a plain card title, never on a tile (design lead, 2026-12-03). JavaScript / TypeScript has both marks; Java has OpenJDK's.",
       "Links go to the repository, docs and releases the docs list, and nowhere else.",
     ],
     anatomy: [
