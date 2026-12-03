@@ -55,15 +55,20 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
               </h3>
             )
           case "p":
-            // A line break inside a paragraph (an address in the Impressum) is a "\n" in the content, kept as a <br>.
+            // A "\n" in a paragraph reads as a space, as everywhere in the content (a list item, a note), unless the
+            // paragraph is set in lines (`lines`, an address in the Impressum), where each one is a line break.
             return (
               <p key={i} className={cn(text, "text-pretty")}>
-                {block.text.split("\n").map((line, l) => (
-                  <React.Fragment key={l}>
-                    {l > 0 && <br />}
-                    <Inline text={line} />
-                  </React.Fragment>
-                ))}
+                {block.lines ? (
+                  block.text.split("\n").map((line, l) => (
+                    <React.Fragment key={l}>
+                      {l > 0 && <br />}
+                      <Inline text={line} />
+                    </React.Fragment>
+                  ))
+                ) : (
+                  <Inline text={block.text} />
+                )}
               </p>
             )
           case "list": {
