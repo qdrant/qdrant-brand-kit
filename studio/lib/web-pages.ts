@@ -1,15 +1,20 @@
-// The whole pages from web/pages, in the order they follow the Pages tab in the Web bar (design lead, 2026-11-26). Add a page here
-// with its route in app/web/(views)/pages/.
-export const webPages = [
+// The whole pages from web/pages, in the Pages tab (design lead, 2026-11-26). Add a page here with its route in
+// app/web/(views)/pages/. They're grouped as qdrant.tech's main menu groups them (design lead, 2026-12-02): pages
+// outside a menu (Home, Pricing, Contact) first, then Products, Developers and Resources, each in its menu's order. The
+// Resilience page, a test page, isn't listed (design lead, 2026-12-02); its code stays in web/ for what imports it.
+export type WebPageGroup = "Products" | "Developers" | "Resources"
+
+export const webPageGroups: WebPageGroup[] = ["Products", "Developers", "Resources"]
+
+export const webPages: { href: string; label: string; group?: WebPageGroup }[] = [
   { href: "/web/pages/home", label: "Home" },
   // The Products menu's Deploy pages, in its order (design lead, 2026-11-26).
-  { href: "/web/pages/vector-search-engine", label: "Vector Search Engine" },
-  { href: "/web/pages/managed-cloud", label: "Managed Cloud" },
-  { href: "/web/pages/hybrid-cloud", label: "Hybrid Cloud" },
-  { href: "/web/pages/private-cloud", label: "Private Cloud" },
-  { href: "/web/pages/edge", label: "Edge" },
-  { href: "/web/pages/serverless", label: "Serverless" },
-  { href: "/web/pages/resilience", label: "Resilience" },
-  { href: "/web/pages/blog", label: "Blog" },
-  { href: "/web/pages/blog-post", label: "Blog post" },
+  { href: "/web/pages/vector-search-engine", label: "Vector Search Engine", group: "Products" },
+  { href: "/web/pages/managed-cloud", label: "Managed Cloud", group: "Products" },
+  { href: "/web/pages/hybrid-cloud", label: "Hybrid Cloud", group: "Products" },
+  { href: "/web/pages/private-cloud", label: "Private Cloud", group: "Products" },
+  { href: "/web/pages/edge", label: "Edge", group: "Products" },
+  { href: "/web/pages/serverless", label: "Serverless", group: "Products" },
+  { href: "/web/pages/blog", label: "Blog", group: "Developers" },
+  { href: "/web/pages/blog-post", label: "Blog post", group: "Developers" },
 ]

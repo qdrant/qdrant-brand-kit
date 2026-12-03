@@ -38,10 +38,6 @@ export const webPageComponents: Record<string, Page> = {
     () => import("@qdrant/web/pages/serverless"),
     (m) => m.ServerlessPage
   ),
-  resilience: lazy(
-    () => import("@qdrant/web/pages/resilience"),
-    (m) => m.ResiliencePage
-  ),
   blog: lazy(
     () => import("@qdrant/web/pages/blog"),
     (m) => m.BlogPage
