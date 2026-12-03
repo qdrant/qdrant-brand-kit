@@ -82,7 +82,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   changelog: [
-    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab.", "A link underlines on hover only, like every text link, and code inside it takes the link's color."] },
+    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab.", "A link underlines on hover only, like every text link, and code inside it takes the link's color.", "A link whose address holds parentheses, like a Wikipedia page's, stays whole."] },
     { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo.", "The feed layout, qdrant.tech's /changelog/: several products in one line, a product and a year filter with counts, months as headings, and each entry's product, kind, highlights and links, its date in Mona Sans."] },
     { version: "1.3", date: "2026-12-01", changes: ["The timeline stops 8px short of each release's node on both sides."] },
     { version: "1.2", date: "2026-11-30", changes: ["Release dates in Mona Sans instead of mono."] },
