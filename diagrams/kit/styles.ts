@@ -9,14 +9,13 @@
 // (Diagrams, Styles).
 
 export type Tone =
-  "indigo" | "teal" | "blue" | "cyan" | "purple" | "green" | "orange" | "pink"
+  "indigo" | "teal" | "blue" | "purple" | "green" | "orange" | "pink"
 
 // The families a diagram can take: indigo, then the supporting colors (never amaranth).
 export const tones: Tone[] = [
   "indigo",
   "teal",
   "blue",
-  "cyan",
   "purple",
   "green",
   "orange",
@@ -149,7 +148,7 @@ export const diagramStyles: DiagramStyle[] = [
     description:
       "A heads-up display: corner brackets instead of borders, tick rulers on the frame, a slow scan line, bracketed readouts, a turning reticle for the query and a pulse along the lines.",
     from: "Overmind (Mobbin), the Edge page's viewfinder brackets, cockpit displays",
-    tone: "cyan",
+    tone: "blue",
     field: "scanlines",
     material: "brackets",
     radius: 0,

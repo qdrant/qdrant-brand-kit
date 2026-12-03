@@ -63,7 +63,6 @@ export const communityChannels = defineSection<CommunityChannelsProps>({
         { value: "teal", label: "Teal" },
         { value: "blue", label: "Blue" },
         { value: "purple", label: "Purple" },
-        { value: "cyan", label: "Cyan" },
         { value: "green", label: "Green" },
         { value: "orange", label: "Orange" },
       ],

@@ -45,7 +45,6 @@ for (const f of [
   "indigo",
   "teal",
   "blue",
-  "cyan",
   "purple",
   "green",
   "orange",

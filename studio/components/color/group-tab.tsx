@@ -341,7 +341,7 @@ function StaticExample() {
       className="relative flex h-56 flex-col justify-end overflow-hidden rounded-md"
       style={{
         background:
-          "radial-gradient(circle at 70% 25%, var(--qd-color-cyan-500), transparent 45%), linear-gradient(160deg, var(--qd-color-indigo-700), var(--qd-color-blue-950))",
+          "radial-gradient(circle at 70% 25%, var(--qd-color-blue-400), transparent 45%), linear-gradient(160deg, var(--qd-color-indigo-700), var(--qd-color-blue-950))",
       }}
     >
       <span className="absolute top-3 left-3 font-mono text-[11px] text-(--sem-static-white)">An image</span>

@@ -62,7 +62,7 @@ export const colorTabs = [
     id: "dataviz",
     label: "Data viz",
     intro:
-      "Eight chart colors, used in order: amaranth, indigo, teal, blue, orange, purple, green and cyan. Each one is its family's solid, the 600, and the same in both themes.",
+      "Seven chart colors, used in order: amaranth, indigo, teal, blue, orange, purple and green. Each one is its family's solid, the 600, and the same in both themes.",
   },
   {
     id: "static",
@@ -103,7 +103,6 @@ export const families = [
   { id: "orange", label: "Orange", use: "Warning" },
   { id: "green", label: "Green", use: "Charts" },
   { id: "teal", label: "Teal", use: "Success" },
-  { id: "cyan", label: "Cyan", use: "Charts" },
   { id: "blue", label: "Blue", use: "Info" },
   { id: "purple", label: "Purple", use: "Charts" },
   { id: "pink", label: "Pink", use: "Expressive only" },
@@ -496,7 +495,6 @@ export const semanticTokens: SemanticToken[] = [
       "orange",
       "purple",
       "green",
-      "cyan",
     ] as const
   ).map((family, i): SemanticToken => ({
     id: `dataviz-${i + 1}`,

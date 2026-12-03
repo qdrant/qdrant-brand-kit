@@ -171,8 +171,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Code has syntax colors",
-        text: "Code on the website, in panels, terminals and install lines, is colored by role, like VS Code's default themes, in the palette: keywords purple, functions and shell commands blue (VS Code's yellow; the palette has none), types and classes teal, strings orange, numbers green, constants like True, None and null indigo, parameters, properties, JSON keys and shell flags cyan, and comments in the muted text color. Names, operators and brackets keep the text color. The 300 step on dark, the 700 step on light, each at 5:1 or more on a code panel. Never amaranth or red in code. Python, TypeScript and JavaScript, JSON, shell and HTTP are recognized from a file name or a label.",
-        decided: "Design lead, 2026-11-24",
+        text: "Code on the website, in panels, terminals and install lines, is colored by role, like VS Code's default themes, in the palette: keywords purple, functions and shell commands blue (VS Code's yellow; the palette has none), types and classes teal, strings orange, numbers green, constants like True, None and null indigo, and comments in the muted text color. Names, parameters, properties, JSON keys, shell flags, operators and brackets keep the text color (they were cyan until cyan left the palette, design lead, 2026-12-03). The 300 step on dark, the 700 step on light, each at 5:1 or more on a code panel. Never amaranth or red in code. Python, TypeScript and JavaScript, JSON, shell and HTTP are recognized from a file name or a label.",
+        decided: "Design lead, 2026-11-24; properties in the text color 2026-12-03",
         source: "web/lib/code.tsx, web/styles/web.css",
       },
       {
@@ -213,8 +213,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Icons have color, never amaranth",
-        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, cyan, green, orange and pink (2026-11-30, when pink became a supporting color). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
-        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02",
+        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, green, orange and pink (2026-11-30, when pink became a supporting color; cyan left the palette on 2026-12-03). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
+        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02; cyan removed 2026-12-03",
         source: "web/lib/tone.tsx",
       },
       {
@@ -455,7 +455,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Illustrations and shaders use the palette's other ramps",
-        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors: indigo or any supporting color (teal, blue, cyan, purple, green, orange, pink), with neutrals. Amaranth only where it means something: whatever stands for Qdrant itself (the product, the database: an actor, a node, a bar), and a diagram's one key mark (design lead, 2026-12-01). No color belongs to a product, so a product's page uses any of them (the Products menu's tiles keep their own). They stay in the palette, through the website's variables.",
+        text: "Illustrations, diagrams and shaders can and should use the palette's other color ramps, not only amaranth and indigo, the interface's main colors: indigo or any supporting color (teal, blue, purple, green, orange, pink), with neutrals. Amaranth only where it means something: whatever stands for Qdrant itself (the product, the database: an actor, a node, a bar), and a diagram's one key mark (design lead, 2026-12-01). No color belongs to a product, so a product's page uses any of them (the Products menu's tiles keep their own). They stay in the palette, through the website's variables.",
         decided: "Design lead, 2026-11-30 and 2026-12-01",
         source: "primitives/colors/, diagrams/diagrams.css",
       },

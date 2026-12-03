@@ -45,7 +45,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
-    { version: "1.7", date: "2026-12-03", changes: ["The post's column is 640px instead of 680px, so its 18px text runs 66 characters a line on average and stays under 80."] },
+    { version: "1.7", date: "2026-12-03", changes: ["The post's column is 640px instead of 680px, so its 18px text runs 66 characters a line on average and stays under 80.", "Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03)."] },
     { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The post's title takes the whole container, balanced across its lines, instead of stopping at 768px.", "The post's text is 18px instead of 16px, in a 680px column instead of 768px, and fills it like its code and figures instead of stopping at the reading measure."] },
     { version: "1.5", date: "2026-12-01", changes: ["Small text now wraps at the reading measure, so a figure's caption is centered under its figure."] },
     { version: "1.4", date: "2026-11-30", changes: ["The post's date and a pull quote's credit are set in the sans instead of mono.", "The blog post no longer scrolls sideways on phones, and the On this page list still sticks."] },
@@ -63,6 +63,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   bento: [
+    { version: "1.5", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again)."] },
     { version: "1.4", date: "2026-12-02", changes: ["The six-card bento rearranged after the design lead's reference: a tall card, a wide one over two small ones, then a wide and a small one, every card with media and the rows the same height."] },
     { version: "1.3", date: "2026-12-01", changes: ["A bento card's icon bare, without a tile, at its title's 20px.", "The checklist tile's Pixel drift runs full to the tile's bottom edge, fading only up toward the list."] },
     { version: "1.2", date: "2026-11-26", changes: ["A small tile in the checklist layout can show its own visual instead of the image placeholder.", "Pixel drift fills the bottom half of the checklist tile, faded up into the list.", "Cards and tiles 16px apart instead of 24px, in both layouts."] },
@@ -89,6 +90,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "code-showcase": [
+    { version: "1.5", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03)."] },
     { version: "1.4", date: "2026-12-02", changes: ["A copy button at the tab bar's right copies the open tab's code; it sits outside the tabs, so it stays in view when they scroll on phones.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
     { version: "1.3", date: "2026-11-30", changes: ["The code tabs are pills in Mona Sans at 14px instead of mono 12px, and the tab row scrolls sideways when the tabs don't fit."] },
     { version: "1.2", date: "2026-11-24", changes: ["The code and its JSON result show syntax colors, VS Code's token roles in the palette."] },
@@ -96,6 +98,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "community-channels": [
+    { version: "1.3", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cyan is no longer a tone to pick: it left the palette (design lead, 2026-12-03)."] },
     { version: "1.2", date: "2026-11-26", changes: ["Channel cards 16px apart instead of 24px."] },
     { version: "1.1", date: "2026-11-24", changes: ["Channel cards drop the plate's inner top light, so their top shows one line."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -105,11 +108,13 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "comparison-table": [
+    { version: "1.3", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again)."] },
     { version: "1.2", date: "2026-12-01", changes: ["Row labels and cells keep their full width; the new reading measure for small text doesn't apply inside the table."] },
     { version: "1.1", date: "2026-11-22", changes: ["A link inside a cell takes the link color instead of the text color."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   contact: [
+    { version: "1.4", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again)."] },
     { version: "1.3", date: "2026-11-26", changes: ["The stacked option cards sit 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["The option cards drop the plate's inner top light, so their top shows one line."] },
     { version: "1.1", date: "2026-11-22", changes: ["A link in an option card is in the indigo link color instead of the text color."] },
@@ -123,6 +128,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "event-agenda": [
+    { version: "1.3", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again)."] },
     { version: "1.2", date: "2026-11-30", changes: ["The event facts and the track badges are set in the sans instead of mono."] },
     { version: "1.1", date: "2026-11-26", changes: ["The track columns sit 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -142,6 +148,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-grid": [
+    { version: "1.5", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cyan is no longer a tone to pick: it left the palette (design lead, 2026-12-03)."] },
     { version: "1.4", date: "2026-12-01", changes: ["The index layout kept, and on phones its last row has no line under it, so it doesn't double the next section's seam.", "In cards and cells a feature's number reads like a large icon: 40px mono in indigo (400 on dark, 500 on light), up from 14px in the muted color.", "Feature text wraps at the reading measure (52ch); the centered wide card's text drops its own wider cap."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards 16px apart instead of 24px; cells unchanged.", "A card's title can be its link, a card can hold several links in a row, and a cover drawing can top a card edge to edge in a hairline frame."] },
     { version: "1.2", date: "2026-11-24", changes: ["An index layout proposed, off by default: the heading held on the left, the features as rows of a hairline list on the right.", "Simple cards drop the plate's inner top light, so their top shows one line.", "Index rows put the icon beside its title, top-align the row, and leave 48px before the description."] },
@@ -176,6 +183,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
+    { version: "1.7", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03)."] },
     { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The centered layout's description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the wide layout, the title and the text sit side by side 64px apart from 1280px, the title taking 60% and the text 40%; below that the text stacks under the title.", "The note under the buttons uses the small text style, so it wraps at the reading measure."] },
     { version: "1.4", date: "2026-11-30", changes: ["Proof points in the text color instead of muted.", "In the split layout, the proof row sits 96px under the text and visual on desktop, up from 48px."] },
@@ -185,6 +193,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "install-command": [
+    { version: "1.6", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03)."] },
     { version: "1.5", date: "2026-12-02", changes: ["Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.4", date: "2026-12-01", changes: ["In the terminal window, the command lines keep their full width; the new reading measure for small text doesn't apply."] },
     { version: "1.3", date: "2026-11-26", changes: ["Stacked command rows 8px apart instead of 12px."] },
@@ -209,6 +218,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   navbar: [
+    { version: "1.7", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): the menu's icons cycle through seven families, so from the fifth item on each takes the next family."] },
     { version: "1.6", date: "2026-12-01", changes: ["On phones the bar always sticks to the top, blurred over the page, and the menu button's icon is 20px.", "The phone menu fills the screen: the bar's row with the logo on top, the menus as 28px rows showing the products' hexagon marks and the Documentation tile, and Contact Us and Log in pinned side by side at the bottom.", "One bar on every page, with the minimal variant gone, and the logo links to the website's Home page."] },
     { version: "1.5", date: "2026-11-30", changes: ["Tags such as Beta and Waitlist in the sans instead of mono, on desktop and on the phone menu."] },
     { version: "1.4", date: "2026-11-25", changes: ["The pattern tile is the menu's Documentation highlight; the feature card, top band and hub column are gone, with their content and the Documentation mark."] },
@@ -260,15 +270,18 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "sdk-grid": [
+    { version: "1.3", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03)."] },
     { version: "1.2", date: "2026-11-30", changes: ["In the tabbed layout, the language tabs are pills in Mona Sans at 14px instead of mono 12px, the selected one filled instead of underlined in indigo."] },
     { version: "1.1", date: "2026-11-24", changes: ["Install commands show shell syntax colors."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "security-compliance": [
+    { version: "1.2", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again)."] },
     { version: "1.1", date: "2026-11-30", changes: ["A feature's tag badge is in Mona Sans instead of mono."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "signup-form": [
+    { version: "1.5", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again)."] },
     { version: "1.4", date: "2026-11-30", changes: ["The closing line under the benefits is in Mona Sans instead of mono."] },
     { version: "1.3", date: "2026-11-26", changes: ["Without benefits, the heading takes the left column beside the form and stays in view as the page scrolls on desktop.", "Benefit cards 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Benefit cards drop the inner top highlight, so their top shows one line."] },
@@ -306,6 +319,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   values: [
+    { version: "1.5", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cyan is no longer a tone to pick: it left the palette (design lead, 2026-12-03)."] },
     { version: "1.4", date: "2026-12-02", changes: ["The numbered layout's nodes filled in indigo."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards 16px apart instead of 24px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Simple cards drop the plate's inner top light, so their top shows one line."] },

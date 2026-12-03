@@ -5,9 +5,9 @@
    guidelines (primitives/colors/README.md, "Using color", section 7):
    - neutrals for the quiet parts (text, labels, lines, the field);
    - one family for depth, lines and lit marks: indigo by default, or a supporting color with
-     data-diagram-tone="teal | blue | cyan | purple | green | orange | pink", 950 to 600 on dark and 50 to 200 on light;
-   - series colors for groups (tenants, clusters, documents), in the charts' order: teal, blue, orange, purple, green,
-     cyan, 400 on dark and 600 on light (the order waits on the visual designer's yes);
+     data-diagram-tone="teal | blue | purple | green | orange | pink", 950 to 600 on dark and 50 to 200 on light;
+   - series colors for groups (tenants, clusters, documents), in the charts' order: teal, blue, orange, purple, green
+     (cyan was the sixth until it left the palette, 2026-12-03), 400 on dark and 600 on light (the order waits on the visual designer's yes);
    - amaranth only for the one key mark.
    The surface is the design system's --card when the page has one, else neutral-950 (dark) or white (light).
    A proposal until the design lead decides it. */
@@ -37,7 +37,6 @@
   --qd-diagram-series-3: var(--qd-color-orange-400);
   --qd-diagram-series-4: var(--qd-color-purple-400);
   --qd-diagram-series-5: var(--qd-color-green-400);
-  --qd-diagram-series-6: var(--qd-color-cyan-400);
 }
 
 /* The family: indigo unless data-diagram-tone names another. */
@@ -77,18 +76,6 @@
   --qd-diagram-family-800: var(--qd-color-blue-800);
   --qd-diagram-family-900: var(--qd-color-blue-900);
   --qd-diagram-family-950: var(--qd-color-blue-950);
-}
-[data-diagram-tone="cyan"] {
-  --qd-diagram-family-50: var(--qd-color-cyan-50);
-  --qd-diagram-family-100: var(--qd-color-cyan-100);
-  --qd-diagram-family-200: var(--qd-color-cyan-200);
-  --qd-diagram-family-300: var(--qd-color-cyan-300);
-  --qd-diagram-family-400: var(--qd-color-cyan-400);
-  --qd-diagram-family-500: var(--qd-color-cyan-500);
-  --qd-diagram-family-600: var(--qd-color-cyan-600);
-  --qd-diagram-family-800: var(--qd-color-cyan-800);
-  --qd-diagram-family-900: var(--qd-color-cyan-900);
-  --qd-diagram-family-950: var(--qd-color-cyan-950);
 }
 [data-diagram-tone="purple"] {
   --qd-diagram-family-50: var(--qd-color-purple-50);
@@ -165,7 +152,6 @@
   --qd-diagram-series-3: var(--qd-color-orange-600);
   --qd-diagram-series-4: var(--qd-color-purple-600);
   --qd-diagram-series-5: var(--qd-color-green-600);
-  --qd-diagram-series-6: var(--qd-color-cyan-600);
 }
 
 /* Dark again on the element itself, for a dark diagram inside a light page (the studio shows both side by side). */
@@ -192,7 +178,6 @@
   --qd-diagram-series-3: var(--qd-color-orange-400);
   --qd-diagram-series-4: var(--qd-color-purple-400);
   --qd-diagram-series-5: var(--qd-color-green-400);
-  --qd-diagram-series-6: var(--qd-color-cyan-400);
 }
 
 /* The frame of an interactive diagram on a plain page (figure-dom.ts, mountFigure): choices above, the drawing, a status

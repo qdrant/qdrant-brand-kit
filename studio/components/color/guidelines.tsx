@@ -2,7 +2,6 @@ import type * as React from "react"
 import Image from "next/image"
 import {
   ArrowRight,
-  Bot,
   Check,
   ChevronRight,
   Cloud,
@@ -290,7 +289,6 @@ function TiersVisual() {
       ramps: [
         ["teal", 600],
         ["blue", 400],
-        ["cyan", 500],
         ["purple", 700],
         ["green", 600],
         ["orange", 500],
@@ -390,7 +388,7 @@ const shareStyle: Record<ShareKey, React.CSSProperties> = {
   card: { background: c("neutral", 0) },
   warm: { background: c("orange", 500) },
   supporting: {
-    background: `linear-gradient(90deg, ${c("teal", 600)} 0 16.67%, ${c("blue", 400)} 16.67% 33.33%, ${c("purple", 700)} 33.33% 50%, ${c("orange", 500)} 50% 66.67%, ${c("cyan", 500)} 66.67% 83.33%, ${c("pink", 500)} 83.33%)`,
+    background: `linear-gradient(90deg, ${c("teal", 600)} 0 20%, ${c("blue", 400)} 20% 40%, ${c("purple", 700)} 40% 60%, ${c("orange", 500)} 60% 80%, ${c("pink", 500)} 80%)`,
   },
   status: {
     background: `linear-gradient(90deg, ${c("teal", 600)} 0 25%, ${c("orange", 500)} 25% 50%, ${c("red", 500)} 50% 75%, ${c("blue", 400)} 75%)`,
@@ -1550,7 +1548,6 @@ const syntax = [
   ['"string"', "orange"],
   ["42", "green"],
   ["None", "indigo"],
-  ["property", "cyan"],
 ] as const
 
 function IllustrationVisual() {
@@ -1559,15 +1556,14 @@ function IllustrationVisual() {
     ["teal", Database],
     ["blue", Globe],
     ["purple", Sparkles],
-    ["cyan", Bot],
     ["green", Zap],
     ["orange", Cloud],
     ["pink", Heart],
   ] as const
-  const heights = [72, 54, 88, 40, 64, 80, 48, 60]
+  const heights = [72, 54, 88, 40, 80, 48, 60]
   const charts = [
     {
-      name: "Creatives today: dataviz 1 to 8",
+      name: "Creatives today: dataviz 1 to 7",
       bars: [
         "amaranth",
         "indigo",
@@ -1576,7 +1572,6 @@ function IllustrationVisual() {
         "orange",
         "purple",
         "green",
-        "cyan",
       ].map((f) => c(f, 600)),
     },
     {
@@ -1591,9 +1586,7 @@ function IllustrationVisual() {
     },
     {
       name: "One order for both",
-      bars: ["teal", "blue", "orange", "purple", "green", "cyan"].map((f) =>
-        c(f, 600)
-      ),
+      bars: ["teal", "blue", "orange", "purple", "green"].map((f) => c(f, 600)),
     },
     {
       name: "A comparison, Qdrant in indigo",

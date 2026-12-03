@@ -9,7 +9,8 @@ import * as React from "react"
 //   string    orange   text in quotes
 //   number    green
 //   constant  indigo   True, False, None, null, true, false, undefined
-//   property  cyan     a parameter, a property, a JSON key, a shell flag or variable
+//   property  the text color: a parameter, a property, a JSON key, a shell flag or variable (cyan until 2026-12-03,
+//             when cyan left the palette)
 //   comment   the muted text color
 // Everything else (names, operators, brackets) keeps the text color. Never amaranth or red: amaranth is the accent
 // and red means an error.
