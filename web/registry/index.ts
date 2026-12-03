@@ -116,3 +116,4 @@ export function sectionsByCategory() {
     .map((c) => ({ ...c, sections: sections.filter((s) => s.category === c.id) }))
     .filter((c) => c.sections.length > 0)
 }
+export * from "./versions"

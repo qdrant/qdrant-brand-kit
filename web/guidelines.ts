@@ -395,8 +395,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A bento of 4, 5 or 6 cards is arranged by count",
-        text: "On a 6-column grid. Four: wide and narrow, then narrow and wide. Five: two halves, then three thirds. Six: a wide card and a tall one beside it, two small cards under the wide one, then two halves. The large cards hold media above their text, so the most important come first. Each card's icon sits beside its title, alone with no tile, in its color family, at the title's 20px (2026-12-01). For more than six, use the feature grid.",
-        decided: "Design lead, 2026-11-24",
+        text: "On a 6-column grid. Four: wide and narrow, then narrow and wide. Five: two halves, then three thirds. Four and five: the large cards hold media above their text, so the most important come first. Six (2026-12-02): a tall card on the left, a wide card beside it with two small ones under it, then a wide card and a small one, every row the same height; every card holds media, the tall one above its text, the wide ones to the right of it (under it below 1024px), the small ones under it. Each card's icon sits beside its title, alone with no tile, in its color family, at the title's 20px (2026-12-01). For more than six, use the feature grid.",
+        decided: "Design lead, 2026-11-24; six cards rearranged, with media in every card, 2026-12-02",
         source: "web/sections/bento.tsx",
       },
       {

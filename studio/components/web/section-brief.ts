@@ -1,4 +1,4 @@
-import { getSection } from "@qdrant/web/registry"
+import { getSection, sectionVersion } from "@qdrant/web/registry"
 
 // A section's props as JSON: a component or element (a visual passed to a slot) becomes a note, since it can't be
 // written out.
@@ -44,7 +44,7 @@ export function sectionBrief({
 ${def.summary}
 ${v.description}${v.proposal ? `\n\nProposal, not a decision yet: ${v.proposal}` : ""}
 
-- Section: \`${section}\`, variant \`${variant}\`, theme \`${theme}\`
+- Section: \`${section}\` v${sectionVersion(section)}, variant \`${variant}\`, theme \`${theme}\`
 - Code: web/sections/${def.file}.tsx
 - Registry (variants, docs, rules): web/registry/${def.file}.ts
 - Website rules: web/guidelines.ts; how to build: web/AGENTS.md

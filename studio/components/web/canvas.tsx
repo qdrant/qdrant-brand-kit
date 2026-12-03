@@ -6,12 +6,18 @@ import { Check, Copy, Hand, Maximize, Minus, MousePointer2, Plus } from "lucide-
 
 import { Button } from "@qdrant/design-system/components/ui/button"
 import { cn } from "@qdrant/design-system/lib/utils"
-import { sectionsByCategory } from "@qdrant/web/registry"
+import { releases, sectionsByCategory, sectionVersion } from "@qdrant/web/registry"
 
 import { defaultStyle, styleQuery, styleSwitches, type Style } from "./blocks"
 import { frameSrc, useFrameHeight, useFrameKey } from "./frame-view"
 import { useQueuedFrame } from "./frame-queue"
 import { sectionBrief } from "./section-brief"
+
+// The latest release's date and changes, for the version's tooltip.
+function releaseNote(id: string) {
+  const r = releases[id]?.[0]
+  return r ? `v${r.version}, ${r.date}\n${r.changes.map((c) => `- ${c}`).join("\n")}` : "v1.0"
+}
 
 type Mode = "dark" | "light" | "both"
 // Which layouts the canvas shows: all, only the proposals (with each section's current layouts beside them, so
@@ -225,7 +231,17 @@ export function WebCanvas() {
               <p className="font-mono text-[40px] tracking-wider text-muted-foreground uppercase">{g.label}</p>
               {sections.map((s) => (
                 <div key={s.id} className="flex flex-col gap-10">
-                  <h2 className="text-[56px] font-semibold">{s.name}</h2>
+                  <h2 className="flex items-baseline gap-5 text-[56px] font-semibold">
+                    {s.name}
+                    {/* The section's version, right of its name; it opens its releases in Docs (design lead, 2026-12-02). */}
+                    <a
+                      href={`/web/docs/${s.id}#versions`}
+                      title={releaseNote(s.id)}
+                      className="font-mono text-[32px] font-normal text-muted-foreground hover:text-foreground"
+                    >
+                      v{sectionVersion(s.id)}
+                    </a>
+                  </h2>
                   <div className="flex items-start gap-24">
                     {s.variants.filter((v) => layouts !== "current" || !v.proposal).flatMap((v) =>
                       themes.map((t) => (
