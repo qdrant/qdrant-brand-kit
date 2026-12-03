@@ -1,8 +1,8 @@
 import * as React from "react"
 
 // Text with `code`, **bold** and [links](href) marked, as the content files keep it: code in mono on the muted fill,
-// bold in the text color, a link as a text link (web-link), underlined on hover like every text link, code inside it in
-// the link's color. For any content text that may hold them (a post's excerpt and prose, a feature row's text, a
+// bold in the text color, a link as a text link (web-link), always underlined since it sits in running text (design
+// lead, 2026-12-03), code inside it in the link's color. For any content text that may hold them (a post's excerpt and prose, a feature row's text, a
 // changelog entry's highlights). A link's text and bold text may hold the other marks ("[`turbo16`](...)", "**see [the
 // docs](...)**"), and a link's text may hold brackets. A link off the site opens in a new tab.
 export function Inline({ text }: { text: string }) {
@@ -57,7 +57,7 @@ function parse(text: string): React.ReactNode[] {
           <a
             key={out.length}
             href={link.href}
-            className="web-link [&_code]:text-inherit"
+            className="web-link underline underline-offset-4 [&_code]:text-inherit"
             {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
             {parse(link.label)}
