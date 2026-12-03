@@ -58,12 +58,14 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "benchmark-chart": [
+    { version: "1.3", date: "2026-12-02", changes: ["The option switches wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.2", date: "2026-11-30", changes: ["The dataset tabs and the option switches are pills in Mona Sans at 14px instead of mono 12px, the selected one filled, with no indigo underline.", "The option switches sit in a tray.", "The dataset facts and the note under the chart are in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["The selected option in the chart's switches is filled neutral-800 on dark and neutral-100 on light."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   bento: [
-    { version: "1.4", date: "2026-12-02", changes: ["The six-card bento rearranged after the design lead's reference: a tall card, a wide one over two small ones, then a wide and a small one, every card with media and the rows the same height."] },
+    { version: "1.5", date: "2026-12-03", changes: ["With no heading, a label gives the cards an H2 that only screen readers read."] },
+    { version: "1.4", date: "2026-12-02", changes: ["The six-card bento rearranged after the design lead's reference: a tall card, a wide one over two small ones, then a wide and a small one, every card with media and the rows the same height.", "A card's line can mark links and code.", "The heading is optional; a card can have a tag above its title, a link under its text and its own visual in its media slot; with media={false}, a slot without a visual stays empty."] },
     { version: "1.3", date: "2026-12-01", changes: ["A bento card's icon bare, without a tile, at its title's 20px.", "The checklist tile's Pixel drift runs full to the tile's bottom edge, fading only up toward the list."] },
     { version: "1.2", date: "2026-11-26", changes: ["A small tile in the checklist layout can show its own visual instead of the image placeholder.", "Pixel drift fills the bottom half of the checklist tile, faded up into the list.", "Cards and tiles 16px apart instead of 24px, in both layouts."] },
     { version: "1.1", date: "2026-11-24", changes: ["Bento layouts for 4, 5 and 6 cards, arranged by count."] },
@@ -82,7 +84,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   changelog: [
-    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo."] },
+    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab."] },
+    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo.", "The feed layout, qdrant.tech's /changelog/: several products in one line, a product and a year filter with counts, months as headings, and each entry's product, kind, highlights and links, its date in Mona Sans.", "The product filter wraps onto another line on phones instead of scrolling sideways."] },
     { version: "1.3", date: "2026-12-01", changes: ["The timeline stops 8px short of each release's node on both sides."] },
     { version: "1.2", date: "2026-11-30", changes: ["Release dates in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["Each release's node on the timeline is a hexagon like the brandmark instead of a circle, the latest filled in indigo."] },
@@ -101,15 +104,20 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "community-wall": [
+    { version: "1.3", date: "2026-12-03", changes: ["A photo that fails to load falls back to the initials, and the avatar is silent to screen readers, since the name sits beside it."] },
+    { version: "1.2", date: "2026-12-02", changes: ["A person's photo from qdrant.tech in the round avatar, their initials until there is one."] },
     { version: "1.1", date: "2026-11-26", changes: ["The quote columns sit 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "comparison-table": [
+    { version: "1.3", date: "2026-12-02", changes: ["On phones, one column at a time, picked in a row of tabs (the highlighted plan first): each row is its label beside that column's value, with the column's button under them. The table shows from 768px (1024px for the versus layout), so nothing scrolls sideways."] },
     { version: "1.2", date: "2026-12-01", changes: ["Row labels and cells keep their full width; the new reading measure for small text doesn't apply inside the table."] },
     { version: "1.1", date: "2026-11-22", changes: ["A link inside a cell takes the link color instead of the text color."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   contact: [
+    { version: "1.5", date: "2026-12-03", changes: ["A required group of checkboxes is checked on submit: with none ticked, it says so and takes the focus.", "Radio pills start with none chosen, so the form never sends an answer nobody picked; a required one is checked by the browser."] },
+    { version: "1.4", date: "2026-12-02", changes: ["A form can ask for a choice of one, radio pills in a tray, or of any, checkboxes, each in a fieldset labeled like the other fields.", "The title can be an H2 where the form closes another page.", "The option cards sit 16px apart instead of 8px."] },
     { version: "1.3", date: "2026-11-26", changes: ["The stacked option cards sit 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["The option cards drop the plate's inner top light, so their top shows one line."] },
     { version: "1.1", date: "2026-11-22", changes: ["A link in an option card is in the indigo link color instead of the text color."] },
@@ -136,12 +144,14 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   faq: [
-    { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
+    { version: "1.4", date: "2026-12-03", changes: ["A question with only a list opens."] },
+    { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "An answer can mark links, code and bold, and a question can have a list of points under its answer or in its place.", "The category tabs wrap onto another line instead of scrolling sideways."] },
     { version: "1.2", date: "2026-11-30", changes: ["Category tabs are pills in a tray that hugs them, the selected one filled, instead of an underlined row across the width."] },
     { version: "1.1", date: "2026-11-22", changes: ["A question turns the link color on hover instead of indigo.", "A question without an answer can't be opened."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-grid": [
+    { version: "1.5", date: "2026-12-02", changes: ["A card's line can mark links and code."] },
     { version: "1.4", date: "2026-12-01", changes: ["The index layout kept, and on phones its last row has no line under it, so it doesn't double the next section's seam.", "In cards and cells a feature's number reads like a large icon: 40px mono in indigo (400 on dark, 500 on light), up from 14px in the muted color.", "Feature text wraps at the reading measure (52ch); the centered wide card's text drops its own wider cap."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards 16px apart instead of 24px; cells unchanged.", "A card's title can be its link, a card can hold several links in a row, and a cover drawing can top a card edge to edge in a hairline frame."] },
     { version: "1.2", date: "2026-11-24", changes: ["An index layout proposed, off by default: the heading held on the left, the features as rows of a hairline list on the right.", "Simple cards drop the plate's inner top light, so their top shows one line.", "Index rows put the icon beside its title, top-align the row, and leave 48px before the description."] },
@@ -156,7 +166,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-tabs": [
-    { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
+    { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "The tabs on top wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.6", date: "2026-12-01", changes: ["Feature tabs' tabs-on-top layout kept.", "In the vertical layout the rail stops 8px short of each node on both sides."] },
     { version: "1.5", date: "2026-11-30", changes: ["The app window layout dropped.", "The top layout's tabs use the website's one pill: Mona Sans at 14px, the selected one filled with the text color.", "From lg the vertical layout's visual sits on the container's right edge instead of centered in its column."] },
     { version: "1.4", date: "2026-11-27", changes: ["A visual with its own look gets the column's full width, centered, instead of shrinking to fit."] },
@@ -193,6 +203,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "integrations-directory": [
+    { version: "1.4", date: "2026-12-03", changes: ["The logo is silent to screen readers, since the name follows it."] },
+    { version: "1.3", date: "2026-12-02", changes: ["Each card shows its logo in one color above its name, at an even optical size in a 32px row; the name at the card heading's size.", "On phones the categories are a select with their counts; the tabs show from 768px and wrap instead of scrolling sideways."] },
     { version: "1.2", date: "2026-11-30", changes: ["The category tabs are pills in a tray, the selected one filled, instead of underlined tabs on a line.", "Each tab's count is plain muted text instead of mono, and the search field lines up with the tabs."] },
     { version: "1.1", date: "2026-11-22", changes: ["A card's name turns the link color on hover, and the selected tab's count uses the indigo text color."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -203,6 +215,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "logo-cloud": [
+    { version: "1.4", date: "2026-12-02", changes: ["Takes a partner's or an integration's logo (brand), in one muted color, the text color on hover."] },
     { version: "1.3", date: "2026-12-01", changes: ["An optional short heading in the h6 style sits on the left above the logos, with the link on the right.", "The grid holds only logos: its link moves above the grid, and the last logo spans what its row has left, so no cell is empty.", "Columns count the logos only, so twelve logos sit six across."] },
     { version: "1.2", date: "2026-11-26", changes: ["In the grid, a logo with a case study is a link: on hover its cell shows an arrow in the corner and a soft indigo light from the bottom.", "The grid's link is its last cell, centered, and its columns follow the number of cells so the last row is full; cells are 96px tall instead of 112px.", "Logos are sized by area instead of height, from 16 to 40px tall, so a wide wordmark sits shorter than a square mark."] },
     { version: "1.1", date: "2026-11-24", changes: ["Logos come from the customer logo library in one muted color, sized by shape from 28 to 40px tall.", "Two proposed layouts, off by default: wall, a denser hairline grid six across whose logos turn to their colors on hover, and marquee, one row drifting sideways, faded at both ends."] },
@@ -232,6 +245,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "partner-directory": [
+    { version: "1.3", date: "2026-12-03", changes: ["The logo is silent to screen readers, since the name follows it, and partner names are H4s under a category's H3."] },
+    { version: "1.2", date: "2026-12-02", changes: ["Each partner shows its logo in one color above its name, at an even optical size in a 40px row."] },
     { version: "1.1", date: "2026-11-26", changes: ["Partner cards 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
@@ -240,7 +255,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "pricing-tiers": [
-    { version: "1.5", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
+    { version: "1.5", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "The deployment tabs wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.4", date: "2026-12-01", changes: ["Tier text wraps at the reading measure (52ch); the calculator line keeps its full width, centered."] },
     { version: "1.3", date: "2026-11-30", changes: ["Prices and tier notes in Mona Sans instead of mono.", "The deployment tabs use the website's one pill: the selected one filled with the text color, no indigo underline, no mono."] },
     { version: "1.2", date: "2026-11-26", changes: ["Enterprise tier cards 16px apart instead of 24px."] },
@@ -248,6 +263,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "profile-grid": [
+    { version: "1.4", date: "2026-12-03", changes: ["A photo that fails to load falls back to the initials, and the avatar is silent to screen readers, since the name sits beside it."] },
+    { version: "1.3", date: "2026-12-02", changes: ["A profile can show a photo from qdrant.tech, and a location with a pin and a LinkedIn link under a line; the bio is optional."] },
     { version: "1.2", date: "2026-11-30", changes: ["A profile's role is in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-26", changes: ["Profile cards 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -256,8 +273,13 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "resource-cards": [
+    { version: "1.2", date: "2026-12-02", changes: ["A card can take its own Lucide icon when its type isn't one the section knows.", "The list layout's cards sit 16px apart, the card gap, instead of 12px."] },
     { version: "1.1", date: "2026-11-26", changes: ["Cards in the grid 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
+  ],
+  roadmap: [
+    { version: "1.1", date: "2026-12-03", changes: ["The indigo node stays on the stage being built: a product with nothing in progress no longer gives Planned the indigo node, and the other stages' nodes are quiet.", "A product tag's dot sits 8px from its name instead of 6px."] },
+    { version: "1.0", date: "2026-12-02", changes: ["First built for the section library (qdrant.tech's /roadmap/): a product filter with counts, then each stage with its count and line over a grid of plans."] },
   ],
   "sdk-grid": [
     { version: "1.2", date: "2026-11-30", changes: ["In the tabbed layout, the language tabs are pills in Mona Sans at 14px instead of mono 12px, the selected one filled instead of underlined in indigo."] },
@@ -269,6 +291,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "signup-form": [
+    { version: "1.5", date: "2026-12-02", changes: ["Benefit titles at the card heading's size instead of 18px, and a benefit's line can mark links."] },
     { version: "1.4", date: "2026-11-30", changes: ["The closing line under the benefits is in Mona Sans instead of mono."] },
     { version: "1.3", date: "2026-11-26", changes: ["Without benefits, the heading takes the left column beside the form and stays in view as the page scrolls on desktop.", "Benefit cards 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Benefit cards drop the inner top highlight, so their top shows one line."] },
