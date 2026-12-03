@@ -5,11 +5,21 @@
 
 import * as React from "react"
 
+import { bluerIndigoCss } from "@/lib/indigo-explore"
+
 export type Prototype = { id: string; label: string; description: string; css: string }
 
 // Kept on 2026-11-14 and moved into the design system (DESIGN.md): light from above, telemetry captions,
 // weightless motion and glass dialogs. Add the next ones here, one object each: { id, label, description, css }.
-export const prototypes: Prototype[] = []
+export const prototypes: Prototype[] = [
+  {
+    id: "bluer-indigo",
+    label: "Bluer indigo",
+    description:
+      "Indigo turned 5° toward blue: indigo-600 at HSB hue 241° instead of 248° (design lead, 2026-12-03, exploring). Shown beside today's on the Color page, Palette.",
+    css: bluerIndigoCss,
+  },
+]
 
 // Which prototypes are on: saved in this browser, shared by every page and tab of the studio.
 const KEY = "studio-space-prototypes"
