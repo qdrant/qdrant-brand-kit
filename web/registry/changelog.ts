@@ -27,7 +27,7 @@ export const changelog = defineSection<ChangelogProps>({
     use: ["A changelog or release history. For a single release's story, use Article."],
     rules: [
       "Only real versions and dates, newest first.",
-      "The newest node is filled in indigo; the rest are hollow.",
+      "The newest node is filled in indigo; the rest in a softer indigo, filled too (design lead, 2026-12-02).",
       "Changes are grouped as the notes group them (Features, Improvements, Bug Fixes, Security), in their words.",
       "Link each release to its notes, and to its post when there is one.",
     ],

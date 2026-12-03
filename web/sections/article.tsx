@@ -10,6 +10,7 @@ import type { Link } from "../content/site"
 import { ArrowLink } from "../lib/arrow-link"
 import { Authors } from "../lib/authors"
 import { Code, languageOf } from "../lib/code"
+import { CopyButton } from "../lib/copy-button"
 import { Inline } from "../lib/inline"
 import { MediaFrame } from "../lib/media-frame"
 import { Section, type SectionProps } from "../lib/section"
@@ -73,12 +74,18 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
           }
           case "code":
             return (
-              <figure key={i} className="web-plate my-2 overflow-hidden rounded-xl">
-                {block.title && (
-                  <figcaption className="border-b border-(--web-line) px-4 py-2.5 font-mono text-xs text-muted-foreground">{block.title}</figcaption>
+              <figure key={i} className="web-plate relative my-2 overflow-hidden rounded-xl">
+                {/* A copy button at the title's right, or in the code's top-right corner (design lead, 2026-12-02). */}
+                {block.title ? (
+                  <figcaption className="flex items-center border-b border-(--web-line) px-4 py-2.5 font-mono text-xs text-muted-foreground">
+                    {block.title}
+                    <CopyButton text={block.code} label="Copy code" className="-my-1.5 -mr-2 ml-auto" />
+                  </figcaption>
+                ) : (
+                  <CopyButton text={block.code} label="Copy code" className="absolute top-2 right-2" />
                 )}
-                <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
-                  <Code code={block.code} language={languageOf(block.title)} />
+                <pre className={cn("web-code p-5 font-mono text-[13px] leading-relaxed text-foreground", !block.title && "pr-12")}>
+                  <Code code={block.code} language={languageOf(block.title)} block />
                 </pre>
               </figure>
             )
