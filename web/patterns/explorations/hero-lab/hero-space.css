@@ -45,7 +45,7 @@
 }
 .hs-static {
   background:
-    radial-gradient(ellipse 60% 18% at 30% 78%, rgb(96 71 255 / 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 18% at 30% 78%, rgb(84 77 255 / 0.22), transparent 70%),
     radial-gradient(ellipse 50% 16% at 75% 28%, rgb(53 43 131 / 0.45), transparent 70%), var(--hs-bg, #0b0f19);
 }
 
@@ -78,7 +78,7 @@
 }
 .bg-pause:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px color-mix(in oklab, #6047ff 30%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, #544dff 30%, transparent);
 }
 .bg-pause svg {
   width: 14px;
@@ -117,7 +117,7 @@
   padding: 6px 9px;
   border-radius: 6px;
   background: color-mix(in oklab, #0b0f19 75%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, #8385ff 28%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #7b88ff 28%, transparent);
   backdrop-filter: blur(6px);
 }
 .vx-tag,
@@ -146,13 +146,13 @@
 .df-readout b {
   font-style: normal;
   font-weight: 500;
-  color: #8385ff;
+  color: #7b88ff;
 }
 
 /* ---- The light version (2026-11-27): .hs-light is set by the kit on a light background ------------------------- */
 .hs-light .vx-chip {
   background: color-mix(in oklab, var(--hs-bg, #fff) 82%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, #6047ff 26%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #544dff 26%, transparent);
 }
 .hs-light .vx-tag,
 .hs-light .gz-readout,
@@ -163,7 +163,7 @@
 .hs-light .vx-chip i,
 .hs-light .gz-readout b,
 .hs-light .df-readout b {
-  color: #6047ff;
+  color: #544dff;
 }
 
 /* ---- Primary (2026-11-27): .hs-primary is set by the kit with tone: "primary"; the data's color is amaranth ------- */

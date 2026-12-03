@@ -192,7 +192,7 @@ What the boost does: deeper lens (Deep Field), more zoom (Galaxy Zoom, 3.5× →
 
 ## Colours
 
-The palette is fixed in the shaders: `#352B83` (depth), `#6047FF` (main), `#8385FF` (highlights). To change it, edit
+The palette is fixed in the shaders: `#2F2D84` (depth), `#544DFF` (main), `#7B88FF` (highlights). To change it, edit
 `C_DEEP`, `C_MAIN` and `C_HOT` in `kit.js` and in the concept files' point shaders, which repeat them.
 
 ## Regenerating
