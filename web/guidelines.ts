@@ -107,6 +107,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/testimonials.tsx (largeQuote)",
       },
       {
+        title: "The single quote opens with a dithered hexagon quote mark",
+        text: "A testimonial's single large quote opens with a quote mark drawn in small hexagons, not a typed one: the two drops are solid and the tails fade to their tips in an ordered dither, the hexagons stepping down in size and scattering out. It's in indigo, 80px on phones and 112px from tablets up, centered above the quote (HexIcon, mark quote, style dither).",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/testimonials.tsx, web/lib/hex-icon.tsx (dither)",
+      },
+      {
         title: "Mono is for code, uppercase eyebrows and numbers",
         text: "Mona Sans Mono sets code (snippets, commands, file names), uppercase kickers and labels (eyebrows) and figures. It never sets words in sentence or title case: a price line (\"Free forever\"), a note, a role, a date, a badge, a tab or a footnote is in Mona Sans, like a subheading or a result card's line (\"2-3x revenue\").",
         decided: "Design lead, 2026-11-26; words in sentence case moved to Mona Sans 2026-11-30",

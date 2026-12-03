@@ -8,6 +8,7 @@ import { ArrowLink } from "../lib/arrow-link"
 import { CustomerLogo } from "../lib/customer-logo"
 import { LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
+import { HexIcon } from "../lib/hex-icon"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
@@ -183,10 +184,10 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
       {headerEl}
       {q && (
         <figure className="flex max-w-4xl flex-col items-center gap-10 text-center">
-          <span aria-hidden className="font-mono text-4xl leading-none text-(--web-indigo-text)">
-            “
-          </span>
-          <blockquote className={cn(largeQuote, "-mt-6 text-balance")}>{q.quote}</blockquote>
+          {/* The opening quote mark drawn in small hexagons, dithered from its drops to its tips, large and in
+              indigo (design lead, 2026-12-03). */}
+          <HexIcon mark="quote" variant="dither" className="size-20 text-(--web-indigo) md:size-28" />
+          <blockquote className={cn(largeQuote, "-mt-2 text-balance")}>{q.quote}</blockquote>
           <div className="flex flex-col items-center gap-4">
             {q.name && <Author quote={q} size="lg" />}
             {q.company && <CompanyMark name={q.company} className="h-8 text-2xl" />}
