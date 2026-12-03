@@ -14,7 +14,8 @@ export const type = {
   // Body sizes: 20px, 18px lead, 16px body, 14px and 12px small print. Add font-semibold for a 20px title.
   // Running text (xl, lead, body and small) is never wider than the reading measure, --web-measure in web.css, whatever its
   // container (design lead, 2026-12-01): a narrower max-w on the element still wins. That's for left-aligned text: a
-  // centered block grows wider for balance with its own max-w (768px for its text), centered by its parent or mx-auto.
+  // centered block grows wider for balance with its own max-w (--web-measure-centered, 56ch, for its text), centered by its
+  // parent or mx-auto.
   xl: "max-w-(--web-measure) text-(length:--qd-type-text-xl-size) leading-(--qd-type-text-xl-line-height) tracking-(--qd-type-text-xl-letter-spacing) text-muted-foreground",
   lead: "max-w-(--web-measure) text-(length:--qd-font-size-18) leading-(--qd-line-height-150) text-muted-foreground",
   body: "max-w-(--web-measure) text-(length:--qd-font-size-16) leading-(--qd-line-height-150) text-muted-foreground",

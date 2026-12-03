@@ -253,10 +253,11 @@ export function Article({
         )
       )}
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
-        {/* A post reads at 18px in a 680px column, about 75 characters a line, and its prose fills the column like its
-            code and figures, instead of stopping at the reading measure (design lead, 2026-12-02). */}
+        {/* A post reads at 18px in a 640px column, 66 characters a line on average and under 80 (design lead, 2026-12-02;
+            640px since 2026-12-03, 680px ran to 85), and its prose fills the column like its code and figures, instead
+            of stopping at the reading measure. */}
         <article
-          className="flex max-w-[680px] min-w-0 flex-col gap-10"
+          className="flex max-w-[640px] min-w-0 flex-col gap-10"
           style={{ "--web-measure": "none" } as React.CSSProperties}
         >
           <Prose blocks={blocks} size="lead" />
