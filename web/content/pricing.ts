@@ -102,17 +102,7 @@ export const featuresByTier = {
         },
         {
           label: "Enterprise SSO Authentication",
-          values: [
-            false,
-            false,
-            false,
-            true,
-            null,
-            "Start Free",
-            "Start Free",
-            "Deploy on Cloud",
-            "Deploy on Cloud",
-          ],
+          values: [false, false, false, true],
         },
       ],
     },

@@ -55,6 +55,7 @@ export function SecurityPage() {
       )}
       <Bento
         layout="cards"
+        label={securityEnterprise.label}
         media={false}
         cards={securityEnterprise.cards.map((card, i) =>
           i === 0 ? { ...card, visual: <ComplianceBadges /> } : card
