@@ -207,7 +207,7 @@ export function Changelog({ layout = "timeline", header, items = [], entries = [
           <span aria-hidden className="absolute top-2 bottom-0 left-[3px] w-px bg-(--web-line) md:left-[calc(11rem+3px)]" />
           {items.map((r, i) => (
             <li key={r.version} className="relative grid gap-4 pb-14 pl-8 last:pb-0 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-0 md:pl-0">
-              <Node solid clear active={i === 0} className="absolute top-1.5 left-0 md:left-44" />
+              <Node clear quiet={i !== 0} className="absolute top-1.5 left-0 md:left-44" />
               <div className="flex flex-row items-center gap-3 md:flex-col md:items-start md:gap-2 md:pr-8">
                 <Version value={r.version} />
                 <time dateTime={r.date} className="font-mono text-sm text-muted-foreground">

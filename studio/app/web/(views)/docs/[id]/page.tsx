@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 
-import { categories, getSection, sections } from "@qdrant/web/registry"
+import { categories, getSection, sectionReleases, sections, sectionVersion } from "@qdrant/web/registry"
 
 import { DocsSidebar } from "@/components/web/docs-sidebar"
 import { VariantsView } from "@/components/web/variants-view"
@@ -36,7 +36,13 @@ export default async function SectionDocs({ params }: { params: Promise<{ id: st
       <div className="flex min-w-0 flex-1 flex-col gap-10 p-8">
         <header className="flex max-w-3xl flex-col gap-3">
           <p className="font-mono text-xs text-muted-foreground uppercase">{category?.label}</p>
-          <h1 className="text-3xl font-semibold">{def.name}</h1>
+          <h1 className="flex items-baseline gap-3 text-3xl font-semibold">
+            {def.name}
+            {/* Its version, right of its name (design lead, 2026-12-02); the releases are under Versions. */}
+            <a href="#versions" className="font-mono text-lg font-normal text-muted-foreground hover:text-foreground">
+              v{sectionVersion(def.id)}
+            </a>
+          </h1>
           <p className="text-muted-foreground">{def.summary}</p>
           <pre className="mt-2 overflow-x-auto rounded-lg border bg-muted/40 p-4 font-mono text-xs leading-relaxed">
             {`import { ${name} } from "@qdrant/web/sections/${def.file}"\n\n<${name} variant props… theme="dark" surface="default" />`}
@@ -103,6 +109,23 @@ export default async function SectionDocs({ params }: { params: Promise<{ id: st
             </dl>
           </section>
         </div>
+
+        <section id="versions" className="flex max-w-5xl scroll-mt-8 flex-col gap-3">
+          <h2 className="text-lg font-semibold">Versions</h2>
+          <ol className="divide-y rounded-lg border text-sm">
+            {sectionReleases(def.id).map((r) => (
+              <li key={r.version} className="grid gap-x-4 gap-y-1 px-4 py-2.5 sm:grid-cols-[4rem_6.5rem_1fr]">
+                <span className="font-mono text-xs font-semibold">v{r.version}</span>
+                <span className="font-mono text-xs text-muted-foreground">{r.date}</span>
+                <ul className="flex flex-col gap-1 text-muted-foreground">
+                  {r.changes.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <VariantsView
           section={def.id}
