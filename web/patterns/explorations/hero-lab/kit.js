@@ -143,7 +143,7 @@ ${light ? "#define HS_LIGHT 1" : ""}
   // Primary (the website's Pattern color, Primary) makes the data amaranth, two steps darker and a little dimmer so
   // it stays subtle, and the space neutral grays, at about the brightness of the indigo steps they replace.
   const TONES = {
-    secondary: { space: ["#352B83", "#6047FF", "#8385FF"], data: ["#352B83", "#6047FF", "#8385FF"], gain: 1, lines: ["#6047FF", "#8385FF"] },
+    secondary: { space: ["#2F2D84", "#544DFF", "#7B88FF"], data: ["#2F2D84", "#544DFF", "#7B88FF"], gain: 1, lines: ["#544DFF", "#7B88FF"] },
     // neutral 800, 600, 500; amaranth 900, 800, 600
     primary: { space: ["#2C3543", "#636D79", "#889099"], data: ["#821F3B", "#9B1E3D", "#DC244C"], gain: 0.8, lines: ["#BA1E41", "#DC244C"] },
     // Real (2026-11-29): colors seen in real photographs of the sky, not the brand's. A concept passes its own in
