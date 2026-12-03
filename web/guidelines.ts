@@ -340,6 +340,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/logo-cloud.tsx, web/sections/stats.tsx",
       },
       {
+        title: "A line to copy is drawn like an input",
+        text: "A one-line snippet to copy (an install command) is drawn like the design system's input, through its tokens: 36px tall, 8px radius, the input's border and fill (neutral-925 on dark, neutral-25 on light) and 8px padding, not a raised plate. The text stays mono in its syntax colors, with the copy button 4px inside the right edge. A prompt for agents keeps its own hairline outline.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/lib/copy-snippet.tsx, design-system/styles/components/input.css",
+      },
+      {
         title: "A language leads with its brandmark on a bordered tile",
         text: "Where the website lists languages or client libraries, each leads with its brandmark from the diagram system's collection (Simple Icons, exact paths, never redrawn), 16px on a 32px tile with a border and no fill, about as tall as the title's line, then its name as a plain card title, never set on a tile. The mark is in its language's own color from Simple Icons, per theme; where that color falls under 3:1 on the page it takes the text color instead: Rust and Java always (their marks are black), .NET on dark, JavaScript and Go on light (.web-brand-mark in web.css).",
         decided: "Design lead, 2026-12-03",

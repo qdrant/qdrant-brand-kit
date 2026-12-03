@@ -33,7 +33,7 @@ export const sdkGrid = defineSection<SdkGridProps>({
     anatomy: [
       { part: "Heading", note: "Kicker, title, a line and an action on the right." },
       { part: "Name", note: "The language's marks on bordered tiles, then its name as a card title; in Tabs, a tab and the same title in the panel." },
-      { part: "Install line", note: "Mono, with a copy button." },
+      { part: "Install line", note: "Mono, with a copy button, in a field drawn like the design system's input." },
       { part: "Links", note: "Repository, docs and latest release." },
     ],
     props: [
