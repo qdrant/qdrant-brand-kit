@@ -312,7 +312,7 @@ function BorderExample() {
   )
 }
 
-const bars = [72, 54, 88, 40, 63, 30, 47, 58]
+const bars = [72, 54, 88, 40, 63, 30, 47]
 
 function DatavizExample() {
   return (

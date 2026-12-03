@@ -261,8 +261,9 @@ function splitAt(line: Token[], n: number): [Token[], Token[]] {
 // 2026-12-02).
 export function Code({ code, language, block, className }: { code: string; language: CodeLanguage; block?: boolean; className?: string }) {
   const tokens = React.useMemo(() => tokenize(code, language), [code, language])
+  // A property keeps the text color, so it's plain text like everything else in that color (no web-tok-property).
   const piece = (t: Token, key: React.Key) =>
-    t.role ? (
+    t.role && t.role !== "property" ? (
       <span key={key} className={`web-tok-${t.role}`}>
         {t.text}
       </span>

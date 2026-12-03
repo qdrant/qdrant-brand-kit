@@ -21,7 +21,6 @@ const dots: Record<Tone, string> = {
   teal: "bg-(--web-tone-teal-fg)",
   blue: "bg-(--web-tone-blue-fg)",
   purple: "bg-(--web-tone-purple-fg)",
-  cyan: "bg-(--web-tone-cyan-fg)",
   green: "bg-(--web-tone-green-fg)",
   orange: "bg-(--web-tone-orange-fg)",
   pink: "bg-(--web-tone-pink-fg)",
