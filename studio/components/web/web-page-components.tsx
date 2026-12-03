@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-// The website's whole pages by their slug in the Pages tab (lib/web-pages.ts), for the frame's mobile view
+// The website's whole pages by their slug in Pages (lib/web-pages.ts), for the frame's mobile view
 // (page-view.tsx, 2026-12-01). Each loads only when it's shown, so the frames for single sections stay as light as
 // they were.
 type Page = React.LazyExoticComponent<React.ComponentType>
@@ -38,10 +38,6 @@ export const webPageComponents: Record<string, Page> = {
     () => import("@qdrant/web/pages/serverless"),
     (m) => m.ServerlessPage
   ),
-  resilience: lazy(
-    () => import("@qdrant/web/pages/resilience"),
-    (m) => m.ResiliencePage
-  ),
   blog: lazy(
     () => import("@qdrant/web/pages/blog"),
     (m) => m.BlogPage
@@ -49,5 +45,57 @@ export const webPageComponents: Record<string, Page> = {
   "blog-post": lazy(
     () => import("@qdrant/web/pages/blog-post"),
     (m) => m.BlogPostPage
+  ),
+  changelog: lazy(
+    () => import("@qdrant/web/pages/changelog"),
+    (m) => m.ChangelogPage
+  ),
+  roadmap: lazy(
+    () => import("@qdrant/web/pages/roadmap"),
+    (m) => m.RoadmapPage
+  ),
+  events: lazy(
+    () => import("@qdrant/web/pages/events"),
+    (m) => m.EventsPage
+  ),
+  "bug-bounty": lazy(
+    () => import("@qdrant/web/pages/bug-bounty"),
+    (m) => m.BugBountyPage
+  ),
+  community: lazy(
+    () => import("@qdrant/web/pages/community"),
+    (m) => m.CommunityPage
+  ),
+  stars: lazy(
+    () => import("@qdrant/web/pages/stars"),
+    (m) => m.StarsPage
+  ),
+  startups: lazy(
+    () => import("@qdrant/web/pages/startups"),
+    (m) => m.StartupsPage
+  ),
+  partners: lazy(
+    () => import("@qdrant/web/pages/partners"),
+    (m) => m.PartnersPage
+  ),
+  services: lazy(
+    () => import("@qdrant/web/pages/services"),
+    (m) => m.ServicesPage
+  ),
+  integrations: lazy(
+    () => import("@qdrant/web/pages/integrations"),
+    (m) => m.IntegrationsPage
+  ),
+  pricing: lazy(
+    () => import("@qdrant/web/pages/pricing"),
+    (m) => m.PricingPage
+  ),
+  security: lazy(
+    () => import("@qdrant/web/pages/security"),
+    (m) => m.SecurityPage
+  ),
+  contact: lazy(
+    () => import("@qdrant/web/pages/contact"),
+    (m) => m.ContactPage
   ),
 }

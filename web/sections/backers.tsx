@@ -1,20 +1,25 @@
 import type { Link } from "../content/site"
 import { ArrowLink } from "../lib/arrow-link"
+import { BrandLogo, hasBrandLogo } from "../lib/brand-logo"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 
 export type BackersProps = SectionProps & {
   header: HeaderProps
-  // Each investor: its name and, when there is one, its logo file in web/assets/logos. Without a file the name
-  // stands in, set as text, until the logo is exported.
-  investors: { name: string; src?: string }[]
+  // Each investor: its name and, when there is one, its logo: `brand`, its id in content/brand-logos.ts
+  // ("investors/avp"), in one color that follows the theme (2026-12-02), or `src`, a file. Without one the name
+  // stands in, set as text.
+  investors: { name: string; brand?: string; src?: string }[]
   // The funding line: links to the funding stories, under the grid.
   links?: Link[]
   layout?: "grid"
 }
 
-function Mark({ name, src }: { name: string; src?: string }) {
+function Mark({ name, brand, src }: { name: string; brand?: string; src?: string }) {
+  if (brand && hasBrandLogo(brand)) {
+    return <BrandLogo id={brand} optical={{ area: 2400, max: 40 }} className="max-w-40 text-muted-foreground" />
+  }
   return src ? (
     <img src={src} alt={name} className="h-8 w-auto max-w-36 opacity-80" />
   ) : (
@@ -23,7 +28,7 @@ function Mark({ name, src }: { name: string; src?: string }) {
 }
 
 // A company's investors (2026-11-21): their logos in a hairline cell grid that reaches the rails, and a funding
-// line of links to the rounds' stories. Logos are never redrawn; until the files exist, the names stand in.
+// line of links to the rounds' stories. Logos are never redrawn; an investor without a file shows its name.
 export function Backers({ header, investors, links = [], theme, surface, pattern, cardPattern, id, className }: BackersProps) {
   const lgPads = (3 - (investors.length % 3)) % 3
   const smPads = investors.length % 2

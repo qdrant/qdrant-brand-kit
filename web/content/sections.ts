@@ -73,14 +73,6 @@ export const customers = {
   ],
 }
 
-// About: the stats row.
-export const aboutStats = [
-  { value: "250+", label: "Million Downloads" },
-  { value: "29K", label: "GitHub Stars", href: "https://github.com/qdrant/qdrant" },
-  { value: "9k", label: "Members", href: "/community/" },
-  { value: "100+", label: "employees" },
-]
-
 // Home: "One Engine, Endless Applications", the customer metric cards, each linking to its case study (read again
 // 2026-11-26). HubSpot's value is the words the site highlights in its line.
 export const applications = {

@@ -13,7 +13,7 @@ pnpm review:web
 pnpm review:web --pages home,blog --widths 1440 --themes dark --out ~/qdrant-web-review/home-only
 ```
 
-- **Pages**: every page in `studio/lib/web-pages.ts` (the studio's Pages tab, `/web/pages/<slug>`), except Resilience, a test page. `--pages` takes slugs.
+- **Pages**: every page in `studio/lib/web-pages.ts` (the studio's Pages, `/pages/<slug>`). Resilience, a test page, is hidden from the studio (2026-12-02), and the script still skips it if its route comes back. `--pages` takes slugs.
 - **Server**: it reuses the studio on port 3000 (`--port`) when that server runs from this checkout, and otherwise starts `pnpm dev` on 3400 or the next free port and stops it at the end (`--keep-server` leaves it running). `--url` uses any server you give it.
 - **Renders**: 1440, 1024 and 390 wide (`--widths`), dark and light (`--themes`, set through the studio's `theme` in localStorage), with reduced motion so diagrams show their finished state (`--motion` turns motion on). Only the website's page is rendered: the studio's bars are hidden.
 - **Output**, in `--out` (default `~/qdrant-web-review/<date-time>`; never inside the repo): `report.md` and `report.json`, `contact-sheet.png` (every page's first screen in every render), `sheets/<page>.png` (each page full length, all renders), `renders/<page>/<page>-<width>-<theme>.png`, and `sections/<page>/<width>-<theme>/<nn>-<section>.png`, one image per section, numbered as in the report.
@@ -32,7 +32,7 @@ Findings are **fail** (a rule broken) or **warn** (worth a look). The same findi
 | Sideways scroll | The page is wider than the window, or something runs past its edge that nothing clips | Use the breakpoints from the primitives |
 | Placeholder | A `MediaFrame` still in the page | Pages are built from the library |
 | Contrast | Text under WCAG AA: 4.5:1, or 3:1 from 24px (18.66px bold). Measured against the page rendered again with all text transparent, under each line of text, at its worst tenth (so a stray star or hairline doesn't decide it) | Follow the color guidelines' contrast steps |
-| Raster image | A PNG, JPG, WebP, AVIF or GIF in an `img`, `source`, SVG `image`, poster or CSS background. Allowed: blog thumbnails (`web/assets/blog`) on the blog and a post, and GitHub avatars | No PNG or JPG |
+| Raster image | A PNG, JPG, WebP, AVIF or GIF in an `img`, `source`, SVG `image`, poster or CSS background. Allowed: photos of people (`PEOPLE`) and GitHub avatars, the Demo page's screenshots (`DEMOS`), and blog thumbnails (`web/assets/blog`) on the blog and a post | Supporting visuals are code; people and demos can be media |
 | Fonts | A font face that fails to load; text whose first family the page never loads, or a generic family (warn: a loaded family that isn't Mona Sans) | Type |
 | Page heading | Not exactly one H1, or an H1 not at `heading.page`'s size at that width | A page's H1 is always the page heading |
 | Heading size | A heading at a size that isn't one of the type scale's (`type.h1`–`h6`, `heading.*`) at that width, or Bold (warn: another weight than the headings') | Headings from 56px, in Medium |

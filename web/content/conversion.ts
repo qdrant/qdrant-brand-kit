@@ -397,7 +397,9 @@ export const securityMatrix = {
 // FAQ
 
 // A question with no answer yet (the design has none) shows, but doesn't open.
-export type Faq = { question: string; answer?: string }
+// A question and its answer, word for word; `list` is a list the site puts under the answer (2026-12-02). Answers can
+// mark `code`, **bold** and [links](href).
+export type Faq = { question: string; answer?: string; list?: string[] }
 
 // Pricing: "FAQs".
 export const pricingFaq = {
@@ -619,7 +621,9 @@ export const cloudFaq = {
 export type FormField = {
   name: string
   label: string
-  type: "text" | "email" | "url" | "textarea" | "select" | "checkbox"
+  // radio: one choice of its options, as the website's tab pills (2026-12-02, the partner and integration forms).
+  // choices: any of its options, as checkboxes (the services form).
+  type: "text" | "email" | "url" | "textarea" | "select" | "checkbox" | "radio" | "choices"
   required?: boolean
   placeholder?: string
   options?: string[]

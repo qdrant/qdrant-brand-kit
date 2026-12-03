@@ -1,24 +1,94 @@
 import * as React from "react"
 
-// Text with `code` and **bold** marked, as the content files keep it: code in mono on the muted fill, bold in the text
-// color. For any content text that may hold them (a post's excerpt and prose, a feature row's text).
+// Text with `code`, **bold** and [links](href) marked, as the content files keep it: code in mono on the muted fill,
+// bold in the text color, a link as a text link (web-link), underlined on hover like every text link, code inside it in
+// the link's color. For any content text that may hold them (a post's excerpt and prose, a feature row's text, a
+// changelog entry's highlights). A link's text and bold text may hold the other marks ("[`turbo16`](...)", "**see [the
+// docs](...)**"), and a link's text may hold brackets. A link off the site opens in a new tab.
 export function Inline({ text }: { text: string }) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).filter(Boolean)
-  return (
-    <>
-      {parts.map((part, i) =>
-        part.startsWith("`") ? (
-          <code key={i} className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em] text-foreground">
-            {part.slice(1, -1)}
+  return <>{parse(text)}</>
+}
+
+function parse(text: string): React.ReactNode[] {
+  const out: React.ReactNode[] = []
+  let plain = ""
+  let i = 0
+  const flush = () => {
+    if (plain) out.push(plain)
+    plain = ""
+  }
+  while (i < text.length) {
+    const ch = text[i]
+    if (ch === "`") {
+      const end = text.indexOf("`", i + 1)
+      if (end > i + 1) {
+        flush()
+        out.push(
+          <code
+            key={out.length}
+            className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em] text-foreground"
+          >
+            {text.slice(i + 1, end)}
           </code>
-        ) : part.startsWith("**") ? (
-          <strong key={i} className="font-semibold text-foreground">
-            {part.slice(2, -2)}
-          </strong>
-        ) : (
-          <React.Fragment key={i}>{part}</React.Fragment>
         )
-      )}
-    </>
-  )
+        i = end + 1
+        continue
+      }
+    }
+    if (text.startsWith("**", i)) {
+      const end = text.indexOf("**", i + 2)
+      if (end > i + 2) {
+        flush()
+        out.push(
+          <strong key={out.length} className="font-semibold text-foreground">
+            {parse(text.slice(i + 2, end))}
+          </strong>
+        )
+        i = end + 2
+        continue
+      }
+    }
+    if (ch === "[") {
+      const link = matchLink(text, i)
+      if (link) {
+        flush()
+        const external = /^https?:\/\//.test(link.href)
+        out.push(
+          <a
+            key={out.length}
+            href={link.href}
+            className="web-link [&_code]:text-inherit"
+            {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+          >
+            {parse(link.label)}
+          </a>
+        )
+        i = link.end
+        continue
+      }
+    }
+    plain += ch
+    i++
+  }
+  flush()
+  return out
+}
+
+// "[label](href)" from `start`: the label's brackets balanced (code spans skipped), the href with no space or paren.
+function matchLink(text: string, start: number) {
+  let depth = 0
+  let i = start
+  for (; i < text.length; i++) {
+    const ch = text[i]
+    if (ch === "`") {
+      const end = text.indexOf("`", i + 1)
+      if (end < 0) return null
+      i = end
+    } else if (ch === "[") depth++
+    else if (ch === "]" && --depth === 0) break
+  }
+  if (depth !== 0 || text[i + 1] !== "(") return null
+  const href = text.slice(i + 2).match(/^([^)\s]+)\)/)
+  if (!href?.[1]) return null
+  return { label: text.slice(start + 1, i), href: href[1], end: i + 2 + href[0].length }
 }

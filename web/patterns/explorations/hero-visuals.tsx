@@ -3,6 +3,10 @@
 import * as React from "react"
 
 import type { PatternNote } from "../types"
+import { CommunityHero } from "../../visuals/community"
+import { PartnersHero } from "../../visuals/partners"
+import { StarsHero } from "../../visuals/stars"
+import { StartupsHero } from "../../visuals/startups"
 import { threeVisual } from "./three"
 
 // Hero visuals (marketing designer, 2026-12-01): technical illustrations for the hero's right half, after the client
@@ -86,4 +90,61 @@ export const heroVisuals: HeroVisual[] = [
   },
 ]
 
-export const getHeroVisual = (id: string) => heroVisuals.find((v) => v.id === id)
+// The v1 pages' hero visuals (design lead, 2026-12-02): proposals for the four pages whose hero has a visual on
+// qdrant.tech today (Community, Qdrant Stars, Startup Program, Partners), with the home page's planet as the bar. Each
+// is its page's own visual in web/visuals/<page>.tsx; the pages pass it in once it's approved.
+const PROPOSAL: PatternNote = {
+  rule: "Proposals aren't rules",
+  source: "web/AGENTS.md",
+  text: "A proposal for the design lead (2026-12-02): not on its page until it's kept.",
+}
+const KIT: PatternNote = {
+  rule: "The light kit first, three.js only when it can't",
+  source: "web/guidelines.ts",
+  text: "It runs on the website's own kit (visuals/scene.tsx, or an SVG), adding nothing to the page's weight.",
+}
+const centered = (Visual: React.ComponentType) =>
+  function PageHeroVisual() {
+    return (
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center">
+        <Visual />
+      </div>
+    )
+  }
+
+export const pageHeroVisuals: HeroVisual[] = [
+  {
+    id: "hero-community",
+    name: "Community hero: The Galaxy",
+    description:
+      "The community as a galaxy in depth: points on three spiral arms, the brighter ones linked into constellations that breathe, a hexagon at the center facing the viewer. Replaces the site's community-hero.png.",
+    notes: [PROPOSAL, ENGINE, COLOR],
+    Visual: centered(CommunityHero),
+  },
+  {
+    id: "hero-stars",
+    name: "Qdrant Stars hero: The Constellation",
+    description:
+      "The hero's three portraits (photos of people, kept) in upright hexagons, joined by a constellation line that draws itself in once.",
+    notes: [PROPOSAL, KIT, COLOR],
+    Visual: centered(StarsHero),
+  },
+  {
+    id: "hero-startups",
+    name: "Startup Program hero: The Launch",
+    description:
+      "A launch as data, with no rocket: a planet of points with its orbit, and a vector trail that leaves the orbit and climbs away, bright at its head. Replaces the site's startups-program.svg.",
+    notes: [PROPOSAL, ENGINE, COLOR],
+    Visual: centered(StartupsHero),
+  },
+  {
+    id: "hero-partners",
+    name: "Partners hero: The Network",
+    description:
+      "The partner network on a dotted globe that turns slowly: the partners' home cities lit with rings, arcs carrying a pulse between neighbors. Replaces the site's logo collage.",
+    notes: [PROPOSAL, KIT, COLOR],
+    Visual: centered(PartnersHero),
+  },
+]
+
+export const getHeroVisual = (id: string) => [...heroVisuals, ...pageHeroVisuals].find((v) => v.id === id)

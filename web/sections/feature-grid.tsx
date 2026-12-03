@@ -3,6 +3,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import type { Feature } from "../content/sections"
 import { ArrowLink } from "../lib/arrow-link"
 import { FeaturePoint, FeaturePoints, FeatureTag } from "../lib/feature-parts"
+import { Inline } from "../lib/inline"
 import { Plate } from "../lib/plate"
 import { IconTile, toneAt, type Tone } from "../lib/tone"
 import { LinkButton } from "../lib/link-button"
@@ -91,7 +92,11 @@ export function FeatureGrid({
                   </h3>
                 </div>
                 <div className="flex flex-col items-start gap-3">
-                  {item.text && <p className={type.small}>{item.text}</p>}
+                  {item.text && (
+                    <p className={type.small}>
+                      <Inline text={item.text} />
+                    </p>
+                  )}
                   {item.link && (
                     <ArrowLink href={item.link.href} className="text-sm">
                       {item.link.label}
@@ -157,7 +162,11 @@ export function FeatureGrid({
                   item.title
                 )}
               </h3>
-              {item.text && <p className={type.small}>{item.text}</p>}
+              {item.text && (
+                    <p className={type.small}>
+                      <Inline text={item.text} />
+                    </p>
+                  )}
             </div>
           )
           const linkEl = item.links?.length ? (
@@ -198,7 +207,11 @@ export function FeatureGrid({
                   {markerEl}
                   <FeatureTag tag={item.tag} />
                   <h3 className={heading.card}>{item.title}</h3>
-                  {item.text && <p className={type.small}>{item.text}</p>}
+                  {item.text && (
+                    <p className={type.small}>
+                      <Inline text={item.text} />
+                    </p>
+                  )}
                 </div>
                 <div className="grid w-full grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-(--qd-layout-column-gap)">
                   <div className="w-fit max-w-full justify-self-center sm:col-span-2 lg:order-2 lg:col-span-1">{item.visual}</div>

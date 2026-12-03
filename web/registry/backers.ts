@@ -1,5 +1,5 @@
 import { Backers, type BackersProps } from "../sections/backers"
-import { investors } from "../content/company"
+import { investors } from "../content/about"
 import { defineSection } from "./types"
 
 export const backers = defineSection<BackersProps>({
@@ -13,10 +13,10 @@ export const backers = defineSection<BackersProps>({
     {
       id: "grid",
       name: "Logo grid",
-      description: "Six investors, their names standing in for the logos, and the Series B, Series A and seed stories (About). The names come from the site's logo file names (its alt text is only \"Logo\"): confirm them before shipping.",
+      description: "Six investors, four with their SVG logos from qdrant.tech and two with their names (IBB Ventures, 42CAP), and the Series B, Series A and seed stories (About). The names come from the site's logo file names (its alt text is only \"Logo\"): confirm them before shipping.",
       props: {
         header: { title: investors.title },
-        investors: investors.names.map((name) => ({ name })),
+        investors: investors.names.map((name, i) => ({ name, brand: investors.logos[i] })),
         links: investors.links,
         layout: "grid",
       },
@@ -25,7 +25,7 @@ export const backers = defineSection<BackersProps>({
   docs: {
     use: ["An About or press page's investors. For customer or partner logos, use Logo cloud."],
     rules: [
-      "Logos as their makers drew them, never redrawn or recolored. Until a file is exported, the name stands in as text.",
+      "Logos as their makers drew them, never redrawn, in one muted color like the customer logos (content/brand-logos.ts). An investor without a file that survives one color shows its name as text.",
       "Funding figures only as the site states them, with a link to the story.",
       "Three columns from md, two on phones. Empty cells fill the last row.",
     ],
@@ -36,7 +36,7 @@ export const backers = defineSection<BackersProps>({
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description? }", note: "The heading block." },
-      { name: "investors", type: "{ name, src? }[]", note: "The investors; src is a logo file in web/assets/logos." },
+      { name: "investors", type: "{ name, brand?, src? }[]", note: "The investors. brand: its id in content/brand-logos.ts (\"investors/avp\"), in one muted color; src: a logo file. Without either, its name." },
       { name: "links", type: "{ label, href }[]", note: "The funding stories." },
     ],
   },

@@ -58,7 +58,7 @@
    removed).
    - Lines: rails, a hairline down each side of the page, 32px outside the 1200px container (--web-rail-gap), so content never
      touches them; seams, a hairline
-     between sections; nodes, small hollow hexagons where a seam meets a rail, upright like the logo's brandmark (design lead,
+     between sections; nodes, small hexagons filled in indigo (2026-12-02) where a seam meets a rail, upright like the logo's brandmark (design lead,
      2026-11-22; lib/node.tsx).
    - Material: plates, a card whose fill is a touch lighter at the top, with a 1px inner highlight; trays, a framed
      holder around media (code, a screenshot); cells, hairline grids for rows of facts. */
@@ -227,6 +227,17 @@
   padding: 6px;
   border: 1px solid var(--web-tray-edge);
   background: var(--web-tray);
+}
+/* A row of tabs that scrolls on phones (useTabRow sets data-more) fades out over its last 32px on the side with more
+   tabs, so the row shows it goes on (design lead, 2026-12-03). */
+.web-tray[data-more="end"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+.web-tray[data-more="start"] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
+}
+.web-tray[data-more="both"] {
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
 }
 /* A simple card (Plate simple: an icon, a title and a line of text) has no inner top light (design lead, 2026-11-24). */
 .web-plate-simple {
@@ -1054,5 +1065,24 @@
 @media (width < 64rem) {
   [data-web] {
     --web-nav-offset: 4rem;
+  }
+}
+
+/* The Qdrant Stars hero's constellation (visuals/stars.tsx, a proposal, 2026-12-02): each line draws itself in once,
+   over 2.4 seconds, then holds; drawn from the start for reduced motion. */
+.web-constellation {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: web-constellation-draw 2.4s ease-out forwards;
+}
+@keyframes web-constellation-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-constellation {
+    stroke-dashoffset: 0;
+    animation: none;
   }
 }

@@ -166,9 +166,8 @@ export const guideSections: GuideSection[] = [
         text: "Colored text and icons: 400 or lighter on dark, 700 or darker on light. White labels on a 600 fill (700 for orange, green and teal).",
       },
       {
-        lead: "Links in running text are underlined.",
-        text: "WCAG asks a link in a paragraph to differ from its text by 3:1 or by more than color. Indigo against the body text is 2.8:1 on dark and 2.1:1 on light, so underline links inside paragraphs. Links that stand alone (Read more, menus, card titles) stay as they are. This changes the website's links, which underline only on hover today.",
-        kind: "must",
+        lead: "Links underline on hover.",
+        text: "Every text link on the website underlines on hover, a link inside a paragraph too (design lead, 2026-12-03).",
       },
       {
         lead: "Never by color alone.",
@@ -269,7 +268,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Amaranth is the actions and the brandmark.",
-        text: "The navbar's button, and one primary button in a section that asks for an action: the hero and the closing call to action. Any other button in that section is secondary, and the sections in between have none in amaranth.",
+        text: "The navbar's button, and one primary button in a section that asks for an action: the hero and the closing call to action. Any other button in that section is secondary, and the sections in between have none in amaranth, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action (design lead, 2026-12-02).",
         kind: "must",
       },
       {

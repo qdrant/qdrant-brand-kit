@@ -64,17 +64,17 @@ if (opt.help) {
 // What to review
 
 function allPages() {
-  const dir = path.join(REPO, "studio/app/web/(views)/pages")
+  const dir = path.join(REPO, "studio/app/pages")
   const slugs = fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
-  // The order and names of studio/lib/web-pages.ts (the Pages tab), then any route it doesn't list.
-  const listed = [...read("studio/lib/web-pages.ts").matchAll(/href: "\/web\/pages\/([^"]+)", label: "([^"]+)"/g)]
+  // The order and names of studio/lib/web-pages.ts (the studio's Pages), then any route it doesn't list.
+  const listed = [...read("studio/lib/web-pages.ts").matchAll(/href: "\/pages\/([^"]+)", label: "([^"]+)"/g)]
   const names = Object.fromEntries(listed.map((m) => [m[1], m[2]]))
   const order = [...listed.map((m) => m[1]).filter((s) => slugs.includes(s)), ...slugs.filter((s) => !names[s])]
   return order.map((slug) => ({ slug, name: names[slug] || slug }))
 }
 const PAGES = allPages().filter((p) => (opt.pages ? opt.pages.split(",").includes(p.slug) : !SKIP[p.slug]))
 if (opt.pages) {
-  for (const s of opt.pages.split(",")) if (!PAGES.some((p) => p.slug === s)) fail(`No page "${s}" in studio/app/web/(views)/pages/`)
+  for (const s of opt.pages.split(",")) if (!PAGES.some((p) => p.slug === s)) fail(`No page "${s}" in studio/app/pages/`)
 }
 const WIDTHS = opt.widths.split(",").map(Number)
 const THEMES = opt.themes.split(",")
@@ -112,7 +112,7 @@ const RULES = {
   errors: { title: "The page runs without errors", source: "browser console and network" },
   scroll: { title: "Use the breakpoints from the primitives", group: "Foundations" },
   contrast: { title: "Follow the color guidelines' contrast steps", group: "Color", extra: "WCAG 2.x AA: 4.5:1, 3:1 for large text" },
-  raster: { title: "No PNG or JPG", group: "Content and originality" },
+  raster: { title: "Supporting visuals are code; people and demos can be media", group: "Content and originality" },
   fonts: { title: "Mona Sans, with ss05 and ss06 on, in the type set's sizes.", group: "Type", intro: true },
   padding: { title: "Lay out on a 1200px container", group: "Foundations" },
   headings: { title: "Headings from 56px, in Medium (a trial)", group: "Type" },
@@ -163,7 +163,7 @@ function findChrome() {
 
 async function answers(base) {
   try {
-    const r = await fetch(base + "/web/pages/" + PAGES[0].slug, { redirect: "manual", signal: AbortSignal.timeout(180000) })
+    const r = await fetch(base + "/pages/" + PAGES[0].slug, { redirect: "manual", signal: AbortSignal.timeout(180000) })
     return r.status < 500
   } catch {
     return false
@@ -290,9 +290,9 @@ async function render(browser, base, pg, width, theme) {
     if (r.request().resourceType() === "image") types[r.url()] = r.headers()["content-type"] || ""
   })
 
-  await page.goto(`${base}/web/pages/${pg.slug}`, { waitUntil: "load", timeout: 180000 })
+  await page.goto(`${base}/pages/${pg.slug}`, { waitUntil: "load", timeout: 180000 })
   await page.waitForSelector("main[data-web]", { timeout: 60000 })
-  // Only the website's page: hide the studio around it (its top bar, the Web tabs, Next's dev button), and let sticky
+  // Only the website's page: hide the studio around it (its top bar, the Pages bar, Next's dev button), and let sticky
   // parts stop at the top as they would on the site.
   await page.evaluate(() => {
     const main = document.querySelector("main[data-web]")
@@ -353,6 +353,18 @@ async function render(browser, base, pg, width, theme) {
 // The checks: each turns a render into findings. A finding: check, severity (fail or warn), where, what, a detail.
 
 const RASTER = /\.(png|jpe?g|webp|avif|gif|bmp)(\?|#|$)/i
+// Photos of people stay photos, and so do the Demo page's six screenshots, loaded from qdrant.tech (design lead,
+// 2026-12-02): only these folders on qdrant.tech pass the raster check, and the demo screenshots only on the Demo
+// page, so any other screenshot or an icon from the site still fails.
+const PEOPLE = [
+  "/img/stars/",
+  "/img/stars-program/hero-portrait-",
+  "/img/customers/",
+  "/img/leadership/",
+  "/img/about-us/team",
+  "/img/carousel/qdrant-people-",
+]
+const DEMOS = [0, 1, 2, 3, 4, 5].map((n) => `/img/demos/demo-${n}.png`)
 const near = (a, b) => {
   const p = (s) => (s.match(/[\d.]+/g) || []).map(Number)
   const x = p(a), y = p(b)
@@ -409,7 +421,9 @@ function checks(r) {
     }
   }
 
-  // Raster images. Blog thumbnails (web/assets/blog, on the blog and a post) and GitHub avatars are the exceptions.
+  // Raster images. The exceptions: blog thumbnails (web/assets/blog, on the blog and a post), GitHub avatars, and,
+  // loaded from qdrant.tech (design lead, 2026-12-02), photos of people (the Stars, community members, the About
+  // page's team) and the Demo page's six screenshots, on the Demo page only. Nothing else loads from qdrant.tech.
   const blogPage = r.page === "blog" || r.page === "blog-post"
   for (const im of m.images) {
     const url = im.url
@@ -424,6 +438,8 @@ function checks(r) {
     const raster = url.startsWith("data:") ? /^data:image\/(png|jpe?g|webp|avif|gif)/i.test(url) : RASTER.test(inner) || /image\/(png|jpe?g|webp|avif|gif)/.test(type)
     if (!raster) continue
     if (u.hostname === "avatars.githubusercontent.com") continue
+    if (u.hostname === "qdrant.tech" && PEOPLE.some((p) => inner.startsWith(p))) continue
+    if (u.hostname === "qdrant.tech" && r.page === "demo" && DEMOS.includes(inner)) continue
     if (inner.includes("/web/assets/blog/") && blogPage) continue
     const name = url.startsWith("data:") ? url.slice(0, 40) + "…" : inner.split("/").slice(-3).join("/")
     add("raster", "fail", im.section, `Raster image ${name} (${im.how} on \`${im.el}\`)${im.inProduct ? " in a product screen" : ""}`, null)
@@ -580,7 +596,7 @@ function markdown(ctx, findings, renders) {
   for (const p of PAGES) {
     const f = findings.filter((x) => x.page === p.slug)
     L.push(`## ${p.name}`, "")
-    L.push(`\`/web/pages/${p.slug}\` · renders in \`renders/${p.slug}/\`, sections in \`sections/${p.slug}/<width>-<theme>/\`, sheet \`sheets/${p.slug}.png\``, "")
+    L.push(`\`/pages/${p.slug}\` · renders in \`renders/${p.slug}/\`, sections in \`sections/${p.slug}/<width>-<theme>/\`, sheet \`sheets/${p.slug}.png\``, "")
     if (!f.length) {
       L.push("No findings from the automatic checks.", "")
       continue

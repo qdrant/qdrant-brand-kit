@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { Inline } from "./inline"
 import { heading, type } from "./type"
 import { Node } from "./node"
 
@@ -48,7 +49,10 @@ export function SectionHeader({
     </p>
   ) : null
   const descriptionEl = description ? (
-    <p className={cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)")}>{description}</p>
+    <p className={cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)")}>
+      {/* A string can mark `code`, **bold** and [links](href) (2026-12-02). */}
+      {typeof description === "string" ? <Inline text={description} /> : description}
+    </p>
   ) : null
 
   if (layout === "split") {

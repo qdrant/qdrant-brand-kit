@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation"
 import { ToggleGroup, ToggleGroupItem } from "@qdrant/design-system/components/ui/toggle-group"
 import { SiteHomeProvider } from "@qdrant/web/lib/site-home"
 
-// Desktop or mobile for the Pages tab (marketing designer, 2026-12-01): a switch at the right end of the Web bar
+// Desktop or mobile for Pages (marketing designer, 2026-12-01): a switch at the right end of the Pages bar
 // while a page is open, and a phone-sized view of the page. The choice holds from page to page and across visits
 // (this browser only). Desktop shows the page as it is, in the studio; mobile shows it in a 390 × 844 frame
 // (/web/frame?web-page=…, without the studio's menu), scrolling inside like a phone, in the studio's theme.
@@ -49,7 +49,7 @@ export function usePageView() {
   return [view, setView] as const
 }
 
-// The switch, in the Web bar.
+// The switch, in the Pages bar.
 export function PageViewSwitch() {
   const [view, setView] = usePageView()
   return (
@@ -78,9 +78,9 @@ export function PageViewport({ children }: { children: React.ReactNode }) {
   const [view] = usePageView()
   const pathname = usePathname()
   const { resolvedTheme } = useTheme()
-  const slug = pathname.replace(/^\/web\/pages\/?/, "").split("/")[0] ?? ""
+  const slug = pathname.replace(/^\/pages\/?/, "").split("/")[0] ?? ""
   // The logo goes to the website's Home page, never the studio's home.
-  if (view === "desktop" || !slug) return <SiteHomeProvider href="/web/pages/home">{children}</SiteHomeProvider>
+  if (view === "desktop" || !slug) return <SiteHomeProvider href="/pages/home">{children}</SiteHomeProvider>
   const theme = resolvedTheme === "light" ? "light" : "dark"
   return (
     <div className="flex flex-1 flex-col items-center gap-3 bg-muted/40 px-6 py-6">
