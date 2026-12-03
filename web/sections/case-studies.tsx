@@ -82,10 +82,10 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
             )}
           </div>
           <div className="flex flex-col gap-8 p-6 lg:p-10">
-            {/* The company's logo, in the primary text color like the cards' (design lead, 2026-12-03); its name as
+            {/* The company's logo, 30px tall, in the primary text color like the cards' (design lead, 2026-12-03); its name as
                 text only while the logo isn't in the library. */}
             {story.logo ? (
-              <CustomerLogo id={story.logo} version="mono" className="h-10 w-auto max-w-52 self-start text-foreground" />
+              <CustomerLogo id={story.logo} version="mono" className="h-7.5 w-auto max-w-40 self-start text-foreground" />
             ) : (
               <CompanyMark name={story.company} className="text-2xl" />
             )}

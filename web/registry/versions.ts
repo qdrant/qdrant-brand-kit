@@ -75,7 +75,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "case-studies": [
-    { version: "1.4", date: "2026-12-03", changes: ["Figures in the indigo of the large numbers, --web-number.", "Logos in the primary text color, and the featured story shows the company's logo instead of its name.", "A card's figure and what it measures merged into one 24px heading, all in the primary text color."] },
+    { version: "1.4", date: "2026-12-03", changes: ["Figures in the indigo of the large numbers, --web-number.", "Logos in the primary text color, and the featured story shows the company's logo instead of its name.", "A card's figure and what it measures merged into one 24px heading, all in the primary text color.", "The featured story's logo 30px tall."] },
     { version: "1.3", date: "2026-11-30", changes: ["The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.2", date: "2026-11-26", changes: ["Cards one step closer: 16px between cards side by side or stacked, 8px between small stacked option cards, through a new --web-card-gap; layout columns keep 24px.", "The Products menu's six Deploy pages from qdrant.tech (Vector Search Engine, Managed Cloud, Hybrid Cloud, Private Cloud, Edge, Serverless), built from the library with their copy word for word, their screenshots rebuilt in HTML and their images and demo footage redrawn as diagrams; in the studio's Pages after Home."] },
     { version: "1.1", date: "2026-11-22", changes: ["The Resilience page built from the library, and an icon for Articles."] },
