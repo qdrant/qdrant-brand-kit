@@ -21,8 +21,9 @@ export function CodePanel({ title, code, language, className }: { title?: string
         </figcaption>
       )}
       {!title && <CopyButton text={code} label="Copy code" className="absolute top-2 right-2" />}
-      <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
-        <Code code={code} language={language ?? languageOf(title)} />
+      {/* Without a title the copy button sits in the corner, so the code keeps clear of it. */}
+      <pre className={cn("web-code p-5 font-mono text-[13px] leading-relaxed text-foreground", !title && "pr-12")}>
+        <Code code={code} language={language ?? languageOf(title)} block />
       </pre>
     </figure>
   )

@@ -152,24 +152,15 @@
 .web-seam-bottom:is(:last-child, :has(+ :not(:has(> .web-rails)))) > .web-rails > .web-star .web-star-down {
   display: none;
 }
+/* Every node is filled in indigo, with no outline, like the pipeline's (design lead, 2026-12-02; hollow until then,
+   with indigo only for the active one). A quiet node, not the current item of a list that has one, is filled in a
+   softer indigo mixed into the section's background, so it stays opaque and a line under it still stops at its edge. */
 .web-hex polygon {
-  fill: transparent;
-  stroke: var(--web-node, var(--web-line-strong));
-  stroke-width: 1;
-  transition: fill 150ms, stroke 150ms;
-}
-.web-hex-solid polygon {
-  fill: var(--background);
-}
-/* A filled node (a kicker's, design lead, 2026-11-24): a fill in the node color and no outline; its points reach the
-   full 7 by 8px (Node draws them), so it's the same size as an outlined node. */
-.web-hex-filled polygon {
-  fill: var(--web-node, var(--web-line-strong));
-  stroke: none;
-}
-.web-hex-active polygon {
   fill: var(--web-indigo);
-  stroke: var(--web-indigo);
+  transition: fill 150ms;
+}
+.web-hex-quiet polygon {
+  fill: color-mix(in oklab, var(--web-indigo) 45%, var(--background));
 }
 /* A kicker's node is alive (design lead, 2026-11-22; only the kicker's since 2026-11-24, the rest are still): it
    blinks like the telemetry mark on the Space page, a hard step to 25% and back every 2s, each at its own offset
@@ -351,6 +342,11 @@
   --web-tone-pink-bg: color-mix(in oklab, var(--qd-color-pink-975) 70%, var(--background));
   --web-tone-pink-edge: color-mix(in oklab, var(--qd-color-pink-900) 70%, transparent);
   --web-tone-pink-fg: var(--qd-color-pink-400);
+  /* Error (design lead, 2026-12-02): not a family to cycle through, only for what's wrong or against, like the X
+     before a case against. Its icon is the design system's --destructive, red-400 on dark and red-700 on light. */
+  --web-tone-error-bg: color-mix(in oklab, var(--qd-color-red-975) 70%, var(--background));
+  --web-tone-error-edge: color-mix(in oklab, var(--qd-color-red-900) 70%, transparent);
+  --web-tone-error-fg: var(--destructive);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -379,11 +375,19 @@
   --web-tone-pink-bg: var(--qd-color-pink-50);
   --web-tone-pink-edge: var(--qd-color-pink-200);
   --web-tone-pink-fg: var(--qd-color-pink-600);
+  --web-tone-error-bg: var(--qd-color-red-50);
+  --web-tone-error-edge: var(--qd-color-red-200);
+  --web-tone-error-fg: var(--destructive);
 }
 .web-tone-indigo {
   --tone-bg: var(--web-tone-indigo-bg);
   --tone-edge: var(--web-tone-indigo-edge);
   --tone-fg: var(--web-tone-indigo-fg);
+}
+.web-tone-error {
+  --tone-bg: var(--web-tone-error-bg);
+  --tone-edge: var(--web-tone-error-edge);
+  --tone-fg: var(--web-tone-error-fg);
 }
 .web-tone-teal {
   --tone-bg: var(--web-tone-teal-bg);
@@ -580,6 +584,18 @@
 .web-tok-constant { color: var(--web-code-constant); }
 .web-tok-property { color: var(--web-code-property); }
 .web-tok-comment { color: var(--muted-foreground); }
+
+/* Code never scrolls sideways (design lead, 2026-12-02): a long line wraps, at a space when it can and anywhere in a
+   long word or URL, and its wrapped part hangs two characters in from where the line's text starts, so it reads as
+   the same line. Each line is a span from Code's `block` mode (lib/code.tsx), --indent its leading spaces plus 2. */
+.web-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.web-code-line {
+  display: block;
+  min-height: 1lh;
+  padding-left: calc(var(--indent, 2) * 1ch);
+  text-indent: calc(var(--indent, 2) * -1ch);
+}
+.web-code-lead { white-space: pre; }
 
 /* A text link: indigo, underlined on hover. A title that is a link but reads as text (a card's title) is
    .web-link-quiet: the text color, indigo on hover. */

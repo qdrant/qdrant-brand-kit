@@ -49,8 +49,8 @@ export function CodeShowcase({ header, tabs, result, layout = "split", theme, su
           {/* Copies the open tab's code, at the bar's right (design lead, 2026-12-02). */}
           <CopyButton text={tab.code} label={`Copy ${tab.label} code`} className={tab.file ? undefined : "ml-auto"} />
         </div>
-        <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
-          <Code code={tab.code} language={languageOf(tab.file) !== "text" ? languageOf(tab.file) : languageOf(tab.label)} />
+        <pre className="web-code p-5 font-mono text-[13px] leading-relaxed text-foreground">
+          <Code code={tab.code} language={languageOf(tab.file) !== "text" ? languageOf(tab.file) : languageOf(tab.label)} block />
         </pre>
       </figure>
       {result && (
@@ -58,8 +58,8 @@ export function CodeShowcase({ header, tabs, result, layout = "split", theme, su
           <figcaption className="border-b border-(--web-line) px-4 py-3 font-mono text-xs text-muted-foreground">
             Response
           </figcaption>
-          <pre className="flex-1 overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
-            <Code code={result.code} language="json" />
+          <pre className="web-code flex-1 p-5 font-mono text-[13px] leading-relaxed text-foreground">
+            <Code code={result.code} language="json" block />
           </pre>
           {result.label && <p className={cn(type.xsmall, "border-t border-(--web-line) px-4 py-3")}>{result.label}</p>}
         </figure>

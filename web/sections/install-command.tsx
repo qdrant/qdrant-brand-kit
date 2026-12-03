@@ -28,7 +28,7 @@ export type InstallCommandProps = SectionProps & {
   layout?: "terminal" | "inline"
 }
 
-// One command: a prompt sign, the command in mono (scrolling sideways in its own box when it's long), and a copy
+// One command: a prompt sign, the command in mono (wrapping when it's long, never scrolling sideways), and a copy
 // button.
 function CommandLine({ line }: { line: TerminalLine }) {
   return (
@@ -38,8 +38,8 @@ function CommandLine({ line }: { line: TerminalLine }) {
         <span aria-hidden className="pt-1 font-mono text-[13px] text-(--web-indigo-text) select-none">
           $
         </span>
-        <pre className="min-w-0 flex-1 overflow-x-auto pt-1 font-mono text-[13px] leading-relaxed text-foreground">
-          <Code code={line.command} language="shell" />
+        <pre className="web-code min-w-0 flex-1 pt-1 font-mono text-[13px] leading-relaxed text-foreground">
+          <Code code={line.command} language="shell" block />
         </pre>
         <CopyButton text={line.command} label="Copy command" />
       </div>

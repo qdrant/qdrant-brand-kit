@@ -232,20 +232,67 @@ export function languageOf(hint?: string): CodeLanguage {
   return "text"
 }
 
-// Code in its syntax colors, for inside a <pre> or inline. Plain text when the language is unknown.
-export function Code({ code, language, className }: { code: string; language: CodeLanguage; className?: string }) {
+// Splits a line's tokens after its first n characters.
+function splitAt(line: Token[], n: number): [Token[], Token[]] {
+  const head: Token[] = []
+  const tail: Token[] = []
+  let left = n
+  for (const t of line) {
+    if (left <= 0) tail.push(t)
+    else if (t.text.length <= left) {
+      head.push(t)
+      left -= t.text.length
+    } else {
+      head.push({ role: t.role, text: t.text.slice(0, left) })
+      tail.push({ role: t.role, text: t.text.slice(left) })
+      left = 0
+    }
+  }
+  return [head, tail]
+}
+
+// Code in its syntax colors, for inside a <pre> or inline. Plain text when the language is unknown. In a block
+// (`block`, inside a <pre class="web-code">) each line is its own span, so a long line wraps instead of scrolling
+// sideways, and its wrapped part hangs two characters in from where the line's text starts (design lead,
+// 2026-12-02).
+export function Code({ code, language, block, className }: { code: string; language: CodeLanguage; block?: boolean; className?: string }) {
   const tokens = React.useMemo(() => tokenize(code, language), [code, language])
+  const piece = (t: Token, key: React.Key) =>
+    t.role ? (
+      <span key={key} className={`web-tok-${t.role}`}>
+        {t.text}
+      </span>
+    ) : (
+      <React.Fragment key={key}>{t.text}</React.Fragment>
+    )
+  if (!block) return <code className={className}>{tokens.map((t, i) => piece(t, i))}</code>
+
+  // Split the tokens into lines; a token that holds a line break (a comment's end, a multi-line string) splits too.
+  const lines: Token[][] = [[]]
+  for (const t of tokens) {
+    t.text.split("\n").forEach((text, j) => {
+      if (j > 0) lines.push([])
+      if (text) lines[lines.length - 1]!.push({ text, role: t.role })
+    })
+  }
+  // A final line break doesn't make an empty line.
+  if (lines.length > 1 && lines[lines.length - 1]!.length === 0) lines.pop()
   return (
     <code className={className}>
-      {tokens.map((t, i) =>
-        t.role ? (
-          <span key={i} className={`web-tok-${t.role}`}>
-            {t.text}
+      {lines.map((line, i) => {
+        const lead = line.map((t) => t.text).join("").match(/^ */)?.[0].length ?? 0
+        // The indent and the first character stay together (web-code-lead), so a long line never wraps right after
+        // its indent and leaves an empty line.
+        const [head, tail] = lead > 0 ? splitAt(line, lead + 1) : [[], line]
+        return (
+          <span key={i} className="web-code-line" style={{ "--indent": lead + 2 } as React.CSSProperties}>
+            {head.length > 0 && <span className="web-code-lead">{head.map((t, j) => piece(t, `h${j}`))}</span>}
+            {tail.map((t, j) => piece(t, j))}
+            {/* An empty line holds its line break, so copying the code by hand keeps it. */}
+            {line.length === 0 && "\n"}
           </span>
-        ) : (
-          <React.Fragment key={i}>{t.text}</React.Fragment>
         )
-      )}
+      })}
     </code>
   )
 }

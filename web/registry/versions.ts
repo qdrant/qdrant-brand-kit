@@ -39,12 +39,13 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "architecture-diagram": [
+    { version: "1.3", date: "2026-12-02", changes: ["The nodes on the parts' edges filled in indigo."] },
     { version: "1.2", date: "2026-11-30", changes: ["The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.1", date: "2026-11-22", changes: ["No patterns for now, and the nodes are hexagons like the brandmark."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
-    { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title."] },
+    { version: "1.6", date: "2026-12-02", changes: ["Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "Code blocks have a copy button at their title's right, or in their top-right corner without a title."] },
     { version: "1.5", date: "2026-12-01", changes: ["Running text keeps a reading measure, and a left-aligned heading block wraps at its text's edge; centered blocks grow wider for balance."] },
     { version: "1.4", date: "2026-11-30", changes: ["The review's fixes.", "The review's Blocker and Majors on the pages.", "The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.3", date: "2026-11-26", changes: ["The blog and the 1.20 release post from qdrant.tech, with Lightspeed concept thumbnails (the website's one JPG exception), a partner card for Poliscope, the post's figures redrawn as diagrams, and the Pages tabs matching exactly.", "Every page's H1 at the page heading's size, the blog post's and the 404's too; authors get their GitHub avatars on blog cards and a post's header, with initials as the fallback."] },
@@ -80,13 +81,14 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   changelog: [
+    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo."] },
     { version: "1.3", date: "2026-12-01", changes: ["Every node on a line stands 8px clear of it on each side (Node clear, LinkNode), on steps, timelines, vertical tabs and connectors."] },
     { version: "1.2", date: "2026-11-30", changes: ["The review's Blocker and Majors on the pages.", "The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.1", date: "2026-11-22", changes: ["No patterns for now, and the nodes are hexagons like the brandmark."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "code-showcase": [
-    { version: "1.4", date: "2026-12-02", changes: ["A copy button at the tab bar's right copies the open tab's code."] },
+    { version: "1.4", date: "2026-12-02", changes: ["Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "A copy button at the tab bar's right copies the open tab's code."] },
     { version: "1.3", date: "2026-11-30", changes: ["The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.2", date: "2026-11-24", changes: ["Syntax colors for code, VS Code's roles in the palette."] },
     { version: "1.1", date: "2026-11-22", changes: ["The selected tab stands out, neutral-800 on dark and 100 on light."] },
@@ -124,6 +126,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "events-list": [
+    { version: "1.5", date: "2026-12-02", changes: ["The live node filled in indigo, like every node."] },
     { version: "1.4", date: "2026-12-01", changes: ["Running text keeps a reading measure, and a left-aligned heading block wraps at its text's edge; centered blocks grow wider for balance."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards one step closer: 16px between cards side by side or stacked, 8px between small stacked option cards, through a new --web-card-gap; layout columns keep 24px."] },
     { version: "1.2", date: "2026-11-24", changes: ["A simpler agent prompt with agents' marks, no breadcrumbs or pagination, only kicker nodes blink, Readout and Roomy dropped.", "Kickers are 12px on phones, and their hexagon sits on the first line.", "A kicker's hexagon is a fill in the node color, with no outline."] },
@@ -150,6 +153,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-tabs": [
+    { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo."] },
     { version: "1.6", date: "2026-12-01", changes: ["Feature tabs' tabs-on-top layout kept.", "Every node on a line stands 8px clear of it on each side (Node clear, LinkNode), on steps, timelines, vertical tabs and connectors."] },
     { version: "1.5", date: "2026-11-30", changes: ["The review's Blocker and Majors on the pages.", "The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.4", date: "2026-11-27", changes: ["Product screens rebuilt as the whole app in a browser window, true to the site's screenshots: the Cloud hero's Create Cluster, the Cloud Console tab's Metrics, the Hybrid Cloud hero's environment page, the Hybrid card's cluster list and the home page's Web UI."] },
@@ -169,7 +173,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
-    { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one."] },
+    { version: "1.6", date: "2026-12-02", changes: ["Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one."] },
     { version: "1.5", date: "2026-12-01", changes: ["Running text keeps a reading measure, and a left-aligned heading block wraps at its text's edge; centered blocks grow wider for balance.", "The wide hero kept, its text 64px from the title from xl and stacked below it.", "The wide hero's title takes 60% and its text 40%."] },
     { version: "1.4", date: "2026-11-30", changes: ["The Space pattern after the design lead's references (square stars in three depths, a few haloed in the palette's blues and blinking, a faint grained blue light at the bottom), and the home hero's spacing (96px above, the proof row 64px under the content and 48px above the logo grid).", "The Space pattern's bottom light without grain, subtler and darker (blue 950 to 800 on dark, 100 to 200 on light), and the hero's proof points in the primary text color for visibility.", "The split hero's proof row 96px under the text and visual, so the home hero's space under the buttons matches the space above the prompt."] },
     { version: "1.3", date: "2026-11-26", changes: ["The home hero's planet bare and full width, drawn as a halftone of hexagons; sections that end in cells set them on their bottom line; Home first in the studio's Pages row.", "Home page refinements: all 13 customer logos in a grid whose case-study cells are links with an arrow, a hover light and a label; logos on the result cards; the monitoring and SSO tiles with their logos; Pixel drift under the checklist; the agent prompt above the title and tighter; the planet all indigo with no outline.", "Logos balanced by area and centered, the case-study arrow on hover only, the hero without rails with a plain proof row under a tighter planet so the logos show above the fold, the planet's readout at its top left, sections that start with cells set on their top line, no mono subheadings; design system: the hand cursor on everything clickable.", "The hero's elements keep their full spacing, nothing overlapping, and the logo grid peeks into the fold instead of showing whole.", "More space in the home hero: 48px between its elements, 96px above and 64px below on desktop.", "The hero's text back on its default spacing, the agent prompt 16px above the title like an eyebrow and without a fill, and 64px around the planet.", "48px between the hero's trust items, up from 32px.", "The Products menu's six Deploy pages from qdrant.tech (Vector Search Engine, Managed Cloud, Hybrid Cloud, Private Cloud, Edge, Serverless), built from the library with their copy word for word, their screenshots rebuilt in HTML and their images and demo footage redrawn as diagrams; in the studio's Pages after Home."] },
@@ -178,6 +182,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "install-command": [
+    { version: "1.5", date: "2026-12-02", changes: ["Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
     { version: "1.4", date: "2026-12-01", changes: ["Running text keeps a reading measure, and a left-aligned heading block wraps at its text's edge; centered blocks grow wider for balance."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards one step closer: 16px between cards side by side or stacked, 8px between small stacked option cards, through a new --web-card-gap; layout columns keep 24px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Syntax colors for code, VS Code's roles in the palette."] },
@@ -275,6 +280,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   steps: [
+    { version: "1.6", date: "2026-12-02", changes: ["Every node filled in indigo, like the pipeline's.", "Cells and Pipeline kept: no longer proposals."] },
     { version: "1.5", date: "2026-12-01", changes: ["A row of steps keeps its texts at least 40px apart, its lines unchanged.", "Steps' large numbers in the indigo of every large number; the pipeline's plates without a 1/3 count, every node filled.", "A step's mono label in indigo, the text role so it keeps AA at 12px.", "A node on a line between cards stands 4px clear of it on each side.", "Every node on a line stands 8px clear of it on each side (Node clear, LinkNode), on steps, timelines, vertical tabs and connectors."] },
     { version: "1.4", date: "2026-11-30", changes: ["The review's fixes."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards one step closer: 16px between cards side by side or stacked, 8px between small stacked option cards, through a new --web-card-gap; layout columns keep 24px.", "The Products menu's six Deploy pages from qdrant.tech (Vector Search Engine, Managed Cloud, Hybrid Cloud, Private Cloud, Edge, Serverless), built from the library with their copy word for word, their screenshots rebuilt in HTML and their images and demo footage redrawn as diagrams; in the studio's Pages after Home."] },
@@ -295,12 +301,14 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   values: [
+    { version: "1.4", date: "2026-12-02", changes: ["The numbered layout's nodes filled in indigo."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards one step closer: 16px between cards side by side or stacked, 8px between small stacked option cards, through a new --web-card-gap; layout columns keep 24px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Simple cards drop the plate's inner top light, so their top shows one line."] },
     { version: "1.1", date: "2026-11-22", changes: ["No patterns for now, and the nodes are hexagons like the brandmark."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "with-without": [
+    { version: "1.4", date: "2026-12-02", changes: ["The check and X icons at 14px on 24px tiles, the height of the items' title line; the X in the error color, red."] },
     { version: "1.3", date: "2026-11-30", changes: ["The review's fixes.", "The app window layout dropped from feature tabs, one pill for every tab, and mono only for code, uppercase eyebrows and figures."] },
     { version: "1.2", date: "2026-11-26", changes: ["Cards one step closer: 16px between cards side by side or stacked, 8px between small stacked option cards, through a new --web-card-gap; layout columns keep 24px."] },
     { version: "1.1", date: "2026-11-24", changes: ["Proposals to review, 15 new layouts and 6 visual switches, off by default."] },
