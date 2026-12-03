@@ -57,9 +57,12 @@ function CompanyMark({ name, className }: { name: string; className?: string }) 
 }
 
 // A quote large enough to carry a section: H6 on phones, H5 from md, H4 from lg, in the display face.
+// One weight under the headings (design lead, 2026-12-03): 400 with the trial type's 500 headings, 500 with the
+// current type's 600, so a long quote reads as a quote, not a heading.
 const largeQuote = cn(
   type.h6,
-  "md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height) lg:text-(length:--qd-type-h4-size) lg:leading-(--qd-type-h4-line-height)"
+  "md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height) lg:text-(length:--qd-type-h4-size) lg:leading-(--qd-type-h4-line-height)",
+  "[font-weight:calc(var(--web-heading-weight,600)-100)]"
 )
 
 // What customers and the community say (2026-11-21): real quotes only, each with its person or company as the

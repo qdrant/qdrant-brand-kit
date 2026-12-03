@@ -54,6 +54,7 @@ export const testimonials = defineSection<TestimonialsProps>({
       "Only real quotes, with the person, role and company as the site shows them. Never write or polish a quote.",
       "Cut a long quote to its first full sentence, never a reworded one.",
       "No photos until the site has them: an initials avatar stands in. A company without a logo file is set as text.",
+      "A large quote is one weight under the headings: 400 with the trial type, 500 with the current one (design lead, 2026-12-03).",
     ],
     anatomy: [
       { part: "Heading", note: "Optional; with an action on the right." },

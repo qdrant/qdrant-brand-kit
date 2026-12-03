@@ -101,6 +101,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/type.tsx",
       },
       {
+        title: "A large quote is one weight under the headings",
+        text: "A quote set large (a testimonial's single quote or a lead quote over cards) takes the heading sizes but one weight lighter: Regular (400) with the trial type's Medium headings, Medium (500) with the current type's SemiBold, so a long quote reads as someone speaking, not as a heading.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/testimonials.tsx (largeQuote)",
+      },
+      {
         title: "Mono is for code, uppercase eyebrows and numbers",
         text: "Mona Sans Mono sets code (snippets, commands, file names), uppercase kickers and labels (eyebrows) and figures. It never sets words in sentence or title case: a price line (\"Free forever\"), a note, a role, a date, a badge, a tab or a footnote is in Mona Sans, like a subheading or a result card's line (\"2-3x revenue\").",
         decided: "Design lead, 2026-11-26; words in sentence case moved to Mona Sans 2026-11-30",
