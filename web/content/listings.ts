@@ -13,7 +13,9 @@ import type { Link } from "./site"
 // A block of long-form text, for the article and legal sections. Text can mark `code` and **bold**.
 export type ProseBlock =
   | { type: "h2" | "h3"; id: string; text: string }
-  | { type: "p"; text: string }
+  // A "\n" in a paragraph reads as a space, as in HTML; `lines` keeps each one as a line break, for text that is
+  // set in lines, like an address.
+  | { type: "p"; text: string; lines?: boolean }
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "code"; code: string; title?: string }
   | { type: "quote"; text: string; cite?: string }

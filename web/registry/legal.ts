@@ -32,7 +32,7 @@ export const legal = defineSection<LegalProps>({
     props: [
       { name: "title", type: "string", note: "The H1." },
       { name: "updated", type: "string", note: "A line under the title. Optional." },
-      { name: "blocks", type: "ProseBlock[]", note: "The text." },
+      { name: "blocks", type: "ProseBlock[]", note: "The text. A line break reads as a space, except in a p with lines: true, like the Impressum's addresses." },
       { name: "contentsDepth", type: "2 | 3", note: "Sections only, or subsections too." },
     ],
   },
