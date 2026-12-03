@@ -50,7 +50,7 @@ function CellValue({ value }: { value: Cell }) {
   return (
     <>
       {value.text}{" "}
-      <a href={value.link.href} className="web-link">
+      <a href={value.link.href} className="web-link underline underline-offset-4">
         {value.link.label}
       </a>
     </>
