@@ -45,7 +45,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
-    { version: "1.7", date: "2026-12-03", changes: ["The post's column is 640px instead of 680px, so its 18px text runs 66 characters a line on average and stays under 80."] },
+    { version: "1.7", date: "2026-12-03", changes: ["The post's column is 640px instead of 680px, so its 18px text runs 66 characters a line on average and stays under 80.", "A line break inside a paragraph shows as one."] },
     { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The post's title takes the whole container, balanced across its lines, instead of stopping at 768px.", "The post's text is 18px instead of 16px, in a 680px column instead of 768px, and fills it like its code and figures instead of stopping at the reading measure."] },
     { version: "1.5", date: "2026-12-01", changes: ["Small text now wraps at the reading measure, so a figure's caption is centered under its figure."] },
     { version: "1.4", date: "2026-11-30", changes: ["The post's date and a pull quote's credit are set in the sans instead of mono.", "The blog post no longer scrolls sideways on phones, and the On this page list still sticks."] },
@@ -55,6 +55,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   backers: [
+    { version: "1.1", date: "2026-12-03", changes: ["Investors show their SVG logos in one muted color (brand), at an even optical size; an investor without one shows its name."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "benchmark-chart": [
@@ -210,6 +211,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   legal: [
+    { version: "1.3", date: "2026-12-03", changes: ["A line break inside a paragraph shows as one, so the Impressum's addresses no longer run together."] },
     { version: "1.2", date: "2026-11-30", changes: ["The updated date in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-24", changes: ["No breadcrumbs above the title."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
