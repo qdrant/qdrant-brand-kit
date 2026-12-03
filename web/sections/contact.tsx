@@ -182,7 +182,7 @@ export function Contact({ title, description, options = [], form, titleAs = "h1"
                   <h2 className={heading.card}>{o.title}</h2>
                   <p className={type.small}>
                     {o.text}{" "}
-                    <a href={o.link.href} className="web-link font-medium">
+                    <a href={o.link.href} className="web-link font-medium underline underline-offset-4">
                       {o.link.label}
                     </a>
                   </p>

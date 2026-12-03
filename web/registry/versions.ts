@@ -82,7 +82,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   changelog: [
-    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab.", "A link underlines on hover only, like every text link, and code inside it takes the link's color.", "A link whose address holds parentheses, like a Wikipedia page's, stays whole."] },
+    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab.", "A link stays underlined, since it sits in running text, and code inside it takes the link's color.", "A link whose address holds parentheses, like a Wikipedia page's, stays whole."] },
     { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo.", "The feed layout, qdrant.tech's /changelog/: several products in one line, a product and a year filter with counts, months as headings, and each entry's product, kind, highlights and links, its date in Mona Sans."] },
     { version: "1.3", date: "2026-12-01", changes: ["The timeline stops 8px short of each release's node on both sides."] },
     { version: "1.2", date: "2026-11-30", changes: ["Release dates in Mona Sans instead of mono."] },
@@ -108,13 +108,12 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "comparison-table": [
-    { version: "1.3", date: "2026-12-03", changes: ["A link in a cell underlines on hover only, like every text link, instead of always (design lead, 2026-12-03)."] },
     { version: "1.2", date: "2026-12-01", changes: ["Row labels and cells keep their full width; the new reading measure for small text doesn't apply inside the table."] },
     { version: "1.1", date: "2026-11-22", changes: ["A link inside a cell takes the link color instead of the text color."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   contact: [
-    { version: "1.5", date: "2026-12-03", changes: ["A required group of checkboxes is checked on submit: with none ticked, it says so and takes the focus.", "Radio pills start with none chosen, so the form never sends an answer nobody picked; a required one is checked by the browser.", "A link in an option card underlines on hover only, like every text link, instead of always (design lead, 2026-12-03)."] },
+    { version: "1.5", date: "2026-12-03", changes: ["A required group of checkboxes is checked on submit: with none ticked, it says so and takes the focus.", "Radio pills start with none chosen, so the form never sends an answer nobody picked; a required one is checked by the browser."] },
     { version: "1.4", date: "2026-12-02", changes: ["A form can ask for a choice of one, radio pills in a tray, or of any, checkboxes, each in a fieldset labeled like the other fields.", "The title can be an H2 where the form closes another page.", "The option cards sit 16px apart instead of 8px."] },
     { version: "1.3", date: "2026-11-26", changes: ["The stacked option cards sit 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["The option cards drop the plate's inner top light, so their top shows one line."] },
@@ -183,7 +182,6 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
-    { version: "1.7", date: "2026-12-03", changes: ["The link in the hero's note underlines on hover only, like every text link, instead of always (design lead, 2026-12-03)."] },
     { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The centered layout's description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the wide layout, the title and the text sit side by side 64px apart from 1280px, the title taking 60% and the text 40%; below that the text stacks under the title.", "The note under the buttons uses the small text style, so it wraps at the reading measure."] },
     { version: "1.4", date: "2026-11-30", changes: ["Proof points in the text color instead of muted.", "In the split layout, the proof row sits 96px under the text and visual on desktop, up from 48px."] },
@@ -232,7 +230,6 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "not-found": [
-    { version: "1.3", date: "2026-12-03", changes: ["Links in the text underline on hover only, like every text link, instead of always (design lead, 2026-12-03)."] },
     { version: "1.2", date: "2026-11-26", changes: ["The title at the page heading's size, like every page's H1, instead of the section heading's."] },
     { version: "1.1", date: "2026-11-22", changes: ["The 404 no longer sits over the starfield.", "Links in the help line are indigo instead of the text color."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
