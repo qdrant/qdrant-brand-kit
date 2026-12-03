@@ -28,6 +28,8 @@ type State = { w: number; h: number; p: Palette; dots: V[]; cities: V[]; air?: C
 
 // Strokes and dots are drawn in a few batches, one per step of opacity, so a frame is a handful of draw calls.
 const STEPS = 8
+// An arc segment's opacity is (its depth + 0.15) x 0.75, so the nearest reach 0.8625.
+const ARC_TOP = 1.15 * 0.75
 
 const fromLatLon = ([lat, lon]: readonly [number, number]): V => {
   const a = (lat * Math.PI) / 180
@@ -56,7 +58,8 @@ const scene: CanvasScene<State> = {
     const sy0 = Math.sin(yaw)
     const cx0 = Math.cos(TILT)
     const sx0 = Math.sin(TILT)
-    // Projects into one scratch point, so a frame allocates nothing; read it before projecting again.
+    // Projects into one scratch point, so the dots and the arcs' points allocate nothing; read it before projecting
+    // again. A frame still makes its 16 paths (8 for the dots, 8 for the arcs) and a few small closures.
     const o = { x: 0, y: 0, z: 0 }
     const project = (x: number, y: number, z: number, lift = 1) => {
       const x1 = x * cy0 + z * sy0
@@ -93,7 +96,8 @@ const scene: CanvasScene<State> = {
     }
     ctx.fillStyle = p.star
     specks.forEach((path, step) => {
-      ctx.globalAlpha = 0.12 + 0.6 * ((step + 0.5) / STEPS)
+      // Each step drawn at its top, so the nearest dots reach 0.72, as when each dot had its own opacity.
+      ctx.globalAlpha = 0.12 + 0.6 * ((step + 1) / STEPS)
       ctx.fill(path)
     })
 
@@ -117,7 +121,7 @@ const scene: CanvasScene<State> = {
         const { x, y, z } = point(k / SEGMENTS)
         const opacity = Math.max(0, Math.min(pz, z) + 0.15) * 0.75
         if (opacity > 0) {
-          const path = paths[Math.min(STEPS - 1, Math.floor((opacity / 0.75) * STEPS))]!
+          const path = paths[Math.min(STEPS - 1, Math.floor((opacity / ARC_TOP) * STEPS))]!
           path.moveTo(px, py)
           path.lineTo(x, y)
         }
@@ -130,7 +134,8 @@ const scene: CanvasScene<State> = {
     })
     ctx.strokeStyle = p.glow
     paths.forEach((path, step) => {
-      ctx.globalAlpha = ((step + 0.5) / STEPS) * 0.75
+      // Each step drawn at its top, so the nearest segments reach ARC_TOP, as when each had its own opacity.
+      ctx.globalAlpha = ((step + 1) / STEPS) * ARC_TOP
       ctx.stroke(path)
     })
     ctx.fillStyle = p.bright
