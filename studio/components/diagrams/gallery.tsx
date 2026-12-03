@@ -43,7 +43,6 @@ import {
   PrivateCloudHero,
 } from "@qdrant/web/visuals/private-cloud"
 import { ServerlessHero } from "@qdrant/web/visuals/serverless"
-import { ZoneGlobe } from "@qdrant/web/visuals/zone-globe"
 
 // Every diagram on the website today (2026-11-30), by the page that shows it, as the page shows it: the audit's
 // starting point for the diagram system. Covers and cards fill their box, so they get the box their section gives.
@@ -256,17 +255,6 @@ export const diagramGallery: { page: string; entries: Entry[] }[] = [
         name: "Tenants (hero)",
         file: "serverless-tenants.tsx",
         render: () => <ServerlessHero />,
-      },
-    ],
-  },
-  {
-    page: "Resilience",
-    entries: [
-      {
-        name: "Zone globe",
-        file: "zone-globe.tsx",
-        render: () => <ZoneGlobe />,
-        box: "w-[460px] max-w-full",
       },
     ],
   },
