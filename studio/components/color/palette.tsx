@@ -13,8 +13,6 @@ import {
   type Primitives,
 } from "@/lib/color"
 
-import { IndigoExplore } from "./indigo-explore"
-
 const modes = ["light", "dark"] as const
 type Mode = (typeof modes)[number]
 
@@ -27,8 +25,6 @@ const grid = "grid grid-cols-[56px_repeat(10,minmax(0,1fr))] gap-2"
 export function PaletteTab({ primitives }: { primitives: Primitives }) {
   return (
     <div className="flex flex-col gap-10">
-      <IndigoExplore />
-
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         {stepGroups.map((g) => (
           <div key={g.group} className="flex flex-col gap-1 rounded-lg border p-4">

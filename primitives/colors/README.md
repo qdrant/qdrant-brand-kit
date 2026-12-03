@@ -9,13 +9,13 @@ The Qdrant palette as tokens. The primitives come from the Figma file **Qdrant D
 
 ## Primitives
 
-11 families, each with 11 steps from 50 to 950, built in OKLCH on one lightness curve, so a step number means the same lightness in every family. A family's main color sits on the step that matches its natural lightness, so it isn't always 500. Each family also has a **975**, halfway from its 950 to black, like `neutral-975`: the deepest tint, for backgrounds in dark (added 2026-11-19).
+11 families, each with 11 steps from 50 to 950, built in OKLCH on one lightness curve, so a step number means the same lightness in every family. Indigo turned 4° toward blue on 2026-12-03 (design lead): each step kept its lightness and chroma, and `indigo-600` went from #6047FF (HSB hue 248°, as Figma shows it) to #544DFF (242°). A family's main color sits on the step that matches its natural lightness, so it isn't always 500. Each family also has a **975**, halfway from its 950 to black, like `neutral-975`: the deepest tint, for backgrounds in dark (added 2026-11-19).
 
 | Family | Main color | Use |
 | --- | --- | --- |
 | `neutral` | Steps 0 (white), 25, 50 to 950, 850, 925, 975 and 1000 (black) | Backgrounds, surfaces, text, borders |
 | `amaranth` | 600 `#DC244C` | Brand identity: calls to action, highlights, the logo |
-| `indigo` | 600 `#6047FF` | Brand action and accent: charts, secondary calls to action, code highlights |
+| `indigo` | 600 `#544DFF` | Brand action and accent: charts, secondary calls to action, code highlights |
 | `red` | 500 `#F24134` | Error and destructive |
 | `orange` | 500 `#FE9800` | Warning |
 | `green` | 600 `#3CA042` | Charts |
@@ -214,7 +214,7 @@ How the brand colors print. **HEX stays the master** (digital). Each color also 
 | Role | Token | HEX | Pantone | CMYK Europe | CMYK US |
 | --- | --- | --- | --- | --- | --- |
 | Amaranth | `amaranth-600` | #DC244C | 192 C | C2 M93 Y54 K4 | C6 M97 Y58 K1 |
-| Indigo | `indigo-600` | #6047FF | 2725 C | C75 M65 Y0 K0 | same |
+| Indigo | `indigo-600` | #544DFF | 2725 C | C75 M65 Y0 K0 | same |
 | Dark background | `neutral-950` | #070B11 | Black 6 C | C90 M70 Y45 K90 | C25 M10 Y0 K100 |
 | Raised surface, dark | `neutral-925` | #0F151D | Black 6 C | C50 M25 Y5 K95 | same |
 | Light background | `neutral-25` | #F8F8F9 | none (paper) | C0 M0 Y0 K5 | same |
@@ -222,8 +222,8 @@ How the brand colors print. **HEX stays the master** (digital). Each color also 
 | Text on dark | `neutral-50` | #F3F3F5 | none (paper) | no ink (paper) | same |
 | Secondary text, dark | `neutral-500` | #889099 | 430 C | C45 M31 Y24 K15 | C50 M35 Y30 K5 |
 | Secondary text, light | `neutral-600` | #636D79 | 4129 C | C56 M42 Y29 K29 | C62 M47 Y38 K18 |
-| Headshot gradient, dark end | `indigo-900` | #352B83 | 6329 C | C94 M93 Y1 K3 | C94 M99 Y7 K1 |
-| Headshot gradient, light end | `indigo-400` | #8385FF | 2715 C | C60 M40 Y0 K0 | same |
+| Headshot gradient, dark end | `indigo-900` | #2F2D84 | 6329 C | C94 M93 Y1 K3 | C94 M99 Y7 K1 |
+| Headshot gradient, light end | `indigo-400` | #7B88FF | 2715 C | C60 M40 Y0 K0 | same |
 | Red | `red-500` | #F24134 | 3556 C | C0 M84 Y79 K0 | same |
 | Orange | `orange-500` | #FE9800 | 2013 C | C0 M45 Y90 K0 | C0 M48 Y95 K0 |
 | Green | `green-600` | #3CA042 | 7738 C | C71 M4 Y87 K6 | C75 M10 Y95 K0 |
@@ -237,6 +237,7 @@ How the brand colors print. **HEX stays the master** (digital). Each color also 
 
 - **CMYK:** ICC conversion with LittleCMS, relative colorimetric with black point compensation. Europe: PSO Coated v3 (FOGRA51). US: GRACoL 2006 (Coated GRACoL 2006). Each build is the one with the lowest ΔE 2000 for its region within the print rules: total ink 300% or less, no tint under 5%, and light text on dark prints as paper (no ink).
 - **Pantone:** the closest Solid Coated (C) color by ΔE 2000. On uncoated paper, use the same number (U); it looks a bit duller.
+- **Indigo's builds are from its values before 2026-12-03** (#6047FF at 600), when it turned toward blue. They need converting again from the new values, with the same profiles and Pantone library.
 - **Screen-simulated, not proofed.** Check the printer's proof. If the printer gives a different profile, convert with theirs and compare.
 - **Out of the CMYK gamut, so expect them to look duller:** `indigo-600` (ΔE about 12), `indigo-400`, purple, and the 300 to 600 indigo and purple steps. A Pantone spot color is closer when the color matters (for example purple 2592 C, ΔE 2.0).
 
@@ -277,18 +278,18 @@ For reference: only the brand values above are set. Pantone for the other steps 
 | `amaranth-900` | #821F3B | C18 M90 Y42 K45 (0.3) | C30 M100 Y55 K35 (0.0) | 208 C (1.7) |
 | `amaranth-950` | #480D1C | C35 M91 Y45 K72 (0.5) | C44 M99 Y62 K69 (1.5) | 4102 C (3.9) |
 | `amaranth-975` | #24060E | C60 M86 Y44 K86 (1.1) | C65 M87 Y63 K87 (3.1) | 4975 C (8) |
-| `indigo-50` | #EFF2FF | C7 M4 Y0 K0 (2.7) | C5 M4 Y0 K0 (3.3) | 656 C (4.9) |
-| `indigo-100` | #E1E7FF | C13 M8 Y0 K0 (3.0) | C11 M7 Y0 K0 (3.5) | 2706 C (4.7) |
-| `indigo-200` | #C9D1FF | C24 M16 Y0 K0 (5.5) | C21 M15 Y0 K0 (6.1) | 2120 C (4.7) |
-| `indigo-300` | #A8B2FF | C40 M29 Y0 K0 (7.4) | C36 M27 Y0 K0 (7.4) | 2716 C (3.7) |
-| `indigo-400` | #8385FF | C60 M40 Y0 K0 (6.9) | C60 M40 Y0 K0 (6.7) | **2715 C (6.5)** (brand) |
-| `indigo-500` | #695DFD | C78 M70 Y0 K0 (13.1) | C75 M67 Y0 K0 (11.6) | 2725 C (7.4) |
-| `indigo-600` | #6047FF | C75 M65 Y0 K0 (11.7) | C75 M65 Y0 K0 (11.8) | **2725 C (8.3)** (brand) |
-| `indigo-700` | #4A2CD3 | C96 M93 Y0 K0 (10.3) | C84 M80 Y0 K0 (10.1) | 2098 C (5.7) |
-| `indigo-800` | #3D29A9 | C96 M95 Y0 K0 (5.1) | C87 M87 Y0 K0 (6.8) | 2098 C (2) |
-| `indigo-900` | #352B83 | C94 M93 Y1 K3 (0.6) | C94 M99 Y7 K1 (1.6) | **6329 C (0.8)** (brand) |
-| `indigo-950` | #201A4B | C93 M92 Y15 K51 (0.0) | C98 M100 Y42 K35 (4.4) | 275 C (1.3) |
-| `indigo-975` | #100D26 | C93 M82 Y27 K78 (0.7) | C98 M98 Y57 K71 (3.7) | 5255 C (4) |
+| `indigo-50` | #EEF2FF | C7 M4 Y0 K0 (2.7) | C5 M4 Y0 K0 (3.3) | 656 C (4.9) |
+| `indigo-100` | #E0E8FF | C13 M8 Y0 K0 (3.0) | C11 M7 Y0 K0 (3.5) | 2706 C (4.7) |
+| `indigo-200` | #C6D2FF | C24 M16 Y0 K0 (5.5) | C21 M15 Y0 K0 (6.1) | 2120 C (4.7) |
+| `indigo-300` | #A3B4FF | C40 M29 Y0 K0 (7.4) | C36 M27 Y0 K0 (7.4) | 2716 C (3.7) |
+| `indigo-400` | #7B88FF | C60 M40 Y0 K0 (6.9) | C60 M40 Y0 K0 (6.7) | **2715 C (6.5)** (brand) |
+| `indigo-500` | #5E61FF | C78 M70 Y0 K0 (13.1) | C75 M67 Y0 K0 (11.6) | 2725 C (7.4) |
+| `indigo-600` | #544DFF | C75 M65 Y0 K0 (11.7) | C75 M65 Y0 K0 (11.8) | **2725 C (8.3)** (brand) |
+| `indigo-700` | #4031D5 | C96 M93 Y0 K0 (10.3) | C84 M80 Y0 K0 (10.1) | 2098 C (5.7) |
+| `indigo-800` | #352CAA | C96 M95 Y0 K0 (5.1) | C87 M87 Y0 K0 (6.8) | 2098 C (2) |
+| `indigo-900` | #2F2D84 | C94 M93 Y1 K3 (0.6) | C94 M99 Y7 K1 (1.6) | **6329 C (0.8)** (brand) |
+| `indigo-950` | #1D1B4C | C93 M92 Y15 K51 (0.0) | C98 M100 Y42 K35 (4.4) | 275 C (1.3) |
+| `indigo-975` | #0E0E26 | C93 M82 Y27 K78 (0.7) | C98 M98 Y57 K71 (3.7) | 5255 C (4) |
 | `red-50` | #FDF2F2 | C1 M6 Y3 K0 (1.2) | C0 M7 Y3 K0 (1.4) | 663 C (5.2) |
 | `red-100` | #FDE3E1 | C0 M14 Y8 K0 (0.8) | C0 M14 Y7 K0 (0.0) | 705 C (3.6) |
 | `red-200` | #FDCBC9 | C0 M26 Y14 K0 (0.8) | C0 M26 Y13 K0 (0.8) | 6275 C (3) |
