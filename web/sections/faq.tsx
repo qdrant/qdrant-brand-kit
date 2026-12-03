@@ -85,7 +85,7 @@ export function Faq({ layout = "narrow", header, items = [], categories = [], th
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         <SectionHeader layout={actions ? "action" : "stacked"} kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
         <div className="flex flex-col gap-8">
-          <div role="tablist" aria-label="Categories" className={cn(tabListClass, "self-start md:flex-wrap")}>
+          <div role="tablist" aria-label="Categories" className={cn(tabListClass, "self-start")}>
             {categories.map((c, i) => {
               const on = i === active
               return (

@@ -55,8 +55,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Use the breakpoints from the primitives",
-        text: "Every section works from phone (390px) to desktop. Grids collapse to one column on phones, and nothing scrolls sideways.",
-        source: "primitives/breakpoints/",
+        text: "Every section works from phone (390px) to desktop. Grids collapse to one column on phones, and nothing scrolls sideways, not even inside its own box, where a column or tab would be cut at the screen's edge. On phones a comparison table shows one column at a time, picked in a row of tabs over its rows, with that column's button under them; a row of tabs wraps onto another line; and a filter with more than five options becomes a select (design lead, 2026-12-02).",
+        source: "primitives/breakpoints/, web/sections/comparison-table.tsx, web/lib/tabs.ts",
       },
       {
         title: "A page is all dark or all light",

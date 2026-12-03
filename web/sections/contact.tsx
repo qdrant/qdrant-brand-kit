@@ -44,7 +44,7 @@ function FieldControl({ field, id }: { field: FormField; id: string }) {
 function RadioPills({ field }: { field: FormField }) {
   const [value, setValue] = React.useState(field.options?.[0] ?? "")
   return (
-    <div className={cn(tabListClass, "flex-wrap self-start")}>
+    <div className={cn(tabListClass, "self-start")}>
       {field.options?.map((o) => (
         <label key={o} className={tabClass(o === value, "cursor-pointer has-focus-visible:ring-(length:--qd-ui-focus-width) has-focus-visible:ring-(--qd-ui-focus-color)")}>
           <input type="radio" name={field.name} value={o} checked={o === value} onChange={() => setValue(o)} className="sr-only" />

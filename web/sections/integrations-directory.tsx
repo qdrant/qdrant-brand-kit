@@ -4,6 +4,7 @@ import * as React from "react"
 import { Search } from "lucide-react"
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@qdrant/design-system/components/ui/input-group"
+import { NativeSelect, NativeSelectOption } from "@qdrant/design-system/components/ui/native-select"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Integration } from "../content/listings"
@@ -98,7 +99,20 @@ export function IntegrationsDirectory({
 
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="tablist" aria-label="Categories" className={cn(tabListClass, "self-start lg:self-auto")}>
+          {/* On phones the categories are a select (design lead, 2026-12-02): seven tabs with counts took three lines. */}
+          <NativeSelect
+            aria-label="Category"
+            value={active}
+            onChange={(e) => setActive(e.target.value)}
+            className="w-full md:hidden"
+          >
+            {tabs.map((tab) => (
+              <NativeSelectOption key={tab.id} value={tab.id}>
+                {tab.label} ({tab.count})
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+          <div role="tablist" aria-label="Categories" className={cn(tabListClass, "hidden self-start md:inline-flex lg:self-auto")}>
             {tabs.map((tab) => {
               const on = tab.id === active
               return (
