@@ -346,6 +346,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/case-studies.tsx",
       },
       {
+        title: "A case study card's figure and what it measures are one heading",
+        text: "A result card leads with one heading, 24px in the display face: the figure in the indigo of the large numbers (--web-number), then what it measures in the text color (\"2-3x Revenue Lift\"), never two stacked lines.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/case-studies.tsx",
+      },
+      {
         title: "The blog opens on its posts",
         text: "The blog has no header or hero: it opens on its posts, under its H1 (Qdrant Features and News) at the page heading's size, with the search field to its right, so the content shows first. No newsletter band either: the footer has the sign-up.",
         decided: "Design lead, 2026-11-26",

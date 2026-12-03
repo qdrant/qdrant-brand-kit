@@ -13,7 +13,7 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
-import { heading, type } from "../lib/type"
+import { type } from "../lib/type"
 
 export type FeaturedStory = {
   company: string
@@ -130,12 +130,13 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
                 ) : (
                   <CompanyMark name={item.company} />
                 )}
-                <div className="flex flex-col gap-1">
-                  {/* The figure in the sans, like a heading: mono is for eyebrows and plain numbers, and a figure
-                      like "7x Faster" carries words (design lead, 2026-11-26). */}
-                  <span className="font-display text-4xl font-medium tracking-tight text-(--web-number) tabular-nums">{item.metric}</span>
-                  {item.metricLabel && <h3 className={heading.card}>{item.metricLabel}</h3>}
-                </div>
+                {/* One heading (design lead, 2026-12-03): the figure in the indigo of the large numbers, then what it
+                    measures in the text color, both in the sans at 24px. Mono is for eyebrows and plain numbers, and
+                    a figure like "7x Faster" carries words (2026-11-26). */}
+                <h3 className={cn(type.h5, "tracking-tight text-balance")}>
+                  <span className="text-(--web-number) tabular-nums">{item.metric}</span>
+                  {item.metricLabel && <> {item.metricLabel}</>}
+                </h3>
                 <p className={cn(type.small, "flex-1")}>{item.text}</p>
                 <ArrowLink href={item.link.href} className="text-sm">
                   {item.link.label}

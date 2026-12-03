@@ -38,13 +38,13 @@ export const caseStudies = defineSection<CaseStudiesProps>({
     ],
     rules: [
       "Only figures and lines the site states, each with its case study link.",
-      "The figure is large, in the indigo of every large number, --web-number, never in the accent (design lead, 2026-12-03).",
+      "A card's figure and what it measures are one heading, 24px: the figure in the indigo of every large number, --web-number, the rest in the text color (design lead, 2026-12-03). The featured story's figures are large and mono, in the same indigo. Never in the accent.",
       "Each card and the featured story show the company's logo from the customer logo library, in the primary text color (design lead, 2026-12-03); the name as text only while its logo isn't in the library.",
       "The featured story's media is a placeholder until the page supplies the image.",
     ],
     anatomy: [
       { part: "Heading", note: "Kicker, title and an optional action." },
-      { part: "Card", note: "Company, figure, what it measures, the line, a link, and a footer with the category." },
+      { part: "Card", note: "Logo, one heading with the figure and what it measures, the line, a link, and a footer with the category." },
       { part: "Featured story", note: "Media on the left; company, summary, quote, figures in cells and a link on the right." },
     ],
     props: [
