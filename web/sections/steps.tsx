@@ -11,9 +11,9 @@ import { Plate } from "../lib/plate"
 export type StepsProps = SectionProps & {
   header: HeaderProps
   steps: { label?: string; title?: string; text: string }[]
-  // row: steps side by side on a line with a node each. list: steps down a line, beside the heading.
-  // Proposals (2026-11-24): cells, each step a cell of a hairline grid led by a large mono number; pipeline, each
-  // step on a plate, the plates joined by a line through a node, like stages in a deploy pipeline.
+  // row: steps side by side on a line with a node each. list: steps down a line, beside the heading. cells, each step
+  // a cell of a hairline grid led by a large mono number; pipeline, each step on a plate, the plates joined by a line
+  // through a node, like stages in a deploy pipeline (proposed 2026-11-24, kept by the design lead 2026-12-02).
   layout?: "row" | "list" | "cells" | "pipeline"
 }
 
@@ -36,7 +36,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         <ol className="flex flex-col border-l border-(--web-line)">
           {steps.map((s, i) => (
             <li key={i} className="relative flex flex-col gap-2 pb-10 pl-8 last:pb-0">
-              <Node solid clear className="absolute top-1.5 -left-1" />
+              <Node clear className="absolute top-1.5 -left-1" />
               <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
               {s.title && <h3 className={heading.card}>{s.title}</h3>}
               <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
@@ -102,7 +102,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
             40px clear on its right, so the texts sit 40px apart (design lead, 2026-12-01). */}
         {steps.map((s, i) => (
           <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-8 md:pr-10">
-            <Node solid clear className="absolute -top-[4.5px] left-0" />
+            <Node clear className="absolute -top-[4.5px] left-0" />
             <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
             {s.title && <h3 className={heading.card}>{s.title}</h3>}
             <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>

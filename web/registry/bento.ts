@@ -35,7 +35,7 @@ export const bento = defineSection<BentoProps>({
     {
       id: "cards-6",
       name: "Six cards",
-      description: "A wide card and a tall one with media, two small cards, then two halves (Cloud capabilities).",
+      description: "A tall card, a wide one beside it over two small ones, then a wide card and a small one; every card has media (Cloud capabilities, design lead, 2026-12-02).",
       props: { layout: "cards", header: { kicker: composableSearch.kicker, title: composableSearch.title, description: composableSearch.description }, cards: composableSearch.items.slice(0, 6) },
     },
   ],
@@ -46,7 +46,7 @@ export const bento = defineSection<BentoProps>({
     ],
     rules: [
       "Checklist: one large tile and three small ones. Cards: 4, 5 or 6, arranged by count; for more, use the feature grid. Every tile is a plate.",
-      "In the cards layout, the large cards hold media above their text, and the first cards are the large ones: put the most important first.",
+      "In the cards layout, the first cards are the large ones: put the most important first. Four and five cards: the large cards hold media above their text. Six (design lead, 2026-12-02): every card holds media, the tall one above its text, the wide ones to the right of it (under it below 1024px), the small ones under it, and the three rows are the same height.",
       "A card's icon sits beside its title, centered on it: the icon alone, no tile, in its color family, at the title's size (20px) (design lead, 2026-12-01).",
       "Media slots hold real screenshots or diagrams; the placeholder is for review only.",
       "Captions are short labels, not sentences.",
@@ -55,7 +55,7 @@ export const bento = defineSection<BentoProps>({
       { part: "Heading", note: "With an action on the right." },
       { part: "Checklist tile", note: "Spans two rows." },
       { part: "Media tiles", note: "A media slot and a caption each; the first spans two columns." },
-      { part: "Cards", note: "Cards layout: a bare icon beside the title, a line of text, and media on the large ones." },
+      { part: "Cards", note: "Cards layout: a bare icon beside the title, a line of text, and media on the large ones (on all six with six cards)." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block. Optional: left out where the site's section has none (the Security page's enterprise cards)." },
