@@ -21,16 +21,13 @@ import { icons } from "./icon"
 // How: the shapes are rendered hidden at their 24-unit size and every cell of a hex grid asks the browser whether it's
 // inside them (isPointInFill; for a Lucide icon also isPointInStroke). It runs in the browser once per mark and style.
 
-// - dither: a fine grid, 26 across; each hexagon's size steps down in an ordered (Bayer) dither as a mark fades from
-//   its strongest part, the shapes with data-strong, to its tips: the quote mark (design lead, 2026-12-03).
-
-export type HexStyle = "halftone" | "tones" | "outline" | "matrix" | "dither"
+export type HexStyle = "halftone" | "tones" | "outline" | "matrix"
 
 type Cell = { x: number; y: number; r: number }
 
 const cache = new Map<string, Cell[]>()
 
-const densities: Record<HexStyle, number> = { halftone: 14, tones: 22, outline: 20, matrix: 13, dither: 26 }
+const densities: Record<HexStyle, number> = { halftone: 14, tones: 22, outline: 20, matrix: 13 }
 
 // Qdrant's product marks: custom, from simple solid shapes on the 24-unit grid, each about the same weight. Shapes are
 // drawn in order: data-hole cuts out; data-shade shades what's already drawn, and data-shade-add draws a shaded area
@@ -111,20 +108,6 @@ export const marks: Record<string, { name: string; shapes: React.ReactNode }> = 
       </>
     ),
   },
-  quote: {
-    name: "Quote",
-    // An opening quotation mark: two drops, each a round body with a tail curving up to the right. The bodies
-    // (data-strong) are where the dither is fullest; it thins toward the tails' tips. Not a product mark: the large
-    // quote in testimonials (design lead, 2026-12-03).
-    shapes: (
-      <>
-        <circle data-strong cx="6" cy="15.5" r="4.6" />
-        <path d="M1.4 15.5 C1.4 9.2 4.6 5 10.2 3.2 L10.9 5.1 C7.6 6.6 6 9 6 10.9 Z" />
-        <circle data-strong cx="17.4" cy="15.5" r="4.6" />
-        <path d="M12.8 15.5 C12.8 9.2 16 5 21.6 3.2 L22.3 5.1 C19 6.6 17.4 9 17.4 10.9 Z" />
-      </>
-    ),
-  },
   serverless: {
     name: "Serverless",
     // A lightning bolt; its lower half shaded.
@@ -188,24 +171,6 @@ function measureMark(svg: SVGSVGElement, style: HexStyle): Cell[] {
       return s
     })
   )
-  // For the dither: how far each cell is from the mark's strongest part, as 0 (in it) to 1 (the farthest cell).
-  const strong = shapes.filter((shape) => shape.hasAttribute("data-strong"))
-  const centers = strong.map((shape) => {
-    const b = shape.getBBox()
-    return { x: b.x + b.width / 2, y: b.y + b.height / 2, r: Math.max(b.width, b.height) / 2 }
-  })
-  const reach = (x: number, y: number) =>
-    centers.length ? Math.min(...centers.map((c) => Math.max(0, Math.hypot(x - c.x, y - c.y) - c.r * 0.35))) : 0
-  const farthest = Math.max(
-    0.01,
-    ...rows.flatMap((cells, row) => cells.filter((_, col) => state[row]![col]).map(({ x, y }) => reach(x, y)))
-  )
-  const bayer = [
-    [0, 8, 2, 10],
-    [12, 4, 14, 6],
-    [3, 11, 1, 9],
-    [15, 7, 13, 5],
-  ].map((line) => line.map((v) => v / 16))
   const on = (row: number, col: number) => (state[row]?.[col] ?? 0) > 0
   const out: Cell[] = []
   rows.forEach((cells, row) =>
@@ -219,14 +184,6 @@ function measureMark(svg: SVGSVGElement, style: HexStyle): Cell[] {
         r = step * 0.52 * (1 - (0.6 * ring) / 3)
       } else if (style === "tones") r = step * (s === 1 ? 0.5 : 0.28)
       else if (style === "outline") r = step * (edge ? 0.5 : 0.24)
-      else if (style === "dither") {
-        // Three sizes and a gap; a 4x4 ordered dither picks between them, so the fade reads as a texture, not a
-        // gradient, and the tips break up into scattered small hexagons.
-        const fade = reach(x, y) / farthest
-        const level = Math.floor(fade * 3.4 + bayer[row % 4]![col % 4]!)
-        if (level >= 4) return
-        r = step * [0.52, 0.4, 0.3, 0.22][level]!
-      }
       else r = step * (edge ? 0.33 : 0.44)
       out.push({ x, y, r })
     })

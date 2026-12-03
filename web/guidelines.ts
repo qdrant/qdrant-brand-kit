@@ -107,10 +107,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/testimonials.tsx (largeQuote)",
       },
       {
-        title: "The single quote opens with a dithered hexagon quote mark",
-        text: "A testimonial's single large quote opens with a quote mark drawn in small hexagons, not a typed one: the two drops are solid and the tails fade to their tips in an ordered dither, the hexagons stepping down in size and scattering out. It's in indigo, 80px on phones and 112px from tablets up, centered above the quote (HexIcon, mark quote, style dither).",
+        title: "The single quote opens with a square quote mark",
+        text: "A testimonial's single large quote opens with a square quote mark, not a typed one: each half a solid block with a slanted tail, in indigo, 56px on phones and 64px from tablets up, centered above the quote. A hexagon dither version was tried and dropped the same day.",
         decided: "Design lead, 2026-12-03",
-        source: "web/sections/testimonials.tsx, web/lib/hex-icon.tsx (dither)",
+        source: "web/sections/testimonials.tsx",
       },
       {
         title: "Mono is for code, uppercase eyebrows and numbers",
