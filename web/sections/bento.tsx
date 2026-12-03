@@ -136,7 +136,8 @@ export function Bento({
             const fullOnMd =
               i === 0 ||
               (i === cards.length - 1 && (cards.length - 1) % 2 === 1)
-            // A card's own visual fills its media slot; with media={false}, a slot without one stays empty.
+            // A card's own visual fills its media slot; with media={false}, a card without one has no slot, its text
+            // at the top like the cards beside it.
             const media = !place.media ? null : card.visual ? (
               <div className="flex min-h-44 flex-1 items-center justify-center">
                 {card.visual}
@@ -164,7 +165,7 @@ export function Bento({
                   place.media === "side" && "lg:flex-row lg:items-end"
                 )}
               >
-                {(place.media === "top" || place.media === "side") && (
+                {media && (place.media === "top" || place.media === "side") && (
                   <div
                     className={cn(
                       "flex flex-1 flex-col",
