@@ -443,8 +443,8 @@ function createPatternEngine() {
   }
   const BACKDROPS = {
     darkViolet: ["#0B0F19", "#392689"],
-    mediumViolet: ["#090E1A", "#6047FF"],
-    lightViolet: ["#6047FF", "#9494FF"],
+    mediumViolet: ["#090E1A", "#544DFF"],
+    lightViolet: ["#544DFF", "#9494FF"],
     red: ["#0B0F19", "#A11E3E"]
   };
   function backdropStops(params) {

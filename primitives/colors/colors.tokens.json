@@ -857,13 +857,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C7 M4 Y0 K0",
-              "cmykUS": "C5 M4 Y0 K0",
+              "cmykEurope": "C9 M5 Y0 K0",
+              "cmykUS": "C9 M5 Y0 K0",
               "pantone": "656 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 2.7,
-                "us": 3.3,
+                "europe": 1.5,
+                "us": 1.4,
                 "pantone": 4.9
               }
             }
@@ -884,13 +884,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C13 M8 Y0 K0",
-              "cmykUS": "C11 M7 Y0 K0",
+              "cmykEurope": "C16 M9 Y0 K0",
+              "cmykUS": "C15 M8 Y0 K0",
               "pantone": "2706 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 3.0,
-                "us": 3.5,
+                "europe": 2.6,
+                "us": 2.4,
                 "pantone": 4.7
               }
             }
@@ -911,13 +911,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C24 M16 Y0 K0",
-              "cmykUS": "C21 M15 Y0 K0",
+              "cmykEurope": "C28 M16 Y0 K0",
+              "cmykUS": "C27 M16 Y0 K0",
               "pantone": "2120 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 5.5,
-                "us": 6.1,
+                "europe": 4.7,
+                "us": 4.4,
                 "pantone": 4.7
               }
             }
@@ -938,13 +938,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C40 M29 Y0 K0",
-              "cmykUS": "C36 M27 Y0 K0",
+              "cmykEurope": "C42 M22 Y0 K0",
+              "cmykUS": "C41 M22 Y0 K0",
               "pantone": "2716 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 7.4,
-                "us": 7.4,
+                "europe": 4.6,
+                "us": 4.3,
                 "pantone": 3.7
               }
             }
@@ -970,8 +970,8 @@
               "pantone": "2715 C",
               "pantoneBrand": true,
               "deltaE2000": {
-                "europe": 6.9,
-                "us": 6.7,
+                "europe": 6.0,
+                "us": 5.9,
                 "pantone": 6.5
               }
             }
@@ -992,13 +992,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C78 M70 Y0 K0",
-              "cmykUS": "C75 M67 Y0 K0",
+              "cmykEurope": "C72 M54 Y0 K0",
+              "cmykUS": "C73 M54 Y0 K0",
               "pantone": "2725 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 13.1,
-                "us": 11.6,
+                "europe": 8.4,
+                "us": 8.5,
                 "pantone": 7.4
               }
             }
@@ -1016,17 +1016,17 @@
           ],
           "hex": "#544dff"
         },
-        "$description": "Main color of this family. The whole ramp turned 4 degrees toward blue in OKLCH on 2026-12-03 (design lead): HSB hue 242, was 248 (#6047FF). The print builds below were made from the old values and need converting again.",
+        "$description": "Main color of this family. The whole ramp turned 4 degrees toward blue in OKLCH on 2026-12-03 (design lead): HSB hue 242, was 248 (#6047FF). Its CMYK builds were converted again from the new values on 2026-12-03; its Pantone is still the one matched to the old value until it is matched again.",
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C75 M65 Y0 K0",
-              "cmykUS": "C75 M65 Y0 K0",
+              "cmykEurope": "C80 M65 Y0 K0",
+              "cmykUS": "C80 M65 Y0 K0",
               "pantone": "2725 C",
               "pantoneBrand": true,
               "deltaE2000": {
-                "europe": 11.7,
-                "us": 11.8,
+                "europe": 10.4,
+                "us": 10.4,
                 "pantone": 8.3
               }
             }
@@ -1047,13 +1047,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C96 M93 Y0 K0",
-              "cmykUS": "C84 M80 Y0 K0",
+              "cmykEurope": "C89 M79 Y0 K0",
+              "cmykUS": "C90 M83 Y0 K0",
               "pantone": "2098 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 10.3,
-                "us": 10.1,
+                "europe": 8.8,
+                "us": 9.2,
                 "pantone": 5.7
               }
             }
@@ -1074,13 +1074,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C96 M95 Y0 K0",
-              "cmykUS": "C87 M87 Y0 K0",
+              "cmykEurope": "C95 M89 Y0 K0",
+              "cmykUS": "C95 M95 Y0 K0",
               "pantone": "2098 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 5.1,
-                "us": 6.8,
+                "europe": 4.7,
+                "us": 5.2,
                 "pantone": 2.0
               }
             }
@@ -1101,13 +1101,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C94 M93 Y1 K3",
-              "cmykUS": "C94 M99 Y7 K1",
+              "cmykEurope": "C96 M92 Y0 K5",
+              "cmykUS": "C96 M100 Y0 K0",
               "pantone": "6329 C",
               "pantoneBrand": true,
               "deltaE2000": {
-                "europe": 0.6,
-                "us": 1.6,
+                "europe": 0.1,
+                "us": 0.2,
                 "pantone": 0.8
               }
             }
@@ -1128,13 +1128,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C93 M92 Y15 K51",
-              "cmykUS": "C98 M100 Y42 K35",
+              "cmykEurope": "C95 M92 Y16 K50",
+              "cmykUS": "C98 M100 Y27 K40",
               "pantone": "275 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 0.0,
-                "us": 4.4,
+                "europe": 0.1,
+                "us": 1.7,
                 "pantone": 1.3
               }
             }
@@ -1156,13 +1156,13 @@
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C93 M82 Y27 K78",
-              "cmykUS": "C98 M98 Y57 K71",
+              "cmykEurope": "C95 M83 Y28 K77",
+              "cmykUS": "C94 M90 Y44 K72",
               "pantone": "5255 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 0.7,
-                "us": 3.7,
+                "europe": 0.0,
+                "us": 1.6,
                 "pantone": 4.0
               }
             }
