@@ -17,6 +17,8 @@ import { heading, type } from "../lib/type"
 
 export type FeaturedStory = {
   company: string
+  // The company's id in the customer logo library, shown instead of its name (design lead, 2026-12-03).
+  logo?: string
   summary?: string
   quote?: Quote
   metrics?: { value: string; label: string }[]
@@ -36,7 +38,7 @@ export type CaseStudiesProps = SectionProps & {
 
 // A company name set as a text logo, until its logo is exported from the Figma.
 function CompanyMark({ name, className }: { name: string; className?: string }) {
-  return <span className={cn("font-display text-lg font-medium tracking-tight text-muted-foreground", className)}>{name}</span>
+  return <span className={cn("font-display text-lg font-medium tracking-tight text-foreground", className)}>{name}</span>
 }
 
 const initials = (name: string) =>
@@ -80,7 +82,13 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
             )}
           </div>
           <div className="flex flex-col gap-8 p-6 lg:p-10">
-            <CompanyMark name={story.company} className="text-2xl" />
+            {/* The company's logo, in the primary text color like the cards' (design lead, 2026-12-03); its name as
+                text only while the logo isn't in the library. */}
+            {story.logo ? (
+              <CustomerLogo id={story.logo} version="mono" className="h-10 w-auto max-w-52 self-start text-foreground" />
+            ) : (
+              <CompanyMark name={story.company} className="text-2xl" />
+            )}
             {story.summary && <p className={cn(type.xl, "text-foreground")}>{story.summary}</p>}
             {story.quote && (
               <figure className="flex flex-col gap-4 border-l border-(--web-indigo) pl-5">
@@ -116,8 +124,9 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
           {items.map((item) => (
             <Plate as="li" key={item.company} className="flex flex-col rounded-xl">
               <div className="flex flex-1 flex-col gap-6 p-6">
+                {/* The logo, or the name set as text, in the primary text color (design lead, 2026-12-03). */}
                 {item.logo ? (
-                  <CustomerLogo id={item.logo} version="mono" className="h-7 w-auto max-w-36 self-start text-muted-foreground" />
+                  <CustomerLogo id={item.logo} version="mono" className="h-7 w-auto max-w-36 self-start text-foreground" />
                 ) : (
                   <CompanyMark name={item.company} />
                 )}

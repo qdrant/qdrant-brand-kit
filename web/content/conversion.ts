@@ -137,6 +137,7 @@ export const featuredStory = {
   action: { label: "Talk to Sales", href: "/contact-us/" },
   story: {
     company: "Deutsche Telekom",
+    logo: "telekom",
     summary: "Built a multi-agent PaaS powering 2M+ conversations across 10 countries, cutting agent dev time from 15 days to 2.",
     quote: telekomResult.quote,
     metrics: [

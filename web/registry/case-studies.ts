@@ -39,7 +39,7 @@ export const caseStudies = defineSection<CaseStudiesProps>({
     rules: [
       "Only figures and lines the site states, each with its case study link.",
       "The figure is large, in the indigo of every large number, --web-number, never in the accent (design lead, 2026-12-03).",
-      "Company names are text until their logo files are exported from the Figma.",
+      "Each card and the featured story show the company's logo from the customer logo library, in the primary text color (design lead, 2026-12-03); the name as text only while its logo isn't in the library.",
       "The featured story's media is a placeholder until the page supplies the image.",
     ],
     anatomy: [
@@ -50,7 +50,7 @@ export const caseStudies = defineSection<CaseStudiesProps>({
     props: [
       { name: "layout", type: '"cards" | "featured"', note: "Cards or one story." },
       { name: "items", type: "{ company, metric, metricLabel?, text, category?, detail?, link }[]", note: "The cards." },
-      { name: "story", type: "{ company, summary?, quote?, metrics?, link, mediaLabel?, visual? }", note: "The featured story; visual is the real image for its media (a logo on a plate)." },
+      { name: "story", type: "{ company, logo?, summary?, quote?, metrics?, link, mediaLabel?, visual? }", note: "The featured story; logo is the company's id in the logo library; visual is the real image for its media (a logo on a plate)." },
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "Optional." },
     ],
   },

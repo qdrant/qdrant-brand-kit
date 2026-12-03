@@ -340,6 +340,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/logo-cloud.tsx, web/sections/stats.tsx",
       },
       {
+        title: "A case study names its company by its logo",
+        text: "A case study card and the featured story show the company's logo from the customer logo library, in the mono version and the primary text color, like the card's title, not muted. The name is set as text only while the logo isn't in the library.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/case-studies.tsx",
+      },
+      {
         title: "The blog opens on its posts",
         text: "The blog has no header or hero: it opens on its posts, under its H1 (Qdrant Features and News) at the page heading's size, with the search field to its right, so the content shows first. No newsletter band either: the footer has the sign-up.",
         decided: "Design lead, 2026-11-26",
