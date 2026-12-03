@@ -82,8 +82,8 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
                 ) : (
                   <CopyButton text={block.code} label="Copy code" className="absolute top-2 right-2" />
                 )}
-                <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
-                  <Code code={block.code} language={languageOf(block.title)} />
+                <pre className={cn("web-code p-5 font-mono text-[13px] leading-relaxed text-foreground", !block.title && "pr-12")}>
+                  <Code code={block.code} language={languageOf(block.title)} block />
                 </pre>
               </figure>
             )

@@ -39,12 +39,13 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "architecture-diagram": [
+    { version: "1.3", date: "2026-12-02", changes: ["The nodes on the parts' edges filled in indigo."] },
     { version: "1.2", date: "2026-11-30", changes: ["A part's detail and the diagram's footnote in the sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["The nodes where lines meet a part are small solid hexagons like the brandmark, instead of hollow circles."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
-    { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title."] },
+    { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
     { version: "1.5", date: "2026-12-01", changes: ["Small text now wraps at the reading measure, so a figure's caption is centered under its figure."] },
     { version: "1.4", date: "2026-11-30", changes: ["The post's date and a pull quote's credit are set in the sans instead of mono.", "The blog post no longer scrolls sideways on phones, and the On this page list still sticks."] },
     { version: "1.3", date: "2026-11-26", changes: ["The title at the page heading's size: 40px on phones, 56px from md, 64px from lg.", "Authors show with their avatars beside their names.", "The hero can show the post's own image, a figure can hold a drawn visual, and a note block sets text and bullets on a plate with an info icon."] },
@@ -80,13 +81,14 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   changelog: [
+    { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo."] },
     { version: "1.3", date: "2026-12-01", changes: ["The timeline stops 8px short of each release's node on both sides."] },
     { version: "1.2", date: "2026-11-30", changes: ["Release dates in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["Each release's node on the timeline is a hexagon like the brandmark instead of a circle, the latest filled in indigo."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "code-showcase": [
-    { version: "1.4", date: "2026-12-02", changes: ["A copy button at the tab bar's right copies the open tab's code; it sits outside the tabs, so it stays in view when they scroll on phones."] },
+    { version: "1.4", date: "2026-12-02", changes: ["A copy button at the tab bar's right copies the open tab's code; it sits outside the tabs, so it stays in view when they scroll on phones.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
     { version: "1.3", date: "2026-11-30", changes: ["The code tabs are pills in Mona Sans at 14px instead of mono 12px, and the tab row scrolls sideways when the tabs don't fit."] },
     { version: "1.2", date: "2026-11-24", changes: ["The code and its JSON result show syntax colors, VS Code's token roles in the palette."] },
     { version: "1.1", date: "2026-11-22", changes: ["The selected tab stands out, neutral-800 on dark and 100 on light."] },
@@ -124,6 +126,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "events-list": [
+    { version: "1.5", date: "2026-12-02", changes: ["The live node filled in indigo, like every node."] },
     { version: "1.4", date: "2026-12-01", changes: ["An event's description in the list layout wraps at the reading measure, about 455px, instead of 672px."] },
     { version: "1.3", date: "2026-11-26", changes: ["Event cards 16px apart instead of 24px."] },
     { version: "1.2", date: "2026-11-24", changes: ["A group title's hexagon blinks, sits on the title's first line and is a solid fill in the node color with no outline.", "Group titles are 12px on phones, 14px from 640px."] },
@@ -150,6 +153,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-tabs": [
+    { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo."] },
     { version: "1.6", date: "2026-12-01", changes: ["Feature tabs' tabs-on-top layout kept.", "In the vertical layout the rail stops 8px short of each node on both sides."] },
     { version: "1.5", date: "2026-11-30", changes: ["The app window layout dropped.", "The top layout's tabs use the website's one pill: Mona Sans at 14px, the selected one filled with the text color.", "From lg the vertical layout's visual sits on the container's right edge instead of centered in its column."] },
     { version: "1.4", date: "2026-11-27", changes: ["A visual with its own look gets the column's full width, centered, instead of shrinking to fit."] },
@@ -169,7 +173,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
-    { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one."] },
+    { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the wide layout, the title and the text sit side by side 64px apart from 1280px, the title taking 60% and the text 40%; below that the text stacks under the title.", "The note under the buttons uses the small text style, so it wraps at the reading measure."] },
     { version: "1.4", date: "2026-11-30", changes: ["Proof points in the text color instead of muted.", "In the split layout, the proof row sits 96px under the text and visual on desktop, up from 48px."] },
     { version: "1.3", date: "2026-11-26", changes: ["The agent prompt sits above the title instead of under the buttons, 16px above it in the centered layout.", "Proof points are a plain row of an indigo icon and a label, 48px apart, instead of a grid of cells, and the hero has no rails.", "A visual can sit bare, with no tray or plate, across the full width with 64px above and below it."] },
@@ -178,6 +182,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "install-command": [
+    { version: "1.5", date: "2026-12-02", changes: ["Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
     { version: "1.4", date: "2026-12-01", changes: ["In the terminal window, the command lines keep their full width; the new reading measure for small text doesn't apply."] },
     { version: "1.3", date: "2026-11-26", changes: ["Stacked command rows 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Commands shown with shell syntax colors."] },
@@ -274,6 +279,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   steps: [
+    { version: "1.6", date: "2026-12-02", changes: ["Every node filled in indigo, like the pipeline's.", "Cells and Pipeline kept: no longer proposals."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the row layout, one line runs across all the steps, and each step's text keeps 40px clear on its right.", "Every node stands 8px clear of its line on each side, and each step's mono label is indigo; the cells layout's large numbers are indigo too.", "The pipeline's plates drop the 1/3 count, and every node between them is filled."] },
     { version: "1.4", date: "2026-11-30", changes: ["The cells layout's large numbers in the full muted color instead of a faded one, for contrast."] },
     { version: "1.3", date: "2026-11-26", changes: ["The heading can carry a secondary button in every layout.", "In the cells layout, the large number is the step's label; a label of its own shows only when the step has one.", "In the row layout, steps sit 16px apart instead of 24px."] },
@@ -294,12 +300,14 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   values: [
+    { version: "1.4", date: "2026-12-02", changes: ["The numbered layout's nodes filled in indigo."] },
     { version: "1.3", date: "2026-11-26", changes: ["Cards 16px apart instead of 24px."] },
     { version: "1.2", date: "2026-11-24", changes: ["Simple cards drop the plate's inner top light, so their top shows one line."] },
     { version: "1.1", date: "2026-11-22", changes: ["The node before each number is a hexagon like the brandmark instead of a circle."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "with-without": [
+    { version: "1.4", date: "2026-12-02", changes: ["The check and X icons at 14px on 24px tiles, about the height of the items' title line; the X in the error color, red."] },
     { version: "1.3", date: "2026-11-30", changes: ["Each item's title in the list-item heading style: 16px in the heading weight, with a tighter line height.", "In the diff layout, each list's title in its hunk header is set in the sans."] },
     { version: "1.2", date: "2026-11-26", changes: ["The two lists sit 16px apart instead of 24px."] },
     { version: "1.1", date: "2026-11-24", changes: ["A proposed diff layout, off by default: both lists in one code window, each list's title a hunk header, the cases for it as added lines (+, teal) and the cases against it as removed ones (-, orange)."] },

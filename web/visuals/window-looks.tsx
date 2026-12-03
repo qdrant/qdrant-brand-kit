@@ -287,9 +287,8 @@ export const windowLooks: WindowLook[] = [
           aria-hidden
           className="absolute inset-x-0 top-10 -z-10 h-px bg-(--web-line-strong)"
         />
-        <Node solid className="absolute top-10 left-10 z-10 -translate-1/2" />
+        <Node className="absolute top-10 left-10 z-10 -translate-1/2" />
         <Node
-          solid
           className="absolute top-10 right-10 z-10 translate-x-1/2 -translate-y-1/2"
         />
         <Window {...p} chrome="bare" fade />
