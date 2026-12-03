@@ -9,7 +9,7 @@ The Qdrant palette as tokens. The primitives come from the Figma file **Qdrant D
 
 ## Primitives
 
-11 families, each with 11 steps from 50 to 950, built in OKLCH on one lightness curve, so a step number means the same lightness in every family. Indigo turned 4° toward blue on 2026-12-03 (design lead): each step kept its lightness and chroma, and `indigo-600` went from #6047FF (HSB hue 248°, as Figma shows it) to #544DFF (242°). A family's main color sits on the step that matches its natural lightness, so it isn't always 500. Each family also has a **975**, halfway from its 950 to black, like `neutral-975`: the deepest tint, for backgrounds in dark (added 2026-11-19).
+11 families, each with 11 steps from 50 to 950, built in OKLCH on one lightness curve, so a step number means the same lightness in every family. Indigo turned 4° toward blue on 2026-12-03 (design lead): each step kept its lightness and chroma, and `indigo-600` went from #6047FF (HSB hue 248°, as Figma shows it) to #544DFF (242°). The deprecated accent steps (`indigo-a100`, `a200`, `a400`, `a700`) keep the old hue, 248° to 250°: they aren't in `colors.css`, and Qdrant Cloud still uses them through MUI, so the Console keeps the old indigo until its own repo changes. A family's main color sits on the step that matches its natural lightness, so it isn't always 500. Each family also has a **975**, halfway from its 950 to black, like `neutral-975`: the deepest tint, for backgrounds in dark (added 2026-11-19).
 
 | Family | Main color | Use |
 | --- | --- | --- |
