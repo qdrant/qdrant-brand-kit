@@ -4,6 +4,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Tone } from "./tone"
 import { tabClass, tabListClass } from "./tabs"
+import { useTabRow } from "./use-tab-row"
 
 // A product, as the changelog and the roadmap tell them apart (2026-12-02): its name, a line for the tab's tooltip, and
 // the color family of its dot.
@@ -72,10 +73,12 @@ export function FilterTabs<T extends string>({
   onChange: (id: T) => void
   className?: string
 }) {
+  const tabRow = useTabRow()
   return (
     <div
       role="group"
       aria-label={label}
+      ref={tabRow}
       className={cn(tabListClass, className)}
     >
       {options.map((o) => (
