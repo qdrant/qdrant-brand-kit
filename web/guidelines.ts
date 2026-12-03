@@ -158,7 +158,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Indigo is the second color",
-        text: "A thread through the website: nodes, the active state of tabs and steps, links and checkmarks. Marks use --web-indigo (indigo-400 on dark, 600 on light), text uses --web-indigo-text (400 on dark, 700 on light), and a large number (a step's, a feature's, a stat, a case study's or a result's figure) uses --web-number (400 on dark, 500 on light; 2026-12-01, stats, case studies and results 2026-12-03). It's the secondary color, so the website carries it strongly, always, not as an option (2026-11-24). Never a flat fill behind text.",
+        text: "A thread through the website: nodes, the active state of tabs and steps, links and checkmarks. Marks use --web-indigo (indigo-400 on dark, 600 on light), text uses --web-indigo-text (400 on dark, 700 on light), and a large number (a step's, a feature's, a stat, a featured story's or a result's figure; not a case study card's heading) uses --web-number (400 on dark, 500 on light; 2026-12-01, stats, case studies and results 2026-12-03). It's the secondary color, so the website carries it strongly, always, not as an option (2026-11-24). Never a flat fill behind text.",
         decided: "Design lead, 2026-11-21, 2026-11-24 and 2026-12-03",
         source: "web/styles/web.css",
       },
@@ -347,7 +347,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A case study card's figure and what it measures are one heading",
-        text: "A result card leads with one heading, 24px in the display face: the figure in the indigo of the large numbers (--web-number), then what it measures in the text color (\"2-3x Revenue Lift\"), never two stacked lines.",
+        text: "A result card leads with one heading, 24px in the display face, all in the primary text color: the figure, then what it measures (\"2-3x Revenue Lift\"), never two stacked lines and never the figure in indigo. The featured story's figures stay large, mono and indigo.",
         decided: "Design lead, 2026-12-03",
         source: "web/sections/case-studies.tsx",
       },

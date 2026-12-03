@@ -50,8 +50,8 @@ const initials = (name: string) =>
     .toUpperCase()
 
 // Customer stories with their results (2026-11-21): the company, the figure it reached, the line it comes from and
-// a link to the case study. Only figures and lines the site states. Figures in the indigo of every large number on
-// the site, --web-number (design lead, 2026-12-03).
+// a link to the case study. Only figures and lines the site states. The featured story's figures are in the indigo
+// of every large number on the site, --web-number; a card's heading stays in the text color (design lead, 2026-12-03).
 export function CaseStudies({ layout = "cards", header, items = [], story, theme, surface, pattern, cardPattern, id, className }: CaseStudiesProps) {
   const headerEl = header ? (
     <SectionHeader
@@ -130,11 +130,11 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
                 ) : (
                   <CompanyMark name={item.company} />
                 )}
-                {/* One heading (design lead, 2026-12-03): the figure in the indigo of the large numbers, then what it
-                    measures in the text color, both in the sans at 24px. Mono is for eyebrows and plain numbers, and
-                    a figure like "7x Faster" carries words (2026-11-26). */}
+                {/* One heading, all in the primary text color (design lead, 2026-12-03): the figure, then what it
+                    measures, in the sans at 24px. Mono is for eyebrows and plain numbers, and a figure like "7x Faster"
+                    carries words (2026-11-26). */}
                 <h3 className={cn(type.h5, "tracking-tight text-balance")}>
-                  <span className="text-(--web-number) tabular-nums">{item.metric}</span>
+                  <span className="tabular-nums">{item.metric}</span>
                   {item.metricLabel && <> {item.metricLabel}</>}
                 </h3>
                 <p className={cn(type.small, "flex-1")}>{item.text}</p>
