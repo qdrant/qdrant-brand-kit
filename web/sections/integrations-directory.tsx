@@ -4,7 +4,6 @@ import * as React from "react"
 import { Search } from "lucide-react"
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@qdrant/design-system/components/ui/input-group"
-import { NativeSelect, NativeSelectOption } from "@qdrant/design-system/components/ui/native-select"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Integration } from "../content/listings"
@@ -15,6 +14,7 @@ import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type IntegrationsDirectoryProps = SectionProps & {
   header?: HeaderProps
@@ -35,10 +35,11 @@ function Card({ item, showCategory }: { item: Integration; showCategory: boolean
         href={item.href}
         className="group flex flex-1 flex-col gap-3 rounded-xl p-5 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)"
       >
-        {/* Its logo in one color, at an even optical size in a 32px row (design lead, 2026-12-02), above the name. */}
+        {/* Its logo in one color, at an even optical size in a 32px row (design lead, 2026-12-02), above the name, so
+            silent to screen readers. */}
         {item.logo && hasBrandLogo(item.logo) && (
           <span className="flex h-8 items-center">
-            <BrandLogo id={item.logo} optical={{ area: 1000, max: 32 }} className="max-w-36 text-foreground" />
+            <BrandLogo id={item.logo} decorative optical={{ area: 1000, max: 32 }} className="max-w-36 text-foreground" />
           </span>
         )}
         <div className="flex items-start justify-between gap-3">
@@ -75,6 +76,7 @@ export function IntegrationsDirectory({
   className,
 }: IntegrationsDirectoryProps) {
   const [active, setActive] = React.useState<string>("all")
+  const tabRow = useTabRow()
   const [query, setQuery] = React.useState("")
   const q = query.trim().toLowerCase()
 
@@ -99,20 +101,7 @@ export function IntegrationsDirectory({
 
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* On phones the categories are a select (design lead, 2026-12-02): seven tabs with counts took three lines. */}
-          <NativeSelect
-            aria-label="Category"
-            value={active}
-            onChange={(e) => setActive(e.target.value)}
-            className="w-full md:hidden"
-          >
-            {tabs.map((tab) => (
-              <NativeSelectOption key={tab.id} value={tab.id}>
-                {tab.label} ({tab.count})
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-          <div role="tablist" aria-label="Categories" className={cn(tabListClass, "hidden self-start md:inline-flex lg:self-auto")}>
+          <div role="tablist" aria-label="Categories" ref={tabRow} className={cn(tabListClass, "self-start lg:self-auto")}>
             {tabs.map((tab) => {
               const on = tab.id === active
               return (

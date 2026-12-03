@@ -55,9 +55,20 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
               </h3>
             )
           case "p":
+            // A "\n" in a paragraph reads as a space, as everywhere in the content (a list item, a note), unless the
+            // paragraph is set in lines (`lines`, an address in the Impressum), where each one is a line break.
             return (
               <p key={i} className={cn(text, "text-pretty")}>
-                <Inline text={block.text} />
+                {block.lines ? (
+                  block.text.split("\n").map((line, l) => (
+                    <React.Fragment key={l}>
+                      {l > 0 && <br />}
+                      <Inline text={line} />
+                    </React.Fragment>
+                  ))
+                ) : (
+                  <Inline text={block.text} />
+                )}
               </p>
             )
           case "list": {
@@ -260,10 +271,11 @@ export function Article({
         )
       )}
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
-        {/* A post reads at 18px in a 680px column, about 75 characters a line, and its prose fills the column like its
-            code and figures, instead of stopping at the reading measure (design lead, 2026-12-02). */}
+        {/* A post reads at 18px in a 600px column, 66 characters a line on average and 76 at most, under WCAG's 80 (design
+            lead, 2026-12-02; 600px since 2026-12-03: 680px ran to 86, 640px to 83), and its prose fills the column like its
+            code and figures, instead of stopping at the reading measure. */}
         <article
-          className="flex max-w-[680px] min-w-0 flex-col gap-10"
+          className="flex max-w-[600px] min-w-0 flex-col gap-10"
           style={{ "--web-measure": "none" } as React.CSSProperties}
         >
           <Prose blocks={blocks} size="lead" />

@@ -22,13 +22,12 @@ var KEYS = [
   "ramp-3",
   "ramp-4",
   // Categorical series for a diagram with several groups (tenants, clusters, documents), in the charts' order:
-  // teal, blue, orange, purple, green, cyan (primitives/colors/README.md, Using color, section 7; proposal).
+  // teal, blue, orange, purple, green (primitives/colors/README.md, Using color, section 7; proposal).
   "series-1",
   "series-2",
   "series-3",
   "series-4",
-  "series-5",
-  "series-6"
+  "series-5"
 ];
 function readPalette(el, prefix = "--qd-diagram-") {
   const style = getComputedStyle(el);
@@ -3452,7 +3451,7 @@ var kitParts = [
 ];
 
 // diagrams/kit/parts-more.ts
-var series = (p, i) => p[`series-${(i % 6 + 6) % 6 + 1}`];
+var series = (p, i) => p[`series-${(i % 5 + 5) % 5 + 1}`];
 function sequence(ctx, p, s, b, actors, messages, o = {}) {
   const op = o.opacity ?? 1;
   const n = actors.length;
@@ -4229,7 +4228,6 @@ var tones = [
   "indigo",
   "teal",
   "blue",
-  "cyan",
   "purple",
   "green",
   "orange",
@@ -4282,7 +4280,7 @@ var diagramStyles = [
     theme: "Sci-fi",
     description: "A heads-up display: corner brackets instead of borders, tick rulers on the frame, a slow scan line, bracketed readouts, a turning reticle for the query and a pulse along the lines.",
     from: "Overmind (Mobbin), the Edge page's viewfinder brackets, cockpit displays",
-    tone: "cyan",
+    tone: "blue",
     field: "scanlines",
     material: "brackets",
     radius: 0,

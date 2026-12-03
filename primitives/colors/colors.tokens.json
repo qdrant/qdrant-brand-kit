@@ -848,22 +848,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9373,
+            0.9333,
             0.949,
             1.0
           ],
-          "hex": "#eff2ff"
+          "hex": "#eef2ff"
         },
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C7 M4 Y0 K0",
-              "cmykUS": "C5 M4 Y0 K0",
+              "cmykEurope": "C9 M5 Y0 K0",
+              "cmykUS": "C9 M5 Y0 K0",
               "pantone": "656 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 2.7,
-                "us": 3.3,
+                "europe": 1.5,
+                "us": 1.4,
                 "pantone": 4.9
               }
             }
@@ -875,22 +875,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.8824,
-            0.9059,
+            0.8784,
+            0.9098,
             1.0
           ],
-          "hex": "#e1e7ff"
+          "hex": "#e0e8ff"
         },
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C13 M8 Y0 K0",
-              "cmykUS": "C11 M7 Y0 K0",
+              "cmykEurope": "C16 M9 Y0 K0",
+              "cmykUS": "C15 M8 Y0 K0",
               "pantone": "2706 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 3.0,
-                "us": 3.5,
+                "europe": 2.6,
+                "us": 2.4,
                 "pantone": 4.7
               }
             }
@@ -902,22 +902,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.7882,
-            0.8196,
+            0.7765,
+            0.8235,
             1.0
           ],
-          "hex": "#c9d1ff"
+          "hex": "#c6d2ff"
         },
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C24 M16 Y0 K0",
-              "cmykUS": "C21 M15 Y0 K0",
+              "cmykEurope": "C28 M16 Y0 K0",
+              "cmykUS": "C27 M16 Y0 K0",
               "pantone": "2120 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 5.5,
-                "us": 6.1,
+                "europe": 4.7,
+                "us": 4.4,
                 "pantone": 4.7
               }
             }
@@ -929,22 +929,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.6588,
-            0.698,
+            0.6392,
+            0.7059,
             1.0
           ],
-          "hex": "#a8b2ff"
+          "hex": "#a3b4ff"
         },
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C40 M29 Y0 K0",
-              "cmykUS": "C36 M27 Y0 K0",
+              "cmykEurope": "C42 M22 Y0 K0",
+              "cmykUS": "C41 M22 Y0 K0",
               "pantone": "2716 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 7.4,
-                "us": 7.4,
+                "europe": 4.6,
+                "us": 4.3,
                 "pantone": 3.7
               }
             }
@@ -956,11 +956,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.5137,
-            0.5216,
+            0.4824,
+            0.5333,
             1.0
           ],
-          "hex": "#8385ff"
+          "hex": "#7b88ff"
         },
         "$extensions": {
           "qdrant": {
@@ -970,8 +970,8 @@
               "pantone": "2715 C",
               "pantoneBrand": true,
               "deltaE2000": {
-                "europe": 6.9,
-                "us": 6.7,
+                "europe": 6.0,
+                "us": 5.9,
                 "pantone": 6.5
               }
             }
@@ -983,22 +983,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.4118,
-            0.3647,
-            0.9922
+            0.3686,
+            0.3804,
+            1.0
           ],
-          "hex": "#695dfd"
+          "hex": "#5e61ff"
         },
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C78 M70 Y0 K0",
-              "cmykUS": "C75 M67 Y0 K0",
+              "cmykEurope": "C72 M54 Y0 K0",
+              "cmykUS": "C73 M54 Y0 K0",
               "pantone": "2725 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 13.1,
-                "us": 11.6,
+                "europe": 8.4,
+                "us": 8.5,
                 "pantone": 7.4
               }
             }
@@ -1010,23 +1010,23 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.3765,
-            0.2784,
+            0.3294,
+            0.302,
             1.0
           ],
-          "hex": "#6047ff"
+          "hex": "#544dff"
         },
-        "$description": "Main color of this family",
+        "$description": "Main color of this family. The whole ramp turned 4 degrees toward blue in OKLCH on 2026-12-03 (design lead): HSB hue 242, was 248 (#6047FF). Its CMYK builds were converted again from the new values on 2026-12-03; its Pantone is still the one matched to the old value until it is matched again.",
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C75 M65 Y0 K0",
-              "cmykUS": "C75 M65 Y0 K0",
+              "cmykEurope": "C80 M65 Y0 K0",
+              "cmykUS": "C80 M65 Y0 K0",
               "pantone": "2725 C",
               "pantoneBrand": true,
               "deltaE2000": {
-                "europe": 11.7,
-                "us": 11.8,
+                "europe": 10.4,
+                "us": 10.4,
                 "pantone": 8.3
               }
             }
@@ -1038,22 +1038,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.2902,
-            0.1725,
-            0.8275
+            0.251,
+            0.1922,
+            0.8353
           ],
-          "hex": "#4a2cd3"
+          "hex": "#4031d5"
         },
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C96 M93 Y0 K0",
-              "cmykUS": "C84 M80 Y0 K0",
+              "cmykEurope": "C89 M79 Y0 K0",
+              "cmykUS": "C90 M83 Y0 K0",
               "pantone": "2098 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 10.3,
-                "us": 10.1,
+                "europe": 8.8,
+                "us": 9.2,
                 "pantone": 5.7
               }
             }
@@ -1065,22 +1065,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.2392,
-            0.1608,
-            0.6627
+            0.2078,
+            0.1725,
+            0.6667
           ],
-          "hex": "#3d29a9"
+          "hex": "#352caa"
         },
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C96 M95 Y0 K0",
-              "cmykUS": "C87 M87 Y0 K0",
+              "cmykEurope": "C95 M89 Y0 K0",
+              "cmykUS": "C95 M95 Y0 K0",
               "pantone": "2098 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 5.1,
-                "us": 6.8,
+                "europe": 4.7,
+                "us": 5.2,
                 "pantone": 2.0
               }
             }
@@ -1092,22 +1092,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.2078,
-            0.1686,
-            0.5137
+            0.1843,
+            0.1765,
+            0.5176
           ],
-          "hex": "#352b83"
+          "hex": "#2f2d84"
         },
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C94 M93 Y1 K3",
-              "cmykUS": "C94 M99 Y7 K1",
+              "cmykEurope": "C96 M92 Y0 K5",
+              "cmykUS": "C96 M100 Y0 K0",
               "pantone": "6329 C",
               "pantoneBrand": true,
               "deltaE2000": {
-                "europe": 0.6,
-                "us": 1.6,
+                "europe": 0.1,
+                "us": 0.2,
                 "pantone": 0.8
               }
             }
@@ -1119,22 +1119,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1255,
-            0.102,
-            0.2941
+            0.1137,
+            0.1059,
+            0.298
           ],
-          "hex": "#201a4b"
+          "hex": "#1d1b4c"
         },
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C93 M92 Y15 K51",
-              "cmykUS": "C98 M100 Y42 K35",
+              "cmykEurope": "C95 M92 Y16 K50",
+              "cmykUS": "C98 M100 Y27 K40",
               "pantone": "275 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 0.0,
-                "us": 4.4,
+                "europe": 0.1,
+                "us": 1.7,
                 "pantone": 1.3
               }
             }
@@ -1146,23 +1146,23 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0627,
-            0.051,
+            0.0549,
+            0.0549,
             0.149
           ],
-          "hex": "#100d26"
+          "hex": "#0e0e26"
         },
         "$description": "The deepest tint (design lead, 2026-11-19): halfway from indigo-950 to black, keeping its hue, like neutral-975. Step 1 of the adaptive scale in dark. Added in this repo first, then to the Figma file.",
         "$extensions": {
           "qdrant": {
             "print": {
-              "cmykEurope": "C93 M82 Y27 K78",
-              "cmykUS": "C98 M98 Y57 K71",
+              "cmykEurope": "C95 M83 Y28 K77",
+              "cmykUS": "C94 M90 Y44 K72",
               "pantone": "5255 C",
               "pantoneBrand": false,
               "deltaE2000": {
-                "europe": 0.7,
-                "us": 3.7,
+                "europe": 0.0,
+                "us": 1.6,
                 "pantone": 4.0
               }
             }
@@ -2742,386 +2742,6 @@
         "$deprecated": "Material Design accent step. Kept only while Qdrant Cloud runs on MUI. Do not use in new code."
       }
     },
-    "cyan": {
-      "50": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9333,
-            0.9961,
-            0.9961
-          ],
-          "hex": "#eefefe"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C7 M0 Y1 K0",
-              "cmykUS": "C6 M0 Y2 K0",
-              "pantone": "6148 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 2.7,
-                "us": 3.7,
-                "pantone": 6.4
-              }
-            }
-          }
-        }
-      },
-      "100": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.8275,
-            0.9765,
-            0.9843
-          ],
-          "hex": "#d3f9fb"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C16 M0 Y5 K0",
-              "cmykUS": "C16 M0 Y5 K0",
-              "pantone": "628 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 4.8,
-                "us": 5.9,
-                "pantone": 6.2
-              }
-            }
-          }
-        }
-      },
-      "200": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.6706,
-            0.949,
-            0.9686
-          ],
-          "hex": "#abf2f7"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C29 M0 Y9 K0",
-              "cmykUS": "C31 M0 Y8 K0",
-              "pantone": "317 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 6.3,
-                "us": 7.6,
-                "pantone": 4.5
-              }
-            }
-          }
-        }
-      },
-      "300": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.4157,
-            0.9098,
-            0.9529
-          ],
-          "hex": "#6ae8f3"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C45 M0 Y13 K0",
-              "cmykUS": "C49 M0 Y11 K0",
-              "pantone": "318 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 7.5,
-                "us": 7.9,
-                "pantone": 4.7
-              }
-            }
-          }
-        }
-      },
-      "400": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0,
-            0.8235,
-            0.902
-          ],
-          "hex": "#00d2e6"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C62 M0 Y16 K0",
-              "cmykUS": "C65 M0 Y14 K0",
-              "pantone": "2226 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 5.5,
-                "us": 6.0,
-                "pantone": 2.3
-              }
-            }
-          }
-        }
-      },
-      "500": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0,
-            0.7176,
-            0.8118
-          ],
-          "hex": "#00b7cf"
-        },
-        "$description": "Main color of this family",
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C71 M0 Y17 K0",
-              "cmykUS": "C71 M0 Y17 K0",
-              "pantone": "3125 C",
-              "pantoneBrand": true,
-              "deltaE2000": {
-                "europe": 0.3,
-                "us": 0.6,
-                "pantone": 2.6
-              }
-            }
-          }
-        }
-      },
-      "600": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0,
-            0.5725,
-            0.6824
-          ],
-          "hex": "#0092ae"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C75 M13 Y16 K14",
-              "cmykUS": "C80 M23 Y24 K2",
-              "pantone": "632 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 0.4,
-                "us": 0.6,
-                "pantone": 1.1
-              }
-            }
-          }
-        }
-      },
-      "700": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0196,
-            0.4588,
-            0.5529
-          ],
-          "hex": "#05758d"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C78 M24 Y21 K29",
-              "cmykUS": "C85 M36 Y32 K10",
-              "pantone": "6131 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 0.7,
-                "us": 0.0,
-                "pantone": 1.3
-              }
-            }
-          }
-        }
-      },
-      "800": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0784,
-            0.3725,
-            0.4471
-          ],
-          "hex": "#145f72"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C80 M33 Y27 K39",
-              "cmykUS": "C87 M46 Y40 K22",
-              "pantone": "7470 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 0.6,
-                "us": 0.7,
-                "pantone": 1.9
-              }
-            }
-          }
-        }
-      },
-      "900": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.098,
-            0.3059,
-            0.3725
-          ],
-          "hex": "#194e5f"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C80 M41 Y30 K48",
-              "cmykUS": "C89 M55 Y44 K32",
-              "pantone": "2182 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 0.7,
-                "us": 0.0,
-                "pantone": 1.3
-              }
-            }
-          }
-        }
-      },
-      "950": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0431,
-            0.2,
-            0.2549
-          ],
-          "hex": "#0b3341"
-        },
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C85 M49 Y33 K65",
-              "cmykUS": "C96 M67 Y52 K52",
-              "pantone": "547 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 0.0,
-                "us": 0.3,
-                "pantone": 2.8
-              }
-            }
-          }
-        }
-      },
-      "975": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0235,
-            0.098,
-            0.1255
-          ],
-          "hex": "#061920"
-        },
-        "$description": "The deepest tint (design lead, 2026-11-19): halfway from cyan-950 to black, keeping its hue, like neutral-975. Step 1 of the adaptive scale in dark. Added in this repo first, then to the Figma file.",
-        "$extensions": {
-          "qdrant": {
-            "print": {
-              "cmykEurope": "C87 M57 Y41 K84",
-              "cmykUS": "C96 M76 Y65 K78",
-              "pantone": "5395 C",
-              "pantoneBrand": false,
-              "deltaE2000": {
-                "europe": 1.5,
-                "us": 1.3,
-                "pantone": 3.8
-              }
-            }
-          }
-        }
-      },
-      "a100": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.5176,
-            1.0,
-            1.0
-          ],
-          "hex": "#84ffff"
-        },
-        "$deprecated": "Material Design accent step. Kept only while Qdrant Cloud runs on MUI. Do not use in new code."
-      },
-      "a200": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0941,
-            1.0,
-            1.0
-          ],
-          "hex": "#18ffff"
-        },
-        "$deprecated": "Material Design accent step. Kept only while Qdrant Cloud runs on MUI. Do not use in new code."
-      },
-      "a400": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0,
-            0.898,
-            1.0
-          ],
-          "hex": "#00e5ff"
-        },
-        "$deprecated": "Material Design accent step. Kept only while Qdrant Cloud runs on MUI. Do not use in new code."
-      },
-      "a700": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0,
-            0.7216,
-            0.8314
-          ],
-          "hex": "#00b8d4"
-        },
-        "$deprecated": "Material Design accent step. Kept only while Qdrant Cloud runs on MUI. Do not use in new code."
-      }
-    },
     "blue": {
       "50": {
         "$type": "color",
@@ -4532,11 +4152,6 @@
           "$type": "color",
           "$value": "{color.green.600}",
           "$description": "Chart series 7, in order"
-        },
-        "8": {
-          "$type": "color",
-          "$value": "{color.cyan.600}",
-          "$description": "Chart series 8, in order"
         }
       },
       "static": {

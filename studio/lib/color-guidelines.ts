@@ -45,7 +45,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Supporting colors tell the story.",
-        text: "Teal, blue, cyan, purple, green, orange and pink are for illustration, icons, diagrams, data viz and code, never for text blocks or surfaces.",
+        text: "Teal, blue, purple, green, orange and pink are for illustration, icons, diagrams, data viz and code, never for text blocks or surfaces.",
       },
       {
         lead: "Status colors only say how something went.",
@@ -163,7 +163,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Use the contrast steps.",
-        text: "Colored text and icons: 400 or lighter on dark, 700 or darker on light. White labels on a 600 fill (700 for orange, green, teal and cyan).",
+        text: "Colored text and icons: 400 or lighter on dark, 700 or darker on light. White labels on a 600 fill (700 for orange, green and teal).",
       },
       {
         lead: "Links in running text are underlined.",
@@ -220,7 +220,7 @@ export const guideSections: GuideSection[] = [
     rules: [
       {
         lead: "Any secondary or supporting color; amaranth only for Qdrant and the key mark.",
-        text: "Illustration, icons and data viz can use indigo or any supporting color: teal, blue, cyan, purple, green, orange and pink, with neutrals. No color belongs to a product (design lead, 2026-11-30).",
+        text: "Illustration, icons and data viz can use indigo or any supporting color: teal, blue, purple, green, orange and pink, with neutrals. No color belongs to a product (design lead, 2026-11-30).",
         kind: "must",
       },
       {
@@ -233,7 +233,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "One chart order for creatives and product.",
-        text: "Teal, blue, orange, purple, green, cyan: the data viz colors after the brand ones, as product charts use them. Charts are not the brand's voice, so no amaranth.",
+        text: "Teal, blue, orange, purple, green: the data viz colors after the brand ones, as product charts use them (cyan left the palette, design lead, 2026-12-03). Charts are not the brand's voice, so no amaranth.",
         kind: "must",
       },
       {
@@ -242,7 +242,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Code is colored by role.",
-        text: "Keywords purple, functions blue, types teal, strings orange, numbers green, constants indigo, properties cyan, comments muted. Never amaranth or red (design lead, 2026-11-24).",
+        text: "Keywords purple, functions blue, types teal, strings orange, numbers green, constants indigo, comments muted; names and properties keep the text color. Never amaranth or red (design lead, 2026-11-24; properties were cyan until 2026-12-03).",
       },
     ],
   },
@@ -269,7 +269,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Amaranth is the actions and the brandmark.",
-        text: "The navbar's button, and one primary button in a section that asks for an action: the hero and the closing call to action. Any other button in that section is secondary, and the sections in between have none in amaranth.",
+        text: "The navbar's button, and one primary button in a section that asks for an action: the hero and the closing call to action. Any other button in that section is secondary, and the sections in between have none in amaranth, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action (design lead, 2026-12-02).",
         kind: "must",
       },
       {

@@ -13,7 +13,7 @@ export const integrationsDirectory = defineSection<IntegrationsDirectoryProps>({
     {
       id: "tabs",
       name: "Tabs and search",
-      description: "All 81 integrations in the site's five categories (/integrations/). Names stand in for logos.",
+      description: "All 81 integrations in the site's five categories (/integrations/), each with its logo where the brand logo library has one.",
       props: {
         allLabel: integrationDirectory.allLabel,
         categories: integrationDirectory.categories,
@@ -32,7 +32,7 @@ export const integrationsDirectory = defineSection<IntegrationsDirectoryProps>({
       "Tabs are the categories, each with its count, which follows the search.",
       "All groups the cards by category under their names; a tab or a search shows one grid, with the category on each card.",
       "The active tab is underlined in indigo. An empty search says so in the site's words.",
-      "Logos stand in as the name until their files are exported. Never redraw a logo.",
+      "Each card's logo comes from the brand logo library (content/brand-logos.ts, design lead, 2026-12-02), in one color above its name; a company without a file there shows only its name. Never redraw a logo.",
     ],
     anatomy: [
       { part: "Heading", note: "Optional." },
@@ -43,7 +43,7 @@ export const integrationsDirectory = defineSection<IntegrationsDirectoryProps>({
     ],
     props: [
       { name: "categories", type: "string[]", note: "The tabs, in order." },
-      { name: "items", type: "{ name, category, text?, href }[]", note: "The integrations." },
+      { name: "items", type: "{ name, category, text?, href, logo? }[]", note: "The integrations. logo: its id in content/brand-logos.ts (\"integrations/n8n\")." },
       { name: "allLabel, searchPlaceholder, emptyText", type: "string", note: "The controls' copy." },
       { name: "header", type: "{ kicker?, title, description? }", note: "Optional." },
     ],

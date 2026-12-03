@@ -104,8 +104,10 @@ export const leadership = {
 export const investors = {
   title: "Our Investors",
   names: ["AVP", "Bosch Ventures", "Spark Capital", "Unusual Ventures", "IBB Ventures", "42CAP"],
-  // Their SVG logos, from qdrant.tech, in web/assets/logos/investors (design lead, 2026-12-02: partners' logos in SVG).
-  logos: ["avp", "bosch-ventures", "spark-capital", "unusual-ventures", "ibb-ventures", "42cap"],
+  // Their SVG logos from qdrant.tech, in web/assets/logos/investors and content/brand-logos.ts (design lead,
+  // 2026-12-02: logos in SVG), in the order of names. IBB Ventures' circles merge into one shape in one color, and
+  // 42CAP's file wraps a raster image, so those two keep their names as text.
+  logos: ["investors/avp", "investors/bosch-ventures", "investors/spark-capital", "investors/unusual-ventures", undefined, undefined] as (string | undefined)[],
   links: [
     { label: "We're Celebrating Series B", href: "/blog/series-b-announcement/" },
     { label: "Read Our Series A Story", href: "/blog/series-a-funding-round/" },

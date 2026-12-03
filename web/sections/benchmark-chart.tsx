@@ -13,6 +13,7 @@ import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { type } from "../lib/type"
 import { tabBarClass, tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type BenchmarkChartProps = SectionProps & {
   header: HeaderProps
@@ -40,10 +41,11 @@ function Switch<T extends string>({
   value: T
   onChange: (value: T) => void
 }) {
+  const tabRow = useTabRow()
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <span className={cn(type.xsmall, "font-mono uppercase")}>{label}</span>
-      <div role="radiogroup" aria-label={label} className={tabListClass}>
+      <div role="radiogroup" aria-label={label} ref={tabRow} className={tabListClass}>
         {options.map((o) => {
           const on = o.value === value
           return (

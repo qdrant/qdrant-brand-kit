@@ -9,24 +9,23 @@ The Qdrant palette as tokens. The primitives come from the Figma file **Qdrant D
 
 ## Primitives
 
-11 families, each with 11 steps from 50 to 950, built in OKLCH on one lightness curve, so a step number means the same lightness in every family. A family's main color sits on the step that matches its natural lightness, so it isn't always 500. Each family also has a **975**, halfway from its 950 to black, like `neutral-975`: the deepest tint, for backgrounds in dark (added 2026-11-19).
+10 families, each with 11 steps from 50 to 950, built in OKLCH on one lightness curve, so a step number means the same lightness in every family. Indigo turned 4° toward blue on 2026-12-03 (design lead): each step kept its lightness and chroma, and `indigo-600` went from #6047FF (HSB hue 248°, as Figma shows it) to #544DFF (242°). The deprecated accent steps (`indigo-a100`, `a200`, `a400`, `a700`) keep the old hue, 248° to 250°: they aren't in `colors.css`, and Qdrant Cloud still uses them through MUI, so the Console keeps the old indigo until its own repo changes. A family's main color sits on the step that matches its natural lightness, so it isn't always 500. Each family also has a **975**, halfway from its 950 to black, like `neutral-975`: the deepest tint, for backgrounds in dark (added 2026-11-19).
 
 | Family | Main color | Use |
 | --- | --- | --- |
 | `neutral` | Steps 0 (white), 25, 50 to 950, 850, 925, 975 and 1000 (black) | Backgrounds, surfaces, text, borders |
 | `amaranth` | 600 `#DC244C` | Brand identity: calls to action, highlights, the logo |
-| `indigo` | 600 `#6047FF` | Brand action and accent: charts, secondary calls to action, code highlights |
+| `indigo` | 600 `#544DFF` | Brand action and accent: charts, secondary calls to action, code highlights |
 | `red` | 500 `#F24134` | Error and destructive |
 | `orange` | 500 `#FE9800` | Warning |
 | `green` | 600 `#3CA042` | Charts |
 | `teal` | 600 `#009487` | Success |
-| `cyan` | 500 `#00B7CF` | Charts |
 | `blue` | 400 `#59A8E7` | Info |
 | `purple` | 700 `#932EBC` | Charts |
 | `pink` | 600 `#D02E9D` | A supporting color: illustration, icons, diagrams, data viz (design lead, 2026-11-30; it was expressive only). Never a brand mark or a call to action |
 
 - **Brand names:** `brand.amaranth` and `brand.indigo`, aliases of the two 600s (`--qd-color-brand-amaranth`, `--qd-color-brand-indigo`).
-- **Legacy accent steps** (`a100`, `a200`, `a400`, `a700`) in nine families are Material Design accents, kept in the JSON only for Qdrant Cloud while it runs on MUI. They're marked `$deprecated` and aren't in `colors.css`. Never use them in creatives or web work.
+- **Legacy accent steps** (`a100`, `a200`, `a400`, `a700`) in eight families are Material Design accents, kept in the JSON only for Qdrant Cloud while it runs on MUI. They're marked `$deprecated` and aren't in `colors.css`. Never use them in creatives or web work.
 - **`asset.mascotGlow`** `#976BFF`: Qbot's glow only ([`mascot/`](../../brand-assets/mascot/)), not part of the palette.
 
 Before 2026-11-12 the families were `primary` (red, main at 500) and `secondary` (violet, main at 500), plus Material colors for charts. The brand red and violet didn't change; they now sit at 600. The patterns keep the old names in their own token file (see [`patterns/`](../../brand-assets/patterns/)).
@@ -42,7 +41,7 @@ How to use the palette for the brand, the website and the product (design lead, 
 | Canvas | Neutrals | Backgrounds, surfaces, text and borders. Dark is the default |
 | Brand color | Amaranth | In brand and marketing, the accent: the brandmark and the primary call to action, the exclamation mark on the page |
 | Secondary color | Indigo | In brand and marketing: patterns, links, nodes, active states and focus. It carries more area than amaranth. **In product, indigo is the accent**: amaranth can read as a warning in an interface, so the product uses it only in the logo |
-| Supporting colors | Teal, blue, cyan, purple, green, orange, pink | Illustration, icons, diagrams, data viz and code. Never text blocks or surfaces. Pink is one of them since 2026-11-30 (it was expressive only) |
+| Supporting colors | Teal, blue, purple, green, orange, pink | Illustration, icons, diagrams, data viz and code. Never text blocks or surfaces. Pink is one of them since 2026-11-30 (it was expressive only). Cyan left the palette on 2026-12-03: too close to teal and blue (design lead) |
 | Status | Red, orange, blue, teal, through the status roles | Only to say how something went: error, warning, info, success |
 
 No color belongs to a product: a product's page uses the same colors as every other page (design lead, 2026-11-30).
@@ -90,7 +89,7 @@ Every text pair passes WCAG 2.2 AA in both themes, and nothing is said by color 
 
 - **Body text 4.5:1 or more**, text from 24px 3:1. Placeholders and disabled text are exempt and use `text.disabled`.
 - **Controls, icons and focus rings 3:1** against what's next to them.
-- **The contrast steps** below ("Contrast"): colored text and icons 400 or lighter on dark, 700 or darker on light; white labels on a 600 fill (700 for orange, green, teal and cyan).
+- **The contrast steps** below ("Contrast"): colored text and icons 400 or lighter on dark, 700 or darker on light; white labels on a 600 fill (700 for orange, green and teal).
 - **Links in running text are underlined.** WCAG asks a link in a paragraph to differ from its text by 3:1 or by more than color, and indigo against the body text is 2.8:1 on dark and 2.1:1 on light. Links that stand alone (Read more, menus, card titles) don't need it.
 - **Never by color alone:** a status badge has its word or icon, a chart its labels or a legend, an error its message.
 - **A contrast fail is a hard stop** in a creative: never shown, recommended or delivered (visual designer, 2026-11-16).
@@ -115,9 +114,9 @@ Illustration, icons and data viz use indigo or any supporting color, with neutra
 
 - **Icons** sit on a tile tinted with a family, the icon in its solid: 400 on dark, 600 on light. Indigo by default; one family for a set, or cycle them for features of equal weight. In creatives, icons are one color with no tile ([`brand-assets/icons/`](../../brand-assets/icons/)).
 - **Diagrams** take their depth from indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only for Qdrant itself and the one thing that matters: the top result, the anomaly. Every label sits on a solid background. The diagram system is [`diagrams/`](../../diagrams/) (design lead, 2026-12-01).
-- **Charts** take one order in creatives and product **(visual designer's yes)**: teal, blue, orange, purple, green, cyan, as product charts use them. No amaranth: charts aren't the brand's voice. Until the yes, `dataviz.1` to `dataviz.8` below hold.
+- **Charts** take one order in creatives and product **(visual designer's yes)**: teal, blue, orange, purple, green, as product charts use them. No amaranth: charts aren't the brand's voice. Until the yes, `dataviz.1` to `dataviz.7` below hold.
 - **In a comparison, Qdrant is amaranth**, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo).
-- **Code** is colored by role: keywords purple, functions blue, types teal, strings orange, numbers green, constants indigo, properties cyan, comments muted. Never amaranth or red (design lead, 2026-11-24).
+- **Code** is colored by role: keywords purple, functions blue, types teal, strings orange, numbers green, constants indigo, comments muted; names and properties keep the text color. Never amaranth or red (design lead, 2026-11-24; properties were cyan until 2026-12-03).
 
 ### 8. Misuse
 
@@ -176,7 +175,7 @@ Use the roles, never a primitive step, unless a README names one. They're the sa
 
 ## Data visualization
 
-Use `dataviz.1` to `dataviz.8` in order: amaranth, indigo, teal, blue, orange, purple, green, cyan, each family's 600 (its solid, step 7 of the palette) in both themes. "Using color" (section 7) proposes one order for creatives and product without amaranth (teal, blue, orange, purple, green, cyan); it changes these roles once the visual designer says yes.
+Use `dataviz.1` to `dataviz.7` in order: amaranth, indigo, teal, blue, orange, purple, green, each family's 600 (its solid, step 7 of the palette) in both themes. "Using color" (section 7) proposes one order for creatives and product without amaranth (teal, blue, orange, purple, green); it changes these roles once the visual designer says yes.
 
 ## Contrast
 
@@ -186,7 +185,7 @@ From the Figma primitives. These hold for every family and pass WCAG 2.2 AA (4.5
 | --- | --- |
 | Colored text or icons on the dark canvas (`neutral-950`) | 400 or lighter |
 | Colored text or links on white | 700 or darker |
-| White label on a filled button | 600 or darker for amaranth, indigo, red, blue, purple, pink. 700 or darker for orange, green, teal, cyan |
+| White label on a filled button | 600 or darker for amaranth, indigo, red, blue, purple, pink. 700 or darker for orange, green, teal |
 | Neutral body text, dark | `neutral-500` or lighter |
 | Neutral body text, light | `neutral-600` or darker (`neutral-500` on white only for large text) |
 | Tint badges and alerts | The status roles: `status.<state>.text` (900 on light, 200 on dark) on the badge fill (100, 950) or the alert fill (50, 975), at 8:1 or more |
@@ -214,7 +213,7 @@ How the brand colors print. **HEX stays the master** (digital). Each color also 
 | Role | Token | HEX | Pantone | CMYK Europe | CMYK US |
 | --- | --- | --- | --- | --- | --- |
 | Amaranth | `amaranth-600` | #DC244C | 192 C | C2 M93 Y54 K4 | C6 M97 Y58 K1 |
-| Indigo | `indigo-600` | #6047FF | 2725 C | C75 M65 Y0 K0 | same |
+| Indigo | `indigo-600` | #544DFF | 2725 C | C80 M65 Y0 K0 | same |
 | Dark background | `neutral-950` | #070B11 | Black 6 C | C90 M70 Y45 K90 | C25 M10 Y0 K100 |
 | Raised surface, dark | `neutral-925` | #0F151D | Black 6 C | C50 M25 Y5 K95 | same |
 | Light background | `neutral-25` | #F8F8F9 | none (paper) | C0 M0 Y0 K5 | same |
@@ -222,13 +221,12 @@ How the brand colors print. **HEX stays the master** (digital). Each color also 
 | Text on dark | `neutral-50` | #F3F3F5 | none (paper) | no ink (paper) | same |
 | Secondary text, dark | `neutral-500` | #889099 | 430 C | C45 M31 Y24 K15 | C50 M35 Y30 K5 |
 | Secondary text, light | `neutral-600` | #636D79 | 4129 C | C56 M42 Y29 K29 | C62 M47 Y38 K18 |
-| Headshot gradient, dark end | `indigo-900` | #352B83 | 6329 C | C94 M93 Y1 K3 | C94 M99 Y7 K1 |
-| Headshot gradient, light end | `indigo-400` | #8385FF | 2715 C | C60 M40 Y0 K0 | same |
+| Headshot gradient, dark end | `indigo-900` | #2F2D84 | 6329 C | C96 M92 Y0 K5 | C96 M100 Y0 K0 |
+| Headshot gradient, light end | `indigo-400` | #7B88FF | 2715 C | C60 M40 Y0 K0 | same |
 | Red | `red-500` | #F24134 | 3556 C | C0 M84 Y79 K0 | same |
 | Orange | `orange-500` | #FE9800 | 2013 C | C0 M45 Y90 K0 | C0 M48 Y95 K0 |
 | Green | `green-600` | #3CA042 | 7738 C | C71 M4 Y87 K6 | C75 M10 Y95 K0 |
 | Teal | `teal-600` | #009487 | 7473 C | C76 M10 Y47 K12 | C81 M18 Y52 K3 |
-| Cyan | `cyan-500` | #00B7CF | 3125 C | C71 M0 Y17 K0 | same |
 | Blue | `blue-400` | #59A8E7 | 284 C | C63 M21 Y0 K0 | same |
 | Purple | `purple-700` | #932EBC | 2592 C | C60 M85 Y0 K0 | same |
 | Pink | `pink-600` | #D02E9D | Pink C | C20 M85 Y0 K0 | C22 M87 Y0 K0 |
@@ -237,8 +235,9 @@ How the brand colors print. **HEX stays the master** (digital). Each color also 
 
 - **CMYK:** ICC conversion with LittleCMS, relative colorimetric with black point compensation. Europe: PSO Coated v3 (FOGRA51). US: GRACoL 2006 (Coated GRACoL 2006). Each build is the one with the lowest ΔE 2000 for its region within the print rules: total ink 300% or less, no tint under 5%, and light text on dark prints as paper (no ink).
 - **Pantone:** the closest Solid Coated (C) color by ΔE 2000. On uncoated paper, use the same number (U); it looks a bit duller.
+- **Indigo's CMYK was converted again on 2026-12-03**, from its bluer values, the same way (the profiles, the print rules, ΔE against the color with the paper's black point). The 400 and the 600 keep one build for both regions, in steps of 5, as before. **Its Pantones are still the ones matched to the old values** (#6047FF at 600) until they are matched again with the Pantone library.
 - **Screen-simulated, not proofed.** Check the printer's proof. If the printer gives a different profile, convert with theirs and compare.
-- **Out of the CMYK gamut, so expect them to look duller:** `indigo-600` (ΔE about 12), `indigo-400`, purple, and the 300 to 600 indigo and purple steps. A Pantone spot color is closer when the color matters (for example purple 2592 C, ΔE 2.0).
+- **Out of the CMYK gamut, so expect them to look duller:** `indigo-600` (ΔE about 10), `indigo-400`, purple, and the 300 to 600 indigo and purple steps. A Pantone spot color is closer when the color matters (for example purple 2592 C, ΔE 2.0).
 
 ### Every step (reference builds)
 
@@ -277,18 +276,18 @@ For reference: only the brand values above are set. Pantone for the other steps 
 | `amaranth-900` | #821F3B | C18 M90 Y42 K45 (0.3) | C30 M100 Y55 K35 (0.0) | 208 C (1.7) |
 | `amaranth-950` | #480D1C | C35 M91 Y45 K72 (0.5) | C44 M99 Y62 K69 (1.5) | 4102 C (3.9) |
 | `amaranth-975` | #24060E | C60 M86 Y44 K86 (1.1) | C65 M87 Y63 K87 (3.1) | 4975 C (8) |
-| `indigo-50` | #EFF2FF | C7 M4 Y0 K0 (2.7) | C5 M4 Y0 K0 (3.3) | 656 C (4.9) |
-| `indigo-100` | #E1E7FF | C13 M8 Y0 K0 (3.0) | C11 M7 Y0 K0 (3.5) | 2706 C (4.7) |
-| `indigo-200` | #C9D1FF | C24 M16 Y0 K0 (5.5) | C21 M15 Y0 K0 (6.1) | 2120 C (4.7) |
-| `indigo-300` | #A8B2FF | C40 M29 Y0 K0 (7.4) | C36 M27 Y0 K0 (7.4) | 2716 C (3.7) |
-| `indigo-400` | #8385FF | C60 M40 Y0 K0 (6.9) | C60 M40 Y0 K0 (6.7) | **2715 C (6.5)** (brand) |
-| `indigo-500` | #695DFD | C78 M70 Y0 K0 (13.1) | C75 M67 Y0 K0 (11.6) | 2725 C (7.4) |
-| `indigo-600` | #6047FF | C75 M65 Y0 K0 (11.7) | C75 M65 Y0 K0 (11.8) | **2725 C (8.3)** (brand) |
-| `indigo-700` | #4A2CD3 | C96 M93 Y0 K0 (10.3) | C84 M80 Y0 K0 (10.1) | 2098 C (5.7) |
-| `indigo-800` | #3D29A9 | C96 M95 Y0 K0 (5.1) | C87 M87 Y0 K0 (6.8) | 2098 C (2) |
-| `indigo-900` | #352B83 | C94 M93 Y1 K3 (0.6) | C94 M99 Y7 K1 (1.6) | **6329 C (0.8)** (brand) |
-| `indigo-950` | #201A4B | C93 M92 Y15 K51 (0.0) | C98 M100 Y42 K35 (4.4) | 275 C (1.3) |
-| `indigo-975` | #100D26 | C93 M82 Y27 K78 (0.7) | C98 M98 Y57 K71 (3.7) | 5255 C (4) |
+| `indigo-50` | #EEF2FF | C9 M5 Y0 K0 (1.5) | C9 M5 Y0 K0 (1.4) | 656 C (4.9) |
+| `indigo-100` | #E0E8FF | C16 M9 Y0 K0 (2.6) | C15 M8 Y0 K0 (2.4) | 2706 C (4.7) |
+| `indigo-200` | #C6D2FF | C28 M16 Y0 K0 (4.7) | C27 M16 Y0 K0 (4.4) | 2120 C (4.7) |
+| `indigo-300` | #A3B4FF | C42 M22 Y0 K0 (4.6) | C41 M22 Y0 K0 (4.3) | 2716 C (3.7) |
+| `indigo-400` | #7B88FF | C60 M40 Y0 K0 (6.0) | C60 M40 Y0 K0 (5.9) | **2715 C (6.5)** (brand) |
+| `indigo-500` | #5E61FF | C72 M54 Y0 K0 (8.4) | C73 M54 Y0 K0 (8.5) | 2725 C (7.4) |
+| `indigo-600` | #544DFF | C80 M65 Y0 K0 (10.4) | C80 M65 Y0 K0 (10.4) | **2725 C (8.3)** (brand) |
+| `indigo-700` | #4031D5 | C89 M79 Y0 K0 (8.8) | C90 M83 Y0 K0 (9.2) | 2098 C (5.7) |
+| `indigo-800` | #352CAA | C95 M89 Y0 K0 (4.7) | C95 M95 Y0 K0 (5.2) | 2098 C (2) |
+| `indigo-900` | #2F2D84 | C96 M92 Y0 K5 (0.1) | C96 M100 Y0 K0 (0.2) | **6329 C (0.8)** (brand) |
+| `indigo-950` | #1D1B4C | C95 M92 Y16 K50 (0.1) | C98 M100 Y27 K40 (1.7) | 275 C (1.3) |
+| `indigo-975` | #0E0E26 | C95 M83 Y28 K77 (0.0) | C94 M90 Y44 K72 (1.6) | 5255 C (4) |
 | `red-50` | #FDF2F2 | C1 M6 Y3 K0 (1.2) | C0 M7 Y3 K0 (1.4) | 663 C (5.2) |
 | `red-100` | #FDE3E1 | C0 M14 Y8 K0 (0.8) | C0 M14 Y7 K0 (0.0) | 705 C (3.6) |
 | `red-200` | #FDCBC9 | C0 M26 Y14 K0 (0.8) | C0 M26 Y13 K0 (0.8) | 6275 C (3) |
@@ -337,18 +336,6 @@ For reference: only the brand values above are set. Pantone for the other steps 
 | `teal-900` | #164E49 | C78 M32 Y49 K55 (0.0) | C86 M43 Y64 K43 (0.9) | 6384 C (1.7) |
 | `teal-950` | #082F2D | C81 M42 Y49 K73 (0.0) | C91 M55 Y69 K67 (0.8) | 5467 C (2.7) |
 | `teal-975` | #041817 | C84 M52 Y51 K87 (2.0) | C91 M67 Y73 K84 (1.3) | 5463 C (6.4) |
-| `cyan-50` | #EEFEFE | C7 M0 Y1 K0 (2.7) | C6 M0 Y2 K0 (3.7) | 6148 C (6.4) |
-| `cyan-100` | #D3F9FB | C16 M0 Y5 K0 (4.8) | C16 M0 Y5 K0 (5.9) | 628 C (6.2) |
-| `cyan-200` | #ABF2F7 | C29 M0 Y9 K0 (6.3) | C31 M0 Y8 K0 (7.6) | 317 C (4.5) |
-| `cyan-300` | #6AE8F3 | C45 M0 Y13 K0 (7.5) | C49 M0 Y11 K0 (7.9) | 318 C (4.7) |
-| `cyan-400` | #00D2E6 | C62 M0 Y16 K0 (5.5) | C65 M0 Y14 K0 (6.0) | 2226 C (2.3) |
-| `cyan-500` | #00B7CF | C71 M0 Y17 K0 (0.3) | C71 M0 Y17 K0 (0.6) | **3125 C (2.6)** (brand) |
-| `cyan-600` | #0092AE | C75 M13 Y16 K14 (0.4) | C80 M23 Y24 K2 (0.6) | 632 C (1.1) |
-| `cyan-700` | #05758D | C78 M24 Y21 K29 (0.7) | C85 M36 Y32 K10 (0.0) | 6131 C (1.3) |
-| `cyan-800` | #145F72 | C80 M33 Y27 K39 (0.6) | C87 M46 Y40 K22 (0.7) | 7470 C (1.9) |
-| `cyan-900` | #194E5F | C80 M41 Y30 K48 (0.7) | C89 M55 Y44 K32 (0.0) | 2182 C (1.3) |
-| `cyan-950` | #0B3341 | C85 M49 Y33 K65 (0.0) | C96 M67 Y52 K52 (0.3) | 547 C (2.8) |
-| `cyan-975` | #061920 | C87 M57 Y41 K84 (1.5) | C96 M76 Y65 K78 (1.3) | 5395 C (3.8) |
 | `blue-50` | #F0F6FC | C6 M2 Y1 K0 (1.8) | C5 M2 Y1 K0 (1.8) | 656 C (3.8) |
 | `blue-100` | #DCEBF8 | C15 M4 Y1 K0 (0.8) | C14 M3 Y1 K0 (0.7) | 656 C (3) |
 | `blue-200` | #C1DCF3 | C26 M6 Y0 K0 (0.0) | C25 M6 Y1 K0 (1.0) | 2707 C (2.5) |

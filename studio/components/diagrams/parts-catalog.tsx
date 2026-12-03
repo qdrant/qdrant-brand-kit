@@ -784,14 +784,14 @@ const demos: Record<PartId, Draw> = {
     )
   },
   series: (ctx, p, s, w) => {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 5; i++) {
       ctx.fillStyle = series(p, i)
-      ctx.fillRect(24 + i * ((w - 48) / 6), 70, (w - 48) / 6 - 6, 40)
-      text(ctx, p, s, String(i + 1), 24 + i * ((w - 48) / 6) + 4, 124, {
+      ctx.fillRect(24 + i * ((w - 48) / 5), 70, (w - 48) / 5 - 6, 40)
+      text(ctx, p, s, String(i + 1), 24 + i * ((w - 48) / 5) + 4, 124, {
         size: 10,
       })
     }
-    text(ctx, p, s, "TEAL  BLUE  ORANGE  PURPLE  GREEN  CYAN", 24, 150, {
+    text(ctx, p, s, "TEAL  BLUE  ORANGE  PURPLE  GREEN", 24, 150, {
       size: 10,
     })
   },

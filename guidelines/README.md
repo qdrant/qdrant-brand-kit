@@ -316,13 +316,13 @@ There are no fixed post templates. An agent lays out each creative itself, from 
 
 **Proposed by the design lead (2026-11-30), for the visual designer's review.** These are the creatives' part of the color guidelines ([`primitives/colors/`](../primitives/colors/), "Using color", where every rule has its reasons, and the studio's Color page, Guidelines tab, where each has a visual). Until the visual designer says yes, the rules in sections 2a to 11 hold where they differ.
 
-- **A neutral brand with two accents.** Amaranth is the brand color: the brandmark and the button, the exclamation mark on the piece. Indigo is the secondary color and carries most patterns. Teal, blue, cyan, purple, green, orange and pink are supporting colors, never a pattern or a background.
+- **A neutral brand with two accents.** Amaranth is the brand color: the brandmark and the button, the exclamation mark on the piece. Indigo is the secondary color and carries most patterns. Teal, blue, purple, green, orange and pink are supporting colors, never a pattern or a background.
 - **One family carries the piece,** through the pattern's colorway. Measured on 16 approved creatives (2026-11-25 to 11-30): on an indigo pattern about 80% indigo, 14% neutral, 4% white text and 2% amaranth (the brandmark and the button); on dark neutral 90% neutral; on amaranth (with a yes) about 72% amaranth; with space imagery about 45% image and 37% neutral; the light card about 40% of the canvas. Across creatives, about 7 in 10 indigo, 2 in 10 dark neutral, 1 in 10 amaranth.
 - **Light only as a card or plain.** A white card on a dark pattern, or a plain light background for documents and print. Light patterns stay on hold (section 2a).
 - **On a pattern, text, marks and icons are white.** Never indigo on an indigo pattern, never amaranth on amaranth (section 3). The logo follows section 8: White on a pattern at full strength, never the red brandmark on amaranth.
 - **Small text on a tint, never a title on a solid.** A label on its family's soft tint, in its text color; a button label on a 600 solid. Titles and supporting text sit on neutrals, a dark pattern or the light card.
 - **Gradients stay in one family:** the patterns' colorways (indigo 975 to 800, amaranth 975 to 800, neutral 1000 to 800) and the headshot backgrounds (975 to 700 of the pattern's family, visual designer, 2026-11-25). `gradient.brand` (amaranth into indigo) is unused and is dropped. Never a gradient on text.
-- **Illustration, icons and charts** use indigo or any supporting color, with neutrals, never amaranth. Charts take one order: teal, blue, orange, purple, green, cyan. In a comparison, Qdrant is indigo and the others neutral.
+- **Illustration, icons and charts** use indigo or any supporting color, with neutrals, never amaranth. Charts take one order: teal, blue, orange, purple, green. In a comparison, Qdrant is indigo and the others neutral.
 - **Never by color alone,** and a contrast fail is a hard stop ([`layout/checks.md`](layout/checks.md)).
 
 ## Changing these rules

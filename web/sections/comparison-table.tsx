@@ -14,6 +14,7 @@ import type { HeaderProps } from "../lib/section-props"
 import { tabClass, tabListClass } from "../lib/tabs"
 import { IconTile, toneAt } from "../lib/tone"
 import { type } from "../lib/type"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type ComparisonTableProps = SectionProps & {
   // plans: grouped rows of checks and dashes per plan, the header row sticks on desktop. versus: Qdrant beside
@@ -60,12 +61,13 @@ function CellValue({ value }: { value: Cell }) {
 // column at a time, picked in a row of tabs over the rows (the highlighted plan first), each row its label beside the
 // picked column's value, and that column's button under them.
 function PhoneColumns({ columns, groups, actions, className }: Pick<ComparisonTableProps, "columns" | "groups" | "actions"> & { className?: string }) {
+  const tabRow = useTabRow()
   const uid = React.useId()
   const [picked, setPicked] = React.useState(() => Math.max(0, columns.findIndex((col) => col.highlight)))
   const action = actions?.[picked]
   return (
     <div className={cn("flex flex-col gap-6", className)}>
-      <div role="tablist" aria-label="Columns" className={cn(tabListClass, "self-start")}>
+      <div role="tablist" aria-label="Columns" ref={tabRow} className={cn(tabListClass, "self-start")}>
         {columns.map((col, i) => (
           <button
             key={col.label}

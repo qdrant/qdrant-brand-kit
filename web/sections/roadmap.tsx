@@ -47,7 +47,7 @@ export type RoadmapProps = SectionProps & {
 
 // A product roadmap (2026-12-02, qdrant.tech's /roadmap/): a product filter with each product's count, then each stage
 // with its count and line over a grid of cards (the product, the area in mono, the title, a line, a link). The stage
-// being built now has the active node. Filtering runs in the browser.
+// being built now has the indigo node, the others quiet. Filtering runs in the browser.
 export function Roadmap({
   header,
   products,
@@ -62,6 +62,8 @@ export function Roadmap({
 }: RoadmapProps) {
   const [product, setProduct] = React.useState(products[0]?.id ?? "")
   const all = stages.flatMap((s) => s.items)
+  // The stage being built now is the first of all the stages, so the indigo node stays on it whatever the filter hides.
+  const current = stages[0]?.id
   const byId = new Map(products.map((p) => [p.id, p]))
   const shown = stages
     .map((s) => ({ ...s, items: s.items.filter((i) => i.product === product) }))
@@ -97,7 +99,7 @@ export function Roadmap({
       {shown.length === 0 && emptyText && (
         <p className={type.body}>{emptyText}</p>
       )}
-      {shown.map((stage, s) => (
+      {shown.map((stage) => (
         <section
           key={stage.id}
           aria-labelledby={`${stage.id}-title`}
@@ -105,7 +107,7 @@ export function Roadmap({
         >
           <div className="flex items-start gap-3">
             <span className="flex h-[1lh] shrink-0 items-center text-(length:--qd-font-size-18)">
-              <Node quiet={s !== 0} />
+              <Node quiet={stage.id !== current} />
             </span>
             <div className="flex flex-col gap-2">
               <h2

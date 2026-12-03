@@ -73,6 +73,11 @@ function allPages() {
   return order.map((slug) => ({ slug, name: names[slug] || slug }))
 }
 const PAGES = allPages().filter((p) => (opt.pages ? opt.pages.split(",").includes(p.slug) : !SKIP[p.slug]))
+// The Demo page's slug, which the raster check's exemption for its six screenshots (DEMOS) depends on:
+// studio/app/pages/demo/. If the page is built under another slug, change it here, or its screenshots fail. The
+// report and the log say when no page has this slug.
+const DEMO_PAGE = "demo"
+const NO_DEMO_PAGE = !allPages().some((p) => p.slug === DEMO_PAGE)
 if (opt.pages) {
   for (const s of opt.pages.split(",")) if (!PAGES.some((p) => p.slug === s)) fail(`No page "${s}" in studio/app/pages/`)
 }
@@ -112,7 +117,7 @@ const RULES = {
   errors: { title: "The page runs without errors", source: "browser console and network" },
   scroll: { title: "Use the breakpoints from the primitives", group: "Foundations" },
   contrast: { title: "Follow the color guidelines' contrast steps", group: "Color", extra: "WCAG 2.x AA: 4.5:1, 3:1 for large text" },
-  raster: { title: "No PNG or JPG", group: "Content and originality" },
+  raster: { title: "Supporting visuals are code; people and demos can be media", group: "Content and originality" },
   fonts: { title: "Mona Sans, with ss05 and ss06 on, in the type set's sizes.", group: "Type", intro: true },
   padding: { title: "Lay out on a 1200px container", group: "Foundations" },
   headings: { title: "Headings from 56px, in Medium (a trial)", group: "Type" },
@@ -353,6 +358,18 @@ async function render(browser, base, pg, width, theme) {
 // The checks: each turns a render into findings. A finding: check, severity (fail or warn), where, what, a detail.
 
 const RASTER = /\.(png|jpe?g|webp|avif|gif|bmp)(\?|#|$)/i
+// Photos of people stay photos, and so do the Demo page's six screenshots, loaded from qdrant.tech (design lead,
+// 2026-12-02): only these folders on qdrant.tech pass the raster check, and the demo screenshots only on the Demo
+// page, so any other screenshot or an icon from the site still fails.
+const PEOPLE = [
+  "/img/stars/",
+  "/img/stars-program/hero-portrait-",
+  "/img/customers/",
+  "/img/leadership/",
+  "/img/about-us/team",
+  "/img/carousel/qdrant-people-",
+]
+const DEMOS = [0, 1, 2, 3, 4, 5].map((n) => `/img/demos/demo-${n}.png`)
 const near = (a, b) => {
   const p = (s) => (s.match(/[\d.]+/g) || []).map(Number)
   const x = p(a), y = p(b)
@@ -409,9 +426,9 @@ function checks(r) {
     }
   }
 
-  // Raster images. Blog thumbnails (web/assets/blog, on the blog and a post), GitHub avatars and photos of people
-  // (the Stars, community members), which load from qdrant.tech (design lead, 2026-12-02), are the exceptions. Nothing
-  // but those photos loads from qdrant.tech.
+  // Raster images. The exceptions: blog thumbnails (web/assets/blog, on the blog and a post), GitHub avatars, and,
+  // loaded from qdrant.tech (design lead, 2026-12-02), photos of people (the Stars, community members, the About
+  // page's team) and the Demo page's six screenshots, on the Demo page only. Nothing else loads from qdrant.tech.
   const blogPage = r.page === "blog" || r.page === "blog-post"
   for (const im of m.images) {
     const url = im.url
@@ -426,7 +443,8 @@ function checks(r) {
     const raster = url.startsWith("data:") ? /^data:image\/(png|jpe?g|webp|avif|gif)/i.test(url) : RASTER.test(inner) || /image\/(png|jpe?g|webp|avif|gif)/.test(type)
     if (!raster) continue
     if (u.hostname === "avatars.githubusercontent.com") continue
-    if (u.hostname === "qdrant.tech") continue
+    if (u.hostname === "qdrant.tech" && PEOPLE.some((p) => inner.startsWith(p))) continue
+    if (u.hostname === "qdrant.tech" && r.page === DEMO_PAGE && DEMOS.includes(inner)) continue
     if (inner.includes("/web/assets/blog/") && blogPage) continue
     const name = url.startsWith("data:") ? url.slice(0, 40) + "…" : inner.split("/").slice(-3).join("/")
     add("raster", "fail", im.section, `Raster image ${name} (${im.how} on \`${im.el}\`)${im.inProduct ? " in a product screen" : ""}`, null)
@@ -572,6 +590,7 @@ function markdown(ctx, findings, renders) {
   L.push(`# Website review, ${ctx.date}`, "")
   L.push(`Commit \`${ctx.commit}\` on \`${ctx.branch}\`${ctx.dirty ? " (with uncommitted changes)" : ""}. Studio at ${ctx.base} (${ctx.how}). ${renders.length} renders: ${PAGES.length} pages at ${WIDTHS.join(", ")}px, ${THEMES.join(" and ")}${opt.motion ? "" : ", reduced motion"}. Left out: ${Object.entries(SKIP).map(([k, v]) => `${k} (${v})`).join("; ")}.`, "")
   L.push("Automatic checks only. What they can't judge is listed at the end: look at the renders for it.", "")
+  if (NO_DEMO_PAGE) L.push(`Note: no page has the slug \`${DEMO_PAGE}\` (studio/app/pages/${DEMO_PAGE}/), so the Demo page's six screenshots are allowed nowhere. If the Demo page has another slug, set DEMO_PAGE in review/web/review.mjs.`, "")
   L.push("| Page | Fail | Warn | " + ORDER.map((c) => NAMES[c]).join(" | ") + " |")
   L.push("| --- | --: | --: | " + ORDER.map(() => "--:").join(" | ") + " |")
   for (const p of PAGES) {
@@ -683,6 +702,7 @@ function git(...a) {
 
 async function main() {
   const { base, how } = await server()
+  if (NO_DEMO_PAGE) log(`Note: no page has the slug "${DEMO_PAGE}", so the Demo page's screenshots are allowed nowhere (DEMO_PAGE in review.mjs).`)
   log(`Studio: ${base} (${how}). Writing to ${OUT}`)
   const browser = await chromium.launch({ executablePath: findChrome() })
   const jobs = []

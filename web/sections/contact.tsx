@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { Button } from "@qdrant/design-system/components/ui/button"
 import { Checkbox } from "@qdrant/design-system/components/ui/checkbox"
-import { Field, FieldLabel, FieldLegend, FieldSet } from "@qdrant/design-system/components/ui/field"
+import { Field, FieldError, FieldLabel, FieldLegend, FieldSet } from "@qdrant/design-system/components/ui/field"
 import { Input } from "@qdrant/design-system/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@qdrant/design-system/components/ui/native-select"
 import { Textarea } from "@qdrant/design-system/components/ui/textarea"
@@ -40,14 +40,15 @@ function FieldControl({ field, id }: { field: FormField; id: string }) {
   return <Input id={id} name={field.name} type={field.type} required={field.required} placeholder={field.placeholder} />
 }
 
-// One choice of a field's options as the website's tab pills, the first chosen at first.
+// One choice of a field's options as the website's tab pills. None is chosen at first, so the form never sends an
+// answer the person didn't pick; a required one is checked by the browser like any required field.
 function RadioPills({ field }: { field: FormField }) {
-  const [value, setValue] = React.useState(field.options?.[0] ?? "")
+  const [value, setValue] = React.useState("")
   return (
-    <div className={cn(tabListClass, "self-start")}>
+    <div className={cn(tabListClass, "self-start flex-wrap")}>
       {field.options?.map((o) => (
         <label key={o} className={tabClass(o === value, "cursor-pointer has-focus-visible:ring-(length:--qd-ui-focus-width) has-focus-visible:ring-(--qd-ui-focus-color)")}>
-          <input type="radio" name={field.name} value={o} checked={o === value} onChange={() => setValue(o)} className="sr-only" />
+          <input type="radio" name={field.name} value={o} required={field.required} checked={o === value} onChange={() => setValue(o)} className="sr-only" />
           {o}
         </label>
       ))}
@@ -56,20 +57,39 @@ function RadioPills({ field }: { field: FormField }) {
 }
 
 // A site form on a plate (2026-11-21): its title, its fields with the site's labels, fine print and the submit
-// button. Not wired: it goes nowhere until a page connects it. Shared by the contact and sign-up sections.
+// button. Not wired: it goes nowhere until a page connects it. Shared by the contact and sign-up sections. The
+// browser checks the required fields; a required group of checkboxes, which it can't check, is checked on submit:
+// with none ticked, the group says so and takes the focus.
 export function SiteForm({ form, className }: { form: FormSpec; className?: string }) {
   const baseId = React.useId()
+  const [missing, setMissing] = React.useState<string[]>([])
+  const onSubmit = (e: React.FormEvent<HTMLElement>) => {
+    e.preventDefault()
+    const formEl = e.currentTarget as HTMLFormElement
+    const data = new FormData(formEl)
+    const empty = form.fields
+      .filter((f) => f.type === "choices" && f.required && data.getAll(f.name).length === 0)
+      .map((f) => f.name)
+    setMissing(empty)
+    if (empty[0]) formEl.querySelector<HTMLElement>(`[data-group="${empty[0]}"] [role="checkbox"]`)?.focus()
+  }
   return (
-    <Plate as="form" className={cn("flex flex-col gap-6 rounded-xl p-6 md:p-8", className)} action="#" onSubmit={(e) => e.preventDefault()}>
+    <Plate as="form" className={cn("flex flex-col gap-6 rounded-xl p-6 md:p-8", className)} action="#" onSubmit={onSubmit}>
       {form.title && <h3 className={heading.card}>{form.title}</h3>}
       <div className="grid gap-5 sm:grid-cols-2">
         {form.fields.map((field) => {
           const fieldId = `${baseId}-${field.name}`
-          // A choice among options: one (radio, the website's tab pills in a tray, the first chosen) or any
+          // A choice among options: one (radio, the website's tab pills in a tray, none chosen at first) or any
           // (choices, checkboxes), in a fieldset named by its label.
           if (field.type === "radio" || field.type === "choices") {
             return (
-              <FieldSet key={field.name} className="gap-1 sm:col-span-2">
+              <FieldSet
+                key={field.name}
+                className="gap-1 sm:col-span-2"
+                data-group={field.name}
+                data-invalid={missing.includes(field.name) || undefined}
+                aria-describedby={missing.includes(field.name) ? `${fieldId}-error` : undefined}
+              >
                 <FieldLegend variant="label">
                   {field.label}
                   {field.required && (
@@ -84,7 +104,12 @@ export function SiteForm({ form, className }: { form: FormSpec; className?: stri
                   <div className="grid gap-3 sm:grid-cols-2">
                     {field.options?.map((o) => (
                       <Field key={o} orientation="horizontal">
-                        <Checkbox id={`${fieldId}-${o}`} name={field.name} value={o} />
+                        <Checkbox
+                          id={`${fieldId}-${o}`}
+                          name={field.name}
+                          value={o}
+                          onCheckedChange={() => setMissing((m) => m.filter((n) => n !== field.name))}
+                        />
                         <FieldLabel htmlFor={`${fieldId}-${o}`} className={cn(type.small, "font-normal")}>
                           {o}
                         </FieldLabel>
@@ -92,6 +117,7 @@ export function SiteForm({ form, className }: { form: FormSpec; className?: stri
                     ))}
                   </div>
                 )}
+                {missing.includes(field.name) && <FieldError id={`${fieldId}-error`}>Choose at least one.</FieldError>}
               </FieldSet>
             )
           }

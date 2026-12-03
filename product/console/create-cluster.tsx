@@ -327,10 +327,11 @@ function ProviderCard({
               className={cn(pressed, "h-11")}
             >
               {p === "hybrid" ? (
-                // The Console's Hybrid Cloud icon is a cyan cloud (nearest cyan-500), not Lucide: CloudSync.
+                // The Console's Hybrid Cloud icon is a cyan cloud, not Lucide: CloudSync, in blue (the palette has no cyan
+                // since 2026-12-03).
                 <CloudSync
                   aria-hidden
-                  className="size-5 text-(--qd-color-cyan-400) light:text-(--qd-color-cyan-600)"
+                  className="size-5 text-(--qd-color-blue-400) light:text-(--qd-color-blue-600)"
                 />
               ) : (
                 <CloudLogo provider={p} alt="" />

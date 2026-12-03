@@ -33,8 +33,8 @@ function FitColumn({ column, kind }: { column: Column; kind: "use" | "avoid" }) 
       <ul className="flex flex-col">
         {column.items.map((item) => (
           <li key={item.title} className="flex gap-3 border-t border-(--web-line) py-5 last:pb-0">
-            {/* A 14px icon on a 24px tile, the height of the item's title line, so it reads at the title's size; an X in
-                the error color (design lead, 2026-12-02). */}
+            {/* A 14px icon on a 24px tile, a little taller than the item's title line (20.8px), so it reads at the
+                title's size; an X in the error color (design lead, 2026-12-02). */}
             <IconTile name={kind === "use" ? "Check" : "X"} tone={kind === "use" ? "teal" : "error"} size="xs" />
             <div className="flex flex-col gap-1.5">
               <h4 className={heading.item}>{item.title}</h4>

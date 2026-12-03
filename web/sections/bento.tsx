@@ -20,6 +20,9 @@ import { heading, type } from "../lib/type"
 export type BentoProps = SectionProps & {
   // Left out where the site's section has no heading (2026-12-02, the Security page's enterprise cards).
   header?: HeaderProps
+  // With no header, an H2 that only screen readers read, so the cards' H3s don't fall under the section before
+  // (2026-12-03, the review of the Security page).
+  label?: string
   // checklist: a large tile with a checklist beside three captioned media tiles (list and tiles). cards
   // (2026-11-24): 4, 5 or 6 cards (cards), arranged by how many there are.
   layout?: "checklist" | "cards"
@@ -28,7 +31,7 @@ export type BentoProps = SectionProps & {
   // The small tiles: a caption each, over a media slot, or over its own visual (web/visuals) when a page gives one
   // (2026-11-26, the home page's enterprise tiles).
   tiles?: (string | { title: string; visual?: React.ReactNode })[]
-  // Cards for the cards layout: an icon, a title and a line each, 3 to 6 of them, with a tag and a link where the
+  // Cards for the cards layout: an icon, a title and a line each, 4 to 6 of them, with a tag and a link where the
   // site has them; a card's own visual fills its media slot.
   cards?: Feature[]
   // false: no placeholder in a large card's media slot; it shows only a card's own visual (2026-12-02, the Security
@@ -39,8 +42,6 @@ export type BentoProps = SectionProps & {
 // The cards layout's arrangement on a 6-column grid, by count (design lead, 2026-11-24), and where each card's media
 // slot sits: "top" above its text, "side" beside it (text left, media right, from 1024px; under it before), "below"
 // under it.
-// - 3 (2026-12-02, qdrant.tech's startup benefits): a full-width card, then two halves; no media, so the cards are
-//   text and icon only until a page has visuals for them.
 // - 4: wide and narrow, then narrow and wide; the wide ones have media on top.
 // - 5: two halves, then three thirds; the halves have media on top.
 // - 6 (design lead, 2026-12-02): a tall card on the left, a wide one beside it with two small ones under it, then a
@@ -48,7 +49,6 @@ export type BentoProps = SectionProps & {
 //   small ones under their text. On tablets the tall and the first wide card take the full row, the rest pair up.
 type Place = { span: string; media?: "top" | "side" | "below"; md?: string }
 const arrangements: Record<number, Place[]> = {
-  3: [{ span: "lg:col-span-6" }, { span: "lg:col-span-3" }, { span: "lg:col-span-3" }],
   4: [
     { span: "lg:col-span-4", media: "top" },
     { span: "lg:col-span-2" },
@@ -73,7 +73,7 @@ const arrangements: Record<number, Place[]> = {
 }
 
 // Tiles of different sizes in one grid (2026-11-21). checklist: a large tile with a checklist beside smaller tiles,
-// each a caption over a media slot. cards: 3 to 6 cards arranged by count (see arrangements). Every tile is a
+// each a caption over a media slot. cards: 4 to 6 cards arranged by count (see arrangements). Every tile is a
 // plate; the media slots are placeholders until a page supplies them.
 export function Bento({
   header,
@@ -81,7 +81,8 @@ export function Bento({
   list,
   tiles = [],
   cards = [],
-  media = true,
+  label,
+  media: placeholders = true,
   tones = "mixed",
   theme,
   surface,
@@ -100,6 +101,7 @@ export function Bento({
       className={className}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
     >
+      {!header && label && <h2 className="sr-only">{label}</h2>}
       {header && (
         <SectionHeader
           layout="action"
@@ -134,18 +136,23 @@ export function Bento({
             const fullOnMd =
               i === 0 ||
               (i === cards.length - 1 && (cards.length - 1) % 2 === 1)
-            // A card's own visual fills its media slot; without one, a placeholder, unless the page turns them off.
-            const slot = place.media && (card.visual ? (
-              <div className="flex min-h-44 flex-1 items-center justify-center">{card.visual}</div>
-            ) : media && (
-              <MediaFrame
-                label="Image"
-                className={cn(
-                  "aspect-auto min-h-44 flex-1 rounded-lg border-0 bg-transparent",
-                  place.media === "side" && "lg:min-h-56"
-                )}
-              />
-            ))
+            // A card's own visual fills its media slot; with media={false}, a card without one has no slot, its text
+            // at the top like the cards beside it.
+            const media = !place.media ? null : card.visual ? (
+              <div className="flex min-h-44 flex-1 items-center justify-center">
+                {card.visual}
+              </div>
+            ) : (
+              placeholders && (
+                <MediaFrame
+                  label="Image"
+                  className={cn(
+                    "aspect-auto min-h-44 flex-1 rounded-lg border-0 bg-transparent",
+                    place.media === "side" && "lg:min-h-56"
+                  )}
+                />
+              )
+            )
             return (
               <Plate
                 as="li"
@@ -158,18 +165,37 @@ export function Bento({
                   place.media === "side" && "lg:flex-row lg:items-end"
                 )}
               >
-                {(place.media === "top" || place.media === "side") && slot && (
-                  <div className={cn("flex flex-1 flex-col", place.media === "side" && "order-last lg:self-stretch")}>
-                    {slot}
+                {media && (place.media === "top" || place.media === "side") && (
+                  <div
+                    className={cn(
+                      "flex flex-1 flex-col",
+                      place.media === "side" && "order-last lg:self-stretch"
+                    )}
+                  >
+                    {media}
                   </div>
                 )}
-                <div className={cn("flex flex-col gap-3", place.media === "side" && "lg:w-2/5 lg:shrink-0")}>
-                  {card.tag && <p className={cn(type.xsmall, "font-mono uppercase")}>{card.tag}</p>}
+                <div
+                  className={cn(
+                    "flex flex-col gap-3",
+                    place.media === "side" && "lg:w-2/5 lg:shrink-0"
+                  )}
+                >
+                  {card.tag && (
+                    <p className={cn(type.xsmall, "font-mono uppercase")}>
+                      {card.tag}
+                    </p>
+                  )}
                   {/* A card's icon is bare, without a tile, in its color family, at the title's size: 20px (design
                       lead, 2026-12-01). */}
                   <div className="flex items-center gap-3">
                     {card.icon && (
-                      <span className={cn(`web-tone-${tone}`, "flex shrink-0 text-(--tone-fg) [&_svg]:size-5")}>
+                      <span
+                        className={cn(
+                          `web-tone-${tone}`,
+                          "flex shrink-0 text-(--tone-fg) [&_svg]:size-5"
+                        )}
+                      >
                         <Icon name={card.icon} />
                       </span>
                     )}
@@ -186,7 +212,7 @@ export function Bento({
                     </ArrowLink>
                   )}
                 </div>
-                {place.media === "below" && slot}
+                {place.media === "below" && media}
               </Plate>
             )
           })}

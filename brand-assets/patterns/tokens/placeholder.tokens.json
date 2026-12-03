@@ -106,7 +106,7 @@
     "secondary": {
       "50": {
         "$type": "color",
-        "$value": "#E1E7FF",
+        "$value": "#E0E8FF",
         "$description": "Legacy name for color.indigo.100, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -116,7 +116,7 @@
       },
       "100": {
         "$type": "color",
-        "$value": "#E1E7FF",
+        "$value": "#E0E8FF",
         "$description": "Legacy name for color.indigo.100, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -126,7 +126,7 @@
       },
       "200": {
         "$type": "color",
-        "$value": "#C9D1FF",
+        "$value": "#C6D2FF",
         "$description": "Legacy name for color.indigo.200, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -136,7 +136,7 @@
       },
       "300": {
         "$type": "color",
-        "$value": "#8385FF",
+        "$value": "#7B88FF",
         "$description": "Legacy name for color.indigo.400, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -146,7 +146,7 @@
       },
       "400": {
         "$type": "color",
-        "$value": "#8385FF",
+        "$value": "#7B88FF",
         "$description": "Legacy name for color.indigo.400, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -156,7 +156,7 @@
       },
       "500": {
         "$type": "color",
-        "$value": "#6047FF",
+        "$value": "#544DFF",
         "$description": "Legacy name for color.indigo.600, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -166,7 +166,7 @@
       },
       "600": {
         "$type": "color",
-        "$value": "#6047FF",
+        "$value": "#544DFF",
         "$description": "Legacy name for color.indigo.600, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -176,7 +176,7 @@
       },
       "700": {
         "$type": "color",
-        "$value": "#4A2CD3",
+        "$value": "#4031D5",
         "$description": "Legacy name for color.indigo.700, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -186,7 +186,7 @@
       },
       "800": {
         "$type": "color",
-        "$value": "#3D29A9",
+        "$value": "#352CAA",
         "$description": "Legacy name for color.indigo.800, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -196,7 +196,7 @@
       },
       "900": {
         "$type": "color",
-        "$value": "#352B83",
+        "$value": "#2F2D84",
         "$description": "Legacy name for color.indigo.900, kept only for meshes stored in Design Lab before 2026-11-24. Use the primitive name.",
         "$extensions": {
           "qdrant": {
@@ -522,7 +522,7 @@
     "indigo": {
       "50": {
         "$type": "color",
-        "$value": "#EFF2FF",
+        "$value": "#EEF2FF",
         "$description": "From color.indigo.50 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -532,7 +532,7 @@
       },
       "100": {
         "$type": "color",
-        "$value": "#E1E7FF",
+        "$value": "#E0E8FF",
         "$description": "From color.indigo.100 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -542,7 +542,7 @@
       },
       "200": {
         "$type": "color",
-        "$value": "#C9D1FF",
+        "$value": "#C6D2FF",
         "$description": "From color.indigo.200 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -552,7 +552,7 @@
       },
       "300": {
         "$type": "color",
-        "$value": "#A8B2FF",
+        "$value": "#A3B4FF",
         "$description": "From color.indigo.300 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -562,7 +562,7 @@
       },
       "400": {
         "$type": "color",
-        "$value": "#8385FF",
+        "$value": "#7B88FF",
         "$description": "From color.indigo.400 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -572,7 +572,7 @@
       },
       "500": {
         "$type": "color",
-        "$value": "#695DFD",
+        "$value": "#5E61FF",
         "$description": "From color.indigo.500 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -582,7 +582,7 @@
       },
       "600": {
         "$type": "color",
-        "$value": "#6047FF",
+        "$value": "#544DFF",
         "$description": "From color.indigo.600 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -592,7 +592,7 @@
       },
       "700": {
         "$type": "color",
-        "$value": "#4A2CD3",
+        "$value": "#4031D5",
         "$description": "From color.indigo.700 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -602,7 +602,7 @@
       },
       "800": {
         "$type": "color",
-        "$value": "#3D29A9",
+        "$value": "#352CAA",
         "$description": "From color.indigo.800 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -612,7 +612,7 @@
       },
       "900": {
         "$type": "color",
-        "$value": "#352B83",
+        "$value": "#2F2D84",
         "$description": "From color.indigo.900 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -622,7 +622,7 @@
       },
       "950": {
         "$type": "color",
-        "$value": "#201A4B",
+        "$value": "#1D1B4C",
         "$description": "From color.indigo.950 (primitives/colors).",
         "$extensions": {
           "qdrant": {
@@ -632,7 +632,7 @@
       },
       "975": {
         "$type": "color",
-        "$value": "#100D26",
+        "$value": "#0E0E26",
         "$description": "From color.indigo.975 (primitives/colors).",
         "$extensions": {
           "qdrant": {

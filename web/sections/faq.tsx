@@ -18,6 +18,7 @@ import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { type } from "../lib/type"
 import { tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type FaqProps = SectionProps & {
   // narrow: a centered 800px column. split: the heading on the left, the questions on the right. categories: tabs
@@ -34,7 +35,7 @@ function Questions({ items }: { items: FaqItem[] }) {
   return (
     <Accordion className="rounded-none border-0 border-y border-(--web-line)">
       {items.map((item) => (
-        <AccordionItem key={item.question} value={item.question} disabled={!item.answer} className="border-(--web-line) data-open:bg-transparent">
+        <AccordionItem key={item.question} value={item.question} disabled={!item.answer && !item.list?.length} className="border-(--web-line) data-open:bg-transparent">
           <AccordionTrigger className="py-5 text-(length:--qd-font-size-16) leading-(--qd-line-height-150) font-medium text-foreground hover:no-underline hover:text-(--web-link) aria-expanded:text-foreground">
             {item.question}
           </AccordionTrigger>
@@ -45,7 +46,7 @@ function Questions({ items }: { items: FaqItem[] }) {
               </p>
             )}
             {item.list && (
-              <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-(--web-line-strong)">
+              <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-(--web-line-strong)">
                 {item.list.map((li) => (
                   <li key={li}>
                     <Inline text={li} />
@@ -62,6 +63,7 @@ function Questions({ items }: { items: FaqItem[] }) {
 
 // Questions and answers (2026-11-21): the site's own questions, word for word, in an accordion.
 export function Faq({ layout = "narrow", header, items = [], categories = [], theme, surface, pattern, cardPattern, id, className }: FaqProps) {
+  const tabRow = useTabRow()
   const [active, setActive] = React.useState(0)
   const tabsId = React.useId()
   const actions = header.action ? (
@@ -85,7 +87,7 @@ export function Faq({ layout = "narrow", header, items = [], categories = [], th
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         <SectionHeader layout={actions ? "action" : "stacked"} kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
         <div className="flex flex-col gap-8">
-          <div role="tablist" aria-label="Categories" className={cn(tabListClass, "self-start")}>
+          <div role="tablist" aria-label="Categories" ref={tabRow} className={cn(tabListClass, "self-start")}>
             {categories.map((c, i) => {
               const on = i === active
               return (

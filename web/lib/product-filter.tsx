@@ -4,6 +4,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Tone } from "./tone"
 import { tabClass, tabListClass } from "./tabs"
+import { useTabRow } from "./use-tab-row"
 
 // A product, as the changelog and the roadmap tell them apart (2026-12-02): its name, a line for the tab's tooltip, and
 // the color family of its dot.
@@ -20,7 +21,6 @@ const dots: Record<Tone, string> = {
   teal: "bg-(--web-tone-teal-fg)",
   blue: "bg-(--web-tone-blue-fg)",
   purple: "bg-(--web-tone-purple-fg)",
-  cyan: "bg-(--web-tone-cyan-fg)",
   green: "bg-(--web-tone-green-fg)",
   orange: "bg-(--web-tone-orange-fg)",
   pink: "bg-(--web-tone-pink-fg)",
@@ -44,7 +44,7 @@ export function ProductDot({
 // A product's tag on an entry or a card: its dot and its name.
 export function ProductTag({ product }: { product: ProductOption }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-sm text-foreground">
+    <span className="inline-flex items-center gap-2 text-sm text-foreground">
       <ProductDot tone={product.tone} />
       {product.label}
     </span>
@@ -72,10 +72,12 @@ export function FilterTabs<T extends string>({
   onChange: (id: T) => void
   className?: string
 }) {
+  const tabRow = useTabRow()
   return (
     <div
       role="group"
       aria-label={label}
+      ref={tabRow}
       className={cn(tabListClass, className)}
     >
       {options.map((o) => (

@@ -27,7 +27,7 @@ export const withWithout = defineSection<WithWithoutProps>({
     use: ["On a product page, so readers can tell quickly whether it fits them and where to go if it doesn't."],
     rules: [
       "Both lists come from the product page, word for word. Never write a reason for the layout.",
-      "Checks sit in teal tiles, x marks in the error color, red (design lead, 2026-12-02; orange before), both icons at 14px on 24px tiles, the height of the item's 16px title line, so the mark reads at the title's size (design lead, 2026-12-02; 40px tiles were too large).",
+      "Checks sit in teal tiles, x marks in the error color, red (design lead, 2026-12-02; orange before), both icons at 14px on 24px tiles, a little taller than the item's 16px title line (20.8px at its 130% line height), so the mark reads at the title's size (design lead, 2026-12-02; 40px tiles were too large).",
       "Three items a side reads best; keep the two sides close in length.",
     ],
     anatomy: [
