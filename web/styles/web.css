@@ -585,6 +585,18 @@
 .web-tok-property { color: var(--web-code-property); }
 .web-tok-comment { color: var(--muted-foreground); }
 
+/* Code never scrolls sideways (design lead, 2026-12-02): a long line wraps, at a space when it can and anywhere in a
+   long word or URL, and its wrapped part hangs two characters in from where the line's text starts, so it reads as
+   the same line. Each line is a span from Code's `block` mode (lib/code.tsx), --indent its leading spaces plus 2. */
+.web-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.web-code-line {
+  display: block;
+  min-height: 1lh;
+  padding-left: calc(var(--indent, 2) * 1ch);
+  text-indent: calc(var(--indent, 2) * -1ch);
+}
+.web-code-lead { white-space: pre; }
+
 /* A text link: indigo, underlined on hover. A title that is a link but reads as text (a card's title) is
    .web-link-quiet: the text color, indigo on hover. */
 .web-link {

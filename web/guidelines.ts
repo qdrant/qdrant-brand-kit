@@ -182,6 +182,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/copy-button.tsx",
       },
       {
+        title: "Code never scrolls sideways",
+        text: "No code on the website scrolls sideways, at any width: code panels, code tabs, a code showcase and its response, an article's code and install commands. A line too long for its panel wraps, at a space when it can and inside a long word or URL when it can't, and its wrapped part hangs two characters in from where the line's text starts, so it reads as the same line and the indentation still shows the structure. The code itself is never changed to fit: no line breaks added, nothing cut, and copying it, by the button or by hand, gives the exact code. Where a copy button sits in the code's corner, the code keeps clear of it.",
+        decided: "Design lead, 2026-12-02",
+        source: "web/lib/code.tsx (Code's block mode), web/styles/web.css (.web-code)",
+      },
+      {
         title:
           "Charts: Qdrant in amaranth, the rest in indigo and the supporting colors",
         text: "A chart takes indigo and the supporting colors. Amaranth is only for Qdrant itself: in a comparison, like a benchmark, Qdrant's series is amaranth, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo). Every chart has labels or a legend, never color alone.",

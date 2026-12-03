@@ -43,8 +43,8 @@ export function CodeTabs({
         {/* Copies the open tab's code (design lead, 2026-12-02). */}
         {tab && <CopyButton text={tab.code} label={`Copy ${tab.label} code`} className="ml-auto" />}
       </div>
-      <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
-        {tab && <Code code={tab.code} language={tab.language ?? "text"} />}
+      <pre className="web-code p-5 font-mono text-[13px] leading-relaxed text-foreground">
+        {tab && <Code code={tab.code} language={tab.language ?? "text"} block />}
       </pre>
     </figure>
   )
