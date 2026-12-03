@@ -74,4 +74,16 @@ export const webPageComponents: Record<string, Page> = {
     () => import("@qdrant/web/pages/startups"),
     (m) => m.StartupsPage
   ),
+  partners: lazy(
+    () => import("@qdrant/web/pages/partners"),
+    (m) => m.PartnersPage
+  ),
+  services: lazy(
+    () => import("@qdrant/web/pages/services"),
+    (m) => m.ServicesPage
+  ),
+  integrations: lazy(
+    () => import("@qdrant/web/pages/integrations"),
+    (m) => m.IntegrationsPage
+  ),
 }

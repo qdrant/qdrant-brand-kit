@@ -7,6 +7,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@qdrant/design-sys
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Integration } from "../content/listings"
+import { BrandLogo, hasBrandLogo } from "../lib/brand-logo"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -33,9 +34,15 @@ function Card({ item, showCategory }: { item: Integration; showCategory: boolean
         href={item.href}
         className="group flex flex-1 flex-col gap-3 rounded-xl p-5 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)"
       >
+        {/* Its logo in one color, at an even optical size in a 32px row (design lead, 2026-12-02), above the name, so
+            silent to screen readers. */}
+        {item.logo && hasBrandLogo(item.logo) && (
+          <span className="flex h-8 items-center">
+            <BrandLogo id={item.logo} decorative optical={{ area: 1000, max: 32 }} className="max-w-36 text-foreground" />
+          </span>
+        )}
         <div className="flex items-start justify-between gap-3">
-          {/* The integration's name stands in for its logo until the file is exported. */}
-          <h3 className={cn(heading.card, "text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)")}>{item.name}</h3>
+          <h3 className={cn(heading.card, "group-hover:text-(--web-link)")}>{item.name}</h3>
           {showCategory && (
             <span className="shrink-0 rounded-sm border border-(--web-line) px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground uppercase">
               {item.category}

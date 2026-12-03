@@ -24,6 +24,9 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/web/pages/events", label: "Events", group: "Developers" },
   { href: "/web/pages/stars", label: "Qdrant Stars", group: "Developers" },
   { href: "/web/pages/startups", label: "Startup Program", group: "Developers" },
-  // The Resources menu's Trust (design lead, 2026-12-02).
+  // The Resources menu: Implement, then Trust (design lead, 2026-12-02).
+  { href: "/web/pages/partners", label: "Partners", group: "Resources" },
+  { href: "/web/pages/services", label: "Services", group: "Resources" },
+  { href: "/web/pages/integrations", label: "Integrations", group: "Resources" },
   { href: "/web/pages/bug-bounty", label: "Bug Bounty", group: "Resources" },
 ]
