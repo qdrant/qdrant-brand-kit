@@ -50,7 +50,7 @@ export const eventsPage = {
       date: "2026-10-13",
       type: "conference",
       title: "In The Loop | n8n conference",
-      text: "We will be at n8n's inaugaral conference! Come say hello.",
+      text: "We will be at n8n's inaugural conference! Come say hello.",
       location: "Berlin",
       href: "#",
     },
