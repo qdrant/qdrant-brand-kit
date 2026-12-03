@@ -134,8 +134,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Links are indigo",
-        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). A link inside running text, in a paragraph or a note, is always underlined (underline underline-offset-4): indigo is 2.8:1 against the body text on dark and 2.1:1 on light, under the 3:1 WCAG asks when color alone sets a link apart (2026-11-30). Links that stand alone (ArrowLink, menus, card titles) underline only on hover. Menus and the footer keep their own hover. Calls to action are buttons, never links.",
-        decided: "Design lead, 2026-11-22, 2026-11-24 and 2026-11-30",
+        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). Every text link underlines on hover only, a link inside running text (a paragraph or a note) too (2026-12-03). Menus and the footer keep their own hover. Calls to action are buttons, never links.",
+        decided: "Design lead, 2026-11-22, 2026-11-24, 2026-11-30 and 2026-12-03",
         source: "web/styles/web.css",
       },
       {
