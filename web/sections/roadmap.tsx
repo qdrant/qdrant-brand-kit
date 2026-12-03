@@ -105,7 +105,7 @@ export function Roadmap({
         >
           <div className="flex items-start gap-3">
             <span className="flex h-[1lh] shrink-0 items-center text-(length:--qd-font-size-18)">
-              <Node solid active={s === 0} />
+              <Node quiet={s !== 0} />
             </span>
             <div className="flex flex-col gap-2">
               <h2
