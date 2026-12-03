@@ -718,6 +718,16 @@ const groups: { title: string; hint: string; items: Omit<Exploration, "code">[] 
       },
     ],
   },
+  {
+    title: "Hero visuals: the v1 pages (proposals)",
+    hint: "The four pages whose hero has a visual on qdrant.tech get a new one (design lead, 2026-12-02), with the home page's planet as the bar: Community (a galaxy, three.js), Qdrant Stars (the portraits as a constellation, SVG), Startup Program (a launch trail, three.js) and Partners (the partner network on a dotted globe, the light kit). Shown with the home hero's copy; each page passes its own once it's kept.",
+    items: [
+      { section: "hero", variant: "home", slot: "background", pattern: "", visual: "hero-community", tone: "secondary" },
+      { section: "hero", variant: "home", slot: "background", pattern: "", visual: "hero-stars", tone: "secondary" },
+      { section: "hero", variant: "home", slot: "background", pattern: "", visual: "hero-startups", tone: "secondary" },
+      { section: "hero", variant: "home", slot: "background", pattern: "", visual: "hero-partners", tone: "secondary" },
+    ],
+  },
 ]
 
 // Shown by component (2026-11-26): one group per section, in the registry's order (the order of "Try your own"), its
