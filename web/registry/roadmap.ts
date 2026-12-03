@@ -30,7 +30,7 @@ export const roadmap = defineSection<RoadmapProps>({
     rules: [
       "Only real plans, in the team's words. A roadmap is direction, not a schedule: no dates.",
       "One product at a time, the first chosen at first; each filter tab shows its count.",
-      "The stage being built now comes first, with the active node. A later stage never takes it, even when a product has nothing in progress.",
+      "The stage being built now comes first, its node in indigo; the others are quiet. A later stage never takes the indigo node, even when a product has nothing in progress.",
       "A plan links out only when there's something to follow (an issue, a post).",
     ],
     anatomy: [

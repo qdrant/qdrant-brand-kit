@@ -49,7 +49,7 @@ function NoteMark({ note }: { note: string }) {
 function Part({ part, node }: { part: ArchitecturePart; node?: "left" | "right" }) {
   return (
     <Plate pattern="" className="flex min-h-14 flex-col justify-center gap-1 overflow-visible rounded-lg px-4 py-3">
-      {node && <Node solid className={cn("absolute top-1/2 -translate-y-1/2", node === "left" ? "-left-1" : "-right-1")} />}
+      {node && <Node className={cn("absolute top-1/2 -translate-y-1/2", node === "left" ? "-left-1" : "-right-1")} />}
       <span className="text-sm text-foreground">{part.name}</span>
       {part.detail && <span className="text-xs break-words text-muted-foreground">{part.detail}</span>}
     </Plate>
