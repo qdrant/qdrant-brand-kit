@@ -34,7 +34,8 @@ export function SectionHeader({
   // A left-aligned heading block is one box as wide as its text's reading measure (design lead, 2026-12-01): the
   // kicker, title and description wrap at the same edge. The box sets the lead's 18px so its 52ch is the description's
   // own measure. A page's H1 (a hero) keeps its layout's width: at 56px the measure would break it into three or four
-  // lines. A centered block grows wider for balance instead: the title up to 1024px, the text up to 768px.
+  // lines. A centered block grows wider for balance instead, still counted in characters (web.css): the title up to
+  // about 45 at its own size, the text up to about 77.
   const centered = align === "center"
   const box = Heading === "h1" || centered ? undefined : "max-w-(--web-measure) text-(length:--qd-font-size-18)"
   // The kicker starts with a node, the same hexagon as where the page's lines meet (web.css), centered on the
@@ -42,13 +43,13 @@ export function SectionHeader({
   const kickerEl = kicker ? (
     <p className={cn(type.kicker, "flex items-start gap-2.5")}>
       <span className="flex h-[1lh] shrink-0 items-center">
-        <Node blink filled />
+        <Node blink />
       </span>
       {kicker}
     </p>
   ) : null
   const descriptionEl = description ? (
-    <p className={cn(type.lead, "text-pretty", centered && "mx-auto max-w-3xl")}>
+    <p className={cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)")}>
       {/* A string can mark `code`, **bold** and [links](href) (2026-12-02). */}
       {typeof description === "string" ? <Inline text={description} /> : description}
     </p>
@@ -92,7 +93,7 @@ export function SectionHeader({
       )}
     >
       {kickerEl}
-      <Heading className={cn(titleClass, centered && "max-w-5xl")}>{title}</Heading>
+      <Heading className={cn(titleClass, centered && "max-w-(--web-measure-title)")}>{title}</Heading>
       {descriptionEl}
       {actions && (
         <div className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</div>
