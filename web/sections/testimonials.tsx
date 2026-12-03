@@ -56,12 +56,14 @@ function CompanyMark({ name, className }: { name: string; className?: string }) 
   return <span className={cn("font-display text-xl font-medium tracking-tight text-muted-foreground", className)}>{name}</span>
 }
 
-// A quote large enough to carry a section: H6 on phones, H5 from md, H4 from lg, in the display face.
+// A quote large enough to carry a section, in the display face: the website's H6 (20px) up to lg, H5 (24px) from lg,
+// one level under what it was (H5 from md, H4 from lg; design lead, 2026-12-03). Phones stay at H6, the smallest
+// heading size.
 // One weight under the headings (design lead, 2026-12-03): 400 with the trial type's 500 headings, 500 with the
 // current type's 600, so a long quote reads as a quote, not a heading.
 const largeQuote = cn(
   type.h6,
-  "md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height) lg:text-(length:--qd-type-h4-size) lg:leading-(--qd-type-h4-line-height)",
+  "lg:text-(length:--qd-type-h5-size) lg:leading-(--qd-type-h5-line-height)",
   "[font-weight:calc(var(--web-heading-weight,600)-100)]"
 )
 
@@ -184,9 +186,9 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
       {q && (
         <figure className="flex max-w-4xl flex-col items-center gap-10 text-center">
           {/* A square opening quote mark: each half a block with a slanted tail, in indigo (design lead, 2026-12-03). */}
-          <svg viewBox="0 0 24 24" aria-hidden className="size-14 fill-(--web-indigo) md:size-16">
-            <path d="M1 20V11.5L5 4h4l-2.5 7.5H10V20Z" />
-            <path d="M13 20V11.5L17 4h4l-2.5 7.5H22V20Z" />
+          <svg viewBox="0 0 24 24" aria-hidden className="size-11 fill-(--web-indigo) md:size-13">
+            <path d="M3 19v-6.5L6.5 5H9l-2 7.5h2.5V19Z" />
+            <path d="M14 19v-6.5L17.5 5H20l-2 7.5h2.5V19Z" />
           </svg>
           <blockquote className={cn(largeQuote, "-mt-2 text-balance")}>{q.quote}</blockquote>
           <div className="flex flex-col items-center gap-4">

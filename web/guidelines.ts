@@ -102,13 +102,13 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A large quote is one weight under the headings",
-        text: "A quote set large (a testimonial's single quote or a lead quote over cards) takes the heading sizes but one weight lighter: Regular (400) with the trial type's Medium headings, Medium (500) with the current type's SemiBold, so a long quote reads as someone speaking, not as a heading.",
+        text: "A quote set large (a testimonial's single quote or a lead quote over cards) is set one level under the row headings, H6 (20px) up to lg and H5 (24px) from lg (2026-12-03), and one weight lighter: Regular (400) with the trial type's Medium headings, Medium (500) with the current type's SemiBold, so a long quote reads as someone speaking, not as a heading.",
         decided: "Design lead, 2026-12-03",
         source: "web/sections/testimonials.tsx (largeQuote)",
       },
       {
         title: "The single quote opens with a square quote mark",
-        text: "A testimonial's single large quote opens with a square quote mark, not a typed one: each half a solid block with a slanted tail, in indigo, 56px on phones and 64px from tablets up, centered above the quote. A hexagon dither version was tried and dropped the same day.",
+        text: "A testimonial's single large quote opens with a square quote mark, not a typed one: each half a narrow solid block with a slanted tail, in indigo, 44px on phones and 52px from tablets up, centered above the quote. A hexagon dither version was tried and dropped the same day.",
         decided: "Design lead, 2026-12-03",
         source: "web/sections/testimonials.tsx",
       },
