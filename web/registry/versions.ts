@@ -45,7 +45,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
-    { version: "1.7", date: "2026-12-03", changes: ["The post's column is 640px instead of 680px, so its 18px text runs 66 characters a line on average and stays under 80.", "A paragraph can be set in lines (lines: true, for an address), keeping its line breaks; elsewhere a line break reads as a space."] },
+    { version: "1.7", date: "2026-12-03", changes: ["The post's column is 600px instead of 680px, so its 18px text runs 66 characters a line on average and 76 at most, under 80.", "A paragraph can be set in lines (lines: true, for an address), keeping its line breaks; elsewhere a line break reads as a space."] },
     { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The post's title takes the whole container, balanced across its lines, instead of stopping at 768px.", "The post's text is 18px instead of 16px, in a 680px column instead of 768px, and fills it like its code and figures instead of stopping at the reading measure."] },
     { version: "1.5", date: "2026-12-01", changes: ["Small text now wraps at the reading measure, so a figure's caption is centered under its figure."] },
     { version: "1.4", date: "2026-11-30", changes: ["The post's date and a pull quote's credit are set in the sans instead of mono.", "The blog post no longer scrolls sideways on phones, and the On this page list still sticks."] },
@@ -344,7 +344,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "with-without": [
-    { version: "1.4", date: "2026-12-02", changes: ["The check and X icons at 14px on 24px tiles, about the height of the items' title line; the X in the error color, red."] },
+    { version: "1.4", date: "2026-12-02", changes: ["The check and X icons at 14px on 24px tiles, a little taller than the items' 20.8px title line; the X in the error color, red."] },
     { version: "1.3", date: "2026-11-30", changes: ["Each item's title in the list-item heading style: 16px in the heading weight, with a tighter line height.", "In the diff layout, each list's title in its hunk header is set in the sans."] },
     { version: "1.2", date: "2026-11-26", changes: ["The two lists sit 16px apart instead of 24px."] },
     { version: "1.1", date: "2026-11-24", changes: ["A proposed diff layout, off by default: both lists in one code window, each list's title a hunk header, the cases for it as added lines (+, teal) and the cases against it as removed ones (-, orange)."] },
@@ -352,7 +352,6 @@ export const releases: Record<string, SectionRelease[]> = {
   ],
 }
 
-// A section's current version, "1.0" for one with no release listed.
 // A section's releases, newest first; a section with none yet is at 1.0, as first built.
 const firstRelease: SectionRelease[] = [{ version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] }]
 

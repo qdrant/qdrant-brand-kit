@@ -117,7 +117,7 @@ const RULES = {
   errors: { title: "The page runs without errors", source: "browser console and network" },
   scroll: { title: "Use the breakpoints from the primitives", group: "Foundations" },
   contrast: { title: "Follow the color guidelines' contrast steps", group: "Color", extra: "WCAG 2.x AA: 4.5:1, 3:1 for large text" },
-  raster: { title: "No PNG or JPG", group: "Content and originality" },
+  raster: { title: "Supporting visuals are code; people and demos can be media", group: "Content and originality" },
   fonts: { title: "Mona Sans, with ss05 and ss06 on, in the type set's sizes.", group: "Type", intro: true },
   padding: { title: "Lay out on a 1200px container", group: "Foundations" },
   headings: { title: "Headings from 56px, in Medium (a trial)", group: "Type" },

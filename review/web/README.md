@@ -32,7 +32,7 @@ Findings are **fail** (a rule broken) or **warn** (worth a look). The same findi
 | Sideways scroll | The page is wider than the window, or something runs past its edge that nothing clips | Use the breakpoints from the primitives |
 | Placeholder | A `MediaFrame` still in the page | Pages are built from the library |
 | Contrast | Text under WCAG AA: 4.5:1, or 3:1 from 24px (18.66px bold). Measured against the page rendered again with all text transparent, under each line of text, at its worst tenth (so a stray star or hairline doesn't decide it) | Follow the color guidelines' contrast steps |
-| Raster image | A PNG, JPG, WebP, AVIF or GIF in an `img`, `source`, SVG `image`, poster or CSS background. Allowed: blog thumbnails (`web/assets/blog`) on the blog and a post, and GitHub avatars | No PNG or JPG |
+| Raster image | A PNG, JPG, WebP, AVIF or GIF in an `img`, `source`, SVG `image`, poster or CSS background. Allowed: photos of people (`PEOPLE`) and GitHub avatars, the Demo page's screenshots (`DEMOS`), and blog thumbnails (`web/assets/blog`) on the blog and a post | Supporting visuals are code; people and demos can be media |
 | Fonts | A font face that fails to load; text whose first family the page never loads, or a generic family (warn: a loaded family that isn't Mona Sans) | Type |
 | Page heading | Not exactly one H1, or an H1 not at `heading.page`'s size at that width | A page's H1 is always the page heading |
 | Heading size | A heading at a size that isn't one of the type scale's (`type.h1`–`h6`, `heading.*`) at that width, or Bold (warn: another weight than the headings') | Headings from 56px, in Medium |
