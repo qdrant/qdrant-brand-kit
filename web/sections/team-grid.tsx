@@ -47,8 +47,7 @@ export function TeamGrid({ header, people, layout = "grid", theme, surface, patt
           {people.map((person) => (
             <Plate as="li" key={person.name} className="flex flex-col gap-5 rounded-xl p-2 pb-6">
               <div
-                role="img"
-                aria-label={`Photo of ${person.name}`}
+                aria-hidden
                 className="grid aspect-square w-full place-items-center rounded-lg border border-(--web-line) bg-muted"
               >
                 <span className="font-mono text-3xl tracking-tight text-muted-foreground">{initials(person.name)}</span>
@@ -65,8 +64,7 @@ export function TeamGrid({ header, people, layout = "grid", theme, surface, patt
           {people.map((person) => (
             <li key={person.name} className="flex items-center gap-4 px-6 py-5">
               <span
-                role="img"
-                aria-label={`Photo of ${person.name}`}
+                aria-hidden
                 className="grid size-12 shrink-0 place-items-center rounded-full border border-(--web-line) bg-muted font-mono text-sm text-muted-foreground"
               >
                 {initials(person.name)}

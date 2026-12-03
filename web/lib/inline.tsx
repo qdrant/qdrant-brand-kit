@@ -1,8 +1,8 @@
 import * as React from "react"
 
 // Text with `code`, **bold** and [links](href) marked, as the content files keep it: code in mono on the muted fill,
-// bold in the text color, a link as a text link (web-link), underlined on hover like every text link, code inside it in
-// the link's color. For any content text that may hold them (a post's excerpt and prose, a feature row's text, a
+// bold in the text color, a link as a text link (web-link), always underlined since it sits in running text (design
+// lead, 2026-12-03), code inside it in the link's color. For any content text that may hold them (a post's excerpt and prose, a feature row's text, a
 // changelog entry's highlights). A link's text and bold text may hold the other marks ("[`turbo16`](...)", "**see [the
 // docs](...)**"), and a link's text may hold brackets. A link off the site opens in a new tab.
 export function Inline({ text }: { text: string }) {
@@ -57,7 +57,7 @@ function parse(text: string): React.ReactNode[] {
           <a
             key={out.length}
             href={link.href}
-            className="web-link [&_code]:text-inherit"
+            className="web-link underline underline-offset-4 [&_code]:text-inherit"
             {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
             {parse(link.label)}
@@ -74,7 +74,8 @@ function parse(text: string): React.ReactNode[] {
   return out
 }
 
-// "[label](href)" from `start`: the label's brackets balanced (code spans skipped), the href with no space or paren.
+// "[label](href)" from `start`: the label's brackets balanced (code spans skipped), the href with no space and its
+// parentheses balanced, so ".../Foo_(bar)" stays whole.
 function matchLink(text: string, start: number) {
   let depth = 0
   let i = start
@@ -88,7 +89,15 @@ function matchLink(text: string, start: number) {
     else if (ch === "]" && --depth === 0) break
   }
   if (depth !== 0 || text[i + 1] !== "(") return null
-  const href = text.slice(i + 2).match(/^([^)\s]+)\)/)
-  if (!href?.[1]) return null
-  return { label: text.slice(start + 1, i), href: href[1], end: i + 2 + href[0].length }
+  let open = 0
+  let j = i + 2
+  for (; j < text.length; j++) {
+    const ch = text[j]!
+    if (/\s/.test(ch)) return null
+    if (ch === "(") open++
+    else if (ch === ")" && open-- === 0) break
+  }
+  const href = text.slice(i + 2, j)
+  if (j >= text.length || !href) return null
+  return { label: text.slice(start + 1, i), href, end: j + 1 }
 }

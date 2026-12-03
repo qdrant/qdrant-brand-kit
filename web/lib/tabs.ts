@@ -19,7 +19,7 @@ export function tabClass(on: boolean, className?: string) {
 // run parallel (design lead, 2026-12-01; 8px both before). A row of options in a form (radio pills) wraps instead: add
 // flex-wrap.
 export const tabListClass =
-  "web-tray inline-flex max-w-full snap-x snap-mandatory scroll-px-1.5 gap-1 overflow-x-auto overscroll-x-contain rounded-(--qd-radius-md) [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+  "web-tray inline-flex max-w-full snap-x snap-mandatory scroll-px-9 gap-1 overflow-x-auto overscroll-x-contain rounded-(--qd-radius-md) [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 
 // A row of tabs in a panel's header (a code panel, the benchmark chart, the SDK grid): the header bar with a hairline under it.
 export const tabBarClass = "flex items-center gap-1 overflow-x-auto border-b border-(--web-line) px-2 py-1.5"
