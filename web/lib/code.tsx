@@ -9,7 +9,8 @@ import * as React from "react"
 //   string    orange   text in quotes
 //   number    green
 //   constant  indigo   True, False, None, null, true, false, undefined
-//   property  cyan     a parameter, a property, a JSON key, a shell flag or variable
+//   property  the text color: a parameter, a property, a JSON key, a shell flag or variable (cyan until 2026-12-03,
+//             when cyan left the palette)
 //   comment   the muted text color
 // Everything else (names, operators, brackets) keeps the text color. Never amaranth or red: amaranth is the accent
 // and red means an error.
@@ -260,8 +261,9 @@ function splitAt(line: Token[], n: number): [Token[], Token[]] {
 // 2026-12-02).
 export function Code({ code, language, block, className }: { code: string; language: CodeLanguage; block?: boolean; className?: string }) {
   const tokens = React.useMemo(() => tokenize(code, language), [code, language])
+  // A property keeps the text color, so it's plain text like everything else in that color (no web-tok-property).
   const piece = (t: Token, key: React.Key) =>
-    t.role ? (
+    t.role && t.role !== "property" ? (
       <span key={key} className={`web-tok-${t.role}`}>
         {t.text}
       </span>

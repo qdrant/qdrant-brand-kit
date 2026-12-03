@@ -326,8 +326,8 @@
 /* Tones (design lead, 2026-11-21): color for icons, in a subtle way. An icon sits on a small tile tinted with its color
    family, with a hairline edge in that family, and the icon itself in a solid color of it: on dark the 975
    (mixed into the surface) with a 400 icon, on light the 50 with a 600 icon, the icon contrast steps in
-   primitives/colors. Families: indigo (the default), teal, blue, purple, cyan, green, orange and pink (added
-   2026-11-30, when pink became a supporting color). Never amaranth for icons; red stays for errors. */
+   primitives/colors. Families: indigo (the default), teal, blue, purple, green, orange and pink (added
+   2026-11-30, when pink became a supporting color; cyan left the palette on 2026-12-03). Never amaranth for icons; red stays for errors. */
 [data-web],
 [data-web] [data-theme],
 [data-web][data-theme="dark"],
@@ -345,9 +345,6 @@
   --web-tone-purple-bg: color-mix(in oklab, var(--qd-color-purple-975) 70%, var(--background));
   --web-tone-purple-edge: color-mix(in oklab, var(--qd-color-purple-900) 70%, transparent);
   --web-tone-purple-fg: var(--qd-color-purple-400);
-  --web-tone-cyan-bg: color-mix(in oklab, var(--qd-color-cyan-975) 70%, var(--background));
-  --web-tone-cyan-edge: color-mix(in oklab, var(--qd-color-cyan-900) 70%, transparent);
-  --web-tone-cyan-fg: var(--qd-color-cyan-400);
   --web-tone-green-bg: color-mix(in oklab, var(--qd-color-green-975) 70%, var(--background));
   --web-tone-green-edge: color-mix(in oklab, var(--qd-color-green-900) 70%, transparent);
   --web-tone-green-fg: var(--qd-color-green-400);
@@ -378,9 +375,6 @@
   --web-tone-purple-bg: var(--qd-color-purple-50);
   --web-tone-purple-edge: var(--qd-color-purple-200);
   --web-tone-purple-fg: var(--qd-color-purple-600);
-  --web-tone-cyan-bg: var(--qd-color-cyan-50);
-  --web-tone-cyan-edge: var(--qd-color-cyan-200);
-  --web-tone-cyan-fg: var(--qd-color-cyan-600);
   --web-tone-green-bg: var(--qd-color-green-50);
   --web-tone-green-edge: var(--qd-color-green-200);
   --web-tone-green-fg: var(--qd-color-green-600);
@@ -418,11 +412,6 @@
   --tone-bg: var(--web-tone-purple-bg);
   --tone-edge: var(--web-tone-purple-edge);
   --tone-fg: var(--web-tone-purple-fg);
-}
-.web-tone-cyan {
-  --tone-bg: var(--web-tone-cyan-bg);
-  --tone-edge: var(--web-tone-cyan-edge);
-  --tone-fg: var(--web-tone-cyan-fg);
 }
 .web-tone-green {
   --tone-bg: var(--web-tone-green-bg);
@@ -564,7 +553,8 @@
 
 /* Syntax colors for code (web/lib/code.tsx, design lead, 2026-11-24): VS Code's Dark+ and Light+ roles in the
    palette, 300 on dark and 700 on light, each at 5:1 or more on a code panel. Comments take the muted text color;
-   names, operators and brackets keep the text color. Never amaranth or red. */
+   names, properties, operators and brackets keep the text color (properties were cyan until 2026-12-03, when cyan
+   left the palette). Never amaranth or red. */
 [data-web],
 [data-web] [data-theme],
 [data-web][data-theme="dark"],
@@ -576,7 +566,6 @@
   --web-code-string: var(--qd-color-orange-300);
   --web-code-number: var(--qd-color-green-300);
   --web-code-constant: var(--qd-color-indigo-300);
-  --web-code-property: var(--qd-color-cyan-300);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -587,7 +576,6 @@
   --web-code-string: var(--qd-color-orange-700);
   --web-code-number: var(--qd-color-green-700);
   --web-code-constant: var(--qd-color-indigo-700);
-  --web-code-property: var(--qd-color-cyan-700);
 }
 .web-tok-keyword { color: var(--web-code-keyword); }
 .web-tok-function { color: var(--web-code-function); }
@@ -595,7 +583,6 @@
 .web-tok-string { color: var(--web-code-string); }
 .web-tok-number { color: var(--web-code-number); }
 .web-tok-constant { color: var(--web-code-constant); }
-.web-tok-property { color: var(--web-code-property); }
 .web-tok-comment { color: var(--muted-foreground); }
 
 /* Code never scrolls sideways (design lead, 2026-12-02): a long line wraps, at a space when it can and anywhere in a
@@ -697,12 +684,12 @@
 }
 
 /* Space (design lead, 2026-11-30): the stars' tints and the light at the bottom, in the palette's blues (the light) and
-   blue, cyan, indigo and purple (a few stars); the light very subtle and dark, its deepest blues on dark, the palest on light. */
+   two blues, indigo and purple (a few stars; the second blue was cyan until 2026-12-03); the light very subtle and dark, its deepest blues on dark, the palest on light. */
 [data-web] .web-space,
 [data-web][data-theme="dark"] .web-space,
 [data-theme="dark"] [data-web] .web-space {
   --web-space-tint-1: var(--qd-color-blue-300);
-  --web-space-tint-2: var(--qd-color-cyan-300);
+  --web-space-tint-2: var(--qd-color-blue-200);
   --web-space-tint-3: var(--qd-color-indigo-300);
   --web-space-tint-4: var(--qd-color-purple-300);
   --web-space-light: var(--qd-color-blue-950);
@@ -713,7 +700,7 @@
 [data-web][data-theme="light"] .web-space,
 [data-theme="light"] [data-web] .web-space {
   --web-space-tint-1: var(--qd-color-blue-500);
-  --web-space-tint-2: var(--qd-color-cyan-600);
+  --web-space-tint-2: var(--qd-color-blue-700);
   --web-space-tint-3: var(--qd-color-indigo-500);
   --web-space-tint-4: var(--qd-color-purple-500);
   --web-space-light: var(--qd-color-blue-100);

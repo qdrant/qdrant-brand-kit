@@ -18,9 +18,9 @@ type Ctx = CanvasRenderingContext2D
 // ---- Series ------------------------------------------------------------------------------------------------------
 
 // The categorical color for group i (tenants, clusters, documents, actors), in the charts' order: teal, blue,
-// orange, purple, green, cyan. Never amaranth: the key mark keeps it. Replaces the figures' hard-coded palettes.
+// orange, purple, green (cyan, the sixth, left the palette on 2026-12-03). Never amaranth: the key mark keeps it. Replaces the figures' hard-coded palettes.
 export const series = (p: Palette, i: number) =>
-  p[`series-${(((i % 6) + 6) % 6) + 1}` as "series-1"]
+  p[`series-${(((i % 5) + 5) % 5) + 1}` as "series-1"]
 
 // ---- Sequence ----------------------------------------------------------------------------------------------------
 

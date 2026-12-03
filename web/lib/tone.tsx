@@ -4,7 +4,7 @@ import { Icon } from "./icon"
 
 // The color families icons may use (web/styles/web.css, Tones), never amaranth. Indigo is the default; cycle
 // through them for a set of features of equal weight, or give each item its own.
-export const tones = ["indigo", "teal", "blue", "purple", "cyan", "green", "orange", "pink"] as const
+export const tones = ["indigo", "teal", "blue", "purple", "green", "orange", "pink"] as const
 export type Tone = (typeof tones)[number]
 
 export const toneAt = (i: number): Tone => tones[i % tones.length] ?? "indigo"

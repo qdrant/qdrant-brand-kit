@@ -210,7 +210,7 @@ export const cloudCapabilities = {
     },
     {
       id: "qdrant-cloud-capabilities-tab-3",
-      tone: "cyan",
+      tone: "blue",
       title: "Defense in Depth for Production Workloads",
       description:
         "Encryption on every channel and volume, granular access control, and private network options. Compliance-ready under SOC 2, HIPAA, and GDPR.",

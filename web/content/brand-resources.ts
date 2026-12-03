@@ -54,7 +54,7 @@ export const brandColors = {
     { name: "White", hex: "#FFFFFF", text: "Text on dark, and light backgrounds.", token: "neutral-0" },
   ] as BrandColor[],
   supporting:
-    "Teal, blue, cyan, purple, green, orange, and pink support illustrations, icons, diagrams, and charts. They never fill text blocks or backgrounds.",
+    "Teal, blue, purple, green, orange, and pink support illustrations, icons, diagrams, and charts. They never fill text blocks or backgrounds.",
 }
 
 export const brandTypography = {

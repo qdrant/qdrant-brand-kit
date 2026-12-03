@@ -11,8 +11,8 @@ import { select, slider, toggle, type Group } from "@/lib/dials"
 
 // Palette families that can carry the brand action color. White text needs 600 or darker on most,
 // 700 or darker on these (Figma contrast rules, primitives/colors/README.md).
-const accents = ["amaranth", "indigo", "blue", "purple", "pink", "red", "teal", "green", "cyan", "orange"]
-const needs700 = new Set(["orange", "green", "teal", "cyan"])
+const accents = ["amaranth", "indigo", "blue", "purple", "pink", "red", "teal", "green", "orange"]
+const needs700 = new Set(["orange", "green", "teal"])
 
 // The panel's accent replaces the context accent (styles/globals.css) everywhere, product pages included.
 function accentVars(family: string): Record<string, string> {

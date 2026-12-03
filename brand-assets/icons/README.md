@@ -40,7 +40,7 @@ Qdrant uses one icon set: **[Lucide](https://lucide.dev/icons/)** (open source, 
   | Background | Allowed | Not allowed |
   | --- | --- | --- |
   | Dark (`background.default`) | `neutral-400`, `amaranth-400`, `indigo-400` | Any other step |
-  | Light (white, `neutral-25`, the light card) | `neutral-600`, `amaranth-600`, `indigo-600`, `blue-600`, `purple-600`, `red-600`, `teal-600` | `orange`, `green`, `cyan` (about 3:1 on white and under it on `neutral-50`), `pink` (never for brand marks) |
+  | Light (white, `neutral-25`, the light card) | `neutral-600`, `amaranth-600`, `indigo-600`, `blue-600`, `purple-600`, `red-600`, `teal-600` | `orange`, `green` (about 3:1 on white and under it on `neutral-50`), `pink` (never for brand marks) |
 
 - This lets icons use the extended palette on light backgrounds, an exception to the "charts only" rule in `colors/`.
 - In code, pick the color with a modifier. The theme decides the 400 or the 600:
