@@ -153,7 +153,7 @@ export const guidelines: GuidelineGroup[] = [
       {
         title: "Color peaks at the hero and the closing call to action",
         text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
-        decided: "Design lead, 2026-11-30",
+        decided: "Design lead, 2026-11-30; primary buttons where qdrant.tech has them mid-page 2026-12-02",
         source: "studio/lib/color-guidelines.ts",
       },
       {

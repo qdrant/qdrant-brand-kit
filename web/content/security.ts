@@ -80,6 +80,9 @@ export const securityBanners = [
 ]
 
 export const securityEnterprise = {
+  // The site's section has no heading; this one is for screen readers only (2026-12-03), so the cards' H3s don't
+  // fall under "Read More About Cloud Security".
+  label: "Enterprise Security",
   cards: [
     {
       title: "Compliance and Certifications",

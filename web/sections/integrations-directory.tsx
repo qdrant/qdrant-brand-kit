@@ -99,7 +99,7 @@ export function IntegrationsDirectory({
 
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* On phones the categories are a select (design lead, 2026-12-02): seven tabs with counts took three lines. */}
+          {/* On phones the categories are a select (design lead, 2026-12-02): six tabs with counts took three lines. */}
           <NativeSelect
             aria-label="Category"
             value={active}

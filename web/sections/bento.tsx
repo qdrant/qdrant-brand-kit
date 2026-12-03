@@ -20,6 +20,9 @@ import { heading, type } from "../lib/type"
 export type BentoProps = SectionProps & {
   // Left out where the site's section has no heading (2026-12-02, the Security page's enterprise cards).
   header?: HeaderProps
+  // With no header, an H2 that only screen readers read, so the cards' H3s don't fall under the section before
+  // (2026-12-03, the review of the Security page).
+  label?: string
   // checklist: a large tile with a checklist beside three captioned media tiles (list and tiles). cards
   // (2026-11-24): 4, 5 or 6 cards (cards), arranged by how many there are.
   layout?: "checklist" | "cards"
@@ -78,6 +81,7 @@ export function Bento({
   list,
   tiles = [],
   cards = [],
+  label,
   media = true,
   tones = "mixed",
   theme,
@@ -97,6 +101,7 @@ export function Bento({
       className={className}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
     >
+      {!header && label && <h2 className="sr-only">{label}</h2>}
       {header && (
         <SectionHeader
           layout="action"
