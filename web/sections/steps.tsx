@@ -40,7 +40,10 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} className="lg:sticky lg:top-24 lg:self-start" />
-        <ol className="flex flex-col border-l border-(--web-line)">
+        {/* Beside the heading, the steps start level with the title, not the kicker (design lead, 2026-12-03): 34px
+            down, the kicker's one line (12px at 150%, 18px) and its 16px gap to the title. The line sits half a tile
+            (20px) in, so the number tiles on it start at the column's edge, never past it. */}
+        <ol className={cn("ml-5 flex flex-col border-l border-(--web-line)", header.kicker && "lg:mt-[34px]")}>
           {steps.map((s, i) => (
             <li key={i} className="relative flex flex-col gap-2 pt-2 pb-10 pl-11 last:pb-0">
               {/* The number's tile on the line where the node was, centered on it and 8px clear of it, the text 24px

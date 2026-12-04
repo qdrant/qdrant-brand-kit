@@ -36,7 +36,7 @@ export const steps = defineSection<StepsProps>({
       "Four layouts, all kept (design lead, 2026-12-02): row and list on the page's line; cells, a hairline grid led by large indigo numbers, when the order matters at a glance; pipeline, steps on plates joined by connectors (LinkNode), when they're stages one feeds into the next.",
     ],
     anatomy: [
-      { part: "Heading", note: "Above the row, or beside the list (sticky from lg)." },
+      { part: "Heading", note: "Above the row, or beside the list (sticky from lg), where the steps start level with the title, not the kicker." },
       { part: "Step", note: "The number on its tile (on the line in the row and the list), an optional title and the text." },
     ],
     props: [
