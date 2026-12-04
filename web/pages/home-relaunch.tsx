@@ -38,6 +38,7 @@ import {
 } from "../visuals/home"
 import {
   CompressionInAction,
+  DownloadsCounter,
   FilterCode,
   FlipVisual,
   GitHubStars,
@@ -142,7 +143,7 @@ export function HomeRelaunchPage() {
         pattern={[options.hover === "lift" ? "hex-parts" : "hex-parts-trail"]}
         {...relaunchHero}
         {...HERO_OPTIONS[options.h1]}
-        trust={relaunchHero.trust.map((t, i) => (i === 0 ? { ...t, node: <GitHubStars /> } : t))}
+        trust={relaunchHero.trust.map((t, i) => (i === 0 ? { ...t, node: <GitHubStars /> } : i === 1 ? { ...t, node: <DownloadsCounter /> } : t))}
         beam="prompt"
         visual={<ShapeHero shape="hexagon" />}
         visualFrame="none"

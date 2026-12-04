@@ -39,7 +39,8 @@ export const relaunchHero = {
   // GDPR. TO CHECK: 60k+ community members is Neil's figure; downloads (up 4x in a year) wait for Manuel's sheet.
   trust: [
     { label: "35k+ GitHub Stars", icon: "Star" },
-    { label: "60k+ Community Members", icon: "Users" },
+    // Downloads replace the community number (Dec 4 review); the page shows it as a live counter (DownloadsCounter).
+    { label: "Downloads", icon: "Download" },
     { label: "Written in Rust", icon: "Cog" },
     { label: "SOC 2 Type II, HIPAA, and GDPR", icon: "ShieldCheck" },
   ],

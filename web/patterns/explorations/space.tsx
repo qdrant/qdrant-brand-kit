@@ -186,18 +186,32 @@ export const ditherHaze = definePattern({
 function DitherHazePointer() {
   const ref = React.useRef<HTMLDivElement>(null)
   React.useEffect(() => {
+    const el = ref.current
     const move = (e: PointerEvent) => {
-      const el = ref.current
       if (!el) return
       const r = el.getBoundingClientRect()
       el.style.setProperty("--mx", `${e.clientX - r.left}px`)
       el.style.setProperty("--my", `${e.clientY - r.top}px`)
     }
+    // Only the band above the section's first rule (Dec 4 review: the haze stops at the Filter, Fuse, and Rerank
+    // heading block instead of running behind every row). Without a rule it fills the section.
+    const fit = () => {
+      const rule = el?.closest("section")?.querySelector(".web-rule")
+      if (!el || !rule) return
+      el.style.height = `${rule.getBoundingClientRect().top - el.parentElement!.getBoundingClientRect().top}px`
+    }
+    fit()
+    const watch = new ResizeObserver(fit)
+    const section = el?.closest("section")
+    if (section) watch.observe(section)
     window.addEventListener("pointermove", move, { passive: true })
-    return () => window.removeEventListener("pointermove", move)
+    return () => {
+      watch.disconnect()
+      window.removeEventListener("pointermove", move)
+    }
   }, [])
   return (
-    <div ref={ref} className="web-sp-dither absolute inset-0">
+    <div ref={ref} className="web-sp-dither absolute inset-x-0 top-0 h-full">
       <SceneShader fragment={DITHER} colors={RAMP} />
       <div className="web-dither-light absolute inset-0" />
     </div>
@@ -208,7 +222,7 @@ export const ditherHazePointer = definePattern({
   id: "dither-haze-pointer",
   name: "Dither haze, pointer light",
   kind: "background",
-  description: "Dither haze with a soft light that follows the pointer. Behind the home relaunch's Filter, Fuse, and Rerank rows.",
+  description: "Dither haze with a soft light that follows the pointer, above the section's first rule only. Behind the home relaunch's Filter, Fuse, and Rerank heading.",
   status: "exploring",
   Layer: DitherHazePointer,
 })

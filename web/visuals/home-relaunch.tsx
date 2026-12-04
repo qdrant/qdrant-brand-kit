@@ -429,6 +429,31 @@ export function TenantKeys() {
   )
 }
 
+// All-time downloads as a running counter (Dec 4 review). The base is the sum of the public registries pulled on
+// Dec 4, 2026: PyPI qdrant-client 318,912,482 (pepy.tech), Docker Hub qdrant/qdrant 62,947,702, npm JS clients
+// 45,795,047, crates.io qdrant-client 6,842,674, NuGet Qdrant.Client 3,616,519, GitHub release assets 1,361,373.
+// It then ticks at the combined recent rate, about 0.78M a day (PyPI 0.49M since Sep, Docker 0.17M since Jun,
+// npm 0.11M since Mar), so it's an estimate past Dec 4. FastEmbed and the integrations are left out.
+// ponytail: extrapolated, not fetched live (Docker Hub and pepy don't allow browser requests); refresh the base.
+const DOWNLOADS_BASE = 439_475_797
+const DOWNLOADS_AT = Date.UTC(2026, 11, 4)
+const DOWNLOADS_PER_SECOND = 9
+export function DownloadsCounter() {
+  const reduce = useReducedMotion()
+  const count = () => DOWNLOADS_BASE + Math.max(0, Math.floor(((Date.now() - DOWNLOADS_AT) / 1000) * DOWNLOADS_PER_SECOND))
+  const [n, setN] = React.useState(DOWNLOADS_BASE)
+  React.useEffect(() => {
+    const tick = () => setN(count())
+    const first = setTimeout(tick, 0)
+    const id = reduce ? undefined : setInterval(tick, 1000)
+    return () => {
+      clearTimeout(first)
+      clearInterval(id)
+    }
+  }, [reduce])
+  return <span className="tabular-nums">{n.toLocaleString("en-US")}+ Downloads</span>
+}
+
 // The GitHub stars to the exact count as plain text (Daniel, Dec 4 1:1; the boxed counter dropped Dec 4 review), read live
 // from the GitHub API, with the Dec 4 count until it answers (or if it's rate limited).
 export function GitHubStars() {
@@ -447,7 +472,7 @@ export function GitHubStars() {
   }, [])
   return (
     <a href="https://github.com/qdrant/qdrant" className="flex items-center gap-2 hover:underline">
-      {stars.toLocaleString("en-US")} GitHub Stars
+      {stars.toLocaleString("en-US")}+ GitHub Stars
     </a>
   )
 }
