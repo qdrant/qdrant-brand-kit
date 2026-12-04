@@ -29,14 +29,12 @@ import { Navbar } from "../sections/navbar"
 import { Stats } from "../sections/stats"
 import { Testimonials } from "../sections/testimonials"
 import {
-  ComplianceBadges,
   FilteringDiagram,
   HybridDiagram,
   MonitoringLogos,
   MultivectorDiagram,
   QuantizationDiagram,
   RerankDiagram,
-  SsoLogos,
 } from "../visuals/home"
 import {
   CompressionInAction,
@@ -44,7 +42,11 @@ import {
   FlipVisual,
   GitHubStars,
   ResultsDemo,
+  CloudLogos,
+  ComplianceBadgesAll,
   ShapeHero,
+  TenantKeys,
+  SsoProviders,
   filterDemo,
   hybridDemo,
   multivectorDemo,
@@ -116,7 +118,6 @@ export function HomeRelaunchPage() {
   const [options, setOptions] = React.useState<Options>({ h1: "shape", logos: "plain", flips: "click" })
 
   const whyVisuals = [
-    <FlipVisual auto={options.flips === "auto"} key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
     <FlipVisual
       auto={options.flips === "auto"}
       key="filter"
@@ -126,6 +127,7 @@ export function HomeRelaunchPage() {
         { label: "In action", node: <ResultsDemo {...filterDemo} /> },
       ]}
     />,
+    <FlipVisual auto={options.flips === "auto"} key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
     <FlipVisual auto={options.flips === "auto"} key="multivector" faces={[{ label: "Concept", node: <MultivectorDiagram /> }, { label: "In action", node: <ResultsDemo {...multivectorDemo} /> }]} />,
     <FlipVisual auto={options.flips === "auto"} key="rerank" faces={[{ label: "Concept", node: <RerankDiagram /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} /> }]} />,
     <FlipVisual auto={options.flips === "auto"} key="compression" faces={[{ label: "Concept", node: <QuantizationDiagram /> }, { label: "In action", node: <CompressionInAction /> }]} />,
@@ -152,11 +154,12 @@ export function HomeRelaunchPage() {
       />
       <FeatureGrid header={{ title: relaunchDeploy.title }} items={relaunchDeploy.items} columns={3} appearance="cards" marker="icon" tones="mixed" />
       <Bento
+        layout="cards"
         header={{ title: relaunchEnterprise.title, description: relaunchEnterprise.description, action: relaunchEnterprise.action }}
-        list={{ items: relaunchEnterprise.list, link: relaunchEnterprise.listLink }}
-        tiles={relaunchEnterprise.tiles.map((tile, i) => ({
-          ...tile,
-          visual: [<ComplianceBadges key="compliance" />, <MonitoringLogos key="monitoring" />, <SsoLogos key="sso" />][i],
+        media={false}
+        cards={relaunchEnterprise.cards.map((card, i) => ({
+          ...card,
+          visual: [<ComplianceBadgesAll key="compliance" />, <SsoProviders key="sso" />, <TenantKeys key="tenants" />, <CloudLogos key="clouds" />, <MonitoringLogos key="monitoring" />, undefined][i],
         }))}
       />
       <Stats layout="cards" header={{ title: relaunchResults.title }} items={relaunchResults.cards} />

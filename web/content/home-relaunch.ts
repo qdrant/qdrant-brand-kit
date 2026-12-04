@@ -56,12 +56,13 @@ export const relaunchWhy = {
   // Dec 3 review: one-stage filtering merges the metadata and strict-filter rows (Neil's heading), "Maximize Recall
   // With Multivectors" (Neil and Daniel), compression moves in from Performance and goes last (search first). Each
   // row's visual flips between code or concept and results in action (Daniel). UNREVIEWED: the new row text.
+  // Dec 4 1:1 (Daniel): the rows follow the stages the H2 names, filtering and fusion first, each under its stage tag.
   rows: [
-    { title: "Combine Keyword and Semantic Search", text: "Match exact terms and meaning together, with BM25, sparse, and dense results fused by rank or score.", link: { label: "Hybrid Search on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "One-Stage Filtering Across Any Metadata", text: "Filter on nested fields, full text, numbers, and geo. Qdrant checks each filter while it searches the graph, so results stay accurate as filters narrow.", link: { label: "Filtering on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "Maximize Recall With Multivectors", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings, and score each document on its best-matching parts.", link: { label: "Multivectors on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "Rerank Top Results With Score Formulas", text: "Boost scores with formulas over payload fields, rerank with ColBERT, and diversify the top results with MMR.", link: { label: "Reranking on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "Compress Vectors With Quantization", text: "Compress vectors 4x to 32x with TurboQuant, and rescore top results with the original vectors.", link: { label: "Quantization on the Engine Page", href: "/qdrant-vector-database/" } },
+    { tag: "Filter", title: "One-Stage Filtering Across Any Metadata", text: "Filter on nested fields, full text, numbers, and geo. Qdrant checks each filter while it searches the graph, so results stay accurate as filters narrow.", link: { label: "Filtering on the Engine Page", href: "/qdrant-vector-database/" } },
+    { tag: "Fuse", title: "Combine Keyword and Semantic Search", text: "Match exact terms and meaning together, with BM25, sparse, and dense results fused by rank or score.", link: { label: "Hybrid Search on the Engine Page", href: "/qdrant-vector-database/" } },
+    { tag: "Score", title: "Maximize Recall With Multivectors", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings, and score each document on its best-matching parts.", link: { label: "Multivectors on the Engine Page", href: "/qdrant-vector-database/" } },
+    { tag: "Rerank", title: "Rerank Top Results With Score Formulas", text: "Boost scores with formulas over payload fields, and diversify the top results with MMR.", link: { label: "Reranking on the Engine Page", href: "/qdrant-vector-database/" } },
+    { tag: "Compress", title: "Compress Vectors With Quantization", text: "Compress vectors 4x to 32x with TurboQuant, and rescore top results with the original vectors.", link: { label: "Quantization on the Engine Page", href: "/qdrant-vector-database/" } },
   ] as Feature[],
 }
 
@@ -87,7 +88,9 @@ export const relaunchResults = {
     { company: "Tripadvisor", logo: "tripadvisor", value: "2x to 3x revenue", text: "Tripadvisor's AI Trip Planner searches more than a billion reviews and images. Users who engage with it bring 2x to 3x more revenue.", href: "/blog/case-study-tripadvisor/" },
     { company: "Sprinklr", logo: "sprinklr", value: "30% lower retrieval cost", text: "Sprinklr cut its retrieval infrastructure costs by 30% and serves search at 20 ms P99 latency on 1 million vectors.", href: "/blog/case-study-sprinklr/" },
     { company: "Deutsche Telekom", logo: "telekom", value: "2M+ AI-driven conversations", text: "Deutsche Telekom's multi-agent platform keeps real-time context across 2M+ AI-driven conversations.", href: "/blog/case-study-deutsche-telekom/" },
-    { company: "Dust", logo: "dust", value: "5,000+ data sources", text: "Dust's AI agents search across 5,000+ connected data sources.", href: "/blog/case-study-dust-v2/" },
+    // Dust (Dec 4, Meina: a business outcome): case study chart "75% Reduction in RAM usage" and "Search latency reduced
+    // from 10s to sub-second". Live paid Cloud account, queried Dec 3 (Snowflake, Dec 4).
+    { company: "Dust", logo: "dust", value: "75% less RAM", text: "Dust cut its RAM use by 75% with quantization, and search on large collections dropped from 10 seconds to under one.", href: "/blog/case-study-dust-v2/" },
     { company: "Lyzr", logo: "lyzr", value: "90% lower latency", text: "Lyzr cut query latency by more than 90% from its earlier stack. Its agents sustain more than 250 queries per second.", href: "/blog/case-study-lyzr/" },
   ],
 }
@@ -98,28 +101,19 @@ export const relaunchEnterprise = {
   title: "Enterprise-Ready Controls Your Team Expects",
   description: "Meet your security and availability requirements with access control, private networking, zero-downtime upgrades, and backups.",
   action: { label: "Talk to Our Team", href: "/contact-us/" },
-  // The site's list, title-cased, with "and" for the ampersands. The tiles and the list link to the security,
-  // observability, and resilience pages that left the nav (the brief); UNREVIEWED: the list link label.
-  // Dec 4 1:1 (Daniel): multitenancy and RBAC apart (Bastian's preference), the private networking services by name,
-  // and audit logging. Facts: docs cloud-premium (private connectivity and SSO are Premium tier), security (audit
-  // logging), cloud-rbac, manage-data/multitenancy. UNREVIEWED.
-  list: [
-    "Multitenancy",
-    "Granular RBAC",
-    "Private Networking With AWS PrivateLink, GCP Private Service Connect, and Azure Private Link",
-    "Audit Logging",
-    "Zero-Downtime Upgrades",
-    "Backups and Point-in-Time Restore",
-    "Vector-Scoped API Keys",
-  ],
-  listLink: { label: "Explore Resilience on Qdrant Cloud", href: "/resilience/" },
-  tiles: [
-    { title: "SOC 2 Type II, HIPAA, and GDPR DPA", href: "/security/" },
-    { title: "Prometheus, Grafana, and Datadog", href: "/observability/" },
-    // Dec 4 1:1: name AD, LDAP and Azure. The docs' list (cloud-premium): Active Directory/LDAP, ADFS, Azure AD, Google
-    // Workspace, Okta, OpenID Connect, PingFederate, SAML; Console sign-in, Premium tier.
-    { title: "SSO With Active Directory, LDAP, Azure AD, Okta, SAML, or OIDC", href: "/security/" },
-  ],
+  // Dec 4 (Meina): a bento, compliance in the tall card on the left, and security and resilience as their own cards,
+  // each linking to its own page (Dec 4 1:1: the two pages stay separate). Facts: docs cloud-premium (private
+  // connectivity and SSO are Premium tier; SSO providers), security (audit logging), cloud-rbac,
+  // manage-data/multitenancy (payload partitioning). Order follows Bento's six-card arrangement: tall, wide, small,
+  // small, wide, small, so the wide cards are the two with logos. UNREVIEWED.
+  cards: [
+    { icon: "ShieldCheck", title: "SOC 2 Type II, HIPAA, and GDPR DPA", text: "Pass your security review with audited controls and a published data processing agreement." },
+    { icon: "LockKeyhole", title: "Security", text: "Sign in with SSO, and control access with granular RBAC, audit logging, and vector-scoped API keys.", link: { label: "Explore Security on Qdrant Cloud", href: "/security/" } },
+    { icon: "Users", title: "Multitenancy", text: "Serve many tenants from one collection, partitioned by payload." },
+    { icon: "Network", title: "Private Networking", text: "Connect over AWS PrivateLink, GCP Private Service Connect, or Azure Private Link." },
+    { icon: "Activity", title: "Monitoring", text: "Watch your clusters in Prometheus, Grafana, and Datadog.", link: { label: "Explore Observability", href: "/observability/" } },
+    { icon: "RefreshCw", title: "Resilience", text: "Upgrade with zero downtime, and restore from backups to a point in time.", link: { label: "Explore Resilience on Qdrant Cloud", href: "/resilience/" } },
+  ] as Feature[],
 }
 
 // The lead layout: an engineer's quote leads (the audit keeps Tripadvisor's revenue figure on its results card).

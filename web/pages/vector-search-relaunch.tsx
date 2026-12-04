@@ -39,26 +39,28 @@ import {
 // (Daniel), then where it runs, proof, the API tools (moved from the home page) and a start. Copy in
 // content/vector-search-relaunch.ts.
 
+// An art catalog, where the words of a query rarely match a work's title (Dec 4 1:1: a catalog where meaning matters
+// more than in ecommerce). Illustrative data.
 const keywordVsMeaning = {
-  query: "headphones for long flights",
+  query: "painting that feels like a rainy night in the city",
   modes: [
-    { label: "Keyword", caption: "Keyword search returns products that share a word with the query.", results: [
-      { title: "Flight Pillow", meta: "€25 · Travel", icon: "Plane", tag: "Matches \"flights\"" },
-      { title: "Long Cable 3 m", meta: "€12 · Audio", icon: "Cable", tag: "Matches \"long\"" },
-      { title: "AX-700 Headphones", meta: "€329 · Over-ear", icon: "Headphones", tag: "Matches \"headphones\"" },
+    { label: "Keyword", caption: "Keyword search returns works that share a word with the query.", results: [
+      { title: "City Map, 1890", meta: "Print · Cartography", icon: "Map", tag: "Matches \"city\"" },
+      { title: "Night Garden", meta: "Oil · Botanical", icon: "Flower", tag: "Matches \"night\"" },
+      { title: "Rainy Season Textile", meta: "Textile · Pattern", icon: "Shirt", tag: "Matches \"rainy\"" },
     ] },
-    { label: "By meaning", caption: "Vector search finds what the query means: comfortable noise cancelling for travel.", results: [
-      { title: "Halo Over-Ear ANC", meta: "€349 · 40 h battery", icon: "Headphones", tag: "Close in meaning" },
-      { title: "Drift Travel ANC", meta: "€299 · Airline adapter", icon: "Headphones", tag: "Close in meaning" },
-      { title: "Arc Fold ANC", meta: "€229 · Folds flat", icon: "Headphones", tag: "Close in meaning" },
+    { label: "By meaning", caption: "Vector search finds what the query means: wet streets, city lights, and a dark sky.", results: [
+      { title: "Wet Neon", meta: "Oil · Street scene", icon: "Image", tag: "Close in meaning" },
+      { title: "After the Last Tram", meta: "Watercolor · Street scene", icon: "Brush", tag: "Close in meaning" },
+      { title: "Harbor Lights", meta: "Ink · Night scene", icon: "Palette", tag: "Close in meaning" },
     ] },
   ],
 }
 
 export function VectorSearchRelaunchPage() {
   const tabVisuals = [
-    <FlipVisual key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
     <FlipVisual key="filter" faces={[{ label: "Code", node: <FilterCode /> }, { label: "Concept", node: <FilteringDiagram /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
+    <FlipVisual key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
     <FlipVisual key="multivector" faces={[{ label: "Concept", node: <MultivectorDiagram /> }, { label: "In action", node: <ResultsDemo {...multivectorDemo} /> }]} />,
     <FlipVisual key="rerank" faces={[{ label: "Concept", node: <RerankDiagram /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} /> }]} />,
     <FlipVisual key="compression" faces={[{ label: "Concept", node: <QuantizationDiagram /> }, { label: "In action", node: <CompressionInAction /> }]} />,

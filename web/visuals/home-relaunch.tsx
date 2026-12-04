@@ -4,8 +4,10 @@ import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { ASSETS } from "../lib/assets"
 import { CodePanel } from "../lib/code-panel"
 import { Icon } from "../lib/icon"
+import { MonoImage } from "../lib/mono-image"
 import { tabClass } from "../lib/tabs"
 import { useReducedMotion } from "../lib/use-reduced-motion"
 
@@ -267,74 +269,145 @@ export function CompressionInAction() {
   )
 }
 
+// The "in action" examples, one kind of search each instead of one headphone catalog (Neil, Dec 4: "another
+// iteration that doesn't have all the headphone concepts"; Dec 4 1:1: catalogs where meaning matters more, and
+// diversified results). Illustrative data, not a real index.
+
+// Hybrid: a help center, where the exact error code matters as much as what the question means.
 export const hybridDemo = {
-  query: "AX-700 noise cancelling",
+  query: "E-4012 after firmware update",
   modes: [
-    { label: "Keyword", caption: "BM25 finds the exact model name, including accessories that share it.", results: [
-      { title: "AX-700 Ear Pads", meta: "€29 · Replacement pads", icon: "Ear", tag: "Keyword" },
-      { title: "AX-700 Headphones", meta: "€329 · Over-ear, ANC", icon: "Headphones", tag: "Keyword" },
-      { title: "AX-700 Case", meta: "€39 · Travel case", icon: "Briefcase", tag: "Keyword" },
+    { label: "Keyword", caption: "BM25 finds the exact error code, including pages that only list it.", results: [
+      { title: "Error Code List", meta: "Reference · Lists E-4012", icon: "ListOrdered", tag: "Keyword" },
+      { title: "Fix E-4012 on the P5", meta: "Support article", icon: "Wrench", tag: "Keyword" },
+      { title: "Firmware 3.2 Notes", meta: "Release notes · Mentions E-4012", icon: "ScrollText", tag: "Keyword" },
     ] },
-    { label: "Semantic", caption: "Dense vectors find what the query means, even under other names.", results: [
-      { title: "Halo Over-Ear ANC", meta: "€349 · Over-ear, ANC", icon: "Headphones", tag: "Semantic" },
-      { title: "Drift Wireless ANC", meta: "€279 · Over-ear, ANC", icon: "Headphones", tag: "Semantic" },
-      { title: "AX-700 Headphones", meta: "€329 · Over-ear, ANC", icon: "Headphones", tag: "Semantic" },
+    { label: "Semantic", caption: "Dense vectors find what the question means, even on pages that never name the code.", results: [
+      { title: "Printer Stops After an Update", meta: "Support article", icon: "Printer", tag: "Semantic" },
+      { title: "Roll Back a Firmware Update", meta: "How-to", icon: "RotateCcw", tag: "Semantic" },
+      { title: "Fix E-4012 on the P5", meta: "Support article", icon: "Wrench", tag: "Semantic" },
     ] },
-    { label: "Hybrid", caption: "Reciprocal Rank Fusion puts the product both lists found first, then mixes in the rest by rank.", results: [
-      { title: "AX-700 Headphones", meta: "€329 · Over-ear, ANC", icon: "Headphones", tag: "In both lists" },
-      { title: "Halo Over-Ear ANC", meta: "€349 · Over-ear, ANC", icon: "Headphones", tag: "Top semantic" },
-      { title: "AX-700 Ear Pads", meta: "€29 · Replacement pads", icon: "Ear", tag: "Top keyword" },
+    { label: "Hybrid", caption: "Reciprocal Rank Fusion puts the article both lists found first, then mixes in the rest by rank.", results: [
+      { title: "Fix E-4012 on the P5", meta: "Support article", icon: "Wrench", tag: "In both lists" },
+      { title: "Printer Stops After an Update", meta: "Support article", icon: "Printer", tag: "Top semantic" },
+      { title: "Error Code List", meta: "Reference · Lists E-4012", icon: "ListOrdered", tag: "Top keyword" },
     ] },
   ] as Mode[],
 }
 
+// Filtering: a store, matching the filter in FilterCode (electronics, up to €500, a store within 1 km).
 export const filterDemo = {
-  query: "wireless noise cancelling headphones",
+  query: "waterproof speaker for the beach",
   chips: ["Electronics", "Price ≤ €500", "Store within 1 km"],
   modes: [
     { label: "Vector only", caption: "The closest vectors, wherever they are and whatever they cost.", results: [
-      { title: "Studio Max ANC", meta: "€649 · 12 km away", icon: "Headphones", tag: "Over budget", miss: true },
-      { title: "Drift Wireless ANC", meta: "€279 · 0.6 km away", icon: "Headphones", tag: "Matches" },
-      { title: "Nimbus ANC Earbuds", meta: "€199 · 8 km away", icon: "Headphones", tag: "Too far", miss: true },
+      { title: "Boom Max Outdoor", meta: "€649 · 12 km away", icon: "Speaker", tag: "Over budget", miss: true },
+      { title: "Tide Mini Waterproof", meta: "€129 · 0.6 km away", icon: "Speaker", tag: "Matches" },
+      { title: "Reef Go Speaker", meta: "€89 · 8 km away", icon: "Speaker", tag: "Too far", miss: true },
     ] },
     { label: "One-stage filter", caption: "Qdrant checks the filter while it walks the graph, so every result matches.", results: [
-      { title: "Drift Wireless ANC", meta: "€279 · 0.6 km away", icon: "Headphones", tag: "Matches" },
-      { title: "Arc Wireless ANC", meta: "€229 · 0.9 km away", icon: "Headphones", tag: "Matches" },
-      { title: "Nimbus Lite ANC", meta: "€149 · 0.4 km away", icon: "Headphones", tag: "Matches" },
+      { title: "Tide Mini Waterproof", meta: "€129 · 0.6 km away", icon: "Speaker", tag: "Matches" },
+      { title: "Wave Pro Waterproof", meta: "€249 · 0.9 km away", icon: "Speaker", tag: "Matches" },
+      { title: "Shore Speaker Lite", meta: "€79 · 0.4 km away", icon: "Speaker", tag: "Matches" },
     ] },
   ] as Mode[],
 }
 
+// Multivectors: contracts, where one clause deep in a long document carries the match (late interaction scores each
+// query token against its best-matching document token).
 export const multivectorDemo = {
-  query: "headphones that fold flat for flights",
+  query: "either party can end the agreement with 30 days notice",
   modes: [
-    { label: "One vector", caption: "One vector per product sums up the whole listing.", results: [
-      { title: "Halo Over-Ear ANC", meta: "€349 · Over-ear", icon: "Headphones", tag: "General match" },
-      { title: "Drift Wireless ANC", meta: "€279 · Over-ear", icon: "Headphones", tag: "General match" },
-      { title: "Studio Max ANC", meta: "€649 · Over-ear", icon: "Headphones", tag: "General match" },
+    { label: "One vector", caption: "One vector per contract sums up the whole document.", results: [
+      { title: "Master Services Agreement", meta: "42 pages", icon: "FileText", tag: "General match" },
+      { title: "Data Processing Addendum", meta: "12 pages", icon: "FileText", tag: "General match" },
+      { title: "Reseller Agreement", meta: "28 pages", icon: "FileText", tag: "General match" },
     ] },
-    { label: "Multivector", caption: "Token vectors score each listing on its best-matching parts, like \"folds flat\" in the specs.", results: [
-      { title: "Arc Fold ANC", meta: "€229 · Folds flat", icon: "Headphones", tag: "Matches \"fold flat\"" },
-      { title: "Drift Travel ANC", meta: "€299 · Airline adapter", icon: "Plane", tag: "Matches \"flights\"" },
-      { title: "Halo Over-Ear ANC", meta: "€349 · Over-ear", icon: "Headphones", tag: "General match" },
+    { label: "Multivector", caption: "Token vectors match each word of the query to its best match in the contract, so one clause can carry the result.", results: [
+      { title: "Reseller Agreement", meta: "§ 14.2 · Termination for convenience", icon: "FileText", tag: "Matches \"30 days notice\"" },
+      { title: "Consulting Agreement", meta: "§ 9.1 · Either party may terminate", icon: "Handshake", tag: "Matches \"either party\"" },
+      { title: "Master Services Agreement", meta: "42 pages", icon: "FileText", tag: "General match" },
     ] },
   ] as Mode[],
 }
 
+// Reranking: an art catalog, where the closest matches are often one artist's series (Dec 4 1:1: diversify the
+// results). Opens on the diversified results.
 export const rerankDemo = {
-  query: "noise cancelling headphones",
+  query: "abstract painting in deep blues",
   modes: [
-    { label: "Similarity only", caption: "Ranked by vector score alone.", results: [
-      { title: "Studio Max ANC", meta: "Out of stock", icon: "Headphones", tag: "Score 0.91" },
-      { title: "Halo Over-Ear ANC", meta: "In stock · 4.7 stars", icon: "Headphones", tag: "Score 0.89" },
-      { title: "Drift Wireless ANC", meta: "In stock · 4.8 stars", icon: "Headphones", tag: "Score 0.88" },
+    { label: "Similarity only", caption: "Ranked by vector score alone: three works from one series, one already sold.", results: [
+      { title: "Blue Field No. 3", meta: "Lena Ortiz · Oil · Sold", icon: "Image", tag: "Score 0.92" },
+      { title: "Blue Field No. 4", meta: "Lena Ortiz · Oil · Available", icon: "Image", tag: "Score 0.91" },
+      { title: "Blue Field No. 7", meta: "Lena Ortiz · Oil · Available", icon: "Image", tag: "Score 0.90" },
     ] },
-    { label: "With your rules", caption: "A score formula in the query boosts what's in stock and well rated.", results: [
-      { title: "Drift Wireless ANC", meta: "In stock · 4.8 stars", icon: "Headphones", tag: "Boosted" },
-      { title: "Halo Over-Ear ANC", meta: "In stock · 4.7 stars", icon: "Headphones", tag: "Boosted" },
-      { title: "Studio Max ANC", meta: "Out of stock", icon: "Headphones", tag: "Lowered" },
+    { label: "With your rules", caption: "A score formula in the query boosts available works and lowers sold ones.", results: [
+      { title: "Blue Field No. 4", meta: "Lena Ortiz · Oil · Available", icon: "Image", tag: "Boosted" },
+      { title: "Blue Field No. 7", meta: "Lena Ortiz · Oil · Available", icon: "Image", tag: "Boosted" },
+      { title: "Blue Field No. 3", meta: "Lena Ortiz · Oil · Sold", icon: "Image", tag: "Lowered" },
+    ] },
+    { label: "Diversified", caption: "MMR balances similarity with variety, so the top results show different artists and media.", results: [
+      { title: "Blue Field No. 4", meta: "Lena Ortiz · Oil · Available", icon: "Image", tag: "Most similar" },
+      { title: "Night Current", meta: "Sami Haddad · Ink · Available", icon: "Brush", tag: "Adds variety" },
+      { title: "Cobalt Study", meta: "Ana Ruiz · Textile · Available", icon: "Palette", tag: "Adds variety" },
     ] },
   ] as Mode[],
+}
+
+// The SSO tile's providers, matching its caption (Dec 4): Microsoft's mark for Active Directory and Azure AD, Okta's,
+// and LDAP, SAML and OIDC as names, since they're protocols with no logo. Docs: cloud-premium (SSO, Premium tier).
+export function SsoProviders() {
+  const chip = "web-plate flex h-12 items-center rounded-full border border-(--web-line) px-4"
+  return (
+    <ul className="flex max-w-80 flex-wrap items-center justify-center gap-3">
+      <li className={chip}>
+        <MonoImage src={`${ASSETS}/logos/customers/microsoft-mono.svg`} label="Microsoft Active Directory and Azure AD" className="h-5 w-24 text-foreground" />
+      </li>
+      <li className={chip}>
+        <MonoImage src={`${ASSETS}/logos/integrations/okta.svg`} label="Okta" className="size-6 text-foreground" />
+      </li>
+      {["LDAP", "SAML", "OIDC"].map((p) => (
+        <li key={p} className={cn(chip, "font-mono text-sm text-foreground")}>{p}</li>
+      ))}
+    </ul>
+  )
+}
+
+// The compliance card's badges, all three it names (the home page's ComplianceBadges has no HIPAA).
+export function ComplianceBadgesAll() {
+  return (
+    <div className="flex items-center gap-6">
+      {[["soc-2", "SOC 2 Type II"], ["hipaa", "HIPAA"], ["gdpr", "GDPR"]].map(([file, label]) => (
+        <MonoImage key={file} src={`${ASSETS}/badges/${file}.svg`} label={label!} className="size-20" />
+      ))}
+    </div>
+  )
+}
+
+// The private networking card's clouds: AWS, Google Cloud and Azure (docs cloud-premium: private connectivity).
+export function CloudLogos() {
+  return (
+    <ul className="flex items-center gap-3">
+      {[["aws", "AWS PrivateLink"], ["google-cloud", "GCP Private Service Connect"], ["azure", "Azure Private Link"]].map(([file, label]) => (
+        <li key={file} className="web-plate grid h-14 w-24 place-items-center rounded-full border border-(--web-line)">
+          <MonoImage src={`${ASSETS}/logos/partners/${file}.svg`} label={label!} className="h-7 w-16 text-foreground" />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// The multitenancy card: tenants as a payload field in one collection (docs manage-data/multitenancy).
+export function TenantKeys() {
+  return (
+    <ul className="flex flex-wrap gap-2 font-mono text-xs">
+      {["tenant_a", "tenant_b", "tenant_c"].map((t) => (
+        <li key={t} className="web-plate rounded-md border border-(--web-line) px-2 py-1 text-foreground">
+          <span className="text-muted-foreground">"group_id": </span>"{t}"
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 // The GitHub stars as an old-school counter, one boxed digit each, to the exact count (Daniel, Dec 4 1:1), read live

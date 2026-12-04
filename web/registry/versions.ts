@@ -343,7 +343,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   testimonials: [
-    { version: "1.6", date: "2026-12-04", changes: ["Proposal: a quote can take a link to its case study."] },
+    { version: "1.6", date: "2026-12-04", changes: ["Proposal: a quote can take a link to its case study.", "Proposal (lead layout): every quote opens with its company's logo, larger and in the text color, sits between indigo quotation marks, and names the author's role and company together."] },
     { version: "1.5", date: "2026-12-02", changes: ["The single layout's heading block is centered at the new widths: its description up to 56ch, about 77 characters, and its title up to 34ch, about 45."] },
     { version: "1.4", date: "2026-11-30", changes: ["The author's role and company in the sans instead of mono."] },
     { version: "1.3", date: "2026-11-26", changes: ["Quote cards 16px apart instead of 24px in the wall and lead layouts."] },

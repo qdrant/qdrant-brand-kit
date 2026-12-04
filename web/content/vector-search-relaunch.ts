@@ -31,8 +31,8 @@ export const howItWorks = {
 
 // What Qdrant adds: the home draft's five rows as tabs, each linking to its docs page (the home rows link here).
 const docs = [
-  "/documentation/search/hybrid-queries/",
   "/documentation/search/filtering/",
+  "/documentation/search/hybrid-queries/",
   "/documentation/manage-data/vectors/#multivectors",
   "/documentation/search/search-relevance/",
   "/documentation/manage-data/quantization/",
