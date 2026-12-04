@@ -74,7 +74,7 @@ export function Faq({ layout = "narrow", header, items = [], categories = [], th
 
   if (layout === "split") {
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)">
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
         <Questions items={items} />
       </Section>

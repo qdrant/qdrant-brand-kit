@@ -78,12 +78,12 @@ export function PartnerDirectory({ header, groups, layout = "grouped", theme, su
             <div
               key={group.title}
               className={cn(
-                "grid gap-8 py-10 lg:grid-cols-3 lg:gap-(--qd-layout-column-gap) lg:py-12",
+                "grid gap-8 py-10 lg:grid-cols-3 lg:gap-x-(--web-split-gap) lg:py-12",
                 i > 0 && "web-rule web-bleed",
                 i === 0 && "pt-0 lg:pt-0"
               )}
             >
-              <div className="flex flex-col gap-2 lg:pr-8">
+              <div className="flex flex-col gap-2">
                 <h3 className={heading.card}>{group.title}</h3>
                 <p className={type.small}>{group.text}</p>
               </div>

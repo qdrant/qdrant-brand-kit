@@ -28,7 +28,7 @@ export type SignupFormProps = SectionProps & {
 export function SignupForm({ layout = "application", header, benefitsTitle, benefitsDescription, benefits = [], aside, form, theme, surface, pattern, cardPattern, id, className }: SignupFormProps) {
   if (!benefits.length && !benefitsTitle && !benefitsDescription && !aside) {
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)">
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} className="lg:sticky lg:top-24" />
         <SiteForm form={form} />
       </Section>
@@ -37,7 +37,7 @@ export function SignupForm({ layout = "application", header, benefitsTitle, bene
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />
-      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)">
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
         <div className="flex flex-col gap-6">
           {(benefitsTitle || benefitsDescription) && (
             <div className="flex flex-col gap-2">

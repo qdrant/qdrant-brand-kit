@@ -57,7 +57,7 @@ export function SectionHeader({
 
   if (layout === "split") {
     return (
-      <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)", className)}>
+      <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-x-(--web-split-gap)", className)}>
         <div className="flex flex-col gap-4">
           {kickerEl}
           <Heading className={titleClass}>{title}</Heading>

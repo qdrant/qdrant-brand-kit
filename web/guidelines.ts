@@ -48,6 +48,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css",
       },
       {
+        title: "Two blocks side by side are 64px apart",
+        text: "Wherever two blocks of content sit side by side from lg (a heading beside its steps, list, form, FAQ or tabs; text beside code, a terminal or a visual; a split heading, its title beside its text; a promo's text beside its cover; a group's title beside its cards; a sidebar beside an article), they're 64px apart, the same in every section, instead of the layout's 24px column gap, which read too tight. Under lg they stack with their own gap. Cards keep their 16px.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/styles/web.css (--web-split-gap)",
+      },
+      {
         title: "Pages are built from the library",
         text: "A page is made of the library's sections, with its copy in a content file and real visuals (product screens, diagrams) passed to the sections' visual slot. If a page needs something a section can't do, add it to the section as a prop or a slot, so every page gets it. Never a page-only section.",
         decided: "Design lead, 2026-11-22",

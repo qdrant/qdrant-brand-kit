@@ -33,7 +33,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
 
   if (layout === "list") {
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)">
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} className="lg:sticky lg:top-24 lg:self-start" />
         {/* Beside the heading, the steps start level with the title, not the kicker (design lead, 2026-12-03): 34px
             down, the kicker's one line (12px at 150%, 18px) and its 16px gap to the title. The line sits half a tile

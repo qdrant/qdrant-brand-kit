@@ -79,7 +79,7 @@ export function CodeShowcase({ header, tabs, result, layout = "split", theme, su
 
   if (layout === "aside") {
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-(--qd-layout-column-gap)">
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-x-(--web-split-gap)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={action} />
         {panel}
       </Section>

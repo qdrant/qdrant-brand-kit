@@ -114,10 +114,13 @@
 }
 
 /* The gap between cards side by side or stacked (bento tiles, card grids, result cards): one step under the layout's
-   column gap, 16px instead of 24px (design lead, 2026-11-26). Columns of a layout (text beside media) keep
-   --qd-layout-column-gap. */
+   column gap, 16px instead of 24px (design lead, 2026-11-26).
+   The gap between two blocks side by side, from lg (a heading beside its content, text beside code or media, a list,
+   a form or a visual, a split heading, a sidebar beside an article): 64px, the same everywhere (design lead,
+   2026-12-03; the layout's 24px column gap until then, which read too tight). Under lg they stack with their own gap. */
 :root {
   --web-card-gap: var(--qd-spacing-16);
+  --web-split-gap: var(--qd-spacing-64);
 }
 
 .web-seam {

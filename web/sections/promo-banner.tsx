@@ -60,7 +60,7 @@ export function PromoBanner({
 
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className}>
-      <Plate className="grid items-center gap-8 rounded-2xl p-6 md:p-10 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)">
+      <Plate className="grid items-center gap-8 rounded-2xl p-6 md:p-10 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
         <div className={cn("flex flex-col items-start gap-5", media === "left" && "lg:order-2")}>
           {kicker}
           <h2 className={cn(heading.card, "text-balance md:text-(length:--qd-type-h6-size) md:leading-(--qd-type-h6-line-height)")}>

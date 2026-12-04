@@ -176,7 +176,7 @@ export function PricingCalculator({ layout = "aside", header, source, defaults, 
   }
 
   return (
-    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)">
+    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={action} />
       <div className="web-tray grid gap-1 rounded-[calc(var(--radius-xl)+4px)] md:grid-cols-2">
         {form}

@@ -99,7 +99,7 @@ export function InstallCommand({
         spacing="compact"
         id={id}
         className={className}
-        innerClassName="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)"
+        innerClassName="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)"
       >
         <div className="flex flex-col gap-6">
           <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />
