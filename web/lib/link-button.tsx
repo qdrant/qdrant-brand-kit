@@ -2,24 +2,56 @@ import * as React from "react"
 
 import { Button } from "@qdrant/design-system/components/ui/button"
 
-// A button that reaches Qdrant's people or the reader's account (contact, talk to our team, log in, sign up) is
-// always the primary button, in the brand's main color, wherever it sits (design lead, 2026-12-04). Told by where it
-// goes, not its label, so "Talk to Us", "Contact Sales" and "Start Free" all count: the contact page, and Qdrant
-// Cloud's sign-up and log-in.
-const brandAction = [
-  /(^|qdrant\.tech)\/contact-us\b/,
-  /^https:\/\/(login\.)?cloud\.qdrant\.io\/?(signup|login)?\/?([?#].*)?$/,
+// A button that reaches the reader's account or Qdrant's people (sign up, contact us or sales, log in) is the primary
+// button, in the brand's main color, wherever it sits (design lead, 2026-12-04). Told by where it goes, not its label,
+// so "Start Free", "Talk to Us" and "Contact Sales" all count. Ranked, for when two sit side by side and only one may
+// be primary (design lead, 2026-12-04): 1 sign up (Qdrant Cloud and its sign-up), 2 contact, 3 log in.
+const brandActions: [RegExp, number][] = [
+  [/^https:\/\/cloud\.qdrant\.io\/?(signup\/?)?([?#].*)?$/, 1],
+  [/(^|qdrant\.tech)\/contact-us\b/, 2],
+  [/^https:\/\/(login\.)?cloud\.qdrant\.io\/login\/?([?#].*)?$/, 3],
 ]
 
-export function isBrandAction(href: string) {
-  return brandAction.some((re) => re.test(href))
+// The rank of a brand action, 1 the highest, or 0 for any other link.
+export function brandRank(href: string) {
+  return brandActions.find(([re]) => re.test(href))?.[1] ?? 0
+}
+
+type LinkButtonProps = Omit<React.ComponentProps<typeof Button>, "render" | "nativeButton"> & {
+  href: string
+  // Set by ActionGroup, which has already picked the group's one primary: the brand rule isn't applied again.
+  grouped?: boolean
 }
 
 // The design system's Button as a link, for every call to action in a section: the same look, rendered as <a>.
-export function LinkButton({
-  href,
-  variant,
-  ...props
-}: Omit<React.ComponentProps<typeof Button>, "render" | "nativeButton"> & { href: string }) {
-  return <Button nativeButton={false} render={<a href={href} />} variant={isBrandAction(href) ? "default" : variant} {...props} />
+export function LinkButton({ href, variant, grouped = false, ...props }: LinkButtonProps) {
+  return <Button nativeButton={false} render={<a href={href} />} variant={!grouped && brandRank(href) ? "default" : variant} {...props} />
+}
+
+function flatten(children: React.ReactNode): React.ReactNode[] {
+  return React.Children.toArray(children).flatMap((child) =>
+    React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment ? flatten(child.props.children) : [child]
+  )
+}
+
+// Buttons side by side (a heading's actions, a call to action's pair, the navbar's): never two primaries (design
+// lead, 2026-12-04). When the group holds a brand action, the highest ranked one is the primary and every other
+// primary steps down to secondary; a button set to another look (the navbar's ghost Log in) keeps it. Without a brand
+// action, the group keeps the variants it was given.
+export function ActionGroup({ children, className }: { children: React.ReactNode; className?: string }) {
+  const items = flatten(children)
+  const isButton = (c: React.ReactNode): c is React.ReactElement<LinkButtonProps> => React.isValidElement(c) && c.type === LinkButton
+  const ranked = items.filter(isButton).filter((b) => brandRank(b.props.href) > 0)
+  if (!ranked.length) return <div className={className}>{children}</div>
+  const lead = ranked.reduce((best, b) => (brandRank(b.props.href) < brandRank(best.props.href) ? b : best))
+  return (
+    <div className={className}>
+      {items.map((c) => {
+        if (!isButton(c)) return c
+        const own = c.props.variant ?? "default"
+        const variant = c === lead ? "default" : own === "default" ? "secondary" : own
+        return React.cloneElement(c, { variant, grouped: true })
+      })}
+    </div>
+  )
 }

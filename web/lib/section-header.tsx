@@ -3,6 +3,7 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Inline } from "./inline"
+import { ActionGroup } from "./link-button"
 import { heading, type } from "./type"
 import { Cube } from "./node"
 
@@ -64,7 +65,7 @@ export function SectionHeader({
         </div>
         <div className="flex flex-col justify-end gap-6">
           {descriptionEl}
-          {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+          {actions && <ActionGroup className="flex flex-wrap gap-3">{actions}</ActionGroup>}
         </div>
       </div>
     )
@@ -78,7 +79,7 @@ export function SectionHeader({
           <Heading className={titleClass}>{title}</Heading>
           {descriptionEl}
         </div>
-        {actions && <div className="flex shrink-0 flex-wrap gap-3">{actions}</div>}
+        {actions && <ActionGroup className="flex shrink-0 flex-wrap gap-3">{actions}</ActionGroup>}
       </div>
     )
   }
@@ -96,7 +97,7 @@ export function SectionHeader({
       <Heading className={cn(titleClass, centered && "max-w-(--web-measure-title)")}>{title}</Heading>
       {descriptionEl}
       {actions && (
-        <div className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</div>
+        <ActionGroup className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</ActionGroup>
       )}
     </div>
   )

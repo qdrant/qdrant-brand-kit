@@ -34,7 +34,7 @@ import { HexIcon, type HexStyle } from "../lib/hex-icon"
 import { Icon } from "../lib/icon"
 import { toneAt } from "../lib/tone"
 import { Plate } from "../lib/plate"
-import { LinkButton } from "../lib/link-button"
+import { ActionGroup, LinkButton } from "../lib/link-button"
 import { Logo } from "../lib/logo"
 import { useSiteHome } from "../lib/site-home"
 import { Section, type SectionProps } from "../lib/section"
@@ -149,9 +149,11 @@ export function Navbar({
       </NavigationMenu>
 
       <div className="ml-auto flex items-center gap-2 justify-self-end">
+        <ActionGroup className="contents">
         {login && (
           <LinkButton
             href={login.href}
+            variant="ghost"
             size="sm"
             className="hidden text-sm sm:inline-flex"
           >
@@ -161,6 +163,7 @@ export function Navbar({
         {contact && (
           <LinkButton
             href={contact.href}
+            variant="secondary"
             size="sm"
             className="hidden text-sm md:inline-flex"
           >
@@ -170,6 +173,7 @@ export function Navbar({
         <LinkButton href={start.href} size="sm" className="text-sm">
           {start.label}
         </LinkButton>
+        </ActionGroup>
         <MobileMenu menus={shown} login={login} contact={contact} markStyle={markStyle} />
       </div>
     </Section>
@@ -510,18 +514,18 @@ function MobileMenu({
             side by side, half the width each (2026-12-01), or one across when there's only one; 48px tall with 16px
             labels, a full thumb's reach (2026-12-01). */}
         {(contact || login) && (
-          <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-(--web-line) px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] *:only:col-span-2">
+          <ActionGroup className="grid shrink-0 grid-cols-2 gap-2 border-t border-(--web-line) px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] *:only:col-span-2">
             {contact && (
               <LinkButton href={contact.href} size="lg" className="h-12 text-base">
                 {contact.label}
               </LinkButton>
             )}
             {login && (
-              <LinkButton href={login.href} size="lg" className="h-12 text-base">
+              <LinkButton href={login.href} variant="ghost" size="lg" className="h-12 text-base">
                 {login.label}
               </LinkButton>
             )}
-          </div>
+          </ActionGroup>
         )}
       </SheetContent>
     </Sheet>

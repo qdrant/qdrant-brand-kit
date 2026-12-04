@@ -170,7 +170,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Color peaks at the hero and the closing call to action",
-        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). A button to contact, talk to the team, log in or sign up is always amaranth, wherever it sits (design lead, 2026-12-04, below in Actions). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
+        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). A button to sign up, contact us or log in is amaranth, one at a time: side by side, sign up outranks contact, and contact outranks log in (design lead, 2026-12-04, below in Actions). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
         decided: "Design lead, 2026-11-30; primary buttons where qdrant.tech has them mid-page 2026-12-02",
         source: "studio/lib/color-guidelines.ts",
       },
@@ -284,10 +284,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "design-system/styles/components/",
       },
       {
-        title: "Contact, log in and sign up are always the brand's color",
-        text: "Every button that reaches Qdrant's people or the reader's account, to contact us, talk to our team or sales, log in or sign up (Start Free, Get Started on Qdrant Cloud), is the primary button, in amaranth, wherever it sits: the navbar (Log in, Contact Us and Start Free), a hero, a closing call to action, a pricing tier, a comparison table's column, a phone's menu. Two of them side by side are both amaranth. Other actions (docs, a calculator, a demo, a waitlist, Discord) keep the usual order, one primary and the rest secondary. LinkButton tells them by where they go, the contact page and Qdrant Cloud's sign-up and log-in, so a section never sets it by hand.",
-        decided: "Design lead, 2026-12-04",
-        source: "web/lib/link-button.tsx (isBrandAction)",
+        title: "Sign up, contact and log in take the brand's color, one at a time",
+        text: "A button that reaches the reader's account or Qdrant's people, to sign up (Start Free, Get Started on Qdrant Cloud), contact us, talk to our team or sales, or log in, is the primary button, in amaranth, wherever it sits on its own: a pricing tier, a comparison table's column, a card, a promo. Two primary buttons never sit side by side, so where they meet in a group (the navbar, a hero, a call to action, a heading's actions), one is primary by rank and the rest step down to secondary: 1 sign up, 2 contact us or sales, 3 log in. The navbar keeps Start Free primary, Contact Us secondary and Log in ghost; its phone menu makes Contact Us primary. A group with one of them makes it primary over any other action (a case study, the docs, a calculator); a group without one keeps the usual order, one primary and the rest secondary. LinkButton and ActionGroup tell them by where they go, Qdrant Cloud's sign-up, the contact page and the log-in, so a section never sets it by hand.",
+        decided: "Design lead, 2026-12-04 (the rank and one primary per group the same day)",
+        source: "web/lib/link-button.tsx (brandRank, ActionGroup)",
       },
       {
         title: "The navbar's buttons are small",
