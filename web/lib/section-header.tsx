@@ -4,7 +4,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Inline } from "./inline"
 import { heading, type } from "./type"
-import { Node } from "./node"
+import { Cube } from "./node"
 
 // The heading block that opens most sections (2026-11-21): an optional kicker in mono capitals, the title, a
 // line or two of text, and actions.
@@ -38,12 +38,12 @@ export function SectionHeader({
   // about 45 at its own size, the text up to about 77.
   const centered = align === "center"
   const box = Heading === "h1" || centered ? undefined : "max-w-(--web-measure) text-(length:--qd-font-size-18)"
-  // The kicker starts with a node, the same hexagon as where the page's lines meet (web.css), centered on the
-  // kicker's first line, however many lines it takes (design lead, 2026-11-24).
+  // The kicker starts with the brandmark's cube (Cube, design lead, 2026-12-03; the lines' hexagon node until then),
+  // centered on the kicker's first line, however many lines it takes (design lead, 2026-11-24).
   const kickerEl = kicker ? (
     <p className={cn(type.kicker, "flex items-start gap-2.5")}>
       <span className="flex h-[1lh] shrink-0 items-center">
-        <Node blink />
+        <Cube />
       </span>
       {kicker}
     </p>

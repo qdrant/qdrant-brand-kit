@@ -8,26 +8,40 @@ import { cn } from "@qdrant/design-system/lib/utils"
 // or a tab. It stands like the logo's brandmark, a point at the top and the bottom, 7 by 8px. Every node is filled
 // in indigo, like the pipeline's (design lead, 2026-12-02; hollow until then), so a line under it stops at its edge.
 // In a list with a current item (vertical tabs, a changelog), the others are `quiet`: filled in a softer indigo.
-// Only a kicker's node blinks (`blink`, design lead, 2026-11-24), like a live readout (the Space page's telemetry
-// mark): on, then dim, every 2s, each one at its own offset so they never flash together; every other node is still.
-// Its colors and the blink are in styles/web.css (.web-hex).
+// A kicker leads with the Cube instead (below). Its colors are in styles/web.css (.web-hex).
 export function Node({
   quiet,
-  blink,
   clear,
   className,
 }: {
   // Not the current item of a list that has one: a softer indigo, still filled (design lead, 2026-12-02).
   quiet?: boolean
-  blink?: boolean
   // On a line in the content (a timeline, a list of steps or tabs): the line stops --web-node-gap (8px) short of the
   // node on each side, the same everywhere (design lead, 2026-12-01). Drawn as an outline in the section's
   // background, so it needs no change to the line and works on horizontal and vertical lines alike.
   clear?: boolean
   className?: string
 }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 7 8"
+      className={cn("web-hex block h-2 w-[7px] shrink-0 overflow-visible", quiet && "web-hex-quiet", clear && "web-hex-clear", className)}
+    >
+      <polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" />
+    </svg>
+  )
+}
+
+// The mark before a kicker (design lead, 2026-12-03; the node's hexagon until then): the cube at the center of the
+// logo's brandmark, its three faces as the brandmark draws them (brand-assets/logo/qdrant-brandmark-primary.svg), a
+// light top, the left face in the main color and a darker right face, in indigo instead of amaranth: one step lighter,
+// the website's indigo and one step darker (styles/web.css, .web-cube). 10px tall, upright like the brandmark. It
+// blinks like a live readout (the Space page's telemetry mark): on, then dim, every 2s, each at its own offset so they
+// never flash together (design lead, 2026-11-24); still for reduced motion.
+export function Cube({ className }: { className?: string }) {
   const id = React.useId()
-  // A steady offset from the node's id: the same on the server and in the browser, different for each node.
+  // A steady offset from the mark's id: the same on the server and in the browser, different for each one.
   const delay = React.useMemo(() => {
     let h = 0
     for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0
@@ -36,11 +50,13 @@ export function Node({
   return (
     <svg
       aria-hidden
-      viewBox="0 0 7 8"
-      style={blink ? ({ "--web-node-delay": `${delay}s` } as React.CSSProperties) : undefined}
-      className={cn("web-hex block h-2 w-[7px] shrink-0 overflow-visible", quiet && "web-hex-quiet", blink && "web-hex-blink", clear && "web-hex-clear", className)}
+      viewBox="0 0 25.98 30"
+      style={{ "--web-node-delay": `${delay}s` } as React.CSSProperties}
+      className={cn("web-cube web-cube-blink block h-2.5 w-[9px] shrink-0", className)}
     >
-      <polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" />
+      <path className="web-cube-top" d="M25.98 7.5 12.99 15 0 7.5 12.99 0Z" />
+      <path className="web-cube-left" d="M12.99 15v15L0 22.5v-15Z" />
+      <path className="web-cube-right" d="M25.98 7.5v15L12.99 30V15Z" />
     </svg>
   )
 }
