@@ -3,11 +3,11 @@
 import * as React from "react"
 import {
   Box,
-  CircuitBoard,
   Cpu,
   HardDrive,
   LayoutGrid,
   List,
+  LoaderPinwheel,
   MemoryStick,
   Plus,
   Search,
@@ -118,7 +118,8 @@ const resources = (c: Cluster, gpu: boolean) => [
     ? [
         {
           key: "GPU",
-          icon: CircuitBoard,
+          // The Console's GPU icon, Lucide's pinwheel (design lead, 2026-12-03).
+          icon: LoaderPinwheel,
           total: `${c.gpu * c.nodes} GPU`,
           perNode: amount(c.gpu),
         },
