@@ -1,5 +1,7 @@
 "use client"
 
+import * as React from "react"
+
 import {
   GLSL_NOISE,
   SceneCanvas,
@@ -177,4 +179,38 @@ export const ditherHaze = definePattern({
   ),
 })
 
-export const spacePatterns = [halftoneField, ditherHaze, halftoneCorner, blueprint]
+// Dither haze with the pointer's light (PMM, 2026-12-04, Dec 4 review): the second mouseover option, next to Hex
+// parts, for the home relaunch's hero and its Filter, Fuse, and Rerank rows, picked in the page's option bar. The
+// same haze, plus a soft light in the ramp's brightest step where the pointer is. Patterns take no pointer events,
+// so a window listener moves the light (CSS variables on the layer).
+function DitherHazePointer() {
+  const ref = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    const move = (e: PointerEvent) => {
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`)
+      el.style.setProperty("--my", `${e.clientY - r.top}px`)
+    }
+    window.addEventListener("pointermove", move, { passive: true })
+    return () => window.removeEventListener("pointermove", move)
+  }, [])
+  return (
+    <div ref={ref} className="web-sp-dither absolute inset-0">
+      <SceneShader fragment={DITHER} colors={RAMP} />
+      <div className="web-dither-light absolute inset-0" />
+    </div>
+  )
+}
+
+export const ditherHazePointer = definePattern({
+  id: "dither-haze-pointer",
+  name: "Dither haze, pointer light",
+  kind: "background",
+  description: "Dither haze with a soft light that follows the pointer. An option behind the home relaunch's hero and its retrieval rows.",
+  status: "exploring",
+  Layer: DitherHazePointer,
+})
+
+export const spacePatterns = [halftoneField, ditherHaze, halftoneCorner, blueprint, ditherHazePointer]

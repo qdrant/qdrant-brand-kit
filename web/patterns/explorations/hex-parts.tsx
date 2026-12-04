@@ -130,7 +130,7 @@ export const hexParts = definePattern({
   id: "hex-parts",
   name: "Hex parts",
   kind: "background",
-  description: "A muted field of hexagon modules, the shape of the brandmark's parts, rising and settling as the field drifts, and lifting under the pointer. Behind the home relaunch hero's hexagon and its retrieval rows.",
+  description: "A muted field of hexagon modules, the shape of the brandmark's parts, rising and settling as the field drifts, and lifting under the pointer. Behind the home relaunch hero's hexagon and its retrieval rows (the default; Dither haze is the option).",
   status: "exploring",
   // From: Space page, Hex parts.
   Layer: () => (

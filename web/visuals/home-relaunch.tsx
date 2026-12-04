@@ -5,6 +5,7 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { BrandMark } from "@qdrant/diagrams/brandmark"
+import { ArrowLink } from "../lib/arrow-link"
 import { ASSETS } from "../lib/assets"
 import { CodePanel } from "../lib/code-panel"
 import { Icon } from "../lib/icon"
@@ -139,7 +140,7 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
           )
         })}
       </svg>
-      <div className="flex min-h-16 flex-col items-center gap-1 px-3 py-2.5 text-(--web-indigo-text)" aria-live="polite">
+      <div className="flex min-h-16 flex-col items-center gap-1 px-3 py-2.5 text-foreground" aria-live="polite">
         {preset.config.map((line) => (
           <span key={line} className="truncate">{line}</span>
         ))}
@@ -254,27 +255,35 @@ export function FilterCode() {
 // Memory for 10 million 768-dimension vectors: float32 is 4 bytes per dimension (30.7 GB); TurboQuant at 4 bits is 8x
 // smaller (3.84 GB) and at 1 bit 32x smaller (0.96 GB), before the index (docs: manage-data/quantization, TurboQuant
 // encoding options; TurboQuant for every quantization example since the Dec 4 1:1).
+// Compression in action: Qdrant's published benchmark, not illustrative math (Dec 4 review: "feels thin, link out or
+// quote real benchmarks"). Storage and recall from the Qdrant 1.20 performance post (100,000 vectors, 1,536
+// dimensions); the 4-bit line from the TurboQuant article's dbpedia-openai-ada run (8x smaller, recall 0.930 vs
+// 0.963 for float32). Both link out.
 export function CompressionInAction() {
   const rows = [
-    { label: "float32", gb: 30.7, note: "Original vectors" },
-    { label: "TurboQuant 4-bit", gb: 3.84, note: "8x smaller" },
-    { label: "TurboQuant 1-bit", gb: 0.96, note: "32x smaller" },
+    { label: "float32", mb: 585, note: "recall 94.8" },
+    { label: "turbo16", mb: 293, note: "recall 95.0" },
+    { label: "turbo8", mb: 147, note: "recall 95.4" },
   ]
   return (
-    <div className="flex flex-col gap-4 p-5 text-sm">
-      <p className="font-mono text-xs text-(--web-scene-label) uppercase">10M vectors × 768 dimensions, in RAM</p>
+    <div className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
+      <p className="font-mono text-xs text-(--web-scene-label) uppercase">100K vectors × 1,536 dimensions · Qdrant 1.20 benchmark</p>
       {rows.map((r) => (
         <div key={r.label} className="flex flex-col gap-1.5">
           <div className="flex justify-between text-xs">
-            <span className="text-foreground">{r.label}</span>
-            <span className="text-muted-foreground">{r.gb} GB · {r.note}</span>
+            <span className="font-mono text-foreground">{r.label}</span>
+            <span className="text-muted-foreground">{r.mb} MB · {r.note}</span>
           </div>
           <div className="h-2 rounded-full bg-[color-mix(in_oklab,var(--web-indigo)_10%,transparent)]">
-            <div className="h-2 rounded-full bg-(--web-indigo)" style={{ width: `${(r.gb / 30.7) * 100}%`, minWidth: 4 }} />
+            <div className="h-2 rounded-full bg-(--web-indigo)" style={{ width: `${(r.mb / 585) * 100}%` }} />
           </div>
         </div>
       ))}
-      <p className="text-xs text-muted-foreground">Rescore the top results with the original vectors to keep accuracy.</p>
+      <p className="text-xs text-muted-foreground">A quarter of the storage, with recall level with float32. At 4 bits, 8x smaller, recall was 93.0 vs 96.3 on dbpedia-openai-ada.</p>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <ArrowLink href="/blog/qdrant-1.20-performance/">Read the 1.20 Benchmark</ArrowLink>
+        <ArrowLink href="/articles/turboquant-quantization/">See All TurboQuant Results</ArrowLink>
+      </div>
     </div>
   )
 }

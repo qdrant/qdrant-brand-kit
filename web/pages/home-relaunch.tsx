@@ -83,11 +83,13 @@ const relaunchFooter = {
   })),
 }
 
-type Options = { h1: keyof typeof HERO_OPTIONS; logos: "quotes" | "plain"; flips: "auto" | "click" }
+type Options = { h1: keyof typeof HERO_OPTIONS; hero: "hex" | "dither"; rows: "hex" | "dither" | "none"; logos: "quotes" | "plain"; flips: "auto" | "click" }
 
 function OptionBar({ options, set }: { options: Options; set: (o: Options) => void }) {
   const groups: { key: keyof Options; label: string; values: { value: string; label: string }[] }[] = [
     { key: "h1", label: "H1", values: [{ value: "shape", label: "Shape" }, { value: "workload", label: "Workload" }, { value: "composable", label: "Composable" }] },
+    { key: "hero", label: "Hero bg", values: [{ value: "hex", label: "Hex parts" }, { value: "dither", label: "Dither haze" }] },
+    { key: "rows", label: "Rows bg", values: [{ value: "hex", label: "Hex parts" }, { value: "dither", label: "Dither haze" }, { value: "none", label: "None" }] },
     { key: "flips", label: "Flips", values: [{ value: "auto", label: "Auto" }, { value: "click", label: "On click" }] },
     { key: "logos", label: "Logos", values: [{ value: "quotes", label: "Hover quotes" }, { value: "plain", label: "Plain" }] },
   ]
@@ -96,7 +98,7 @@ function OptionBar({ options, set }: { options: Options; set: (o: Options) => vo
       <span className="px-1 font-mono text-muted-foreground uppercase">Options</span>
       {groups.map((g) => (
         <div key={g.key} className="flex items-center gap-1">
-          <span className="w-12 px-1 text-muted-foreground">{g.label}</span>
+          <span className="w-16 px-1 text-muted-foreground">{g.label}</span>
           {g.values.map((v) => (
             <button
               key={v.value}
@@ -115,7 +117,7 @@ function OptionBar({ options, set }: { options: Options; set: (o: Options) => vo
 }
 
 export function HomeRelaunchPage() {
-  const [options, setOptions] = React.useState<Options>({ h1: "shape", logos: "plain", flips: "click" })
+  const [options, setOptions] = React.useState<Options>({ h1: "shape", hero: "hex", rows: "hex", logos: "plain", flips: "click" })
 
   const whyVisuals = [
     <FlipVisual
@@ -138,7 +140,7 @@ export function HomeRelaunchPage() {
       <Navbar sticky menus={relaunchMenus} {...navActions} />
       <Hero
         layout="split"
-        pattern={["hex-parts"]}
+        pattern={[options.hero === "hex" ? "hex-parts" : "dither-haze-pointer"]}
         {...relaunchHero}
         {...HERO_OPTIONS[options.h1]}
         trust={relaunchHero.trust.map((t, i) => (i === 0 ? { ...t, node: <GitHubStars /> } : t))}
@@ -149,7 +151,7 @@ export function HomeRelaunchPage() {
       />
       <LogoCloud layout="grid" logos={customers.home} quotes={options.logos === "quotes" ? relaunchLogoQuotes : undefined} />
       <FeatureRows
-        pattern={["hex-parts"]}
+        pattern={options.rows === "none" ? undefined : [options.rows === "hex" ? "hex-parts" : "dither-haze-pointer"]}
         header={{ title: relaunchWhy.title }}
         closing={relaunchWhy.closing}
         rows={relaunchWhy.rows.map((row, i) => ({ ...row, visual: whyVisuals[i] }))}

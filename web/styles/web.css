@@ -807,6 +807,15 @@
 .web-sp-dither {
   --web-scene-bg: var(--background);
 }
+/* The pointer's light on Dither haze, pointer light (PMM, 2026-12-04, exploring). Off the layer until the pointer moves. */
+.web-dither-light {
+  background: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), color-mix(in oklab, var(--web-scene-ramp-4) 45%, transparent), transparent 70%);
+  mix-blend-mode: screen;
+}
+[data-web][data-theme="light"] .web-dither-light,
+[data-theme="light"] [data-web] .web-dither-light {
+  mix-blend-mode: multiply;
+}
 
 /* Depth haze on light (2026-11-23, exploring: it changes the design lead's approved pattern, so it needs his yes). On white,
    the stars in neutral 700 and 400 read as specks of dust, and indigo 50 and 100 at 40% as smudges. Here the stars
