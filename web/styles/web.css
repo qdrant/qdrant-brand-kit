@@ -485,20 +485,30 @@
   stroke-width: inherit;
 }
 
-/* An icon tile: its family's tint, with a soft light from the bottom (transparent at the top, the icon's color at 10% at
-   the bottom), and a 1px edge one step quieter than it was: 950 at 70% on dark, 100 on light (design lead, 2026-12-03;
-   900 and 200, with a flat tint, until then). The edge is shared with the number tag (.web-tone-tag). */
+/* A tile with a colored fill and a colored edge gets a soft light from the bottom: clear at the top, its color at 10% at
+   the bottom (design lead, 2026-12-03), so every tinted tile on the website reads the same: icon tiles, number tags and
+   a diagram's highlighted chips. The color is the tile's family (--tone-fg); a tile outside the families sets
+   --tint-light (a diagram chip: [--tint-light:var(--web-scene-glow)] with web-tint-light). */
+.web-icon-tile,
+.web-tone-tag,
+.web-tint-light {
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--tint-light, var(--tone-fg)) 10%, transparent)
+  );
+}
+/* An icon tile: its family's tint and a 1px edge one step quieter than it was: 950 at 70% on dark, 100 on light (design
+   lead, 2026-12-03; 900 and 200, with a flat tint, until then). The edge is shared with the number tag. */
 .web-icon-tile {
-  background:
-    linear-gradient(to bottom, transparent, color-mix(in oklab, var(--tone-fg) 10%, transparent)),
-    var(--tone-bg);
+  background-color: var(--tone-bg);
   box-shadow: inset 0 0 0 1px var(--tone-edge);
   color: var(--tone-fg);
 }
-/* A number tag in a color family (a diagram's 01, 02…): the icon tile's tint and edge, its text in the family's text
-   step for 4.5:1 (design lead, 2026-12-03). */
+/* A number tag in a color family (a diagram's 01, 02…): the icon tile's tint, edge and light, its text in the family's
+   text step for 4.5:1 (design lead, 2026-12-03). */
 .web-tone-tag {
-  background: var(--tone-bg);
+  background-color: var(--tone-bg);
   box-shadow: inset 0 0 0 1px var(--tone-edge);
   color: var(--tone-text);
 }
