@@ -1,7 +1,6 @@
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Feature } from "../content/sections"
-import { ArrowLink } from "../lib/arrow-link"
 import { FeaturePoints, FeatureTag } from "../lib/feature-parts"
 import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
@@ -72,10 +71,12 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
                   </p>
                 )}
                 <FeaturePoints points={row.points} className="w-full" />
+                {/* A row's link is a secondary button, like the single row's, 8px further from the text (design lead,
+                    2026-12-04; a text link until then). */}
                 {row.link && (
-                  <ArrowLink href={row.link.href} className="text-sm">
+                  <LinkButton href={row.link.href} variant="secondary" className="mt-2">
                     {row.link.label}
-                  </ArrowLink>
+                  </LinkButton>
                 )}
               </div>
               )}

@@ -174,6 +174,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-rows": [
+    { version: "1.6", date: "2026-12-04", changes: ["Each row's link is a secondary button instead of a text link."] },
     { version: "1.5", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%.", "Icon tiles get a soft light from the bottom, the icon's color at 10% fading to clear at the top, and an edge a step quieter (950 at 70% on dark, 100 on light).", "The kicker leads with the brandmark's cube, its faces in amaranth 400, 500 and 700 on light and 500, 700 and 900 on dark, instead of the hexagon node, and no longer blinks.", "From lg, its two blocks side by side 64px apart (--web-split-gap) instead of the 24px column gap, like every split on the site."] },
     { version: "1.4", date: "2026-12-01", changes: ["Feature rows without numbers before their titles.", "Feature row titles one step under the section's H2 at every width, 32px on desktop."] },
     { version: "1.3", date: "2026-11-30", changes: ["A row's text shows `code` in mono on a muted fill and **bold** in the text color."] },
