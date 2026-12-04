@@ -34,8 +34,8 @@ export function Node({
 // The mark before a kicker (design lead, 2026-12-03; the node's hexagon until then): the cube at the center of the
 // logo's brandmark (brand-assets/logo/qdrant-brandmark-primary.svg, its inner cube), its three faces in amaranth with
 // more contrast than the logo's, so they read apart at 10px (design lead, 2026-12-03; the logo's own colors before):
-// a light top (400), the left face in the brand amaranth (600) and a dark right face (800), the same in dark and light
-// (styles/web.css, .web-cube). The logo itself keeps its colors. 10px tall, upright like the brandmark. Still: it
+// a light top, a middle left face and a dark right face, two steps apart, softened into the page: 300, 500 and 700 on
+// light, 500, 700 and 900 on dark (design lead, 2026-12-03; 400, 600 and 800 on both before; styles/web.css, .web-cube). The logo itself keeps its colors. 10px tall, upright like the brandmark. Still: it
 // blinked like a live readout from 2026-11-22 until the design lead removed the blink on 2026-12-03.
 export function Cube({ className }: { className?: string }) {
   return (

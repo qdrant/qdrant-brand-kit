@@ -18,6 +18,10 @@
   --web-surface-highlight: var(--qd-color-background-highlight);
   --web-surface-raised: var(--qd-color-background-raised);
   --web-surface-raised-card: var(--qd-color-background-overlay);
+  /* The kicker's cube one step lighter on light, so it blends a little (design lead, 2026-12-03). */
+  --web-cube-top: var(--qd-color-amaranth-300);
+  --web-cube-left: var(--qd-color-amaranth-500);
+  --web-cube-right: var(--qd-color-amaranth-700);
 }
 [data-web][data-theme="dark"],
 [data-web] [data-theme="dark"],
@@ -32,6 +36,10 @@
      from the page (the marketing designer's proof of concept, liked by the design lead, 2026-12-01): its fill against
      the page goes from 1.14:1 to 1.59:1, its label stays 11.2:1. Light keeps its white raised button. */
   --qd-ui-button-secondary-fill: var(--qd-color-neutral-800);
+  /* The kicker's cube one step darker on dark, so it blends a little (design lead, 2026-12-03). */
+  --web-cube-top: var(--qd-color-amaranth-500);
+  --web-cube-left: var(--qd-color-amaranth-700);
+  --web-cube-right: var(--qd-color-amaranth-900);
 }
 [data-web],
 [data-web] [data-theme],
@@ -169,15 +177,16 @@
   fill: color-mix(in oklab, var(--web-indigo) 45%, var(--background));
 }
 /* A kicker's mark is the brandmark's inner cube (Cube in lib/node.tsx, design lead, 2026-12-03): its faces in amaranth,
-   further apart than the logo's so they read at 10px, the same in dark and light. */
+   two steps apart so they read at 10px, and softened into the page, a step lighter on light (300, 500, 700) and a step
+   darker on dark (500, 700, 900), set with the surfaces above (design lead, 2026-12-03; 400, 600, 800 on both before). */
 .web-cube-top {
-  fill: var(--qd-color-amaranth-400);
+  fill: var(--web-cube-top, var(--qd-color-amaranth-400));
 }
 .web-cube-left {
-  fill: var(--qd-color-amaranth-600);
+  fill: var(--web-cube-left, var(--qd-color-amaranth-600));
 }
 .web-cube-right {
-  fill: var(--qd-color-amaranth-800);
+  fill: var(--web-cube-right, var(--qd-color-amaranth-800));
 }
 .web-cells {
   border-block: 1px solid var(--web-line);
