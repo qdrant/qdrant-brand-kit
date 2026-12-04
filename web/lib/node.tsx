@@ -4,7 +4,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 // A node (design lead, 2026-11-22): the small hexagon where the website's lines meet, and the mark before a kicker, a step
 // or a tab. It stands like the logo's brandmark, a point at the top and the bottom, 7 by 8px. Every node is filled
-// in indigo, like the pipeline's (design lead, 2026-12-02; hollow until then), so a line under it stops at its edge.
+// in indigo (design lead, 2026-12-02; hollow until then), so a line under it stops at its edge.
 // In a list with a current item (vertical tabs, a changelog), the others are `quiet`: filled in a softer indigo.
 // A kicker leads with the Cube instead (below). Its colors are in styles/web.css (.web-hex).
 export function Node({

@@ -60,7 +60,7 @@ export function HybridCloudPage() {
         tones="mixed"
       />
       <Steps
-        layout="cells"
+        layout="row"
         header={{
           kicker: hybridSteps.kicker,
           title: hybridSteps.title,
