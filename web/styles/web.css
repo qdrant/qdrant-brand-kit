@@ -82,8 +82,6 @@
   --web-line-mix: 8%;
   --web-line: color-mix(in oklab, var(--foreground) 8%, transparent);
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
-  /* Cards' edge (design lead, 2026-11-24): one step under the strong line, about neutral-850 over a card. */
-  --web-plate-edge: color-mix(in oklab, var(--foreground) 11%, transparent);
   /* The browser window frame's 1px light inside its top edge (visuals/browser-window.tsx); cards have none since
      2026-12-03. */
   --web-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
@@ -101,8 +99,6 @@
   --web-line-mix: 9%;
   --web-line: color-mix(in oklab, var(--foreground) 9%, transparent);
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
-  /* About neutral-100 over a white card, one step under the strong line's neutral-200. */
-  --web-plate-edge: color-mix(in oklab, var(--foreground) 10%, transparent);
   --web-highlight: rgb(255 255 255 / 0.9);
   --web-plate-shadow: 0 1px 2px rgb(7 11 17 / 0.04), 0 4px 12px -4px rgb(7 11 17 / 0.05);
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
@@ -226,10 +222,11 @@
 
 /* A card's material: a plain fill in the card color and its 1px edge, with no gradient and no inner top light, so its
    top shows one line (design lead, 2026-12-03; until then a touch lighter at the top, with a 1px highlight inside the
-   edge). On light, a soft shadow. */
+   edge). Its edge is the page's line, the rails' and seams' color (--web-line: the text color at 8% on dark, 9% on
+   light; design lead, 2026-12-03; 11% and 10% from 2026-11-24). On light, a soft shadow. */
 .web-plate {
   background: var(--card);
-  border: 1px solid var(--web-plate-edge);
+  border: 1px solid var(--web-line);
   box-shadow: var(--web-plate-shadow);
 }
 /* A tray: a framed holder for media, tabs and panels, 4px inside its line (design lead, 2026-12-03; 6px until then).
