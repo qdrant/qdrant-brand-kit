@@ -6,7 +6,7 @@ export const promoBanner = defineSection<PromoBannerProps>({
   id: "promo-banner",
   name: "Promo banner",
   category: "cta",
-  summary: "A promo for a webinar, guide or report on a plate: a kicker, a title, a line and one action.",
+  summary: "A promo for a webinar, guide or report on a plate: a kicker, a title, a line and one button.",
   file: "promo-banner",
   component: PromoBanner,
   variants: [
@@ -28,12 +28,12 @@ export const promoBanner = defineSection<PromoBannerProps>({
     rules: [
       "One promo, one action. The kicker says what it is (webinar, guide, report).",
       "Split's media slot holds the content's cover; until it exists, the placeholder holds its place. Never ship it.",
-      "Slim is one line on desktop: the title, the line when it fits, and a text link.",
+      "Slim is one line on desktop: the icon's tile, 40px to balance the text beside it, the title, the line when it fits, and the button. No kicker label (design lead, 2026-12-04).",
     ],
     anatomy: [
-      { part: "Kicker", note: "An icon tile and what it is, in mono." },
+      { part: "Kicker", note: "An icon tile and what it is, in mono; in Slim, the tile alone." },
       { part: "Title and line", note: "The content's title and one line." },
-      { part: "Action", note: "A button in Split, a text link in Slim." },
+      { part: "Action", note: "A button." },
       { part: "Media", note: "Split only, on either side." },
     ],
     props: [
