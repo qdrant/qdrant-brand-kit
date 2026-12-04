@@ -35,8 +35,8 @@ export function Node({
 
 // The mark before a kicker (design lead, 2026-12-03; the node's hexagon until then): the cube at the center of the
 // logo's brandmark, its three faces as the brandmark draws them (brand-assets/logo/qdrant-brandmark-primary.svg), a
-// light top, the left face in the main color and a darker right face, in indigo instead of amaranth: one step lighter,
-// the website's indigo and one step darker (styles/web.css, .web-cube). 10px tall, upright like the brandmark. It
+// light top, the left face in the main color and a darker right face, in indigo instead of amaranth: two steps lighter,
+// the website's indigo and two steps darker (styles/web.css, .web-cube). 10px tall, upright like the brandmark. It
 // blinks like a live readout (the Space page's telemetry mark): on, then dim, every 2s, each at its own offset so they
 // never flash together (design lead, 2026-11-24); still for reduced motion.
 export function Cube({ className }: { className?: string }) {

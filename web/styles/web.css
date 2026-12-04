@@ -169,26 +169,26 @@
   fill: color-mix(in oklab, var(--web-indigo) 45%, var(--background));
 }
 /* A kicker's mark is the brandmark's cube (Cube in lib/node.tsx, design lead, 2026-12-03; the hexagon node until then):
-   a light top, the left face in the website's indigo and a darker right face, one step each way on the indigo scale,
-   as the brandmark's faces sit on amaranth's. */
+   a light top, the left face in the website's indigo and a darker right face, two steps each way on the indigo scale,
+   so the faces read apart at 10px (design lead, 2026-12-03; one step at first). */
 .web-cube-top {
-  fill: var(--qd-color-indigo-300);
+  fill: var(--qd-color-indigo-200);
 }
 .web-cube-left {
   fill: var(--web-indigo);
 }
 .web-cube-right {
-  fill: var(--qd-color-indigo-500);
+  fill: var(--qd-color-indigo-600);
 }
 [data-web][data-theme="light"] .web-cube-top,
 [data-web] [data-theme="light"] .web-cube-top,
 [data-theme="light"] [data-web] .web-cube-top {
-  fill: var(--qd-color-indigo-500);
+  fill: var(--qd-color-indigo-400);
 }
 [data-web][data-theme="light"] .web-cube-right,
 [data-web] [data-theme="light"] .web-cube-right,
 [data-theme="light"] [data-web] .web-cube-right {
-  fill: var(--qd-color-indigo-700);
+  fill: var(--qd-color-indigo-800);
 }
 /* The kicker's mark is alive (design lead, 2026-11-22; only the kicker's since 2026-11-24, the rest are still): it
    blinks like the telemetry mark on the Space page, a hard step to 25% and back every 2s, each at its own offset
