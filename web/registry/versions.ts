@@ -66,7 +66,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   bento: [
-    { version: "1.6", date: "2026-12-04", changes: ["Proposal: a tile can take a link (href)."] },
+    { version: "1.6", date: "2026-12-04", changes: ["Proposal: a tile can take a link (href).", "Proposal: the heading's button sits level with the top of the heading instead of its last line."] },
     { version: "1.5", date: "2026-12-03", changes: ["With no heading, a label gives the cards an H2 that only screen readers read.", "Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again)."] },
     { version: "1.4", date: "2026-12-02", changes: ["The six-card bento rearranged after the design lead's reference: a tall card, a wide one over two small ones, then a wide and a small one, every card with media and the rows the same height.", "A card's line can mark links and code.", "The heading is optional; a card can have a tag above its title, a link under its text and its own visual in its media slot; with media={false}, a slot without a visual stays empty."] },
     { version: "1.3", date: "2026-12-01", changes: ["A bento card's icon bare, without a tile, at its title's 20px.", "The checklist tile's Pixel drift runs full to the tile's bottom edge, fading only up toward the list."] },
@@ -167,6 +167,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-rows": [
+    { version: "1.5", date: "2026-12-04", changes: ["Proposal: a closing block under the rows, a line and a button on a plate (closing)."] },
     { version: "1.4", date: "2026-12-01", changes: ["Feature rows without numbers before their titles.", "Feature row titles one step under the section's H2 at every width, 32px on desktop."] },
     { version: "1.3", date: "2026-11-30", changes: ["A row's text shows `code` in mono on a muted fill and **bold** in the text color."] },
     { version: "1.2", date: "2026-11-26", changes: ["Without a header, a row's title is the section's h2, and a lone row is the whole section: its tag as the kicker, its title at section size and its link as a button.", "On phones a row holds one column, so a wide visual no longer stretches it."] },
@@ -343,7 +344,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   testimonials: [
-    { version: "1.6", date: "2026-12-04", changes: ["Proposal: a quote can take a link to its case study.", "Proposal (lead layout): every quote opens with its company's logo, larger and in the text color, sits between indigo quotation marks, and names the author's role and company together."] },
+    { version: "1.6", date: "2026-12-04", changes: ["Proposal: a quote can take a link to its case study.", "Proposal (lead layout): every quote opens with its company's logo, larger and in the text color, and sits between indigo quotation marks; under it, the author's name, title and case study link, with no avatar and no company repeated. Elsewhere the author line names role and company together."] },
     { version: "1.5", date: "2026-12-02", changes: ["The single layout's heading block is centered at the new widths: its description up to 56ch, about 77 characters, and its title up to 34ch, about 45."] },
     { version: "1.4", date: "2026-11-30", changes: ["The author's role and company in the sans instead of mono."] },
     { version: "1.3", date: "2026-11-26", changes: ["Quote cards 16px apart instead of 24px in the wall and lead layouts."] },

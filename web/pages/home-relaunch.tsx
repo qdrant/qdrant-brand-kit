@@ -23,6 +23,7 @@ import { Cta } from "../sections/cta"
 import { FeatureGrid } from "../sections/feature-grid"
 import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
+import { TurboquantDatatypes } from "../visuals/diagrams/turboquant-datatypes"
 import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
@@ -33,7 +34,6 @@ import {
   HybridDiagram,
   MonitoringLogos,
   MultivectorDiagram,
-  QuantizationDiagram,
   RerankDiagram,
 } from "../visuals/home"
 import {
@@ -122,15 +122,15 @@ export function HomeRelaunchPage() {
       auto={options.flips === "auto"}
       key="filter"
       faces={[
-        { label: "Code", node: <FilterCode /> },
         { label: "Concept", node: <FilteringDiagram /> },
+        { label: "Code", node: <FilterCode /> },
         { label: "In action", node: <ResultsDemo {...filterDemo} /> },
       ]}
     />,
     <FlipVisual auto={options.flips === "auto"} key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
     <FlipVisual auto={options.flips === "auto"} key="multivector" faces={[{ label: "Concept", node: <MultivectorDiagram /> }, { label: "In action", node: <ResultsDemo {...multivectorDemo} /> }]} />,
     <FlipVisual auto={options.flips === "auto"} key="rerank" faces={[{ label: "Concept", node: <RerankDiagram /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} /> }]} />,
-    <FlipVisual auto={options.flips === "auto"} key="compression" faces={[{ label: "Concept", node: <QuantizationDiagram /> }, { label: "In action", node: <CompressionInAction /> }]} />,
+    <FlipVisual auto={options.flips === "auto"} key="compression" faces={[{ label: "Concept", node: <div className="w-[552px] max-w-full p-5"><TurboquantDatatypes /></div> }, { label: "In action", node: <CompressionInAction /> }]} />,
   ]
 
   return (
@@ -149,7 +149,8 @@ export function HomeRelaunchPage() {
       />
       <LogoCloud layout="grid" logos={customers.home} quotes={options.logos === "quotes" ? relaunchLogoQuotes : undefined} />
       <FeatureRows
-        header={{ title: relaunchWhy.title, description: relaunchWhy.description, action: relaunchWhy.action }}
+        header={{ title: relaunchWhy.title }}
+        closing={relaunchWhy.closing}
         rows={relaunchWhy.rows.map((row, i) => ({ ...row, visual: whyVisuals[i] }))}
       />
       <FeatureGrid header={{ title: relaunchDeploy.title }} items={relaunchDeploy.items} columns={3} appearance="cards" marker="icon" tones="mixed" />

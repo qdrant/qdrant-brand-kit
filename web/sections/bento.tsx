@@ -107,6 +107,8 @@ export function Bento({
       {header && (
         <SectionHeader
           layout="action"
+          // The button sits level with the top of the heading (proposal, PMM 2026-12-04).
+          className="md:items-start"
           kicker={header.kicker}
           title={header.title}
           description={header.description}

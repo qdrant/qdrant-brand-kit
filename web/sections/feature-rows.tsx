@@ -20,12 +20,15 @@ export type FeatureRowsProps = SectionProps & {
   rows: Feature[]
   // Which side the first row's media is on; the rows alternate from there.
   start?: "media-right" | "media-left"
+  // closing (proposal, PMM 2026-12-04, Meina and Daniel's 1:1): a line and a button in their own block under the
+  // rows, so the section's heading stands alone and its call to action closes it.
+  closing?: { text: string; action: { label: string; href: string } }
 }
 
 // Features one per row, text beside media, alternating sides (2026-11-21). Each row's media sits on a plate in a
 // tray: the row's `visual` (a product screen or diagram from web/visuals), or a placeholder until a page supplies
 // one. A row can start with its icon on a tile (never a number); it can carry a tag, labeled points and an id to jump to.
-export function FeatureRows({ header, rows, start = "media-right", theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
+export function FeatureRows({ header, rows, start = "media-right", closing, theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       {header && (
@@ -101,6 +104,14 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
           )
         })}
       </div>
+      {closing && (
+        <Plate className="flex flex-col items-start justify-between gap-6 rounded-xl p-8 md:flex-row md:items-center">
+          <p className={cn(heading.card, "max-w-xl")}>{closing.text}</p>
+          <LinkButton href={closing.action.href} variant="secondary">
+            {closing.action.label}
+          </LinkButton>
+        </Plate>
+      )}
     </Section>
   )
 }

@@ -50,19 +50,22 @@ export const relaunchHero = {
 // labels; and the description, which drops "runs the same way on every deployment" (the Serverless API differs).
 export const relaunchWhy = {
   title: "Filter, Fuse, and Rerank Results Inside the Engine",
-  description:
-    "Tune each stage of retrieval to your accuracy, speed, and cost goals.",
-  action: { label: "See How the Engine Works", href: "/qdrant-vector-database/" },
+  // Dec 4 1:1 (Daniel): the heading stands as a title on its own, and the line with "See How the Engine Works" gets
+  // its own block, under the rows.
+  closing: {
+    text: "Tune each stage of retrieval to your accuracy, speed, and cost goals.",
+    action: { label: "See How the Engine Works", href: "/qdrant-vector-database/" },
+  },
   // Dec 3 review: one-stage filtering merges the metadata and strict-filter rows (Neil's heading), "Maximize Recall
   // With Multivectors" (Neil and Daniel), compression moves in from Performance and goes last (search first). Each
   // row's visual flips between code or concept and results in action (Daniel). UNREVIEWED: the new row text.
-  // Dec 4 1:1 (Daniel): the rows follow the stages the H2 names, filtering and fusion first, each under its stage tag.
+  // Dec 4 1:1 (Daniel): the rows follow the stages the H2 names, filtering and fusion first.
   rows: [
-    { tag: "Filter", title: "One-Stage Filtering Across Any Metadata", text: "Filter on nested fields, full text, numbers, and geo. Qdrant checks each filter while it searches the graph, so results stay accurate as filters narrow.", link: { label: "Filtering on the Engine Page", href: "/qdrant-vector-database/" } },
-    { tag: "Fuse", title: "Combine Keyword and Semantic Search", text: "Match exact terms and meaning together, with BM25, sparse, and dense results fused by rank or score.", link: { label: "Hybrid Search on the Engine Page", href: "/qdrant-vector-database/" } },
-    { tag: "Score", title: "Maximize Recall With Multivectors", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings, and score each document on its best-matching parts.", link: { label: "Multivectors on the Engine Page", href: "/qdrant-vector-database/" } },
-    { tag: "Rerank", title: "Rerank Top Results With Score Formulas", text: "Boost scores with formulas over payload fields, and diversify the top results with MMR.", link: { label: "Reranking on the Engine Page", href: "/qdrant-vector-database/" } },
-    { tag: "Compress", title: "Compress Vectors With Quantization", text: "Compress vectors 4x to 32x with TurboQuant, and rescore top results with the original vectors.", link: { label: "Quantization on the Engine Page", href: "/qdrant-vector-database/" } },
+    { title: "One-Stage Filtering Across Any Metadata", text: "Filter on nested fields, full text, numbers, and geo. Qdrant checks each filter while it searches the graph, so results stay accurate as filters narrow.", link: { label: "Filtering on the Engine Page", href: "/qdrant-vector-database/" } },
+    { title: "Combine Keyword and Semantic Search", text: "Match exact terms and meaning together, with BM25, sparse, and dense results fused by rank or score.", link: { label: "Hybrid Search on the Engine Page", href: "/qdrant-vector-database/" } },
+    { title: "Maximize Recall With Multivectors", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings, and score each document on its best-matching parts.", link: { label: "Multivectors on the Engine Page", href: "/qdrant-vector-database/" } },
+    { title: "Rerank Top Results With Score Formulas", text: "Boost scores with formulas over payload fields, and diversify the top results with MMR.", link: { label: "Reranking on the Engine Page", href: "/qdrant-vector-database/" } },
+    { title: "Compress Vectors With Quantization", text: "Compress vectors 4x to 32x with TurboQuant, and rescore top results with the original vectors.", link: { label: "Quantization on the Engine Page", href: "/qdrant-vector-database/" } },
   ] as Feature[],
 }
 
@@ -96,10 +99,10 @@ export const relaunchResults = {
 }
 
 export const relaunchEnterprise = {
-  // Dec 3 review: "Enterprise-ready controls your team expects" (Neil, Meina agreed), and the description names the
-  // two things the list covers, security and availability (Daniel). UNREVIEWED.
-  title: "Enterprise-Ready Controls Your Team Expects",
-  description: "Meet your security and availability requirements with access control, private networking, zero-downtime upgrades, and backups.",
+  // Dec 4 1:1: no "you" in headlines, and Daniel's two directions from Dec 3, enterprise-ready or meeting availability
+  // and security standards. UNREVIEWED.
+  title: "Meet Enterprise Security and High Availability Standards",
+  description: "Control access, connect privately, upgrade with zero downtime, and restore from backups.",
   action: { label: "Talk to Our Team", href: "/contact-us/" },
   // Dec 4 (Meina): a bento, compliance in the tall card on the left, and security and resilience as their own cards,
   // each linking to its own page (Dec 4 1:1: the two pages stay separate). Facts: docs cloud-premium (private
@@ -107,23 +110,25 @@ export const relaunchEnterprise = {
   // manage-data/multitenancy (payload partitioning). Order follows Bento's six-card arrangement: tall, wide, small,
   // small, wide, small, so the wide cards are the two with logos. UNREVIEWED.
   cards: [
-    { icon: "ShieldCheck", title: "SOC 2 Type II, HIPAA, and GDPR DPA", text: "Pass your security review with audited controls and a published data processing agreement." },
+    { icon: "ShieldCheck", title: "SOC 2 Type II, HIPAA, and GDPR DPA", text: "Pass your security review with a SOC 2 Type II report, HIPAA compliance, and a published GDPR data processing agreement." },
     { icon: "LockKeyhole", title: "Security", text: "Sign in with SSO, and control access with granular RBAC, audit logging, and vector-scoped API keys.", link: { label: "Explore Security on Qdrant Cloud", href: "/security/" } },
-    { icon: "Users", title: "Multitenancy", text: "Serve many tenants from one collection, partitioned by payload." },
-    { icon: "Network", title: "Private Networking", text: "Connect over AWS PrivateLink, GCP Private Service Connect, or Azure Private Link." },
+    { icon: "Users", title: "Multitenancy", text: "Partition tenants by payload in one collection." },
+    { icon: "Network", title: "Private Networking", text: "Connect privately on AWS, Google Cloud, or Azure." },
     { icon: "Activity", title: "Monitoring", text: "Watch your clusters in Prometheus, Grafana, and Datadog.", link: { label: "Explore Observability", href: "/observability/" } },
     { icon: "RefreshCw", title: "Resilience", text: "Upgrade with zero downtime, and restore from backups to a point in time.", link: { label: "Explore Resilience on Qdrant Cloud", href: "/resilience/" } },
   ] as Feature[],
 }
 
 // The lead layout: an engineer's quote leads (the audit keeps Tripadvisor's revenue figure on its results card).
-// Every quote is word for word from its case study, checked Dec 1. Liveness checked Dec 3 (Snowflake + Salesforce):
+// Every quote is word for word from its case study, checked Dec 1. Titles from the case studies (Dec 4): Voiceflow
+// and OpenTable verbatim; Telekom's describes Arun as leading "engineering and architecture for Deutsche Telekom's AI
+// Competence Center", so the title is our wording of that. Liveness checked Dec 3 (Snowflake + Salesforce):
 // Voiceflow, OpenTable and Canva each have a paid, contract-billed Cloud account with live clusters queried Dec 2.
 // Canva's health is Yellow, with its renewal at Business Selected, closing Dec 16: recheck the week of Dec 7.
 export const relaunchQuotes: Quote[] = [
-  { quote: "I looked at Qdrant and immediately loved the simplicity, Rust-based efficiency, and memory management capabilities.", name: "Arun Joseph", company: "Deutsche Telekom", link: { label: "Read Case Study", href: "/blog/case-study-deutsche-telekom/" } },
-  { quote: "The Qdrant team is very responsive, ships features quickly and is a great partner to build with", name: "Denys Linkov", company: "Voiceflow", link: { label: "Read Case Study", href: "/blog/case-study-voiceflow/" } },
-  { quote: "Creating a Qdrant Cloud cluster was one of the easiest parts of the project. It just worked.", name: "Patrick Lombardo", company: "OpenTable", link: { label: "Read Case Study", href: "/blog/case-study-opentable/" } },
+  { quote: "I looked at Qdrant and immediately loved the simplicity, Rust-based efficiency, and memory management capabilities.", name: "Arun Joseph", role: "Engineering and Architecture Lead, AI Competence Center", company: "Deutsche Telekom", link: { label: "Read Case Study", href: "/blog/case-study-deutsche-telekom/" } },
+  { quote: "The Qdrant team is very responsive, ships features quickly and is a great partner to build with", name: "Denys Linkov", role: "Machine Learning Team Lead", company: "Voiceflow", link: { label: "Read Case Study", href: "/blog/case-study-voiceflow/" } },
+  { quote: "Creating a Qdrant Cloud cluster was one of the easiest parts of the project. It just worked.", name: "Patrick Lombardo", role: "Staff ML Engineer", company: "OpenTable", link: { label: "Read Case Study", href: "/blog/case-study-opentable/" } },
   // Canva's first sentence (24 words), the Copy Review tab's alternate. Canva has no published case study to link
   // (/blog/case-study-canva/ is a 404, Dec 3): the quote is from the live home page, so it breaks the brief's
   // "published case study" rule. Keep it, or swap in a quote from a live Cloud customer with a case study.

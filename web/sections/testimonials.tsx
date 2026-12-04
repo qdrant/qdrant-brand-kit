@@ -32,8 +32,23 @@ const initials = (name: string) =>
     .toUpperCase()
 
 // The quote's author: an initials avatar (never a made-up photo), the name, and the role or handle in mono.
-function Author({ quote, size = "default" }: { quote: Quote; size?: "default" | "lg" }) {
+// `bare` (lead layout, PMM 2026-12-04): the card already shows the company's logo, so the author is the name, the
+// title and the case study link, with no avatar and no company repeated.
+function Author({ quote, size = "default", bare = false }: { quote: Quote; size?: "default" | "lg"; bare?: boolean }) {
   if (!quote.name) return null
+  if (bare) {
+    return (
+      <figcaption className="flex flex-col">
+        <span className="text-sm font-medium text-foreground">{quote.name}</span>
+        {quote.role && <span className={type.xsmall}>{quote.role}</span>}
+        {quote.link && (
+          <ArrowLink href={quote.link.href} className="mt-1 text-sm">
+            {quote.link.label}
+          </ArrowLink>
+        )}
+      </figcaption>
+    )
+  }
   // Role and company together, so every quote says who said it and where (PMM, 2026-12-04).
   const detail = [quote.role ?? quote.handle, quote.company].filter(Boolean).join(", ") || undefined
   return (
@@ -132,7 +147,7 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
               <blockquote className={cn(largeQuote, "max-w-4xl text-pretty")}>
                 <Quoted text={first.quote} />
               </blockquote>
-              <Author quote={first} size="lg" />
+              <Author quote={first} size="lg" bare />
             </Plate>
           )}
           {rest.length > 0 && (
@@ -144,7 +159,7 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
                     <blockquote className={cn(type.body, "grow text-foreground")}>
                       <Quoted text={q.quote} />
                     </blockquote>
-                    <Author quote={q} />
+                    <Author quote={q} bare />
                   </figure>
                 </Plate>
               ))}
