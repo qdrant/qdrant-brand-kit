@@ -22,7 +22,7 @@ export type SectionRelease = {
 
 export const releases: Record<string, SectionRelease[]> = {
   "about-story": [
-    { version: "1.3", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.3", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.2", date: "2026-12-01", changes: ["The statement no longer stretches to 896px; it wraps at the reading measure (52ch) like other running text."] },
     { version: "1.1", date: "2026-11-26", changes: ["The vision and mission cards sit 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -47,7 +47,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
-    { version: "1.7", date: "2026-12-03", changes: ["The post's column is 600px instead of 680px, so its 18px text runs 66 characters a line on average and 76 at most, under 80.", "A paragraph can be set in lines (lines: true, for an address), keeping its line breaks; elsewhere a line break reads as a space.", "Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.7", date: "2026-12-03", changes: ["The post's column is 600px instead of 680px, so its 18px text runs 66 characters a line on average and 76 at most, under 80.", "A paragraph can be set in lines (lines: true, for an address), keeping its line breaks; elsewhere a line break reads as a space.", "Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.6", date: "2026-12-02", changes: ["Code blocks have a copy button at their title's right, or in their top-right corner without a title.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The post's title takes the whole container, balanced across its lines, instead of stopping at 768px.", "The post's text is 18px instead of 16px, in a 680px column instead of 768px, and fills it like its code and figures instead of stopping at the reading measure."] },
     { version: "1.5", date: "2026-12-01", changes: ["Small text now wraps at the reading measure, so a figure's caption is centered under its figure."] },
     { version: "1.4", date: "2026-11-30", changes: ["The post's date and a pull quote's credit are set in the sans instead of mono.", "The blog post no longer scrolls sideways on phones, and the On this page list still sticks."] },
@@ -61,7 +61,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "benchmark-chart": [
-    { version: "1.4", date: "2026-12-03", changes: ["On phones the option switches stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03).", "Qdrant's bar in amaranth and the others in a neutral that keeps 3:1, so they don't look disabled.", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.4", date: "2026-12-03", changes: ["On phones the option switches stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03).", "Qdrant's bar in amaranth and the others in a neutral that keeps 3:1, so they don't look disabled.", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.3", date: "2026-12-02", changes: ["The option switches wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.2", date: "2026-11-30", changes: ["The dataset tabs and the option switches are pills in Mona Sans at 14px instead of mono 12px, the selected one filled, with no indigo underline.", "The option switches sit in a tray.", "The dataset facts and the note under the chart are in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["The selected option in the chart's switches is filled neutral-800 on dark and neutral-100 on light."] },
@@ -83,14 +83,14 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "case-studies": [
-    { version: "1.4", date: "2026-12-03", changes: ["Figures in the indigo of the large numbers, --web-number.", "Logos in the primary text color, and the featured story shows the company's logo instead of its name.", "A card's figure and what it measures merged into one 24px heading, all in the primary text color.", "The featured story's logo 30px tall.", "The featured story drops its quote: the logo and summary at the top, the figures and link at the bottom, the space between them empty, the media 9:8 from lg.", "On phones the featured story stays inside its card instead of running past its right edge.", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.4", date: "2026-12-03", changes: ["Figures in the indigo of the large numbers, --web-number.", "Logos in the primary text color, and the featured story shows the company's logo instead of its name.", "A card's figure and what it measures merged into one 24px heading, all in the primary text color.", "The featured story's logo 30px tall.", "The featured story drops its quote: the logo and summary at the top, the figures and link at the bottom, the space between them empty, the media 9:8 from lg.", "On phones the featured story stays inside its card instead of running past its right edge.", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.3", date: "2026-11-30", changes: ["The featured story's quote role in the sans instead of mono."] },
     { version: "1.2", date: "2026-11-26", changes: ["Cards 16px apart instead of 24px.", "A card can show the customer's logo in one muted color instead of its name.", "A card's figure in the display sans, medium weight, instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["The featured story's media slot can show a real image, such as a customer's logo on a plate, instead of the placeholder."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   changelog: [
-    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab.", "A link stays underlined, since it sits in running text, and code inside it takes the link's color.", "On phones the product filter stays on one line and scrolls and swipes, the selected product kept in view, instead of wrapping (design lead, 2026-12-03).", "A link whose address holds parentheses, like a Wikipedia page's, stays whole.", "A link stays underlined, since it sits in running text, and code inside it takes the link's color."] },
+    { version: "1.5", date: "2026-12-03", changes: ["A link in a highlight shows the code inside it instead of its backticks, and a link off the site opens in a new tab.", "A link stays underlined, since it sits in running text, and code inside it takes the link's color.", "On phones the product filter stays on one line and scrolls and swipes, the selected product kept in view, instead of wrapping (design lead, 2026-12-03).", "A link whose address holds parentheses, like a Wikipedia page's, stays whole.", "A link stays underlined, since it sits in running text, and code inside it takes the link's color.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.4", date: "2026-12-02", changes: ["Every node filled in indigo; the older releases in a softer indigo.", "The feed layout, qdrant.tech's /changelog/: several products in one line, a product and a year filter with counts, months as headings, and each entry's product, kind, highlights and links, its date in Mona Sans.", "The product filter wraps onto another line on phones instead of scrolling sideways."] },
     { version: "1.3", date: "2026-12-01", changes: ["The timeline stops 8px short of each release's node on both sides."] },
     { version: "1.2", date: "2026-11-30", changes: ["Release dates in Mona Sans instead of mono."] },
@@ -98,7 +98,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "code-showcase": [
-    { version: "1.5", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.5", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.4", date: "2026-12-02", changes: ["A copy button at the tab bar's right copies the open tab's code; it sits outside the tabs, so it stays in view when they scroll on phones.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text."] },
     { version: "1.3", date: "2026-11-30", changes: ["The code tabs are pills in Mona Sans at 14px instead of mono 12px, and the tab row scrolls sideways when the tabs don't fit."] },
     { version: "1.2", date: "2026-11-24", changes: ["The code and its JSON result show syntax colors, VS Code's token roles in the palette."] },
@@ -125,7 +125,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   contact: [
-    { version: "1.5", date: "2026-12-03", changes: ["A required group of checkboxes is checked on submit: with none ticked, it says so and takes the focus.", "Radio pills start with none chosen, so the form never sends an answer nobody picked; a required one is checked by the browser.", "Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.5", date: "2026-12-03", changes: ["A required group of checkboxes is checked on submit: with none ticked, it says so and takes the focus.", "Radio pills start with none chosen, so the form never sends an answer nobody picked; a required one is checked by the browser.", "Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.4", date: "2026-12-02", changes: ["A form can ask for a choice of one, radio pills in a tray, or of any, checkboxes, each in a fieldset labeled like the other fields.", "The title can be an H2 where the form closes another page.", "The option cards sit 16px apart instead of 8px."] },
     { version: "1.3", date: "2026-11-26", changes: ["The stacked option cards sit 8px apart instead of 12px."] },
     { version: "1.2", date: "2026-11-24", changes: ["The option cards drop the plate's inner top light, so their top shows one line."] },
@@ -156,7 +156,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   faq: [
-    { version: "1.4", date: "2026-12-03", changes: ["A question with only a list opens.", "On phones the category tabs stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03).", "A list in an answer has 8px between its items instead of 6px."] },
+    { version: "1.4", date: "2026-12-03", changes: ["A question with only a list opens.", "On phones the category tabs stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03).", "A list in an answer has 8px between its items instead of 6px.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "An answer can mark links, code and bold, and a question can have a list of points under its answer or in its place.", "The category tabs wrap onto another line instead of scrolling sideways."] },
     { version: "1.2", date: "2026-11-30", changes: ["Category tabs are pills in a tray that hugs them, the selected one filled, instead of an underlined row across the width."] },
     { version: "1.1", date: "2026-11-22", changes: ["A question turns the link color on hover instead of indigo.", "A question without an answer can't be opened."] },
@@ -172,7 +172,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-rows": [
-    { version: "1.5", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.5", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.4", date: "2026-12-01", changes: ["Feature rows without numbers before their titles.", "Feature row titles one step under the section's H2 at every width, 32px on desktop."] },
     { version: "1.3", date: "2026-11-30", changes: ["A row's text shows `code` in mono on a muted fill and **bold** in the text color."] },
     { version: "1.2", date: "2026-11-26", changes: ["Without a header, a row's title is the section's h2, and a lone row is the whole section: its tag as the kicker, its title at section size and its link as a button.", "On phones a row holds one column, so a wide visual no longer stretches it."] },
@@ -180,7 +180,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-tabs": [
-    { version: "1.8", date: "2026-12-03", changes: ["On phones the tabs on top stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.8", date: "2026-12-03", changes: ["On phones the tabs on top stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "The tabs on top wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.6", date: "2026-12-01", changes: ["Feature tabs' tabs-on-top layout kept.", "In the vertical layout the rail stops 8px short of each node on both sides."] },
     { version: "1.5", date: "2026-11-30", changes: ["The app window layout dropped.", "The top layout's tabs use the website's one pill: Mona Sans at 14px, the selected one filled with the text color.", "From lg the vertical layout's visual sits on the container's right edge instead of centered in its column."] },
@@ -191,7 +191,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "filterable-index": [
-    { version: "1.4", date: "2026-12-03", changes: ["On phones the grid or list toggle scrolls and swipes like every row of tabs, if it ever runs past the screen (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.4", date: "2026-12-03", changes: ["On phones the grid or list toggle scrolls and swipes like every row of tabs, if it ever runs past the screen (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.3", date: "2026-11-30", changes: ["The grid or list toggle sits in a filled tray instead of an outlined box.", "A result's meta at the end of its footer is in Mona Sans instead of mono; the industry stays in mono capitals."] },
     { version: "1.2", date: "2026-11-24", changes: ["Every result shows on one page; the numbered pages under the cards are gone."] },
     { version: "1.1", date: "2026-11-22", changes: ["The selected grid or list button is filled neutral-800 on dark and neutral-100 on light, its icon in the text color instead of indigo.", "A result's title on hover and the current page number use indigo's text step, 800 on light instead of 600."] },
@@ -203,7 +203,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
-    { version: "1.7", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.7", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The centered layout's description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the wide layout, the title and the text sit side by side 64px apart from 1280px, the title taking 60% and the text 40%; below that the text stacks under the title.", "The note under the buttons uses the small text style, so it wraps at the reading measure."] },
     { version: "1.4", date: "2026-11-30", changes: ["Proof points in the text color instead of muted.", "In the split layout, the proof row sits 96px under the text and visual on desktop, up from 48px."] },
@@ -213,7 +213,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "install-command": [
-    { version: "1.6", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.6", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.5", date: "2026-12-02", changes: ["Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.4", date: "2026-12-01", changes: ["In the terminal window, the command lines keep their full width; the new reading measure for small text doesn't apply."] },
     { version: "1.3", date: "2026-11-26", changes: ["Stacked command rows 8px apart instead of 12px."] },
@@ -222,7 +222,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "integrations-directory": [
-    { version: "1.4", date: "2026-12-03", changes: ["The logo is silent to screen readers, since the name follows it.", "On phones the categories are tabs again, on one line, scrolling and swiping, the selected one kept in view, instead of a select (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.4", date: "2026-12-03", changes: ["The logo is silent to screen readers, since the name follows it.", "On phones the categories are tabs again, on one line, scrolling and swiping, the selected one kept in view, instead of a select (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.3", date: "2026-12-02", changes: ["Each card shows its logo in one color above its name, at an even optical size in a 32px row; the name at the card heading's size.", "On phones the categories are a select with their counts; the tabs show from 768px and wrap instead of scrolling sideways."] },
     { version: "1.2", date: "2026-11-30", changes: ["The category tabs are pills in a tray, the selected one filled, instead of underlined tabs on a line.", "Each tab's count is plain muted text instead of mono, and the search field lines up with the tabs."] },
     { version: "1.1", date: "2026-11-22", changes: ["A card's name turns the link color on hover, and the selected tab's count uses the indigo text color."] },
@@ -242,7 +242,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   navbar: [
-    { version: "1.7", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): the menu's icons cycle through seven families, so from the fifth item on each takes the next family.", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.7", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): the menu's icons cycle through seven families, so from the fifth item on each takes the next family.", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.6", date: "2026-12-01", changes: ["On phones the bar always sticks to the top, blurred over the page, and the menu button's icon is 20px.", "The phone menu fills the screen: the bar's row with the logo on top, the menus as 28px rows showing the products' hexagon marks and the Documentation tile, and Contact Us and Log in pinned side by side at the bottom.", "One bar on every page, with the minimal variant gone, and the logo links to the website's Home page."] },
     { version: "1.5", date: "2026-11-30", changes: ["Tags such as Beta and Waitlist in the sans instead of mono, on desktop and on the phone menu."] },
     { version: "1.4", date: "2026-11-25", changes: ["The pattern tile is the menu's Documentation highlight; the feature card, top band and hub column are gone, with their content and the Documentation mark."] },
@@ -273,12 +273,12 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "pricing-calculator": [
-    { version: "1.2", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.2", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.1", date: "2026-11-26", changes: ["The form and the estimate 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "pricing-tiers": [
-    { version: "1.6", date: "2026-12-03", changes: ["On phones the deployment tabs stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.6", date: "2026-12-03", changes: ["On phones the deployment tabs stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.5", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "The deployment tabs wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.4", date: "2026-12-01", changes: ["Tier text wraps at the reading measure (52ch); the calculator line keeps its full width, centered."] },
     { version: "1.3", date: "2026-11-30", changes: ["Prices and tier notes in Mona Sans instead of mono.", "The deployment tabs use the website's one pill: the selected one filled with the text color, no indigo underline, no mono."] },
@@ -294,7 +294,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "promo-banner": [
-    { version: "1.1", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.1", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "resource-cards": [
@@ -304,11 +304,11 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   roadmap: [
-    { version: "1.1", date: "2026-12-03", changes: ["The indigo node stays on the stage being built: a product with nothing in progress no longer gives Planned the indigo node, and the other stages' nodes are quiet.", "A product tag's dot sits 8px from its name instead of 6px.", "On phones the product filter stays on one line and scrolls and swipes, the selected product kept in view, instead of wrapping (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.1", date: "2026-12-03", changes: ["The indigo node stays on the stage being built: a product with nothing in progress no longer gives Planned the indigo node, and the other stages' nodes are quiet.", "A product tag's dot sits 8px from its name instead of 6px.", "On phones the product filter stays on one line and scrolls and swipes, the selected product kept in view, instead of wrapping (design lead, 2026-12-03).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.0", date: "2026-12-02", changes: ["First built for the section library (qdrant.tech's /roadmap/): a product filter with counts, then each stage with its count and line over a grid of plans."] },
   ],
   "sdk-grid": [
-    { version: "1.3", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Each language's brandmark on a small bordered tile, and its name as a plain title instead of a filled tile.", "The tiles 32px to match the title, and each mark in its language's color where it keeps 3:1.", "Two marks 8px apart.", "The install line drawn like the design system's input: 36px, its border, fill and padding.", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.3", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03).", "Each language's brandmark on a small bordered tile, and its name as a plain title instead of a filled tile.", "The tiles 32px to match the title, and each mark in its language's color where it keeps 3:1.", "Two marks 8px apart.", "The install line drawn like the design system's input: 36px, its border, fill and padding.", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px."] },
     { version: "1.2", date: "2026-11-30", changes: ["In the tabbed layout, the language tabs are pills in Mona Sans at 14px instead of mono 12px, the selected one filled instead of underlined in indigo."] },
     { version: "1.1", date: "2026-11-24", changes: ["Install commands show shell syntax colors."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },

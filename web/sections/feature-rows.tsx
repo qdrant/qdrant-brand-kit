@@ -86,14 +86,14 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
               ) : row.visual ? (
                 <div
                   className={cn(
-                    "web-tray w-fit max-w-full justify-self-center rounded-[calc(var(--radius-xl)+6px)]",
+                    "web-tray w-fit max-w-full justify-self-center rounded-[calc(var(--radius-xl)+4px)]",
                     mediaLeft ? "lg:order-1 lg:justify-self-start" : "lg:justify-self-end"
                   )}
                 >
                   <Plate className="overflow-hidden rounded-xl">{row.visual}</Plate>
                 </div>
               ) : (
-                <div className={cn("web-tray rounded-[calc(var(--radius-xl)+6px)]", mediaLeft && "lg:order-1")}>
+                <div className={cn("web-tray rounded-[calc(var(--radius-xl)+4px)]", mediaLeft && "lg:order-1")}>
                   <MediaFrame label="Illustration" className="web-plate" />
                 </div>
               )}

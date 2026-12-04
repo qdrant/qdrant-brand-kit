@@ -84,6 +84,9 @@
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
   /* Cards' edge (design lead, 2026-11-24): one step under the strong line, about neutral-850 over a card. */
   --web-plate-edge: color-mix(in oklab, var(--foreground) 11%, transparent);
+  /* The browser window frame's 1px light inside its top edge (visuals/browser-window.tsx); cards have none since
+     2026-12-03. */
+  --web-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
   --web-plate-shadow: 0 0 0 0 transparent;
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
   /* A tray's outer line, quieter than the page's lines so the frame recedes behind what it holds (design lead,
@@ -100,6 +103,7 @@
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
   /* About neutral-100 over a white card, one step under the strong line's neutral-200. */
   --web-plate-edge: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --web-highlight: rgb(255 255 255 / 0.9);
   --web-plate-shadow: 0 1px 2px rgb(7 11 17 / 0.04), 0 4px 12px -4px rgb(7 11 17 / 0.05);
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
   --web-tray-edge: color-mix(in oklab, var(--foreground) 6%, transparent);
@@ -228,8 +232,10 @@
   border: 1px solid var(--web-plate-edge);
   box-shadow: var(--web-plate-shadow);
 }
+/* A tray: a framed holder for media, tabs and panels, 4px inside its line (design lead, 2026-12-03; 6px until then).
+   What it holds is rounded 4px less than the tray: a tray around an 8px card is var(--radius-xl) + 4px. */
 .web-tray {
-  padding: 6px;
+  padding: 4px;
   border: 1px solid var(--web-tray-edge);
   background: var(--web-tray);
 }

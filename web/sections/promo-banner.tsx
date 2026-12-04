@@ -71,7 +71,7 @@ export function PromoBanner({
             {promo.action.label}
           </LinkButton>
         </div>
-        <div className={cn("web-tray rounded-[calc(var(--radius-xl)+6px)]", media === "left" && "lg:order-1")}>
+        <div className={cn("web-tray rounded-[calc(var(--radius-xl)+4px)]", media === "left" && "lg:order-1")}>
           <MediaFrame label={mediaLabel ?? promo.kicker} className="web-plate" />
         </div>
       </Plate>

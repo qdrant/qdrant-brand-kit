@@ -132,7 +132,7 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
           case "figure":
             return (
               <figure key={i} className="my-2 flex flex-col gap-3">
-                <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+                <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
                   {block.visual ? (
                     <div className="web-plate overflow-hidden rounded-xl p-4 md:p-6">{block.visual}</div>
                   ) : (
@@ -258,14 +258,14 @@ export function Article({
         )}
       </header>
       {hero ? (
-        <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+        <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
           <div className="web-plate aspect-[21/9] overflow-hidden rounded-xl">
             <img src={hero} alt="" className="size-full object-cover" />
           </div>
         </div>
       ) : (
         heroImage && (
-          <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+          <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
             <MediaFrame label="Hero image" className="web-plate aspect-[21/9]" />
           </div>
         )

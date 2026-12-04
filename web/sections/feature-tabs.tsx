@@ -35,13 +35,13 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
   if (item?.visual && item.visualFrame === "none") return <div className={cn("flex w-full min-w-0 justify-center", end && "lg:justify-end")}>{item.visual}</div>
   if (item?.visual) {
     return (
-      <div className={cn("web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+6px)]", end && "lg:mr-0")}>
+      <div className={cn("web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+4px)]", end && "lg:mr-0")}>
         <Plate className="overflow-hidden rounded-xl">{item.visual}</Plate>
       </div>
     )
   }
   return (
-    <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+    <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
       <MediaFrame label={item?.title ?? "Image"} className="web-plate" />
     </div>
   )

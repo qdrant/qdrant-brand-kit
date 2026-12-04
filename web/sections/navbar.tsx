@@ -112,9 +112,9 @@ export function Navbar({
         anchor={bar}
         align="center"
         sideOffset={8}
-        // The tray's double border (web.css .web-tray): the popup is the outer frame and its 6px band, and the
+        // The tray's double border (web.css .web-tray): the popup is the outer frame and its 4px band, and the
         // panel inside has its own line (design lead, 2026-11-23).
-        popupClassName="rounded-[calc(var(--radius-xl)+6px)] bg-[linear-gradient(var(--web-tray),var(--web-tray))] ring-(--web-line)"
+        popupClassName="rounded-[calc(var(--radius-xl)+4px)] bg-[linear-gradient(var(--web-tray),var(--web-tray))] ring-(--web-line)"
         className="hidden lg:flex"
         defaultValue={openMenu}
       >
@@ -125,7 +125,7 @@ export function Navbar({
                 <NavigationMenuTrigger className="text-sm">
                   {menu.label}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="p-1.5">
+                <NavigationMenuContent className="p-1">
                   <MegaPanel
                     groups={menu.groups}
                     featured={i === 0 ? featured : undefined}

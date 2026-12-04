@@ -87,11 +87,11 @@ export function Hero({
   const mediaEl = visual && visualFrame === "none" ? (
     <div className={cn("w-full max-w-full", centered ? "mx-auto [&>*]:mx-auto" : "justify-self-center lg:justify-self-end")}>{visual}</div>
   ) : visual ? (
-    <div className={cn("web-tray w-fit max-w-full rounded-[calc(var(--radius-xl)+6px)]", centered ? "mx-auto" : "justify-self-center lg:justify-self-end")}>
+    <div className={cn("web-tray w-fit max-w-full rounded-[calc(var(--radius-xl)+4px)]", centered ? "mx-auto" : "justify-self-center lg:justify-self-end")}>
       <div className="web-plate overflow-hidden rounded-xl">{visual}</div>
     </div>
   ) : media === "none" ? null : (
-      <div className="web-tray w-full rounded-[calc(var(--radius-xl)+6px)]">
+      <div className="web-tray w-full rounded-[calc(var(--radius-xl)+4px)]">
         {media === "code" ? (
           <CodePanel title="quickstart.py" code={quickstartQuery} className="web-plate w-full" />
         ) : (

@@ -113,7 +113,7 @@ export function SdkGrid({ header, items, layout = "grid", theme, surface, patter
         actions={action}
       />
       {layout === "tabs" ? (
-        <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+        <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
           <div className="web-plate flex flex-col overflow-hidden rounded-xl">
             <div role="tablist" aria-label="Language" className={tabBarClass}>
               {items.map((sdk, i) => {

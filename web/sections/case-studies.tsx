@@ -65,7 +65,7 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
       {/* grid-cols-1: one column that never grows past the card on phones (minmax(0, 1fr)). From lg the media is 9:8, the card about as tall as it was with its quote, so the
           story column has a height and its two groups sit at its top and bottom (design lead, 2026-12-03). */}
       {layout === "featured" && story ? (
-        <Plate as="article" className="grid grid-cols-1 gap-1.5 rounded-[calc(var(--radius-xl)+6px)] p-1.5 lg:grid-cols-2">
+        <Plate as="article" className="grid grid-cols-1 gap-1 rounded-[calc(var(--radius-xl)+4px)] p-1 lg:grid-cols-2">
           <div className="web-tray rounded-xl lg:aspect-[9/8]">
             {story.visual ? (
               <div className="web-plate grid h-full min-h-64 place-items-center overflow-hidden rounded-xl p-10">{story.visual}</div>

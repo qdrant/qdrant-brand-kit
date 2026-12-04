@@ -62,7 +62,7 @@ export function AboutStory({ header, chapters = [], statement, vision, mission, 
                       </p>
                     ))}
                   </div>
-                  <div className={cn("web-tray rounded-[calc(var(--radius-xl)+6px)]", mediaLeft && "lg:order-1")}>
+                  <div className={cn("web-tray rounded-[calc(var(--radius-xl)+4px)]", mediaLeft && "lg:order-1")}>
                     <MediaFrame label={chapter.media ?? "Photo"} className="web-plate" />
                   </div>
                 </div>

@@ -135,7 +135,7 @@ export function InstallCommand({
       innerClassName="flex flex-col items-center gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
     >
       <SectionHeader align="center" kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
-      <div className="web-tray w-full max-w-3xl rounded-[calc(var(--radius-xl)+6px)]">
+      <div className="web-tray w-full max-w-3xl rounded-[calc(var(--radius-xl)+4px)]">
         <Plate as="figure" className="flex flex-col rounded-xl text-left">
           <figcaption className="flex items-center gap-2 border-b border-(--web-line) px-4 py-2.5 font-mono text-xs text-muted-foreground">
             <span className="flex gap-1.5" aria-hidden>

@@ -108,7 +108,7 @@ export function BenchmarkChart({
     >
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />
 
-      <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+      <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
         <Plate as="figure" className="flex min-w-0 flex-col rounded-xl">
           {/* Dataset tabs */}
           <div role="tablist" aria-label="Dataset" className={tabBarClass}>
