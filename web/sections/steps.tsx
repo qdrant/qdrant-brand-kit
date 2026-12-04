@@ -19,10 +19,16 @@ export type StepsProps = SectionProps & {
 }
 
 // Steps in order (2026-11-21), joined by a line with a node at each step, the same node as where the page's lines
-// meet. Each step has a mono label (Step 01), an optional title and its text. The label is indigo, like the large
-// numbers (design lead, 2026-12-01), in the indigo text role so it keeps AA at 12px: indigo-400 on dark, 700 on light.
+// meet. Each step has its number on an icon tile (see `number`), an optional title and its text; a label of its own,
+// when it has one, is mono in the indigo text role (indigo-400 on dark, 700 on light), which keeps AA at 12px.
 export function Steps({ header, steps, layout = "row", theme, surface, pattern, cardPattern, id, className }: StepsProps) {
-  const label = (s: StepsProps["steps"][number], i: number) => s.label ?? `Step ${String(i + 1).padStart(2, "0")}`
+  // Each step's number on an icon tile, the icons' size (md), in the color families' order like the number tags (01
+  // indigo, 02 teal, 03 blue…), instead of a "Step 01" label: in the pipeline first, then the row and the list
+  // (design lead, 2026-12-03). A label of its own shows under it only when the step has one. The cells keep their
+  // large numbers.
+  const number = (i: number, className?: string) => (
+    <IconTile number={String(i + 1).padStart(2, "0")} tone={toneAt(i)} className={className} />
+  )
   // The heading's action, a button beside or under the text (2026-11-26).
   const actions = header.action ? (
     <LinkButton href={header.action.href} variant="secondary">
@@ -37,8 +43,10 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         <ol className="flex flex-col border-l border-(--web-line)">
           {steps.map((s, i) => (
             <li key={i} className="relative flex flex-col gap-2 pb-10 pl-8 last:pb-0">
-              <Node clear className="absolute top-1.5 -left-1" />
-              <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
+              {/* The node level with the middle of the number's tile (design lead, 2026-12-03). */}
+              <Node clear className="absolute top-4 -left-1" />
+              {number(i, "mb-2")}
+              {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
               {s.title && <h3 className={heading.card}>{s.title}</h3>}
               <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
             </li>
@@ -83,10 +91,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
                   2026-12-01). */}
               {i < steps.length - 1 && <LinkNode className="absolute top-1/2 -right-12 hidden w-12 md:flex" />}
               <Plate as="div" className="flex flex-1 flex-col gap-3 rounded-xl p-6">
-                {/* The step's number on an icon tile, the icons' size (md), in the color families' order like the number
-                    tags (01 indigo, 02 teal, 03 blue…), instead of the "Step 01" label (design lead, 2026-12-03). A
-                    label of its own shows only when the step has one. */}
-                <IconTile number={String(i + 1).padStart(2, "0")} tone={toneAt(i)} className="mb-3" />
+                {number(i, "mb-3")}
                 {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
                 {s.title && <h3 className={heading.card}>{s.title}</h3>}
                 <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
@@ -107,7 +112,8 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         {steps.map((s, i) => (
           <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-8 md:pr-10">
             <Node clear className="absolute -top-[4.5px] left-0" />
-            <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
+            {number(i, "mb-3")}
+            {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
             {s.title && <h3 className={heading.card}>{s.title}</h3>}
             <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
           </li>
