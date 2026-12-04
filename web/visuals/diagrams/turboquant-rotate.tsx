@@ -148,7 +148,8 @@ const scene: CanvasScene<State> = {
     bars(rows[1], now, (j) => clamp((e - 1.2 - j * 0.01) / 0.3) * fade, p.bright)
 
     // Turbo4: each rotated value rounded to the grid, one dot per level.
-    ctx.fillStyle = p.accent
+    // Turbo4 in teal (Dec 4 review), the first series color.
+    ctx.fillStyle = p["series-1"]
     for (let j = 0; j < D; j++) {
       const k = clamp((e - 4.4 - j * 0.03) / 0.3) * fade
       if (k <= 0) continue
@@ -184,14 +185,14 @@ const scene: CanvasScene<State> = {
       const on = clamp((e - appear[r]!) / 0.4) * fade
       const y = rows[r]!
       if (!wide) return
-      label(ctx, p, step.name, 24, y - 9, { color: r === 2 ? p.accent : p.star, opacity: on })
+      label(ctx, p, step.name, 24, y - 9, { color: r === 2 ? p["series-1"] : p.star, opacity: on })
       label(ctx, p, step.each, 24, y + 9, { opacity: on })
       labelRow(ctx, p, [[`${step.bytes} B`, p.star], [step.bytes === 128 ? "" : `${128 / step.bytes}× SMALLER`, p.label]], xs, y - 18, { opacity: on })
       const bar = 96
       ctx.globalAlpha = on
       ctx.strokeStyle = p.line
       ctx.strokeRect(xs + 0.5, y - 5.5, bar, 6)
-      ctx.fillStyle = r === 2 ? p.accent : p.bright
+      ctx.fillStyle = r === 2 ? p["series-1"] : p.bright
       ctx.fillRect(xs + 1, y - 5, Math.max(1, (bar - 1) * (step.bytes / 128)), 5)
       ctx.globalAlpha = 1
       if (step.note) label(ctx, p, step.note, xs, y + 16, { opacity: on })

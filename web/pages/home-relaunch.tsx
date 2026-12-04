@@ -43,11 +43,8 @@ import {
   FlipVisual,
   GitHubStars,
   ResultsDemo,
-  CloudLogos,
-  ComplianceBadgesAll,
   ShapeHero,
-  TenantKeys,
-  SsoProviders,
+  SecurityVisual,
   filterDemo,
   hybridDemo,
   multivectorDemo,
@@ -151,7 +148,7 @@ export function HomeRelaunchPage() {
       />
       <LogoCloud layout="grid" logos={customers.home} quotes={options.logos === "quotes" ? relaunchLogoQuotes : undefined} />
       <FeatureRows
-        pattern={["dither-haze-band"]}
+        pattern={[options.hover === "lift" ? "hex-parts-band" : "hex-parts-trail-band"]}
         header={{ title: relaunchWhy.title }}
         closing={relaunchWhy.closing}
         rows={relaunchWhy.rows.map((row, i) => ({ ...row, visual: whyVisuals[i] }))}
@@ -159,11 +156,12 @@ export function HomeRelaunchPage() {
       <FeatureGrid header={{ title: relaunchDeploy.title }} items={relaunchDeploy.items} columns={3} appearance="cards" marker="icon" tones="mixed" />
       <Bento
         layout="cards"
+        compact
         header={{ title: relaunchEnterprise.title, description: relaunchEnterprise.description, action: relaunchEnterprise.action }}
         media={false}
         cards={relaunchEnterprise.cards.map((card, i) => ({
           ...card,
-          visual: [<ComplianceBadgesAll key="compliance" />, <SsoProviders key="sso" />, <TenantKeys key="tenants" />, <CloudLogos key="clouds" />, <MonitoringLogos key="monitoring" />, undefined][i],
+          visual: [<SecurityVisual key="security" />, <MonitoringLogos key="monitoring" />, undefined][i],
         }))}
       />
       <Stats layout="cards" header={{ title: relaunchResults.title }} items={relaunchResults.cards} />

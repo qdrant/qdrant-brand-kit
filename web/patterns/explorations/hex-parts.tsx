@@ -2,6 +2,7 @@
 
 import { SceneCanvas, alpha, type CanvasScene, type Palette } from "../../visuals/scene"
 import { definePattern } from "../types"
+import { HeadingBand } from "./space"
 
 // Hex parts (PMM, 2026-12-04, Neil's ask in the home relaunch thread: "the hexagon shape with something like the Hex
 // Parts dynamic pattern behind it but muted"). From the studio's Space page, Hex parts (studio/components/space/
@@ -58,7 +59,7 @@ const field = (x: number, y: number, t: number) =>
   Math.sin(x * 0.011 + t * 0.22) * Math.sin(y * 0.017 - t * 0.17) + 0.6 * Math.sin((x - y) * 0.006 + t * 0.11)
 
 // Two mouseover behaviors to compare (Dec 4 review): "lift" raises the modules under the pointer while it's there;
-// "trail" lights the modules it passes over in the accent and keeps them raised for a moment, so the pointer leaves a
+// "trail" lights the modules it passes over and keeps them raised for a moment, so the pointer leaves a
 // trail that settles behind it.
 const TRAIL = 1.2
 const makeScene = (hover: "lift" | "trail"): CanvasScene<State> => ({
@@ -120,7 +121,8 @@ const makeScene = (hover: "lift" | "trail"): CanvasScene<State> => ({
       ctx.fill()
       ctx.fillStyle = alpha(p.glow, 0.08 + 0.1 * cell.level)
       ctx.fill()
-      ctx.strokeStyle = near ? p.accent : alpha(p.glow, 0.25 + 0.45 * cell.level)
+      // No red on the hover (Dec 4 review): the modules under the pointer edge in indigo.
+      ctx.strokeStyle = near ? p.bright : alpha(p.glow, 0.25 + 0.45 * cell.level)
       ctx.stroke()
       ctx.beginPath()
       ctx.moveTo(...top[4]!)
@@ -159,5 +161,33 @@ export const hexPartsTrail = definePattern({
     <div className="web-hex-parts absolute inset-0">
       <SceneCanvas scene={trailScene} />
     </div>
+  ),
+})
+
+// Hex parts behind a section's heading only (Dec 4 review: the hero's pattern repeated on the Filter, Fuse, and Rerank
+// section, in place of the dither haze), cut off at the section's first rule like the dither band.
+export const hexPartsBand = definePattern({
+  id: "hex-parts-band",
+  name: "Hex parts, heading band",
+  kind: "background",
+  description: "Hex parts above the section's first rule only, lifting under the pointer.",
+  status: "exploring",
+  Layer: () => (
+    <HeadingBand className="web-hex-parts">
+      <SceneCanvas scene={liftScene} />
+    </HeadingBand>
+  ),
+})
+
+export const hexPartsTrailBand = definePattern({
+  id: "hex-parts-trail-band",
+  name: "Hex parts, trail, heading band",
+  kind: "background",
+  description: "Hex parts with the pointer's trail, above the section's first rule only.",
+  status: "exploring",
+  Layer: () => (
+    <HeadingBand className="web-hex-parts">
+      <SceneCanvas scene={trailScene} />
+    </HeadingBand>
   ),
 })

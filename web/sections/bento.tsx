@@ -39,6 +39,10 @@ export type BentoProps = SectionProps & {
   // false: no placeholder in a large card's media slot; it shows only a card's own visual (2026-12-02, the Security
   // page, which has a visual for one of its large cards).
   media?: boolean
+  // Proposal (PMM, 2026-12-04, home relaunch Dec 4 review: "tighten the security section"): compact cards in the
+  // cards layout, with less padding, a smaller gap inside each card, shorter media slots, and rows sized to their
+  // content instead of all the same height.
+  compact?: boolean
 }
 
 // The cards layout's arrangement on a 6-column grid, by count (design lead, 2026-11-24), and where each card's media
@@ -51,6 +55,12 @@ export type BentoProps = SectionProps & {
 //   small ones under their text. On tablets the tall and the first wide card take the full row, the rest pair up.
 type Place = { span: string; media?: "top" | "side" | "below"; md?: string }
 const arrangements: Record<number, Place[]> = {
+  // Proposal (PMM, 2026-12-04, home relaunch Dec 4 review): 3 cards, three thirds, media on top.
+  3: [
+    { span: "lg:col-span-2", media: "top" },
+    { span: "lg:col-span-2", media: "top" },
+    { span: "lg:col-span-2", media: "top", md: "md:col-span-2" },
+  ],
   4: [
     { span: "lg:col-span-4", media: "top" },
     { span: "lg:col-span-2" },
@@ -85,6 +95,7 @@ export function Bento({
   cards = [],
   label,
   media: placeholders = true,
+  compact = false,
   tones = "mixed",
   theme,
   surface,
@@ -126,7 +137,7 @@ export function Bento({
           className={cn(
             "grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-6",
             // Six cards: the three rows the same height, like the reference (design lead, 2026-12-02).
-            cards.length === 6 && "lg:auto-rows-fr"
+            cards.length === 6 && !compact && "lg:auto-rows-fr"
           )}
         >
           {cards.map((card, i) => {
@@ -143,7 +154,7 @@ export function Bento({
             // A card's own visual fills its media slot; with media={false}, a card without one has no slot, its text
             // at the top like the cards beside it.
             const media = !place.media ? null : card.visual ? (
-              <div className="flex min-h-44 flex-1 items-center justify-center">
+              <div className={cn("flex flex-1 items-center justify-center", compact ? "min-h-24" : "min-h-44")}>
                 {card.visual}
               </div>
             ) : (
@@ -163,7 +174,8 @@ export function Bento({
                 simple
                 key={card.title}
                 className={cn(
-                  "flex flex-col gap-6 rounded-xl p-6",
+                  "flex flex-col rounded-xl",
+                  compact ? "gap-4 p-5" : "gap-6 p-6",
                   place.span,
                   place.md ?? (fullOnMd && "md:col-span-2"),
                   place.media === "side" && "lg:flex-row lg:items-end"

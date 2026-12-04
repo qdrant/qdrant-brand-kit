@@ -182,7 +182,8 @@ export const ditherHaze = definePattern({
 // Dither haze in a band (PMM, 2026-12-04, Dec 4 review): behind the home relaunch's Filter, Fuse, and Rerank heading
 // only. The same haze, cut off at the section's first rule instead of running behind every row; without a rule it
 // fills the section. The pointer light it had was dropped the same day.
-function DitherHazeBand() {
+// ponytail: shared with Hex parts' band (hex-parts.tsx); a band without a rule fills the section.
+export function HeadingBand({ className, children }: { className: string; children: React.ReactNode }) {
   const ref = React.useRef<HTMLDivElement>(null)
   React.useEffect(() => {
     const el = ref.current
@@ -198,11 +199,17 @@ function DitherHazeBand() {
     return () => watch.disconnect()
   }, [])
   return (
-    <div ref={ref} className="web-sp-dither absolute inset-x-0 top-0 h-full">
-      <SceneShader fragment={DITHER} colors={RAMP} />
+    <div ref={ref} className={`${className} absolute inset-x-0 top-0 h-full`}>
+      {children}
     </div>
   )
 }
+
+const DitherHazeBand = () => (
+  <HeadingBand className="web-sp-dither">
+    <SceneShader fragment={DITHER} colors={RAMP} />
+  </HeadingBand>
+)
 
 export const ditherHazeBand = definePattern({
   id: "dither-haze-band",

@@ -110,11 +110,10 @@ export const relaunchEnterprise = {
   // connectivity and SSO are Premium tier; SSO providers), security (audit logging), cloud-rbac,
   // manage-data/multitenancy (payload partitioning). Order follows Bento's six-card arrangement: tall, wide, small,
   // small, wide, small, so the wide cards are the two with logos. UNREVIEWED.
+  // Dec 4 review: three cards, security, observability, and resilience, each linking to its own page (compliance,
+  // multitenancy, and private networking cut from the home page). Copy unchanged.
   cards: [
-    { icon: "ShieldCheck", title: "SOC 2 Type II, HIPAA, and GDPR DPA", text: "Pass your security review with a SOC 2 Type II report, HIPAA compliance, and a published GDPR data processing agreement." },
     { icon: "LockKeyhole", title: "Security", text: "Sign in with SSO, and control access with granular RBAC, audit logging, and vector-scoped API keys.", link: { label: "Explore Security on Qdrant Cloud", href: "/security/" } },
-    { icon: "Users", title: "Multitenancy", text: "Partition tenants by payload in one collection." },
-    { icon: "Network", title: "Private Networking", text: "Connect privately on AWS, Google Cloud, or Azure." },
     { icon: "Activity", title: "Monitoring", text: "Watch your clusters in Prometheus, Grafana, and Datadog.", link: { label: "Explore Observability", href: "/observability/" } },
     { icon: "RefreshCw", title: "Resilience", text: "Upgrade with zero downtime, and restore from backups to a point in time.", link: { label: "Explore Resilience on Qdrant Cloud", href: "/resilience/" } },
   ] as Feature[],

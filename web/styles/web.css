@@ -658,6 +658,7 @@
   --web-scene-bright: var(--qd-color-indigo-300);
   --web-scene-accent: var(--qd-color-amaranth-500);
   --web-scene-plum: var(--qd-color-purple-800);
+  --web-scene-series-1: var(--qd-color-teal-400);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -673,6 +674,7 @@
   --web-scene-bright: var(--qd-color-indigo-600);
   --web-scene-accent: var(--qd-color-amaranth-600);
   --web-scene-plum: var(--qd-color-purple-200);
+  --web-scene-series-1: var(--qd-color-teal-600);
 }
 /* The depth haze, subtle (design lead, 2026-11-22): the shader at half strength (40% on light) over the card's fill. */
 .web-depth-haze {

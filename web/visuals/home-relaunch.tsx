@@ -12,6 +12,7 @@ import { Icon } from "../lib/icon"
 import { MonoImage } from "../lib/mono-image"
 import { tabClass } from "../lib/tabs"
 import { useReducedMotion } from "../lib/use-reduced-motion"
+import { PixelDriftOpenLayer } from "../patterns"
 
 // DRAFT for review (PMM, 2026-12-04), from the Homepage Brief review (Neil, Daniel, Dec 3) and Meina and Daniel's 1:1:
 // - ShapeHero: the hero as a coded animation instead of a static diagram or the planet. Two options to compare, a
@@ -28,13 +29,16 @@ import { useReducedMotion } from "../lib/use-reduced-motion"
 function useCycle(count: number, ms: number) {
   const still = useReducedMotion()
   const [index, setIndex] = React.useState(0)
-  const [held, setHeld] = React.useState(false)
+  // A click holds the cycle, but only for the timing it was clicked under: switching Flips back to Auto (a new ms)
+  // starts it again (Dec 4 review: a visual clicked once never moved again in Auto).
+  const [heldFor, setHeldFor] = React.useState<number | null>(null)
+  const held = heldFor === ms
   React.useEffect(() => {
     if (still || held || count < 2 || ms <= 0) return
     const t = window.setInterval(() => setIndex((i) => (i + 1) % count), ms)
     return () => window.clearInterval(t)
   }, [still, held, count, ms])
-  return { index, pick: (i: number) => { setHeld(true); setIndex(i) } }
+  return { index, pick: (i: number) => { setHeldFor(ms); setIndex(i) } }
 }
 
 // Eases an array of numbers toward its target.
@@ -123,13 +127,13 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
           const [x, y] = corner(i, n, R)
           return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke="var(--web-scene-line)" strokeWidth={1} />
         })}
-        <polygon points={points} fill="color-mix(in oklab, var(--web-scene-accent) 22%, transparent)" stroke="var(--web-scene-accent)" strokeWidth={1.5} strokeLinejoin="round" />
+        <polygon points={points} fill="color-mix(in oklab, var(--web-scene-star) 14%, transparent)" stroke="var(--web-scene-star)" strokeWidth={1.5} strokeLinejoin="round" />
         {values.map((v, i) => {
           const [x, y] = corner(i, n, R * v)
-          return <circle key={i} cx={x} cy={y} r={3.5} fill="var(--web-scene-accent)" />
+          return <circle key={i} cx={x} cy={y} r={3.5} fill="var(--web-scene-star)" />
         })}
         <foreignObject x={C - 14} y={C - 14} width={28} height={28}>
-          <BrandMark name="qdrant" size={28} className="text-(--web-scene-accent)" title="Qdrant" />
+          <BrandMark name="qdrant" size={28} className="text-(--web-scene-star)" title="Qdrant" />
         </foreignObject>
         {def.axes.map((a, i) => {
           const [x, y] = corner(i, n, R + 18)
@@ -288,6 +292,39 @@ export function CompressionInAction() {
   )
 }
 
+// PiPNN in action (vector search page, Dec 4 thread: "cutting edge retrieval research like PiPNN"): build time for the
+// same segment, default HNSW builder vs PiPNN, on a Ryzen 5 9600X, from the PiPNN blog post (Nov 27, 2026; 1.20.1,
+// behind a feature flag). Recall@10 from the same table.
+export function PipnnInAction() {
+  const rows = [
+    { label: "glove-100", hnsw: 38.4, pipnn: 6.9, recall: "81.22% vs 80.51%" },
+    { label: "sift-128", hnsw: 26.5, pipnn: 5.4, recall: "99.07% vs 98.56%" },
+    { label: "cohere-1M", hnsw: 84.0, pipnn: 16.2, recall: "97.83% vs 97.32%" },
+  ]
+  return (
+    <div className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
+      <p className="font-mono text-xs text-(--web-scene-label) uppercase">Index build time · about 1M vectors · Ryzen 5 9600X</p>
+      {rows.map((r) => (
+        <div key={r.label} className="flex flex-col gap-1.5">
+          <div className="flex justify-between text-xs">
+            <span className="font-mono text-foreground">{r.label}</span>
+            <span className="text-muted-foreground">{r.pipnn} s vs {r.hnsw} s · recall@10 {r.recall}</span>
+          </div>
+          <div className="h-2 rounded-full bg-[color-mix(in_oklab,var(--web-indigo)_10%,transparent)]">
+            <div className="h-2 rounded-full bg-(--web-indigo)" style={{ width: `${(r.pipnn / 84) * 100}%` }} />
+          </div>
+          <div className="h-1 rounded-full bg-(--web-line)" style={{ width: `${(r.hnsw / 84) * 100}%` }} />
+        </div>
+      ))}
+      <p className="text-xs text-muted-foreground">PiPNN (top bar) against the default HNSW builder (bottom bar), same graph settings. In 1.20.1 behind a feature flag.</p>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <ArrowLink href="/blog/pipnn-faster-index-builds/">Read the PiPNN Results</ArrowLink>
+        <ArrowLink href="/articles/faster-indexing-at-scale-with-pipnn/">See How PiPNN Works</ArrowLink>
+      </div>
+    </div>
+  )
+}
+
 // The "in action" examples, one kind of search each instead of one headphone catalog (Neil, Dec 4: "another
 // iteration that doesn't have all the headphone concepts"; Dec 4 1:1: catalogs where meaning matters more, and
 // diversified results). Illustrative data, not a real index.
@@ -375,6 +412,25 @@ export const rerankDemo = {
 
 // The SSO tile's providers, matching its caption (Dec 4): Microsoft's mark for Active Directory and Azure AD, Okta's,
 // and LDAP, SAML and OIDC as names, since they're protocols with no logo. Docs: cloud-premium (SSO, Premium tier).
+// The Security card's visual (Dec 4 review: "a shader on security, like the original mock"): the SSO providers over
+// Pixel drift, the pattern the original home mock's enterprise tile had (sections/bento.tsx, checklist layout),
+// faded at the edges so the chips stay in front.
+export function SecurityVisual() {
+  return (
+    <div className="relative flex min-h-32 w-full items-center justify-center self-stretch">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg [mask-image:radial-gradient(closest-side,black,transparent)] opacity-70"
+      >
+        <PixelDriftOpenLayer />
+      </span>
+      <div className="relative">
+        <SsoProviders />
+      </div>
+    </div>
+  )
+}
+
 export function SsoProviders() {
   const chip = "web-plate flex h-12 items-center rounded-full border border-(--web-line) px-4"
   return (
