@@ -36,7 +36,7 @@ export const eventsList = defineSection<EventsListProps>({
     ],
     anatomy: [
       { part: "Heading", note: "Optional." },
-      { part: "Group title", note: "Upcoming or past, a kicker with the node and the count." },
+      { part: "Group title", note: "Upcoming or past, a kicker with the brandmark's cube and the count." },
       { part: "Date block", note: "Month, day, weekday, in mono." },
       { part: "Type, title and line", note: "The type as a mono tag." },
       { part: "Place and time", note: "Where, and when if the site says." },

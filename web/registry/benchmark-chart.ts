@@ -33,7 +33,7 @@ export const benchmarkChart = defineSection<BenchmarkChartProps>({
     rules: [
       "Only published figures, from the benchmark's own data, with a link to how they were measured.",
       "Compare engines only at the same precision: the precision switch sets the floor every bar meets.",
-      "Qdrant's bar is indigo and every other bar neutral. Never the accent, never a color per engine.",
+      "Qdrant's bar is amaranth, the brand's color, and every other bar one neutral that keeps 3:1 on the card, so none reads as disabled (design lead, 2026-12-01 and 2026-12-03). Never a color per engine.",
       "Bars are sorted best first: highest for RPS, lowest for latency and index time. The footer says which.",
     ],
     anatomy: [

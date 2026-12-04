@@ -1,5 +1,5 @@
 import { FeatureGrid, type FeatureGridProps } from "../sections/feature-grid"
-import { composableSearch, deploy, offload } from "../content/sections"
+import { composableSearch, deploy } from "../content/sections"
 import { defineSection } from "./types"
 
 export const featureGrid = defineSection<FeatureGridProps>({
@@ -30,12 +30,6 @@ export const featureGrid = defineSection<FeatureGridProps>({
       },
     },
     {
-      id: "numbered",
-      name: "Numbered cards, 3 columns",
-      description: "Three reasons, numbered, on plates (Cloud).",
-      props: { header: { kicker: offload.kicker, title: offload.title, description: offload.description }, items: offload.items, columns: 3, appearance: "cards", marker: "number" },
-    },
-    {
       id: "index",
       name: "Index",
       description: "The heading held on the left, the capabilities as rows of a hairline list on the right (Cloud).",
@@ -55,7 +49,7 @@ export const featureGrid = defineSection<FeatureGridProps>({
     ],
     rules: [
       "Cards when each feature links somewhere; cells for a dense list without links.",
-      "Icons are Lucide, one per feature, on a small plate. Numbers only when the order means something; in cards and cells they read like a large icon, 40px mono in indigo (--web-number: 400 on dark, 500 on light), twice the card title (design lead, 2026-12-01).",
+      "Icons are Lucide, one per feature, on a small plate. Numbers only when the order means something; in cards and cells they read like a large icon, 40px mono in the primary text color, twice the card title (design lead, 2026-12-01; the color 2026-12-04, indigo before).",
       "Titles are card titles (20px, the heading weight); text is one or two lines.",
     ],
     anatomy: [

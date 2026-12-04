@@ -53,7 +53,7 @@ export function AboutStory({ header, chapters = [], statement, vision, mission, 
             {chapters.map((chapter, i) => {
               const mediaLeft = i % 2 === 1
               return (
-                <div key={i} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)">
+                <div key={i} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
                   <div className={cn("flex flex-col gap-4 lg:max-w-md", mediaLeft && "lg:order-2 lg:justify-self-end")}>
                     <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                     {chapter.text.map((paragraph) => (
@@ -62,7 +62,7 @@ export function AboutStory({ header, chapters = [], statement, vision, mission, 
                       </p>
                     ))}
                   </div>
-                  <div className={cn("web-tray rounded-[calc(var(--radius-xl)+6px)]", mediaLeft && "lg:order-1")}>
+                  <div className={cn("web-tray rounded-[calc(var(--radius-xl)+4px)]", mediaLeft && "lg:order-1")}>
                     <MediaFrame label={chapter.media ?? "Photo"} className="web-plate" />
                   </div>
                 </div>

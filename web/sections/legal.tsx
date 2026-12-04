@@ -49,7 +49,7 @@ export function Legal({
         {updated && <p className={type.small}>{updated}</p>}
       </header>
       <div className="web-rule web-bleed" />
-      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-(--web-split-gap)">
         <aside className="min-w-0 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
           <Contents title={contentsTitle} entries={entries} />
         </aside>

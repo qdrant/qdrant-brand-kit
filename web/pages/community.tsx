@@ -33,7 +33,7 @@ export function CommunityPage() {
         marker="icon"
         tones="mixed"
       />
-      <Newsletter layout="band" {...communityNewsletter} />
+      <Newsletter {...communityNewsletter} />
       <CommunityWall
         header={{ title: communityPosts.title }}
         quotes={communityPosts.quotes}

@@ -104,14 +104,16 @@ export function SecurityCompliance({
         cardPattern={cardPattern}
         id={id}
         className={className}
-        innerClassName="grid items-start gap-12 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)"
+        innerClassName="grid items-start gap-12 lg:grid-cols-2 lg:gap-x-(--web-split-gap)"
       >
         <div className="flex flex-col gap-10">
           <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={action} />
           <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
             {checklist.map((item) => (
               <li key={item} className="flex items-center gap-3 text-sm text-foreground">
-                <IconTile name="Check" tone="teal" size="sm" />
+                {/* The check at 14px on a 24px tile, just above the item's 14px text on its 20px line, like the with and
+                    without lists' marks (design lead, 2026-12-03; 16px on 32px before). */}
+                <IconTile name="Check" tone="teal" size="xs" />
                 {item}
               </li>
             ))}

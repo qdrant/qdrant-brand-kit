@@ -3,8 +3,9 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Inline } from "./inline"
+import { ActionGroup } from "./link-button"
 import { heading, type } from "./type"
-import { Node } from "./node"
+import { Cube } from "./node"
 
 // The heading block that opens most sections (2026-11-21): an optional kicker in mono capitals, the title, a
 // line or two of text, and actions.
@@ -38,12 +39,12 @@ export function SectionHeader({
   // about 45 at its own size, the text up to about 77.
   const centered = align === "center"
   const box = Heading === "h1" || centered ? undefined : "max-w-(--web-measure) text-(length:--qd-font-size-18)"
-  // The kicker starts with a node, the same hexagon as where the page's lines meet (web.css), centered on the
-  // kicker's first line, however many lines it takes (design lead, 2026-11-24).
+  // The kicker starts with the brandmark's cube (Cube, design lead, 2026-12-03; the lines' hexagon node until then),
+  // centered on the kicker's first line, however many lines it takes (design lead, 2026-11-24).
   const kickerEl = kicker ? (
     <p className={cn(type.kicker, "flex items-start gap-2.5")}>
       <span className="flex h-[1lh] shrink-0 items-center">
-        <Node blink />
+        <Cube />
       </span>
       {kicker}
     </p>
@@ -57,14 +58,14 @@ export function SectionHeader({
 
   if (layout === "split") {
     return (
-      <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)", className)}>
+      <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-x-(--web-split-gap)", className)}>
         <div className="flex flex-col gap-4">
           {kickerEl}
           <Heading className={titleClass}>{title}</Heading>
         </div>
         <div className="flex flex-col justify-end gap-6">
           {descriptionEl}
-          {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+          {actions && <ActionGroup className="flex flex-wrap gap-3">{actions}</ActionGroup>}
         </div>
       </div>
     )
@@ -78,7 +79,7 @@ export function SectionHeader({
           <Heading className={titleClass}>{title}</Heading>
           {descriptionEl}
         </div>
-        {actions && <div className="flex shrink-0 flex-wrap gap-3">{actions}</div>}
+        {actions && <ActionGroup className="flex shrink-0 flex-wrap gap-3">{actions}</ActionGroup>}
       </div>
     )
   }
@@ -96,7 +97,7 @@ export function SectionHeader({
       <Heading className={cn(titleClass, centered && "max-w-(--web-measure-title)")}>{title}</Heading>
       {descriptionEl}
       {actions && (
-        <div className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</div>
+        <ActionGroup className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</ActionGroup>
       )}
     </div>
   )

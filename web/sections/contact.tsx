@@ -170,13 +170,13 @@ export type ContactProps = SectionProps & {
 // The contact page (2026-11-21): the intro and the other ways to reach Qdrant on the left, the form on the right.
 export function Contact({ title, description, options = [], form, titleAs = "h1", theme, surface, pattern, cardPattern, id, className }: ContactProps) {
   return (
-    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)">
+    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
       <div className="flex flex-col gap-10">
         <SectionHeader as={titleAs} title={title} description={description} />
         {options.length > 0 && (
           <ul className="flex flex-col gap-(--web-card-gap)">
             {options.map((o, i) => (
-              <Plate as="li" simple key={o.title} className="flex items-start gap-4 rounded-xl p-5">
+              <Plate as="li" key={o.title} className="flex items-start gap-4 rounded-xl p-5">
                 <IconTile name={o.icon} tone={toneAt(i)} />
                 <div className="flex flex-col gap-1">
                   <h2 className={heading.card}>{o.title}</h2>
