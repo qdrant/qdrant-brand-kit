@@ -6,7 +6,7 @@
 // Outlier: the website's rules put a page's copy in web/content/<page>.ts. It's here so the change stays inside the
 // Patterns tab; it can move to web/content when the page is built for real.
 
-import { ConsoleClusterSetup } from "@qdrant/web/visuals/console-setup"
+import { ConsoleClusterSetup } from "@qdrant/web/visuals/resilience"
 
 import type { PageWorld } from "../page-explorations"
 

@@ -1,5 +1,5 @@
 import { FilterableIndex, type FilterableIndexProps } from "../sections/filterable-index"
-import { customerDirectory } from "../content/listings"
+import { customerDirectory } from "../content/customers"
 import { defineSection } from "./types"
 
 export const filterableIndex = defineSection<FilterableIndexProps>({

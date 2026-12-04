@@ -62,7 +62,7 @@ function Row({ event }: { event: EventItem }) {
             <span className="font-mono text-xs text-muted-foreground">{dateParts(event.date).year}</span>
           </div>
           <h3 className={cn(heading.card, link && "group-hover:text-(--web-link)")}>{event.title}</h3>
-          {event.text && <p className={cn(type.small, "line-clamp-2 max-w-2xl")}>{event.text}</p>}
+          {event.text && <p className={cn(type.small, "line-clamp-2")}>{event.text}</p>}
         </div>
         <p className={cn(type.small, "col-start-2 md:col-start-auto")}>
           <span className="text-foreground">{event.location}</span>
@@ -92,7 +92,7 @@ function Card({ event }: { event: EventItem }) {
         </div>
         <h3 className={cn(heading.card, link && "group-hover:text-(--web-link)")}>{event.title}</h3>
         {event.text && <p className={cn(type.small, "line-clamp-3")}>{event.text}</p>}
-        <p className={cn(type.small, "mt-auto flex items-center justify-between gap-4 border-t border-(--web-line) pt-4")}>
+        <p className={cn(type.small, "mt-auto flex max-w-none items-center justify-between gap-4 border-t border-(--web-line) pt-4")}>
           <span className="text-foreground">{event.location}</span>
           {link && <ArrowUpRight aria-hidden className="size-4 shrink-0 group-hover:text-(--web-indigo)" />}
         </p>
@@ -108,7 +108,7 @@ function Group({ title, events, layout }: { title?: string; events: EventItem[];
       {title && (
         <h2 className={cn(type.kicker, "flex items-start gap-2.5")}>
           <span className="flex h-[1lh] shrink-0 items-center">
-            <Node blink filled />
+            <Node blink />
           </span>
           {title}
           <span className="font-mono tabular-nums">{events.length}</span>

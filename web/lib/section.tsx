@@ -40,8 +40,9 @@ const spacings = {
   none: "",
 } as const
 
-// A page section: the theme and surface, the vertical padding, the side padding (24px on phones, 40px from md),
-// the centered container, and the website's lines (web.css): the rails 24px outside the container, a seam at the top
+// A page section: the theme and surface, the vertical padding, the side padding (24px on phones, 48px from md),
+// the centered container, and the website's lines (web.css): the rails --web-rail-gap (32px from md; design lead,
+// 2026-12-01) outside the container, a seam at the top
 // and a node where they meet. `lines={false}` leaves them out; `seam={false}` keeps the rails without the seam.
 // `seam="bottom"` puts the nodes on the section's bottom line instead, for a section that draws its own bottom line
 // and sits above the next one (the sticky anchor nav), so its nodes are never under its background; the next
@@ -72,7 +73,7 @@ export function Section({
       data-theme={theme}
       data-surface={surface === "default" ? undefined : surface}
       className={cn(
-        "relative overflow-x-clip bg-background px-6 text-foreground md:px-10",
+        "relative overflow-x-clip bg-background px-6 text-foreground md:px-12",
         lines && seam === true && "web-seam",
         lines && seam === "bottom" && "web-seam-bottom",
         spacings[spacing],
@@ -84,7 +85,7 @@ export function Section({
       {lines && (
         <div
           aria-hidden
-          className="web-rails pointer-events-none absolute inset-y-0 inset-x-0 mx-auto max-w-[calc(var(--qd-layout-content-width)+48px)] md:inset-x-4"
+          className="web-rails pointer-events-none absolute inset-y-0 inset-x-0 mx-auto max-w-[calc(var(--qd-layout-content-width)+var(--web-rail-gap)*2)] md:inset-x-4"
         >
           {seam && (
             <>

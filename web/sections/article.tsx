@@ -10,10 +10,11 @@ import type { Link } from "../content/site"
 import { ArrowLink } from "../lib/arrow-link"
 import { Authors } from "../lib/authors"
 import { Code, languageOf } from "../lib/code"
+import { CopyButton } from "../lib/copy-button"
+import { Inline } from "../lib/inline"
 import { MediaFrame } from "../lib/media-frame"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
-import { Inline } from "./blog-grid"
 
 export type TocEntry = { id: string; label: string; level?: 2 | 3 | number }
 
@@ -34,7 +35,9 @@ export type ArticleProps = SectionProps & {
 
 // Long-form text from blocks: headings (with ids for the contents), paragraphs, lists, code, a quote and a figure.
 // Shared with the legal section.
-export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?: string }) {
+// size: the text's size, body (16px) by default; a blog post reads at lead (18px).
+export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock[]; size?: "body" | "lead"; className?: string }) {
+  const text = type[size]
   return (
     <div className={cn("flex flex-col gap-5 [overflow-wrap:anywhere]", className)}>
       {blocks.map((block, i) => {
@@ -52,15 +55,26 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
               </h3>
             )
           case "p":
+            // A "\n" in a paragraph reads as a space, as everywhere in the content (a list item, a note), unless the
+            // paragraph is set in lines (`lines`, an address in the Impressum), where each one is a line break.
             return (
-              <p key={i} className={cn(type.body, "text-pretty")}>
-                <Inline text={block.text} />
+              <p key={i} className={cn(text, "text-pretty")}>
+                {block.lines ? (
+                  block.text.split("\n").map((line, l) => (
+                    <React.Fragment key={l}>
+                      {l > 0 && <br />}
+                      <Inline text={line} />
+                    </React.Fragment>
+                  ))
+                ) : (
+                  <Inline text={block.text} />
+                )}
               </p>
             )
           case "list": {
             const List = block.ordered ? "ol" : "ul"
             return (
-              <List key={i} className={cn(type.body, "flex flex-col gap-2 pl-5", block.ordered ? "list-decimal" : "list-disc marker:text-(--web-indigo-text)")}>
+              <List key={i} className={cn(text, "flex flex-col gap-2 pl-5", block.ordered ? "list-decimal" : "list-disc marker:text-(--web-indigo-text)")}>
                 {block.items.map((item) => (
                   <li key={item} className="pl-1">
                     <Inline text={item} />
@@ -71,12 +85,18 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
           }
           case "code":
             return (
-              <figure key={i} className="web-plate my-2 overflow-hidden rounded-xl">
-                {block.title && (
-                  <figcaption className="border-b border-(--web-line) px-4 py-2.5 font-mono text-xs text-muted-foreground">{block.title}</figcaption>
+              <figure key={i} className="web-plate relative my-2 overflow-hidden rounded-xl">
+                {/* A copy button at the title's right, or in the code's top-right corner (design lead, 2026-12-02). */}
+                {block.title ? (
+                  <figcaption className="flex items-center border-b border-(--web-line) px-4 py-2.5 font-mono text-xs text-muted-foreground">
+                    {block.title}
+                    <CopyButton text={block.code} label="Copy code" className="-my-1.5 -mr-2 ml-auto" />
+                  </figcaption>
+                ) : (
+                  <CopyButton text={block.code} label="Copy code" className="absolute top-2 right-2" />
                 )}
-                <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-foreground">
-                  <Code code={block.code} language={languageOf(block.title)} />
+                <pre className={cn("web-code p-5 font-mono text-[13px] leading-relaxed text-foreground", !block.title && "pr-12")}>
+                  <Code code={block.code} language={languageOf(block.title)} block />
                 </pre>
               </figure>
             )
@@ -86,7 +106,7 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
                 <p className={cn(type.xl, "text-foreground")}>
                   <Inline text={block.text} />
                 </p>
-                {block.cite && <footer className={cn(type.small, "mt-3 font-mono")}>{block.cite}</footer>}
+                {block.cite && <footer className={cn(type.small, "mt-3")}>{block.cite}</footer>}
               </blockquote>
             )
           case "note":
@@ -94,11 +114,11 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
               <aside key={i} className="web-plate my-2 flex gap-4 rounded-xl p-5">
                 <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-(--web-indigo)" />
                 <div className="flex flex-col gap-3">
-                  <p className={cn(type.body, "text-foreground")}>
+                  <p className={cn(text, "text-foreground")}>
                     <Inline text={block.text} />
                   </p>
                   {block.items && (
-                    <ul className={cn(type.body, "flex list-disc flex-col gap-2 pl-5 marker:text-muted-foreground")}>
+                    <ul className={cn(text, "flex list-disc flex-col gap-2 pl-5 marker:text-muted-foreground")}>
                       {block.items.map((item) => (
                         <li key={item} className="pl-1">
                           <Inline text={item} />
@@ -119,7 +139,7 @@ export function Prose({ blocks, className }: { blocks: ProseBlock[]; className?:
                     <MediaFrame label={block.label ?? "Image"} className="web-plate" />
                   )}
                 </div>
-                {block.caption && <figcaption className={cn(type.small, "text-center")}>{block.caption}</figcaption>}
+                {block.caption && <figcaption className={cn(type.small, "mx-auto text-center")}>{block.caption}</figcaption>}
               </figure>
             )
         }
@@ -220,10 +240,12 @@ export function Article({
       cardPattern={cardPattern}
       spacing="compact"
       id={id}
-      className={cn("overflow-visible", className)}
+      className={className}
       innerClassName="flex flex-col gap-10 lg:gap-14"
     >
-      <header className="flex max-w-3xl flex-col gap-6">
+      {/* The post's title is a page's H1, so it takes the whole container; text-balance keeps its lines even
+          (design lead, 2026-12-02). The prose under it keeps the reading measure. */}
+      <header className="flex flex-col gap-6">
         <h1 className={cn(heading.page, "text-balance")}>
           {title}
         </h1>
@@ -231,7 +253,7 @@ export function Article({
           <div className={cn(type.small, "flex flex-wrap items-center gap-x-3 gap-y-1")}>
             {authors && <Authors authors={authors} size="default" />}
             {authors && date && <span aria-hidden className="size-1 rounded-full bg-(--web-line-strong)" />}
-            {date && <time className="font-mono">{date}</time>}
+            {date && <time>{date}</time>}
           </div>
         )}
       </header>
@@ -249,8 +271,14 @@ export function Article({
         )
       )}
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
-        <article className="flex max-w-3xl min-w-0 flex-col gap-10">
-          <Prose blocks={blocks} />
+        {/* A post reads at 18px in a 600px column, 66 characters a line on average and 76 at most, under WCAG's 80 (design
+            lead, 2026-12-02; 600px since 2026-12-03: 680px ran to 86, 640px to 83), and its prose fills the column like its
+            code and figures, instead of stopping at the reading measure. */}
+        <article
+          className="flex max-w-[600px] min-w-0 flex-col gap-10"
+          style={{ "--web-measure": "none" } as React.CSSProperties}
+        >
+          <Prose blocks={blocks} size="lead" />
           {share && share.length > 0 && <Share links={share} className="web-rule pt-6" />}
         </article>
         {entries.length > 0 && (

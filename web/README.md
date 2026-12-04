@@ -1,6 +1,6 @@
 # Web
 
-`@qdrant/web`: Qdrant's website section library, built from the [design system](../design-system/) and shown in the [studio](../studio/)'s Web page (canvas, docs, pages and a page builder). The qdrant.tech website lives in another repo; this is where its sections are designed, documented and reviewed, code-first. Separate from the brand creatives (social posts, ads, banners), which live in [`brand-components/`](../brand-components/) and [`guidelines/`](../guidelines/).
+`@qdrant/web`: Qdrant's website section library, built from the [design system](../design-system/) and shown in the [studio](../studio/)'s Web page (canvas, docs and a page builder) and its Pages. The qdrant.tech website lives in another repo; this is where its sections are designed, documented and reviewed, code-first. Separate from the brand creatives (social posts, ads, banners), which live in [`brand-components/`](../brand-components/) and [`guidelines/`](../guidelines/).
 
 Agents: read [`AGENTS.md`](AGENTS.md).
 
@@ -12,10 +12,10 @@ Agents: read [`AGENTS.md`](AGENTS.md).
 | `content/` | Example content for the variants: real qdrant.tech copy, verbatim (`site.ts`: menus, heroes, the closing CTA, the footer; `sections.ts`: features, stats, steps, logos and the quickstart code; `conversion.ts`, `listings.ts`, `company.ts` and `platform.ts` for the rest) |
 | `styles/web.css` | The website's surfaces (the design system's page, card, popover and highlight colors as the background roles, by theme and surface), lines and material, tones for icons, indigo for marks, text and links, and the trial type |
 | `patterns/` | The patterns: backgrounds behind a section and surfaces inside its cards, one file each, listed in `index.tsx`. The design lead adds them by hand (2026-11-22); the first is Depth haze, a card surface. Add one there and it shows in the studio and the builder |
-| `pages/` | Pages built from the library, shown in the studio's Web page under Pages. First: `resilience.tsx`, the Resilience page (Figma: Qdrant Web Design, "Resilience-Subpage"), with its copy in `content/resilience.ts` |
-| `visuals/` | Real visuals for the sections' `visual` slot: Qdrant Cloud Console screens rebuilt from the design system (`console.tsx`, `console-setup.tsx`), cluster diagrams (`cluster-diagram.tsx`) and the Multi-AZ globe (`zone-globe.tsx`), on the canvas and WebGL runtime `scene.tsx` |
-| `lib/` | Helpers every section uses: `section.tsx` (theme, surface, padding and the 1200px container), `section-header.tsx`, `type.tsx` (the web type scale and responsive headings), `link-button.tsx`, `icon.tsx` (Lucide icons by name), `logo.tsx`, `code-panel.tsx`, `copy-snippet.tsx`, `media-frame.tsx`, `arrow-link.tsx`, `node.tsx` (the hexagon where lines meet), `plate.tsx` (cards), `tone.tsx` (icon tiles), `assets.tsx`, `mono-image.tsx` and `cloud-logo.tsx` |
-| `assets/` | The sections' images, exported from the Figma: `logos/` (cloud providers and customers), `social/`, `badges/` (certifications) and `illustrations/`. The studio serves them at `/repo/web/assets/` |
+| `pages/` | Pages built from the library, shown in the studio's Pages: the home page, the Deploy pages and the blog, each with its copy in `content/<page>.ts`. The first, `resilience.tsx` (Figma: Qdrant Web Design, "Resilience-Subpage"), is a test page, hidden from the studio (2026-12-02) |
+| `visuals/` | Real visuals for the sections' `visual` slot: product screens from `@qdrant/product` in their containers (`browser-window.tsx`, `product-frame.tsx`; the Resilience page's in `resilience.tsx`), cluster diagrams (`cluster-diagram.tsx`) and the Multi-AZ globe (`zone-globe.tsx`), on the canvas and WebGL runtime `scene.tsx` |
+| `lib/` | Helpers every section uses: `section.tsx` (theme, surface, padding and the 1200px container), `section-header.tsx`, `type.tsx` (the web type scale and responsive headings), `link-button.tsx`, `icon.tsx` (Lucide icons by name), `logo.tsx`, `code-panel.tsx`, `copy-snippet.tsx`, `media-frame.tsx`, `arrow-link.tsx`, `node.tsx` (the hexagon where lines meet), `plate.tsx` (cards), `tone.tsx` (icon tiles), `assets.tsx` and `mono-image.tsx` |
+| `assets/` | The sections' images, exported from the Figma: `logos/` (customers and integrations; the cloud providers' are in `product/assets/`), `social/`, `badges/` (certifications) and `illustrations/`. The studio serves them at `/repo/web/assets/` |
 | `package.json` | The `@qdrant/web` package, with a `typecheck` script |
 
 ## Rules in short

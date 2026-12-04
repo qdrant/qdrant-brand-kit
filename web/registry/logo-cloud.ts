@@ -18,46 +18,47 @@ export const logoCloud = defineSection<LogoCloudProps>({
     {
       id: "grid",
       name: "Cell grid",
-      description: "Logos in a hairline grid that reaches the rails, with a link to all customers.",
-      props: { layout: "grid", logos, action: customers.action },
+      description: "The home page's logos in a hairline grid that reaches the rails, only logos in its cells.",
+      props: { layout: "grid", logos: customers.home },
     },
     {
       id: "wall",
       name: "Wall",
-      description: "Eighteen logos, six across in a hairline grid, each in its colors on hover.",
-      props: { layout: "wall", logos: wall, action: customers.action },
-      proposal:
-        "A denser wall for a customers page or a long home page: one neutral row after another reads calm, and hovering a logo brings back its colors, so the wall rewards a closer look. From the logo walls on GitHub's and Hashnode's developer pages, in our hairline grid.",
+      description: "A short heading on what the logos prove with See more customers on the right, then eighteen logos, six across in a hairline grid, each in its colors on hover.",
+      props: { layout: "wall", intro: customers.intro, logos: wall, action: customers.action },
     },
     {
       id: "marquee",
       name: "Marquee",
       description: "One row that drifts slowly sideways, faded at the ends, still on hover.",
       props: { layout: "marquee", logos: wall },
-      proposal:
-        "More logos in the space of one row, without a carousel's controls: the row drifts at 60s a lap, stops under the pointer and for reduced motion, and fades into the rails at both ends. Common on developer-tool home pages (Cursor, Railway).",
     },
   ],
   docs: {
-    use: ["Right after the hero, as proof before any claim. The grid for a customers or partners block with more logos."],
+    use: [
+      "Right after the hero, as proof before any claim. The grid for a customers or partners block with more logos.",
+      "The wall for a customers page or a long home page, with a short heading and See more customers above it; the marquee for more logos in the space of one row.",
+    ],
     rules: [
       "Logos come from the customer logo library (content/customer-logos.ts), shown in one muted color; never redraw one.",
       "A company without a logo in the library stands in as its name, set as text. Replace it before a page ships.",
-      "Eight logos at most in a row; the grid takes multiples of four.",
+      "Eight logos at most in a row. The grid never shows an empty cell: pick a count that fills its rows (14 in rows of 7, 10 in rows of 5, 12 or 18 in rows of 6); its cells hold only logos, never a link, and where a row still comes up short at some width, the last cell spans the rest (design lead, 2026-12-01).",
     ],
     anatomy: [
       { part: "Label", note: "Optional, mono capitals, quiet." },
+      { part: "Intro", note: "Optional: a short heading on what the logos prove, on the left, an H2 in the h6 style (design lead, 2026-12-01). No customer count or superlative without an approved source." },
       { part: "Action", note: "Optional link to all customers, on the right." },
       { part: "Logos", note: "A row, or cells in a hairline grid." },
     ],
     props: [
-      { name: "layout", type: '"row" | "grid" | "wall" | "marquee"', note: "Row, cell grid, wall or marquee (the last two proposed)." },
-      { name: "logos", type: "{ name, logo?, src?, href? }[]", note: "Company names, with their id in the customer logo library. In the grid, its columns follow the number of cells (with the action), so the last row is full from lg: 10 in rows of 5, 18 in rows of 6, 14 in rows of 7." },
-      { name: "label, action", type: "string, { label, href }", note: "Optional." },
+      { name: "layout", type: '"row" | "grid" | "wall" | "marquee"', note: "Row, cell grid, wall or marquee." },
+      { name: "logos", type: "{ name, logo?, brand?, src?, href? }[]", note: "Company names, with their id in the customer logo library (logo), or a partner's or integration's id in content/brand-logos.ts (brand). In the grid, its columns follow the number of logos: 10 in rows of 5, 12 or 18 in rows of 6, 14 in rows of 7; a short row's last cell spans the rest." },
+      { name: "label, intro, action", type: "string, string, { label, href }", note: "Optional. The label and intro on the left, the action on the right, above the logos." },
     ],
   },
   fields: [
     { prop: "label", label: "Label", kind: "text" },
+    { prop: "intro", label: "Intro", kind: "text" },
     { prop: "layout", label: "Layout", kind: "select", options: [{ value: "row", label: "Row" }, { value: "grid", label: "Cell grid" }, { value: "wall", label: "Wall" }, { value: "marquee", label: "Marquee" }] },
   ],
 })

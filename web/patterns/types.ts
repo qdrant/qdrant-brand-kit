@@ -1,8 +1,9 @@
 import type { ComponentType } from "react"
 
 // A pattern (design lead, 2026-11-21): a decorative layer the website draws behind a section's content (background) or
-// inside each card of a section (surface). It's purely visual: aria-hidden, no pointer events, and it never holds
-// text. Patterns are how the site's space, data and vector themes come in, one layer at a time, each set on a
+// inside each card of a section (surface). It's purely visual: aria-hidden and no pointer events. It may hold text
+// that's part of its drawing (labels, values, tags; design lead, 2026-11-30), never under the section's own text.
+// Patterns are how the site's space, data and vector themes come in, one layer at a time, each set on a
 // section by hand.
 //
 // To add one: write web/patterns/<id>.tsx exporting a PatternDefinition, and list it in web/patterns/index.tsx. It
@@ -35,6 +36,12 @@ export type PatternDefinition = {
   Layer: ComponentType
   // Approved when it's left out.
   status?: PatternStatus
+  // A surface that's a graphic: one of the website's diagrams rebuilt as a layer, shown apart, under Surfaces, in the
+  // Patterns tab's Graphics (marketing designer, 2026-11-29). Left out for every other pattern.
+  category?: "graphic"
+  // Colors it offers beyond the website's Primary and Secondary, as a third choice in the studio: Real, the colors of a
+  // real photograph instead of the brand's (marketing designer, 2026-11-29; the Hero space backgrounds).
+  tones?: readonly "real"[]
   notes?: PatternNote[]
 }
 

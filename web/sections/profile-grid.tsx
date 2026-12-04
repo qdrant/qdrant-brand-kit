@@ -1,10 +1,13 @@
-import { Sparkles } from "lucide-react"
+import { MapPin, Sparkles } from "lucide-react"
 
 import { Badge } from "@qdrant/design-system/components/ui/badge"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Profile } from "../content/company"
 import { ArrowLink } from "../lib/arrow-link"
+import { Avatar } from "../lib/avatar"
+import { MonoImage } from "../lib/mono-image"
+import { ASSETS } from "../lib/assets"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -19,15 +22,6 @@ export type ProfileGridProps = SectionProps & {
   columns?: 3 | 4
   layout?: "grid"
 }
-
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase()
 
 const cols = { 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" }
 
@@ -47,13 +41,7 @@ export function ProfileGrid({ header, profiles, badge = "Distinguished", columns
         {profiles.map((profile) => (
           <Plate as="li" key={profile.name} className="flex flex-col gap-5 rounded-xl p-6">
             <div className="flex items-start justify-between gap-4">
-              <span
-                role="img"
-                aria-label={`Photo of ${profile.name}`}
-                className="grid size-16 shrink-0 place-items-center rounded-full border border-(--web-line) bg-muted font-mono text-lg text-muted-foreground"
-              >
-                {initials(profile.name)}
-              </span>
+              <Avatar name={profile.name} photo={profile.photo} size="lg" />
               {profile.distinguished && (
                 <Badge variant="outline" className="h-auto max-w-full shrink whitespace-normal text-left">
                   <Sparkles className="text-(--web-indigo)" aria-hidden />
@@ -63,9 +51,24 @@ export function ProfileGrid({ header, profiles, badge = "Distinguished", columns
             </div>
             <div className="flex flex-col gap-1">
               <h3 className={heading.card}>{profile.name}</h3>
-              <p className={cn(type.small, "font-mono")}>{profile.role}</p>
+              <p className={type.small}>{profile.role}</p>
             </div>
-            <p className={type.small}>{profile.bio}</p>
+            {profile.bio && <p className={type.small}>{profile.bio}</p>}
+            {(profile.location || profile.linkedin) && (
+              <div className="mt-auto flex items-center justify-between gap-4 border-t border-(--web-line) pt-4">
+                {profile.location && (
+                  <span className={cn(type.small, "flex items-center gap-2")}>
+                    <MapPin aria-hidden className="size-4 text-muted-foreground" />
+                    {profile.location}
+                  </span>
+                )}
+                {profile.linkedin && (
+                  <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="ml-auto text-muted-foreground hover:text-(--web-link)" aria-label={`${profile.name} on LinkedIn`}>
+                    <MonoImage src={`${ASSETS}/social/linkedin.svg`} label="LinkedIn" className="size-4" />
+                  </a>
+                )}
+              </div>
+            )}
           </Plate>
         ))}
       </ul>

@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -8,7 +8,15 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { gauss, ids, labelRow, mono, prefersStill, type Pt } from "./lib"
+import {
+  gauss,
+  ids,
+  labelRow,
+  mono,
+  prefersStill,
+  type Pt,
+} from "@qdrant/diagrams/lib"
+import { chipGround } from "./plated"
 
 // Reranking is a funnel (qdrant.tech/documentation/search/search-relevance): a prefetch retrieves 100 candidates
 // by a dense search (cosine, computed from clustered 16-dimension vectors), and a rerank query reorders them into
@@ -18,12 +26,12 @@ import { gauss, ids, labelRow, mono, prefersStill, type Pt } from "./lib"
 // new rank; a result from below the candidates on show comes from the "+ more" row. Candidates that don't make
 // the top 5 dim.
 
-const LIMIT = 100
-const TOP = 5
+export const LIMIT = 100
+export const TOP = 5
 const DIM = 16
-const CYCLE = 11
+export const CYCLE = 11
 const METHODS = ["COLBERT", "FORMULA", "MMR"] as const
-const DETAIL: Record<(typeof METHODS)[number], string> = {
+export const DETAIL: Record<(typeof METHODS)[number], string> = {
   COLBERT: "MAXSIM",
   FORMULA: "$SCORE + BOOST",
   MMR: "DIVERSITY 0.5",
@@ -31,7 +39,7 @@ const DETAIL: Record<(typeof METHODS)[number], string> = {
 
 type Candidate = { id: string; score: number }
 type Result = { id: string; score: string; from: number }
-type Run = {
+export type Run = {
   method: (typeof METHODS)[number]
   candidates: Candidate[]
   top: Result[]
@@ -52,7 +60,7 @@ const unit = (v: number[]) => {
 const dot = (a: number[], b: number[]) =>
   a.reduce((sum, x, i) => sum + x * b[i]!, 0)
 
-function make(cycle: number): Run {
+export function make(cycle: number): Run {
   const rand = rng(410 + cycle)
   const method = METHODS[cycle % METHODS.length]!
   // Candidates in a few clusters around the query, so the near ones are near each other too.
@@ -136,13 +144,7 @@ function slab(
   if (opacity <= 0) return
   ctx.save()
   ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(Math.round(x) + 0.5, Math.round(y - 11) + 0.5, width, 22, 4)
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  ctx.stroke()
+  chipGround(ctx, p, { x, y: y - 11, w: width, h: 22 })
   ctx.font = mono(p)
   ctx.textBaseline = "middle"
   const ty = Math.round(y) + 1

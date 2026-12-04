@@ -3,6 +3,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import type { Feature } from "../content/sections"
 import { ArrowLink } from "../lib/arrow-link"
 import { FeaturePoint, FeaturePoints, FeatureTag } from "../lib/feature-parts"
+import { Inline } from "../lib/inline"
 import { Plate } from "../lib/plate"
 import { IconTile, toneAt, type Tone } from "../lib/tone"
 import { LinkButton } from "../lib/link-button"
@@ -17,10 +18,11 @@ export type FeatureGridProps = SectionProps & {
   items: Feature[]
   columns?: 2 | 3 | 4
   // cards: each feature on a plate. cells: features in a hairline grid, no cards.
-  // Proposal (2026-11-24): index, the heading held on the left while the features run down the right as rows of a
+  // index (kept 2026-12-01): the heading held on the left while the features run down the right as rows of a
   // hairline list, each with its marker, title, text and link on one line, like a spec sheet.
   appearance?: "cards" | "cells" | "index"
-  // icon: a Lucide icon on a tinted tile. number: 01, 02… in mono. none: the title alone.
+  // icon: a Lucide icon on a tinted tile. number: 01, 02… in mono, 40px and light indigo in cards and cells (14px
+  // and muted in the index's rows). none: the title alone.
   marker?: "icon" | "number" | "none"
   // The icons' color: one family for all (indigo by default), or mixed, each item the next family (web.css, Tones).
   tones?: Tone | "mixed"
@@ -65,11 +67,13 @@ export function FeatureGrid({
             const tone = (item.tone as Tone) ?? (tones === "mixed" ? toneAt(i) : tones)
             return (
               // The icon and the heading side by side, centered on each other; the description beside them, 48px
-              // away, and all of it aligned to the top of the row (design lead, 2026-11-24).
+              // away, and all of it aligned to the top of the row (design lead, 2026-11-24). On phones the last row
+              // has no line under it: the next section's seam is the list's end, so there'd be two (marketing
+              // designer, 2026-12-01).
               <li
                 key={item.id ?? `${item.title}-${i}`}
                 id={item.id}
-                className="group/row grid scroll-mt-24 gap-y-4 border-b border-(--web-line) py-7 sm:grid-cols-2 sm:items-start sm:gap-x-12"
+                className="group/row grid scroll-mt-24 gap-y-4 border-b border-(--web-line) py-7 max-md:last:border-b-0 sm:grid-cols-2 sm:items-start sm:gap-x-12"
               >
                 <div className="flex items-center gap-4">
                   {marker === "icon" && item.icon ? (
@@ -88,7 +92,11 @@ export function FeatureGrid({
                   </h3>
                 </div>
                 <div className="flex flex-col items-start gap-3">
-                  {item.text && <p className={type.small}>{item.text}</p>}
+                  {item.text && (
+                    <p className={type.small}>
+                      <Inline text={item.text} />
+                    </p>
+                  )}
                   {item.link && (
                     <ArrowLink href={item.link.href} className="text-sm">
                       {item.link.label}
@@ -133,8 +141,12 @@ export function FeatureGrid({
               {marker === "icon" && item.icon && (
                 <IconTile name={item.icon} tone={tone} />
               )}
+              {/* The number reads like a large icon: 40px, twice the card title, in indigo (--web-number; design lead,
+                  2026-12-01). */}
               {marker === "number" && (
-                <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-(length:--qd-font-size-40) leading-none tracking-tight text-(--web-number) tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
               )}
             </>
           )
@@ -150,7 +162,11 @@ export function FeatureGrid({
                   item.title
                 )}
               </h3>
-              {item.text && <p className={type.small}>{item.text}</p>}
+              {item.text && (
+                    <p className={type.small}>
+                      <Inline text={item.text} />
+                    </p>
+                  )}
             </div>
           )
           const linkEl = item.links?.length ? (
@@ -191,7 +207,11 @@ export function FeatureGrid({
                   {markerEl}
                   <FeatureTag tag={item.tag} />
                   <h3 className={heading.card}>{item.title}</h3>
-                  {item.text && <p className={cn(type.small, "max-w-xl")}>{item.text}</p>}
+                  {item.text && (
+                    <p className={type.small}>
+                      <Inline text={item.text} />
+                    </p>
+                  )}
                 </div>
                 <div className="grid w-full grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-(--qd-layout-column-gap)">
                   <div className="w-fit max-w-full justify-self-center sm:col-span-2 lg:order-2 lg:col-span-1">{item.visual}</div>

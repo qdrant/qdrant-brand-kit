@@ -1,4 +1,4 @@
-// Lint for the code packages only: design-system, web and studio.
+// Lint for the code packages only: design-system, product, web and studio.
 // Run from the repo root with `pnpm lint`. Everything else in the repo is ignored.
 import js from "@eslint/js"
 import nextPlugin from "@next/eslint-plugin-next"
@@ -22,12 +22,14 @@ export default tseslint.config(
     "review/**",
     // shadcn's example demos, copied as-is by studio/scripts/fetch-examples.mjs
     "studio/examples/**",
+    // The hero lab's export, plain JavaScript generated outside this repo (web/patterns/explorations/hero-lab/README.md)
+    "web/patterns/explorations/hero-lab/**/*.js",
   ]),
   js.configs.recommended,
   ...tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
-    files: ["design-system/**/*.{ts,tsx}", "web/**/*.{ts,tsx}", "studio/**/*.{ts,tsx}"],
+    files: ["design-system/**/*.{ts,tsx}", "product/**/*.{ts,tsx}", "web/**/*.{ts,tsx}", "studio/**/*.{ts,tsx}"],
     languageOptions: { globals: { ...globals.browser } },
   },
   {

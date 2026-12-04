@@ -7,11 +7,14 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@qdrant/design-sys
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Integration } from "../content/listings"
+import { BrandLogo, hasBrandLogo } from "../lib/brand-logo"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
+import { tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type IntegrationsDirectoryProps = SectionProps & {
   header?: HeaderProps
@@ -32,9 +35,15 @@ function Card({ item, showCategory }: { item: Integration; showCategory: boolean
         href={item.href}
         className="group flex flex-1 flex-col gap-3 rounded-xl p-5 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)"
       >
+        {/* Its logo in one color, at an even optical size in a 32px row (design lead, 2026-12-02), above the name, so
+            silent to screen readers. */}
+        {item.logo && hasBrandLogo(item.logo) && (
+          <span className="flex h-8 items-center">
+            <BrandLogo id={item.logo} decorative optical={{ area: 1000, max: 32 }} className="max-w-36 text-foreground" />
+          </span>
+        )}
         <div className="flex items-start justify-between gap-3">
-          {/* The integration's name stands in for its logo until the file is exported. */}
-          <h3 className={cn(heading.card, "text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)")}>{item.name}</h3>
+          <h3 className={cn(heading.card, "group-hover:text-(--web-link)")}>{item.name}</h3>
           {showCategory && (
             <span className="shrink-0 rounded-sm border border-(--web-line) px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground uppercase">
               {item.category}
@@ -67,6 +76,7 @@ export function IntegrationsDirectory({
   className,
 }: IntegrationsDirectoryProps) {
   const [active, setActive] = React.useState<string>("all")
+  const tabRow = useTabRow()
   const [query, setQuery] = React.useState("")
   const q = query.trim().toLowerCase()
 
@@ -90,8 +100,8 @@ export function IntegrationsDirectory({
       {header && <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />}
 
       <div className="flex flex-col gap-8">
-        <div className="web-bleed flex flex-col gap-4 border-b border-(--web-line) lg:flex-row lg:items-end lg:justify-between">
-          <div role="tablist" aria-label="Categories" className="-mb-px flex gap-1 overflow-x-auto">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div role="tablist" aria-label="Categories" ref={tabRow} className={cn(tabListClass, "self-start lg:self-auto")}>
             {tabs.map((tab) => {
               const on = tab.id === active
               return (
@@ -101,18 +111,15 @@ export function IntegrationsDirectory({
                   role="tab"
                   aria-selected={on}
                   onClick={() => setActive(tab.id)}
-                  className={cn(
-                    "flex shrink-0 items-center gap-2 border-b-2 px-3 pt-2 pb-3 text-sm whitespace-nowrap outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
-                    on ? "border-(--web-indigo) text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
-                  )}
+                  className={tabClass(on, "flex items-center gap-2")}
                 >
                   {tab.label}
-                  <span className={cn("font-mono text-xs tabular-nums", on ? "text-(--web-indigo-text)" : "text-muted-foreground")}>{tab.count}</span>
+                  <span className="tabular-nums text-muted-foreground">{tab.count}</span>
                 </button>
               )
             })}
           </div>
-          <InputGroup className="mb-3 h-10 bg-card lg:max-w-xs">
+          <InputGroup className="h-10 bg-card lg:max-w-xs">
             <InputGroupAddon>
               <Search className="size-4" aria-hidden />
             </InputGroupAddon>

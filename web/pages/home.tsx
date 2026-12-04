@@ -48,8 +48,8 @@ import {
   SemanticSearchDiagram,
   SsoLogos,
   StorageDiagram,
+  WebUi,
 } from "../visuals/home"
-import { WebUi } from "../visuals/web-ui"
 
 // The home page of qdrant.tech (read 2026-11-26), built from the section library (design lead, 2026-11-26): its copy
 // from content/home.ts and the home content the library already had, word for word, and its graphics redrawn as
@@ -94,17 +94,20 @@ export function HomePage() {
       data-context="marketing"
       className="bg-background text-foreground"
     >
-      <Navbar variant="full" menus={menus} {...navActions} />
+      <Navbar menus={menus} {...navActions} />
       <Hero
-        layout="centered"
+        layout="split"
+        pattern={["space"]}
         {...homeHero}
         visual={<HeroPlanet />}
         visualFrame="none"
+        // 120px above on desktop (the section maximum) and 80px below (the minimum), for more room around the hero
+        // (design lead, 2026-12-01).
+        className="lg:py-0 lg:pt-30 lg:pb-20"
       />
       <LogoCloud
         layout="grid"
         logos={customers.home}
-        action={customers.action}
       />
       <FeatureRows
         header={{
@@ -167,7 +170,7 @@ export function HomePage() {
         }))}
       />
       <FeatureTabs
-        layout="window"
+        layout="top"
         header={{
           title: homeBuilders.title,
           description: homeBuilders.description,
@@ -175,6 +178,8 @@ export function HomePage() {
         items={homeBuilders.items.map((item, i) => ({
           ...item,
           visual: builderVisuals[i] ?? undefined,
+          // The Web UI has its own browser window.
+          visualFrame: i === 1 ? ("none" as const) : undefined,
         }))}
       />
       <FeatureTabs

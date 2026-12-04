@@ -11,11 +11,13 @@ import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
+import { type } from "../lib/type"
 
 export type HeroProps = SectionProps & {
   // centered: everything on one axis, media below. split: text on the left, media on the right, from lg.
-  // Proposal (2026-11-24): wide, the title on the left and the description and actions on the right on one line,
-  // then the media across the whole container, then the proof points.
+  // wide (kept 2026-12-01): the title on the left (60%) and the description and actions on the right (40%), 64px apart, from
+  // xl (stacked below, where a 64px title would break word by word), then the media across the whole container,
+  // then the proof points.
   layout?: "centered" | "split" | "wide"
   kicker?: string
   title: string
@@ -39,6 +41,9 @@ export type HeroProps = SectionProps & {
   // One small line under the buttons, with a link in it: "Need more? Talk to our team about Enterprise."
   // A quiet line under the actions; its link is optional (2026-11-26: the Edge page's beta notice has none).
   note?: { text: string; link?: Link; after?: string }
+  // beam (proposal, PMM 2026-12-04, Neil's ask in the Homepage Brief review): a light that runs around the primary
+  // button's edge to draw the eye to it; still for reduced motion. Its CSS is in web.css, Proposals.
+  beam?: boolean
 }
 
 // The opening section of a page (2026-11-21): the page's H1 and its main actions, and optionally a media slot,
@@ -58,6 +63,7 @@ export function Hero({
   visual,
   visualFrame = "plate",
   note,
+  beam = false,
   theme,
   surface, pattern, cardPattern,
   id,
@@ -67,11 +73,18 @@ export function Hero({
   const actions =
     primary || secondary ? (
       <>
-        {primary && (
-          <LinkButton href={primary.href} size="lg">
-            {primary.label}
-          </LinkButton>
-        )}
+        {primary &&
+          (beam ? (
+            <span className="web-beam">
+              <LinkButton href={primary.href} size="lg">
+                {primary.label}
+              </LinkButton>
+            </span>
+          ) : (
+            <LinkButton href={primary.href} size="lg">
+              {primary.label}
+            </LinkButton>
+          ))}
         {secondary && (
           <LinkButton href={secondary.href} size="lg" variant="secondary">
             {secondary.label}
@@ -112,7 +125,7 @@ export function Hero({
         </ul>
       )}
       {note && (
-        <p className={cn("text-sm text-muted-foreground", centered && "text-center")}>
+        <p className={cn(type.small, centered && "text-center")}>
           {note.text}
           {note.link && (
             <>
@@ -132,10 +145,10 @@ export function Hero({
   const snippetEl = snippet ? <CopySnippet label={snippet.label} text={snippet.text} agents={snippet.agents} /> : null
 
   // Proof points as a plain row of an icon and a label each, no cells or tiles, under the hero's visual (design lead,
-  // 2026-11-26). The text keeps the hero's default spacing; a bare visual gets more room around it, 64px above and below.
+  // 2026-11-26), in the primary text color (2026-11-30). The text keeps the hero's default spacing; a bare visual gets more room around it, 64px above and below.
   const trustEl =
     trust && trust.length > 0 ? (
-      <ul className={cn("flex flex-wrap items-center gap-x-12 gap-y-3 text-sm text-muted-foreground", centered ? "justify-center" : "justify-start")}>
+      <ul className={cn("flex flex-wrap items-center gap-x-12 gap-y-3 text-sm text-foreground", centered ? "justify-center" : "justify-start")}>
         {trust.map((item) => (
           <li key={item.label} className="flex items-center gap-2">
             <Icon name={item.icon} className="size-4 text-(--web-indigo)" />
@@ -150,7 +163,7 @@ export function Hero({
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-16">
         <div className="flex flex-col gap-8">
           {snippetEl && <div className="flex">{snippetEl}</div>}
-          <SectionHeader as="h1" layout="split" kicker={kicker} title={title} description={description} actions={actions} />
+          <SectionHeader as="h1" layout="split" kicker={kicker} title={title} description={description} actions={actions} className="lg:grid-cols-1 xl:grid-cols-[3fr_2fr] xl:gap-(--qd-spacing-64)" />
           {(pills || note) && <div className="flex flex-col items-start gap-6 lg:items-end">{extras}</div>}
         </div>
         {mediaEl && <div className="w-full [&>.web-tray]:w-full">{mediaEl}</div>}
@@ -182,7 +195,7 @@ export function Hero({
   }
 
   return (
-    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12">
+    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-24">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap) *:min-w-0">
         <div className="flex flex-col items-start gap-6">
           {snippetEl}

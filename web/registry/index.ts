@@ -20,6 +20,7 @@ import { withWithout } from "./with-without"
 import { article } from "./article"
 import { blogGrid } from "./blog-grid"
 import { changelog } from "./changelog"
+import { roadmap } from "./roadmap"
 import { eventsList } from "./events-list"
 import { filterableIndex } from "./filterable-index"
 import { integrationsDirectory } from "./integrations-directory"
@@ -92,6 +93,7 @@ export const sections = [
   article,
   legal,
   changelog,
+  roadmap,
   teamGrid,
   profileGrid,
   partnerDirectory,
@@ -116,3 +118,4 @@ export function sectionsByCategory() {
     .map((c) => ({ ...c, sections: sections.filter((s) => s.category === c.id) }))
     .filter((c) => c.sections.length > 0)
 }
+export * from "./versions"

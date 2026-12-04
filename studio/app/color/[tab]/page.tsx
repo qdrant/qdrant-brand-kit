@@ -5,6 +5,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { ColorAssets } from "@/components/color/assets"
 import { GroupTab } from "@/components/color/group-tab"
+import { ColorGuidelines } from "@/components/color/guidelines"
 import { PaletteTab } from "@/components/color/palette"
 import { SemanticWorkbench } from "@/components/color/semantic-workbench"
 import { colorTabs, semanticGroups } from "@/lib/color"
@@ -16,8 +17,9 @@ export function generateStaticParams() {
   return colorTabs.map(({ id }) => ({ tab: id }))
 }
 
-// The color palette and its rules, to work on in one place (design lead, 2026-11-19): the palette, one tab per group of
-// Figma's Color collection with how to use it (2026-11-21), and assets that follow the semantic tokens (lib/color.ts).
+// The color palette and its rules, to work on in one place (design lead, 2026-11-19): the guidelines, how to use color
+// (2026-11-30), the palette, one tab per group of Figma's Color collection with how to use it (2026-11-21), and assets
+// that follow the semantic tokens (lib/color.ts).
 export default async function ColorTab({ params }: { params: Promise<{ tab: string }> }) {
   const { tab } = await params
   const current = colorTabs.find(({ id }) => id === tab)
@@ -48,6 +50,7 @@ export default async function ColorTab({ params }: { params: Promise<{ tab: stri
         ))}
       </nav>
 
+      {current.id === "guidelines" && <ColorGuidelines primitives={primitives} />}
       {current.id === "palette" && <PaletteTab primitives={primitives} />}
       {group && <GroupTab group={group.id} primitives={primitives} roles={readRoles()} />}
       {current.id === "assets" && (

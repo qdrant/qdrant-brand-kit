@@ -2,6 +2,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Partner, PartnerGroup } from "../content/company"
 import { ArrowLink } from "../lib/arrow-link"
+import { BrandLogo, hasBrandLogo } from "../lib/brand-logo"
 import { LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
@@ -17,16 +18,28 @@ export type PartnerDirectoryProps = SectionProps & {
   layout?: "grouped" | "grid"
 }
 
-// The partner's name set as text, standing in for its logo until the file is exported (as in logo-cloud.tsx).
-function Wordmark({ name }: { name: string }) {
-  return <span className="font-display text-xl font-medium tracking-tight text-foreground">{name}</span>
+// The partner's logo in one color (lib/brand-logo.tsx, design lead, 2026-12-02), at an even optical size in a 40px
+// row, above its name: some logos are a mark alone, so the name always follows, and the logo stays silent to screen
+// readers. The name is an H4 under a category's H3, an H3 in the grid.
+function Wordmark({ name, logo, level = 3 }: { name: string; logo?: string; level?: 3 | 4 }) {
+  const Heading = level === 4 ? "h4" : "h3"
+  return (
+    <>
+      {logo && hasBrandLogo(logo) && (
+        <span className="flex h-10 items-center">
+          <BrandLogo id={logo} decorative optical={{ area: 2400, max: 40 }} className="max-w-44 text-foreground" />
+        </span>
+      )}
+      <Heading className={heading.card}>{name}</Heading>
+    </>
+  )
 }
 
-function PartnerBody({ partner, tag }: { partner: Partner; tag?: string }) {
+function PartnerBody({ partner, tag, level }: { partner: Partner; tag?: string; level?: 3 | 4 }) {
   return (
     <>
       {tag && <p className={cn(type.xsmall, "font-mono uppercase")}>{tag}</p>}
-      <Wordmark name={partner.name} />
+      <Wordmark name={partner.name} logo={partner.logo} level={level} />
       <p className={cn(type.small, "flex-1")}>{partner.text}</p>
       {partner.link && (
         <ArrowLink href={partner.link.href} className="text-sm">
@@ -40,8 +53,8 @@ function PartnerBody({ partner, tag }: { partner: Partner; tag?: string }) {
 // The empty cells a row of `columns` needs after `count` items.
 const pads = (count: number, columns: number) => Array.from({ length: (columns - (count % columns)) % columns }, (_, k) => k)
 
-// A directory of partners by category (2026-11-21), in the site's categories and order. Logos are the partners'
-// names as text until their files are exported; a card links out only where the site does.
+// A directory of partners by category (2026-11-21), in the site's categories and order, each with its logo (its name
+// where it has none); a card links out only where the site does.
 export function PartnerDirectory({ header, groups, layout = "grouped", theme, surface, pattern, cardPattern, id, className }: PartnerDirectoryProps) {
   const count = groups.reduce((n, group) => n + group.partners.length, 0)
   return (
@@ -77,7 +90,7 @@ export function PartnerDirectory({ header, groups, layout = "grouped", theme, su
               <ul className="grid grid-cols-1 gap-(--web-card-gap) md:grid-cols-2 lg:col-span-2">
                 {group.partners.map((partner) => (
                   <Plate as="li" key={partner.name} className="flex flex-col gap-3 rounded-xl p-6">
-                    <PartnerBody partner={partner} />
+                    <PartnerBody partner={partner} level={4} />
                   </Plate>
                 ))}
               </ul>

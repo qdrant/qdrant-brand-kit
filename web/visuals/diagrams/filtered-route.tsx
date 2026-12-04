@@ -1,6 +1,13 @@
 "use client"
 
-import { clamp, ease, neighborGraph, rng, spread, type Point } from "./rand"
+import {
+  clamp,
+  ease,
+  neighborGraph,
+  rng,
+  spread,
+  type Point,
+} from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -15,9 +22,9 @@ import {
   ids,
   labelRow,
   prefersStill,
-  readout,
   textWidth,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 
 // One-stage filtering (home, "Efficient, One-Stage Filtering", design lead, 2026-11-26), from the Space page's graph
 // route: a greedy search on a proximity graph that checks the filter as it goes, the way Qdrant's filterable HNSW
@@ -28,16 +35,16 @@ import {
 // query until none is nearer. No pre-filtering pass and no post-filtering: the result already matches. The route is
 // computed, not drawn by hand.
 
-const N = 84
-const MATCH = 0.45
-const CHECK = 0.34
-const MOVE = 0.38
-const HOLD = 3.4
-const FADE = 0.8
-const FILTER = ["FILTER", "CATEGORY = ELECTRONICS"] as const
+export const N = 84
+export const MATCH = 0.45
+export const CHECK = 0.34
+export const MOVE = 0.38
+export const HOLD = 3.4
+export const FADE = 0.8
+export const FILTER = ["FILTER", "CATEGORY = ELECTRONICS"] as const
 
 type Step = { from: number; to: number; candidates: number[]; start: number }
-type Search = {
+export type Search = {
   query: Point
   steps: Step[]
   target: number
@@ -63,7 +70,7 @@ type State = {
   still: boolean
 }
 
-function plan(
+export function plan(
   s: Pick<State, "nodes" | "match" | "adjacency" | "entry">,
   aspect: number,
   cycle: number

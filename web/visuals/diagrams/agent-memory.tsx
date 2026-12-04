@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease } from "./rand"
+import { clamp, ease } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -8,20 +8,27 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { arrow, labelRow, mono, prefersStill, type Pt } from "./lib"
+import {
+  arrow,
+  labelRow,
+  mono,
+  prefersStill,
+  type Pt,
+} from "@qdrant/diagrams/lib"
+import { chipGround, plate } from "./plated"
 
 // Agent memory, as in Qdrant's MCP server (mcp-server-qdrant): a semantic memory layer with two tools.
 // qdrant-store writes a piece of information with its metadata; qdrant-find takes a query and returns the most
 // similar memories, which the agent then works with. Over three steps the agent stores two memories next to
 // the ones it already has, then, later, finds the two most relevant and uses them. Scores are illustrative.
 
-const CYCLE = 13
-const STEP = [0.3, 3.6, 6.9]
+export const CYCLE = 13
+export const STEP = [0.3, 3.6, 6.9]
 
-type Memory = { id: string; text: string; meta: string; score: number }
+export type Memory = { id: string; text: string; meta: string; score: number }
 
 // Memories already in the collection, then the two the agent stores.
-const MEMORIES: Memory[] = [
+export const MEMORIES: Memory[] = [
   { id: "#2207", text: "Timezone is CET", meta: "type: profile", score: 0.12 },
   { id: "#1384", text: "Deploys on k8s", meta: "type: infra", score: 0.31 },
   { id: "#3561", text: "Uses Postgres", meta: "type: infra", score: 0.27 },
@@ -33,13 +40,13 @@ const MEMORIES: Memory[] = [
   },
   { id: "#6031", text: "Uses FastAPI", meta: "type: project", score: 0.64 },
 ]
-const STORED = 3
-const FOUND = 2
-const QUERY = "which language?"
-const ranked = MEMORIES.map((m, i) => ({ ...m, i }))
+export const STORED = 3
+export const FOUND = 2
+export const QUERY = "which language?"
+export const ranked = MEMORIES.map((m, i) => ({ ...m, i }))
   .sort((a, b) => b.score - a.score)
   .slice(0, FOUND)
-const found = new Map(ranked.map((m, r) => [m.i, r]))
+export const found = new Map(ranked.map((m, r) => [m.i, r]))
 
 type State = { w: number; h: number; p: Palette; still: boolean }
 type Box = { x: number; y: number; w: number; h: number }
@@ -52,23 +59,7 @@ function frame(
   opacity: number,
   stroke = p.line
 ) {
-  if (opacity <= 0) return
-  ctx.save()
-  ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(
-    Math.round(b.x) + 0.5,
-    Math.round(b.y) + 0.5,
-    Math.round(b.w),
-    Math.round(b.h),
-    4
-  )
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = stroke
-  ctx.lineWidth = 1
-  ctx.stroke()
-  ctx.restore()
+  plate(ctx, p, b, { opacity, stroke })
 }
 
 // A card of mono lines, 18px apart, each a row of parts in their own colors.
@@ -102,7 +93,10 @@ function row(
   options: { score?: number; mark?: string; ids: boolean }
 ) {
   if (opacity <= 0) return
-  frame(ctx, p, { x, y: y - 12, w: width, h: 24 }, opacity)
+  ctx.save()
+  ctx.globalAlpha = opacity
+  chipGround(ctx, p, { x, y: y - 12, w: width, h: 24 })
+  ctx.restore()
   ctx.save()
   ctx.globalAlpha = opacity
   ctx.font = mono(p)
@@ -201,7 +195,7 @@ const scene: CanvasScene<State> = {
         const current = i === step && fade > 0.5
         const y = rowY[0]! + 8 + i * 30
         if (current) {
-          ctx.fillStyle = p.accent
+          ctx.fillStyle = p.bright
           ctx.fillRect(m, y - 2, 5, 5)
         }
         labelRow(

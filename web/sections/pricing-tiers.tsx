@@ -14,6 +14,8 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
+import { tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type PricingTiersProps = SectionProps & {
   // grid: tiers side by side in a hairline grid, with a toggle between groups. enterprise: wide cards with
@@ -65,7 +67,7 @@ function TierCell({ tier }: { tier: Tier }) {
       {tier.highlight && <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-(--web-indigo)" />}
       <div className="flex flex-col gap-3">
         <h3 className={heading.card}>{tier.name}</h3>
-        {tier.price && <p className="font-mono text-lg text-foreground">{tier.price}</p>}
+        {tier.price && <p className="text-lg text-foreground">{tier.price}</p>}
         {tier.description && <p className={type.small}>{tier.description}</p>}
       </div>
       <LinkButton href={tier.cta.href} variant={tier.highlight ? "default" : "secondary"} className="w-full">
@@ -73,7 +75,7 @@ function TierCell({ tier }: { tier: Tier }) {
       </LinkButton>
       <div className="flex flex-col gap-6 border-t border-(--web-line) pt-8">
         <GroupedLists tier={tier} />
-        {tier.note && <p className={cn(type.xsmall, "font-mono")}>{tier.note}</p>}
+        {tier.note && <p className={type.xsmall}>{tier.note}</p>}
       </div>
     </li>
   )
@@ -82,6 +84,7 @@ function TierCell({ tier }: { tier: Tier }) {
 // Pricing tiers (2026-11-21): the price lines exactly as the site writes them, never a figure made up for the
 // layout. Tiers sit side by side split by hairlines, not on floating cards; a toggle switches the group.
 export function PricingTiers({ layout = "grid", header, groups, calculator, theme, surface, pattern, cardPattern, id, className }: PricingTiersProps) {
+  const tabRow = useTabRow()
   const [active, setActive] = React.useState(0)
   const group = groups[active] ?? groups[0]
   const tabsId = React.useId()
@@ -108,7 +111,7 @@ export function PricingTiers({ layout = "grid", header, groups, calculator, them
   ) : null
 
   const calculatorEl = calculator ? (
-    <p className={cn(type.body, "flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center")}>
+    <p className={cn(type.body, "flex max-w-none flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center")}>
       <span className="text-foreground">{calculator.text}</span>
       {calculator.prefix && <span>{calculator.prefix}</span>}
       <ArrowLink href={calculator.link.href}>{calculator.link.label}</ArrowLink>
@@ -125,7 +128,7 @@ export function PricingTiers({ layout = "grid", header, groups, calculator, them
             <Plate as="li" key={tier.name} className="flex flex-col gap-8 rounded-xl p-6 md:p-8">
               <div className="flex flex-col gap-3">
                 <h3 className={heading.card}>{tier.name}</h3>
-                {tier.price && <p className="font-mono text-lg text-foreground">{tier.price}</p>}
+                {tier.price && <p className="text-lg text-foreground">{tier.price}</p>}
                 {tier.description && <p className={type.body}>{tier.description}</p>}
               </div>
               <div className="grid flex-1 gap-6 border-t border-(--web-line) pt-6 sm:grid-cols-2">
@@ -153,7 +156,7 @@ export function PricingTiers({ layout = "grid", header, groups, calculator, them
       {headerEl}
       <div className="flex flex-col gap-10">
         {groups.length > 1 && (
-          <div role="tablist" aria-label="Deployment" className="web-tray inline-flex gap-1 self-center rounded-lg">
+          <div role="tablist" aria-label="Deployment" ref={tabRow} className={cn(tabListClass, "self-center")}>
             {groups.map((g, i) => (
               <button
                 key={g.label}
@@ -163,13 +166,9 @@ export function PricingTiers({ layout = "grid", header, groups, calculator, them
                 aria-selected={i === active}
                 aria-controls={`${tabsId}-panel`}
                 onClick={() => setActive(i)}
-                className={cn(
-                  "relative rounded-md px-4 py-1.5 font-mono text-sm outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
-                  i === active ? "web-plate text-foreground" : "text-muted-foreground hover:text-foreground"
-                )}
+                className={tabClass(i === active)}
               >
                 {g.label}
-                {i === active && <span aria-hidden className="absolute inset-x-3 -bottom-px h-px bg-(--web-indigo)" />}
               </button>
             ))}
           </div>
@@ -188,10 +187,10 @@ export function PricingTiers({ layout = "grid", header, groups, calculator, them
                   <h3 className={heading.card}>{tier.name}</h3>
                   {tier.description && <p className={type.small}>{tier.description}</p>}
                 </div>
-                <p className="font-mono text-lg text-foreground">{tier.price}</p>
+                <p className="text-lg text-foreground">{tier.price}</p>
                 <div className="flex flex-col gap-6">
                   <GroupedLists tier={tier} />
-                  {tier.note && <p className={cn(type.xsmall, "font-mono")}>{tier.note}</p>}
+                  {tier.note && <p className={type.xsmall}>{tier.note}</p>}
                 </div>
                 <LinkButton href={tier.cta.href} variant={tier.highlight ? "default" : "secondary"} className="lg:min-w-40">
                   {tier.cta.label}

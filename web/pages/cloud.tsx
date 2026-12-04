@@ -25,8 +25,7 @@ import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
 import type { Tone } from "../lib/tone"
-import { CloudHero, InfrastructureDiagram } from "../visuals/cloud"
-import { WebUi } from "../visuals/web-ui"
+import { CloudConsoleTab, CloudHero, InfrastructureDiagram } from "../visuals/cloud"
 
 // The Qdrant Managed Cloud page of qdrant.tech (/cloud/, read 2026-11-26), built from the section library like the
 // home page (design lead, 2026-11-26): its copy from content/cloud.ts and the Cloud content the library already
@@ -44,8 +43,8 @@ export function CloudPage() {
         language: c.language as "python" | "shell",
       }))}
     />,
-    // The tab's copy is about inspecting collections and running queries, the Web UI (the site shows metrics there).
-    <WebUi key="console" />,
+    // The site's screenshot: a cluster's Metrics tab in the Console, in its browser window.
+    <CloudConsoleTab key="console" />,
     <CodePanel
       key="terraform"
       title={terraform?.code?.[0]?.label}
@@ -60,8 +59,8 @@ export function CloudPage() {
       data-context="marketing"
       className="bg-background text-foreground"
     >
-      <Navbar variant="full" menus={menus} {...navActions} />
-      <Hero layout="centered" {...cloudPageHero} visual={<CloudHero />} />
+      <Navbar menus={menus} {...navActions} />
+      <Hero layout="centered" {...cloudPageHero} visual={<CloudHero />} visualFrame="none" />
       <LogoCloud
         layout="grid"
         label={cloudLogos.label}
@@ -100,12 +99,14 @@ export function CloudPage() {
         ))}
       </div>
       <FeatureTabs
-        layout="window"
+        layout="top"
         header={{ kicker: cloudStack.kicker, title: cloudStack.title }}
         items={cloudStack.tabs.map((tab, i) => ({
           title: tab.title,
           text: `${tab.heading} ${tab.text}`,
           visual: stackVisuals[i],
+          // The Console screen has its own browser window.
+          visualFrame: i === 1 ? ("none" as const) : undefined,
         }))}
       />
       <FeatureGrid

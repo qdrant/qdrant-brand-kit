@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease } from "./rand"
+import { clamp, ease } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -14,9 +14,10 @@ import {
   labelRow,
   poly,
   prefersStill,
-  readout,
   textWidth,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
+import { brandmark, brandWidth } from "@qdrant/diagrams/kit"
+import { readout } from "./plated"
 import { SHARD, box, nodeName, shard } from "./cluster-marks"
 
 // Private Cloud, on-premise (qdrant.tech/documentation/private-cloud, checked 2026-11-26): Qdrant clusters run in your
@@ -79,7 +80,12 @@ const scene: CanvasScene<State> = {
     const ky0 = y0 + 40
     const ky1 = y1 - 12
     box(ctx, p, kx0, ky0, kx1 - kx0, ky1 - ky0, { opacity: fade })
-    labelRow(ctx, p, [["KUBERNETES", p.star]], kx0 + 14, ky0 + 19, {
+    const k8s = brandWidth("kubernetes", 12)
+    brandmark(ctx, p, "kubernetes", kx0 + 14 + k8s / 2, ky0 + 19, {
+      size: 12,
+      opacity: fade,
+    })
+    labelRow(ctx, p, [["KUBERNETES", p.star]], kx0 + 14 + k8s + 6, ky0 + 19, {
       opacity: fade,
     })
     const opW = textWidth(ctx, p, "QDRANT OPERATOR") + 16

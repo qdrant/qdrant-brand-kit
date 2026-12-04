@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -14,9 +14,9 @@ import {
   ids,
   labelRow,
   prefersStill,
-  readout,
   textWidth,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
+import { plate, readout } from "./plated"
 
 // Memory-efficient storage (qdrant.tech/documentation/manage-data/storage): vectors always live in a memory-mapped
 // file on disk, and memory tiers decide what stays in RAM. A common setup, drawn here: binary-quantized vectors
@@ -24,11 +24,11 @@ import {
 // in Gridstore on disk. The two bars are to scale: binary quantization keeps 1 bit of each 32-bit float, 1/32 of
 // the size. A query searches in RAM, then rescoring reads a few original vectors from disk for the top results.
 
-const CYCLE = 11
+export const CYCLE = 11
 const READS = 4
 const TOP = 3
 
-type Run = { slivers: number[]; results: { id: string; score: number }[] }
+export type Run = { slivers: number[]; results: { id: string; score: number }[] }
 type State = {
   w: number
   h: number
@@ -38,7 +38,7 @@ type State = {
   still: boolean
 }
 
-function make(cycle: number): Run {
+export function make(cycle: number): Run {
   const rand = rng(260 + cycle)
   const slivers = Array.from(
     { length: READS },
@@ -62,22 +62,7 @@ function box(
   h: number,
   opacity: number
 ) {
-  ctx.save()
-  ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(
-    Math.round(x) + 0.5,
-    Math.round(y) + 0.5,
-    Math.round(w),
-    Math.round(h),
-    6
-  )
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  ctx.stroke()
-  ctx.restore()
+  plate(ctx, p, { x, y, w, h }, { opacity })
 }
 
 const scene: CanvasScene<State> = {

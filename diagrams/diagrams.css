@@ -1,0 +1,244 @@
+/* The diagram system's colors (2026-12-01), for any diagram on any surface: the website, a deck, a social post, the
+   product, a docs figure. They're read by the canvas runtime (canvas.tsx) as --qd-diagram-<key>, on the element that
+   holds a diagram: give it data-diagram (or data-diagram-tone), and data-theme="light" for a light surface (or a light
+   page around it). Values come from the primitives (primitives/colors/colors.css, load it first) and follow the color
+   guidelines (primitives/colors/README.md, "Using color", section 7):
+   - neutrals for the quiet parts (text, labels, lines, the field);
+   - one family for depth, lines and lit marks: indigo by default, or a supporting color with
+     data-diagram-tone="teal | blue | purple | green | orange | pink", 950 to 600 on dark and 50 to 200 on light;
+   - series colors for groups (tenants, clusters, documents), in the charts' order: teal, blue, orange, purple, green
+     (cyan was the sixth until it left the palette, 2026-12-03), 400 on dark and 600 on light (the order waits on the visual designer's yes);
+   - amaranth only for the one key mark.
+   The surface is the design system's --card when the page has one, else neutral-950 (dark) or white (light).
+   A proposal until the design lead decides it. */
+
+/* Dark, the default. */
+[data-diagram],
+[data-diagram-tone] {
+  --qd-diagram-bg: transparent;
+  --qd-diagram-surface: var(--card, var(--qd-color-neutral-950));
+  --qd-diagram-star: var(--qd-color-neutral-50);
+  --qd-diagram-dim: var(--qd-color-neutral-500);
+  --qd-diagram-grid: var(--qd-color-neutral-850);
+  --qd-diagram-line: var(--qd-color-neutral-700);
+  --qd-diagram-label: var(--qd-color-neutral-400);
+  --qd-diagram-accent: var(--qd-color-amaranth-500);
+  --qd-diagram-plum: var(--qd-color-purple-800);
+  --qd-diagram-haze: var(--qd-diagram-family-950);
+  --qd-diagram-violet: var(--qd-diagram-family-900);
+  --qd-diagram-glow: var(--qd-diagram-family-400);
+  --qd-diagram-bright: var(--qd-diagram-family-300);
+  --qd-diagram-ramp-1: var(--qd-diagram-family-950);
+  --qd-diagram-ramp-2: var(--qd-diagram-family-900);
+  --qd-diagram-ramp-3: var(--qd-diagram-family-800);
+  --qd-diagram-ramp-4: var(--qd-diagram-family-600);
+  --qd-diagram-series-1: var(--qd-color-teal-400);
+  --qd-diagram-series-2: var(--qd-color-blue-400);
+  --qd-diagram-series-3: var(--qd-color-orange-400);
+  --qd-diagram-series-4: var(--qd-color-purple-400);
+  --qd-diagram-series-5: var(--qd-color-green-400);
+}
+
+/* The family: indigo unless data-diagram-tone names another. */
+[data-diagram],
+[data-diagram-tone] {
+  --qd-diagram-family-50: var(--qd-color-indigo-50);
+  --qd-diagram-family-100: var(--qd-color-indigo-100);
+  --qd-diagram-family-200: var(--qd-color-indigo-200);
+  --qd-diagram-family-300: var(--qd-color-indigo-300);
+  --qd-diagram-family-400: var(--qd-color-indigo-400);
+  --qd-diagram-family-500: var(--qd-color-indigo-500);
+  --qd-diagram-family-600: var(--qd-color-indigo-600);
+  --qd-diagram-family-800: var(--qd-color-indigo-800);
+  --qd-diagram-family-900: var(--qd-color-indigo-900);
+  --qd-diagram-family-950: var(--qd-color-indigo-950);
+}
+[data-diagram-tone="teal"] {
+  --qd-diagram-family-50: var(--qd-color-teal-50);
+  --qd-diagram-family-100: var(--qd-color-teal-100);
+  --qd-diagram-family-200: var(--qd-color-teal-200);
+  --qd-diagram-family-300: var(--qd-color-teal-300);
+  --qd-diagram-family-400: var(--qd-color-teal-400);
+  --qd-diagram-family-500: var(--qd-color-teal-500);
+  --qd-diagram-family-600: var(--qd-color-teal-600);
+  --qd-diagram-family-800: var(--qd-color-teal-800);
+  --qd-diagram-family-900: var(--qd-color-teal-900);
+  --qd-diagram-family-950: var(--qd-color-teal-950);
+}
+[data-diagram-tone="blue"] {
+  --qd-diagram-family-50: var(--qd-color-blue-50);
+  --qd-diagram-family-100: var(--qd-color-blue-100);
+  --qd-diagram-family-200: var(--qd-color-blue-200);
+  --qd-diagram-family-300: var(--qd-color-blue-300);
+  --qd-diagram-family-400: var(--qd-color-blue-400);
+  --qd-diagram-family-500: var(--qd-color-blue-500);
+  --qd-diagram-family-600: var(--qd-color-blue-600);
+  --qd-diagram-family-800: var(--qd-color-blue-800);
+  --qd-diagram-family-900: var(--qd-color-blue-900);
+  --qd-diagram-family-950: var(--qd-color-blue-950);
+}
+[data-diagram-tone="purple"] {
+  --qd-diagram-family-50: var(--qd-color-purple-50);
+  --qd-diagram-family-100: var(--qd-color-purple-100);
+  --qd-diagram-family-200: var(--qd-color-purple-200);
+  --qd-diagram-family-300: var(--qd-color-purple-300);
+  --qd-diagram-family-400: var(--qd-color-purple-400);
+  --qd-diagram-family-500: var(--qd-color-purple-500);
+  --qd-diagram-family-600: var(--qd-color-purple-600);
+  --qd-diagram-family-800: var(--qd-color-purple-800);
+  --qd-diagram-family-900: var(--qd-color-purple-900);
+  --qd-diagram-family-950: var(--qd-color-purple-950);
+}
+[data-diagram-tone="green"] {
+  --qd-diagram-family-50: var(--qd-color-green-50);
+  --qd-diagram-family-100: var(--qd-color-green-100);
+  --qd-diagram-family-200: var(--qd-color-green-200);
+  --qd-diagram-family-300: var(--qd-color-green-300);
+  --qd-diagram-family-400: var(--qd-color-green-400);
+  --qd-diagram-family-500: var(--qd-color-green-500);
+  --qd-diagram-family-600: var(--qd-color-green-600);
+  --qd-diagram-family-800: var(--qd-color-green-800);
+  --qd-diagram-family-900: var(--qd-color-green-900);
+  --qd-diagram-family-950: var(--qd-color-green-950);
+}
+[data-diagram-tone="orange"] {
+  --qd-diagram-family-50: var(--qd-color-orange-50);
+  --qd-diagram-family-100: var(--qd-color-orange-100);
+  --qd-diagram-family-200: var(--qd-color-orange-200);
+  --qd-diagram-family-300: var(--qd-color-orange-300);
+  --qd-diagram-family-400: var(--qd-color-orange-400);
+  --qd-diagram-family-500: var(--qd-color-orange-500);
+  --qd-diagram-family-600: var(--qd-color-orange-600);
+  --qd-diagram-family-800: var(--qd-color-orange-800);
+  --qd-diagram-family-900: var(--qd-color-orange-900);
+  --qd-diagram-family-950: var(--qd-color-orange-950);
+}
+[data-diagram-tone="pink"] {
+  --qd-diagram-family-50: var(--qd-color-pink-50);
+  --qd-diagram-family-100: var(--qd-color-pink-100);
+  --qd-diagram-family-200: var(--qd-color-pink-200);
+  --qd-diagram-family-300: var(--qd-color-pink-300);
+  --qd-diagram-family-400: var(--qd-color-pink-400);
+  --qd-diagram-family-500: var(--qd-color-pink-500);
+  --qd-diagram-family-600: var(--qd-color-pink-600);
+  --qd-diagram-family-800: var(--qd-color-pink-800);
+  --qd-diagram-family-900: var(--qd-color-pink-900);
+  --qd-diagram-family-950: var(--qd-color-pink-950);
+}
+
+/* Light: on the element or anywhere around it. */
+[data-theme="light"] [data-diagram],
+[data-theme="light"] [data-diagram-tone],
+[data-diagram][data-theme="light"],
+[data-diagram-tone][data-theme="light"] {
+  --qd-diagram-surface: var(--card, var(--qd-color-neutral-0));
+  --qd-diagram-star: var(--qd-color-neutral-700);
+  --qd-diagram-dim: var(--qd-color-neutral-400);
+  --qd-diagram-grid: var(--qd-color-neutral-100);
+  --qd-diagram-line: var(--qd-color-neutral-300);
+  --qd-diagram-label: var(--qd-color-neutral-600);
+  --qd-diagram-accent: var(--qd-color-amaranth-600);
+  --qd-diagram-plum: var(--qd-color-purple-200);
+  --qd-diagram-haze: var(--qd-diagram-family-50);
+  --qd-diagram-violet: var(--qd-diagram-family-100);
+  --qd-diagram-glow: var(--qd-diagram-family-500);
+  --qd-diagram-bright: var(--qd-diagram-family-600);
+  --qd-diagram-ramp-1: var(--qd-diagram-family-50);
+  --qd-diagram-ramp-2: var(--qd-diagram-family-100);
+  --qd-diagram-ramp-3: var(--qd-diagram-family-200);
+  --qd-diagram-ramp-4: var(--qd-diagram-family-200);
+  --qd-diagram-series-1: var(--qd-color-teal-600);
+  --qd-diagram-series-2: var(--qd-color-blue-600);
+  --qd-diagram-series-3: var(--qd-color-orange-600);
+  --qd-diagram-series-4: var(--qd-color-purple-600);
+  --qd-diagram-series-5: var(--qd-color-green-600);
+}
+
+/* Dark again on the element itself, for a dark diagram inside a light page (the studio shows both side by side). */
+[data-diagram][data-theme="dark"],
+[data-diagram-tone][data-theme="dark"] {
+  --qd-diagram-surface: var(--card, var(--qd-color-neutral-950));
+  --qd-diagram-star: var(--qd-color-neutral-50);
+  --qd-diagram-dim: var(--qd-color-neutral-500);
+  --qd-diagram-grid: var(--qd-color-neutral-850);
+  --qd-diagram-line: var(--qd-color-neutral-700);
+  --qd-diagram-label: var(--qd-color-neutral-400);
+  --qd-diagram-accent: var(--qd-color-amaranth-500);
+  --qd-diagram-plum: var(--qd-color-purple-800);
+  --qd-diagram-haze: var(--qd-diagram-family-950);
+  --qd-diagram-violet: var(--qd-diagram-family-900);
+  --qd-diagram-glow: var(--qd-diagram-family-400);
+  --qd-diagram-bright: var(--qd-diagram-family-300);
+  --qd-diagram-ramp-1: var(--qd-diagram-family-950);
+  --qd-diagram-ramp-2: var(--qd-diagram-family-900);
+  --qd-diagram-ramp-3: var(--qd-diagram-family-800);
+  --qd-diagram-ramp-4: var(--qd-diagram-family-600);
+  --qd-diagram-series-1: var(--qd-color-teal-400);
+  --qd-diagram-series-2: var(--qd-color-blue-400);
+  --qd-diagram-series-3: var(--qd-color-orange-400);
+  --qd-diagram-series-4: var(--qd-color-purple-400);
+  --qd-diagram-series-5: var(--qd-color-green-400);
+}
+
+/* The frame of an interactive diagram on a plain page (figure-dom.ts, mountFigure): choices above, the drawing, a status
+   line under it. React pages use DiagramFigure (figure.tsx), with the design system's toggle group. */
+.qd-diagram-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--qd-font-family-mono, ui-monospace, monospace);
+  color: var(--qd-diagram-star);
+}
+.qd-diagram-figure__title {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--qd-diagram-label);
+}
+.qd-diagram-figure__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.qd-diagram-figure__choice {
+  font: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--qd-diagram-line);
+  background: transparent;
+  color: var(--qd-diagram-label);
+  cursor: pointer;
+}
+.qd-diagram-figure__choice:hover {
+  color: var(--qd-diagram-star);
+}
+.qd-diagram-figure__choice[aria-pressed="true"] {
+  border-color: var(--qd-diagram-glow);
+  background: color-mix(in oklab, var(--qd-diagram-glow) 18%, transparent);
+  color: var(--qd-diagram-star);
+}
+.qd-diagram-figure__choice:focus-visible {
+  outline: 2px solid var(--qd-diagram-glow);
+  outline-offset: 2px;
+}
+.qd-diagram-figure__stage {
+  position: relative;
+  width: 100%;
+}
+.qd-diagram-figure__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.qd-diagram-figure__status {
+  margin: 0;
+  font-family: var(--qd-font-family-sans, system-ui, sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--qd-diagram-label);
+}

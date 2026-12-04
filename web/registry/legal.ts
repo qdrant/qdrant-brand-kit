@@ -1,5 +1,5 @@
 import { Legal, type LegalProps } from "../sections/legal"
-import { privacyPolicy } from "../content/listings"
+import { privacyPolicy } from "../content/legal"
 import { defineSection } from "./types"
 
 export const legal = defineSection<LegalProps>({
@@ -13,7 +13,7 @@ export const legal = defineSection<LegalProps>({
     {
       id: "policy",
       name: "Policy",
-      description: "The privacy policy from its start through 1.5 and the start of section 2, verbatim (/legal/privacy-policy/).",
+      description: "The whole privacy policy, verbatim (/legal/privacy-policy/).",
       props: { title: privacyPolicy.title, contentsTitle: privacyPolicy.contentsTitle, blocks: privacyPolicy.blocks },
     },
   ],
@@ -32,7 +32,7 @@ export const legal = defineSection<LegalProps>({
     props: [
       { name: "title", type: "string", note: "The H1." },
       { name: "updated", type: "string", note: "A line under the title. Optional." },
-      { name: "blocks", type: "ProseBlock[]", note: "The text." },
+      { name: "blocks", type: "ProseBlock[]", note: "The text. A line break reads as a space, except in a p with lines: true, like the Impressum's addresses." },
       { name: "contentsDepth", type: "2 | 3", note: "Sections only, or subsections too." },
     ],
   },

@@ -1,33 +1,45 @@
 "use client"
 
-import { ConsoleHybridClusters } from "./console-hybrid-clusters"
+import { ProductApp, ProductPart } from "@qdrant/product/app"
+import { ClusterPickCard } from "@qdrant/product/console/clusters"
+
+import { BrowserWindow } from "./browser-window"
+import { ProductCard } from "./product-frame"
 import { DiagramFrame } from "./diagrams/frame"
-import { HybridEnvironments } from "./diagrams/hybrid-environments"
 import { HybridResponsibility } from "./diagrams/hybrid-responsibility"
 
-// The Qdrant Hybrid Cloud page's visuals (/hybrid-cloud/, 2026-11-26): its PNGs redrawn as diagrams and a Console
-// screen rebuilt with the design system's components, each checked against the current documentation.
+// The Qdrant Hybrid Cloud page's visuals (/hybrid-cloud/, 2026-11-26): its Console screenshots as the Console from
+// the product library (@qdrant/product), interactive, as the site shows them (2026-11-27, interactive since
+// 2026-11-30), and its illustration redrawn as a diagram, checked against the current documentation.
 
-// The hero, shown bare: four Kubernetes clusters (EKS, AKS, GKE, any conformant distribution) managed from the one
-// control plane over outbound connections on 443 (instead of hybrid-cloud-hero.png). Checked against
-// /documentation/hybrid-cloud/ and the page's FAQ. Wide from lg; taller on tablets and phones, where the
-// environments sit in two rows around the control plane.
+// The hero, shown bare: a Hybrid Cloud environment in the Console, its Kubernetes cluster's status and the clusters
+// in it, in a browser window as the site's screenshot shows it (hybrid-cloud-hero.png; design lead, 2026-11-27).
 export function HybridHero() {
   return (
-    <DiagramFrame
+    <BrowserWindow
+      label="Qdrant Cloud Console: a Hybrid Cloud environment, its Kubernetes cluster's status and the clusters running in it"
       width={1200}
-      aspect="4 / 1"
-      className="aspect-[3/5]! sm:aspect-[3/2]! lg:aspect-[7/2]! xl:aspect-[4/1]!"
+      height={800}
+      maxWidth={1000}
     >
-      <HybridEnvironments />
-    </DiagramFrame>
+      <ProductApp start={{ screen: "hybrid" }} />
+    </BrowserWindow>
   )
 }
 
-// Provision, scale, and monitor from one console: the Console's cluster list, Hybrid Cloud clusters beside managed
-// ones (instead of hybrid-cloud-card-visual.png). Checked against /documentation/cloud/create-cluster/ and the FAQ.
+// Provision, scale, and monitor from one console: the Console's cluster list with one row picked up, as the site's
+// card shows it (hybrid-cloud-card-visual.png).
 export function HybridConsoleCard() {
-  return <ConsoleHybridClusters />
+  return (
+    <ProductCard
+      label="Qdrant Cloud Console: the cluster list, with clusters in Hybrid Cloud environments and on Azure, one picked up from the list"
+      width={576}
+    >
+      <ProductPart>
+        <ClusterPickCard className="shadow-none" />
+      </ProductPart>
+    </ProductCard>
+  )
 }
 
 // Hybrid Cloud Puts Kubernetes Operations in Your Hands: what Qdrant operates and what you run, in layers, with the

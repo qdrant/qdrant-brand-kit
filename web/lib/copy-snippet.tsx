@@ -1,13 +1,10 @@
 "use client"
 
-import * as React from "react"
-import { Check, Copy } from "lucide-react"
-
-import { Button } from "@qdrant/design-system/components/ui/button"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { ASSETS } from "./assets"
 import { Code, type CodeLanguage } from "./code"
+import { CopyButton } from "./copy-button"
 import { MonoImage } from "./mono-image"
 
 // The coding agents a prompt is for, as one-color marks in web/assets/logos/agents (design lead, 2026-11-24):
@@ -38,26 +35,16 @@ export function CopySnippet({
   language?: CodeLanguage
   className?: string
 }) {
-  const [copied, setCopied] = React.useState(false)
   const forAgents = agentIds && agentIds.length > 0
   const button = (
-    <Button
-      variant="ghost"
-      size="icon-sm"
+    <CopyButton
+      text={text}
       // Beside the agents' divider the icon sits evenly between the line and the outline, 10px each side (design
       // lead, 2026-11-26).
       className={forAgents ? "-ml-1.5" : undefined}
-      aria-label={copied ? "Copied" : forAgents ? `Copy: ${text}` : "Copy"}
+      label={forAgents ? `Copy: ${text}` : "Copy"}
       title={forAgents ? text : undefined}
-      onClick={() => {
-        navigator.clipboard?.writeText(text).then(() => {
-          setCopied(true)
-          setTimeout(() => setCopied(false), 2000)
-        })
-      }}
-    >
-      {copied ? <Check /> : <Copy />}
-    </Button>
+    />
   )
 
   if (forAgents) {

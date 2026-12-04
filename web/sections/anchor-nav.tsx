@@ -95,7 +95,7 @@ export function AnchorNav({
       spacing="none"
       seam="bottom"
       id={id}
-      className={cn("border-b border-(--web-line)", sticky && "sticky top-(--web-sticky-top,0px) z-20", className)}
+      className={cn("border-b border-(--web-line)", sticky && "sticky top-[calc(var(--web-sticky-top,0px)+var(--web-nav-offset,0px))] z-20", className)}
     >
       <nav ref={navRef} aria-label={label ?? "On this page"} className="flex items-center gap-8">
         {label && (

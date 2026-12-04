@@ -16,8 +16,11 @@
   --qd-ui-button-padding-x: calc(var(--spacing) * 4);
   --qd-ui-button-gap: calc(var(--spacing) * 2);
   --qd-ui-button-radius: var(--qd-ui-control-radius);
-  /* Default and lg; sm and xs use the UI text size (12px). */
+  /* Default; sm and xs use the UI text size (12px). */
   --qd-ui-button-font-size: var(--text-sm);
+  /* lg: 16px, so its text fills the 40px button as the default's 14px fills 36px; at 14px it read as a default
+     button with extra padding (design lead, 2026-12-01). */
+  --qd-ui-button-font-size-lg: var(--text-base);
   /* Outline, secondary, ghost and the rest. The primary's weight is --qd-ui-button-weight (button.css). */
   --qd-ui-button-font-weight: var(--font-weight-medium);
   --qd-ui-button-tracking: 0em;

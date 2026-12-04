@@ -8,13 +8,17 @@
   },
   "dependencies": {
     "@qdrant/design-system": "workspace:*",
+    "@qdrant/diagrams": "workspace:*",
+    "@qdrant/product": "workspace:*",
+    "lucide-react": "^1.72.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "lucide-react": "^1.72.0"
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
     "typescript": "^5"
   },
   "exports": {
@@ -27,6 +31,9 @@
     "./registry/*": "./registry/*.ts",
     "./content/*": "./content/*.ts",
     "./patterns": "./patterns/index.tsx",
-    "./patterns/*": "./patterns/*.tsx"
+    "./patterns/*": "./patterns/*.tsx",
+    "./visuals/scene": "./visuals/scene.tsx",
+    "./visuals/diagrams/*": "./visuals/diagrams/*.tsx",
+    "./visuals/*": "./visuals/*.tsx"
   }
 }

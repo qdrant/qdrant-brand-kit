@@ -1,0 +1,101 @@
+"use client"
+
+import * as React from "react"
+
+// The website's whole pages by their slug in Pages (lib/web-pages.ts), for the frame's mobile view
+// (page-view.tsx, 2026-12-01). Each loads only when it's shown, so the frames for single sections stay as light as
+// they were.
+type Page = React.LazyExoticComponent<React.ComponentType>
+const lazy = <M,>(load: () => Promise<M>, pick: (m: M) => React.ComponentType): Page =>
+  React.lazy(() => load().then((m) => ({ default: pick(m) })))
+
+export const webPageComponents: Record<string, Page> = {
+  home: lazy(
+    () => import("@qdrant/web/pages/home"),
+    (m) => m.HomePage
+  ),
+  "vector-search-engine": lazy(
+    () => import("@qdrant/web/pages/engine"),
+    (m) => m.EnginePage
+  ),
+  "managed-cloud": lazy(
+    () => import("@qdrant/web/pages/cloud"),
+    (m) => m.CloudPage
+  ),
+  "hybrid-cloud": lazy(
+    () => import("@qdrant/web/pages/hybrid-cloud"),
+    (m) => m.HybridCloudPage
+  ),
+  "private-cloud": lazy(
+    () => import("@qdrant/web/pages/private-cloud"),
+    (m) => m.PrivateCloudPage
+  ),
+  edge: lazy(
+    () => import("@qdrant/web/pages/edge"),
+    (m) => m.EdgePage
+  ),
+  serverless: lazy(
+    () => import("@qdrant/web/pages/serverless"),
+    (m) => m.ServerlessPage
+  ),
+  blog: lazy(
+    () => import("@qdrant/web/pages/blog"),
+    (m) => m.BlogPage
+  ),
+  "blog-post": lazy(
+    () => import("@qdrant/web/pages/blog-post"),
+    (m) => m.BlogPostPage
+  ),
+  changelog: lazy(
+    () => import("@qdrant/web/pages/changelog"),
+    (m) => m.ChangelogPage
+  ),
+  roadmap: lazy(
+    () => import("@qdrant/web/pages/roadmap"),
+    (m) => m.RoadmapPage
+  ),
+  events: lazy(
+    () => import("@qdrant/web/pages/events"),
+    (m) => m.EventsPage
+  ),
+  "bug-bounty": lazy(
+    () => import("@qdrant/web/pages/bug-bounty"),
+    (m) => m.BugBountyPage
+  ),
+  community: lazy(
+    () => import("@qdrant/web/pages/community"),
+    (m) => m.CommunityPage
+  ),
+  stars: lazy(
+    () => import("@qdrant/web/pages/stars"),
+    (m) => m.StarsPage
+  ),
+  startups: lazy(
+    () => import("@qdrant/web/pages/startups"),
+    (m) => m.StartupsPage
+  ),
+  partners: lazy(
+    () => import("@qdrant/web/pages/partners"),
+    (m) => m.PartnersPage
+  ),
+  services: lazy(
+    () => import("@qdrant/web/pages/services"),
+    (m) => m.ServicesPage
+  ),
+  integrations: lazy(
+    () => import("@qdrant/web/pages/integrations"),
+    (m) => m.IntegrationsPage
+  ),
+  pricing: lazy(
+    () => import("@qdrant/web/pages/pricing"),
+    (m) => m.PricingPage
+  ),
+  security: lazy(
+    () => import("@qdrant/web/pages/security"),
+    (m) => m.SecurityPage
+  ),
+  contact: lazy(
+    () => import("@qdrant/web/pages/contact"),
+    (m) => m.ContactPage
+  ),
+}

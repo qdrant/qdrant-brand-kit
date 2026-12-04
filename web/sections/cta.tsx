@@ -67,7 +67,7 @@ export function Cta({ layout = "centered", title, description, primary, secondar
                 {title}
                 <span aria-hidden className="web-caret ml-2 inline-block h-[0.8em] w-[0.45em] translate-y-[0.08em] bg-foreground" />
               </h2>
-              {description && <p className={cn(type.lead, "font-mono text-base")}># {description}</p>}
+              {description && <p className={type.lead}>{description}</p>}
             </div>
             {actions}
           </div>
@@ -92,8 +92,9 @@ export function Cta({ layout = "centered", title, description, primary, secondar
 
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col items-center gap-8 text-center">
-      <h2 className={cn(heading.statement, "max-w-4xl text-balance")}>{title}</h2>
-      {description && <p className={cn(type.lead, "max-w-2xl")}>{description}</p>}
+      <h2 className={cn(heading.statement, "max-w-(--web-measure-title) text-balance")}>{title}</h2>
+      {/* Centered, so it grows wider than the reading measure for balance (design lead, 2026-12-01), in characters (web.css). */}
+      {description && <p className={cn(type.lead, "max-w-(--web-measure-centered)")}>{description}</p>}
       {actions}
     </Section>
   )

@@ -3,13 +3,14 @@
 import * as React from "react"
 
 import { depthHaze } from "./depth-haze"
-import { explorations } from "./explorations"
+import { explorations, pixelDriftOpen } from "./explorations"
+import { space } from "./space"
 import type { PatternDefinition } from "./types"
 
 export * from "./types"
 
 // Every pattern, backgrounds first. Add a new one here. The design lead adds them by hand, one at a time (2026-11-22).
-export const patterns: PatternDefinition[] = [depthHaze]
+export const patterns: PatternDefinition[] = [space, depthHaze]
 
 // The approved patterns, then the ones being explored (web/patterns/explorations), for the studio's Patterns tab.
 // The Builder's pickers read backgroundPatterns() and surfacePatterns(), which list approved patterns only.
@@ -23,6 +24,12 @@ export const getPattern = (id: string) =>
   patterns.find((p) => p.id === id) ?? explorations.find((p) => p.id === id)
 export const backgroundPatterns = () => patterns.filter((p) => p.kind === "background")
 export const surfacePatterns = () => patterns.filter((p) => p.kind === "surface")
+
+// Pixel drift without its own fade, for a tile whose text sits above it (the bento's checklist, design lead,
+// 2026-12-01). From here, a client module, so a server section can render it.
+export function PixelDriftOpenLayer() {
+  return <pixelDriftOpen.Layer />
+}
 
 // One or more patterns as layers filling their parent.
 export function PatternLayers({ ids }: { ids?: string[] | string }) {

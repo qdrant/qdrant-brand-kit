@@ -12,6 +12,8 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { type } from "../lib/type"
+import { tabBarClass, tabClass, tabListClass } from "../lib/tabs"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type BenchmarkChartProps = SectionProps & {
   header: HeaderProps
@@ -39,10 +41,11 @@ function Switch<T extends string>({
   value: T
   onChange: (value: T) => void
 }) {
+  const tabRow = useTabRow()
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <span className={cn(type.xsmall, "font-mono uppercase")}>{label}</span>
-      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1">
+      <div role="radiogroup" aria-label={label} ref={tabRow} className={tabListClass}>
         {options.map((o) => {
           const on = o.value === value
           return (
@@ -52,15 +55,9 @@ function Switch<T extends string>({
               role="radio"
               aria-checked={on}
               onClick={() => onChange(o.value)}
-              className={cn(
-                "relative rounded-md border px-3 py-1.5 font-mono text-xs outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
-                on
-                  ? "web-selected border-(--web-line-strong)"
-                  : "border-(--web-line) text-muted-foreground hover:text-foreground"
-              )}
+              className={tabClass(on)}
             >
               {o.label}
-              {on && <span aria-hidden className="absolute inset-x-3 -bottom-px h-px bg-(--web-indigo)" />}
             </button>
           )
         })}
@@ -113,7 +110,7 @@ export function BenchmarkChart({
       <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
         <Plate as="figure" className="flex min-w-0 flex-col rounded-xl">
           {/* Dataset tabs */}
-          <div role="tablist" aria-label="Dataset" className="flex gap-1 overflow-x-auto border-b border-(--web-line) px-2">
+          <div role="tablist" aria-label="Dataset" className={tabBarClass}>
             {data.datasets.map((d) => {
               const on = d.id === dataset?.id
               return (
@@ -123,13 +120,9 @@ export function BenchmarkChart({
                   role="tab"
                   aria-selected={on}
                   onClick={() => setDatasetId(d.id)}
-                  className={cn(
-                    "relative shrink-0 px-3 py-3.5 font-mono text-xs whitespace-nowrap outline-none focus-visible:underline",
-                    on ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                  )}
+                  className={tabClass(on)}
                 >
                   {d.id}
-                  {on && <span aria-hidden className="absolute inset-x-3 -bottom-px h-0.5 bg-(--web-indigo)" />}
                 </button>
               )
             })}
@@ -137,7 +130,7 @@ export function BenchmarkChart({
 
           {/* The dataset's facts and the switches */}
           <div className="flex flex-col gap-6 border-b border-(--web-line) p-5 md:flex-row md:items-end md:justify-between md:p-6">
-            <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground tabular-nums">
               {dataset && (
                 <>
                   <span>
@@ -209,7 +202,7 @@ export function BenchmarkChart({
 
           {/* Footer: how to read it, and the method */}
           <div className="flex flex-col gap-3 border-t border-(--web-line) px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
-            <p className={cn(type.xsmall, "font-mono")}>
+            <p className={type.xsmall}>
               {metric?.lowerIsBetter ? "Lower is better" : "Higher is better"} · {metric?.threads}{" "}
               {metric?.threads === 1 ? "search thread" : "search threads"} · {data.updated}
             </p>

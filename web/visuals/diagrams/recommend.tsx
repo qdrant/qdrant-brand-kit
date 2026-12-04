@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -21,7 +21,7 @@ import {
   prefersStill,
   type Box,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
 
 // Recommendations with the Query API's recommend query and its default strategy, average_vector: the target
 // is avg(positive) + (avg(positive) - avg(negative)), then an ordinary nearest-neighbor search runs from it,
@@ -29,10 +29,10 @@ import {
 // push away from the disliked ones and the top 5 are computed for real, in this 2D space with Euclidean
 // distance, which is the score the list shows.
 
-const CYCLE = 11
-const TOP = 5
-const AR = 1.5
-const CLUSTERS: Pt[] = [
+export const CYCLE = 11
+export const TOP = 5
+export const AR = 1.5
+export const CLUSTERS: Pt[] = [
   { x: 0.3, y: 0.3 },
   { x: 0.75, y: 0.68 },
   { x: 1.18, y: 0.32 },
@@ -40,7 +40,7 @@ const CLUSTERS: Pt[] = [
   { x: 1.2, y: 0.8 },
 ]
 
-type Plan = {
+export type Plan = {
   positive: number[]
   negative: number[]
   avgP: Pt
@@ -66,7 +66,7 @@ const mean = (pts: Pt[]) => ({
 })
 const d2 = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y)
 
-function plan(points: Pt[], cluster: number[], cycle: number): Plan {
+export function plan(points: Pt[], cluster: number[], cycle: number): Plan {
   const rand = rng(900 + cycle * 17)
   const pick = (c: number, n: number) => {
     const members = points.map((_, i) => i).filter((i) => cluster[i] === c)

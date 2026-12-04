@@ -1,15 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { Check, Copy } from "lucide-react"
 
-import { Button } from "@qdrant/design-system/components/ui/button"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
 import type { TerminalLine } from "../content/platform"
 import { ArrowLink } from "../lib/arrow-link"
 import { Code } from "../lib/code"
+import { CopyButton } from "../lib/copy-button"
 import { LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
@@ -29,28 +28,7 @@ export type InstallCommandProps = SectionProps & {
   layout?: "terminal" | "inline"
 }
 
-// The same copy button as CopySnippet (lib/copy-snippet.tsx), for a command that may run over several lines.
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = React.useState(false)
-  return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      aria-label={copied ? "Copied" : "Copy"}
-      className="shrink-0"
-      onClick={() => {
-        navigator.clipboard?.writeText(text).then(() => {
-          setCopied(true)
-          setTimeout(() => setCopied(false), 2000)
-        })
-      }}
-    >
-      {copied ? <Check /> : <Copy />}
-    </Button>
-  )
-}
-
-// One command: a prompt sign, the command in mono (scrolling sideways in its own box when it's long), and a copy
+// One command: a prompt sign, the command in mono (wrapping when it's long, never scrolling sideways), and a copy
 // button.
 function CommandLine({ line }: { line: TerminalLine }) {
   return (
@@ -60,10 +38,10 @@ function CommandLine({ line }: { line: TerminalLine }) {
         <span aria-hidden className="pt-1 font-mono text-[13px] text-(--web-indigo-text) select-none">
           $
         </span>
-        <pre className="min-w-0 flex-1 overflow-x-auto pt-1 font-mono text-[13px] leading-relaxed text-foreground">
-          <Code code={line.command} language="shell" />
+        <pre className="web-code min-w-0 flex-1 pt-1 font-mono text-[13px] leading-relaxed text-foreground">
+          <Code code={line.command} language="shell" block />
         </pre>
-        <CopyButton text={line.command} />
+        <CopyButton text={line.command} label="Copy command" />
       </div>
     </div>
   )
@@ -167,7 +145,7 @@ export function InstallCommand({
             </span>
             <span className="ml-2">Terminal</span>
           </figcaption>
-          <div className={cn("flex flex-col gap-5 py-5 pr-3 pl-5", type.small)}>
+          <div className={cn("flex flex-col gap-5 py-5 pr-3 pl-5", type.small, "max-w-none")}>
             {lines.map((line) => (
               <CommandLine key={line.command} line={line} />
             ))}

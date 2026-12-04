@@ -14,7 +14,7 @@ export const navbar = defineSection<NavbarProps>({
       id: "full",
       name: "Full",
       description: "Products, Developers and Resources menus (Solutions is hidden for now), Pricing, and three actions.",
-      props: { variant: "full", menus, ...navActions },
+      props: { menus, ...navActions },
       frameMinHeight: 480,
     },
     {
@@ -22,7 +22,6 @@ export const navbar = defineSection<NavbarProps>({
       name: "Full with featured card",
       description: "As Full, with the latest release as a card in the Products panel.",
       props: {
-        variant: "full",
         menus,
         ...navActions,
         featured: { tag: announcement.tag, title: announcement.text, link: announcement.link },
@@ -33,19 +32,13 @@ export const navbar = defineSection<NavbarProps>({
       id: "developers",
       name: "Developers menu",
       description: "As Full, with the Developers menu open: Documentation as a tile at the top of the Build column, above API Reference, GitHub and Blog, with Pixel drift moving quietly on its right.",
-      props: { variant: "full", menus, ...navActions, openMenu: "Developers" },
+      props: { menus, ...navActions, openMenu: "Developers" },
       frameMinHeight: 480,
-    },
-    {
-      id: "minimal",
-      name: "Minimal",
-      description: "The logo, Log in and Start Free, for landing pages that keep the reader on one action.",
-      props: { variant: "minimal", login: navActions.login, start: navActions.start },
     },
   ],
   docs: {
     use: [
-      "Full on every page of the site. Minimal on paid landing pages, where the menus would pull readers away.",
+      "On every page of the site, the same bar (the minimal one, without menus, was dropped on 2026-12-01).",
       "Turn on sticky on long pages, so the menus and Start Free stay in reach.",
     ],
     rules: [
@@ -67,7 +60,6 @@ export const navbar = defineSection<NavbarProps>({
       { part: "Mobile sheet", note: "Below lg: the menus as accordions, then the actions." },
     ],
     props: [
-      { name: "variant", type: '"full" | "minimal"', note: "Full has the menus; minimal has the logo and two actions." },
       { name: "menus", type: "Menu[]", note: "Menus with groups of items, or plain links (web/content/site.ts)." },
       { name: "login, contact, start", type: "{ label, href }", note: "The actions. start is required." },
       { name: "featured", type: "{ tag?, title, link }", note: "A card in the first menu's panel." },

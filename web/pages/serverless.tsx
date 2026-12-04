@@ -25,7 +25,7 @@ export function ServerlessPage() {
       data-context="marketing"
       className="bg-background text-foreground"
     >
-      <Navbar variant="full" menus={menus} {...navActions} />
+      <Navbar menus={menus} {...navActions} />
       <Hero
         layout="centered"
         {...serverlessHero}

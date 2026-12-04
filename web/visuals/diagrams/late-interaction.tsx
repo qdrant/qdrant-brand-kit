@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, rng } from "./rand"
+import { clamp, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -9,7 +9,8 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { TAU, gauss, ids, labelRow, prefersStill, readout } from "./lib"
+import { TAU, gauss, ids, labelRow, prefersStill } from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 
 // Late interaction: 8 query token vectors against the 20 token vectors of a document, as a dot-matrix
 // heatmap of their cosine similarities (24 dimensions, computed). Each row is scanned for its maximum, the
@@ -17,14 +18,14 @@ import { TAU, gauss, ids, labelRow, prefersStill, readout } from "./lib"
 // scored in turn and ranked below.
 
 const DIM = 24
-const NQ = 8
-const ND = 20
-const CYCLE = 8
-const DOCS = 3
-const ROW = 0.5
-const SCAN = 0.016
+export const NQ = 8
+export const ND = 20
+export const CYCLE = 8
+export const DOCS = 3
+export const ROW = 0.5
+export const SCAN = 0.016
 
-type Doc = {
+export type Doc = {
   id: string
   sim: number[][]
   max: number[]
@@ -45,7 +46,7 @@ function unit(v: number[]) {
   return v.map((x) => x / n)
 }
 
-function makeDocs(set: number): Doc[] {
+export function makeDocs(set: number): Doc[] {
   const rand = rng(900 + set)
   const random = () => unit(Array.from({ length: DIM }, () => gauss(rand)))
   const query = Array.from({ length: NQ }, random)
@@ -86,11 +87,16 @@ const scene: CanvasScene<State> = {
     const fade = 1 - clamp((e - (CYCLE - 0.7)) / 0.6)
     const done = 0.3 + NQ * ROW + 0.2
 
-    const c = Math.max(14, Math.min(22, Math.floor((w - 220) / ND)))
-    const gw = ND * c
-    const gh = NQ * c
+    // Square cells from 14 to 22px. On a phone (under 400px) the cells narrow to 9px so the grid, its labels and the
+    // maxima fit across, and stay 16px tall so each row's label and maximum still read.
+    const phone = w < 400
+    const cw = Math.max(phone ? 9 : 14, Math.min(22, Math.floor((w - (phone ? 128 : 220)) / ND)))
+    const ch = phone ? 16 : cw
+    const gw = ND * cw
+    const gh = NQ * ch
     const x0 = Math.round((w - (gw + 128)) / 2) + 28
-    const y0 = Math.round(h * 0.42 - gh / 2)
+    // On a phone, centered on what's drawn: from the document's label, 48px above the grid, to the ranking, 120px under it.
+    const y0 = phone ? Math.round((h - (gh + 168)) / 2) + 48 : Math.round(h * 0.42 - gh / 2)
     const mx = x0 + gw + 28
 
     clear(ctx, p, w, h)
@@ -100,18 +106,18 @@ const scene: CanvasScene<State> = {
     ctx.strokeStyle = p.grid
     ctx.beginPath()
     for (let j = 0; j <= ND; j++) {
-      ctx.moveTo(x0 + j * c + 0.5, y0)
-      ctx.lineTo(x0 + j * c + 0.5, y0 + gh)
+      ctx.moveTo(x0 + j * cw + 0.5, y0)
+      ctx.lineTo(x0 + j * cw + 0.5, y0 + gh)
     }
     for (let i = 0; i <= NQ; i++) {
-      ctx.moveTo(x0, y0 + i * c + 0.5)
-      ctx.lineTo(x0 + gw, y0 + i * c + 0.5)
+      ctx.moveTo(x0, y0 + i * ch + 0.5)
+      ctx.lineTo(x0 + gw, y0 + i * ch + 0.5)
     }
     ctx.stroke()
     for (let i = 0; i < NQ; i++)
-      label(ctx, p, `Q${i}`, x0 - 10, y0 + i * c + c / 2, { align: "right" })
+      label(ctx, p, `Q${i}`, x0 - 10, y0 + i * ch + ch / 2, { align: "right" })
     for (let j = 0; j < ND; j += 5)
-      label(ctx, p, `D${j}`, x0 + j * c + c / 2, y0 - 14, { align: "center" })
+      label(ctx, p, `D${j}`, x0 + j * cw + cw / 2, y0 - 14, { align: "center" })
     label(ctx, p, "MAX", mx, y0 - 14)
     label(ctx, p, `DOC ${doc.id}`, Math.max(16, x0 - 34), y0 - 40, {
       color: p.star,
@@ -129,29 +135,29 @@ const scene: CanvasScene<State> = {
       for (let j = 0; j < ND && j <= scanned; j++) {
         if (row[j]! > row[best]!) best = j
         const v = Math.max(0, row[j]!)
-        const r = 0.7 + (c * 0.36 - 0.7) * Math.pow(v, 1.3)
+        const r = 0.7 + (Math.min(cw, ch) * 0.36 - 0.7) * Math.pow(v, 1.3)
         ctx.globalAlpha = (0.3 + 0.7 * v) * fade
         ctx.fillStyle = v > 0.5 ? p.bright : p.star
         ctx.beginPath()
-        ctx.arc(x0 + j * c + c / 2, y0 + i * c + c / 2, r, 0, TAU)
+        ctx.arc(x0 + j * cw + cw / 2, y0 + i * ch + ch / 2, r, 0, TAU)
         ctx.fill()
       }
       ctx.globalAlpha = fade
       const final = scanned >= ND
-      const bx = x0 + best * c
-      const by = y0 + i * c
+      const bx = x0 + best * cw
+      const by = y0 + i * ch
       ctx.strokeStyle = final ? p.star : p.glow
-      ctx.strokeRect(bx + 1.5, by + 1.5, c - 2, c - 2)
+      ctx.strokeRect(bx + 1.5, by + 1.5, cw - 2, ch - 2)
       if (final) {
         sum += doc.max[i]!
         ctx.strokeStyle = alpha(p.line, 0.8 * fade)
         ctx.setLineDash([2, 3])
         ctx.beginPath()
-        ctx.moveTo(bx + c, by + c / 2)
-        ctx.lineTo(mx - 6, by + c / 2)
+        ctx.moveTo(bx + cw, by + ch / 2)
+        ctx.lineTo(mx - 6, by + ch / 2)
         ctx.stroke()
         ctx.setLineDash([])
-        label(ctx, p, doc.max[i]!.toFixed(3), mx, by + c / 2, {
+        label(ctx, p, doc.max[i]!.toFixed(3), mx, by + ch / 2, {
           color: p.star,
           opacity: fade,
         })
@@ -202,7 +208,7 @@ const scene: CanvasScene<State> = {
       readout(
         ctx,
         p,
-        [`MAXSIM ${doc.score.toFixed(3)}`, [`${NQ} × ${ND}`, p.label]],
+        phone ? [`MAXSIM ${doc.score.toFixed(3)}`] : [`MAXSIM ${doc.score.toFixed(3)}`, [`${NQ} × ${ND}`, p.label]],
         mx + 60,
         ly + 20,
         {

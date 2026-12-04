@@ -12,6 +12,7 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading } from "../lib/type"
+import { tabBarClass, tabClass } from "../lib/tabs"
 
 export type SdkGridProps = SectionProps & {
   header: HeaderProps
@@ -85,7 +86,7 @@ export function SdkGrid({ header, items, layout = "grid", theme, surface, patter
       {layout === "tabs" ? (
         <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
           <div className="web-plate flex flex-col overflow-hidden rounded-xl">
-            <div role="tablist" aria-label="Language" className="flex gap-1 overflow-x-auto border-b border-(--web-line) px-2">
+            <div role="tablist" aria-label="Language" className={tabBarClass}>
               {items.map((sdk, i) => {
                 const on = i === active
                 return (
@@ -95,13 +96,9 @@ export function SdkGrid({ header, items, layout = "grid", theme, surface, patter
                     role="tab"
                     aria-selected={on}
                     onClick={() => setActive(i)}
-                    className={cn(
-                      "relative shrink-0 px-3 py-3.5 font-mono text-xs whitespace-nowrap outline-none focus-visible:underline",
-                      on ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                    )}
+                    className={tabClass(on)}
                   >
                     {sdk.name}
-                    {on && <span aria-hidden className="absolute inset-x-3 -bottom-px h-0.5 bg-(--web-indigo)" />}
                   </button>
                 )
               })}

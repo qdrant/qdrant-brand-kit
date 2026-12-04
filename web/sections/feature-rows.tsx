@@ -3,6 +3,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import type { Feature } from "../content/sections"
 import { ArrowLink } from "../lib/arrow-link"
 import { FeaturePoints, FeatureTag } from "../lib/feature-parts"
+import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Plate } from "../lib/plate"
@@ -23,7 +24,7 @@ export type FeatureRowsProps = SectionProps & {
 
 // Features one per row, text beside media, alternating sides (2026-11-21). Each row's media sits on a plate in a
 // tray: the row's `visual` (a product screen or diagram from web/visuals), or a placeholder until a page supplies
-// one. A row starts with its icon on a tile, or its number; it can carry a tag, labeled points and an id to jump to.
+// one. A row can start with its icon on a tile (never a number); it can carry a tag, labeled points and an id to jump to.
 export function FeatureRows({ header, rows, start = "media-right", theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
@@ -60,14 +61,16 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
                 </div>
               ) : (
               <div className={cn("flex flex-col items-start gap-4 lg:max-w-md", mediaLeft ? "lg:order-2 lg:justify-self-end" : "")}>
-                {row.icon ? (
-                  <IconTile name={row.icon} tone={(row.tone as Tone) ?? "indigo"} />
-                ) : (
-                  <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                )}
+                {/* No numbers before a row's title (design lead, 2026-12-01), and the title one step under the
+                    section's H2 at every width: heading.row, 32px on desktop (20px with 01, 02… before). */}
+                {row.icon && <IconTile name={row.icon} tone={(row.tone as Tone) ?? "indigo"} />}
                 <FeatureTag tag={row.tag} />
-                {header ? <h3 className={heading.card}>{row.title}</h3> : <h2 className={heading.card}>{row.title}</h2>}
-                {row.text && <p className={type.body}>{row.text}</p>}
+                {header ? <h3 className={heading.row}>{row.title}</h3> : <h2 className={heading.row}>{row.title}</h2>}
+                {row.text && (
+                  <p className={type.body}>
+                    <Inline text={row.text} />
+                  </p>
+                )}
                 <FeaturePoints points={row.points} className="w-full" />
                 {row.link && (
                   <ArrowLink href={row.link.href} className="text-sm">

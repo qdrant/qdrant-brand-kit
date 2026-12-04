@@ -13,40 +13,60 @@ import {
 } from "@qdrant/design-system/components/ui/dialog"
 import { NativeSelect, NativeSelectOption } from "@qdrant/design-system/components/ui/native-select"
 import { allPatterns, getPattern } from "@qdrant/web/patterns"
+import { getHeroVisual } from "@qdrant/web/patterns/explorations/hero-visuals"
 import { getSection, sections } from "@qdrant/web/registry"
 
 import { StarButton, useFavorites } from "./favorites"
 import { FrameView } from "./frame-view"
 import { explorationGroups, type Exploration, type Slot } from "./pattern-explorations"
-import { Choice, TONES, toneQuery, type Tone } from "./patterns-view"
+import { Choice, tonesFor, toneQuery, type Tone } from "./patterns-view"
 
 // The Patterns tab's Explorations (2026-11-24): the patterns on real sections from web/registry, with their real
 // copy. Each pairing has a code to point at and its color to switch, and Open shows it large, in a dialog
 // (2026-11-25). The cards stay clean, with no description, so the discussion is about the visual (2026-11-25).
 // They're grouped by component, one group per section (2026-11-26). A star marks a favorite, which moves to a
 // Favorites group at the top (2026-11-26, favorites.tsx). "Try your own" at the end puts any pattern on
-// any section. Nothing here is a decision.
+// any section. Nothing here is a decision. A hero space pairing also switches between its layout and a 50/50 one
+// (2026-11-30), beside its color.
 
 type Theme = "dark" | "light"
 type Themes = Theme | "both"
+type Layout = "centered" | "split"
+
+const LAYOUTS: { value: Layout; label: string }[] = [
+  { value: "centered", label: "Centered" },
+  { value: "split", label: "50/50" },
+]
 
 // ---- One pairing --------------------------------------------------------------------------------------------------
 
 const slotLabel = (slot: Slot) => (slot === "background" ? "behind the section" : "in the cards")
+// What a pairing shows, under its title: its patterns and where they go, or its hero visual (2026-12-01).
+const whatOf = (e: Pick<Exploration, "slot" | "pattern" | "also" | "visual">) =>
+  e.visual
+    ? `${getHeroVisual(e.visual)?.name ?? e.visual}, in the hero's right half`
+    : `${namesOf(e)}, ${slotLabel(e.slot)}`
 
 // What a pairing stretches: the CTA's own rule, amaranth as a background, and the pattern's own rule notes.
-function flagsFor(e: Pick<Exploration, "section" | "pattern">, tone: Tone) {
+function flagsFor(e: Pick<Exploration, "section" | "pattern" | "visual">, tone: Tone) {
   const flags: { rule: string; source: string }[] = []
   if (e.section === "cta")
     flags.push({
       rule: "No glows or patterns on a call to action for now (design lead, 2026-11-21)",
       source: "web/registry/cta.ts",
     })
+  if (tone === "real")
+    flags.push({
+      rule: "Brand colors only: Real uses a photograph's colors, none of them a brand primitive (2026-11-29)",
+      source: "AGENTS.md; primitives/colors",
+    })
   if (tone === "primary")
     flags.push({
       rule: "Amaranth as a background needs a yes: brand patterns are violet by default, red only with a yes",
       source: "web/guidelines.ts, Patterns and effects; AGENTS.md, Never",
     })
+  const visual = e.visual ? getHeroVisual(e.visual) : undefined
+  for (const n of visual?.notes ?? []) flags.push({ rule: `${n.rule}: ${n.text}`, source: n.source })
   const notes = getPattern(e.pattern)?.notes?.length ?? 0
   if (notes)
     flags.push({
@@ -59,29 +79,35 @@ function flagsFor(e: Pick<Exploration, "section" | "pattern">, tone: Tone) {
 type Pairing = Omit<Exploration, "code" | "tone">
 
 // A pairing's favorite key: what it is, not its code, since codes move when pairings are added or removed.
-const favoriteKey = (e: Pairing) => [e.section, e.variant, e.slot, e.pattern, ...(e.also ?? [])].join("/")
+const favoriteKey = (e: Pairing) =>
+  [e.section, e.variant, e.slot, e.pattern, ...(e.also ?? []), ...(e.visual ? [e.visual] : [])].join("/")
 
 // The pairing's patterns by name, its extra layers after a plus: "Dust halo + Qbot peek".
-const namesOf = (e: Pairing) => [e.pattern, ...(e.also ?? [])].map((id) => getPattern(id)?.name ?? id).join(" + ")
+const namesOf = (e: Pick<Pairing, "pattern" | "also">) => [e.pattern, ...(e.also ?? [])].map((id) => getPattern(id)?.name ?? id).join(" + ")
 
 // The frame reads the section's patterns from the query (components/web/frame.tsx).
-const pairingQuery = (e: Pairing, tone: Tone) => ({
+// In the 50/50 version, the hero's split layout, with no band under it (pad).
+const pairingQuery = (e: Pairing, tone: Tone, layout: Layout = "centered") => ({
   // A background with its extra layers (also), in order; the frame takes a comma-separated list.
   ...(e.slot === "background" ? { pattern: [e.pattern, ...(e.also ?? [])].join(",") } : { "card-pattern": e.pattern }),
   ...(e.room ? { room: String(e.room) } : {}),
   ...(e.bandBottom ? { "band-bottom": String(e.bandBottom) } : {}),
-  ...(e.pad ? { pad: String(e.pad) } : {}),
+  ...(e.pad && layout !== "split" ? { pad: String(e.pad) } : {}),
+  ...(layout === "split" ? { layout: "split" } : {}),
+  ...(e.visual ? { visual: e.visual } : {}),
   ...toneQuery(tone),
 })
 
 function Previews({
   e,
   tone,
+  layout,
   themes,
   onOpen,
 }: {
   e: Pairing
   tone: Tone
+  layout?: Layout
   themes: Themes
   onOpen: (theme: Theme) => void
 }) {
@@ -90,7 +116,7 @@ function Previews({
     <div className={themes === "both" ? "grid gap-3 xl:grid-cols-2" : "grid"}>
       {list.map((t) => (
         <div key={t} className="group relative min-w-0">
-          <FrameView section={e.section} variant={e.variant} theme={t} query={pairingQuery(e, tone)} />
+          <FrameView section={e.section} variant={e.variant} theme={t} query={pairingQuery(e, tone, layout)} />
           {/* Only the chip takes clicks, so the pointer reaches the preview and its hover moment (2026-11-25). */}
           <button
             type="button"
@@ -116,6 +142,8 @@ function ExplorationDetail({
   onTheme,
   tone,
   onTone,
+  layout,
+  onLayout,
   onClose,
 }: {
   e: Pairing & { code?: string }
@@ -124,6 +152,8 @@ function ExplorationDetail({
   onTheme: (theme: Theme) => void
   tone: Tone
   onTone: (tone: Tone) => void
+  layout?: Layout
+  onLayout?: (layout: Layout) => void
   onClose: () => void
 }) {
   return (
@@ -136,7 +166,7 @@ function ExplorationDetail({
               <DialogTitle>{title}</DialogTitle>
             </div>
             <DialogDescription>
-              {namesOf(e)}, {slotLabel(e.slot)}
+              {whatOf(e)}
             </DialogDescription>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -149,16 +179,19 @@ function ExplorationDetail({
                 { value: "light", label: "Light" },
               ]}
             />
-            <Choice label="Color" value={tone} onChange={onTone} options={TONES} />
+            <Choice label="Color" value={tone} onChange={onTone} options={tonesFor([e.pattern, ...(e.also ?? [])])} />
+            {e.split && layout && onLayout && (
+              <Choice label="Layout" value={layout} onChange={onLayout} options={LAYOUTS} />
+            )}
           </div>
         </DialogHeader>
         <div className="min-h-0 flex-1 overflow-y-auto">
           <FrameView
-            key={`${theme}-${tone}`}
+            key={`${theme}-${tone}-${layout}`}
             section={e.section}
             variant={e.variant}
             theme={theme}
-            query={pairingQuery(e, tone)}
+            query={pairingQuery(e, tone, layout)}
           />
         </div>
       </DialogContent>
@@ -201,6 +234,7 @@ function ExplorationCard({
   const section = getSection(e.section)
   const variant = section?.variants.find((v) => v.id === e.variant)
   const [open, setOpen] = React.useState<Theme | null>(null)
+  const [layout, setLayout] = React.useState<Layout>("centered")
   return (
     <article id={e.code} className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -213,14 +247,20 @@ function ExplorationCard({
             <StarButton on={favorite} label={e.code} onToggle={onFavorite} />
           </div>
           <p className="text-sm">
-            {namesOf(e)}, {slotLabel(e.slot)}
+            {whatOf(e)}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Choice label={`${e.code} pattern color`} value={tone} onChange={onTone} options={TONES} />
+          <Choice
+            label={`${e.code} pattern color`}
+            value={tone}
+            onChange={onTone}
+            options={tonesFor([e.pattern, ...(e.also ?? [])])}
+          />
+          {e.split && <Choice label={`${e.code} layout`} value={layout} onChange={setLayout} options={LAYOUTS} />}
         </div>
       </div>
-      <Previews e={e} tone={tone} themes={themes} onOpen={setOpen} />
+      <Previews e={e} tone={tone} layout={layout} themes={themes} onOpen={setOpen} />
       <Flags flags={flagsFor(e, tone)} />
       {open && (
         <ExplorationDetail
@@ -230,6 +270,8 @@ function ExplorationCard({
           onTheme={setOpen}
           tone={tone}
           onTone={onTone}
+          layout={layout}
+          onLayout={setLayout}
           onClose={() => setOpen(null)}
         />
       )}
@@ -297,7 +339,7 @@ function TryYourOwn({ themes }: { themes: Themes }) {
             </NativeSelectOption>
           ))}
         </NativeSelect>
-        <Choice label="Pattern color" value={tone} onChange={setTone} options={TONES} />
+        <Choice label="Pattern color" value={tone} onChange={setTone} options={tonesFor([pattern])} />
       </div>
       {section && (
         <Previews e={{ section: sectionId, variant, slot, pattern }} tone={tone} themes={themes} onOpen={setOpen} />
