@@ -5,7 +5,6 @@ import {
   Box,
   CircuitBoard,
   Cpu,
-  ExternalLink,
   HardDrive,
   LayoutGrid,
   List,
@@ -50,7 +49,7 @@ import {
   providerNames,
 } from "../content/console"
 import { CloudLogo } from "../lib/cloud-logo"
-import { indigoText, K8sMark, Stat, StatusBadge, statIcon } from "../lib/parts"
+import { K8sMark, Stat, StatusBadge, statIcon } from "../lib/parts"
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
 
@@ -128,30 +127,14 @@ const resources = (c: Cluster, gpu: boolean) => [
 ]
 const hasGpu = (clusters: Cluster[]) => clusters.some((c) => c.gpu > 0)
 
-function ClusterName({
-  cluster,
-  onOpenUi,
-}: {
-  cluster: Cluster
-  onOpenUi: () => void
-}) {
+// A cluster's name, with its type and version under it. No Open Cluster UI link in the list (design lead,
+// 2026-12-03): a row opens the cluster.
+function ClusterName({ cluster }: { cluster: Cluster }) {
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-base">{cluster.name}</span>
-      <span className="flex items-center gap-2 text-xs text-muted-foreground">
-        {clusterType(cluster)} ·
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation()
-            onOpenUi()
-          }}
-          className={cn("flex items-center gap-1 hover:underline", indigoText)}
-        >
-          <ExternalLink aria-hidden className="size-3" />
-          Open Cluster UI
-        </button>
-        · {cluster.version}
+      <span className="text-xs text-muted-foreground">
+        {clusterType(cluster)} · {cluster.version}
       </span>
     </div>
   )
@@ -207,12 +190,7 @@ export function ClusterTable({ clusters }: { clusters: Cluster[] }) {
               className="cursor-pointer focus-visible:bg-muted/50 focus-visible:outline-none"
             >
               <TableCell className="px-4 py-4">
-                <ClusterName
-                  cluster={c}
-                  onOpenUi={() =>
-                    go({ screen: "collections", cluster: c.name })
-                  }
-                />
+                <ClusterName cluster={c} />
               </TableCell>
               <TableCell className="px-4">
                 <StatusBadge
@@ -264,10 +242,7 @@ function ClusterGrid({ clusters }: { clusters: Cluster[] }) {
         >
           <CardContent className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
-              <ClusterName
-                cluster={c}
-                onOpenUi={() => go({ screen: "collections", cluster: c.name })}
-              />
+              <ClusterName cluster={c} />
               <StatusBadge
                 tone={c.status === "HEALTHY" ? "success" : "neutral"}
               >
