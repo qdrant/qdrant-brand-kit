@@ -167,7 +167,6 @@ const groups: { title: string; hint: string; items: Omit<Exploration, "code">[] 
       { section: "cta", variant: "centered", slot: "background", pattern: "sig-led-field", tone: "secondary" },
       { section: "logo-cloud", variant: "row", slot: "background", pattern: "sig-led-field", tone: "secondary" },
       { section: "feature-grid", variant: "cards", slot: "cards", pattern: "sig-led-card", tone: "secondary" },
-      { section: "feature-grid", variant: "numbered", slot: "cards", pattern: "sig-led-card", tone: "secondary" },
       { section: "bento", variant: "checklist", slot: "cards", pattern: "sig-led-card", tone: "secondary" },
       { section: "newsletter", variant: "card", slot: "cards", pattern: "sig-led-card", tone: "secondary" },
       { section: "feature-grid", variant: "cells", slot: "cards", pattern: "sig-led-card", tone: "secondary" },
@@ -318,13 +317,6 @@ const groups: { title: string; hint: string; items: Omit<Exploration, "code">[] 
       { section: "newsletter", variant: "card", slot: "background", pattern: "cosmos-hex-nebula", tone: "secondary" },
       { section: "footer", variant: "full", slot: "background", pattern: "cosmos-constellation", tone: "secondary" },
       { section: "feature-grid", variant: "cards", slot: "cards", pattern: "cosmos-noise-corner", tone: "secondary" },
-      {
-        section: "feature-grid",
-        variant: "numbered",
-        slot: "cards",
-        pattern: "cosmos-orbit-corner",
-        tone: "secondary",
-      },
       {
         section: "community-channels",
         variant: "cards",

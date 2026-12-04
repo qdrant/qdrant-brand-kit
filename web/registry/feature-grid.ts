@@ -1,5 +1,5 @@
 import { FeatureGrid, type FeatureGridProps } from "../sections/feature-grid"
-import { composableSearch, deploy, offload } from "../content/sections"
+import { composableSearch, deploy } from "../content/sections"
 import { defineSection } from "./types"
 
 export const featureGrid = defineSection<FeatureGridProps>({
@@ -28,12 +28,6 @@ export const featureGrid = defineSection<FeatureGridProps>({
         marker: "icon",
         tones: "mixed",
       },
-    },
-    {
-      id: "numbered",
-      name: "Numbered cards, 3 columns",
-      description: "Three reasons, numbered, on plates (Cloud).",
-      props: { header: { kicker: offload.kicker, title: offload.title, description: offload.description }, items: offload.items, columns: 3, appearance: "cards", marker: "number" },
     },
     {
       id: "index",
