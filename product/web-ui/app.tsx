@@ -452,7 +452,7 @@ export function WebUiApp({ scroll }: { scroll?: boolean }) {
           <span className="truncate">{clusterName}</span>
           <Badge
             variant="outline"
-            className="ml-2 border-transparent bg-(--qd-color-teal-500)/16 tracking-wide text-(--qd-color-teal-400) light:bg-(--qd-color-teal-50) light:text-(--qd-color-teal-800)"
+            className="ml-2 border-transparent bg-(--qd-color-teal-500)/16 tracking-wide text-(--qd-color-teal-400) dark:bg-(--qd-color-teal-500)/16 light:bg-(--qd-color-teal-50) light:text-(--qd-color-teal-800)"
           >
             HEALTHY
           </Badge>

@@ -450,7 +450,7 @@ export function ApiKeyCreatedCard({
       <CardHeader>
         <Badge
           variant="outline"
-          className="w-fit border-transparent bg-(--qd-color-blue-500)/16 text-(--qd-color-blue-300) light:bg-(--qd-color-blue-50) light:text-(--qd-color-blue-700)"
+          className="w-fit border-transparent bg-(--qd-color-blue-500)/16 text-(--qd-color-blue-300) dark:bg-(--qd-color-blue-500)/16 light:bg-(--qd-color-blue-50) light:text-(--qd-color-blue-700)"
         >
           <span aria-hidden className="size-1.5 rounded-full bg-current" />
           Step 1 of 2

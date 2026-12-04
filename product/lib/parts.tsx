@@ -91,6 +91,9 @@ export const navButton = cn(
 )
 
 // A status: success in teal on its tint, warning in orange, danger (expired) in red, unknown in gray. The label says it too, so color is never the only cue.
+// Each pill sits on its own color, very subtle (16% in dark, the 50 step in light), as in the Console (design lead,
+// 2026-12-03). The tint is repeated under dark: because the design system's outline badge sets dark:bg-input/30,
+// which otherwise paints every pill the same gray in dark.
 export function StatusBadge({
   tone = "success",
   children,
@@ -104,12 +107,12 @@ export function StatusBadge({
       className={cn(
         "border-transparent",
         tone === "success" &&
-          "bg-(--qd-color-teal-500)/16 text-(--qd-color-teal-400) light:bg-(--qd-color-teal-50) light:text-(--qd-color-teal-800)",
+          "bg-(--qd-color-teal-500)/16 text-(--qd-color-teal-400) dark:bg-(--qd-color-teal-500)/16 light:bg-(--qd-color-teal-50) light:text-(--qd-color-teal-800)",
         tone === "warning" &&
-          "bg-(--qd-color-orange-500)/16 text-(--qd-color-orange-400) light:bg-(--qd-color-orange-50) light:text-(--qd-color-orange-800)",
+          "bg-(--qd-color-orange-500)/16 text-(--qd-color-orange-400) dark:bg-(--qd-color-orange-500)/16 light:bg-(--qd-color-orange-50) light:text-(--qd-color-orange-800)",
         tone === "danger" &&
-          "bg-(--qd-color-red-500)/16 text-(--qd-color-red-400) light:bg-(--qd-color-red-50) light:text-(--qd-color-red-800)",
-        tone === "neutral" && "bg-muted text-muted-foreground"
+          "bg-(--qd-color-red-500)/16 text-(--qd-color-red-400) dark:bg-(--qd-color-red-500)/16 light:bg-(--qd-color-red-50) light:text-(--qd-color-red-800)",
+        tone === "neutral" && "bg-muted text-muted-foreground dark:bg-muted"
       )}
     >
       <span
@@ -145,9 +148,10 @@ export function Tag({
       variant="outline"
       className={cn(
         "border-transparent",
+        // The tint again under dark:, past the outline badge's dark:bg-input/30 (see StatusBadge).
         tone === "indigo"
-          ? cn(tint, indigoText)
-          : "bg-muted text-muted-foreground"
+          ? cn(tint, "dark:bg-(--qd-color-indigo-400)/16", indigoText)
+          : "bg-muted text-muted-foreground dark:bg-muted"
       )}
     >
       {dot && <span aria-hidden className="size-1.5 rounded-full bg-current" />}
