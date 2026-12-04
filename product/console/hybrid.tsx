@@ -17,7 +17,8 @@ import {
   hybridEnvironment as env,
   hybridTabs,
 } from "../content/console"
-import { K8sMark, ProductTabs, StatusBadge, Tag } from "../lib/parts"
+import { K3sLogo } from "../lib/cloud-logo"
+import { ProductTabs, StatusBadge, Tag } from "../lib/parts"
 import { useProduct } from "../lib/route"
 import { ClusterBrowser } from "./clusters"
 
@@ -93,7 +94,7 @@ export function EnvironmentDetails() {
           <dl className="grid grid-cols-2 gap-x-4 gap-y-5">
             <div className="col-span-2">
               <Detail label="Cluster Type">
-                <K8sMark />
+                <K3sLogo />
                 <Tag tone="indigo" dot>
                   HYBRID
                 </Tag>

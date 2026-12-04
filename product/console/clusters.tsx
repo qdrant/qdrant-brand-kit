@@ -48,8 +48,8 @@ import {
   clusterType,
   providerNames,
 } from "../content/console"
-import { CloudLogo } from "../lib/cloud-logo"
-import { K8sMark, Stat, StatusBadge, statIcon } from "../lib/parts"
+import { CloudLogo, K3sLogo } from "../lib/cloud-logo"
+import { Stat, StatusBadge, statIcon } from "../lib/parts"
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
 
@@ -65,7 +65,7 @@ export function ProviderMark({
   className?: string
 }) {
   return provider === "hybrid" ? (
-    <K8sMark className={className} />
+    <K3sLogo alt="" className={className} />
   ) : (
     <CloudLogo provider={provider} alt="" className={cn("size-5", className)} />
   )

@@ -63,12 +63,11 @@ import {
   latestVersion,
   useTheApi,
 } from "../content/console"
-import { CloudLogo } from "../lib/cloud-logo"
+import { CloudLogo, K3sLogo } from "../lib/cloud-logo"
 import {
   icons,
   indigoIcon,
   indigoText,
-  K8sMark,
   ProductTabs,
   Stat,
   StatusBadge,
@@ -166,7 +165,7 @@ function Region({ cluster }: { cluster: Cluster }) {
   return (
     <>
       {cluster.provider === "hybrid" ? (
-        <K8sMark />
+        <K3sLogo className="size-4" />
       ) : (
         <CloudLogo provider={cluster.provider} className="size-4" />
       )}

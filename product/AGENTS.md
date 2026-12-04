@@ -14,8 +14,8 @@ Read these first. Their rules apply here too:
 - **`console/`**: the Qdrant Cloud Console. `shell.tsx` (the side menu, with the account switcher and the user), `app.tsx` (the shell around the route's screen), then one file per screen: `clusters.tsx` (the list, its filters and views, and the picked-up card), `cluster.tsx` (header, tabs, Overview), `metrics.tsx`, `api-keys.tsx` (with Create API Key and API Key Created), `backups.tsx` (a cluster's Backups tab and Set up Backup Schedule), `configuration.tsx`, `create-cluster.tsx` (Free Cluster, Dedicated Cluster or Serverless Space), `scale-cluster.tsx`, `hybrid.tsx` and `serverless.tsx` (Serverless Spaces and a space's Overview).
 - **`web-ui/app.tsx`**: the Qdrant Web UI (a cluster's Cluster UI): collections, and a collection as a graph with a point open in the Data Panel.
 - **`content/`**: the example content, one file per product. Labels verbatim from the product, values illustrative and consistent across screens (the same clusters everywhere).
-- **`lib/`**: `route.tsx` (the route state; no URL, no backend), `parts.tsx` (status badges, tags, tabs, the selected tint, icons by name), `select.tsx` (popups that stay inside the product; screens import `SelectContent` from here), `cloud-logo.tsx`, `logo.tsx`, `json.tsx` and `assets.tsx`.
-- **`assets/`**: the product's images (the cloud providers' logos), SVG only. The studio serves them at `/repo/product/assets/`.
+- **`lib/`**: `route.tsx` (the route state; no URL, no backend), `parts.tsx` (status badges, tags, tabs, the selected tint, icons by name), `select.tsx` (popups that stay inside the product; screens import `SelectContent` from here), `cloud-logo.tsx` (`CloudLogo` for AWS, Google Cloud and Azure; `K3sLogo` for a Hybrid Cloud environment), `logo.tsx`, `json.tsx` and `assets.tsx`.
+- **`assets/`**: the product's images (the cloud providers' logos and K3s's, each the maker's own file, never redrawn and never a stand-in icon; design lead, 2026-12-03), SVG only. The studio serves them at `/repo/product/assets/`.
 
 ## Rules
 

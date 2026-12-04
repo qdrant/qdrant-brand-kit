@@ -21,7 +21,6 @@ import {
   Rocket,
   Server,
   Settings,
-  ShipWheel,
   SquareTerminal,
   Users,
   type LucideIcon,
@@ -154,22 +153,6 @@ export function Tag({
       {dot && <span aria-hidden className="size-1.5 rounded-full bg-current" />}
       {children}
     </Badge>
-  )
-}
-
-// The k3s mark of a Hybrid Cloud environment: it has no Lucide icon, so a ship's wheel on the mark's yellow (orange
-// in the palette) stands in for it.
-export function K8sMark({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "flex size-5 shrink-0 items-center justify-center rounded-sm bg-(--qd-color-orange-400) text-(--qd-color-neutral-950) light:bg-(--qd-color-orange-500)",
-        className
-      )}
-    >
-      <ShipWheel className="size-3.5" />
-    </span>
   )
 }
 
