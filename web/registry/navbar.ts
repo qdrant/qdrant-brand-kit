@@ -44,7 +44,7 @@ export const navbar = defineSection<NavbarProps>({
     rules: [
       "Menus group items by job, each group under a mono label. An item has a Lucide icon, bare and neutral (no tile), and, when needed, one tag (Beta, Waitlist).",
       "Every panel opens centered under the bar and has the tray's double border. A column holds up to five links; a group of six or more splits into even columns, so panels grow across, not down.",
-      "Three actions at most, in this order: Log in (ghost), Contact Us (secondary), Start Free (primary), all in the small size with 14px text, like the menus. Only Start Free is primary.",
+      "Three actions at most, in this order: Log in, Contact Us, Start Free, all primary, in amaranth, like every button to contact, log in or sign up (design lead, 2026-12-04; until then Log in was ghost and Contact Us secondary), and all in the small size with 14px text, like the menus.",
       "From lg the menus sit at the center of the page: the logo's and the actions' columns are always the same width.",
       "A menu with `hidden` stays out of the bar and the sheet, with its copy kept (Solutions, for now).",
       "A menu's `highlight` (the Developers menu's Documentation) is a tile at the top of its group's column: only its link, with Pixel drift on its right. One per menu at most.",

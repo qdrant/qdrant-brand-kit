@@ -17,7 +17,6 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
-import { Node } from "../lib/node"
 
 export type FaqProps = SectionProps & {
   // split, the default (design lead, 2026-12-04): the heading on the left, the questions on the right. categories:
@@ -96,21 +95,20 @@ export function Faq({ layout = "split", header, items = [], categories = [], the
   if (layout === "categories") {
     // The heading and a vertical menu of the categories on the left, sticky from lg; every category's questions on
     // the right under its own sub-heading, like the default split (design lead, 2026-12-04; tabs over one category at
-    // a time until then). The menu is the website's vertical list: a line with a node at each item, the current one
-    // filled in indigo and in the text color, the others quiet and muted. It follows the scroll and jumps to a
-    // category on click. Under lg the menu hides and the categories stack under the heading.
+    // a time until then). The menu is a plain list of links, with no line or nodes (design lead, 2026-12-04): the
+    // current one in the text color, the others muted. It follows the scroll and jumps to a category on click. Under
+    // lg the menu hides and the categories stack under the heading.
     const anchor = (i: number) => `${baseId}-${i}`
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
         <div className="flex flex-col gap-10 lg:sticky lg:top-24">
           <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
           <nav aria-label="Categories" className="hidden lg:block">
-            <ul className="flex flex-col border-l border-(--web-line)">
+            <ul className="flex flex-col">
               {categories.map((c, i) => {
                 const on = i === active
                 return (
-                  <li key={c.label} className="relative">
-                    <Node clear quiet={!on} className="absolute top-3.5 -left-1" />
+                  <li key={c.label}>
                     <a
                       href={`#${anchor(i)}`}
                       aria-current={on ? "true" : undefined}
@@ -120,7 +118,7 @@ export function Faq({ layout = "split", header, items = [], categories = [], the
                         document.getElementById(anchor(i))?.scrollIntoView({ behavior: "smooth", block: "start" })
                       }}
                       className={cn(
-                        "block py-2 pl-6 text-(length:--qd-font-size-14) leading-(--qd-line-height-150) transition-colors outline-none focus-visible:underline",
+                        "block py-2 text-(length:--qd-font-size-14) leading-(--qd-line-height-150) transition-colors outline-none focus-visible:underline",
                         on ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                       )}
                     >

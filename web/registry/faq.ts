@@ -30,13 +30,13 @@ export const faq = defineSection<FaqProps>({
     rules: [
       "The site's questions and answers, word for word.",
       "Questions sit on hairlines, without a box; the open one stays in the page's color, never a fill.",
-      "Categories: the menu sits under the heading, a vertical list on a line with a node at each item, like feature tabs: the current category in the text color with an indigo node, the others muted with a softer node. It follows the scroll and jumps to a category on click; from lg the heading and menu stay in view while the questions scroll (design lead, 2026-12-04; tabs over one category at a time until then).",
+      "Categories: the menu sits under the heading, a plain vertical list of links with no line or nodes (design lead, 2026-12-04): the current category in the text color, the others muted. It follows the scroll and jumps to a category on click; from lg the heading and menu stay in view while the questions scroll (design lead, 2026-12-04; tabs over one category at a time until then).",
       "Categories: each category's questions sit under its sub-heading, in the card title style, 48px between categories.",
       "On phones and tablets, under lg, the menu hides and the categories stack under the heading, each under its sub-heading.",
     ],
     anatomy: [
       { part: "Heading", note: "Title, optional line and action." },
-      { part: "Menu", note: "Categories only: under the heading, one item per category, the current one marked by its node." },
+      { part: "Menu", note: "Categories only: under the heading, one link per category, the current one in the text color." },
       { part: "Sub-heading", note: "Categories only: the category's name above its questions." },
       { part: "Question", note: "A trigger with a chevron; the answer in body text." },
     ],

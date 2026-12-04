@@ -170,7 +170,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Color peaks at the hero and the closing call to action",
-        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
+        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). A button to contact, talk to the team, log in or sign up is always amaranth, wherever it sits (design lead, 2026-12-04, below in Actions). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
         decided: "Design lead, 2026-11-30; primary buttons where qdrant.tech has them mid-page 2026-12-02",
         source: "studio/lib/color-guidelines.ts",
       },
@@ -284,6 +284,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "design-system/styles/components/",
       },
       {
+        title: "Contact, log in and sign up are always the brand's color",
+        text: "Every button that reaches Qdrant's people or the reader's account, to contact us, talk to our team or sales, log in or sign up (Start Free, Get Started on Qdrant Cloud), is the primary button, in amaranth, wherever it sits: the navbar (Log in, Contact Us and Start Free), a hero, a closing call to action, a pricing tier, a comparison table's column, a phone's menu. Two of them side by side are both amaranth. Other actions (docs, a calculator, a demo, a waitlist, Discord) keep the usual order, one primary and the rest secondary. LinkButton tells them by where they go, the contact page and Qdrant Cloud's sign-up and log-in, so a section never sets it by hand.",
+        decided: "Design lead, 2026-12-04",
+        source: "web/lib/link-button.tsx (isBrandAction)",
+      },
+      {
         title: "The navbar's buttons are small",
         text: "Log in, Contact Us and Start Free take the design system's sm button (32px tall), one step under the default, so the bar stays light, with 14px text like every link in the bar, the menus and Pricing included. The phone menu's button is icon-sm.",
         decided: "Design lead, 2026-11-23",
@@ -359,7 +365,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A node on a line stands 8px clear of it",
-        text: "Wherever a node sits on a line in the content, the line never touches it: it stops 8px short of the node on each side, the same gap on both sides and on every page, horizontal or vertical. That's the steps (a row or a list, where each step's number tile sits on the line in the node's place, 8px clear of it the same way), the changelog's timeline, a vertical list of tabs or the FAQ's category menu (2026-12-04), and any connector to come. Use Node clear on a line, or LinkNode for a stop on a line between cards; never set the gap by hand. The page's structure (the rails and seams, with their four-point stars) is apart from this.",
+        text: "Wherever a node sits on a line in the content, the line never touches it: it stops 8px short of the node on each side, the same gap on both sides and on every page, horizontal or vertical. That's the steps (a row or a list, where each step's number tile sits on the line in the node's place, 8px clear of it the same way), the changelog's timeline, a vertical list of tabs, and any connector to come. The FAQ's category menu is a plain list with no line (design lead, 2026-12-04). Use Node clear on a line, or LinkNode for a stop on a line between cards; never set the gap by hand. The page's structure (the rails and seams, with their four-point stars) is apart from this.",
         decided: "Design lead, 2026-12-01 (4px first, then 8px, then for every node on a line)",
         source: "web/lib/node.tsx (Node clear, LinkNode), web/styles/web.css (--web-node-gap)",
       },

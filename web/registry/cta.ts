@@ -43,7 +43,7 @@ export const cta = defineSection<CtaProps>({
       "Panel or band in the middle of a long page, after the section that earns the click.",
     ],
     rules: [
-      "One primary action. A second action is the secondary button and goes to a person (Contact Us) or a calculator.",
+      "One primary action. A second action is the secondary button and goes to a calculator or the docs; one to contact us, log in or sign up is primary too, both in amaranth (design lead, 2026-12-04).",
       "No glows or patterns for now (design lead, 2026-11-21); they come in a later style stage.",
     ],
     anatomy: [
