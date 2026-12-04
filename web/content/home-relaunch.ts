@@ -60,14 +60,15 @@ export const relaunchWhy = {
     { title: "Combine Keyword and Semantic Search", text: "Match exact terms and meaning together, with BM25, sparse, and dense results fused by rank or score.", link: { label: "Hybrid Search on the Engine Page", href: "/qdrant-vector-database/" } },
     { title: "One-Stage Filtering Across Any Metadata", text: "Filter on nested fields, full text, numbers, and geo. Qdrant checks each filter while it searches the graph, so results stay accurate as filters narrow.", link: { label: "Filtering on the Engine Page", href: "/qdrant-vector-database/" } },
     { title: "Maximize Recall With Multivectors", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings, and score each document on its best-matching parts.", link: { label: "Multivectors on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "Rank Results by Your Business Rules", text: "Boost scores with your own formulas, rerank with ColBERT, and diversify the top results.", link: { label: "Reranking on the Engine Page", href: "/qdrant-vector-database/" } },
+    { title: "Rerank Top Results With Score Formulas", text: "Boost scores with formulas over payload fields, rerank with ColBERT, and diversify the top results with MMR.", link: { label: "Reranking on the Engine Page", href: "/qdrant-vector-database/" } },
     { title: "Compress Vectors With Quantization", text: "Compress vectors 4x to 32x with TurboQuant, and rescore top results with the original vectors.", link: { label: "Quantization on the Engine Page", href: "/qdrant-vector-database/" } },
   ] as Feature[],
 }
 
 // Deploy: six cards matching the six Deploy pages, three columns. UNREVIEWED: the link labels.
 export const relaunchDeploy = {
-  title: "Run Qdrant Where Your Data Lives",
+  // Dec 4 1:1: "Deploy Qdrant anywhere" ("where your data lives" read as marketing).
+  title: "Deploy Qdrant Anywhere",
   items: [
     { icon: "GitBranch", title: "Open Source", text: "Run the Apache 2.0 engine yourself with Docker, Kubernetes, or a single binary.", link: { label: "Explore the Vector Search Engine", href: "/qdrant-vector-database/" } },
     { icon: "Cloud", title: "Managed Cloud", text: "Qdrant hosts and manages your clusters on AWS, GCP, or Azure.", link: { label: "Explore Managed Cloud", href: "/cloud/" } },
@@ -84,7 +85,7 @@ export const relaunchResults = {
   title: "See What Teams Ship on Qdrant",
   cards: [
     { company: "Tripadvisor", logo: "tripadvisor", value: "2x to 3x revenue", text: "Tripadvisor's AI Trip Planner searches more than a billion reviews and images. Users who engage with it bring 2x to 3x more revenue.", href: "/blog/case-study-tripadvisor/" },
-    { company: "Sprinklr", logo: "sprinklr", value: "20 ms P99", text: "Sprinklr serves AI search at 20 ms P99 latency on 1 million vectors and cut retrieval infrastructure costs by 30%.", href: "/blog/case-study-sprinklr/" },
+    { company: "Sprinklr", logo: "sprinklr", value: "30% lower retrieval cost", text: "Sprinklr cut its retrieval infrastructure costs by 30% and serves search at 20 ms P99 latency on 1 million vectors.", href: "/blog/case-study-sprinklr/" },
     { company: "Deutsche Telekom", logo: "telekom", value: "2M+ AI-driven conversations", text: "Deutsche Telekom's multi-agent platform keeps real-time context across 2M+ AI-driven conversations.", href: "/blog/case-study-deutsche-telekom/" },
     { company: "Dust", logo: "dust", value: "5,000+ data sources", text: "Dust's AI agents search across 5,000+ connected data sources.", href: "/blog/case-study-dust-v2/" },
     { company: "Lyzr", logo: "lyzr", value: "90% lower latency", text: "Lyzr cut query latency by more than 90% from its earlier stack. Its agents sustain more than 250 queries per second.", href: "/blog/case-study-lyzr/" },
@@ -99,9 +100,14 @@ export const relaunchEnterprise = {
   action: { label: "Talk to Our Team", href: "/contact-us/" },
   // The site's list, title-cased, with "and" for the ampersands. The tiles and the list link to the security,
   // observability, and resilience pages that left the nav (the brief); UNREVIEWED: the list link label.
+  // Dec 4 1:1 (Daniel): multitenancy and RBAC apart (Bastian's preference), the private networking services by name,
+  // and audit logging. Facts: docs cloud-premium (private connectivity and SSO are Premium tier), security (audit
+  // logging), cloud-rbac, manage-data/multitenancy. UNREVIEWED.
   list: [
-    "Multitenancy and Granular RBAC",
-    "Private Networking",
+    "Multitenancy",
+    "Granular RBAC",
+    "Private Networking With AWS PrivateLink, GCP Private Service Connect, and Azure Private Link",
+    "Audit Logging",
     "Zero-Downtime Upgrades",
     "Backups and Point-in-Time Restore",
     "Vector-Scoped API Keys",
@@ -110,7 +116,9 @@ export const relaunchEnterprise = {
   tiles: [
     { title: "SOC 2 Type II, HIPAA, and GDPR DPA", href: "/security/" },
     { title: "Prometheus, Grafana, and Datadog", href: "/observability/" },
-    { title: "SSO With SAML or OIDC", href: "/security/" },
+    // Dec 4 1:1: name AD, LDAP and Azure. The docs' list (cloud-premium): Active Directory/LDAP, ADFS, Azure AD, Google
+    // Workspace, Okta, OpenID Connect, PingFederate, SAML; Console sign-in, Premium tier.
+    { title: "SSO With Active Directory, LDAP, Azure AD, Okta, SAML, or OIDC", href: "/security/" },
   ],
 }
 
@@ -132,7 +140,8 @@ export const relaunchQuotes: Quote[] = [
 // the API tools move to the engine page.
 
 export const relaunchCta = {
-  title: "Start Building on Qdrant Cloud",
+  // Dec 4 1:1: simpler.
+  title: "Start for Free on Qdrant Cloud",
   description: "Create a free cluster and run your first query with the Cloud Quickstart.",
   primary: { label: "Start Free", href: "https://cloud.qdrant.io/signup" },
   secondary: { label: "Talk to Our Team", href: "/contact-us/" },

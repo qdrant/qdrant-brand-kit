@@ -27,7 +27,8 @@ export type HeroProps = SectionProps & {
   // One line to copy under the buttons, like a prompt for an agent.
   snippet?: { label?: string; text: string; agents?: AgentId[] }
   // Proof points under everything, each with a Lucide icon.
-  trust?: { label: string; icon?: string }[]
+  // `node` replaces the label with something live, like a counter.
+  trust?: { label: string; icon?: string; node?: React.ReactNode }[]
   // Short claims as pills, under the buttons.
   pills?: string[]
   // What fills the media slot: nothing, Qdrant's quickstart search, or a placeholder for an image the page supplies.
@@ -154,7 +155,7 @@ export function Hero({
         {trust.map((item) => (
           <li key={item.label} className="flex items-center gap-2">
             <Icon name={item.icon} className="size-4 text-(--web-indigo)" />
-            {item.label}
+            {item.node ?? item.label}
           </li>
         ))}
       </ul>

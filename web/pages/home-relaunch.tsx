@@ -42,6 +42,7 @@ import {
   CompressionInAction,
   FilterCode,
   FlipVisual,
+  GitHubStars,
   ResultsDemo,
   ShapeHero,
   filterDemo,
@@ -54,7 +55,8 @@ import {
 // (Neil, Daniel, Meina, Dec 3) and Meina and Daniel's 1:1 (Dec 3). Copy from content/home-relaunch.ts (not site copy).
 // - Hero: a coded hexagon that reshapes as it tunes (no static diagram, no planet), bare over the muted Hex parts
 //   pattern, with the light beam on the agent prompt (Neil, Dec 4).
-// - Why Qdrant: five rows, compression last, each visual flipping between code or concept and results in action.
+// - Why Qdrant: five rows, compression last, each visual flipping between code or concept and results in action, on
+//   click by default (Neil, Dec 4: the flipping was too much); "Flips: Auto" keeps the first version as the backup.
 // - Order (Neil): Deploy, then Enterprise above the two proof sections (results, then quotes), then Get Started.
 //   Performance and Builders are cut for now.
 // - The options still open sit in a bar at the bottom right: the H1 and the logo-hover quotes (v2, so off by default).
@@ -79,11 +81,12 @@ const relaunchFooter = {
   })),
 }
 
-type Options = { h1: keyof typeof HERO_OPTIONS; logos: "quotes" | "plain" }
+type Options = { h1: keyof typeof HERO_OPTIONS; logos: "quotes" | "plain"; flips: "auto" | "click" }
 
 function OptionBar({ options, set }: { options: Options; set: (o: Options) => void }) {
   const groups: { key: keyof Options; label: string; values: { value: string; label: string }[] }[] = [
     { key: "h1", label: "H1", values: [{ value: "shape", label: "Shape" }, { value: "workload", label: "Workload" }, { value: "composable", label: "Composable" }] },
+    { key: "flips", label: "Flips", values: [{ value: "auto", label: "Auto" }, { value: "click", label: "On click" }] },
     { key: "logos", label: "Logos", values: [{ value: "quotes", label: "Hover quotes" }, { value: "plain", label: "Plain" }] },
   ]
   return (
@@ -110,11 +113,12 @@ function OptionBar({ options, set }: { options: Options; set: (o: Options) => vo
 }
 
 export function HomeRelaunchPage() {
-  const [options, setOptions] = React.useState<Options>({ h1: "shape", logos: "plain" })
+  const [options, setOptions] = React.useState<Options>({ h1: "shape", logos: "plain", flips: "click" })
 
   const whyVisuals = [
-    <FlipVisual key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
+    <FlipVisual auto={options.flips === "auto"} key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
     <FlipVisual
+      auto={options.flips === "auto"}
       key="filter"
       faces={[
         { label: "Code", node: <FilterCode /> },
@@ -122,9 +126,9 @@ export function HomeRelaunchPage() {
         { label: "In action", node: <ResultsDemo {...filterDemo} /> },
       ]}
     />,
-    <FlipVisual key="multivector" faces={[{ label: "Concept", node: <MultivectorDiagram /> }, { label: "In action", node: <ResultsDemo {...multivectorDemo} /> }]} />,
-    <FlipVisual key="rerank" faces={[{ label: "Concept", node: <RerankDiagram /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} /> }]} />,
-    <FlipVisual key="compression" faces={[{ label: "Concept", node: <QuantizationDiagram /> }, { label: "In action", node: <CompressionInAction /> }]} />,
+    <FlipVisual auto={options.flips === "auto"} key="multivector" faces={[{ label: "Concept", node: <MultivectorDiagram /> }, { label: "In action", node: <ResultsDemo {...multivectorDemo} /> }]} />,
+    <FlipVisual auto={options.flips === "auto"} key="rerank" faces={[{ label: "Concept", node: <RerankDiagram /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} /> }]} />,
+    <FlipVisual auto={options.flips === "auto"} key="compression" faces={[{ label: "Concept", node: <QuantizationDiagram /> }, { label: "In action", node: <CompressionInAction /> }]} />,
   ]
 
   return (
@@ -135,6 +139,7 @@ export function HomeRelaunchPage() {
         pattern={["hex-parts"]}
         {...relaunchHero}
         {...HERO_OPTIONS[options.h1]}
+        trust={relaunchHero.trust.map((t, i) => (i === 0 ? { ...t, node: <GitHubStars /> } : t))}
         beam="prompt"
         visual={<ShapeHero shape="hexagon" />}
         visualFrame="none"

@@ -26,7 +26,7 @@ function useCycle(count: number, ms: number) {
   const [index, setIndex] = React.useState(0)
   const [held, setHeld] = React.useState(false)
   React.useEffect(() => {
-    if (still || held || count < 2) return
+    if (still || held || count < 2 || ms <= 0) return
     const t = window.setInterval(() => setIndex((i) => (i + 1) % count), ms)
     return () => window.clearInterval(t)
   }, [still, held, count, ms])
@@ -137,8 +137,9 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
 }
 
 // A tile that flips between faces on its own every `ms`, and on click (which stops the flipping).
-export function FlipVisual({ faces, ms = 6000 }: { faces: { label: string; node: React.ReactNode }[]; ms?: number }) {
-  const { index, pick } = useCycle(faces.length, ms)
+// `auto={false}` flips on click only (Neil, Dec 4: the flipping was too much; the calmer option).
+export function FlipVisual({ faces, ms = 6000, auto = true }: { faces: { label: string; node: React.ReactNode }[]; ms?: number; auto?: boolean }) {
+  const { index, pick } = useCycle(faces.length, auto ? ms : 0)
   return (
     <div className="flex w-[552px] max-w-full flex-col">
       <div role="tablist" className="flex justify-end gap-1 border-b border-(--web-line) px-2 py-1.5">
@@ -334,4 +335,34 @@ export const rerankDemo = {
       { title: "Studio Max ANC", meta: "Out of stock", icon: "Headphones", tag: "Lowered" },
     ] },
   ] as Mode[],
+}
+
+// The GitHub stars as an old-school counter, one boxed digit each, to the exact count (Daniel, Dec 4 1:1), read live
+// from the GitHub API, with the Dec 4 count until it answers (or if it's rate limited).
+export function GitHubStars() {
+  const [stars, setStars] = React.useState(35884)
+  React.useEffect(() => {
+    let live = true
+    fetch("https://api.github.com/repos/qdrant/qdrant")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { stargazers_count?: number } | null) => {
+        if (live && d?.stargazers_count) setStars(d.stargazers_count)
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [])
+  return (
+    <a href="https://github.com/qdrant/qdrant" className="flex items-center gap-2 hover:underline">
+      <span className="flex gap-0.5 font-mono" aria-label={`${stars.toLocaleString("en-US")} GitHub stars`}>
+        {String(stars).split("").map((d, i) => (
+          <span key={i} aria-hidden className="web-plate rounded-sm border border-(--web-line) px-1 py-0.5 leading-none tabular-nums">
+            {d}
+          </span>
+        ))}
+      </span>
+      GitHub Stars
+    </a>
+  )
 }
