@@ -84,8 +84,6 @@
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
   /* Cards' edge (design lead, 2026-11-24): one step under the strong line, about neutral-850 over a card. */
   --web-plate-edge: color-mix(in oklab, var(--foreground) 11%, transparent);
-  --web-plate-top: color-mix(in oklab, var(--foreground) 2%, var(--card));
-  --web-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
   --web-plate-shadow: 0 0 0 0 transparent;
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
   /* A tray's outer line, quieter than the page's lines so the frame recedes behind what it holds (design lead,
@@ -102,8 +100,6 @@
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
   /* About neutral-100 over a white card, one step under the strong line's neutral-200. */
   --web-plate-edge: color-mix(in oklab, var(--foreground) 10%, transparent);
-  --web-plate-top: var(--card);
-  --web-highlight: rgb(255 255 255 / 0.9);
   --web-plate-shadow: 0 1px 2px rgb(7 11 17 / 0.04), 0 4px 12px -4px rgb(7 11 17 / 0.05);
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
   --web-tray-edge: color-mix(in oklab, var(--foreground) 6%, transparent);
@@ -224,10 +220,13 @@
   border-inline-start: 1px solid var(--web-line);
 }
 
+/* A card's material: a plain fill in the card color and its 1px edge, with no gradient and no inner top light, so its
+   top shows one line (design lead, 2026-12-03; until then a touch lighter at the top, with a 1px highlight inside the
+   edge). On light, a soft shadow. */
 .web-plate {
-  background: linear-gradient(to bottom, var(--web-plate-top), var(--card) 70%);
+  background: var(--card);
   border: 1px solid var(--web-plate-edge);
-  box-shadow: inset 0 1px 0 var(--web-highlight), var(--web-plate-shadow);
+  box-shadow: var(--web-plate-shadow);
 }
 .web-tray {
   padding: 6px;
@@ -244,10 +243,6 @@
 }
 .web-tray[data-more="both"] {
   mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-}
-/* A simple card (Plate simple: an icon, a title and a line of text) has no inner top light (design lead, 2026-11-24). */
-.web-plate-simple {
-  box-shadow: var(--web-plate-shadow);
 }
 /* A section alone (in a frame) or first on a page has no seam above it, so no nodes either. */
 .web-seam:first-child .web-node {

@@ -48,7 +48,7 @@ export function SignupForm({ layout = "application", header, benefitsTitle, bene
           {layout === "application" ? (
             <ul className="flex flex-col gap-2">
               {benefits.map((b, i) => (
-                <Plate as="li" simple key={b.title} className="flex items-start gap-4 rounded-xl p-5">
+                <Plate as="li" key={b.title} className="flex items-start gap-4 rounded-xl p-5">
                   {b.icon && <IconTile name={b.icon} tone={toneAt(i)} />}
                   <div className="flex flex-col gap-1">
                     <h4 className={heading.card}>{b.title}</h4>

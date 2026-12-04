@@ -156,7 +156,6 @@ export function Bento({
             return (
               <Plate
                 as="li"
-                simple
                 key={card.title}
                 className={cn(
                   "flex flex-col gap-6 rounded-xl p-6",

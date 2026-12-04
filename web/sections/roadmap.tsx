@@ -130,7 +130,6 @@ export function Roadmap({
               return (
                 <Plate
                   as="li"
-                  simple
                   key={item.title}
                   className="flex flex-col gap-3 rounded-xl p-6"
                 >

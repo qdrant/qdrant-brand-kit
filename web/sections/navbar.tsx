@@ -575,11 +575,10 @@ function HighlightTile({ item, plain = false }: { item: Link; plain?: boolean })
   const Drift = docsDrift.Layer
   const TileLink = plain ? "a" : NavigationMenuLink
   return (
-    // A simple plate (no inner top light) with a much quieter edge than a card's: the text color at 6%
+    // A plate with a much quieter edge than a card's: the text color at 6%
     // (design lead, 2026-11-24).
     <Plate
       as="div"
-      simple
       className="group/tile relative isolate flex h-11 shrink-0 overflow-hidden rounded-lg"
       style={{
         borderColor: "color-mix(in oklab, var(--foreground) 6%, transparent)",
