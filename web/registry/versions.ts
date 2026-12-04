@@ -40,7 +40,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "architecture-diagram": [
-    { version: "1.4", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light."] },
+    { version: "1.4", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "No nodes on the parts' edges: a link runs to the tile with only its arrowhead.", "Each number tag tinted in a color family, in the default order by its number (01 indigo, 02 teal, 03 blue, 04 purple), the same on its line and in the legend."] },
     { version: "1.3", date: "2026-12-02", changes: ["The nodes on the parts' edges filled in indigo."] },
     { version: "1.2", date: "2026-11-30", changes: ["A part's detail and the diagram's footnote in the sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["The nodes where lines meet a part are small solid hexagons like the brandmark, instead of hollow circles."] },

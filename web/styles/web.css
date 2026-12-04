@@ -366,6 +366,16 @@
   --web-tone-error-bg: color-mix(in oklab, var(--qd-color-red-975) 70%, var(--background));
   --web-tone-error-edge: color-mix(in oklab, var(--qd-color-red-900) 70%, transparent);
   --web-tone-error-fg: var(--destructive);
+  /* A tone's text step, for a number or a word in the family's color (a diagram's number tag): small text needs
+     4.5:1, so on light it's the 700, darker than the icon's 600 (design lead, 2026-12-03). */
+  --web-tone-indigo-text: var(--qd-color-indigo-400);
+  --web-tone-teal-text: var(--qd-color-teal-400);
+  --web-tone-blue-text: var(--qd-color-blue-400);
+  --web-tone-purple-text: var(--qd-color-purple-400);
+  --web-tone-green-text: var(--qd-color-green-400);
+  --web-tone-orange-text: var(--qd-color-orange-400);
+  --web-tone-pink-text: var(--qd-color-pink-400);
+  --web-tone-error-text: var(--destructive);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -394,46 +404,61 @@
   --web-tone-error-bg: var(--qd-color-red-50);
   --web-tone-error-edge: var(--qd-color-red-200);
   --web-tone-error-fg: var(--destructive);
+  --web-tone-indigo-text: var(--qd-color-indigo-700);
+  --web-tone-teal-text: var(--qd-color-teal-700);
+  --web-tone-blue-text: var(--qd-color-blue-700);
+  --web-tone-purple-text: var(--qd-color-purple-700);
+  --web-tone-green-text: var(--qd-color-green-700);
+  --web-tone-orange-text: var(--qd-color-orange-700);
+  --web-tone-pink-text: var(--qd-color-pink-700);
 }
 .web-tone-indigo {
   --tone-bg: var(--web-tone-indigo-bg);
   --tone-edge: var(--web-tone-indigo-edge);
   --tone-fg: var(--web-tone-indigo-fg);
+  --tone-text: var(--web-tone-indigo-text);
 }
 .web-tone-error {
   --tone-bg: var(--web-tone-error-bg);
   --tone-edge: var(--web-tone-error-edge);
   --tone-fg: var(--web-tone-error-fg);
+  --tone-text: var(--web-tone-error-text);
 }
 .web-tone-teal {
   --tone-bg: var(--web-tone-teal-bg);
   --tone-edge: var(--web-tone-teal-edge);
   --tone-fg: var(--web-tone-teal-fg);
+  --tone-text: var(--web-tone-teal-text);
 }
 .web-tone-blue {
   --tone-bg: var(--web-tone-blue-bg);
   --tone-edge: var(--web-tone-blue-edge);
   --tone-fg: var(--web-tone-blue-fg);
+  --tone-text: var(--web-tone-blue-text);
 }
 .web-tone-purple {
   --tone-bg: var(--web-tone-purple-bg);
   --tone-edge: var(--web-tone-purple-edge);
   --tone-fg: var(--web-tone-purple-fg);
+  --tone-text: var(--web-tone-purple-text);
 }
 .web-tone-green {
   --tone-bg: var(--web-tone-green-bg);
   --tone-edge: var(--web-tone-green-edge);
   --tone-fg: var(--web-tone-green-fg);
+  --tone-text: var(--web-tone-green-text);
 }
 .web-tone-orange {
   --tone-bg: var(--web-tone-orange-bg);
   --tone-edge: var(--web-tone-orange-edge);
   --tone-fg: var(--web-tone-orange-fg);
+  --tone-text: var(--web-tone-orange-text);
 }
 .web-tone-pink {
   --tone-bg: var(--web-tone-pink-bg);
   --tone-edge: var(--web-tone-pink-edge);
   --tone-fg: var(--web-tone-pink-fg);
+  --tone-text: var(--web-tone-pink-text);
 }
 /* Icon lines are pixel perfect (design lead, 2026-11-22): a Lucide icon's line is always 1px, 1.5px or 2px, by the icon's
    size: 1px up to 18px (12, 14, 16, 18), 1.5px from 20 to 32px (20, 24, 32), 2px from 40px. The icon is a size
@@ -467,6 +492,13 @@
   background: var(--tone-bg);
   box-shadow: inset 0 0 0 1px var(--tone-edge);
   color: var(--tone-fg);
+}
+/* A number tag in a color family (a diagram's 01, 02…): the icon tile's tint and edge, its text in the family's text
+   step for 4.5:1 (design lead, 2026-12-03). */
+.web-tone-tag {
+  background: var(--tone-bg);
+  box-shadow: inset 0 0 0 1px var(--tone-edge);
+  color: var(--tone-text);
 }
 
 /* Indigo (design lead, 2026-11-21): the second brand color as a thread through the website, never a fill behind text. It
