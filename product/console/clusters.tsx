@@ -361,14 +361,14 @@ export function ClusterBrowser({ clusters }: { clusters: Cluster[] }) {
           <ToggleGroupItem
             value="grid"
             aria-label="Grid"
-            className="aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
+            className="h-8 min-w-8 aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
           >
             <LayoutGrid />
           </ToggleGroupItem>
           <ToggleGroupItem
             value="list"
             aria-label="List"
-            className="aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
+            className="h-8 min-w-8 aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
           >
             <List />
           </ToggleGroupItem>
@@ -395,7 +395,7 @@ export function ClustersScreen() {
     <div className="flex flex-col gap-6 px-8 pt-8 pb-10 @max-[36rem]:px-4">
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold">Clusters</h1>
-        <Button onClick={() => go({ screen: "create-cluster" })}>
+        <Button size="sm" onClick={() => go({ screen: "create-cluster" })}>
           Create Cluster
           <Plus aria-hidden />
         </Button>

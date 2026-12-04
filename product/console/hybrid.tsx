@@ -129,7 +129,7 @@ export function HybridEnvironmentScreen() {
       <div className="flex items-center gap-4">
         <h1 className="text-2xl font-semibold">{env.name}</h1>
         <StatusBadge>{env.status}</StatusBadge>
-        <Button className="ml-auto">
+        <Button size="sm" className="ml-auto">
           Actions
           <ChevronDown aria-hidden />
         </Button>
@@ -144,6 +144,7 @@ export function HybridEnvironmentScreen() {
       <div className="flex items-center justify-between pt-2">
         <p className="text-xl font-semibold">Settings</p>
         <Button
+          size="sm"
           onClick={() =>
             go({
               screen: "create-cluster",

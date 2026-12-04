@@ -125,6 +125,7 @@ export function ClusterScreen({
         </div>
         <div className="ml-auto flex items-center gap-2">
           <Button
+            size="sm"
             variant="outline"
             onClick={() =>
               go({ screen: "scale-cluster", cluster: cluster.name })
@@ -134,12 +135,13 @@ export function ClusterScreen({
             <ArrowUpDown aria-hidden />
           </Button>
           <Button
+            size="sm"
             onClick={() => go({ screen: "collections", cluster: cluster.name })}
           >
             Cluster UI
             <SquareCode aria-hidden />
           </Button>
-          <Button variant="ghost" size="icon" aria-label="More actions">
+          <Button variant="ghost" size="icon-sm" aria-label="More actions">
             <Ellipsis aria-hidden />
           </Button>
         </div>
@@ -363,7 +365,9 @@ function UpdateCard() {
               </SelectContent>
             </Select>
           </div>
-          <Button variant="outline">Update</Button>
+          <Button size="sm" variant="outline">
+            Update
+          </Button>
         </CardAction>
       </CardHeader>
     </Card>

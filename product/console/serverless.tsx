@@ -89,7 +89,7 @@ const gettingStartedIcons = {
 }
 
 const toggleOn =
-  "aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
+  "h-8 min-w-8 aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
 
 function SpaceGrid({ spaces }: { spaces: Space[] }) {
   const { go } = useProduct()
@@ -186,6 +186,7 @@ export function SpacesScreen() {
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold">Serverless Spaces</h1>
         <Button
+          size="sm"
           onClick={() => go({ screen: "create-cluster", plan: "serverless" })}
         >
           Create Space
@@ -323,13 +324,13 @@ export function SpaceScreen({ space: name }: { space?: string }) {
           <StatusBadge>{space.status}</StatusBadge>
         </div>
         <div className="flex items-center gap-2">
-          <Button>
+          <Button size="sm">
             Create Collection
             <Plus aria-hidden />
           </Button>
           <Button
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             aria-label="More actions"
             title="More actions"
           >
