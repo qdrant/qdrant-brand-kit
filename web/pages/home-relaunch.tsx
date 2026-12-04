@@ -52,11 +52,12 @@ import {
 
 // DRAFT for review (PMM, 2026-12-04): the home page for the Dec 14 relaunch, remocked from the Homepage Brief review
 // (Neil, Daniel, Meina, Dec 3) and Meina and Daniel's 1:1 (Dec 3). Copy from content/home-relaunch.ts (not site copy).
-// - Hero: a coded shape that reshapes as it tunes (no static diagram, no planet), Start Free first with a light beam.
+// - Hero: a coded hexagon that reshapes as it tunes (no static diagram, no planet), bare over the muted Hex parts
+//   pattern, with the light beam on the agent prompt (Neil, Dec 4).
 // - Why Qdrant: five rows, compression last, each visual flipping between code or concept and results in action.
 // - Order (Neil): Deploy, then Enterprise above the two proof sections (results, then quotes), then Get Started.
 //   Performance and Builders are cut for now.
-// - The options still open sit in a bar at the bottom right: the hero shape, the H1 and the logo-hover quotes.
+// - The options still open sit in a bar at the bottom right: the H1 and the logo-hover quotes (v2, so off by default).
 
 // Serverless goes from Waitlist to Beta on Dec 15.
 const relaunchMenus: Menu[] = menus.map((menu) =>
@@ -78,12 +79,11 @@ const relaunchFooter = {
   })),
 }
 
-type Options = { shape: "triangle" | "hexagon"; h1: keyof typeof HERO_OPTIONS; logos: "quotes" | "plain" }
+type Options = { h1: keyof typeof HERO_OPTIONS; logos: "quotes" | "plain" }
 
 function OptionBar({ options, set }: { options: Options; set: (o: Options) => void }) {
   const groups: { key: keyof Options; label: string; values: { value: string; label: string }[] }[] = [
-    { key: "shape", label: "Shape", values: [{ value: "triangle", label: "Triangle" }, { value: "hexagon", label: "Hexagon" }] },
-    { key: "h1", label: "H1", values: [{ value: "shape", label: "Shape" }, { value: "composable", label: "Composable" }] },
+    { key: "h1", label: "H1", values: [{ value: "shape", label: "Shape" }, { value: "workload", label: "Workload" }, { value: "composable", label: "Composable" }] },
     { key: "logos", label: "Logos", values: [{ value: "quotes", label: "Hover quotes" }, { value: "plain", label: "Plain" }] },
   ]
   return (
@@ -110,7 +110,7 @@ function OptionBar({ options, set }: { options: Options; set: (o: Options) => vo
 }
 
 export function HomeRelaunchPage() {
-  const [options, setOptions] = React.useState<Options>({ shape: "triangle", h1: "shape", logos: "quotes" })
+  const [options, setOptions] = React.useState<Options>({ h1: "shape", logos: "plain" })
 
   const whyVisuals = [
     <FlipVisual key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
@@ -132,11 +132,11 @@ export function HomeRelaunchPage() {
       <Navbar menus={relaunchMenus} {...navActions} />
       <Hero
         layout="split"
-        pattern={["space"]}
+        pattern={["hex-parts"]}
         {...relaunchHero}
-        title={HERO_OPTIONS[options.h1]}
-        beam
-        visual={<ShapeHero key={options.shape} shape={options.shape} />}
+        {...HERO_OPTIONS[options.h1]}
+        beam="prompt"
+        visual={<ShapeHero shape="hexagon" />}
         visualFrame="none"
         className="lg:py-0 lg:pt-30 lg:pb-20"
       />

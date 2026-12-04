@@ -15,6 +15,7 @@ import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { Node } from "../lib/node"
 import { tabClass, tabListClass } from "../lib/tabs"
+import { useReducedMotion } from "../lib/use-reduced-motion"
 import { useTabRow } from "../lib/use-tab-row"
 
 export type FeatureTabsProps = SectionProps & {
@@ -59,8 +60,7 @@ export function FeatureTabs({ header, items, layout = "vertical", autoplay, them
   const [active, setTab] = React.useState(0)
   const [held, setHeld] = React.useState(false)
   const [hover, setHover] = React.useState(false)
-  const [still, setStill] = React.useState(true)
-  React.useEffect(() => setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches), [])
+  const still = useReducedMotion()
   const playing = Boolean(autoplay) && !held && !hover && !still
   React.useEffect(() => {
     if (!playing) return

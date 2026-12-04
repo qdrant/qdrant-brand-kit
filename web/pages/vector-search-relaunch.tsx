@@ -75,7 +75,6 @@ export function VectorSearchRelaunchPage() {
         layout="split"
         pattern={["space"]}
         {...vectorHero}
-        beam
         visual={<div className="web-plate w-[480px] max-w-full rounded-xl"><ResultsDemo {...keywordVsMeaning} /></div>}
         visualFrame="none"
       />

@@ -9,18 +9,22 @@
 import type { Quote } from "./conversion"
 import type { Feature } from "./sections"
 
-// The headline options from the Homepage Mock doc; the page shows the first. Swap the index to compare in the studio.
-// The two H1s still in play after the Dec 3 review: Neil's "shape" line, which pairs with the hero's shape (he found
-// "composable" a B2B word for an H2), and Daniel's "composable" line. The page has a switch for each.
+// The H1 options still in play after the Dec 4 thread with Neil and Meina and Daniel's Dec 4 1:1, each with its
+// subline. The page has a switch for them; the first is the default. "Vector Search in the Shape You Need" is out
+// (Neil found it flat). UNREVIEWED: the sublines, from the 1:1 ("tune speed, accuracy, and cost", "deploy Qdrant
+// anywhere" in place of "wherever your data lives").
 export const HERO_OPTIONS = {
-  shape: "Vector Search in the Shape You Need",
-  composable: "The Composable Vector Search Engine",
+  // Neil's alternative (Dec 4), with the hexagon hero.
+  shape: { title: "Composable Vector Search in the Shape You Need", description: "Tune speed, accuracy, and cost for each workload, and deploy Qdrant anywhere." },
+  // Daniel's pick in the 1:1: plain for a developer reading it.
+  workload: { title: "Vector Search for Any Workload", description: "Tune speed, accuracy, and cost, and deploy Qdrant anywhere." },
+  // Meina and Daniel's favorite; Neil doubts it lands with the audience, so an A/B test later.
+  composable: { title: "The Composable Vector Search Engine", description: "Tune speed, accuracy, and cost for each workload, and deploy Qdrant anywhere." },
 } as const
 
 export const relaunchHero = {
-  title: HERO_OPTIONS.shape as string,
-  // UNREVIEWED: Daniel's subline from the review ("tune speed, accuracy, deploy anywhere"), matching the hero shape.
-  description: "Tune speed, accuracy, and cost for each workload, and run Qdrant wherever your data lives.",
+  title: HERO_OPTIONS.shape.title as string,
+  description: HERO_OPTIONS.shape.description as string,
   primary: { label: "Start Free", href: "https://cloud.qdrant.io/signup" },
   secondary: { label: "Talk to Our Team", href: "/contact-us/" },
   // The buyer-journey audit: the text link goes one step down, to the engine page, not straight to the docs.
@@ -57,7 +61,7 @@ export const relaunchWhy = {
     { title: "One-Stage Filtering Across Any Metadata", text: "Filter on nested fields, full text, numbers, and geo. Qdrant checks each filter while it searches the graph, so results stay accurate as filters narrow.", link: { label: "Filtering on the Engine Page", href: "/qdrant-vector-database/" } },
     { title: "Maximize Recall With Multivectors", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings, and score each document on its best-matching parts.", link: { label: "Multivectors on the Engine Page", href: "/qdrant-vector-database/" } },
     { title: "Rank Results by Your Business Rules", text: "Boost scores with your own formulas, rerank with ColBERT, and diversify the top results.", link: { label: "Reranking on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "Fit More Vectors in Memory With Quantization", text: "Compress vectors 4x to 32x with scalar or binary quantization, and rescore top results with the original vectors.", link: { label: "Quantization on the Engine Page", href: "/qdrant-vector-database/" } },
+    { title: "Compress Vectors With Quantization", text: "Compress vectors 4x to 32x with TurboQuant, and rescore top results with the original vectors.", link: { label: "Quantization on the Engine Page", href: "/qdrant-vector-database/" } },
   ] as Feature[],
 }
 

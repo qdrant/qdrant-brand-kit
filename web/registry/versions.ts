@@ -197,7 +197,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
-    { version: "1.8", date: "2026-12-04", changes: ["Proposal, off by default: beam draws a slow light around the primary button, still under reduced motion (Homepage Brief review, 2026-12-03)."] },
+    { version: "1.8", date: "2026-12-04", changes: ["Proposal, off by default: beam draws a slow light around the agent prompt (\"prompt\", Neil, 2026-12-04: Start Free is already obvious as the colored button) or the primary button (\"primary\"), still under reduced motion (Homepage Brief review, 2026-12-03)."] },
     { version: "1.7", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03)."] },
     { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The centered layout's description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the wide layout, the title and the text sit side by side 64px apart from 1280px, the title taking 60% and the text 40%; below that the text stacks under the title.", "The note under the buttons uses the small text style, so it wraps at the reading measure."] },

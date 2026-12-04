@@ -7,27 +7,18 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { CodePanel } from "../lib/code-panel"
 import { Icon } from "../lib/icon"
 import { tabClass } from "../lib/tabs"
+import { useReducedMotion } from "../lib/use-reduced-motion"
 
 // DRAFT for review (PMM, 2026-12-04), from the Homepage Brief review (Neil, Daniel, Dec 3) and Meina and Daniel's 1:1:
 // - ShapeHero: the hero as a coded animation instead of a static diagram or the planet. Two options to compare, a
 //   triangle (accuracy, speed, cost: Daniel's concept) and a hexagon (six axes, the Vector Space Day radar charts that
 //   form the Qdrant mark: Neil). The shape reshapes as it cycles through presets, each with the Qdrant settings
-//   behind it (docs: concepts/indexing hnsw_config, guides/quantization, concepts/storage on_disk).
+//   behind it (docs: manage-data/indexing hnsw_config, manage-data/quantization TurboQuant, the default since the Dec 4
+//   1:1, and ops-configuration/memory-tiers, where "memory": "cold" replaces the deprecated on_disk since 1.19).
+//   Since Dec 4 (Neil) the page shows the hexagon only, bare, with no plate, over the Hex parts pattern.
 // - FlipVisual: a tile that flips between faces ("Code", "Concept", "In action"), on its own and on click.
 // - ResultsDemo: search results "in action", one e-commerce thread (electronics) through every row (Daniel's
 //   Composable Homepage Results). Products and stores are made up, for illustration.
-
-function useReducedMotion() {
-  const [still, setStill] = React.useState(false)
-  React.useEffect(() => {
-    const q = window.matchMedia("(prefers-reduced-motion: reduce)")
-    setStill(q.matches)
-    const on = () => setStill(q.matches)
-    q.addEventListener("change", on)
-    return () => q.removeEventListener("change", on)
-  }, [])
-  return still
-}
 
 // Steps through `count` options every `ms` until the reader picks one.
 function useCycle(count: number, ms: number) {
@@ -70,8 +61,8 @@ const TRIANGLE = {
   axes: ["Accuracy", "Speed", "Cost"],
   presets: [
     { name: "Accuracy", values: [0.96, 0.5, 0.42], config: ['"hnsw_config": { "m": 32, "ef_construct": 256 }', '"params": { "hnsw_ef": 256 }'] },
-    { name: "Speed", values: [0.72, 0.96, 0.58], config: ['"binary": { "always_ram": true }', '"quantization": { "rescore": true, "oversampling": 2.0 }'] },
-    { name: "Cost", values: [0.68, 0.56, 0.96], config: ['"vectors": { "on_disk": true }', '"scalar": { "type": "int8" }'] },
+    { name: "Speed", values: [0.72, 0.96, 0.58], config: ['"turbo": { "bits": "bits4", "memory": "pinned" }', '"quantization": { "rescore": true, "oversampling": 2.0 }'] },
+    { name: "Cost", values: [0.68, 0.56, 0.96], config: ['"vectors": { "memory": "cold" }', '"turbo": { "bits": "bits2" }'] },
   ] as Preset[],
 }
 
@@ -103,8 +94,8 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
   const values = useTween(preset.values)
   const points = values.map((v, i) => corner(i, n, R * v).join(",")).join(" ")
   return (
-    <div className="web-plate w-[480px] max-w-full overflow-hidden rounded-xl font-mono text-xs">
-      <div className="flex items-center justify-between gap-2 border-b border-(--web-line) px-3 py-2">
+    <div className="w-[480px] max-w-full font-mono text-xs">
+      <div className="flex items-center justify-between gap-2 px-3 py-2">
         <span className="text-(--web-scene-label) uppercase">Tune for</span>
         <div role="tablist" className="flex gap-1">
           {def.presets.map((p, i) => (
@@ -136,7 +127,7 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
           )
         })}
       </svg>
-      <div className="flex min-h-16 flex-col gap-1 border-t border-(--web-line) px-3 py-2.5 text-(--web-indigo-text)" aria-live="polite">
+      <div className="flex min-h-16 flex-col items-center gap-1 px-3 py-2.5 text-(--web-indigo-text)" aria-live="polite">
         {preset.config.map((line) => (
           <span key={line} className="truncate">{line}</span>
         ))}
@@ -247,13 +238,14 @@ export function FilterCode() {
   )
 }
 
-// Memory for 10 million 768-dimension vectors: float32 is 4 bytes per dimension (30.7 GB), scalar int8 is 1 byte (4x
-// smaller, 7.7 GB) and binary is 1 bit (32x smaller, 0.96 GB), before the index (docs: guides/quantization).
+// Memory for 10 million 768-dimension vectors: float32 is 4 bytes per dimension (30.7 GB); TurboQuant at 4 bits is 8x
+// smaller (3.84 GB) and at 1 bit 32x smaller (0.96 GB), before the index (docs: manage-data/quantization, TurboQuant
+// encoding options; TurboQuant for every quantization example since the Dec 4 1:1).
 export function CompressionInAction() {
   const rows = [
     { label: "float32", gb: 30.7, note: "Original vectors" },
-    { label: "Scalar int8", gb: 7.7, note: "4x smaller" },
-    { label: "Binary", gb: 0.96, note: "32x smaller" },
+    { label: "TurboQuant 4-bit", gb: 3.84, note: "8x smaller" },
+    { label: "TurboQuant 1-bit", gb: 0.96, note: "32x smaller" },
   ]
   return (
     <div className="flex flex-col gap-4 p-5 text-sm">

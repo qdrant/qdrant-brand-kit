@@ -1114,6 +1114,24 @@
   }
 }
 
+/* Exploration (PMM, 2026-12-04, Neil's ask): Hex parts behind the home relaunch hero, muted so the hexagon visual and
+   the copy stay in front (web/patterns/explorations/hex-parts.tsx). */
+.web-hex-parts {
+  opacity: 0.35;
+}
+[data-web][data-theme="light"] .web-hex-parts,
+[data-theme="light"] [data-web] .web-hex-parts {
+  opacity: 0.5;
+}
+/* The beam around the agent prompt (Neil, 2026-12-04): the prompt's own radius, and its fill so the light stays on
+   the edge. */
+.web-beam--prompt {
+  border-radius: calc(var(--radius-lg) + 2px);
+}
+.web-beam--prompt > * {
+  background: var(--background);
+}
+
 /* Proposal (PMM, 2026-12-04): the progress line under an auto-advancing tab (FeatureTabs `autoplay`). */
 .web-tab-progress {
   display: block;
