@@ -438,6 +438,8 @@ export function TenantKeys() {
 const DOWNLOADS_BASE = 439_475_797
 const DOWNLOADS_AT = Date.UTC(2026, 11, 4)
 const DOWNLOADS_PER_SECOND = 9
+// Short counts on the counters (Meina, Dec 4): 35.8K+, 440M+. Rounded down, so the "+" stays true.
+const short = new Intl.NumberFormat("en-US", { notation: "compact", maximumSignificantDigits: 3, roundingMode: "floor" } as Intl.NumberFormatOptions)
 export function DownloadsCounter() {
   const reduce = useReducedMotion()
   const count = () => DOWNLOADS_BASE + Math.max(0, Math.floor(((Date.now() - DOWNLOADS_AT) / 1000) * DOWNLOADS_PER_SECOND))
@@ -451,7 +453,7 @@ export function DownloadsCounter() {
       clearInterval(id)
     }
   }, [reduce])
-  return <span className="tabular-nums">{n.toLocaleString("en-US")}+ Downloads</span>
+  return <span className="tabular-nums">{short.format(n)}+ Downloads</span>
 }
 
 // The GitHub stars to the exact count as plain text (Daniel, Dec 4 1:1; the boxed counter dropped Dec 4 review), read live
@@ -472,7 +474,7 @@ export function GitHubStars() {
   }, [])
   return (
     <a href="https://github.com/qdrant/qdrant" className="flex items-center gap-2 hover:underline">
-      {stars.toLocaleString("en-US")}+ GitHub Stars
+      {short.format(stars)}+ GitHub Stars
     </a>
   )
 }
