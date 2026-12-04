@@ -7,6 +7,7 @@ import { heading, type } from "../lib/type"
 import { LinkButton } from "../lib/link-button"
 import { LinkNode, Node } from "../lib/node"
 import { Plate } from "../lib/plate"
+import { IconTile, toneAt } from "../lib/tone"
 
 export type StepsProps = SectionProps & {
   header: HeaderProps
@@ -82,8 +83,11 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
                   2026-12-01). */}
               {i < steps.length - 1 && <LinkNode className="absolute top-1/2 -right-12 hidden w-12 md:flex" />}
               <Plate as="div" className="flex flex-1 flex-col gap-3 rounded-xl p-6">
-                {/* The label alone: no 1/3 count beside it (design lead, 2026-12-01). */}
-                <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{label(s, i)}</span>
+                {/* The step's number on an icon tile, the icons' size (md), in the color families' order like the number
+                    tags (01 indigo, 02 teal, 03 blue…), instead of the "Step 01" label (design lead, 2026-12-03). A
+                    label of its own shows only when the step has one. */}
+                <IconTile number={String(i + 1).padStart(2, "0")} tone={toneAt(i)} className="mb-3" />
+                {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
                 {s.title && <h3 className={heading.card}>{s.title}</h3>}
                 <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
               </Plate>

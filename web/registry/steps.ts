@@ -30,7 +30,7 @@ export const steps = defineSection<StepsProps>({
   docs: {
     use: ["How to get started or how something works, in three or four steps."],
     rules: [
-      "Each step has a mono label (Step 01) in indigo (--web-indigo-text); a title only when the steps need one.",
+      "Each step has a mono label (Step 01) in indigo (--web-indigo-text); a title only when the steps need one. In the pipeline, the step's number on an icon tile (IconTile number, the icons' size) takes the label's place, in the color families' order (design lead, 2026-12-03).",
       "The line and nodes are the page's lines (web.css), not decoration of their own.",
       "In a row, the steps' texts sit at least 40px apart, while their lines keep the 16px card gap (design lead, 2026-12-01).",
       "Four layouts, all kept (design lead, 2026-12-02): row and list on the page's line; cells, a hairline grid led by large indigo numbers, when the order matters at a glance; pipeline, steps on plates joined by connectors (LinkNode), when they're stages one feeds into the next.",

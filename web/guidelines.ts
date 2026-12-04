@@ -335,9 +335,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Number tags take the color families in order",
-        text: "A small number tag that keys a diagram's connection to its note (the architecture diagram's 01, 02…) is tinted like an icon tile, in the color families' default order by its number: 01 indigo, 02 teal, 03 blue, 04 purple, then green, orange and pink, so a number has the same color on its line and in the legend. Its number is in the family's text step (--web-tone-<family>-text: 400 on dark, 700 on light), which keeps 4.5:1 for small text where the icon's 600 wouldn't (.web-tone-tag).",
+        text: "A small number tag that keys a diagram's connection to its note (the architecture diagram's 01, 02…) is tinted like an icon tile, in the color families' default order by its number: 01 indigo, 02 teal, 03 blue, 04 purple, then green, orange and pink, so a number has the same color on its line and in the legend. Its number is in the family's text step (--web-tone-<family>-text: 400 on dark, 700 on light), which keeps 4.5:1 for small text where the icon's 600 wouldn't (.web-tone-tag). A step's number in the steps' pipeline is an icon tile with the number in place of the icon (IconTile number), the icons' size, 40px, in the same order and text step, instead of a \"Step 01\" label (2026-12-03).",
         decided: "Design lead, 2026-12-03",
-        source: "web/sections/architecture-diagram.tsx, web/lib/tone.tsx, web/styles/web.css (.web-tone-tag)",
+        source: "web/sections/architecture-diagram.tsx, web/sections/steps.tsx, web/lib/tone.tsx (IconTile number), web/styles/web.css (.web-tone-tag)",
       },
       {
         title: "A node on a line stands 8px clear of it",
