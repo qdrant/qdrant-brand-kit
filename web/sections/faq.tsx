@@ -16,13 +16,13 @@ import { Inline } from "../lib/inline"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
-import { type } from "../lib/type"
-import { tabClass, tabListClass } from "../lib/tabs"
-import { useTabRow } from "../lib/use-tab-row"
+import { heading, type } from "../lib/type"
+import { Node } from "../lib/node"
 
 export type FaqProps = SectionProps & {
   // split, the default (design lead, 2026-12-04): the heading on the left, the questions on the right. categories:
-  // tabs per category over the questions. The narrow, centered column was removed on 2026-12-04 (design lead).
+  // the same, with a vertical menu of the categories under the heading and each category's questions under its
+  // sub-heading. The narrow, centered column was removed on 2026-12-04 (design lead).
   layout?: "split" | "categories"
   header: HeaderProps
   items?: FaqItem[]
@@ -63,9 +63,30 @@ function Questions({ items }: { items: FaqItem[] }) {
 
 // Questions and answers (2026-11-21): the site's own questions, word for word, in an accordion.
 export function Faq({ layout = "split", header, items = [], categories = [], theme, surface, pattern, cardPattern, id, className }: FaqProps) {
-  const tabRow = useTabRow()
   const [active, setActive] = React.useState(0)
-  const tabsId = React.useId()
+  const baseId = `faq${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
+  // The categories' menu follows the scroll: the current one is the last whose top has passed a third of the way
+  // down the screen.
+  React.useEffect(() => {
+    if (layout !== "categories") return
+    const blocks = Array.from(document.querySelectorAll<HTMLElement>(`[id^="${baseId}-"][data-faq-category]`))
+    if (!blocks.length) return
+    const update = () => {
+      const line = window.innerHeight / 3
+      let current = 0
+      blocks.forEach((b, i) => {
+        if (b.getBoundingClientRect().top <= line) current = i
+      })
+      setActive(current)
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
+  }, [layout, baseId, categories.length])
   const actions = header.action ? (
     <LinkButton href={header.action.href} variant="secondary">
       {header.action.label}
@@ -73,35 +94,51 @@ export function Faq({ layout = "split", header, items = [], categories = [], the
   ) : undefined
 
   if (layout === "categories") {
-    const current = categories[active] ?? categories[0]
+    // The heading and a vertical menu of the categories on the left, sticky from lg; every category's questions on
+    // the right under its own sub-heading, like the default split (design lead, 2026-12-04; tabs over one category at
+    // a time until then). The menu is the website's vertical list: a line with a node at each item, the current one
+    // filled in indigo and in the text color, the others quiet and muted. It follows the scroll and jumps to a
+    // category on click. Under lg the menu hides and the categories stack under the heading.
+    const anchor = (i: number) => `${baseId}-${i}`
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
-        <SectionHeader layout={actions ? "action" : "stacked"} kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
-        <div className="flex flex-col gap-8">
-          <div role="tablist" aria-label="Categories" ref={tabRow} className={cn(tabListClass, "self-start")}>
-            {categories.map((c, i) => {
-              const on = i === active
-              return (
-                <button
-                  key={c.label}
-                  type="button"
-                  role="tab"
-                  id={`${tabsId}-tab-${i}`}
-                  aria-selected={on}
-                  aria-controls={`${tabsId}-panel`}
-                  onClick={() => setActive(i)}
-                  className={tabClass(on)}
-                >
-                  {c.label}
-                </button>
-              )
-            })}
-          </div>
-          {current && (
-            <div role="tabpanel" id={`${tabsId}-panel`} aria-labelledby={`${tabsId}-tab-${active}`} className="mx-auto w-full max-w-(--qd-layout-narrow-content)">
-              <Questions key={current.label} items={current.items} />
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
+        <div className="flex flex-col gap-10 lg:sticky lg:top-24">
+          <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
+          <nav aria-label="Categories" className="hidden lg:block">
+            <ul className="flex flex-col border-l border-(--web-line)">
+              {categories.map((c, i) => {
+                const on = i === active
+                return (
+                  <li key={c.label} className="relative">
+                    <Node clear quiet={!on} className="absolute top-3.5 -left-1" />
+                    <a
+                      href={`#${anchor(i)}`}
+                      aria-current={on ? "true" : undefined}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        setActive(i)
+                        document.getElementById(anchor(i))?.scrollIntoView({ behavior: "smooth", block: "start" })
+                      }}
+                      className={cn(
+                        "block py-2 pl-6 text-(length:--qd-font-size-14) leading-(--qd-line-height-150) transition-colors outline-none focus-visible:underline",
+                        on ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      {c.label}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+        </div>
+        <div className="flex flex-col gap-12">
+          {categories.map((c, i) => (
+            <div key={c.label} id={anchor(i)} data-faq-category={i} className="flex scroll-mt-24 flex-col gap-4">
+              <h3 className={heading.card}>{c.label}</h3>
+              <Questions items={c.items} />
             </div>
-          )}
+          ))}
         </div>
       </Section>
     )

@@ -6,7 +6,7 @@ export const faq = defineSection<FaqProps>({
   id: "faq",
   name: "FAQ",
   category: "faq",
-  summary: "Questions and answers in an accordion: beside the heading (the default), or in tabs by category.",
+  summary: "Questions and answers in an accordion beside the heading: in one list (the default), or by category under a menu.",
   file: "faq",
   component: Faq,
   variants: [
@@ -19,7 +19,7 @@ export const faq = defineSection<FaqProps>({
     {
       id: "categories",
       name: "Categories",
-      description: "Tabs per category over the questions, for a long list (Cloud).",
+      description: "For a long list (Cloud): the heading and a vertical menu of the categories on the left, every category's questions on the right under its sub-heading (design lead, 2026-12-04).",
       props: { layout: "categories", header: { title: cloudFaq.title }, categories: cloudFaq.categories },
     },
   ],
@@ -30,12 +30,14 @@ export const faq = defineSection<FaqProps>({
     rules: [
       "The site's questions and answers, word for word.",
       "Questions sit on hairlines, without a box; the open one stays in the page's color, never a fill.",
-      "The active category is marked in indigo; inactive ones are muted.",
-      "On phones the category tabs stay on one line and scroll and swipe, the selected one kept in view (design lead, 2026-12-03).",
+      "Categories: the menu sits under the heading, a vertical list on a line with a node at each item, like feature tabs: the current category in the text color with an indigo node, the others muted with a softer node. It follows the scroll and jumps to a category on click; from lg the heading and menu stay in view while the questions scroll (design lead, 2026-12-04; tabs over one category at a time until then).",
+      "Categories: each category's questions sit under its sub-heading, in the card title style, 48px between categories.",
+      "On phones and tablets, under lg, the menu hides and the categories stack under the heading, each under its sub-heading.",
     ],
     anatomy: [
       { part: "Heading", note: "Title, optional line and action." },
-      { part: "Tabs", note: "Categories only: one per category, the active one underlined in indigo." },
+      { part: "Menu", note: "Categories only: under the heading, one item per category, the current one marked by its node." },
+      { part: "Sub-heading", note: "Categories only: the category's name above its questions." },
       { part: "Question", note: "A trigger with a chevron; the answer in body text." },
     ],
     props: [
