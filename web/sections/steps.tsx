@@ -5,7 +5,7 @@ import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { LinkButton } from "../lib/link-button"
-import { LinkNode, Node } from "../lib/node"
+import { LinkNode } from "../lib/node"
 import { Plate } from "../lib/plate"
 import { IconTile, toneAt } from "../lib/tone"
 
@@ -23,8 +23,8 @@ export type StepsProps = SectionProps & {
 // when it has one, is mono in the indigo text role (indigo-400 on dark, 700 on light), which keeps AA at 12px.
 export function Steps({ header, steps, layout = "row", theme, surface, pattern, cardPattern, id, className }: StepsProps) {
   // Each step's number on an icon tile, the icons' size (md), in the color families' order like the number tags (01
-  // indigo, 02 teal, 03 blue…), instead of a "Step 01" label: in the pipeline first, then the row and the list
-  // (design lead, 2026-12-03). A label of its own shows under it only when the step has one. The cells keep their
+  // indigo, 02 teal, 03 blue…), instead of a "Step 01" label: in the pipeline first, then the row and the list,
+  // where it sits on the line in the node's place (design lead, 2026-12-03). A label of its own shows under it only when the step has one. The cells keep their
   // large numbers.
   const number = (i: number, className?: string) => (
     <IconTile number={String(i + 1).padStart(2, "0")} tone={toneAt(i)} className={className} />
@@ -42,10 +42,10 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} className="lg:sticky lg:top-24 lg:self-start" />
         <ol className="flex flex-col border-l border-(--web-line)">
           {steps.map((s, i) => (
-            <li key={i} className="relative flex flex-col gap-2 pb-10 pl-8 last:pb-0">
-              {/* The node level with the middle of the number's tile (design lead, 2026-12-03). */}
-              <Node clear className="absolute top-4 -left-1" />
-              {number(i, "mb-2")}
+            <li key={i} className="relative flex flex-col gap-2 pt-2 pb-10 pl-11 last:pb-0">
+              {/* The number's tile on the line where the node was, centered on it and 8px clear of it, the text 24px
+                  to its right with its first line level with the tile's middle (design lead, 2026-12-03). */}
+              {number(i, "web-tile-clear absolute top-0 -left-[20.5px]")}
               {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
               {s.title && <h3 className={heading.card}>{s.title}</h3>}
               <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
@@ -107,12 +107,13 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
       <ol className={cn("grid gap-10 md:gap-0", steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3")}>
-        {/* One line across the steps, each node 8px clear of it on both sides (Node clear); each step's text keeps
-            40px clear on its right, so the texts sit 40px apart (design lead, 2026-12-01). */}
+        {/* One line across the steps, each number's tile 8px clear of it on both sides; each step's text keeps 40px
+            clear on its right, so the texts sit 40px apart (design lead, 2026-12-01). */}
         {steps.map((s, i) => (
-          <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-8 md:pr-10">
-            <Node clear className="absolute -top-[4.5px] left-0" />
-            {number(i, "mb-3")}
+          <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-11 md:pr-10">
+            {/* The number's tile on the line where the node was, centered on it and 8px clear of it, the text 24px
+                under it (design lead, 2026-12-03). */}
+            {number(i, "web-tile-clear absolute -top-[20.5px] left-0")}
             {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
             {s.title && <h3 className={heading.card}>{s.title}</h3>}
             <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>

@@ -197,7 +197,9 @@
 [data-web] {
   --web-node-gap: 8px;
 }
-.web-hex-clear {
+/* A number's tile on a line (the steps' row and list, design lead, 2026-12-03) keeps the same 8px clear of it. */
+.web-hex-clear,
+.web-tile-clear {
   outline: var(--web-node-gap) solid var(--background);
 }
 /* The gap between the content container and the rails (design lead, 2026-12-01; 24px before): 32px from md. On

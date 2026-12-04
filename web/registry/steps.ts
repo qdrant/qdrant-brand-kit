@@ -8,7 +8,7 @@ export const steps = defineSection<StepsProps>({
   id: "steps",
   name: "Steps",
   category: "features",
-  summary: "Steps in order, joined by a line with a node at each.",
+  summary: "Steps in order, joined by a line through their numbers.",
   file: "steps",
   component: Steps,
   variants: [
@@ -31,13 +31,13 @@ export const steps = defineSection<StepsProps>({
     use: ["How to get started or how something works, in three or four steps."],
     rules: [
       "Each step leads with its number on an icon tile (IconTile number, the icons' size), in the color families' order: 01 indigo, 02 teal, 03 blue (design lead, 2026-12-03; a mono \"Step 01\" label until then). The cells keep their large numbers. A label of its own shows under the tile only when the step has one; a title only when the steps need one.",
-      "The line and nodes are the page's lines (web.css), not decoration of their own.",
+      "The line is the page's line (web.css), not decoration of its own. In the row and the list, each step's number tile sits on it in the node's place, 8px clear of it (web-tile-clear, design lead, 2026-12-03); the pipeline joins its plates with LinkNode.",
       "In a row, the steps' texts sit at least 40px apart, while their lines keep the 16px card gap (design lead, 2026-12-01).",
       "Four layouts, all kept (design lead, 2026-12-02): row and list on the page's line; cells, a hairline grid led by large indigo numbers, when the order matters at a glance; pipeline, steps on plates joined by connectors (LinkNode), when they're stages one feeds into the next.",
     ],
     anatomy: [
       { part: "Heading", note: "Above the row, or beside the list (sticky from lg)." },
-      { part: "Step", note: "A node on the line, the number on its tile, an optional title and the text." },
+      { part: "Step", note: "The number on its tile (on the line in the row and the list), an optional title and the text." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description? }", note: "The heading block." },
