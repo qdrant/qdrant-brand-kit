@@ -120,7 +120,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Kickers are 12px, and their node sits on the first line",
-        text: "A kicker (the mono label above a heading) is 12px at every size (it was 14px until 2026-11-24). It leads with the cube at the center of the logo's brandmark (2026-12-03; a hexagon node until then): the brandmark's three faces, a light top, the left face in the website's indigo and a darker right face, two steps each way on the indigo scale, so they read apart (200, 400 and 600 on dark; 400, 600 and 800 on light), 10px tall, blinking like a live readout. It's centered on the kicker's first line, so a kicker that wraps keeps it beside its first word, not between the lines.",
+        text: "A kicker (the mono label above a heading) is 12px at every size (it was 14px until 2026-11-24). It leads with the cube at the center of the logo's brandmark, in the brandmark's own colors, the same in dark and light (2026-12-03; a hexagon node until then): the brandmark file shown through a window around its inner cube, never redrawn or recolored, 10px tall, blinking like a live readout, dim for half of every 4s (2s until 2026-12-03). It's centered on the kicker's first line, so a kicker that wraps keeps it beside its first word, not between the lines.",
         decided: "Design lead, 2026-11-24; the cube 2026-12-03",
         source: "web/lib/type.tsx, web/lib/section-header.tsx, web/lib/node.tsx (Cube)",
       },

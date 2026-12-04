@@ -168,38 +168,16 @@
 .web-hex-quiet polygon {
   fill: color-mix(in oklab, var(--web-indigo) 45%, var(--background));
 }
-/* A kicker's mark is the brandmark's cube (Cube in lib/node.tsx, design lead, 2026-12-03; the hexagon node until then):
-   a light top, the left face in the website's indigo and a darker right face, two steps each way on the indigo scale,
-   so the faces read apart at 10px (design lead, 2026-12-03; one step at first). */
-.web-cube-top {
-  fill: var(--qd-color-indigo-200);
-}
-.web-cube-left {
-  fill: var(--web-indigo);
-}
-.web-cube-right {
-  fill: var(--qd-color-indigo-600);
-}
-[data-web][data-theme="light"] .web-cube-top,
-[data-web] [data-theme="light"] .web-cube-top,
-[data-theme="light"] [data-web] .web-cube-top {
-  fill: var(--qd-color-indigo-400);
-}
-[data-web][data-theme="light"] .web-cube-right,
-[data-web] [data-theme="light"] .web-cube-right,
-[data-theme="light"] [data-web] .web-cube-right {
-  fill: var(--qd-color-indigo-800);
-}
 /* The kicker's mark is alive (design lead, 2026-11-22; only the kicker's since 2026-11-24, the rest are still): it
-   blinks like the telemetry mark on the Space page, a hard step to 25% and back every 2s, each at its own offset
-   (--web-node-delay, set by Cube). Still for reduced motion. */
+   blinks like the telemetry mark on the Space page, a hard step to 25% and back every 4s (design lead, 2026-12-03;
+   every 2s until then), each at its own offset (--web-node-delay, set by Cube). Still for reduced motion. */
 @keyframes web-node-blink {
   50% {
     opacity: 0.25;
   }
 }
 .web-cube-blink {
-  animation: web-node-blink 2s step-end infinite;
+  animation: web-node-blink 4s step-end infinite;
   animation-delay: var(--web-node-delay, 0s);
 }
 @media (prefers-reduced-motion: reduce) {
