@@ -264,6 +264,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "Web buttons may have one Lucide icon before or after their text, or be icon-only (close, copy, more). The creative button stays text only.",
         decided: "Design lead, 2026-11-18",
       },
+      {
+        title: "A check is teal, for success",
+        text: "Every check mark on the website is teal, the sign of success: bare, like a pricing tier's or a comparison table's included item and a copy button once it has copied, in the teal tone's icon color (--web-success: teal-400 on dark, teal-600 on light), or on a tile, in the teal tone (a bento's checklist, a case for, security's checklist). Never indigo or another family, whatever the set's tone around it. Red stays the X of what's wrong or against.",
+        decided: "Design lead, 2026-12-04",
+        source: "web/styles/web.css (--web-success)",
+      },
     ],
   },
   {
@@ -288,6 +294,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "The hero, the closing call to action, the 404 and the contact form's submit take the design system's lg button: 40px tall with 16px text, so its text fills it as the default's 14px fills 36px (at 14px it read as a default button with extra padding). Other buttons in a section keep the default size.",
         decided: "Design lead, 2026-12-01",
         source: "design-system/styles/components/button-web.css (--qd-ui-button-font-size-lg)",
+      },
+      {
+        title: "Buttons in a row of cards line up",
+        text: "Where cards or cells with a button sit side by side (pricing tiers, a grid of cards, a row of plans), every button sits on one line, so the row reads as one: a longer title or description in one card never pushes its button down. The cards share their rows (CSS subgrid: each card spans the grid's rows for its blocks, so a block is as tall as the tallest in its row), and what follows the button starts on one line too; a button at a card's foot sits at the foot of every card. Stacked on phones, each card keeps its own height.",
+        decided: "Design lead, 2026-12-04",
+        source: "web/sections/pricing-tiers.tsx, web/sections/sdk-grid.tsx",
       },
       {
         title: "Every tab is the same pill",

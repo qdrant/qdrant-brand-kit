@@ -33,7 +33,7 @@ function CellValue({ value }: { value: Cell }) {
   if (value === true) {
     return (
       <>
-        <Check aria-hidden className="size-4 text-(--web-indigo)" />
+        <Check aria-hidden className="size-4 text-(--web-success)" />
         <span className="sr-only">Included</span>
       </>
     )

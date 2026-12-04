@@ -37,7 +37,7 @@ function FeatureList({ items }: { items: string[] }) {
     <ul className="flex flex-col gap-3">
       {items.map((f) => (
         <li key={f} className={cn(type.small, "flex items-start gap-2.5 text-foreground")}>
-          <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-(--web-indigo)" />
+          <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-(--web-success)" />
           {f}
         </li>
       ))}
@@ -60,17 +60,19 @@ function GroupedLists({ tier }: { tier: Tier }) {
 }
 
 // A tier in the hairline grid: name, price line, who it's for, the action, then what's included. The highlighted
-// tier carries an indigo mark on its top edge and the primary button.
+// tier carries an indigo mark on its top edge and the primary button. Its three blocks are rows of the grid
+// (subgrid), so every tier's button and list start on one line however long its text above (design lead,
+// 2026-12-04).
 function TierCell({ tier }: { tier: Tier }) {
   return (
-    <li className="relative flex flex-col gap-8 px-6 py-10">
+    <li className="relative row-span-3 grid grid-rows-subgrid gap-y-8 px-6 py-10">
       {tier.highlight && <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-(--web-indigo)" />}
       <div className="flex flex-col gap-3">
         <h3 className={heading.card}>{tier.name}</h3>
         {tier.price && <p className="text-lg text-foreground">{tier.price}</p>}
         {tier.description && <p className={type.small}>{tier.description}</p>}
       </div>
-      <LinkButton href={tier.cta.href} variant={tier.highlight ? "default" : "secondary"} className="w-full">
+      <LinkButton href={tier.cta.href} variant={tier.highlight ? "default" : "secondary"} className="w-full self-start">
         {tier.cta.label}
       </LinkButton>
       <div className="flex flex-col gap-6 border-t border-(--web-line) pt-8">

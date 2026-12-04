@@ -541,6 +541,8 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-300);
+  /* Success (design lead, 2026-12-04): every check mark, bare or on a tile, is teal, the tone's icon color. */
+  --web-success: var(--qd-color-teal-400);
   /* A comparison chart (a benchmark): Qdrant's series in amaranth, the brand's color, and every other engine's in a
      neutral that keeps 3:1 on the card, so they read as data, not as disabled (design lead, 2026-12-03). */
   --web-chart-qdrant: var(--qd-color-amaranth-500);
@@ -553,6 +555,7 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-600);
+  --web-success: var(--qd-color-teal-600);
   --web-chart-qdrant: var(--qd-color-amaranth-600);
   --web-chart-other: var(--qd-color-neutral-500);
 }

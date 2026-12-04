@@ -50,7 +50,8 @@ export const pricingTiers = defineSection<PricingTiersProps>({
     rules: [
       "Price lines exactly as the site writes them. Never a number for the layout.",
       "Tiers are split by hairlines, not floating cards. One tier is highlighted: an indigo mark on its top edge and the primary button; the rest have secondary buttons.",
-      "Feature checks are small indigo marks; no other icons.",
+      "Feature checks are small teal marks, the sign of success (design lead, 2026-12-04); no other icons.",
+      "In the grid, every tier's button sits on one line, and its list starts on one line, whatever the text above (design lead, 2026-12-04).",
       "The toggle shows only with two or more groups.",
     ],
     anatomy: [

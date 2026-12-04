@@ -53,7 +53,7 @@ export function CopyButton({
         className={cn("shrink-0", className)}
         onClick={copy}
       >
-        {state === "copied" ? <Check /> : state === "failed" ? <X className="text-destructive" /> : <Copy />}
+        {state === "copied" ? <Check className="text-(--web-success)" /> : state === "failed" ? <X className="text-destructive" /> : <Copy />}
       </Button>
       <span aria-live="polite" className="sr-only">
         {state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy" : ""}

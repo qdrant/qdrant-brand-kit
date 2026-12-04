@@ -144,7 +144,7 @@ export function SdkGrid({ header, items, layout = "grid", theme, surface, patter
       ) : (
         <ul className="web-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {items.map((sdk) => (
-            <li key={sdk.name} className="flex min-w-0 flex-col gap-5 px-6 py-8">
+            <li key={sdk.name} className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-5 px-6 py-8">
               <Name sdk={sdk} />
               <div className="flex min-h-10 items-center">
                 <Install sdk={sdk} />
