@@ -121,33 +121,45 @@ function SpaceGrid({ spaces }: { spaces: Space[] }) {
   )
 }
 
+// The spaces as a list, in the cluster list's format (design lead, 2026-12-03): a bordered box, small uppercase
+// headings, roomy rows with the name at the list's size; a row opens the space, by click or Enter.
 function SpaceTable({ spaces }: { spaces: Space[] }) {
   const { go } = useProduct()
+  const open = (s: Space) => go({ screen: "serverless-space", space: s.name })
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Region</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {spaces.map((s) => (
-          <TableRow
-            key={s.name}
-            onClick={() => go({ screen: "serverless-space", space: s.name })}
-            className="cursor-pointer"
-          >
-            <TableCell className="font-medium">{s.name}</TableCell>
-            <TableCell>
-              <StatusBadge>{s.status}</StatusBadge>
-            </TableCell>
-            <TableCell>{s.region}</TableCell>
+    <div className="overflow-hidden rounded-lg border">
+      <Table>
+        <TableHeader>
+          <TableRow className="text-xs uppercase hover:bg-transparent">
+            {["Name", "Status", "Region"].map((h) => (
+              <TableHead
+                key={h}
+                className="h-12 px-4 font-normal text-muted-foreground"
+              >
+                {h}
+              </TableHead>
+            ))}
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {spaces.map((s) => (
+            <TableRow
+              key={s.name}
+              tabIndex={0}
+              onClick={() => open(s)}
+              onKeyDown={(e) => e.key === "Enter" && open(s)}
+              className="cursor-pointer focus-visible:bg-muted/50 focus-visible:outline-none"
+            >
+              <TableCell className="px-4 py-4 text-base">{s.name}</TableCell>
+              <TableCell className="px-4">
+                <StatusBadge>{s.status}</StatusBadge>
+              </TableCell>
+              <TableCell className="px-4">{s.region}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   )
 }
 
