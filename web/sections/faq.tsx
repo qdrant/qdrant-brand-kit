@@ -21,9 +21,9 @@ import { tabClass, tabListClass } from "../lib/tabs"
 import { useTabRow } from "../lib/use-tab-row"
 
 export type FaqProps = SectionProps & {
-  // narrow: a centered 800px column. split: the heading on the left, the questions on the right. categories: tabs
-  // per category over the questions.
-  layout?: "narrow" | "split" | "categories"
+  // split, the default (design lead, 2026-12-04): the heading on the left, the questions on the right. categories:
+  // tabs per category over the questions. The narrow, centered column was removed on 2026-12-04 (design lead).
+  layout?: "split" | "categories"
   header: HeaderProps
   items?: FaqItem[]
   categories?: { label: string; items: FaqItem[] }[]
@@ -62,7 +62,7 @@ function Questions({ items }: { items: FaqItem[] }) {
 }
 
 // Questions and answers (2026-11-21): the site's own questions, word for word, in an accordion.
-export function Faq({ layout = "narrow", header, items = [], categories = [], theme, surface, pattern, cardPattern, id, className }: FaqProps) {
+export function Faq({ layout = "split", header, items = [], categories = [], theme, surface, pattern, cardPattern, id, className }: FaqProps) {
   const tabRow = useTabRow()
   const [active, setActive] = React.useState(0)
   const tabsId = React.useId()
@@ -71,15 +71,6 @@ export function Faq({ layout = "narrow", header, items = [], categories = [], th
       {header.action.label}
     </LinkButton>
   ) : undefined
-
-  if (layout === "split") {
-    return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
-        <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
-        <Questions items={items} />
-      </Section>
-    )
-  }
 
   if (layout === "categories") {
     const current = categories[active] ?? categories[0]
@@ -117,8 +108,8 @@ export function Faq({ layout = "narrow", header, items = [], categories = [], th
   }
 
   return (
-    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} width="narrow" id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
-      <SectionHeader align="center" kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
+    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
+      <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
       <Questions items={items} />
     </Section>
   )

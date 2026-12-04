@@ -33,7 +33,7 @@ export function StartupsPage() {
         form={startupsForm.form}
       />
       <Faq
-        layout="narrow"
+        layout="split"
         header={{ title: startupsFaq.title }}
         items={startupsFaq.items}
       />
