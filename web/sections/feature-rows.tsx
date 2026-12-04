@@ -20,8 +20,8 @@ export type FeatureRowsProps = SectionProps & {
   rows: Feature[]
   // Which side the first row's media is on; the rows alternate from there.
   start?: "media-right" | "media-left"
-  // closing (proposal, PMM 2026-12-04, Meina and Daniel's 1:1): a line and a button in their own block under the
-  // rows, so the section's heading stands alone and its call to action closes it.
+  // closing (proposal, PMM 2026-12-04, Meina and Daniel's 1:1): a line and a button in their own block just under
+  // the heading, so the heading stands alone as a title, with a rule under the block before the rows.
   closing?: { text: string; action: { label: string; href: string } }
 }
 
@@ -46,7 +46,15 @@ export function FeatureRows({ header, rows, start = "media-right", closing, them
           }
         />
       )}
-      <div className="flex flex-col gap-16 lg:gap-24">
+      {closing && (
+        <Plate className="flex flex-col items-start justify-between gap-6 rounded-xl p-8 md:flex-row md:items-center">
+          <p className={cn(heading.card, "max-w-xl")}>{closing.text}</p>
+          <LinkButton href={closing.action.href} variant="secondary">
+            {closing.action.label}
+          </LinkButton>
+        </Plate>
+      )}
+      <div className={cn("flex flex-col gap-16 lg:gap-24", closing && "web-rule web-bleed pt-16 lg:pt-24")}>
         {rows.map((row, i) => {
           const mediaLeft = (i % 2 === 0) === (start === "media-left")
           const single = !header && rows.length === 1
@@ -104,14 +112,6 @@ export function FeatureRows({ header, rows, start = "media-right", closing, them
           )
         })}
       </div>
-      {closing && (
-        <Plate className="flex flex-col items-start justify-between gap-6 rounded-xl p-8 md:flex-row md:items-center">
-          <p className={cn(heading.card, "max-w-xl")}>{closing.text}</p>
-          <LinkButton href={closing.action.href} variant="secondary">
-            {closing.action.label}
-          </LinkButton>
-        </Plate>
-      )}
     </Section>
   )
 }

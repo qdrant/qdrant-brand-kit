@@ -68,12 +68,18 @@ const TRIANGLE = {
   ] as Preset[],
 }
 
+// The hexagon's own presets (PMM, 2026-12-04): each axis that moves is moved by a line on screen, from the docs.
+// Accuracy: a denser graph and a wider search (manage-data/indexing). Speed: TurboQuant at 4 bits pinned in RAM
+// (manage-data/quantization) plus indexed_only, which skips data not yet indexed, so Freshness drops
+// (search/low-latency-search). Cost: originals cold on disk, 2-bit TurboQuant pinned (ops-configuration/memory-tiers),
+// so Footprint and Cost gain, Accuracy and Latency give. Higher is better on every axis (Footprint: less RAM).
+// ponytail: shapes are illustrative, not measured; swap in benchmark numbers when we have them.
 const HEXAGON = {
   axes: ["Accuracy", "Latency", "Throughput", "Cost", "Footprint", "Freshness"],
   presets: [
-    { name: "Accuracy", values: [0.96, 0.55, 0.5, 0.45, 0.4, 0.8], config: TRIANGLE.presets[0]!.config },
-    { name: "Speed", values: [0.75, 0.96, 0.9, 0.6, 0.62, 0.8], config: TRIANGLE.presets[1]!.config },
-    { name: "Cost", values: [0.7, 0.55, 0.6, 0.96, 0.95, 0.8], config: TRIANGLE.presets[2]!.config },
+    { name: "Accuracy", values: [0.96, 0.5, 0.45, 0.42, 0.4, 0.9], config: ['"hnsw_config": { "m": 32, "ef_construct": 256 }', '"params": { "hnsw_ef": 256 }'] },
+    { name: "Speed", values: [0.74, 0.96, 0.92, 0.62, 0.7, 0.5], config: ['"turbo": { "bits": "bits4", "memory": "pinned" }', '"params": { "indexed_only": true }'] },
+    { name: "Cost", values: [0.66, 0.55, 0.56, 0.96, 0.96, 0.9], config: ['"vectors": { "memory": "cold" }', '"turbo": { "bits": "bits2", "memory": "pinned" }'] },
   ] as Preset[],
 }
 
