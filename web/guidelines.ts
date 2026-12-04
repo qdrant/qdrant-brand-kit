@@ -424,8 +424,8 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css (.web-grid)",
       },
       {
-        title: "A window's dots are in a Mac's colors",
-        text: "The three dots in a window's top bar (code panels, terminals, the browser window) take a Mac's colors, each the palette's nearest step, the same in dark and light: red-400, orange-400 (the palette has no yellow) and green-500 (2026-12-03; neutral-800 on dark and neutral-200 on light until then). They keep a very subtle glass: a touch lighter at the top and a hairline highlight.",
+        title: "A window's dots are in the brand's colors",
+        text: "The three dots in a window's top bar (code panels, terminals, the browser window) are colored like a Mac's, in the brand's colors: amaranth-500 on the left, the neutral in the middle (neutral-800 on dark, neutral-200 on light) and teal-500 on the right (2026-12-03; all neutral until then). They have a subtle glass, a bit stronger since 2026-12-03: lighter at the top and a hairline highlight.",
         decided: "Design lead, 2026-12-03 (the glass 2026-11-22)",
         source: "web/styles/web.css (.web-window-dot)",
       },
