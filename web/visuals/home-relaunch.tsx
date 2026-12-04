@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { BrandMark } from "@qdrant/diagrams/brandmark"
 import { ASSETS } from "../lib/assets"
 import { CodePanel } from "../lib/code-panel"
 import { Icon } from "../lib/icon"
@@ -103,7 +104,7 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
   const points = values.map((v, i) => corner(i, n, R * v).join(",")).join(" ")
   return (
     <div className="w-[480px] max-w-full font-mono text-xs">
-      <div className="flex items-center justify-between gap-2 px-3 py-2">
+      <div className="flex items-center justify-center gap-3 px-3 py-2">
         <span className="text-(--web-scene-label) uppercase">Tune for</span>
         <div role="tablist" className="flex gap-1">
           {def.presets.map((p, i) => (
@@ -121,11 +122,14 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
           const [x, y] = corner(i, n, R)
           return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke="var(--web-scene-line)" strokeWidth={1} />
         })}
-        <polygon points={points} fill="color-mix(in oklab, var(--web-indigo) 22%, transparent)" stroke="var(--web-indigo)" strokeWidth={1.5} strokeLinejoin="round" />
+        <polygon points={points} fill="color-mix(in oklab, var(--web-scene-accent) 22%, transparent)" stroke="var(--web-scene-accent)" strokeWidth={1.5} strokeLinejoin="round" />
         {values.map((v, i) => {
           const [x, y] = corner(i, n, R * v)
-          return <circle key={i} cx={x} cy={y} r={3.5} fill="var(--web-indigo)" />
+          return <circle key={i} cx={x} cy={y} r={3.5} fill="var(--web-scene-accent)" />
         })}
+        <foreignObject x={C - 14} y={C - 14} width={28} height={28}>
+          <BrandMark name="qdrant" size={28} className="text-(--web-scene-accent)" title="Qdrant" />
+        </foreignObject>
         {def.axes.map((a, i) => {
           const [x, y] = corner(i, n, R + 18)
           return (
@@ -416,7 +420,7 @@ export function TenantKeys() {
   )
 }
 
-// The GitHub stars as an old-school counter, one boxed digit each, to the exact count (Daniel, Dec 4 1:1), read live
+// The GitHub stars to the exact count as plain text (Daniel, Dec 4 1:1; the boxed counter dropped Dec 4 review), read live
 // from the GitHub API, with the Dec 4 count until it answers (or if it's rate limited).
 export function GitHubStars() {
   const [stars, setStars] = React.useState(35884)
@@ -434,14 +438,7 @@ export function GitHubStars() {
   }, [])
   return (
     <a href="https://github.com/qdrant/qdrant" className="flex items-center gap-2 hover:underline">
-      <span className="flex gap-0.5 font-mono" aria-label={`${stars.toLocaleString("en-US")} GitHub stars`}>
-        {String(stars).split("").map((d, i) => (
-          <span key={i} aria-hidden className="web-plate rounded-sm border border-(--web-line) px-1 py-0.5 leading-none tabular-nums">
-            {d}
-          </span>
-        ))}
-      </span>
-      GitHub Stars
+      {stars.toLocaleString("en-US")} GitHub Stars
     </a>
   )
 }

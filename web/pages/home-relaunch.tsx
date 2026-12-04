@@ -23,7 +23,7 @@ import { Cta } from "../sections/cta"
 import { FeatureGrid } from "../sections/feature-grid"
 import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
-import { TurboquantDatatypes } from "../visuals/diagrams/turboquant-datatypes"
+import { TurboQuantRotate } from "../visuals/diagrams/turboquant-rotate"
 import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
@@ -130,12 +130,12 @@ export function HomeRelaunchPage() {
     <FlipVisual auto={options.flips === "auto"} key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
     <FlipVisual auto={options.flips === "auto"} key="multivector" faces={[{ label: "Concept", node: <MultivectorDiagram /> }, { label: "In action", node: <ResultsDemo {...multivectorDemo} /> }]} />,
     <FlipVisual auto={options.flips === "auto"} key="rerank" faces={[{ label: "Concept", node: <RerankDiagram /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} /> }]} />,
-    <FlipVisual auto={options.flips === "auto"} key="compression" faces={[{ label: "Concept", node: <div className="w-[552px] max-w-full p-5"><TurboquantDatatypes /></div> }, { label: "In action", node: <CompressionInAction /> }]} />,
+    <FlipVisual auto={options.flips === "auto"} key="compression" faces={[{ label: "Concept", node: <TurboQuantRotate /> }, { label: "In action", node: <CompressionInAction /> }]} />,
   ]
 
   return (
     <main data-web data-context="marketing" className="bg-background text-foreground">
-      <Navbar menus={relaunchMenus} {...navActions} />
+      <Navbar sticky menus={relaunchMenus} {...navActions} />
       <Hero
         layout="split"
         pattern={["hex-parts"]}
@@ -149,6 +149,7 @@ export function HomeRelaunchPage() {
       />
       <LogoCloud layout="grid" logos={customers.home} quotes={options.logos === "quotes" ? relaunchLogoQuotes : undefined} />
       <FeatureRows
+        pattern={["hex-parts"]}
         header={{ title: relaunchWhy.title }}
         closing={relaunchWhy.closing}
         rows={relaunchWhy.rows.map((row, i) => ({ ...row, visual: whyVisuals[i] }))}

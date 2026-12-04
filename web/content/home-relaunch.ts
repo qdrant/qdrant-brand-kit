@@ -15,7 +15,7 @@ import type { Feature } from "./sections"
 // anywhere" in place of "wherever your data lives").
 export const HERO_OPTIONS = {
   // Neil's alternative (Dec 4), with the hexagon hero.
-  shape: { title: "Composable Vector Search in the Shape You Need", description: "Tune speed, accuracy, and cost for each workload, and deploy Qdrant anywhere." },
+  shape: { title: "Vector Search in the Shape You Want", description: "Tune speed, accuracy, and cost for each workload, and deploy Qdrant anywhere." },
   // Daniel's pick in the 1:1: plain for a developer reading it.
   workload: { title: "Vector Search for Any Workload", description: "Tune speed, accuracy, and cost, and deploy Qdrant anywhere." },
   // Meina and Daniel's favorite; Neil doubts it lands with the audience, so an A/B test later.
@@ -51,7 +51,7 @@ export const relaunchHero = {
 export const relaunchWhy = {
   title: "Filter, Fuse, and Rerank Results Inside the Engine",
   // Dec 4 1:1 (Daniel): the heading stands as a title on its own, and the line with "See How the Engine Works" gets
-  // its own block, just under the heading, with a rule before the rows.
+  // its own block, beside the heading, with a rule before the rows.
   closing: {
     text: "Tune each stage of retrieval to your accuracy, speed, and cost goals.",
     action: { label: "See How the Engine Works", href: "/qdrant-vector-database/" },

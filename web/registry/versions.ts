@@ -167,7 +167,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-rows": [
-    { version: "1.5", date: "2026-12-04", changes: ["Proposal: a block just under the heading with a line and a button on a plate (closing), and a rule between it and the rows."] },
+    { version: "1.5", date: "2026-12-04", changes: ["Proposal: a block beside the heading with a line and a button on a plate (closing), and a rule between them and the rows."] },
     { version: "1.4", date: "2026-12-01", changes: ["Feature rows without numbers before their titles.", "Feature row titles one step under the section's H2 at every width, 32px on desktop."] },
     { version: "1.3", date: "2026-11-30", changes: ["A row's text shows `code` in mono on a muted fill and **bold** in the text color."] },
     { version: "1.2", date: "2026-11-26", changes: ["Without a header, a row's title is the section's h2, and a lone row is the whole section: its tag as the kicker, its title at section size and its link as a button.", "On phones a row holds one column, so a wide visual no longer stretches it."] },

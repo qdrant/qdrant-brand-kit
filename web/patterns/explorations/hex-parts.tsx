@@ -6,8 +6,9 @@ import { definePattern } from "../types"
 // Hex parts (PMM, 2026-12-04, Neil's ask in the home relaunch thread: "the hexagon shape with something like the Hex
 // Parts dynamic pattern behind it but muted"). From the studio's Space page, Hex parts (studio/components/space/
 // hex-parts.tsx, Parts Kit: hexagonal modules from the brandmark), brought to the website's scene runner and colors.
-// Changed from the Space page: the layer is transparent (the section keeps its fill), no pointer lift (patterns take
-// no pointer events), and it's muted (.web-hex-parts in web.css). Fewer modules rise on the left, where a split hero's
+// Changed from the Space page: the layer is transparent (the section keeps its fill) and muted (.web-hex-parts in
+// web.css). The pointer lifts the modules under it, as on the Space page (Dec 4 review); patterns take no pointer
+// events, so one window listener tracks it and each layer reads it against its own box. Fewer modules rise on the left, where a split hero's
 // copy sits, and none rise under the section's text, buttons, prompt or visual (keepOut, as in patterns/space.tsx),
 // measured again every second so a switched H1 is covered.
 
@@ -45,6 +46,14 @@ function rng(seed: number) {
   }
 }
 
+// ponytail: one shared window listener for every Hex parts layer; it never detaches (cheap, one per page).
+const mouse = { x: -1e4, y: -1e4 }
+if (typeof window !== "undefined")
+  window.addEventListener("pointermove", (e) => {
+    mouse.x = e.clientX
+    mouse.y = e.clientY
+  }, { passive: true })
+
 const field = (x: number, y: number, t: number) =>
   Math.sin(x * 0.011 + t * 0.22) * Math.sin(y * 0.017 - t * 0.17) + 0.6 * Math.sin((x - y) * 0.006 + t * 0.11)
 
@@ -74,10 +83,14 @@ const scene: CanvasScene<State> = {
       points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
       ctx.closePath()
     }
+    const box = s.layer?.getBoundingClientRect()
+    const px = box ? mouse.x - box.left : -1e4
+    const py = box ? mouse.y - box.top : -1e4
     for (const cell of s.cells) {
       const room = Math.min(1, cell.x / (s.w * 0.55))
       const covered = s.boxes.some((b) => cell.x > b.x0 && cell.x < b.x1 && cell.y > b.y0 && cell.y < b.y1)
-      const target = !covered && field(cell.x, cell.y, t) + cell.seed * 0.3 - (1 - room) * 0.9 > 1.05 ? 1 : 0
+      const near = Math.hypot(cell.x - px, cell.y - py) < R * 2.6
+      const target = !covered && (near || field(cell.x, cell.y, t) + cell.seed * 0.3 - (1 - room) * 0.9 > 1.05) ? 1 : 0
       cell.level += (target - cell.level) * Math.min(1, dt * (target ? 5 : 2.5))
       const base = CORNERS.map(([dx, dy]) => [cell.x + dx, cell.y + dy] as const)
       if (cell.level < 0.02) {
@@ -101,7 +114,7 @@ const scene: CanvasScene<State> = {
       ctx.fill()
       ctx.fillStyle = alpha(p.glow, 0.08 + 0.1 * cell.level)
       ctx.fill()
-      ctx.strokeStyle = alpha(p.glow, 0.25 + 0.45 * cell.level)
+      ctx.strokeStyle = near ? p.accent : alpha(p.glow, 0.25 + 0.45 * cell.level)
       ctx.stroke()
       ctx.beginPath()
       ctx.moveTo(...top[4]!)
@@ -117,7 +130,7 @@ export const hexParts = definePattern({
   id: "hex-parts",
   name: "Hex parts",
   kind: "background",
-  description: "A muted field of hexagon modules, the shape of the brandmark's parts, rising and settling as the field drifts. Behind the home relaunch hero's hexagon.",
+  description: "A muted field of hexagon modules, the shape of the brandmark's parts, rising and settling as the field drifts, and lifting under the pointer. Behind the home relaunch hero's hexagon and its retrieval rows.",
   status: "exploring",
   // From: Space page, Hex parts.
   Layer: () => (
