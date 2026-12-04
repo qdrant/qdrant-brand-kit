@@ -358,6 +358,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/case-studies.tsx",
       },
       {
+        title: "The featured story has no quote",
+        text: "The featured case study shows its logo and summary at the top and its figures and link at the bottom, with the space between them left empty; from lg its media is 9:8, so the card keeps about the height it had with a quote. No quote: a quote goes in Testimonials.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/case-studies.tsx",
+      },
+      {
         title: "A case study card's figure and what it measures are one heading",
         text: "A result card leads with one heading, 24px in the display face, all in the primary text color: the figure, then what it measures (\"2-3x Revenue Lift\"), never two stacked lines and never the figure in indigo. The featured story's figures stay large, mono and indigo.",
         decided: "Design lead, 2026-12-03",

@@ -80,7 +80,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "case-studies": [
-    { version: "1.4", date: "2026-12-03", changes: ["Figures in the indigo of the large numbers, --web-number.", "Logos in the primary text color, and the featured story shows the company's logo instead of its name.", "A card's figure and what it measures merged into one 24px heading, all in the primary text color.", "The featured story's logo 30px tall."] },
+    { version: "1.4", date: "2026-12-03", changes: ["Figures in the indigo of the large numbers, --web-number.", "Logos in the primary text color, and the featured story shows the company's logo instead of its name.", "A card's figure and what it measures merged into one 24px heading, all in the primary text color.", "The featured story's logo 30px tall.", "The featured story drops its quote: the logo and summary at the top, the figures and link at the bottom, the space between them empty, the media 9:8 from lg.", "On phones the featured story stays inside its card instead of running past its right edge."] },
     { version: "1.3", date: "2026-11-30", changes: ["The featured story's quote role in the sans instead of mono."] },
     { version: "1.2", date: "2026-11-26", changes: ["Cards 16px apart instead of 24px.", "A card can show the customer's logo in one muted color instead of its name.", "A card's figure in the display sans, medium weight, instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["The featured story's media slot can show a real image, such as a customer's logo on a plate, instead of the placeholder."] },
