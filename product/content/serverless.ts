@@ -168,10 +168,13 @@ export const spaceGettingStarted = [
     title: "View Quickstart Guide",
     description: "Start working with your data.",
     icon: "book-marked",
+    // Access Cluster's color, the row with the same line in a cluster's overview.
+    tone: "blue",
   },
   {
     title: "Explore Tutorials",
     description: "Learn Qdrant with interactive examples.",
     icon: "book-text",
+    tone: "orange",
   },
 ] as const

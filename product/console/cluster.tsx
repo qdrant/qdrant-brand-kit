@@ -66,13 +66,13 @@ import {
 import { CloudLogo, K3sLogo } from "../lib/cloud-logo"
 import {
   icons,
+  iconTones,
   indigoIcon,
   indigoText,
   ProductTabs,
   Stat,
   StatusBadge,
   statIcon,
-  tint,
 } from "../lib/parts"
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
@@ -383,7 +383,7 @@ function AccessCard({ cluster }: { cluster: Cluster }) {
       </CardHeader>
       <CardContent>
         <ItemGroup className="gap-1">
-          {accessTheCluster.map(({ title, description, icon }) => {
+          {accessTheCluster.map(({ title, description, icon, tone }) => {
             const Icon = icons[icon]!
             return (
               <Item
@@ -402,7 +402,7 @@ function AccessCard({ cluster }: { cluster: Cluster }) {
               >
                 <ItemMedia
                   variant="icon"
-                  className={cn("size-10 rounded-full", tint, indigoIcon)}
+                  className={cn("size-10 rounded-full", iconTones[tone])}
                 >
                   <Icon />
                 </ItemMedia>

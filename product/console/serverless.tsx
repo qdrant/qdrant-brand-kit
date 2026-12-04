@@ -74,7 +74,7 @@ import {
   spaceTabs,
   useTheApi,
 } from "../content/serverless"
-import { ProductTabs, Stat, StatusBadge } from "../lib/parts"
+import { iconTones, ProductTabs, Stat, StatusBadge } from "../lib/parts"
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
 
@@ -440,26 +440,28 @@ export function SpaceScreen({ space: name }: { space?: string }) {
             </CardHeader>
             <CardContent>
               <ItemGroup>
-                {spaceGettingStarted.map(({ title, description, icon }) => (
-                  <Item key={title} className="px-0">
-                    <ItemMedia
-                      variant="icon"
-                      className={cn("size-10 rounded-full bg-muted")}
-                    >
-                      {React.createElement(gettingStartedIcons[icon])}
-                    </ItemMedia>
-                    <ItemContent>
-                      <ItemTitle>{title}</ItemTitle>
-                      <ItemDescription>{description}</ItemDescription>
-                    </ItemContent>
-                    <ItemActions>
-                      <ArrowRight
-                        aria-hidden
-                        className="size-4 text-muted-foreground"
-                      />
-                    </ItemActions>
-                  </Item>
-                ))}
+                {spaceGettingStarted.map(
+                  ({ title, description, icon, tone }) => (
+                    <Item key={title} className="px-0">
+                      <ItemMedia
+                        variant="icon"
+                        className={cn("size-10 rounded-full", iconTones[tone])}
+                      >
+                        {React.createElement(gettingStartedIcons[icon])}
+                      </ItemMedia>
+                      <ItemContent>
+                        <ItemTitle>{title}</ItemTitle>
+                        <ItemDescription>{description}</ItemDescription>
+                      </ItemContent>
+                      <ItemActions>
+                        <ArrowRight
+                          aria-hidden
+                          className="size-4 text-muted-foreground"
+                        />
+                      </ItemActions>
+                    </Item>
+                  )
+                )}
               </ItemGroup>
             </CardContent>
           </Card>
