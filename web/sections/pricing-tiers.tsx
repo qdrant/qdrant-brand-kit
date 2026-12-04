@@ -71,7 +71,7 @@ function TierCell({ tier }: { tier: Tier }) {
         {tier.price && <p className="text-lg text-foreground">{tier.price}</p>}
         {tier.description && <p className={type.small}>{tier.description}</p>}
       </div>
-      <LinkButton href={tier.cta.href} variant={tier.highlight ? "default" : "secondary"} className="w-full self-start">
+      <LinkButton href={tier.cta.href} variant={tier.highlight ? "default" : "secondary"} decided className="w-full self-start">
         {tier.cta.label}
       </LinkButton>
       <div className="flex flex-col gap-6 border-t border-(--web-line) pt-8">
@@ -141,7 +141,7 @@ export function PricingTiers({ layout = "grid", header, groups, calculator, them
                   </div>
                 ))}
               </div>
-              <LinkButton href={tier.cta.href} variant={tier.highlight ? "default" : "secondary"} className="self-start">
+              <LinkButton href={tier.cta.href} variant={tier.highlight ? "default" : "secondary"} decided className="self-start">
                 {tier.cta.label}
               </LinkButton>
             </Plate>

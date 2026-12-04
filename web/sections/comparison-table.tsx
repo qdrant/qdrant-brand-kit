@@ -101,7 +101,7 @@ function PhoneColumns({ columns, groups, actions, className }: Pick<ComparisonTa
         ))}
       </div>
       {action && (
-        <LinkButton href={action.href} variant={columns[picked]?.highlight ? "default" : "secondary"} className="self-start">
+        <LinkButton href={action.href} variant={columns[picked]?.highlight ? "default" : "secondary"} decided className="self-start">
           {action.label}
         </LinkButton>
       )}
@@ -205,7 +205,7 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
                   return (
                     <td key={col.label} className={cn("px-4 py-5", col.highlight && "bg-(--web-tray)")}>
                       {a && (
-                        <LinkButton href={a.href} variant={col.highlight ? "default" : "secondary"} size="sm">
+                        <LinkButton href={a.href} variant={col.highlight ? "default" : "secondary"} decided size="sm">
                           {a.label}
                         </LinkButton>
                       )}

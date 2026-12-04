@@ -19,13 +19,15 @@ export function brandRank(href: string) {
 
 type LinkButtonProps = Omit<React.ComponentProps<typeof Button>, "render" | "nativeButton"> & {
   href: string
-  // Set by ActionGroup, which has already picked the group's one primary: the brand rule isn't applied again.
-  grouped?: boolean
+  // The variant is already decided, so the brand rule isn't applied again: by ActionGroup, which picks a group's one
+  // primary, and in a row of plans (pricing tiers, a comparison table's columns), where only the highlighted plan's
+  // button is primary (design lead, 2026-12-04).
+  decided?: boolean
 }
 
 // The design system's Button as a link, for every call to action in a section: the same look, rendered as <a>.
-export function LinkButton({ href, variant, grouped = false, ...props }: LinkButtonProps) {
-  return <Button nativeButton={false} render={<a href={href} />} variant={!grouped && brandRank(href) ? "default" : variant} {...props} />
+export function LinkButton({ href, variant, decided = false, ...props }: LinkButtonProps) {
+  return <Button nativeButton={false} render={<a href={href} />} variant={!decided && brandRank(href) ? "default" : variant} {...props} />
 }
 
 function flatten(children: React.ReactNode): React.ReactNode[] {
@@ -50,7 +52,7 @@ export function ActionGroup({ children, className }: { children: React.ReactNode
         if (!isButton(c)) return c
         const own = c.props.variant ?? "default"
         const variant = c === lead ? "default" : own === "default" ? "secondary" : own
-        return React.cloneElement(c, { variant, grouped: true })
+        return React.cloneElement(c, { variant, decided: true })
       })}
     </div>
   )
