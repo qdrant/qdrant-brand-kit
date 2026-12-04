@@ -27,7 +27,7 @@ export const stats = defineSection<StatsProps>({
     use: ["Cells for the company's own figures; results cards for what customers achieved."],
     rules: [
       "Only real figures, each with its source. Never a round number for the layout.",
-      "Figures are mono, so they read as data, in the indigo of every large number, --web-number, never in the accent (design lead, 2026-12-03). A card's value is a line and stays in the foreground.",
+      "Figures are mono, so they read as data, in the primary text color like every large number, never in the accent (design lead, 2026-12-04; indigo from 2026-12-03). A card's value is a line, in the same color.",
       "Four cells or cards in a row on desktop, two on phones.",
     ],
     anatomy: [

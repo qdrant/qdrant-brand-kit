@@ -164,7 +164,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Indigo is the second color",
-        text: "A thread through the website: nodes, the active state of tabs and steps, links and checkmarks. Marks use --web-indigo (indigo-400 on dark, 600 on light), text uses --web-indigo-text (400 on dark, 700 on light), and a large number (a feature's, a stat, a featured story's or a result's figure; not a case study card's heading) uses --web-number (400 on dark, 500 on light; 2026-12-01, stats, case studies and results 2026-12-03). It's the secondary color, so the website carries it strongly, always, not as an option (2026-11-24). Never a flat fill behind text.",
+        text: "A thread through the website: nodes, the active state of tabs and steps, links and checkmarks. Marks use --web-indigo (indigo-400 on dark, 600 on light), text uses --web-indigo-text (400 on dark, 700 on light). Large numbers (a feature's, a stat, a story's or a result's figure) are never indigo: they're in the primary text color (2026-12-04; indigo from 2026-12-01 to 2026-12-03). It's the secondary color, so the website carries it strongly, always, not as an option (2026-11-24). Never a flat fill behind text.",
         decided: "Design lead, 2026-11-21, 2026-11-24 and 2026-12-03",
         source: "web/styles/web.css",
       },

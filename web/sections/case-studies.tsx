@@ -40,8 +40,8 @@ function CompanyMark({ name, className }: { name: string; className?: string }) 
 }
 
 // Customer stories with their results (2026-11-21): the company, the figure it reached, the line it comes from and
-// a link to the case study. Only figures and lines the site states. The featured story's figures are in the indigo
-// of every large number on the site, --web-number; a card's heading stays in the text color (design lead, 2026-12-03).
+// a link to the case study. Only figures and lines the site states. The featured story's figures and a card's heading
+// are in the primary text color, like every large number on the site (design lead, 2026-12-04; indigo from 2026-12-03).
 export function CaseStudies({ layout = "cards", header, items = [], story, theme, surface, pattern, cardPattern, id, className }: CaseStudiesProps) {
   const headerEl = header ? (
     <SectionHeader
@@ -92,7 +92,7 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
                   {story.metrics.map((m) => (
                     <div key={m.label} className="flex flex-col-reverse gap-1 px-4 py-5 first:pl-0">
                       <dt className={cn(type.xsmall, "font-mono uppercase")}>{m.label}</dt>
-                      <dd className="font-mono text-3xl tracking-tight text-(--web-number) tabular-nums">{m.value}</dd>
+                      <dd className="font-mono text-3xl tracking-tight text-foreground tabular-nums">{m.value}</dd>
                     </div>
                   ))}
                 </dl>

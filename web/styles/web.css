@@ -541,9 +541,6 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-300);
-  /* A large number, read like an icon (a feature's, a step's in cells): indigo-400 on dark (design lead,
-     2026-12-01; 300 first). */
-  --web-number: var(--qd-color-indigo-400);
   /* A comparison chart (a benchmark): Qdrant's series in amaranth, the brand's color, and every other engine's in a
      neutral that keeps 3:1 on the card, so they read as data, not as disabled (design lead, 2026-12-03). */
   --web-chart-qdrant: var(--qd-color-amaranth-500);
@@ -556,8 +553,6 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-600);
-  /* The lightest indigo that keeps 3:1 on the light page at this size. */
-  --web-number: var(--qd-color-indigo-500);
   --web-chart-qdrant: var(--qd-color-amaranth-600);
   --web-chart-other: var(--qd-color-neutral-500);
 }

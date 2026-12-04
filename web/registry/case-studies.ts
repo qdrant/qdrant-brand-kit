@@ -38,7 +38,7 @@ export const caseStudies = defineSection<CaseStudiesProps>({
     ],
     rules: [
       "Only figures and lines the site states, each with its case study link.",
-      "A card's figure and what it measures are one heading, 24px, all in the primary text color (design lead, 2026-12-03). The featured story's figures are large and mono, in the indigo of every large number, --web-number. Never in the accent.",
+      "A card's figure and what it measures are one heading, 24px, all in the primary text color (design lead, 2026-12-03). The featured story's figures are large and mono, in the primary text color like every large number (design lead, 2026-12-04; indigo before). Never in the accent.",
       "Each card and the featured story show the company's logo from the customer logo library, in the primary text color, 28px tall on a card and 30px in the featured story (design lead, 2026-12-03); the name as text only while its logo isn't in the library.",
       "The featured story's media is a placeholder until the page supplies the image.",
     ],
