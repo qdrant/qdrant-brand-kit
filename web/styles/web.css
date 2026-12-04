@@ -179,23 +179,6 @@
 .web-cube-right {
   fill: var(--qd-color-amaranth-800);
 }
-/* The kicker's mark is alive (design lead, 2026-11-22; only the kicker's since 2026-11-24, the rest are still): it
-   blinks like the telemetry mark on the Space page, a hard step to 25% and back every 4s (design lead, 2026-12-03;
-   every 2s until then), each at its own offset (--web-node-delay, set by Cube). Still for reduced motion. */
-@keyframes web-node-blink {
-  50% {
-    opacity: 0.25;
-  }
-}
-.web-cube-blink {
-  animation: web-node-blink 4s step-end infinite;
-  animation-delay: var(--web-node-delay, 0s);
-}
-@media (prefers-reduced-motion: reduce) {
-  .web-cube-blink {
-    animation: none;
-  }
-}
 .web-cells {
   border-block: 1px solid var(--web-line);
 }
