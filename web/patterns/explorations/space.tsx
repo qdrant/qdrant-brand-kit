@@ -180,7 +180,7 @@ export const ditherHaze = definePattern({
 })
 
 // Dither haze with the pointer's light (PMM, 2026-12-04, Dec 4 review): behind the home relaunch's Filter, Fuse, and
-// Rerank rows, and the hero's second mouseover option next to Hex parts (the page's option bar). The
+// Rerank rows. The
 // same haze, plus a soft light in the ramp's brightest step where the pointer is. Patterns take no pointer events,
 // so a window listener moves the light (CSS variables on the layer).
 function DitherHazePointer() {
@@ -208,7 +208,7 @@ export const ditherHazePointer = definePattern({
   id: "dither-haze-pointer",
   name: "Dither haze, pointer light",
   kind: "background",
-  description: "Dither haze with a soft light that follows the pointer. An option behind the home relaunch's hero and its retrieval rows.",
+  description: "Dither haze with a soft light that follows the pointer. Behind the home relaunch's Filter, Fuse, and Rerank rows.",
   status: "exploring",
   Layer: DitherHazePointer,
 })

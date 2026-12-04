@@ -83,12 +83,12 @@ const relaunchFooter = {
   })),
 }
 
-type Options = { h1: keyof typeof HERO_OPTIONS; hero: "hex" | "dither"; logos: "quotes" | "plain"; flips: "auto" | "click" }
+type Options = { h1: keyof typeof HERO_OPTIONS; hover: "lift" | "trail"; logos: "quotes" | "plain"; flips: "auto" | "click" }
 
 function OptionBar({ options, set }: { options: Options; set: (o: Options) => void }) {
   const groups: { key: keyof Options; label: string; values: { value: string; label: string }[] }[] = [
     { key: "h1", label: "H1", values: [{ value: "shape", label: "Shape" }, { value: "workload", label: "Workload" }, { value: "composable", label: "Composable" }] },
-    { key: "hero", label: "Hero bg", values: [{ value: "hex", label: "Hex parts" }, { value: "dither", label: "Dither haze" }] },
+    { key: "hover", label: "Hover", values: [{ value: "lift", label: "Lift" }, { value: "trail", label: "Trail" }] },
     { key: "flips", label: "Flips", values: [{ value: "auto", label: "Auto" }, { value: "click", label: "On click" }] },
     { key: "logos", label: "Logos", values: [{ value: "quotes", label: "Hover quotes" }, { value: "plain", label: "Plain" }] },
   ]
@@ -116,7 +116,7 @@ function OptionBar({ options, set }: { options: Options; set: (o: Options) => vo
 }
 
 export function HomeRelaunchPage() {
-  const [options, setOptions] = React.useState<Options>({ h1: "shape", hero: "hex", logos: "plain", flips: "click" })
+  const [options, setOptions] = React.useState<Options>({ h1: "shape", hover: "lift", logos: "plain", flips: "click" })
 
   const whyVisuals = [
     <FlipVisual
@@ -139,7 +139,7 @@ export function HomeRelaunchPage() {
       <Navbar sticky menus={relaunchMenus} {...navActions} />
       <Hero
         layout="split"
-        pattern={[options.hero === "hex" ? "hex-parts" : "dither-haze-pointer"]}
+        pattern={[options.hover === "lift" ? "hex-parts" : "hex-parts-trail"]}
         {...relaunchHero}
         {...HERO_OPTIONS[options.h1]}
         trust={relaunchHero.trust.map((t, i) => (i === 0 ? { ...t, node: <GitHubStars /> } : t))}

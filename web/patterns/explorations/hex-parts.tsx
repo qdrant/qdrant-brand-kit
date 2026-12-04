@@ -20,7 +20,7 @@ const CORNERS = [0, 1, 2, 3, 4, 5].map((k) => {
   return [Math.cos(a) * R, Math.sin(a) * R] as const
 })
 
-type Cell = { x: number; y: number; level: number; seed: number }
+type Cell = { x: number; y: number; level: number; seed: number; held: number }
 type Box = { x0: number; y0: number; x1: number; y1: number }
 type State = { w: number; h: number; p: Palette; cells: Cell[]; last: number; layer: HTMLElement | null; boxes: Box[]; measured: number }
 
@@ -57,13 +57,17 @@ if (typeof window !== "undefined")
 const field = (x: number, y: number, t: number) =>
   Math.sin(x * 0.011 + t * 0.22) * Math.sin(y * 0.017 - t * 0.17) + 0.6 * Math.sin((x - y) * 0.006 + t * 0.11)
 
-const scene: CanvasScene<State> = {
+// Two mouseover behaviors to compare (Dec 4 review): "lift" raises the modules under the pointer while it's there;
+// "trail" lights the modules it passes over in the accent and keeps them raised for a moment, so the pointer leaves a
+// trail that settles behind it.
+const TRAIL = 1.2
+const makeScene = (hover: "lift" | "trail"): CanvasScene<State> => ({
   setup({ width: w, height: h }, p, canvas) {
     const rand = rng(5)
     const cells: Cell[] = []
     for (let row = -1; row * 1.5 * R < h + R * 2; row++)
       for (let col = -1; col * W < w + W; col++)
-        cells.push({ x: col * W + (row % 2 ? W / 2 : 0), y: row * 1.5 * R, level: 0, seed: rand() })
+        cells.push({ x: col * W + (row % 2 ? W / 2 : 0), y: row * 1.5 * R, level: 0, seed: rand(), held: -1 })
     const layer = canvas.parentElement
     return { w, h, p, cells, last: -1, layer, boxes: keepOut(layer), measured: 0 }
   },
@@ -89,7 +93,9 @@ const scene: CanvasScene<State> = {
     for (const cell of s.cells) {
       const room = Math.min(1, cell.x / (s.w * 0.55))
       const covered = s.boxes.some((b) => cell.x > b.x0 && cell.x < b.x1 && cell.y > b.y0 && cell.y < b.y1)
-      const near = Math.hypot(cell.x - px, cell.y - py) < R * 2.6
+      const over = Math.hypot(cell.x - px, cell.y - py) < R * (hover === "trail" ? 1.6 : 2.6)
+      if (over) cell.held = t
+      const near = hover === "trail" ? t - cell.held < TRAIL && cell.held >= 0 : over
       const target = !covered && (near || field(cell.x, cell.y, t) + cell.seed * 0.3 - (1 - room) * 0.9 > 1.05) ? 1 : 0
       cell.level += (target - cell.level) * Math.min(1, dt * (target ? 5 : 2.5))
       const base = CORNERS.map(([dx, dy]) => [cell.x + dx, cell.y + dy] as const)
@@ -124,18 +130,34 @@ const scene: CanvasScene<State> = {
       ctx.stroke()
     }
   },
-}
+})
+
+const liftScene = makeScene("lift")
+const trailScene = makeScene("trail")
 
 export const hexParts = definePattern({
   id: "hex-parts",
   name: "Hex parts",
   kind: "background",
-  description: "A muted field of hexagon modules, the shape of the brandmark's parts, rising and settling as the field drifts, and lifting under the pointer. Behind the home relaunch hero's hexagon (the default; Dither haze is the option).",
+  description: "A muted field of hexagon modules, the shape of the brandmark's parts, rising and settling as the field drifts, and lifting under the pointer. Behind the home relaunch hero's hexagon (the default; the trail is the option).",
   status: "exploring",
   // From: Space page, Hex parts.
   Layer: () => (
     <div className="web-hex-parts absolute inset-0">
-      <SceneCanvas scene={scene} />
+      <SceneCanvas scene={liftScene} />
+    </div>
+  ),
+})
+
+export const hexPartsTrail = definePattern({
+  id: "hex-parts-trail",
+  name: "Hex parts, trail",
+  kind: "background",
+  description: "Hex parts where the pointer leaves a trail: the modules it passes over light up and stay raised for a moment, then settle.",
+  status: "exploring",
+  Layer: () => (
+    <div className="web-hex-parts absolute inset-0">
+      <SceneCanvas scene={trailScene} />
     </div>
   ),
 })
