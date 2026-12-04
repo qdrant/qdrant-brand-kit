@@ -151,7 +151,7 @@ export function HomeRelaunchPage() {
       />
       <LogoCloud layout="grid" logos={customers.home} quotes={options.logos === "quotes" ? relaunchLogoQuotes : undefined} />
       <FeatureRows
-        pattern={["dither-haze-pointer"]}
+        pattern={["dither-haze-band"]}
         header={{ title: relaunchWhy.title }}
         closing={relaunchWhy.closing}
         rows={relaunchWhy.rows.map((row, i) => ({ ...row, visual: whyVisuals[i] }))}
