@@ -225,8 +225,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Icons have color, never amaranth",
-        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, green, orange and pink (2026-11-30, when pink became a supporting color; cyan left the palette on 2026-12-03). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
-        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02; cyan removed 2026-12-03",
+        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family, a soft light from the bottom (transparent at the top, the icon's color at 10% at the bottom) and a hairline in it, a step quiet: the family's 950 at 70% on dark, its 100 on light (2026-12-03; 900 and 200 on a flat tint before). The icon is in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, green, orange and pink (2026-11-30, when pink became a supporting color; cyan left the palette on 2026-12-03). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
+        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02; cyan removed, the light from the bottom and the quieter edge 2026-12-03",
         source: "web/lib/tone.tsx",
       },
       {

@@ -338,30 +338,30 @@
 [data-web] [data-theme="dark"],
 [data-theme="dark"] [data-web] {
   --web-tone-indigo-bg: color-mix(in oklab, var(--qd-color-indigo-975) 70%, var(--background));
-  --web-tone-indigo-edge: color-mix(in oklab, var(--qd-color-indigo-900) 70%, transparent);
+  --web-tone-indigo-edge: color-mix(in oklab, var(--qd-color-indigo-950) 70%, transparent);
   --web-tone-indigo-fg: var(--qd-color-indigo-400);
   --web-tone-teal-bg: color-mix(in oklab, var(--qd-color-teal-975) 70%, var(--background));
-  --web-tone-teal-edge: color-mix(in oklab, var(--qd-color-teal-900) 70%, transparent);
+  --web-tone-teal-edge: color-mix(in oklab, var(--qd-color-teal-950) 70%, transparent);
   --web-tone-teal-fg: var(--qd-color-teal-400);
   --web-tone-blue-bg: color-mix(in oklab, var(--qd-color-blue-975) 70%, var(--background));
-  --web-tone-blue-edge: color-mix(in oklab, var(--qd-color-blue-900) 70%, transparent);
+  --web-tone-blue-edge: color-mix(in oklab, var(--qd-color-blue-950) 70%, transparent);
   --web-tone-blue-fg: var(--qd-color-blue-400);
   --web-tone-purple-bg: color-mix(in oklab, var(--qd-color-purple-975) 70%, var(--background));
-  --web-tone-purple-edge: color-mix(in oklab, var(--qd-color-purple-900) 70%, transparent);
+  --web-tone-purple-edge: color-mix(in oklab, var(--qd-color-purple-950) 70%, transparent);
   --web-tone-purple-fg: var(--qd-color-purple-400);
   --web-tone-green-bg: color-mix(in oklab, var(--qd-color-green-975) 70%, var(--background));
-  --web-tone-green-edge: color-mix(in oklab, var(--qd-color-green-900) 70%, transparent);
+  --web-tone-green-edge: color-mix(in oklab, var(--qd-color-green-950) 70%, transparent);
   --web-tone-green-fg: var(--qd-color-green-400);
   --web-tone-orange-bg: color-mix(in oklab, var(--qd-color-orange-975) 70%, var(--background));
-  --web-tone-orange-edge: color-mix(in oklab, var(--qd-color-orange-900) 70%, transparent);
+  --web-tone-orange-edge: color-mix(in oklab, var(--qd-color-orange-950) 70%, transparent);
   --web-tone-orange-fg: var(--qd-color-orange-400);
   --web-tone-pink-bg: color-mix(in oklab, var(--qd-color-pink-975) 70%, var(--background));
-  --web-tone-pink-edge: color-mix(in oklab, var(--qd-color-pink-900) 70%, transparent);
+  --web-tone-pink-edge: color-mix(in oklab, var(--qd-color-pink-950) 70%, transparent);
   --web-tone-pink-fg: var(--qd-color-pink-400);
   /* Error (design lead, 2026-12-02): not a family to cycle through, only for what's wrong or against, like the X
      before a case against. Its icon is the design system's --destructive, red-400 on dark and red-700 on light. */
   --web-tone-error-bg: color-mix(in oklab, var(--qd-color-red-975) 70%, var(--background));
-  --web-tone-error-edge: color-mix(in oklab, var(--qd-color-red-900) 70%, transparent);
+  --web-tone-error-edge: color-mix(in oklab, var(--qd-color-red-950) 70%, transparent);
   --web-tone-error-fg: var(--destructive);
   /* A tone's text step, for a number or a word in the family's color (a diagram's number tag): small text needs
      4.5:1, so on light it's the 700, darker than the icon's 600 (design lead, 2026-12-03). */
@@ -378,28 +378,28 @@
 [data-web] [data-theme="light"],
 [data-theme="light"] [data-web] {
   --web-tone-indigo-bg: var(--qd-color-indigo-50);
-  --web-tone-indigo-edge: var(--qd-color-indigo-200);
+  --web-tone-indigo-edge: var(--qd-color-indigo-100);
   --web-tone-indigo-fg: var(--qd-color-indigo-600);
   --web-tone-teal-bg: var(--qd-color-teal-50);
-  --web-tone-teal-edge: var(--qd-color-teal-200);
+  --web-tone-teal-edge: var(--qd-color-teal-100);
   --web-tone-teal-fg: var(--qd-color-teal-600);
   --web-tone-blue-bg: var(--qd-color-blue-50);
-  --web-tone-blue-edge: var(--qd-color-blue-200);
+  --web-tone-blue-edge: var(--qd-color-blue-100);
   --web-tone-blue-fg: var(--qd-color-blue-600);
   --web-tone-purple-bg: var(--qd-color-purple-50);
-  --web-tone-purple-edge: var(--qd-color-purple-200);
+  --web-tone-purple-edge: var(--qd-color-purple-100);
   --web-tone-purple-fg: var(--qd-color-purple-600);
   --web-tone-green-bg: var(--qd-color-green-50);
-  --web-tone-green-edge: var(--qd-color-green-200);
+  --web-tone-green-edge: var(--qd-color-green-100);
   --web-tone-green-fg: var(--qd-color-green-600);
   --web-tone-orange-bg: var(--qd-color-orange-50);
-  --web-tone-orange-edge: var(--qd-color-orange-200);
+  --web-tone-orange-edge: var(--qd-color-orange-100);
   --web-tone-orange-fg: var(--qd-color-orange-600);
   --web-tone-pink-bg: var(--qd-color-pink-50);
-  --web-tone-pink-edge: var(--qd-color-pink-200);
+  --web-tone-pink-edge: var(--qd-color-pink-100);
   --web-tone-pink-fg: var(--qd-color-pink-600);
   --web-tone-error-bg: var(--qd-color-red-50);
-  --web-tone-error-edge: var(--qd-color-red-200);
+  --web-tone-error-edge: var(--qd-color-red-100);
   --web-tone-error-fg: var(--destructive);
   --web-tone-indigo-text: var(--qd-color-indigo-700);
   --web-tone-teal-text: var(--qd-color-teal-700);
@@ -485,8 +485,13 @@
   stroke-width: inherit;
 }
 
+/* An icon tile: its family's tint, with a soft light from the bottom (transparent at the top, the icon's color at 10% at
+   the bottom), and a 1px edge one step quieter than it was: 950 at 70% on dark, 100 on light (design lead, 2026-12-03;
+   900 and 200, with a flat tint, until then). The edge is shared with the number tag (.web-tone-tag). */
 .web-icon-tile {
-  background: var(--tone-bg);
+  background:
+    linear-gradient(to bottom, transparent, color-mix(in oklab, var(--tone-fg) 10%, transparent)),
+    var(--tone-bg);
   box-shadow: inset 0 0 0 1px var(--tone-edge);
   color: var(--tone-fg);
 }
