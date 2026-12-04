@@ -424,9 +424,9 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css (.web-grid)",
       },
       {
-        title: "A window's dots are lighter than its bar",
-        text: "The three dots in a code panel's or terminal's top bar are neutral-800 on dark and neutral-200 on light, with a very subtle glass: a touch lighter at the top and a hairline highlight. Visible, never drawing the eye.",
-        decided: "Design lead, 2026-11-22",
+        title: "A window's dots are in a Mac's colors",
+        text: "The three dots in a window's top bar (code panels, terminals, the browser window) take a Mac's colors, each the palette's nearest step, the same in dark and light: red-400, orange-400 (the palette has no yellow) and green-500 (2026-12-03; neutral-800 on dark and neutral-200 on light until then). They keep a very subtle glass: a touch lighter at the top and a hairline highlight.",
+        decided: "Design lead, 2026-12-03 (the glass 2026-11-22)",
         source: "web/styles/web.css (.web-window-dot)",
       },
       {

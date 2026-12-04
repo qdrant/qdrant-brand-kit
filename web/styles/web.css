@@ -584,31 +584,40 @@
   --muted-foreground: var(--web-selected-muted);
 }
 
-/* The three dots in a code panel's or terminal's top bar (design lead, 2026-11-22): lighter than the bar, neutral-800 on
-   dark and neutral-200 on light, so they read without drawing the eye. */
+/* The three dots in a window's top bar (code panels, terminals, the browser window) in a Mac's colors, each the
+   palette's nearest step, the same in dark and light (design lead, 2026-12-03; neutral-800 on dark and neutral-200 on
+   light until then): red-400 (the Mac's #FF5F57), orange-400 (#FEBC2E; the palette has no yellow) and green-500
+   (#28C840). Set by their order, so any three dots in a row take them. */
 [data-web],
 [data-web] [data-theme],
 [data-web][data-theme="dark"],
 [data-web] [data-theme="dark"],
 [data-theme="dark"] [data-web] {
-  --web-window-dot: var(--qd-color-neutral-800);
-  --web-window-dot-top: color-mix(in oklab, var(--qd-color-neutral-0) 10%, var(--web-window-dot));
   --web-window-dot-shine: color-mix(in oklab, var(--qd-color-neutral-0) 16%, transparent);
   --web-window-dot-rim: inset 0 0 0 0.5px color-mix(in oklab, var(--qd-color-neutral-0) 6%, transparent);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
 [data-theme="light"] [data-web] {
-  --web-window-dot: var(--qd-color-neutral-200);
-  --web-window-dot-top: color-mix(in oklab, var(--qd-color-neutral-0) 45%, var(--web-window-dot));
   --web-window-dot-shine: color-mix(in oklab, var(--qd-color-neutral-0) 70%, transparent);
   --web-window-dot-rim: inset 0 -0.5px 0 color-mix(in oklab, var(--qd-color-neutral-1000) 6%, transparent);
 }
 /* With a very subtle glass (design lead, 2026-11-22): a touch lighter at the top, a hairline highlight along the top edge
    and a faint rim (on light, a faint shade at the bottom), in the palette's white and black. */
 .web-window-dot {
-  background: linear-gradient(to bottom, var(--web-window-dot-top), var(--web-window-dot) 70%);
+  --web-window-dot: var(--qd-color-red-400);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--qd-color-neutral-0) 12%, var(--web-window-dot)),
+    var(--web-window-dot) 70%
+  );
   box-shadow: inset 0 0.5px 0 var(--web-window-dot-shine), var(--web-window-dot-rim);
+}
+.web-window-dot + .web-window-dot {
+  --web-window-dot: var(--qd-color-orange-400);
+}
+.web-window-dot + .web-window-dot + .web-window-dot {
+  --web-window-dot: var(--qd-color-green-500);
 }
 
 /* Syntax colors for code (web/lib/code.tsx, design lead, 2026-11-24): VS Code's Dark+ and Light+ roles in the
