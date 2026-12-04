@@ -92,7 +92,7 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
         {headerEl}
         <ul className="columns-1 gap-(--web-card-gap) md:columns-2 lg:columns-3">
           {quotes.map((q) => (
-            <Plate as="li" key={q.quote} className="mb-(--qd-layout-column-gap) break-inside-avoid rounded-xl p-6">
+            <Plate as="li" key={q.quote} className="mb-(--web-card-gap) break-inside-avoid rounded-xl p-6">
               <figure className="flex flex-col gap-6">
                 <blockquote className={cn(type.body, "text-foreground")}>{q.quote}</blockquote>
                 <Author quote={q} />

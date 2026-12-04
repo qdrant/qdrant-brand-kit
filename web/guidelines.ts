@@ -43,8 +43,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Cards sit one step closer than columns",
-        text: "Cards side by side or stacked (bento tiles, card grids, result cards, steps) are 16px apart, one step under the layout's 24px column gap; small stacked option cards are 8px apart. Columns of a layout, like text beside media, keep 24px (--qd-layout-column-gap). Use --web-card-gap for any new grid of cards.",
-        decided: "Design lead, 2026-11-26",
+        text: "Cards side by side or stacked (bento tiles, card grids, result cards, steps) are 16px apart, one step under the layout's 24px column gap; small stacked option cards are 8px apart. In a wall of quote cards, the gap between cards stacked in a column is the same 16px as between columns (2026-12-03). Columns of a layout, like text beside media, keep 24px (--qd-layout-column-gap). Use --web-card-gap for any new grid of cards.",
+        decided: "Design lead, 2026-11-26; quote walls 2026-12-03",
         source: "web/styles/web.css",
       },
       {

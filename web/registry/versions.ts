@@ -109,7 +109,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "community-wall": [
-    { version: "1.3", date: "2026-12-03", changes: ["A photo that fails to load falls back to the initials, and the avatar is silent to screen readers, since the name sits beside it."] },
+    { version: "1.3", date: "2026-12-03", changes: ["A photo that fails to load falls back to the initials, and the avatar is silent to screen readers, since the name sits beside it.", "Cards stacked in a column 16px apart, the same as the columns, instead of 24px."] },
     { version: "1.2", date: "2026-12-02", changes: ["A person's photo from qdrant.tech in the round avatar, their initials until there is one."] },
     { version: "1.1", date: "2026-11-26", changes: ["The quote columns sit 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -341,7 +341,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   testimonials: [
-    { version: "1.6", date: "2026-12-03", changes: ["The large quote one weight lighter than the headings: 400 instead of 500.", "The single quote's opening mark is a square quote mark in indigo, in place of the typed one.", "The large quote one size smaller: H6 up to lg, H5 from lg (was H5 from md, H4 from lg).", "Quote and result's figure in the indigo of the large numbers, --web-number.", "The lead quote proposal discarded."] },
+    { version: "1.6", date: "2026-12-03", changes: ["The large quote one weight lighter than the headings: 400 instead of 500.", "The single quote's opening mark is a square quote mark in indigo, in place of the typed one.", "The large quote one size smaller: H6 up to lg, H5 from lg (was H5 from md, H4 from lg).", "Quote and result's figure in the indigo of the large numbers, --web-number.", "The lead quote proposal discarded.", "In the quote wall, cards stacked in a column 16px apart, the same as the columns, instead of 24px."] },
     { version: "1.5", date: "2026-12-02", changes: ["The single layout's heading block is centered at the new widths: its description up to 56ch, about 77 characters, and its title up to 34ch, about 45."] },
     { version: "1.4", date: "2026-11-30", changes: ["The author's role and company in the sans instead of mono."] },
     { version: "1.3", date: "2026-11-26", changes: ["Quote cards 16px apart instead of 24px in the wall and lead layouts."] },
