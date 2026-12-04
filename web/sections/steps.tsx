@@ -60,10 +60,10 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
       <ol className={cn("grid gap-10 md:gap-0", steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3")}>
-        {/* One line across the steps, each number's tile 8px clear of it on both sides; each step's text keeps 40px
-            clear on its right, so the texts sit 40px apart (design lead, 2026-12-01). */}
+        {/* One line across the steps, each number's tile 8px clear of it on both sides; each step's text keeps 48px
+            clear on its right, so the texts sit 48px apart (design lead, 2026-12-03; 40px from 2026-12-01). */}
         {steps.map((s, i) => (
-          <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-11 md:pr-10">
+          <li key={i} className="relative flex flex-col gap-3 border-t border-(--web-line) pt-11 md:pr-12">
             {/* The number's tile on the line where the node was, centered on it and 8px clear of it, the text 24px
                 under it (design lead, 2026-12-03). */}
             {number(i, "web-tile-clear absolute -top-[20.5px] left-0")}

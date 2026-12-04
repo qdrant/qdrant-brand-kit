@@ -20,7 +20,7 @@ export const steps = defineSection<StepsProps>({
     rules: [
       "Each step leads with its number on an icon tile (IconTile number, the icons' size), in the color families' order: 01 indigo, 02 teal, 03 blue (design lead, 2026-12-03; a mono \"Step 01\" label until then). A label of its own shows under the tile only when the step has one; a title only when the steps need one.",
       "The line is the page's line (web.css), not decoration of its own. In the row and the list, each step's number tile sits on it in the node's place, 8px clear of it (web-tile-clear, design lead, 2026-12-03).",
-      "In a row, the steps' texts sit at least 40px apart, while their lines keep the 16px card gap (design lead, 2026-12-01).",
+      "In a row, the steps' texts sit 48px apart (design lead, 2026-12-03; 40px from 2026-12-01), and the line runs unbroken across them.",
       "Two layouts (design lead, 2026-12-03; the cells and the pipeline were removed): the row, side by side, and the list, down a line beside the heading, for longer steps.",
     ],
     anatomy: [
