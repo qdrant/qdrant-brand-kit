@@ -394,6 +394,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/logo-cloud.tsx",
       },
       {
+        title: "A list's mark is sized to its text",
+        text: "A check, an X or another mark before a list item sits on the 24px icon tile with a 14px icon (IconTile size xs), a little taller than a 14px or 16px item's line, so it balances the text instead of outweighing it: the security checklist and the with and without lists alike. The 32px tile and up are for a card's or a feature's lead icon, beside a title.",
+        decided: "Design lead, 2026-12-02 (with and without) and 2026-12-03 (the security checklist)",
+        source: "web/lib/tone.tsx, web/sections/security-compliance.tsx, web/sections/with-without.tsx",
+      },
+      {
         title: "A tall checklist tile ends in a pattern",
         text: "When a bento's checklist tile is taller than its list, Pixel drift fills its bottom half, faded up into the list, so the space isn't empty. A pattern in a card fades only toward the card's text, to keep it clear; the card's edge with no text keeps the pattern full, with no shade over it (2026-12-01).",
         decided: "Design lead, 2026-11-26 and 2026-12-01",

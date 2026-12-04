@@ -314,7 +314,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "security-compliance": [
-    { version: "1.2", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%."] },
+    { version: "1.2", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%.", "The split layout's checks 14px on 24px tiles instead of 16px on 32px, balanced with the items' 14px text."] },
     { version: "1.1", date: "2026-11-30", changes: ["A feature's tag badge is in Mona Sans instead of mono."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
