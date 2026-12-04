@@ -34,10 +34,10 @@ export function Node({
 }
 
 // The mark before a kicker (design lead, 2026-12-03; the node's hexagon until then): the cube at the center of the
-// logo's brandmark, in the brandmark's own colors (a light top, the amaranth left face and a darker right face; the
-// same in dark and light). It isn't redrawn: the brandmark file (brand-assets/logo/qdrant-brandmark-primary.svg, its
-// 70 by 80 box) is shown through a window around its inner cube (x 22.012 to 47.992, y 25 to 55), where nothing else of
-// the mark reaches. 10px tall, upright like the brandmark. It blinks like a live readout (the Space page's telemetry
+// logo's brandmark (brand-assets/logo/qdrant-brandmark-primary.svg, its inner cube), its three faces in amaranth with
+// more contrast than the logo's, so they read apart at 10px (design lead, 2026-12-03; the logo's own colors before):
+// a light top (400), the left face in the brand amaranth (600) and a dark right face (800), the same in dark and light
+// (styles/web.css, .web-cube). The logo itself keeps its colors. 10px tall, upright like the brandmark. It blinks like a live readout (the Space page's telemetry
 // mark): on, then dim, every 4s (design lead, 2026-12-03; 2s before), each at its own offset so they never flash
 // together (design lead, 2026-11-24); still for reduced motion.
 export function Cube({ className }: { className?: string }) {
@@ -51,11 +51,13 @@ export function Cube({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden
-      viewBox="22.012 25 25.98 30"
+      viewBox="0 0 25.98 30"
       style={{ "--web-node-delay": `${delay}s` } as React.CSSProperties}
       className={cn("web-cube web-cube-blink block h-2.5 w-[9px] shrink-0", className)}
     >
-      <image href="/repo/brand-assets/logo/qdrant-brandmark-primary.svg" width="70" height="80" />
+      <path className="web-cube-top" d="M25.98 7.5 12.99 15 0 7.5 12.99 0Z" />
+      <path className="web-cube-left" d="M12.99 15v15L0 22.5v-15Z" />
+      <path className="web-cube-right" d="M25.98 7.5v15L12.99 30V15Z" />
     </svg>
   )
 }
