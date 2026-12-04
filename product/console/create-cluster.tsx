@@ -48,13 +48,12 @@ import {
   serverlessRegions,
   vcpuOptions,
 } from "../content/console"
-import { CloudLogo } from "../lib/cloud-logo"
+import { CloudLogo, K3sLogo } from "../lib/cloud-logo"
 import {
   icons,
   indigoIcon,
   indigoText,
   InfoLabel,
-  K8sMark,
   pressed,
   selectedTint,
   tint,
@@ -357,7 +356,7 @@ function ProviderCard({
                 className="w-64"
                 aria-label="Hybrid Cloud Environment"
               >
-                <K8sMark className="size-4" />
+                <K3sLogo alt="" className="size-4" />
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

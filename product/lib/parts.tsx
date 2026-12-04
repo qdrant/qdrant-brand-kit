@@ -11,17 +11,16 @@ import {
   DatabaseBackup,
   DatabaseZap,
   FileArchive,
-  FileText,
+  FileSpreadsheet,
   HardDriveUpload,
   Info,
   KeyRound,
-  LockOpen,
-  NotebookText,
+  LockKeyholeOpen,
+  BookText,
   RectangleEllipsis,
   Rocket,
   Server,
   Settings,
-  ShipWheel,
   SquareTerminal,
   Users,
   type LucideIcon,
@@ -59,9 +58,9 @@ export const icons: Record<string, LucideIcon> = {
   "credit-card": CreditCard,
   settings: Settings,
   "circle-help": CircleHelp,
-  "lock-open": LockOpen,
-  "file-text": FileText,
-  "notebook-text": NotebookText,
+  "lock-keyhole-open": LockKeyholeOpen,
+  "file-spreadsheet": FileSpreadsheet,
+  "book-text": BookText,
   "square-terminal": SquareTerminal,
   "rectangle-ellipsis": RectangleEllipsis,
   "file-archive": FileArchive,
@@ -75,6 +74,18 @@ export const tint =
   "bg-(--qd-color-indigo-400)/16 light:bg-(--qd-color-indigo-600)/10"
 export const indigoText =
   "text-(--qd-color-indigo-400) light:text-(--qd-color-indigo-700)"
+// An icon on a circle of its own color, as the Console's Access the Cluster and Getting Started rows draw them
+// (design lead, 2026-12-03): the color at 16% behind the icon in dark, its 50 step behind its 600 in light.
+export const iconTones = {
+  teal: "bg-(--qd-color-teal-500)/16 text-(--qd-color-teal-400) light:bg-(--qd-color-teal-50) light:text-(--qd-color-teal-600)",
+  blue: "bg-(--qd-color-blue-500)/16 text-(--qd-color-blue-400) light:bg-(--qd-color-blue-50) light:text-(--qd-color-blue-600)",
+  indigo:
+    "bg-(--qd-color-indigo-400)/16 text-(--qd-color-indigo-400) light:bg-(--qd-color-indigo-50) light:text-(--qd-color-indigo-600)",
+  orange:
+    "bg-(--qd-color-orange-500)/16 text-(--qd-color-orange-400) light:bg-(--qd-color-orange-50) light:text-(--qd-color-orange-600)",
+} as const
+export type IconTone = keyof typeof iconTones
+
 export const indigoIcon =
   "text-(--qd-color-indigo-400) light:text-(--qd-color-indigo-600)"
 // A pressed toggle (a provider, a region, a vCPU count): the indigo border over the tint.
@@ -92,6 +103,9 @@ export const navButton = cn(
 )
 
 // A status: success in teal on its tint, warning in orange, danger (expired) in red, unknown in gray. The label says it too, so color is never the only cue.
+// Each pill sits on its own color, very subtle (16% in dark, the 50 step in light), as in the Console (design lead,
+// 2026-12-03). The tint is repeated under dark: because the design system's outline badge sets dark:bg-input/30,
+// which otherwise paints every pill the same gray in dark.
 export function StatusBadge({
   tone = "success",
   children,
@@ -105,12 +119,12 @@ export function StatusBadge({
       className={cn(
         "border-transparent",
         tone === "success" &&
-          "bg-(--qd-color-teal-500)/16 text-(--qd-color-teal-400) light:bg-(--qd-color-teal-50) light:text-(--qd-color-teal-800)",
+          "bg-(--qd-color-teal-500)/16 text-(--qd-color-teal-400) dark:bg-(--qd-color-teal-500)/16 light:bg-(--qd-color-teal-50) light:text-(--qd-color-teal-800)",
         tone === "warning" &&
-          "bg-(--qd-color-orange-500)/16 text-(--qd-color-orange-400) light:bg-(--qd-color-orange-50) light:text-(--qd-color-orange-800)",
+          "bg-(--qd-color-orange-500)/16 text-(--qd-color-orange-400) dark:bg-(--qd-color-orange-500)/16 light:bg-(--qd-color-orange-50) light:text-(--qd-color-orange-800)",
         tone === "danger" &&
-          "bg-(--qd-color-red-500)/16 text-(--qd-color-red-400) light:bg-(--qd-color-red-50) light:text-(--qd-color-red-800)",
-        tone === "neutral" && "bg-muted text-muted-foreground"
+          "bg-(--qd-color-red-500)/16 text-(--qd-color-red-400) dark:bg-(--qd-color-red-500)/16 light:bg-(--qd-color-red-50) light:text-(--qd-color-red-800)",
+        tone === "neutral" && "bg-muted text-muted-foreground dark:bg-muted"
       )}
     >
       <span
@@ -146,30 +160,15 @@ export function Tag({
       variant="outline"
       className={cn(
         "border-transparent",
+        // The tint again under dark:, past the outline badge's dark:bg-input/30 (see StatusBadge).
         tone === "indigo"
-          ? cn(tint, indigoText)
-          : "bg-muted text-muted-foreground"
+          ? cn(tint, "dark:bg-(--qd-color-indigo-400)/16", indigoText)
+          : "bg-muted text-muted-foreground dark:bg-muted"
       )}
     >
       {dot && <span aria-hidden className="size-1.5 rounded-full bg-current" />}
       {children}
     </Badge>
-  )
-}
-
-// The k3s mark of a Hybrid Cloud environment: it has no Lucide icon, so a ship's wheel on the mark's yellow (orange
-// in the palette) stands in for it.
-export function K8sMark({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "flex size-5 shrink-0 items-center justify-center rounded-sm bg-(--qd-color-orange-400) text-(--qd-color-neutral-950) light:bg-(--qd-color-orange-500)",
-        className
-      )}
-    >
-      <ShipWheel className="size-3.5" />
-    </span>
   )
 }
 
