@@ -32,17 +32,18 @@ function EmailForm({ placeholder, submit, className }: { placeholder: string; su
 // A newsletter sign-up (2026-11-21): one email field and one button, with the footer's title and line. Not wired:
 // a page connects it.
 // The band (design lead, 2026-12-04): the title and line on the left, the line at the reading measure like all running
-// text, and the form centered in its cell on the right, between hairlines; stacked under lg. The card, the same on a
-// plate, was removed the same day.
+// text, and the form centered in its cell on the right, between hairlines; stacked under lg. Its cells have 64px above
+// and below from lg, 48px under it (design lead, 2026-12-04; 40px before). The card, the same on a plate, was removed
+// the same day.
 export function Newsletter({ title, description, placeholder = "Enter your email", submit = "Subscribe", theme, surface, pattern, cardPattern, id, className }: NewsletterProps) {
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className}>
       <div className="web-grid grid-cols-1 lg:grid-cols-2">
-        <div className="flex flex-col gap-2 px-6 py-10">
+        <div className="flex flex-col gap-2 px-6 py-12 lg:py-16">
           <h2 className={heading.card}>{title}</h2>
           {description && <p className={cn(type.body, "text-pretty")}>{description}</p>}
         </div>
-        <div className="flex items-center px-6 py-10 lg:justify-center">
+        <div className="flex items-center px-6 py-12 lg:justify-center lg:py-16">
           <EmailForm placeholder={placeholder} submit={submit} />
         </div>
       </div>

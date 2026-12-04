@@ -263,7 +263,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   newsletter: [
-    { version: "2.0", date: "2026-12-04", changes: ["The card layout, on a plate, left the library, and so did the layout prop: the newsletter is the band (design lead, 2026-12-04).", "The line stops at the reading measure, 52ch, like all running text, instead of 576px.", "The form sits centered in its cell from lg instead of at its right edge (design lead, 2026-12-04)."] },
+    { version: "2.0", date: "2026-12-04", changes: ["The card layout, on a plate, left the library, and so did the layout prop: the newsletter is the band (design lead, 2026-12-04).", "The line stops at the reading measure, 52ch, like all running text, instead of 576px.", "The form sits centered in its cell from lg instead of at its right edge (design lead, 2026-12-04).", "More room above and below in its cells: 64px from lg and 48px under it, instead of 40px (design lead, 2026-12-04)."] },
     { version: "1.1", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
