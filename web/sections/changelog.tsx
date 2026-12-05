@@ -106,7 +106,7 @@ function Feed({ entries, products, emptyText }: { entries: ChangelogEntry[]; pro
                     </div>
                     {!version && <h3 className={heading.card}>{e.title}</h3>}
                     {e.highlights && (
-                      <ul className={cn(type.small, "flex list-disc flex-col gap-1.5 pl-5 marker:text-(--web-line-strong)")}>
+                      <ul className={cn(type.small, "flex list-disc flex-col gap-1.5 pl-5")}>
                         {e.highlights.map((t) => (
                           <li key={t}>
                             <Inline text={t} />

@@ -45,7 +45,7 @@ function Questions({ items }: { items: FaqItem[] }) {
               </p>
             )}
             {item.list && (
-              <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-(--web-line-strong)">
+              <ul className="flex list-disc flex-col gap-2 pl-5">
                 {item.list.map((li) => (
                   <li key={li}>
                     <Inline text={li} />

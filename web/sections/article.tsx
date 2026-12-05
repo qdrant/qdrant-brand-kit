@@ -74,7 +74,7 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
           case "list": {
             const List = block.ordered ? "ol" : "ul"
             return (
-              <List key={i} className={cn(text, "flex flex-col gap-2 pl-5", block.ordered ? "list-decimal" : "list-disc marker:text-(--web-indigo-text)")}>
+              <List key={i} className={cn(text, "flex flex-col gap-2 pl-5", block.ordered ? "list-decimal" : "list-disc")}>
                 {block.items.map((item) => (
                   <li key={item} className="pl-1">
                     <Inline text={item} />
@@ -118,7 +118,7 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
                     <Inline text={block.text} />
                   </p>
                   {block.items && (
-                    <ul className={cn(text, "flex list-disc flex-col gap-2 pl-5 marker:text-muted-foreground")}>
+                    <ul className={cn(text, "flex list-disc flex-col gap-2 pl-5")}>
                       {block.items.map((item) => (
                         <li key={item} className="pl-1">
                           <Inline text={item} />

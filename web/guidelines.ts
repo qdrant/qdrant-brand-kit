@@ -157,6 +157,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css",
       },
       {
+        title: "Bullets take their text's color",
+        text: "A list's bullet is the same color as its text, never indigo or amaranth and never a line color: the browser's own marker, with no color of its own (no marker: class), in the post's and legal pages' lists, a note's list, the changelog's highlights and the FAQ's answers alike. A number in an ordered list does the same.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/sections/article.tsx (Prose), web/sections/changelog.tsx, web/sections/faq.tsx",
+      },
+      {
         title: "Amaranth is the accent",
         text: "For the primary button, highlights and small brand marks. Never a flat fill behind text, and no gradient on text. Red is for errors. The design system's components are indigo by default (they're the product's), so a page's root sets data-context=\"marketing\" next to data-web, and its buttons, focus and checks turn amaranth. Product screens shown on a page keep data-context=\"product\", so they stay indigo.",
         decided: "Design lead, 2026-11-23",
