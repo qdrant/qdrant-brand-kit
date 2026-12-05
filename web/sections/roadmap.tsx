@@ -37,7 +37,7 @@ export type RoadmapStage = {
 export type RoadmapProps = SectionProps & {
   // No heading of its own: a page puts a Page header above it (the heading variant was rejected, design lead,
   // 2026-12-05).
-  // The products (the first is chosen at first), each with its icon and color.
+  // The products (the first is chosen at first), each with its color.
   products: ProductOption[]
   stages: RoadmapStage[]
   // What shows when the chosen product has no plans.

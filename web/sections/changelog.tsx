@@ -84,7 +84,8 @@ function Feed({ entries, products, emptyText }: { entries: ChangelogEntry[]; pro
         <section key={month.label} className="flex flex-col gap-8">
           <h2 className={heading.card}>{month.label}</h2>
           {/* The date right beside its node, 16px from it, in a 4rem column (design lead, 2026-12-05); each node in its
-              product's color, the newest full and the rest softer. */}
+              product's color, the newest full and the rest softer. From md the date and the node center on the product's
+              pill (24px tall) beside them; on phones the node centers on the date, which has its own row. */}
           <ol className="relative flex flex-col">
             <span aria-hidden className="absolute top-2 bottom-0 left-[3px] w-px bg-(--web-line) md:left-[calc(4rem+3px)]" />
             {month.items.map((e, i) => {
@@ -92,14 +93,14 @@ function Feed({ entries, products, emptyText }: { entries: ChangelogEntry[]; pro
               const version = isVersion(e.title)
               return (
                 <li key={e.id} id={e.id} className="relative grid gap-3 pb-12 pl-8 last:pb-0 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-0 md:pl-0">
-                  <Node clear quiet={!(m === 0 && i === 0)} color={p ? productColor(p.tone) : undefined} className="absolute top-1.5 left-0 md:left-16" />
-                  <time dateTime={e.date} className="text-sm text-muted-foreground md:pr-4 md:text-right">
+                  <Node clear quiet={!(m === 0 && i === 0)} color={p ? productColor(p.tone) : undefined} className="absolute top-1.5 left-0 md:top-2 md:left-16" />
+                  <time dateTime={e.date} className="text-sm text-muted-foreground md:pr-4 md:text-right md:leading-6">
                     {dayOf(e.date)}
                   </time>
                   <div className="flex min-w-0 flex-col gap-4 md:pl-10">
                     {/* The product's name with its version beside it (design lead, 2026-12-05), then the kind. */}
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                      {p && <ProductTag product={p} />}
+                      {p && <ProductTag product={p} bare />}
                       {version && <h3 className="font-mono text-sm text-foreground">{e.title}</h3>}
                       {e.kind && <span className={cn(type.xsmall, "font-mono uppercase")}>{e.kind}</span>}
                     </div>

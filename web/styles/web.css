@@ -381,6 +381,11 @@
   --web-tone-pink-bg: color-mix(in oklab, var(--qd-color-pink-975) 70%, var(--background));
   --web-tone-pink-edge: color-mix(in oklab, var(--qd-color-pink-950) 70%, transparent);
   --web-tone-pink-fg: var(--qd-color-pink-400);
+  /* Amaranth, only as a product among products (Qdrant in the changelog and the roadmap, design lead, 2026-12-05):
+     its hexagon, nodes and pill. Never an icon's family. */
+  --web-tone-amaranth-bg: color-mix(in oklab, var(--qd-color-amaranth-975) 70%, var(--background));
+  --web-tone-amaranth-edge: color-mix(in oklab, var(--qd-color-amaranth-950) 70%, transparent);
+  --web-tone-amaranth-fg: var(--qd-color-amaranth-400);
   /* Error (design lead, 2026-12-02): not a family to cycle through, only for what's wrong or against, like the X
      before a case against. Its icon is the design system's --destructive, red-400 on dark and red-700 on light. */
   --web-tone-error-bg: color-mix(in oklab, var(--qd-color-red-975) 70%, var(--background));
@@ -395,6 +400,7 @@
   --web-tone-green-text: var(--qd-color-green-400);
   --web-tone-orange-text: var(--qd-color-orange-400);
   --web-tone-pink-text: var(--qd-color-pink-400);
+  --web-tone-amaranth-text: var(--qd-color-amaranth-400);
   --web-tone-error-text: var(--destructive);
 }
 [data-web][data-theme="light"],
@@ -421,6 +427,9 @@
   --web-tone-pink-bg: var(--qd-color-pink-50);
   --web-tone-pink-edge: var(--qd-color-pink-100);
   --web-tone-pink-fg: var(--qd-color-pink-600);
+  --web-tone-amaranth-bg: var(--qd-color-amaranth-50);
+  --web-tone-amaranth-edge: var(--qd-color-amaranth-100);
+  --web-tone-amaranth-fg: var(--qd-color-amaranth-600);
   --web-tone-error-bg: var(--qd-color-red-50);
   --web-tone-error-edge: var(--qd-color-red-100);
   --web-tone-error-fg: var(--destructive);
@@ -431,6 +440,7 @@
   --web-tone-green-text: var(--qd-color-green-700);
   --web-tone-orange-text: var(--qd-color-orange-700);
   --web-tone-pink-text: var(--qd-color-pink-700);
+  --web-tone-amaranth-text: var(--qd-color-amaranth-700);
 }
 .web-tone-indigo {
   --tone-bg: var(--web-tone-indigo-bg);
@@ -479,6 +489,12 @@
   --tone-edge: var(--web-tone-pink-edge);
   --tone-fg: var(--web-tone-pink-fg);
   --tone-text: var(--web-tone-pink-text);
+}
+.web-tone-amaranth {
+  --tone-bg: var(--web-tone-amaranth-bg);
+  --tone-edge: var(--web-tone-amaranth-edge);
+  --tone-fg: var(--web-tone-amaranth-fg);
+  --tone-text: var(--web-tone-amaranth-text);
 }
 /* Icon lines are pixel perfect (design lead, 2026-11-22): a Lucide icon's line is always 1px, 1.5px or 2px, by the icon's
    size: 1px up to 18px (12, 14, 16, 18), 1.5px from 20 to 32px (20, 24, 32), 2px from 40px. The icon is a size
@@ -562,9 +578,6 @@
      neutral that keeps 3:1 on the card, so they read as data, not as disabled (design lead, 2026-12-03). */
   --web-chart-qdrant: var(--qd-color-amaranth-500);
   --web-chart-other: var(--qd-color-neutral-600);
-  /* Qdrant's color as a product among products (the changelog's and roadmap's icons and nodes, design lead,
-     2026-12-05): amaranth at the step the tones' icons use, 400 on dark and 600 on light. */
-  --web-product-amaranth: var(--qd-color-amaranth-400);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -576,7 +589,6 @@
   --web-success: var(--qd-color-teal-600);
   --web-chart-qdrant: var(--qd-color-amaranth-600);
   --web-chart-other: var(--qd-color-neutral-500);
-  --web-product-amaranth: var(--qd-color-amaranth-600);
 }
 /* The selected pill in a row of tabs or a toggle (a code panel's language, a chart's option, grid or list), design lead,
    2026-11-22: a clear fill that stands out on a card, neutral-800 on dark and neutral-100 on light, with the text
