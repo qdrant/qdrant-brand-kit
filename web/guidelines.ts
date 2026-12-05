@@ -515,7 +515,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "What isn't built yet has a dashed edge",
-        text: "A card for work that isn't real yet, like a roadmap's planned stage, keeps the plate's fill and shadow with its edge dashed, in the stronger line (--web-line-strong) so the dashes read. What's being built now, or shipped, keeps the solid edge.",
+        text: "A card for work that isn't real yet, like a roadmap's planned stage, keeps the plate's fill and shadow with its edge dashed: 4px dashes 8px apart, on the spacing scale (a step wider than a browser's dashed border, 3px apart), in the stronger line (--web-line-strong) so the dashes read. What's being built now, or shipped, keeps the solid edge.",
         decided: "Design lead, 2026-12-05",
         source: "web/styles/web.css (.web-plate-dashed), web/sections/roadmap.tsx",
       },

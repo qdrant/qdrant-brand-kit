@@ -253,10 +253,23 @@
   box-shadow: var(--web-plate-shadow);
 }
 /* A plate for what isn't real yet (a roadmap's planned work, design lead, 2026-12-05): its edge dashed, in the stronger
-   line so the dashes read. */
+   line so the dashes read: 4px dashes 8px apart, the spacing scale's steps (a step wider than the browser's dashed
+   border, 3px apart, at the design lead's ask that day). A border can't set its gap, so the edge is drawn: the border
+   turns clear, and a layer over it, the plate's size, shows the line's color through a dashed rounded rectangle (its
+   stroke 2px on the outer edge, so 1px shows inside, rx the plate's 8px corner). The plate clips at its outer edge
+   instead of inside the border, so the layer shows. */
 .web-plate.web-plate-dashed {
-  border-style: dashed;
-  border-color: var(--web-line-strong);
+  border-color: transparent;
+  overflow: clip;
+  overflow-clip-margin: border-box;
+}
+.web-plate.web-plate-dashed::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: var(--web-line-strong);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8' fill='none' stroke='black' stroke-width='2' stroke-dasharray='4 8'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
 /* A tray: a framed holder for media, tabs and panels, 4px inside its line (design lead, 2026-12-03; 6px until then).
    What it holds is rounded 4px less than the tray: a tray around an 8px card is var(--radius-xl) + 4px. */
