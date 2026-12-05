@@ -43,6 +43,7 @@ export const signupForm = defineSection<SignupFormProps>({
       "Fields, labels and options exactly as the site's form, in its order.",
       "Benefits are the program's own; icons on tiles in color (application) or numbers in mono (waitlist).",
       "Application: the benefits sit on hairlines like the waitlist's reasons, each icon's tile where the waitlist has its number, never on plates, so they don't compete with the form's plate (design lead, 2026-12-05).",
+      "The form sits 96px from the content beside it from lg (the benefits, or the heading when there are none), wider than the website's 64px between blocks side by side (design lead, 2026-12-05).",
       "The form isn't wired: a page connects it.",
     ],
     anatomy: [

@@ -49,7 +49,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Two blocks side by side are 64px apart",
-        text: "Wherever two blocks of content sit side by side from lg (a heading beside its steps, list, form, FAQ or tabs; text beside code, a terminal or a visual; a split heading, its title beside its text; a promo's text beside its cover; a group's title beside its cards; a sidebar beside an article), they're 64px apart, the same in every section, instead of the layout's 24px column gap, which read too tight. Under lg they stack with their own gap. Cards keep their 16px.",
+        text: "Wherever two blocks of content sit side by side from lg (a heading beside its steps, list, form, FAQ or tabs; text beside code, a terminal or a visual; a split heading, its title beside its text; a promo's text beside its cover; a group's title beside its cards; a sidebar beside an article), they're 64px apart, the same in every section, instead of the layout's 24px column gap, which read too tight. Under lg they stack with their own gap. Cards keep their 16px. The one exception is the sign-up form, whose form sits 96px from the content beside it (2026-12-05).",
         decided: "Design lead, 2026-12-03",
         source: "web/styles/web.css (--web-split-gap)",
       },
