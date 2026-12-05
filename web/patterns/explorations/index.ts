@@ -9,6 +9,7 @@ import { instrumentPatterns } from "./instruments"
 import { qbotPeek } from "./qbot"
 import { referencePatterns } from "./references"
 import { signaturePatterns } from "./signature"
+import { hexParts, hexPartsBand, hexPartsTrail, hexPartsTrailBand } from "./hex-parts"
 import { spacePatterns } from "./space"
 
 // Patterns being explored, not approved: they show only in the studio's Patterns tab, marked Exploring, and not in
@@ -791,6 +792,10 @@ export const explorations: PatternDefinition[] = [
   }),
   // The simplest options from the studio's Space page, polished (space.tsx).
   ...spacePatterns,
+  hexParts,
+  hexPartsTrail,
+  hexPartsBand,
+  hexPartsTrailBand,
   // The space set: hexagons, planets, orbits, a rocket and noise, each with a hover moment (cosmos.tsx).
   ...cosmosPatterns,
   // From the references the team shared (references.tsx).

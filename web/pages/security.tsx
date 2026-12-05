@@ -55,6 +55,9 @@ export function SecurityPage() {
       )}
       <Bento
         layout="cards"
+        // An anchor for the compliance card, which leads this section (home relaunch, Dec 4: the home page's
+        // Compliance tile links here). The live page has no anchor yet; the relaunch builds it from this page.
+        id="compliance"
         label={securityEnterprise.label}
         media={false}
         cards={securityEnterprise.cards.map((card, i) =>

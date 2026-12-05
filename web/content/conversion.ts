@@ -16,6 +16,8 @@ export type Quote = {
   role?: string
   company?: string
   handle?: string
+  // The published case study the quote comes from (proposal, PMM 2026-12-03): Testimonials links it under the author.
+  link?: { label: string; href: string }
 }
 
 // Home: the Canva quote under "Enterprise-ready tooling" (no person is named on the site).

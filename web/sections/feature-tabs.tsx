@@ -15,6 +15,7 @@ import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { Node } from "../lib/node"
 import { tabClass, tabListClass } from "../lib/tabs"
+import { useReducedMotion } from "../lib/use-reduced-motion"
 import { useTabRow } from "../lib/use-tab-row"
 
 export type FeatureTabsProps = SectionProps & {
@@ -24,6 +25,10 @@ export type FeatureTabsProps = SectionProps & {
   // top (kept 2026-12-01): the titles as a row of tabs on a tray above the media, the active one's text
   // beside them. The app window layout was dropped (design lead, 2026-11-30).
   layout?: "vertical" | "top"
+  // autoplay (proposal, PMM 2026-12-04, from Meina and Daniel's 1:1): milliseconds per tab. The tabs advance on their
+  // own, with a progress line on the active one, pause while the pointer is over the section, and stop for good once
+  // the reader picks one. Still for reduced motion.
+  autoplay?: number
 }
 
 // The active item's media: its visual (a product screen or diagram from web/visuals) on a plate in a tray that hugs
@@ -50,9 +55,25 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // Features as a list on the left that switches the media on the right (2026-11-21). The active item shows its
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
-export function FeatureTabs({ header, items, layout = "vertical", theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+export function FeatureTabs({ header, items, layout = "vertical", autoplay, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
   const tabRow = useTabRow()
-  const [active, setActive] = React.useState(0)
+  const [active, setTab] = React.useState(0)
+  const [held, setHeld] = React.useState(false)
+  const [hover, setHover] = React.useState(false)
+  const still = useReducedMotion()
+  const playing = Boolean(autoplay) && !held && !hover && !still
+  React.useEffect(() => {
+    if (!playing) return
+    const t = window.setTimeout(() => setTab((i) => (i + 1) % items.length), autoplay)
+    return () => window.clearTimeout(t)
+  }, [playing, active, autoplay, items.length])
+  const setActive = (i: number) => {
+    setHeld(true)
+    setTab(i)
+  }
+  const progress = playing ? (
+    <span key={active} aria-hidden className="web-tab-progress" style={{ animationDuration: `${autoplay}ms` }} />
+  ) : null
   const current = items[active]
   const headerAction = header.action ? (
     <LinkButton href={header.action.href} variant="secondary">
@@ -64,7 +85,7 @@ export function FeatureTabs({ header, items, layout = "vertical", theme, surface
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} align="center" className="mx-auto" />
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-8" onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
           <div role="tablist" ref={tabRow} className={cn(tabListClass, "self-center")}>
             {items.map((item, i) => {
               const on = i === active
@@ -101,7 +122,7 @@ export function FeatureTabs({ header, items, layout = "vertical", theme, surface
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)">
+      <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)">
         <ul role="tablist" aria-orientation="vertical" className="flex flex-col border-l border-(--web-line)">
           {items.map((item, i) => {
             const on = i === active
@@ -119,6 +140,7 @@ export function FeatureTabs({ header, items, layout = "vertical", theme, surface
                     {item.title}
                   </span>
                   {on && item.text && <span className={type.small}>{item.text}</span>}
+                  {on && progress}
                 </button>
                 {on && item.link && (
                   <ArrowLink href={item.link.href} className="mb-3.5 ml-6 text-sm">

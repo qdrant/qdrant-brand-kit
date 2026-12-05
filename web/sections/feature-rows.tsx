@@ -20,30 +20,45 @@ export type FeatureRowsProps = SectionProps & {
   rows: Feature[]
   // Which side the first row's media is on; the rows alternate from there.
   start?: "media-right" | "media-left"
+  // closing (proposal, PMM 2026-12-04, Meina and Daniel's 1:1): a line and a button in their own block beside the
+  // heading, so the heading stands alone as a title, with a rule before the rows.
+  closing?: { text: string; action: { label: string; href: string } }
 }
 
 // Features one per row, text beside media, alternating sides (2026-11-21). Each row's media sits on a plate in a
 // tray: the row's `visual` (a product screen or diagram from web/visuals), or a placeholder until a page supplies
 // one. A row can start with its icon on a tile (never a number); it can carry a tag, labeled points and an id to jump to.
-export function FeatureRows({ header, rows, start = "media-right", theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
+export function FeatureRows({ header, rows, start = "media-right", closing, theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
-      {header && (
-        <SectionHeader
-          layout="split"
-          kicker={header.kicker}
-          title={header.title}
-          description={header.description}
-          actions={
-            header.action ? (
-              <LinkButton href={header.action.href} variant="secondary">
-                {header.action.label}
+      {(header || closing) && (
+        <div className={cn(header && closing && "grid items-center gap-8 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)")}>
+          {header && (
+            <SectionHeader
+              layout={closing ? "stacked" : "split"}
+              kicker={header.kicker}
+              title={header.title}
+              description={header.description}
+              actions={
+                header.action ? (
+                  <LinkButton href={header.action.href} variant="secondary">
+                    {header.action.label}
+                  </LinkButton>
+                ) : undefined
+              }
+            />
+          )}
+          {closing && (
+            <Plate className="flex flex-col items-start gap-5 rounded-xl p-8">
+              <p className={heading.card}>{closing.text}</p>
+              <LinkButton href={closing.action.href} variant="secondary">
+                {closing.action.label}
               </LinkButton>
-            ) : undefined
-          }
-        />
+            </Plate>
+          )}
+        </div>
       )}
-      <div className="flex flex-col gap-16 lg:gap-24">
+      <div className={cn("flex flex-col gap-16 lg:gap-24", closing && "web-rule web-bleed pt-12 lg:pt-16")}>
         {rows.map((row, i) => {
           const mediaLeft = (i % 2 === 0) === (start === "media-left")
           const single = !header && rows.length === 1

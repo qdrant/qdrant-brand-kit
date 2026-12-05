@@ -658,6 +658,7 @@
   --web-scene-bright: var(--qd-color-indigo-300);
   --web-scene-accent: var(--qd-color-amaranth-500);
   --web-scene-plum: var(--qd-color-purple-800);
+  --web-scene-series-1: var(--qd-color-teal-400);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -673,6 +674,7 @@
   --web-scene-bright: var(--qd-color-indigo-600);
   --web-scene-accent: var(--qd-color-amaranth-600);
   --web-scene-plum: var(--qd-color-purple-200);
+  --web-scene-series-1: var(--qd-color-teal-600);
 }
 /* The depth haze, subtle (design lead, 2026-11-22): the shader at half strength (40% on light) over the card's fill. */
 .web-depth-haze {
@@ -807,7 +809,6 @@
 .web-sp-dither {
   --web-scene-bg: var(--background);
 }
-
 /* Depth haze on light (2026-11-23, exploring: it changes the design lead's approved pattern, so it needs his yes). On white,
    the stars in neutral 700 and 400 read as specks of dust, and indigo 50 and 100 at 40% as smudges. Here the stars
    are indigo, like the other patterns' marks on light, the haze a step deeper, and the layer at 80% (from 40%), so
@@ -1084,5 +1085,69 @@
   .web-constellation {
     stroke-dashoffset: 0;
     animation: none;
+  }
+}
+
+/* Proposal (PMM, 2026-12-04, Neil in the Homepage Brief review): a light beam that runs around the hero's primary
+   button, so the main way into Qdrant Cloud draws the eye. Hero's `beam` prop; still for reduced motion. */
+@property --web-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.web-beam {
+  position: relative;
+  display: inline-flex;
+  border-radius: calc(var(--radius-md) + 2px);
+  padding: 1.5px;
+  background: conic-gradient(from var(--web-beam-angle), transparent 0deg 300deg, var(--web-indigo) 330deg, white 345deg, transparent 360deg);
+  animation: web-beam 3.2s linear infinite;
+}
+@keyframes web-beam {
+  to {
+    --web-beam-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-beam {
+    animation: none;
+    background: none;
+  }
+}
+
+/* Exploration (PMM, 2026-12-04, Neil's ask): Hex parts behind the home relaunch hero, muted so the hexagon visual and
+   the copy stay in front (web/patterns/explorations/hex-parts.tsx). */
+.web-hex-parts {
+  opacity: 0.35;
+}
+[data-web][data-theme="light"] .web-hex-parts,
+[data-theme="light"] [data-web] .web-hex-parts {
+  opacity: 0.5;
+}
+/* The beam around the agent prompt (Neil, 2026-12-04): the prompt's own radius, and its fill so the light stays on
+   the edge. */
+.web-beam--prompt {
+  border-radius: calc(var(--radius-lg) + 2px);
+}
+.web-beam--prompt > * {
+  background: var(--background);
+}
+
+/* Proposal (PMM, 2026-12-04): the progress line under an auto-advancing tab (FeatureTabs `autoplay`). */
+.web-tab-progress {
+  display: block;
+  height: 2px;
+  margin-top: 4px;
+  border-radius: 1px;
+  background: var(--web-indigo);
+  transform-origin: left;
+  animation: web-tab-progress linear forwards;
+}
+@keyframes web-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

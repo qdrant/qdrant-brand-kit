@@ -66,6 +66,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   bento: [
+    { version: "1.6", date: "2026-12-04", changes: ["Proposal: a tile can take a link (href).", "Proposal: the heading's button sits level with the top of the heading instead of its last line.", "Proposal: compact cards (compact), with less padding, shorter media slots, and rows sized to their content; in the checklist layout, tighter tiles.", "Proposal: a three-card arrangement, three thirds with media on top.", "Proposal: in the checklist layout, a tile can carry a line, a checklist of details, and a link beside its visual; with two tiles, both are wide.", "Proposal: the checklist tile can hold a visual under its list, and with four tiles they form a two-by-two grid beside it.", "Proposal: a rich tile's link sits at the tile's foot, so the links in a row line up.", "Proposal: a rich tile's line sits close under its title."] },
     { version: "1.5", date: "2026-12-03", changes: ["With no heading, a label gives the cards an H2 that only screen readers read.", "Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again)."] },
     { version: "1.4", date: "2026-12-02", changes: ["The six-card bento rearranged after the design lead's reference: a tall card, a wide one over two small ones, then a wide and a small one, every card with media and the rows the same height.", "A card's line can mark links and code.", "The heading is optional; a card can have a tag above its title, a link under its text and its own visual in its media slot; with media={false}, a slot without a visual stays empty."] },
     { version: "1.3", date: "2026-12-01", changes: ["A bento card's icon bare, without a tile, at its title's 20px.", "The checklist tile's Pixel drift runs full to the tile's bottom edge, fading only up toward the list."] },
@@ -166,6 +167,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-rows": [
+    { version: "1.5", date: "2026-12-04", changes: ["Proposal: a block beside the heading with a line and a button on a plate (closing), and a rule between them and the rows."] },
     { version: "1.4", date: "2026-12-01", changes: ["Feature rows without numbers before their titles.", "Feature row titles one step under the section's H2 at every width, 32px on desktop."] },
     { version: "1.3", date: "2026-11-30", changes: ["A row's text shows `code` in mono on a muted fill and **bold** in the text color."] },
     { version: "1.2", date: "2026-11-26", changes: ["Without a header, a row's title is the section's h2, and a lone row is the whole section: its tag as the kicker, its title at section size and its link as a button.", "On phones a row holds one column, so a wide visual no longer stretches it."] },
@@ -173,6 +175,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-tabs": [
+    { version: "1.9", date: "2026-12-04", changes: ["Proposal, off by default: autoplay advances the vertical tabs on a timer, with a progress line on the active tab, pausing on hover and stopping at the first click or under reduced motion (Homepage Brief review, 2026-12-03)."] },
     { version: "1.8", date: "2026-12-03", changes: ["On phones the tabs on top stay on one line and scroll and swipe, the selected one kept in view, instead of wrapping (design lead, 2026-12-03)."] },
     { version: "1.7", date: "2026-12-02", changes: ["Every node filled in indigo; the tabs that aren't selected in a softer indigo.", "Centered, its description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px.", "The tabs on top wrap onto another line on phones instead of scrolling sideways."] },
     { version: "1.6", date: "2026-12-01", changes: ["Feature tabs' tabs-on-top layout kept.", "In the vertical layout the rail stops 8px short of each node on both sides."] },
@@ -195,6 +198,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
+    { version: "1.8", date: "2026-12-04", changes: ["Proposal, off by default: beam draws a slow light around the agent prompt (\"prompt\", Neil, 2026-12-04: Start Free is already obvious as the colored button) or the primary button (\"primary\"), still under reduced motion (Homepage Brief review, 2026-12-03)."] },
     { version: "1.7", date: "2026-12-03", changes: ["Properties, JSON keys and shell flags in its code keep the text color instead of cyan, which left the palette (design lead, 2026-12-03)."] },
     { version: "1.6", date: "2026-12-02", changes: ["Every piece of code has a copy button: the code panel's at its title bar's right, or in its top-right corner without one.", "Long lines of code wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text.", "The centered layout's description wraps at 56ch, about 77 characters (about 630px at 18px), instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.5", date: "2026-12-01", changes: ["In the wide layout, the title and the text sit side by side 64px apart from 1280px, the title taking 60% and the text 40%; below that the text stacks under the title.", "The note under the buttons uses the small text style, so it wraps at the reading measure."] },
@@ -227,6 +231,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "logo-cloud": [
+    { version: "1.5", date: "2026-12-04", changes: ["Proposal, off by default: in the grid, quotes marks the logos that have a customer quote with an indigo dot and shows the quote under the grid on hover or focus."] },
     { version: "1.4", date: "2026-12-02", changes: ["Takes a partner's or an integration's logo (brand), in one muted color, the text color on hover."] },
     { version: "1.3", date: "2026-12-01", changes: ["An optional short heading in the h6 style sits on the left above the logos, with the link on the right.", "The grid holds only logos: its link moves above the grid, and the last logo spans what its row has left, so no cell is empty.", "Columns count the logos only, so twelve logos sit six across."] },
     { version: "1.2", date: "2026-11-26", changes: ["In the grid, a logo with a case study is a link: on hover its cell shows an arrow in the corner and a soft indigo light from the bottom.", "The grid's link is its last cell, centered, and its columns follow the number of cells so the last row is full; cells are 96px tall instead of 112px.", "Logos are sized by area instead of height, from 16 to 40px tall, so a wide wordmark sits shorter than a square mark."] },
@@ -339,6 +344,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   testimonials: [
+    { version: "1.6", date: "2026-12-04", changes: ["Proposal: a quote can take a link to its case study.", "Proposal (lead layout): every quote opens with its company's logo, larger and in the text color, and sits between indigo quotation marks; under it, the author's name, title and case study link, with no avatar and no company repeated. Elsewhere the author line names role and company together."] },
     { version: "1.5", date: "2026-12-02", changes: ["The single layout's heading block is centered at the new widths: its description up to 56ch, about 77 characters, and its title up to 34ch, about 45."] },
     { version: "1.4", date: "2026-11-30", changes: ["The author's role and company in the sans instead of mono."] },
     { version: "1.3", date: "2026-11-26", changes: ["Quote cards 16px apart instead of 24px in the wall and lead layouts."] },
