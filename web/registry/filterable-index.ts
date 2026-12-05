@@ -37,7 +37,7 @@ export const filterableIndex = defineSection<FilterableIndexProps>({
       "Options in one group widen the results; groups narrow them. Filtering runs in the browser.",
       "No pagination: every result shows on one page.",
       "The count follows the filters; an empty result offers to clear them.",
-      "Each card leads with the company's logo in one color, in the text color, at an even optical size in a 32px row (design lead, 2026-12-05). A company the logo library doesn't have shows its name in its place.",
+      "Each card leads with the company's logo at an even optical size in a 32px row: in its colors on light and in white on dark, where most color files lose their dark parts (design lead, 2026-12-05). A company the logo library doesn't have shows its name in its place.",
       "On phones the filter groups scroll sideways above the results.",
     ],
     anatomy: [

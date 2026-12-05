@@ -194,11 +194,15 @@ export function FilterableIndex({
                     view === "grid" ? "flex-col gap-4 p-5" : "flex-col gap-2 p-5 md:flex-row md:items-center md:gap-6"
                   )}
                 >
-                  {/* The company's logo in one color, in the text color (design lead, 2026-12-05); its name stands in when
-                      the library has no logo for it (Bloop, whose logo on the site is a PNG). */}
+                  {/* The company's logo in its colors on light and in white on dark, where most color files lose their
+                      dark parts (design lead, 2026-12-05); its name stands in when the library has no logo for it (Bloop,
+                      whose logo on the site is a PNG). */}
                   <span className={cn("flex h-8 items-center", view === "list" && "md:w-44 md:shrink-0")}>
                     {item.logo && customerLogos.some((l) => l.id === item.logo) ? (
-                      <CustomerLogo id={item.logo} version="mono" className="w-auto max-w-36 text-foreground" style={{ height: logoHeight(item.logo) }} />
+                      <>
+                        <CustomerLogo id={item.logo} version="color" className="hidden w-auto max-w-36 light:block" style={{ height: logoHeight(item.logo) }} />
+                        <CustomerLogo id={item.logo} version="light" className="w-auto max-w-36 light:hidden" style={{ height: logoHeight(item.logo) }} />
+                      </>
                     ) : (
                       <span className="font-display text-lg font-medium tracking-tight text-foreground">{item.name}</span>
                     )}
