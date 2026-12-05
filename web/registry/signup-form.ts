@@ -13,7 +13,7 @@ export const signupForm = defineSection<SignupFormProps>({
     {
       id: "application",
       name: "Application",
-      description: "The program's benefits down a vertical line, each icon's tile on it, beside the application form (Qdrant for Startups).",
+      description: "The program's benefits on hairlines, each with its icon's tile, beside the application form (Qdrant for Startups).",
       props: {
         layout: "application",
         header: { title: startups.title, description: startups.description },
@@ -42,16 +42,16 @@ export const signupForm = defineSection<SignupFormProps>({
     rules: [
       "Fields, labels and options exactly as the site's form, in its order.",
       "Benefits are the program's own; icons on tiles in color (application) or numbers in mono (waitlist).",
-      "Application: the benefits sit on a vertical line, each icon's tile on it 8px clear, like the steps' list, never on plates, so they don't compete with the form's plate (design lead, 2026-12-05).",
+      "Application: the benefits sit on hairlines like the waitlist's reasons, each icon's tile where the waitlist has its number, never on plates, so they don't compete with the form's plate (design lead, 2026-12-05).",
       "The form isn't wired: a page connects it.",
     ],
     anatomy: [
       { part: "Heading", note: "Kicker, title and line." },
-      { part: "Benefits", note: "A title and line, then a vertical line with an icon tile at each benefit, or a numbered list on hairlines." },
+      { part: "Benefits", note: "A title and line, then the benefits on hairlines, each with its icon tile or its number." },
       { part: "Form", note: "The site's fields, fine print and the submit button, on a plate in a tray." },
     ],
     props: [
-      { name: "layout", type: '"application" | "waitlist"', note: "Icons on a vertical line, or a numbered list." },
+      { name: "layout", type: '"application" | "waitlist"', note: "Icons on hairlines, or numbers on hairlines." },
       { name: "header", type: "{ kicker?, title, description? }", note: "The heading block." },
       { name: "benefits", type: "{ title, text?, icon? }[]", note: "What joining gets you. Optional: without benefits, the heading sits beside the form." },
       { name: "benefitsTitle, benefitsDescription, aside", type: "string", note: "Text around the benefits." },

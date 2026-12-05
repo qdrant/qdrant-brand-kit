@@ -8,7 +8,7 @@ import { heading, type } from "../lib/type"
 import { SiteForm } from "./contact"
 
 export type SignupFormProps = SectionProps & {
-  // application: benefits down a vertical line, each icon's tile on it, beside the form (plates until 2026-12-05).
+  // application: benefits on hairlines, each with its icon's tile, beside the form (plates until 2026-12-05).
   // waitlist: numbered reasons on hairlines beside the form.
   layout?: "application" | "waitlist"
   header: HeaderProps
@@ -45,20 +45,21 @@ export function SignupForm({ layout = "application", header, benefitsTitle, bene
             </div>
           )}
           {layout === "application" ? (
-            // The benefits down a vertical line, each icon's tile on it, instead of a plate each, so they don't
-            // compete with the form's plate (design lead, 2026-12-05). Drawn like the steps' list: the line half a
-            // tile (20px) in, each tile centered on it and 8px clear of it, the text 24px to its right with its first
-            // line level with the tile's middle, and 40px from one benefit to the next.
-            <ul className="ml-5 flex flex-col border-l border-(--web-line)">
+            // The benefits on hairlines, like the waitlist's reasons, each icon's tile where the waitlist has its number,
+            // instead of a plate each, so they don't compete with the form's plate (design lead, 2026-12-05; a vertical
+            // line earlier that day). The title's first line is level with the tile's middle.
+            <ul className="flex flex-col border-t border-(--web-line)">
               {benefits.map((b, i) => (
-                <li key={b.title} className="relative flex min-h-20 flex-col gap-1 pt-2 pb-10 pl-11 last:min-h-10 last:pb-0">
-                  {b.icon && <IconTile name={b.icon} tone={toneAt(i)} className="web-tile-clear absolute top-0 -left-[20.5px]" />}
-                  <h4 className={heading.card}>{b.title}</h4>
-                  {b.text && (
-                    <p className={type.small}>
-                      <Inline text={b.text} />
-                    </p>
-                  )}
+                <li key={b.title} className="flex gap-5 border-b border-(--web-line) py-6">
+                  {b.icon && <IconTile name={b.icon} tone={toneAt(i)} className="shrink-0" />}
+                  <div className="flex flex-col gap-1 pt-1">
+                    <h4 className={heading.card}>{b.title}</h4>
+                    {b.text && (
+                      <p className={type.small}>
+                        <Inline text={b.text} />
+                      </p>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
