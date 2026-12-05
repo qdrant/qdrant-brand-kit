@@ -130,7 +130,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   contact: [
-    { version: "1.6", date: "2026-12-05", changes: ["Fields are 40px tall instead of 36px, for accessibility, like every field on the website (design lead, 2026-12-05)."] },
+    { version: "1.6", date: "2026-12-05", changes: ["Fields are 40px tall instead of 36px, for accessibility, like every field on the website (design lead, 2026-12-05).", "The form's plate sits in a tray, the double border of the website's other containers (design lead, 2026-12-05)."] },
     { version: "1.5", date: "2026-12-03", changes: ["A required group of checkboxes is checked on submit: with none ticked, it says so and takes the focus.", "Radio pills start with none chosen, so the form never sends an answer nobody picked; a required one is checked by the browser.", "Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%.", "Icon tiles get a soft light from the bottom, the icon's color at 10% fading to clear at the top, and an edge a step quieter (950 at 70% on dark, 100 on light).", "From lg, its two blocks side by side 64px apart (--web-split-gap) instead of the 24px column gap, like every split on the site."] },
     { version: "1.4", date: "2026-12-02", changes: ["A form can ask for a choice of one, radio pills in a tray, or of any, checkboxes, each in a fieldset labeled like the other fields.", "The title can be an H2 where the form closes another page.", "The option cards sit 16px apart instead of 8px."] },
     { version: "1.3", date: "2026-11-26", changes: ["The stacked option cards sit 8px apart instead of 12px."] },
@@ -209,7 +209,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   footer: [
-    { version: "1.3", date: "2026-12-05", changes: ["Fields are 40px tall instead of 36px, for accessibility, like every field on the website (design lead, 2026-12-05); the Subscribe button beside the field takes its height."] },
+    { version: "1.3", date: "2026-12-05", changes: ["Fields are 40px tall instead of 36px, for accessibility, like every field on the website (design lead, 2026-12-05); the Subscribe button beside the field takes its height.", "The sign-up's plate sits in a tray, the double border of the website's other containers (design lead, 2026-12-05)."] },
     { version: "1.2", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%."] },
     { version: "1.1", date: "2026-11-24", changes: ["A proposed signature variant, off by default: the link columns as cells split by hairlines with the brand block first, then the logo across the whole container, then the legal bar."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -292,7 +292,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "pricing-calculator": [
-    { version: "1.3", date: "2026-12-05", changes: ["Fields are 40px tall instead of 36px, for accessibility, like every field on the website (design lead, 2026-12-05)."] },
+    { version: "1.3", date: "2026-12-05", changes: ["Fields are 40px tall instead of 36px, for accessibility, like every field on the website (design lead, 2026-12-05).", "Stacked, the form and the estimate share one tray 4px apart, like the aside layout, instead of two plates 16px apart (design lead, 2026-12-05)."] },
     { version: "1.2", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%.", "The kicker leads with the brandmark's cube, its faces in amaranth 400, 500 and 700 on light and 500, 700 and 900 on dark, instead of the hexagon node, and no longer blinks.", "From lg, its two blocks side by side 64px apart (--web-split-gap) instead of the 24px column gap, like every split on the site."] },
     { version: "1.1", date: "2026-11-26", changes: ["The form and the estimate 16px apart instead of 24px."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -344,6 +344,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "signup-form": [
+    { version: "1.7", date: "2026-12-05", changes: ["The form's plate sits in a tray, the double border of the website's other containers (design lead, 2026-12-05)."] },
     { version: "1.6", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%.", "Icon tiles get a soft light from the bottom, the icon's color at 10% fading to clear at the top, and an edge a step quieter (950 at 70% on dark, 100 on light).", "The kicker leads with the brandmark's cube, its faces in amaranth 400, 500 and 700 on light and 500, 700 and 900 on dark, instead of the hexagon node, and no longer blinks.", "From lg, its two blocks side by side 64px apart (--web-split-gap) instead of the 24px column gap, like every split on the site."] },
     { version: "1.5", date: "2026-12-02", changes: ["Benefit titles at the card heading's size instead of 18px, and a benefit's line can mark links."] },
     { version: "1.4", date: "2026-11-30", changes: ["The closing line under the benefits is in Mona Sans instead of mono."] },

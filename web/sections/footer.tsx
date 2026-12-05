@@ -181,18 +181,20 @@ export function Footer({
 
       <div className="web-rule web-bleed grid gap-8 pt-10 lg:grid-cols-2 lg:items-end">
         {newsletter && (
-          <Plate as="form" className="flex flex-col gap-4 rounded-xl p-6">
-            <div className="flex flex-col gap-1">
-              <p className="font-medium text-foreground">{newsletter.title}</p>
-              {newsletter.description && <p className={cn(type.small, "max-w-md")}>{newsletter.description}</p>}
-            </div>
-            <div className="flex max-w-md gap-2">
-              <Input type="email" placeholder="Enter your email" aria-label="Email" />
-              <Button type="submit" className="h-(--qd-ui-input-height)">
-                Subscribe
-              </Button>
-            </div>
-          </Plate>
+          <div className="web-tray flex flex-col rounded-[calc(var(--radius-xl)+4px)]">
+            <Plate as="form" className="flex flex-1 flex-col gap-4 rounded-xl p-6">
+              <div className="flex flex-col gap-1">
+                <p className="font-medium text-foreground">{newsletter.title}</p>
+                {newsletter.description && <p className={cn(type.small, "max-w-md")}>{newsletter.description}</p>}
+              </div>
+              <div className="flex max-w-md gap-2">
+                <Input type="email" placeholder="Enter your email" aria-label="Email" />
+                <Button type="submit" className="h-(--qd-ui-input-height)">
+                  Subscribe
+                </Button>
+              </div>
+            </Plate>
+          </div>
         )}
         <ul className="flex items-center gap-6 text-muted-foreground lg:justify-end">
           {badges.map((b) => (

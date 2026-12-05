@@ -507,6 +507,12 @@ export const guidelines: GuidelineGroup[] = [
         decided: "Design lead, 2026-11-21, 2026-11-24, 2026-12-01 (the tray's edge) and 2026-12-03 (a plain fill, no top light; the tray's 4px; the edge in the rails' line)",
         source: "web/lib/plate.tsx",
       },
+      {
+        title: "A form sits in a tray",
+        text: "Every form's plate sits in a tray, the double border of the website's other containers (a visual's frame, the menus' panels): the tray's 1px edge, its 4px band, then the plate with its own edge, its corners 4px rounder than the plate's. That's the contact and sign-up forms, the footer's sign-up and the pricing calculator, whose form and estimate share one tray 4px apart in both layouts. The newsletter band sits on the section's hairlines instead, with no plate.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/sections/contact.tsx (SiteForm), web/sections/footer.tsx, web/sections/pricing-calculator.tsx",
+      },
     ],
   },
   {

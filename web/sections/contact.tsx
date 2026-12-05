@@ -74,83 +74,86 @@ export function SiteForm({ form, className }: { form: FormSpec; className?: stri
     if (empty[0]) formEl.querySelector<HTMLElement>(`[data-group="${empty[0]}"] [role="checkbox"]`)?.focus()
   }
   return (
-    <Plate as="form" className={cn("flex flex-col gap-6 rounded-xl p-6 md:p-8", className)} action="#" onSubmit={onSubmit}>
-      {form.title && <h3 className={heading.card}>{form.title}</h3>}
-      <div className="grid gap-5 sm:grid-cols-2">
-        {form.fields.map((field) => {
-          const fieldId = `${baseId}-${field.name}`
-          // A choice among options: one (radio, the website's tab pills in a tray, none chosen at first) or any
-          // (choices, checkboxes), in a fieldset named by its label.
-          if (field.type === "radio" || field.type === "choices") {
+    // In a tray, the double border of the website's other containers (design lead, 2026-12-05).
+    <div className={cn("web-tray flex flex-col rounded-[calc(var(--radius-xl)+4px)]", className)}>
+      <Plate as="form" className="flex flex-1 flex-col gap-6 rounded-xl p-6 md:p-8" action="#" onSubmit={onSubmit}>
+        {form.title && <h3 className={heading.card}>{form.title}</h3>}
+        <div className="grid gap-5 sm:grid-cols-2">
+          {form.fields.map((field) => {
+            const fieldId = `${baseId}-${field.name}`
+            // A choice among options: one (radio, the website's tab pills in a tray, none chosen at first) or any
+            // (choices, checkboxes), in a fieldset named by its label.
+            if (field.type === "radio" || field.type === "choices") {
+              return (
+                <FieldSet
+                  key={field.name}
+                  className="gap-1 sm:col-span-2"
+                  data-group={field.name}
+                  data-invalid={missing.includes(field.name) || undefined}
+                  aria-describedby={missing.includes(field.name) ? `${fieldId}-error` : undefined}
+                >
+                  <FieldLegend variant="label">
+                    {field.label}
+                    {field.required && (
+                      <span aria-hidden className="text-muted-foreground">
+                        {" "}*
+                      </span>
+                    )}
+                  </FieldLegend>
+                  {field.type === "radio" ? (
+                    <RadioPills field={field} />
+                  ) : (
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {field.options?.map((o) => (
+                        <Field key={o} orientation="horizontal">
+                          <Checkbox
+                            id={`${fieldId}-${o}`}
+                            name={field.name}
+                            value={o}
+                            onCheckedChange={() => setMissing((m) => m.filter((n) => n !== field.name))}
+                          />
+                          <FieldLabel htmlFor={`${fieldId}-${o}`} className={cn(type.small, "font-normal")}>
+                            {o}
+                          </FieldLabel>
+                        </Field>
+                      ))}
+                    </div>
+                  )}
+                  {missing.includes(field.name) && <FieldError id={`${fieldId}-error`}>Choose at least one.</FieldError>}
+                </FieldSet>
+              )
+            }
+            if (field.type === "checkbox") {
+              return (
+                <Field key={field.name} orientation="horizontal" className="sm:col-span-2">
+                  <Checkbox id={fieldId} name={field.name} />
+                  <FieldLabel htmlFor={fieldId} className={cn(type.small, "font-normal")}>
+                    {field.label}
+                  </FieldLabel>
+                </Field>
+              )
+            }
             return (
-              <FieldSet
-                key={field.name}
-                className="gap-1 sm:col-span-2"
-                data-group={field.name}
-                data-invalid={missing.includes(field.name) || undefined}
-                aria-describedby={missing.includes(field.name) ? `${fieldId}-error` : undefined}
-              >
-                <FieldLegend variant="label">
+              <Field key={field.name} className={cn(!field.half && "sm:col-span-2")}>
+                <FieldLabel htmlFor={fieldId}>
                   {field.label}
                   {field.required && (
                     <span aria-hidden className="text-muted-foreground">
-                      {" "}*
+                      *
                     </span>
                   )}
-                </FieldLegend>
-                {field.type === "radio" ? (
-                  <RadioPills field={field} />
-                ) : (
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {field.options?.map((o) => (
-                      <Field key={o} orientation="horizontal">
-                        <Checkbox
-                          id={`${fieldId}-${o}`}
-                          name={field.name}
-                          value={o}
-                          onCheckedChange={() => setMissing((m) => m.filter((n) => n !== field.name))}
-                        />
-                        <FieldLabel htmlFor={`${fieldId}-${o}`} className={cn(type.small, "font-normal")}>
-                          {o}
-                        </FieldLabel>
-                      </Field>
-                    ))}
-                  </div>
-                )}
-                {missing.includes(field.name) && <FieldError id={`${fieldId}-error`}>Choose at least one.</FieldError>}
-              </FieldSet>
-            )
-          }
-          if (field.type === "checkbox") {
-            return (
-              <Field key={field.name} orientation="horizontal" className="sm:col-span-2">
-                <Checkbox id={fieldId} name={field.name} />
-                <FieldLabel htmlFor={fieldId} className={cn(type.small, "font-normal")}>
-                  {field.label}
                 </FieldLabel>
+                <FieldControl field={field} id={fieldId} />
               </Field>
             )
-          }
-          return (
-            <Field key={field.name} className={cn(!field.half && "sm:col-span-2")}>
-              <FieldLabel htmlFor={fieldId}>
-                {field.label}
-                {field.required && (
-                  <span aria-hidden className="text-muted-foreground">
-                    *
-                  </span>
-                )}
-              </FieldLabel>
-              <FieldControl field={field} id={fieldId} />
-            </Field>
-          )
-        })}
-      </div>
-      {form.note && <p className={type.xsmall}>{form.note}</p>}
-      <Button type="submit" size="lg" className="self-start">
-        {form.submit}
-      </Button>
-    </Plate>
+          })}
+        </div>
+        {form.note && <p className={type.xsmall}>{form.note}</p>}
+        <Button type="submit" size="lg" className="self-start">
+          {form.submit}
+        </Button>
+      </Plate>
+    </div>
   )
 }
 
