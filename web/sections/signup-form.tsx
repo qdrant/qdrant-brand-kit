@@ -1,3 +1,5 @@
+import { cn } from "@qdrant/design-system/lib/utils"
+
 import type { FormSpec } from "../content/conversion"
 import { Inline } from "../lib/inline"
 import { Section, type SectionProps } from "../lib/section"
@@ -69,7 +71,11 @@ export function SignupForm({ layout = "application", header, benefitsTitle, bene
             <ol className="flex flex-col border-t border-(--web-line)">
               {benefits.map((b, i) => (
                 <li key={b.title} className="flex gap-5 border-b border-(--web-line) py-6">
-                  <span className="font-mono text-sm text-(--web-indigo-text)">{String(i + 1).padStart(2, "0")}</span>
+                  {/* The number centered on the title's first line: its box takes the title's size, so 1lh is the
+                      title's line (design lead, 2026-12-05). */}
+                  <span aria-hidden className={cn(heading.card, "flex h-[1lh] shrink-0 items-center")}>
+                    <span className="font-mono text-sm leading-none text-(--web-indigo-text) tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  </span>
                   <div className="flex flex-col gap-1">
                     <h4 className={heading.card}>{b.title}</h4>
                     {b.text && (
