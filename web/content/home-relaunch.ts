@@ -125,10 +125,10 @@ export const relaunchEnterprise = {
   },
   tiles: [
     // No product page covers multitenancy; the site's engine and cloud pages link it to the docs, so this does too.
-    { title: "Multitenancy", text: "Partition tenants by payload in one collection.", link: { label: "Isolate Tenants", href: "/documentation/manage-data/multitenancy/" } },
+    { title: "Multitenancy", text: "Partition tenants by payload in one collection", link: { label: "Isolate Tenants", href: "/documentation/manage-data/multitenancy/" } },
     { title: "Compliance", text: "SOC 2 Type II, HIPAA, and GDPR DPA", link: { label: "See Certifications", href: "/security/#compliance" } },
     { title: "Observability", text: "Prometheus, Grafana, and Datadog", link: { label: "Monitor Clusters", href: "/observability/" } },
-    { title: "Resilience", text: "Zero-downtime upgrades, backups, and restore", link: { label: "Plan for Uptime", href: "/resilience/" } },
+    { title: "Resilience", text: "Rolling upgrades, backups, and restore", link: { label: "Plan for Uptime", href: "/resilience/" } },
   ],
 }
 
