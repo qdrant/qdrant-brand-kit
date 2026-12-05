@@ -19,7 +19,7 @@ export function EventsPage() {
     >
       <Navbar menus={menus} {...navActions} />
       <PageHeader {...eventsHeader} />
-      <EventsList layout="list" {...eventsPage} />
+      <EventsList {...eventsPage} />
       <Newsletter {...newsletter} />
       <Footer variant="full" {...footer} />
     </main>

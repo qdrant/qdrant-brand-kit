@@ -509,7 +509,6 @@ const groups: { title: string; hint: string; items: Omit<Exploration, "code">[] 
       { section: "testimonials", variant: "wall", slot: "background", pattern: "halftone-field", tone: "secondary" },
       { section: "blog-grid", variant: "grid", slot: "background", pattern: "halftone-field", tone: "secondary" },
       { section: "resource-cards", variant: "grid", slot: "background", pattern: "halftone-field", tone: "secondary" },
-      { section: "events-list", variant: "cards", slot: "background", pattern: "halftone-field", tone: "secondary" },
     ],
   },
   {

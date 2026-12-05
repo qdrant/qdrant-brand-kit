@@ -237,7 +237,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A tinted tile has a light from the bottom",
-        text: "Every tile with a colored fill and a colored edge has the same soft light from the bottom: clear at the top, its own color at 10% at the bottom, so tinted tiles read alike across the website. Icon tiles, the architecture diagram's number tags and a diagram's highlighted chips (the engine page's deployment options, the blog's tracker tiers, nested filter and TurboQuant types) all have it, through one class (.web-tint-light, built into .web-icon-tile and .web-tone-tag). A new tinted tile uses it too; a tinted region that holds other tiles (a plane, a panel) doesn't.",
+        text: "Every tile with a colored fill and a colored edge has the same soft light from the bottom: clear at the top, its own color at 10% at the bottom, so tinted tiles read alike across the website. Icon tiles, the events' date tiles (2026-12-05), the architecture diagram's number tags and a diagram's highlighted chips (the engine page's deployment options, the blog's tracker tiers, nested filter and TurboQuant types) all have it, through one class (.web-tint-light, built into .web-icon-tile and .web-tone-tag). A new tinted tile uses it too; a tinted region that holds other tiles (a plane, a panel) doesn't.",
         decided: "Design lead, 2026-12-03",
         source: "web/styles/web.css (.web-tint-light)",
       },

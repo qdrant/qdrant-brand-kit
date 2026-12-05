@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { EventItem } from "../content/listings"
-import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
@@ -11,8 +10,7 @@ import { heading, type } from "../lib/type"
 import { Cube } from "../lib/node"
 
 export type EventsListProps = SectionProps & {
-  // list: one event per row, reaching the rails. cards: events on plates in three columns.
-  layout?: "list" | "cards"
+  // One event per row, reaching the rails. The cards layout was rejected (design lead, 2026-12-05).
   header?: HeaderProps
   upcomingTitle?: string
   upcoming?: EventItem[]
@@ -27,13 +25,15 @@ function dateParts(iso: string) {
   return { weekday: part({ weekday: "short" }), month: part({ month: "short" }), day: part({ day: "numeric" }), year: part({ year: "numeric" }) }
 }
 
+// The date on an icon tile's material (design lead, 2026-12-05): indigo's tint, its 1px edge and the soft light from
+// the bottom, the month and weekday in the family's text step (AA), the day in the text color.
 function DateBlock({ iso, className }: { iso: string; className?: string }) {
   const p = dateParts(iso)
   return (
-    <time dateTime={iso} className={cn("flex w-16 shrink-0 flex-col items-center rounded-lg border border-(--web-line) py-2 font-mono leading-none", className)}>
-      <span className="text-[11px] text-muted-foreground uppercase">{p.month}</span>
+    <time dateTime={iso} className={cn("web-icon-tile web-tone-indigo flex w-16 shrink-0 flex-col items-center rounded-lg py-2 font-mono leading-none", className)}>
+      <span className="text-[11px] text-(--tone-text) uppercase">{p.month}</span>
       <span className="py-1.5 text-2xl text-foreground tabular-nums">{p.day}</span>
-      <span className="text-[11px] text-muted-foreground uppercase">{p.weekday}</span>
+      <span className="text-[11px] text-(--tone-text) uppercase">{p.weekday}</span>
     </time>
   )
 }
@@ -76,32 +76,7 @@ function Row({ event }: { event: EventItem }) {
   )
 }
 
-function Card({ event }: { event: EventItem }) {
-  const link = event.href !== "#"
-  return (
-    <li className="flex">
-      <Plate
-        as={link ? "a" : "div"}
-        {...(link ? { href: event.href } : {})}
-        {...(outside(event.href) ? { target: "_blank", rel: "noreferrer" } : {})}
-        className="group flex flex-1 flex-col gap-4 rounded-xl p-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)"
-      >
-        <div className="flex items-start justify-between gap-4">
-          <DateBlock iso={event.date} />
-          <TypeTag value={event.type} />
-        </div>
-        <h3 className={cn(heading.card, link && "group-hover:text-(--web-link)")}>{event.title}</h3>
-        {event.text && <p className={cn(type.small, "line-clamp-3")}>{event.text}</p>}
-        <p className={cn(type.small, "mt-auto flex max-w-none items-center justify-between gap-4 border-t border-(--web-line) pt-4")}>
-          <span className="text-foreground">{event.location}</span>
-          {link && <ArrowUpRight aria-hidden className="size-4 shrink-0 group-hover:text-(--web-indigo)" />}
-        </p>
-      </Plate>
-    </li>
-  )
-}
-
-function Group({ title, events, layout }: { title?: string; events: EventItem[]; layout: "list" | "cards" }) {
+function Group({ title, events }: { title?: string; events: EventItem[] }) {
   if (!events.length) return null
   return (
     <div className="flex flex-col gap-6">
@@ -114,27 +89,18 @@ function Group({ title, events, layout }: { title?: string; events: EventItem[];
           <span className="font-mono tabular-nums">{events.length}</span>
         </h2>
       )}
-      {layout === "list" ? (
-        <ul className="flex flex-col [&>li:last-child]:border-b [&>li:last-child]:border-(--web-line)">
-          {events.map((event) => (
-            <Row key={event.date + event.title} event={event} />
-          ))}
-        </ul>
-      ) : (
-        <ul className="grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => (
-            <Card key={event.date + event.title} event={event} />
-          ))}
-        </ul>
-      )}
+      <ul className="flex flex-col [&>li:last-child]:border-b [&>li:last-child]:border-(--web-line)">
+        {events.map((event) => (
+          <Row key={event.date + event.title} event={event} />
+        ))}
+      </ul>
     </div>
   )
 }
 
 // Upcoming and past events (2026-11-21): each with a date block in mono, its type, title, place and a link out.
-// Rows reach the rails, like the page's own lines; cards suit a short list.
+// Rows reach the rails, like the page's own lines.
 export function EventsList({
-  layout = "list",
   header,
   upcomingTitle,
   upcoming = [],
@@ -159,8 +125,8 @@ export function EventsList({
     >
       {header && <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />}
       <div className="flex flex-col gap-16">
-        <Group title={upcomingTitle} events={upcoming} layout={layout} />
-        <Group title={pastTitle} events={past} layout={layout} />
+        <Group title={upcomingTitle} events={upcoming} />
+        <Group title={pastTitle} events={past} />
       </div>
     </Section>
   )
