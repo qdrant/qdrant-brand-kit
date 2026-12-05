@@ -1,3 +1,5 @@
+import type * as React from "react"
+
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { ProseBlock } from "../content/listings"
@@ -15,8 +17,9 @@ export type LegalProps = SectionProps & {
   blocks: ProseBlock[]
 }
 
-// A legal page (2026-11-21): the title, then numbered sections in a narrow column for reading, with the contents
-// beside them from lg, sticky as the reader scrolls, and above them on smaller screens.
+// A legal page (2026-11-21), laid out like a blog post (design lead, 2026-12-05): the title centered, then
+// the numbered sections at 18px in a 600px column with the contents on its right, the two together at the center of
+// the page, 96px apart; the contents sticky as the reader scrolls from lg, and above the text on smaller screens.
 export function Legal({
   title,
   updated,
@@ -44,16 +47,19 @@ export function Legal({
       className={cn("overflow-visible", className)}
       innerClassName="flex flex-col gap-10 lg:gap-14"
     >
-      <header className="flex flex-col gap-6">
-        <h1 className={heading.page}>{title}</h1>
+      {/* The title centered above the centered text and contents (design lead, 2026-12-05). */}
+      <header className="flex flex-col items-center gap-6 text-center">
+        <h1 className={cn(heading.page, "text-balance")}>{title}</h1>
         {updated && <p className={type.small}>{updated}</p>}
       </header>
-      <div className="web-rule web-bleed" />
-      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-(--web-split-gap)">
-        <aside className="min-w-0 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
+      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,600px)_16rem] lg:justify-center lg:gap-x-(--qd-spacing-96)">
+        <aside className="min-w-0 lg:sticky lg:top-8 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
           <Contents title={contentsTitle} entries={entries} />
         </aside>
-        <Prose blocks={blocks} className="max-w-3xl min-w-0" />
+        {/* The text reads like a post's: 18px in a 600px column, filling it instead of stopping at the reading measure. */}
+        <div className="max-w-[600px] min-w-0 lg:col-start-1 lg:row-start-1" style={{ "--web-measure": "none" } as React.CSSProperties}>
+          <Prose blocks={blocks} size="lead" />
+        </div>
       </div>
     </Section>
   )

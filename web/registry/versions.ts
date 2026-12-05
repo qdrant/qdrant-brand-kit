@@ -263,7 +263,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   legal: [
-    { version: "1.4", date: "2026-12-05", changes: ["Cards 10% darker on dark: #090D13 instead of #0C1118, 10% of the way to black (design lead, 2026-12-05)."] },
+    { version: "1.4", date: "2026-12-05", changes: ["Cards 10% darker on dark: #090D13 instead of #0C1118, 10% of the way to black (design lead, 2026-12-05).", "Laid out like a blog post: the text at 18px in a 600px column with the contents on its right, the two together at the center of the page, 96px apart, instead of the contents on the left; the title centered, with no line under it (design lead, 2026-12-05)."] },
     { version: "1.3", date: "2026-12-03", changes: ["A paragraph set in lines (lines: true, the Impressum's addresses) keeps its line breaks, so the addresses no longer run together; elsewhere a line break reads as a space, as in a list."] },
     { version: "1.2", date: "2026-11-30", changes: ["The updated date in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-24", changes: ["No breadcrumbs above the title."] },
