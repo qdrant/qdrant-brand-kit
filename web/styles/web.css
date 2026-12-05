@@ -361,6 +361,28 @@
 .web-seam:has(> div:last-child > :first-child:is(.web-cells, .web-grid)) {
   padding-top: 0;
 }
+/* A block whose rows end in cells (the partner directory's categories, design lead, 2026-12-05) sits on the section's
+   bottom line the same way. */
+.web-seam:has(> div:last-child > :last-child.web-cells-end) {
+  padding-bottom: 0;
+}
+/* A hairline grid at the end of a row (the partner directory's categories, design lead, 2026-12-05): it reaches the
+   right rail and the row's lines above and below, so it drops its own top and bottom lines (the rows' rules and the
+   section's seam draw them). From lg its left line stands between it and the row's title; below lg it sits under the
+   title, reaching both rails, with its top line. */
+.web-grid.web-grid-end {
+  border-block-width: 0;
+}
+@media (width < 64rem) {
+  .web-grid.web-grid-end {
+    border-top-width: 1px;
+  }
+}
+@media (width >= 64rem) {
+  .web-grid.web-grid-end {
+    margin-inline-start: 0;
+  }
+}
 .web-seam > div:last-child > :first-child:is(.web-cells, .web-grid) {
   border-top-width: 0;
 }

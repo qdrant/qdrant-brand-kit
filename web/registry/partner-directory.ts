@@ -15,14 +15,8 @@ export const partnerDirectory = defineSection<PartnerDirectoryProps>({
     {
       id: "grouped",
       name: "Grouped by category",
-      description: "Cloud, implementation and resell partners, each category in its own row with its line (Partners).",
-      props: { header, groups: directory.groups, layout: "grouped" },
-    },
-    {
-      id: "grid",
-      name: "One grid, tagged",
-      description: "Every partner in one hairline grid, each tagged with its category, for a quick scan.",
-      props: { header, groups: directory.groups, layout: "grid" },
+      description: "Cloud, implementation and resell partners, each category in its own row, its partners in hairline cells (Partners).",
+      props: { header, groups: directory.groups },
     },
   ],
   docs: {
@@ -32,20 +26,18 @@ export const partnerDirectory = defineSection<PartnerDirectoryProps>({
     rules: [
       "Categories and their order as the site has them.",
       "A partner's logo stands in place of its name (design lead, 2026-12-05; above it until then), from the brand logo library (content/brand-logos.ts, design lead, 2026-12-02), in one color at an even optical size in a 40px row; a partner without a file there shows its name in the same row. A logo that's a symbol alone (Azure's, Airnauts') keeps the name beside it. Never redraw a logo.",
-      "A card links out only where the site does. Its line is the site's first full sentence.",
+      "One layout (design lead, 2026-12-05): each category a row between the page's lines, its title and line on the left, its partners in hairline cells in two columns on the right, never cards. The cells reach the right rail and the row's lines above and below, and the last row sits on the section's bottom line; on phones they reach both rails under the title.",
+      "A partner links out only where the site does. Its line is the site's first full sentence.",
     ],
     anatomy: [
       { part: "Heading", note: "Title, description and an action on the right." },
-      { part: "Category", note: "Grouped: a title and a line beside its cards. Grid: a mono tag on each cell." },
-      { part: "Partner", note: "Its logo, or its name where it has none, in a heading that always holds the name for screen readers (an H4 under the category's H3, an H3 in the grid), a line, and an optional link." },
+      { part: "Category", note: "A row: a title and a line beside its partners' cells." },
+      { part: "Partner", note: "Its logo, or its name where it has none, in a heading that always holds the name for screen readers (an H4 under the category's H3), a line, and an optional link, in a cell." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block." },
       { name: "groups", type: "{ title, text, partners: { name, text, link?, logo?, mark? }[] }[]", note: "The categories and their partners. logo: its id in content/brand-logos.ts (\"partners/aws\"); mark: the logo is a symbol alone, so the name sits beside it." },
-      { name: "layout", type: '"grouped" | "grid"', note: "Rows by category, or one grid." },
     ],
   },
-  fields: [
-    { prop: "layout", label: "Layout", kind: "select", options: [{ value: "grouped", label: "Grouped" }, { value: "grid", label: "Grid" }] },
-  ],
+  fields: [],
 })
