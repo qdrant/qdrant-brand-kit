@@ -105,18 +105,31 @@ export const relaunchEnterprise = {
   title: "Meet Enterprise Security and High Availability Standards",
   description: "Control access, connect privately, upgrade with zero downtime, and restore from backups.",
   action: { label: "Talk to Our Team", href: "/contact-us/" },
-  // Dec 4 (Meina): a bento, compliance in the tall card on the left, and security and resilience as their own cards,
-  // each linking to its own page (Dec 4 1:1: the two pages stay separate). Facts: docs cloud-premium (private
-  // connectivity and SSO are Premium tier; SSO providers), security (audit logging), cloud-rbac,
-  // manage-data/multitenancy (payload partitioning). Order follows Bento's six-card arrangement: tall, wide, small,
-  // small, wide, small, so the wide cards are the two with logos. UNREVIEWED.
-  // Dec 4 review: three cards, security, observability, and resilience, each linking to its own page (compliance,
-  // multitenancy, and private networking cut from the home page). Copy unchanged.
-  cards: [
-    { icon: "LockKeyhole", title: "Security", text: "Sign in with SSO, and control access with granular RBAC, audit logging, and vector-scoped API keys.", link: { label: "Explore Security on Qdrant Cloud", href: "/security/" } },
-    { icon: "Activity", title: "Monitoring", text: "Watch your clusters in Prometheus, Grafana, and Datadog.", link: { label: "Explore Observability", href: "/observability/" } },
-    { icon: "RefreshCw", title: "Resilience", text: "Upgrade with zero downtime, and restore from backups to a point in time.", link: { label: "Explore Resilience on Qdrant Cloud", href: "/resilience/" } },
-  ] as Feature[],
+  // Daniel's Dec 4 1:1 flags, all kept (check here before changing this section): multitenancy apart from granular
+  // RBAC (Bastian's preference); the private networking services by name; SSO naming AD, LDAP, and Azure; SOC 2
+  // Type II, HIPAA, and GDPR; Security and Resilience each link to their own page; no "you" in headlines.
+  // Layout (Dec 4 review): Juan's checklist bento. Security is the large tile (access controls, private networking,
+  // the SSO providers); Multitenancy, Compliance, Observability, and Resilience in a two-by-two grid beside
+  // it, centered, left-aligned, each with a short link named for its subject (Dec 4). Facts: docs cloud-premium (private connectivity and SSO are Premium
+  // tier; the SSO providers), security (audit logging), cloud-rbac, manage-data/multitenancy. UNREVIEWED.
+  security: {
+    title: "Security",
+    items: [
+      "Granular RBAC",
+      "Audit Logging",
+      "Vector-Scoped API Keys",
+      // Meina, Dec 4: the short form. (GCP calls its service Private Service Connect.)
+      "Private Networking With PrivateLink: AWS, GCP, Azure",
+    ],
+    link: { label: "Review Security", href: "/security/" },
+  },
+  tiles: [
+    // No product page covers multitenancy; the site's engine and cloud pages link it to the docs, so this does too.
+    { title: "Multitenancy", text: "Partition tenants by payload in one collection.", link: { label: "Isolate Tenants", href: "/documentation/manage-data/multitenancy/" } },
+    { title: "Compliance", text: "SOC 2 Type II, HIPAA, and GDPR DPA", link: { label: "See Certifications", href: "/security/#compliance" } },
+    { title: "Observability", text: "Prometheus, Grafana, and Datadog", link: { label: "Monitor Clusters", href: "/observability/" } },
+    { title: "Resilience", items: ["Zero-Downtime Upgrades", "Backups and Point-in-Time Restore"], link: { label: "Plan for Uptime", href: "/resilience/" } },
+  ],
 }
 
 // The lead layout: an engineer's quote leads (the audit keeps Tripadvisor's revenue figure on its results card).

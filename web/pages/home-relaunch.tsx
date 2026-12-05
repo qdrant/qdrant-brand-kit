@@ -24,6 +24,7 @@ import { FeatureGrid } from "../sections/feature-grid"
 import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
 import { TurboQuantRotate } from "../visuals/diagrams/turboquant-rotate"
+import { ZoneGlobe } from "../visuals/zone-globe"
 import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
@@ -37,6 +38,9 @@ import {
   RerankDiagram,
 } from "../visuals/home"
 import {
+  ComplianceBadgesAll,
+  SsoProviders,
+  TenantKeys,
   CompressionInAction,
   DownloadsCounter,
   FilterCode,
@@ -44,7 +48,6 @@ import {
   GitHubStars,
   ResultsDemo,
   ShapeHero,
-  SecurityVisual,
   filterDemo,
   hybridDemo,
   multivectorDemo,
@@ -155,14 +158,10 @@ export function HomeRelaunchPage() {
       />
       <FeatureGrid header={{ title: relaunchDeploy.title }} items={relaunchDeploy.items} columns={3} appearance="cards" marker="icon" tones="mixed" />
       <Bento
-        layout="cards"
         compact
         header={{ title: relaunchEnterprise.title, description: relaunchEnterprise.description, action: relaunchEnterprise.action }}
-        media={false}
-        cards={relaunchEnterprise.cards.map((card, i) => ({
-          ...card,
-          visual: [<SecurityVisual key="security" />, <MonitoringLogos key="monitoring" />, undefined][i],
-        }))}
+        list={{ ...relaunchEnterprise.security, visual: <SsoProviders /> }}
+        tiles={relaunchEnterprise.tiles.map((tile, i) => ({ ...tile, visual: [<div key="tenants" className="mx-auto"><TenantKeys /></div>, <ComplianceBadgesAll key="compliance" />, <MonitoringLogos key="monitoring" />, <div key="zones" className="mx-auto w-32 max-w-full"><ZoneGlobe /></div>][i] }))}
       />
       <Stats layout="cards" header={{ title: relaunchResults.title }} items={relaunchResults.cards} />
       <Testimonials layout="lead" quotes={relaunchQuotes} />

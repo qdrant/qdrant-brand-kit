@@ -12,7 +12,6 @@ import { Icon } from "../lib/icon"
 import { MonoImage } from "../lib/mono-image"
 import { tabClass } from "../lib/tabs"
 import { useReducedMotion } from "../lib/use-reduced-motion"
-import { PixelDriftOpenLayer } from "../patterns"
 
 // DRAFT for review (PMM, 2026-12-04), from the Homepage Brief review (Neil, Daniel, Dec 3) and Meina and Daniel's 1:1:
 // - ShapeHero: the hero as a coded animation instead of a static diagram or the planet. Two options to compare, a
@@ -155,7 +154,8 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
 
 // A tile that flips between faces on its own every `ms`, and on click (which stops the flipping).
 // `auto={false}` flips on click only (Neil, Dec 4: the flipping was too much; the calmer option).
-export function FlipVisual({ faces, ms = 6000, auto = true }: { faces: { label: string; node: React.ReactNode }[]; ms?: number; auto?: boolean }) {
+// 7.5 s a face in Auto (Dec 4 review: 6 s too fast, 9 s too slow).
+export function FlipVisual({ faces, ms = 7500, auto = true }: { faces: { label: string; node: React.ReactNode }[]; ms?: number; auto?: boolean }) {
   const { index, pick } = useCycle(faces.length, auto ? ms : 0)
   return (
     <div className="flex w-[552px] max-w-full flex-col">
@@ -412,25 +412,6 @@ export const rerankDemo = {
 
 // The SSO tile's providers, matching its caption (Dec 4): Microsoft's mark for Active Directory and Azure AD, Okta's,
 // and LDAP, SAML and OIDC as names, since they're protocols with no logo. Docs: cloud-premium (SSO, Premium tier).
-// The Security card's visual (Dec 4 review: "a shader on security, like the original mock"): the SSO providers over
-// Pixel drift, the pattern the original home mock's enterprise tile had (sections/bento.tsx, checklist layout),
-// faded at the edges so the chips stay in front.
-export function SecurityVisual() {
-  return (
-    <div className="relative flex min-h-32 w-full items-center justify-center self-stretch">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg [mask-image:radial-gradient(closest-side,black,transparent)] opacity-70"
-      >
-        <PixelDriftOpenLayer />
-      </span>
-      <div className="relative">
-        <SsoProviders />
-      </div>
-    </div>
-  )
-}
-
 export function SsoProviders() {
   const chip = "web-plate flex h-12 items-center rounded-full border border-(--web-line) px-4"
   return (
