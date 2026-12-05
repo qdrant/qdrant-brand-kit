@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, MapPin, Video } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
@@ -43,6 +43,8 @@ function TypeTag({ value }: { value: string }) {
 }
 
 const outside = (href: string) => href.startsWith("http")
+// An event held online, by its place: "Virtual", "Virtual, global", "Online".
+const online = (location: string) => /^(virtual|online)\b/i.test(location)
 
 // Events the site doesn't link (href "#") render without a link.
 function Row({ event }: { event: EventItem }) {
@@ -53,9 +55,9 @@ function Row({ event }: { event: EventItem }) {
       <Tag
         {...(link ? { href: event.href } : {})}
         {...(outside(event.href) ? { target: "_blank", rel: "noreferrer" } : {})}
-        className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-3 py-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) md:grid-cols-[auto_minmax(0,1fr)_14rem_auto] md:items-center md:gap-x-8"
+        className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-3 py-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) md:grid-cols-[auto_minmax(0,1fr)_14rem_1.25rem] md:items-center md:gap-x-8"
       >
-        <DateBlock iso={event.date} />
+        <DateBlock iso={event.date} className="self-start md:self-center" />
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <TypeTag value={event.type} />
@@ -64,9 +66,18 @@ function Row({ event }: { event: EventItem }) {
           <h3 className={cn(heading.card, link && "group-hover:text-(--web-link)")}>{event.title}</h3>
           {event.text && <p className={cn(type.small, "line-clamp-2")}>{event.text}</p>}
         </div>
-        <p className={cn(type.small, "col-start-2 md:col-start-auto")}>
-          <span className="text-foreground">{event.location}</span>
-          {event.time && <span className="ml-2 font-mono text-xs">{event.time}</span>}
+        {/* The place leads with an icon, a pin or a video camera for an online event, and every row's place starts at
+            the same edge: the arrow's column keeps its 20px when a row has no link (design lead, 2026-12-05). */}
+        <p className={cn(type.small, "col-start-2 flex items-start gap-2 md:col-start-auto")}>
+          {online(event.location) ? (
+            <Video aria-hidden className="mt-[calc((1lh-1rem)/2)] size-4 shrink-0 text-muted-foreground" />
+          ) : (
+            <MapPin aria-hidden className="mt-[calc((1lh-1rem)/2)] size-4 shrink-0 text-muted-foreground" />
+          )}
+          <span>
+            <span className="text-foreground">{event.location}</span>
+            {event.time && <span className="ml-2 font-mono text-xs">{event.time}</span>}
+          </span>
         </p>
         {link && (
           <ArrowUpRight aria-hidden className="hidden size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--web-indigo) md:block" />
