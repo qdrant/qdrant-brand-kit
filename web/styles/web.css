@@ -27,8 +27,9 @@
 [data-web] [data-theme="dark"],
 [data-theme="dark"] [data-web] {
   /* Cards a touch darker than neutral-925, 40% of the way to the page's neutral-950, for a quieter, more modern
-     site (design lead, 2026-11-22). The palette has no step between them, so it's a mix of the two. */
-  --web-surface-card: color-mix(in oklab, var(--qd-color-neutral-925) 60%, var(--qd-color-neutral-950));
+     site (design lead, 2026-11-22), then 10% darker again, 10% of the way to black (design lead, 2026-12-05). The
+     palette has no step between them, so it's a mix. */
+  --web-surface-card: color-mix(in oklab, color-mix(in oklab, var(--qd-color-neutral-925) 60%, var(--qd-color-neutral-950)) 90%, var(--qd-color-neutral-1000));
   --web-surface-popover: var(--qd-color-neutral-925);
   --web-surface-highlight: var(--qd-color-neutral-900);
   --web-surface-raised-card: var(--qd-color-neutral-900);

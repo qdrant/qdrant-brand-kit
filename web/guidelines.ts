@@ -66,7 +66,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A page is all dark or all light",
-        text: "The website is either fully dark or fully light, never a light run inside a dark page: every section follows the page's theme. Sections differ only by surface (default or raised). Inside the website, the design system's page, card, popover and highlight colors are the background roles, so its components follow. On dark the website is quieter than the roles: menus on neutral-925, cards a touch darker (design lead, 2026-11-22: 40% of the way from neutral-925 to the page's neutral-950, a mix since the palette has no step between them), highlights and hovers on neutral-900, a raised band's cards on neutral-900.",
+        text: "The website is either fully dark or fully light, never a light run inside a dark page: every section follows the page's theme. Sections differ only by surface (default or raised). Inside the website, the design system's page, card, popover and highlight colors are the background roles, so its components follow. On dark the website is quieter than the roles: menus on neutral-925, cards a touch darker (design lead, 2026-11-22: 40% of the way from neutral-925 to the page's neutral-950, a mix since the palette has no step between them; then 10% darker, 10% of the way to black, 2026-12-05), highlights and hovers on neutral-900, a raised band's cards on neutral-900.",
         decided: "Design lead, 2026-11-21 and 2026-11-22",
         source: "web/styles/web.css",
       },
