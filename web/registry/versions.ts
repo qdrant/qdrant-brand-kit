@@ -308,7 +308,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "partner-directory": [
-    { version: "1.4", date: "2026-12-05", changes: ["Cards 10% darker on dark: #090D13 instead of #0C1118, 10% of the way to black (design lead, 2026-12-05)."] },
+    { version: "1.4", date: "2026-12-05", changes: ["Cards 10% darker on dark: #090D13 instead of #0C1118, 10% of the way to black (design lead, 2026-12-05).", "Each partner's logo in place of its name, for the 13 the logo library has; the other three show their names in the same 40px row, and a symbol alone (Azure, Airnauts) keeps the name beside it (design lead, 2026-12-05)."] },
     { version: "1.3", date: "2026-12-03", changes: ["The logo is silent to screen readers, since the name follows it, and partner names are H4s under a category's H3.", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%.", "The kicker leads with the brandmark's cube, its faces in amaranth 400, 500 and 700 on light and 500, 700 and 900 on dark, instead of the hexagon node, and no longer blinks.", "From lg, its two blocks side by side 64px apart (--web-split-gap) instead of the 24px column gap, like every split on the site."] },
     { version: "1.2", date: "2026-12-02", changes: ["Each partner shows its logo in one color above its name, at an even optical size in a 40px row."] },
     { version: "1.1", date: "2026-11-26", changes: ["Partner cards 16px apart instead of 24px."] },

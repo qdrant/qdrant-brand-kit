@@ -18,20 +18,20 @@ export type PartnerDirectoryProps = SectionProps & {
   layout?: "grouped" | "grid"
 }
 
-// The partner's logo in one color (lib/brand-logo.tsx, design lead, 2026-12-02), at an even optical size in a 40px
-// row, above its name: some logos are a mark alone, so the name always follows, and the logo stays silent to screen
-// readers. The name is an H4 under a category's H3, an H3 in the grid.
-function Wordmark({ name, logo, level = 3 }: { name: string; logo?: string; level?: 3 | 4 }) {
+// The partner's logo in place of its name (design lead, 2026-12-05; above it until then), in one color
+// (lib/brand-logo.tsx) at an even optical size in a 40px row; a partner without a logo shows its name in the same row.
+// A logo that's a symbol alone (`mark`: Azure's, Airnauts') keeps the name beside it, so the card still names the
+// company. The heading always holds the name for screen readers: an H4 under a category's H3, an H3 in the grid.
+function Wordmark({ name, logo, mark, level = 3 }: { name: string; logo?: string; mark?: boolean; level?: 3 | 4 }) {
   const Heading = level === 4 ? "h4" : "h3"
+  const hasLogo = Boolean(logo && hasBrandLogo(logo))
   return (
-    <>
-      {logo && hasBrandLogo(logo) && (
-        <span className="flex h-10 items-center">
-          <BrandLogo id={logo} decorative optical={{ area: 2400, max: 40 }} className="max-w-44 text-foreground" />
-        </span>
+    <Heading className={cn(heading.card, "flex h-10 items-center gap-3")}>
+      {hasLogo && logo && (
+        <BrandLogo id={logo} decorative optical={mark ? { area: 784, max: 28 } : { area: 2400, max: 40 }} className="max-w-44 text-foreground" />
       )}
-      <Heading className={heading.card}>{name}</Heading>
-    </>
+      {hasLogo && !mark ? <span className="sr-only">{name}</span> : name}
+    </Heading>
   )
 }
 
@@ -39,7 +39,7 @@ function PartnerBody({ partner, tag, level }: { partner: Partner; tag?: string; 
   return (
     <>
       {tag && <p className={cn(type.xsmall, "font-mono uppercase")}>{tag}</p>}
-      <Wordmark name={partner.name} logo={partner.logo} level={level} />
+      <Wordmark name={partner.name} logo={partner.logo} mark={partner.mark} level={level} />
       <p className={cn(type.small, "flex-1")}>{partner.text}</p>
       {partner.link && (
         <ArrowLink href={partner.link.href} className="text-sm">
@@ -53,8 +53,8 @@ function PartnerBody({ partner, tag, level }: { partner: Partner; tag?: string; 
 // The empty cells a row of `columns` needs after `count` items.
 const pads = (count: number, columns: number) => Array.from({ length: (columns - (count % columns)) % columns }, (_, k) => k)
 
-// A directory of partners by category (2026-11-21), in the site's categories and order, each with its logo (its name
-// where it has none); a card links out only where the site does.
+// A directory of partners by category (2026-11-21), in the site's categories and order, each with its logo in place of
+// its name (its name where it has none); a card links out only where the site does.
 export function PartnerDirectory({ header, groups, layout = "grouped", theme, surface, pattern, cardPattern, id, className }: PartnerDirectoryProps) {
   const count = groups.reduce((n, group) => n + group.partners.length, 0)
   return (
