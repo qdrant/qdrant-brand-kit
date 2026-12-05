@@ -1,5 +1,7 @@
 "use client"
 
+import type * as React from "react"
+
 import { cn } from "@qdrant/design-system/lib/utils"
 
 // A node (design lead, 2026-11-22): the small hexagon where the website's lines meet, and the mark before a kicker, a step
@@ -10,8 +12,12 @@ import { cn } from "@qdrant/design-system/lib/utils"
 export function Node({
   quiet,
   clear,
+  color,
   className,
 }: {
+  // A fill of its own instead of indigo, a CSS color: a changelog entry's node in its product's color (design lead,
+  // 2026-12-05). Quiet softens it the same way.
+  color?: string
   // Not the current item of a list that has one: a softer indigo, still filled (design lead, 2026-12-02).
   quiet?: boolean
   // On a line in the content (a timeline, a list of steps or tabs): the line stops --web-node-gap (8px) short of the
@@ -25,6 +31,7 @@ export function Node({
       aria-hidden
       viewBox="0 0 7 8"
       className={cn("web-hex block h-2 w-[7px] shrink-0 overflow-visible", quiet && "web-hex-quiet", clear && "web-hex-clear", className)}
+      style={color ? ({ "--web-hex-fill": color } as React.CSSProperties) : undefined}
     >
       <polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" />
     </svg>

@@ -38,7 +38,7 @@ export type RoadmapStage = {
 
 export type RoadmapProps = SectionProps & {
   header?: HeaderProps
-  // The products (the first is chosen at first), each with its dot's color.
+  // The products (the first is chosen at first), each with its icon and color.
   products: ProductOption[]
   stages: RoadmapStage[]
   // What shows when the chosen product has no plans.

@@ -34,12 +34,12 @@ export const roadmap = defineSection<RoadmapProps>({
       "A plan links out only when there's something to follow (an issue, a post).",
     ],
     anatomy: [
-      { part: "Product filter", note: "The website's tab pills in a tray, each with its dot and count." },
+      { part: "Product filter", note: "The website's tab pills in a tray, each with its product's icon and count." },
       { part: "Stage", note: "A node, the stage's name and count, and a line." },
       { part: "Plan", note: "A plate: the product and area, the title, a line, a link." },
     ],
     props: [
-      { name: "products", type: "{ id, label, title?, tone }[]", note: "The products, the first chosen at first." },
+      { name: "products", type: "{ id, label, title?, icon, tone }[]", note: "The products, the first chosen at first. icon is a Lucide name; tone a tone or amaranth (the changelog's products)." },
       { name: "stages", type: "{ id, title, description?, items: { product, area?, title, description, link? }[] }[]", note: "The stages in order." },
       { name: "emptyText", type: "string", note: "What shows when a product has no plans." },
       { name: "header", type: "{ kicker?, title, description? }", note: "Optional." },

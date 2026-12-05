@@ -185,12 +185,14 @@
 /* Every node is filled in indigo, with no outline, like the pipeline's (design lead, 2026-12-02; hollow until then,
    with indigo only for the active one). A quiet node, not the current item of a list that has one, is filled in a
    softer indigo mixed into the section's background, so it stays opaque and a line under it still stops at its edge. */
+/* A node takes --web-hex-fill when it marks something with its own color (a changelog entry's product, design lead,
+   2026-12-05); indigo otherwise. */
 .web-hex polygon {
-  fill: var(--web-indigo);
+  fill: var(--web-hex-fill, var(--web-indigo));
   transition: fill 150ms;
 }
 .web-hex-quiet polygon {
-  fill: color-mix(in oklab, var(--web-indigo) 45%, var(--background));
+  fill: color-mix(in oklab, var(--web-hex-fill, var(--web-indigo)) 45%, var(--background));
 }
 /* A kicker's mark is the brandmark's inner cube (Cube in lib/node.tsx, design lead, 2026-12-03): its faces in amaranth,
    apart so they read at 10px, and softened into the page: the sides a step lighter on light (400, 500, 700) and every
@@ -560,6 +562,9 @@
      neutral that keeps 3:1 on the card, so they read as data, not as disabled (design lead, 2026-12-03). */
   --web-chart-qdrant: var(--qd-color-amaranth-500);
   --web-chart-other: var(--qd-color-neutral-600);
+  /* Qdrant's color as a product among products (the changelog's and roadmap's icons and nodes, design lead,
+     2026-12-05): amaranth at the step the tones' icons use, 400 on dark and 600 on light. */
+  --web-product-amaranth: var(--qd-color-amaranth-400);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -571,6 +576,7 @@
   --web-success: var(--qd-color-teal-600);
   --web-chart-qdrant: var(--qd-color-amaranth-600);
   --web-chart-other: var(--qd-color-neutral-500);
+  --web-product-amaranth: var(--qd-color-amaranth-600);
 }
 /* The selected pill in a row of tabs or a toggle (a code panel's language, a chart's option, grid or list), design lead,
    2026-11-22: a clear fill that stands out on a card, neutral-800 on dark and neutral-100 on light, with the text
