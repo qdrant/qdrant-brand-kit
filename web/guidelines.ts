@@ -320,6 +320,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
       },
       {
+        title: "A tab keeps its content's heading",
+        text: "Where tabs filter content that has headings (the integrations' categories), the content keeps its heading and count when a tab is selected, as it has under All, so the view keeps one shape whichever tab is on. A search does the same: the groups it matches, each under its heading with its count of matches. The heading names the group, so the cards carry no tag for it.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/sections/integrations-directory.tsx",
+      },
+      {
         title: "In-page links scroll with an ease",
         text: "A link to a part of the same page (an anchor nav's tab) never jumps: the page scrolls there with a slow start and a slow stop (ease-in-out quart), in 600 to 1100ms by distance, and stops just under the sticky nav. The reader's own scroll stops it, and reduced motion jumps straight there.",
         decided: "Design lead, 2026-11-22",
