@@ -30,7 +30,7 @@ export const article = defineSection<ArticleProps>({
     use: ["A blog post, an article or a release post. For legal text, use Legal; for docs, the docs site."],
     rules: [
       "Prose stays in a reading column (about 72 characters); the contents sit beside it from lg and stay in view.",
-      "From lg the text column and the contents sit together at the center of the page, 96px apart (design lead, 2026-12-05).",
+      "From lg the text column and the contents sit together at the center of the page, 96px apart; the title and hero image keep the container's full width (design lead, 2026-12-05).",
       "The contents list the post's H2s and H3s; the one in view is marked in indigo.",
       "Code in a plate with its language; inline code in mono. Never a screenshot of code.",
       "A quote only when the post quotes someone, with who said it.",
