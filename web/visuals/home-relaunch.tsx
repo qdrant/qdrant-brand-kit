@@ -127,10 +127,10 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
           const [x, y] = corner(i, n, R)
           return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke="var(--web-scene-line)" strokeWidth={1} />
         })}
-        <polygon points={points} fill="color-mix(in oklab, var(--web-scene-star) 14%, transparent)" stroke="var(--web-scene-star)" strokeWidth={1.5} strokeLinejoin="round" />
+        <polygon points={points} fill="color-mix(in oklab, var(--web-indigo) 22%, transparent)" stroke="var(--web-indigo)" strokeWidth={1.5} strokeLinejoin="round" />
         {values.map((v, i) => {
           const [x, y] = corner(i, n, R * v)
-          return <circle key={i} cx={x} cy={y} r={3.5} fill="var(--web-scene-star)" />
+          return <circle key={i} cx={x} cy={y} r={3.5} fill="var(--web-indigo)" />
         })}
         <foreignObject x={C - 14} y={C - 14} width={28} height={28}>
           <BrandMark name="qdrant" size={28} className="text-(--web-scene-star)" title="Qdrant" />

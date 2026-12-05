@@ -1,46 +1,54 @@
 // DRAFT, not site copy: the Vector Search Engine page (/qdrant-vector-database/) for the relaunch, for review only
-// (PMM, 2026-12-04). From the Homepage Brief review (Dec 3: "redo the vector database page with the visuals we talked
-// about, easy to understand") and Meina and Daniel's 1:1 (Dec 3): the page serves two readers, so it makes the general
-// case for vector search first (for the buyer who needs the value), then shows what is unique to Qdrant (filters,
-// multivectors) in tabs that advance on their own and on click, each flipping between concept and results in action.
-// All copy here is UNREVIEWED; the feature rows reuse the home draft's (content/home-relaunch.ts), checked against the
-// docs Dec 1. The API tools moved here from the home page (Dec 3).
+// (PMM, 2026-12-04). Remocked after the Dec 4 thread (Neil, Daniel, Meina): the first draft repeated the home page,
+// so this one goes deeper on features and the single binary and shows the retrieval research Qdrant ships, for an
+// innovation-first position. The home page owns the general case (Consideration); this page is for the reader
+// checking whether the engine holds up (Evaluation), so the how-it-works cards, Deploy, and Stats are cut. All copy
+// here is UNREVIEWED. Facts: docs installation (Rust, a binary executable), the Vector Space Day 2026 recap (one open
+// source binary from managed cloud to Qdrant Edge), release notes 1.15 to 1.20.1 with dates from GitHub releases,
+// the TurboQuant article, the MMR docs, and the PiPNN blog post (Nov 27, 2026).
 
 import type { Feature } from "./sections"
-import { relaunchWhy } from "./home-relaunch"
+import type { Release } from "./listings"
 
 export const vectorHero = {
-  title: "Search by Meaning With the Qdrant Vector Search Engine",
+  title: "The Vector Search Engine That Ships Retrieval Research",
   description:
-    "Qdrant turns your data into vectors and returns the closest matches by meaning, with the filters, hybrid search, and reranking your app needs.",
+    "Qdrant is one open source engine, written in Rust and compiled to a single binary, that runs from Qdrant Cloud to your own servers to Qdrant Edge. New retrieval methods land in that engine every release.",
   primary: { label: "Start Free", href: "https://cloud.qdrant.io/signup" },
   secondary: { label: "Talk to Our Team", href: "/contact-us/" },
   note: { text: "Building now?", link: { label: "Read the Quickstart", href: "/documentation/quickstart/" } },
 }
 
-// The general case, for the reader who is new to vector search. Facts: docs concepts/vectors, concepts/indexing.
-export const howItWorks = {
-  title: "Find What Users Mean in Text, Images, and Audio",
-  description: "Vector search compares meaning, so users find the right result in their own words.",
+// The hero's visual: the docs' two commands to run the engine (content/platform.ts installCommand).
+export const runCommands = "docker pull qdrant/qdrant\ndocker run -p 6333:6333 -p 6334:6334 qdrant/qdrant"
+
+// Research shipped in the engine, newest first. Versions and dates from github.com/qdrant/qdrant/releases.
+export const research = {
+  title: "Ship New Retrieval Research Into Production",
+  description: "Each release brings a method from research into the engine, behind the same API on every deployment.",
+  action: { label: "All Releases on GitHub", href: "https://github.com/qdrant/qdrant/releases" },
   items: [
-    { icon: "Shapes", title: "Turn Data Into Vectors", text: "An embedding model maps text, images, or audio to vectors, and similar meanings land close together." },
-    { icon: "Network", title: "Index Vectors for Fast Search", text: "Qdrant builds an HNSW graph, so a query reaches its nearest neighbors after comparing a small share of the vectors." },
-    { icon: "ListOrdered", title: "Return the Closest Matches", text: "Qdrant returns each result with its score and its JSON payload, ready for your app, your RAG pipeline, or your agent." },
-  ] as Feature[],
+    { version: "v1.20.1", date: "2026-11-13", title: "PiPNN Index Builds (Preview)", changes: [{ kind: "Research", text: "Build the HNSW graph 5 to 8 times faster at equal or slightly higher recall@10, behind a feature flag." }], links: [{ label: "Read the PiPNN Results", href: "/blog/pipnn-faster-index-builds/" }] },
+    { version: "v1.20.0", date: "2026-10-22", title: "TurboQuant Datatypes", changes: [{ kind: "Research", text: "Store vectors as `turbo8` or `turbo16` datatypes." }], links: [{ label: "Read the 1.20 Release", href: "/blog/qdrant-1.20.x/" }] },
+    { version: "v1.18.0", date: "2026-05-11", title: "TurboQuant", changes: [{ kind: "Research", text: "Compress vectors with a rotation-based method from Google Research, extended to work on real production embeddings." }], links: [{ label: "Read About TurboQuant", href: "/articles/turboquant-quantization/" }] },
+    { version: "v1.17.0", date: "2026-02-20", title: "Relevance Feedback Query", changes: [{ kind: "Research", text: "Feed relevance signals back into retrieval with a vector index-native relevance feedback query." }], links: [{ label: "Use Relevance Feedback", href: "/documentation/tutorials-search-engineering/using-relevance-feedback/" }] },
+    { version: "v1.16.0", date: "2025-11-17", title: "ACORN", changes: [{ kind: "Research", text: "Keep filtered search accurate when several filters with weak selectivity combine." }], links: [{ label: "Read the 1.16 Release", href: "/blog/qdrant-1.16.x/" }] },
+    { version: "v1.15.0", date: "2025-07-18", title: "Maximal Marginal Relevance", changes: [{ kind: "Research", text: "Diversify results with MMR, set by one diversity parameter from relevance (0.0) to diversity (1.0)." }], links: [{ label: "Diversify Results With MMR", href: "/blog/mmr-diversity-aware-reranking/" }] },
+  ] as Release[],
 }
 
-// What Qdrant adds: the home draft's five rows as tabs, each linking to its docs page (the home rows link here).
-const docs = [
-  "/documentation/search/filtering/",
-  "/documentation/search/hybrid-queries/",
-  "/documentation/manage-data/vectors/#multivectors",
-  "/documentation/search/search-relevance/",
-  "/documentation/manage-data/quantization/",
-]
+// The stages the home page's rows link to ("on the Engine Page"), one level deeper, plus index builds.
 export const engineTabs = {
-  title: "Tune Each Stage of Retrieval Inside the Engine",
+  title: "Go Deeper on Each Stage of Retrieval",
   description: "Pick a stage, or let the tabs walk you through them. Flip any visual between the concept and results in action.",
-  items: relaunchWhy.rows.map((row, i): Feature => ({ title: row.title, text: row.text, link: { label: "Read the Docs", href: docs[i] ?? "/documentation/" } })),
+  items: [
+    { title: "One-Stage Filtering Across Any Metadata", text: "Qdrant adds filter-aware edges to the HNSW graph for every indexed payload field, and ACORN keeps results accurate when several weak filters combine.", link: { label: "Read the Filtering Docs", href: "/documentation/search/filtering/" } },
+    { title: "Combine Keyword and Semantic Search", text: "Score BM25 directly on a full-text index, and fuse sparse and dense results by rank or score.", link: { label: "Read the Hybrid Search Docs", href: "/documentation/search/hybrid-queries/" } },
+    { title: "Maximize Recall With Multivectors", text: "Store ColBERT token vectors or image and text embeddings per point, and score each document on its best-matching parts.", link: { label: "Read the Multivector Docs", href: "/documentation/manage-data/vectors/#multivectors" } },
+    { title: "Diversify and Rerank Top Results", text: "Set MMR's diversity from 0.0 to 1.0 to trade relevance for variety, and boost scores with formulas over payload fields.", link: { label: "Read the Relevance Docs", href: "/documentation/search/search-relevance/" } },
+    { title: "Pick the Bit Depth for Each Collection", text: "TurboQuant rotates each vector, then rounds it to the bits you pick, from `bits8` down to `bits1`, with `bits4` by default.", link: { label: "Read the Quantization Docs", href: "/documentation/manage-data/quantization/" } },
+    { title: "Build Indexes 5 to 8 Times Faster", text: "PiPNN builds the same HNSW graph from small overlapping groups of points, at equal or slightly higher recall@10. Try it in 1.20.1 behind a feature flag.", link: { label: "Read the PiPNN Article", href: "/articles/faster-indexing-at-scale-with-pipnn/" } },
+  ] as Feature[],
 }
 
 // From the home draft's Builders section (Dec 3: the API tools move to a more fitting page).
