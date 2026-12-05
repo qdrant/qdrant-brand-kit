@@ -15,8 +15,6 @@ import {
   type ProductOption,
 } from "../lib/product-filter"
 import { Section, type SectionProps } from "../lib/section"
-import { SectionHeader } from "../lib/section-header"
-import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 
 // A plan on the roadmap: its product, its area (Search, Storage…), its title and a line, and a link to follow it.
@@ -37,7 +35,8 @@ export type RoadmapStage = {
 }
 
 export type RoadmapProps = SectionProps & {
-  header?: HeaderProps
+  // No heading of its own: a page puts a Page header above it (the heading variant was rejected, design lead,
+  // 2026-12-05).
   // The products (the first is chosen at first), each with its icon and color.
   products: ProductOption[]
   stages: RoadmapStage[]
@@ -49,7 +48,6 @@ export type RoadmapProps = SectionProps & {
 // with its count and line over a grid of cards (the product, the area in mono, the title, a line, a link). The stage
 // being built now has the indigo node, the others quiet. Filtering runs in the browser.
 export function Roadmap({
-  header,
   products,
   stages,
   emptyText,
@@ -79,13 +77,6 @@ export function Roadmap({
       className={className}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
     >
-      {header && (
-        <SectionHeader
-          kicker={header.kicker}
-          title={header.title}
-          description={header.description}
-        />
-      )}
       <FilterTabs
         label="Filter by product"
         options={products.map((p) => ({
