@@ -270,7 +270,9 @@ export function Article({
           </div>
         )
       )}
-      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-x-(--web-split-gap)">
+      {/* The text and the contents together at the center of the page, 96px apart, instead of the text at the left
+          and the contents at the right edge (design lead, 2026-12-05). */}
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,600px)_16rem] lg:justify-center lg:gap-x-(--qd-spacing-96)">
         {/* A post reads at 18px in a 600px column, 66 characters a line on average and 76 at most, under WCAG's 80 (design
             lead, 2026-12-02; 600px since 2026-12-03: 680px ran to 86, 640px to 83), and its prose fills the column like its
             code and figures, instead of stopping at the reading measure. */}
