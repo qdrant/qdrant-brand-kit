@@ -204,10 +204,12 @@ export function FilterableIndex({
                         <CustomerLogo id={item.logo} version="light" className="w-auto max-w-36 light:hidden" style={{ height: logoHeight(item.logo) }} />
                       </>
                     ) : (
-                      <span className="font-display text-lg font-medium tracking-tight text-foreground">{item.name}</span>
+                      <span className="font-display text-lg font-normal tracking-tight text-foreground">{item.name}</span>
                     )}
                   </span>
-                  <h3 className={cn(heading.card, "flex-1 text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
+                  {/* The title one weight under the website's headings, regular instead of medium, so the logo above it
+                      leads (design lead, 2026-12-05). */}
+                  <h3 className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
                     {item.title}
                   </h3>
                   <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>

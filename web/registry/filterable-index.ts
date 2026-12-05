@@ -38,6 +38,7 @@ export const filterableIndex = defineSection<FilterableIndexProps>({
       "No pagination: every result shows on one page.",
       "The count follows the filters; an empty result offers to clear them.",
       "Each card leads with the company's logo at an even optical size in a 32px row: in its colors on light and in white on dark, where most color files lose their dark parts (design lead, 2026-12-05). A company the logo library doesn't have shows its name in its place.",
+      "Card titles are regular (400), one weight under the website's headings, so the logo leads (design lead, 2026-12-05).",
       "On phones the filter groups scroll sideways above the results.",
     ],
     anatomy: [
