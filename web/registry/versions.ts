@@ -21,13 +21,6 @@ export type SectionRelease = {
 }
 
 export const releases: Record<string, SectionRelease[]> = {
-  "about-story": [
-    { version: "1.4", date: "2026-12-05", changes: ["Cards 10% darker on dark: #090D13 instead of #0C1118, 10% of the way to black (design lead, 2026-12-05).", "A tray's band at the text color's 1% on dark instead of 2.5%, about the cards' color, so the tray and what it holds read as one container (design lead, 2026-12-05)."] },
-    { version: "1.3", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Trays 4px inside their line instead of 6px, their corners 4px rounder than what they hold; a row of tabs on its own 12px instead of 16px, and the glass window's sides 4px.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%.", "The kicker leads with the brandmark's cube, its faces in amaranth 400, 500 and 700 on light and 500, 700 and 900 on dark, instead of the hexagon node, and no longer blinks.", "From lg, its two blocks side by side 64px apart (--web-split-gap) instead of the 24px column gap, like every split on the site."] },
-    { version: "1.2", date: "2026-12-01", changes: ["The statement no longer stretches to 896px; it wraps at the reading measure (52ch) like other running text."] },
-    { version: "1.1", date: "2026-11-26", changes: ["The vision and mission cards sit 16px apart instead of 24px."] },
-    { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
-  ],
   "anchor-nav": [
     { version: "1.3", date: "2026-12-01", changes: ["Below 1024px a sticky anchor nav sits 64px lower, under the navbar, instead of at the top."] },
     { version: "1.2", date: "2026-11-23", changes: ["The rails run through the anchor nav.", "The nodes where the rails meet its bottom line are its own, so its background never covers them."] },
