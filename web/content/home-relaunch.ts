@@ -128,7 +128,7 @@ export const relaunchEnterprise = {
     { title: "Multitenancy", text: "Partition tenants by payload in one collection.", link: { label: "Isolate Tenants", href: "/documentation/manage-data/multitenancy/" } },
     { title: "Compliance", text: "SOC 2 Type II, HIPAA, and GDPR DPA", link: { label: "See Certifications", href: "/security/#compliance" } },
     { title: "Observability", text: "Prometheus, Grafana, and Datadog", link: { label: "Monitor Clusters", href: "/observability/" } },
-    { title: "Resilience", items: ["Zero-Downtime Upgrades", "Backups and Point-in-Time Restore"], link: { label: "Plan for Uptime", href: "/resilience/" } },
+    { title: "Resilience", text: "Zero-downtime upgrades, backups, and restore", link: { label: "Plan for Uptime", href: "/resilience/" } },
   ],
 }
 
