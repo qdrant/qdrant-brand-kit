@@ -302,6 +302,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "design-system/styles/components/button-web.css (--qd-ui-button-font-size-lg)",
       },
       {
+        title: "Fields are 40px tall",
+        text: "Every field on the website is 40px tall, one spacing step over the design system's 36px, for accessibility: a larger target to tap and click, and more room around the text. That's every input, select and search field (the newsletter, the footer's sign-up, contact, the pricing calculator, a directory's search) and the line to copy, which is drawn like one. A button beside a field takes its height, so the two line up. Set once for the website (--qd-ui-input-height on data-web), so a section never sets a field's height by hand. Product screens shown on a page keep the product's own sizes.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/styles/web.css (--qd-ui-input-height)",
+      },
+      {
         title: "Buttons in a row of cards line up",
         text: "Where cards or cells with a button sit side by side (pricing tiers, a grid of cards, a row of plans), every button sits on one line, so the row reads as one: a longer title or description in one card never pushes its button down. The cards share their rows (CSS subgrid: each card spans the grid's rows for its blocks, so a block is as tall as the tallest in its row), and what follows the button starts on one line too; a button at a card's foot sits at the foot of every card. Stacked on phones, each card keeps its own height.",
         decided: "Design lead, 2026-12-04",
@@ -377,7 +383,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A line to copy is drawn like an input",
-        text: "A one-line snippet to copy (an install command) is drawn like the design system's input, through its tokens: 36px tall, 8px radius, the input's border and fill (neutral-925 on dark, neutral-25 on light) and 8px padding, not a raised plate. The text stays mono in its syntax colors, with the copy button 4px inside the right edge. A prompt for agents keeps its own hairline outline.",
+        text: "A one-line snippet to copy (an install command) is drawn like the design system's input, through its tokens: 40px tall like every field on the website (36px until 2026-12-05), 8px radius, the input's border and fill (neutral-925 on dark, neutral-25 on light) and 8px padding, not a raised plate. The text stays mono in its syntax colors, with the copy button 4px inside the right edge. A prompt for agents keeps its own hairline outline.",
         decided: "Design lead, 2026-12-03",
         source: "web/lib/copy-snippet.tsx, design-system/styles/components/input.css",
       },

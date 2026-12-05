@@ -24,7 +24,9 @@ function EmailForm({ placeholder, submit, className }: { placeholder: string; su
         Email
       </label>
       <Input id={fieldId} type="email" name="email" required placeholder={placeholder} autoComplete="email" />
-      <Button type="submit">{submit}</Button>
+      <Button type="submit" className="h-(--qd-ui-input-height)">
+        {submit}
+      </Button>
     </form>
   )
 }

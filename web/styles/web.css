@@ -55,6 +55,15 @@
   --muted: var(--qd-ui-highlight);
   --sidebar: var(--qd-ui-card);
 }
+/* Fields are 40px on the website, one spacing step over the design system's 36px, for accessibility: a larger target
+   and more room around the text (design lead, 2026-12-05). Every input, select, input group and the line to copy,
+   which is drawn like one. Product screens shown on a page keep the product's 36px. */
+[data-web],
+[data-web][data-context],
+[data-web] [data-theme]:not([data-context="product"], [data-context="product"] *),
+[data-web] [data-context="marketing"] {
+  --qd-ui-input-height: calc(var(--spacing) * 10);
+}
 [data-web][data-surface="raised"],
 [data-web] [data-surface="raised"] {
   --qd-ui-page: var(--web-surface-raised);

@@ -127,7 +127,7 @@ export function FilterableIndex({
 
       <div className="flex min-w-0 flex-col gap-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <InputGroup className="h-10 bg-card sm:max-w-sm">
+          <InputGroup className="bg-card sm:max-w-sm">
             <InputGroupAddon>
               <Search className="size-4" aria-hidden />
             </InputGroupAddon>

@@ -188,7 +188,9 @@ export function Footer({
             </div>
             <div className="flex max-w-md gap-2">
               <Input type="email" placeholder="Enter your email" aria-label="Email" />
-              <Button type="submit">Subscribe</Button>
+              <Button type="submit" className="h-(--qd-ui-input-height)">
+                Subscribe
+              </Button>
             </div>
           </Plate>
         )}

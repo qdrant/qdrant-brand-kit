@@ -119,7 +119,7 @@ export function IntegrationsDirectory({
               )
             })}
           </div>
-          <InputGroup className="h-10 bg-card lg:max-w-xs">
+          <InputGroup className="bg-card lg:max-w-xs">
             <InputGroupAddon>
               <Search className="size-4" aria-hidden />
             </InputGroupAddon>
