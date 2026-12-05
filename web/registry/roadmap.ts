@@ -26,6 +26,7 @@ export const roadmap = defineSection<RoadmapProps>({
       "One product at a time, the first chosen at first; each filter tab shows its count.",
       "The stage being built now comes first, its node in indigo; the others are quiet. A later stage never takes the indigo node, even when a product has nothing in progress.",
       "A plan's product is a pill in its color, like qdrant.tech's, on the icon tiles' material: the family's quiet tint, its quiet 1px edge and the soft light from the bottom, the name in its text step (AA), after its hexagon (design lead, 2026-12-05).",
+      "A stage not being built yet (Planned) has its cards' edges dashed, in the stronger line; the stage being built keeps them solid (design lead, 2026-12-05).",
       "A plan links out only when there's something to follow (an issue, a post).",
     ],
     anatomy: [

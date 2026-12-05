@@ -514,6 +514,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/plate.tsx",
       },
       {
+        title: "What isn't built yet has a dashed edge",
+        text: "A card for work that isn't real yet, like a roadmap's planned stage, keeps the plate's fill and shadow with its edge dashed, in the stronger line (--web-line-strong) so the dashes read. What's being built now, or shipped, keeps the solid edge.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/styles/web.css (.web-plate-dashed), web/sections/roadmap.tsx",
+      },
+      {
         title: "A form sits in a tray",
         text: "Every form's plate sits in a tray, the double border of the website's other containers (a visual's frame, the menus' panels): the tray's 1px edge, its 4px band, then the plate with its own edge, its corners 4px rounder than the plate's. That's the contact and sign-up forms, the footer's sign-up and the pricing calculator, whose form and estimate share one tray 4px apart in both layouts. The newsletter band sits on the section's hairlines instead, with no plate.",
         decided: "Design lead, 2026-12-05",

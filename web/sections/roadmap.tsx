@@ -122,7 +122,8 @@ export function Roadmap({
                 <Plate
                   as="li"
                   key={item.title}
-                  className="flex flex-col gap-3 rounded-xl p-6"
+                  // A stage not being built yet has its cards' edges dashed (design lead, 2026-12-05).
+                  className={cn("flex flex-col gap-3 rounded-xl p-6", stage.id !== current && "web-plate-dashed")}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                     {p && <ProductTag product={p} />}

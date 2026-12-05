@@ -252,6 +252,12 @@
   border: 1px solid var(--web-line);
   box-shadow: var(--web-plate-shadow);
 }
+/* A plate for what isn't real yet (a roadmap's planned work, design lead, 2026-12-05): its edge dashed, in the stronger
+   line so the dashes read. */
+.web-plate.web-plate-dashed {
+  border-style: dashed;
+  border-color: var(--web-line-strong);
+}
 /* A tray: a framed holder for media, tabs and panels, 4px inside its line (design lead, 2026-12-03; 6px until then).
    What it holds is rounded 4px less than the tray: a tray around an 8px card is var(--radius-xl) + 4px. */
 .web-tray {
