@@ -1,10 +1,10 @@
 // Partner, integration and investor logos (design lead, 2026-12-02: "use their logos in SVG"), in web/assets/logos/partners,
-// web/assets/logos/integrations and web/assets/logos/investors, shown in one color that follows the theme (lib/brand-logo.tsx), like the customer
+// web/assets/logos/integrations, web/assets/logos/investors and web/assets/logos/events (the speakers' companies and sponsors at Qdrant's events, 2026-12-05), shown in one color that follows the theme (lib/brand-logo.tsx), like the customer
 // logos. Each file is the company's own: qdrant.tech's SVG where it had one, or else, for the PNGs and the logos
 // qdrant.tech draws inside a tile, the company's press kit, brand page, site, GitHub, or a public-domain file on Wikimedia
 // Commons (read 2026-12-02; never a logo site), trimmed to the artwork and minified with SVGO, paths and shapes as
 // published. `from` is where each one came from. A company whose logo has no vector file of its own, or exists only
-// inside a tile, an outlined script or a traced raster, or whose mark turns solid in one color (its white knock-outs fill in), keeps its name as text: AutoGen, CrewAI, LangChain4j, Microsoft GraphRAG, Microsoft NLWeb, Semantic-Router, txtai, VoltAgent, Chonkie, CocoIndex, Kotaemon, Pipedream, Vectorize.io, OpenLIT, Antz AI, Genesis Data Culture, Tegara Corporation; the investors IBB Ventures (its three overlapping circles merge into one shape) and 42CAP (its file wraps a raster image); FiftyOne, LlamaIndex, Testcontainers, Power Apps, Mixedbread (a traced raster) and OpenLLMetry (the only file is Traceloop's wordmark) (the review, 2026-12-03).
+// inside a tile, an outlined script or a traced raster, or whose mark turns solid in one color (its white knock-outs fill in), keeps its name as text: AutoGen, CrewAI, LangChain4j, Microsoft GraphRAG, Microsoft NLWeb, Semantic-Router, txtai, VoltAgent, Chonkie, CocoIndex, Kotaemon, Pipedream, Vectorize.io, OpenLIT, Antz AI, Genesis Data Culture, Tegara Corporation; the investors IBB Ventures (its three overlapping circles merge into one shape) and 42CAP (its file wraps a raster image); FiftyOne, LlamaIndex, Testcontainers, Power Apps, Mixedbread (a traced raster) and OpenLLMetry (the only file is Traceloop's wordmark) (the review, 2026-12-03); at Vector Space Day, LlamaIndex again (its llama fills its tile in one color, 2026-12-05).
 
 export type BrandLogoData = {
   id: string
@@ -93,4 +93,13 @@ export const brandLogos: BrandLogoData[] = [
   { id: "partners/hpe", name: "Hewlett Packard Enterprise", width: 648, height: 216, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/partners-resell-logos/hpe.svg" } },
   { id: "partners/tata-communications", name: "Tata Communications", width: 263, height: 16.08, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/partners-resell-logos/tata-communications-ts.svg" } },
   { id: "partners/tkxel", name: "tkxel", width: 88.59, height: 30.18, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/partners-resell-logos/tkxel.svg" } },
+  { id: "events/adobe", name: "Adobe", width: 61.18, height: 14.8, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/vsd-sf-26/vsd-logos/Adobe.svg" } },
+  { id: "events/arize", name: "Arize", width: 72.95, height: 19.15, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/vsd-sf-26/vsd-logos/ArizeAI.svg" } },
+  { id: "events/google-deepmind", name: "Google DeepMind", width: 209.72, height: 30.05, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/vsd-sf-26/vsd-logos/Google-Deepmind.svg" } },
+  { id: "events/hackersquad", name: "Hackersquad", width: 80.24, height: 10.2, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/vsd-sf-26/vsd-logos/Hackersquad.svg" } },
+  { id: "events/hubspot", name: "HubSpot", width: 63.75, height: 18.08, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/vsd-sf-26/vsd-logos/Hubspot.svg" } },
+  { id: "events/neo4j", name: "Neo4j", width: 77, height: 25, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/vsd-sf-26/vsd-logos/Neo4j.svg" } },
+  { id: "events/qualcomm", name: "Qualcomm", width: 108.91, height: 20, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/vsd-sf-26/vsd-logos/Qualcomm.svg" } },
+  { id: "events/slack", name: "Slack", width: 97.85, height: 24.76, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/vsd-sf-26/vsd-logos/Slack.svg" } },
+  { id: "events/vultr", name: "Vultr", width: 100.83, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/vsd-sf-26/vsd-logos/Vultr.svg" } },
 ]

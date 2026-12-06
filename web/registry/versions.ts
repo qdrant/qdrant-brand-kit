@@ -152,6 +152,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "event-agenda": [
+    { version: "1.4", date: "2026-12-05", changes: ["Each talk in the schedule leads with its speakers' avatars, their initials (the event page has no photos), overlapping when there are two, and ends with the company's logo at the row's right end instead of its name in mono at the left (design lead, 2026-12-05).", "A session takes an optional `logo`, the company's logo id in content/brand-logos.ts."] },
     { version: "1.3", date: "2026-12-03", changes: ["Cyan left the palette (design lead, 2026-12-03): in mixed tones the icons cycle through seven families, so from the fifth item on each takes the next family (green, orange, pink, then indigo again).", "Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%.", "Icon tiles get a soft light from the bottom, the icon's color at 10% fading to clear at the top, and an edge a step quieter (950 at 70% on dark, 100 on light).", "The kicker leads with the brandmark's cube, its faces in amaranth 400, 500 and 700 on light and 500, 700 and 900 on dark, instead of the hexagon node, and no longer blinks."] },
     { version: "1.2", date: "2026-11-30", changes: ["The event facts and the track badges are set in the sans instead of mono."] },
     { version: "1.1", date: "2026-11-26", changes: ["The track columns sit 16px apart instead of 24px."] },
@@ -218,7 +219,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   footer: [
-    { version: "1.3", date: "2026-12-05", changes: ["Fields are 40px tall instead of 36px, for accessibility, like every field on the website (design lead, 2026-12-05); the Subscribe button beside the field takes its height.", "The sign-up's plate sits in a tray, the double border of the website's other containers (design lead, 2026-12-05).", "A tray's band at the text color's 1% on dark instead of 2.5%, about the cards' color, so the tray and what it holds read as one container (design lead, 2026-12-05)."] },
+    { version: "2.0", date: "2026-12-05", changes: ["Fields are 40px tall instead of 36px, for accessibility, like every field on the website (design lead, 2026-12-05); the Subscribe button beside the field takes its height.", "The sign-up's plate sits in a tray, the double border of the website's other containers (design lead, 2026-12-05).", "A tray's band at the text color's 1% on dark instead of 2.5%, about the cards' color, so the tray and what it holds read as one container (design lead, 2026-12-05).", "The signature variant, a proposal, left the library (design lead, 2026-12-05).", "The newsletter is its heading over the email field: its paragraph and its card are gone (design lead, 2026-12-05).", "A hairline at the container's very center splits the newsletter from the badges, from the line above to the legal bar's; the badges sit under a short mono label, Compliance (design lead, 2026-12-05)."] },
     { version: "1.2", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%."] },
     { version: "1.1", date: "2026-11-24", changes: ["A proposed signature variant, off by default: the link columns as cells split by hairlines with the brand block first, then the logo across the whole container, then the legal bar."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
@@ -371,6 +372,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "sponsor-tiers": [
+    { version: "2.0", date: "2026-12-05", changes: ["Sponsors show their logos, in one muted color that follows the theme, instead of their names (design lead, 2026-12-05).", "A sponsor's `src` (an image file) is replaced by `logo`, its id in content/brand-logos.ts.", "The empty cells that complete a row hold an open slot, a dashed \"Your logo\" linked to the heading's action (design lead, 2026-12-05)."] },
     { version: "1.1", date: "2026-12-03", changes: ["The kicker leads with the brandmark's cube, its faces in amaranth 400, 500 and 700 on light and 500, 700 and 900 on dark, instead of the hexagon node, and no longer blinks."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],

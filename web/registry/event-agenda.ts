@@ -41,19 +41,20 @@ export const eventAgenda = defineSection<EventAgendaProps>({
     rules: [
       "Facts, tracks, times, talks and speakers only as the event page gives them. Never fill a time or a track for the layout.",
       "A session gets a time column only when sessions have times, and a track tag only when the page says which.",
-      "Speakers by name and role as listed; no photos here (use a people section for them).",
+      "Speakers by name and role as listed, each with an avatar of their initials at the row's left (the event page has no photos of them), never a stock face (design lead, 2026-12-05).",
+      "The company's logo at the row's right end, in one muted color, never redrawn; a company without a logo in the library shows its name (design lead, 2026-12-05).",
     ],
     anatomy: [
       { part: "Heading", note: "Kicker, title, a line and an action on the right." },
       { part: "Facts", note: "Venue, date and hours in a cell row, each with an icon tile." },
       { part: "Tracks", note: "Numbered tiles with an icon and a title." },
-      { part: "Schedule", note: "Rows: time (when given), company, title, speakers and track (when given)." },
+      { part: "Schedule", note: "Rows: time (when given), the speakers' avatars, title, speakers and track (when given), the company's logo at the right." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description? }", note: "The heading block." },
       { name: "facts", type: "{ icon, text }[]", note: "The event's hero facts." },
       { name: "tracks", type: "{ title, text?, icon? }[]", note: "For tracks." },
-      { name: "sessions", type: "{ company, speakers, title, time?, track? }[]", note: "For schedule." },
+      { name: "sessions", type: "{ company, logo?, speakers, title, time?, track? }[]", note: "For schedule." },
       { name: "layout", type: '"tracks" | "schedule"', note: "Tiles or rows." },
     ],
   },
