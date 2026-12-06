@@ -45,7 +45,7 @@ export function PricingPage() {
         groups={supportPlans.groups}
       />
       <Faq
-        layout="narrow"
+        layout="split"
         header={{ title: pricingFaq.title }}
         items={pricingFaq.items}
       />

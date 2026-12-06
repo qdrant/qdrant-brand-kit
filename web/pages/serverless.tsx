@@ -45,7 +45,7 @@ export function ServerlessPage() {
         form={serverless.form}
       />
       <Faq
-        layout="narrow"
+        layout="split"
         header={{ title: serverlessFaq.title }}
         items={serverlessFaq.items}
       />

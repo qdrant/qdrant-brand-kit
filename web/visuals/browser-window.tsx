@@ -23,8 +23,9 @@ const BAR = 40 // the top bar with the dots
 // sits around the window in window-looks.tsx). "glass" is the decided one (design lead, 2026-12-01); "plate" was
 // qdrant.tech's until then.
 // - plate: the website's plate as the bezel, the three dots, the app inset with rounded top corners.
-// - glass: a translucent bezel that lets the page's light through, a hairline rim and highlight. Its sides are 6px on the
-//   page and its rim 1px at any scale, the website's tray (web-tray: 6px inside a 1px line; design lead, 2026-12-01).
+// - glass: a translucent bezel that lets the page's light through, a hairline rim and highlight. Its sides are 4px on the
+//   page and its rim 1px at any scale, the website's tray (web-tray: 4px inside a 1px line; design lead, 2026-12-01;
+//   6px until 2026-12-03).
 // - titlebar: a desktop window's title bar, the dots and the page's address in a pill, the app edge to edge.
 // - mono: the website's hairlines, square corners and a mono caption across the top, like a terminal.
 // - bare: no bar, the app alone in a rounded hairline frame.
@@ -36,7 +37,7 @@ const chromes: Record<
   { bezel: number; bar: number; side?: number }
 > = {
   plate: { bezel: BEZEL, bar: BAR },
-  glass: { bezel: 0, side: 6, bar: BAR },
+  glass: { bezel: 0, side: 4, bar: BAR },
   titlebar: { bezel: 0, bar: 44 },
   mono: { bezel: 0, bar: 36 },
   bare: { bezel: 0, bar: 0 },
@@ -64,7 +65,7 @@ function Frame({
 }: {
   chrome: WindowChrome
   height: number
-  // The glass's sides and rim, px at the app's own size (6px and 1px on the page).
+  // The glass's sides and rim, px at the app's own size (4px and 1px on the page).
   side: number
   edge: number
   address: string
@@ -225,7 +226,7 @@ export function BrowserWindow({
     }
   }, [frameW, maxWidth, minScale, sidePx])
 
-  // The glass's sides and rim at the app's own size, so they're 6px and 1px on the page.
+  // The glass's sides and rim at the app's own size, so they're 4px and 1px on the page.
   const side = sidePx / scale
   const edge = sidePx ? 1 / scale : 0
 

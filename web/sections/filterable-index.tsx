@@ -8,12 +8,22 @@ import { Checkbox } from "@qdrant/design-system/components/ui/checkbox"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@qdrant/design-system/components/ui/input-group"
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { customerLogos } from "../content/customer-logos"
 import type { DirectoryItem, FacetGroup } from "../content/listings"
+import { CustomerLogo } from "../lib/customer-logo"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
 import { tabClass, tabListClass } from "../lib/tabs"
 import { useTabRow } from "../lib/use-tab-row"
+
+// A customer's logo in a card, at an even optical size in a 32px row (design lead, 2026-12-05, like the integrations'
+// logos): about the same area each, so a wide wordmark is shorter than a squarer mark; between 14 and 32px tall.
+function logoHeight(id: string) {
+  const data = customerLogos.find((l) => l.id === id)
+  const ratio = data ? data.width / data.height : 4
+  return Math.round(Math.min(32, Math.max(14, Math.sqrt(1000 / ratio))))
+}
 
 export type FilterableIndexProps = SectionProps & {
   // grid: the results start as cards; the reader can switch to a list.
@@ -127,7 +137,7 @@ export function FilterableIndex({
 
       <div className="flex min-w-0 flex-col gap-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <InputGroup className="h-10 bg-card sm:max-w-sm">
+          <InputGroup className="bg-card sm:max-w-sm">
             <InputGroupAddon>
               <Search className="size-4" aria-hidden />
             </InputGroupAddon>
@@ -184,11 +194,22 @@ export function FilterableIndex({
                     view === "grid" ? "flex-col gap-4 p-5" : "flex-col gap-2 p-5 md:flex-row md:items-center md:gap-6"
                   )}
                 >
-                  {/* The company's name stands in for its logo until the file is exported. */}
-                  <span className={cn("font-display text-lg font-medium tracking-tight text-foreground", view === "list" && "md:w-44 md:shrink-0")}>
-                    {item.name}
+                  {/* The company's logo in its colors on light and in white on dark, where most color files lose their
+                      dark parts (design lead, 2026-12-05); its name stands in when the library has no logo for it (Bloop,
+                      whose logo on the site is a PNG). */}
+                  <span className={cn("flex h-8 items-center", view === "list" && "md:w-44 md:shrink-0")}>
+                    {item.logo && customerLogos.some((l) => l.id === item.logo) ? (
+                      <>
+                        <CustomerLogo id={item.logo} version="color" className="hidden w-auto max-w-36 light:block" style={{ height: logoHeight(item.logo) }} />
+                        <CustomerLogo id={item.logo} version="light" className="w-auto max-w-36 light:hidden" style={{ height: logoHeight(item.logo) }} />
+                      </>
+                    ) : (
+                      <span className="font-display text-lg font-normal tracking-tight text-foreground">{item.name}</span>
+                    )}
                   </span>
-                  <h3 className={cn(heading.card, "flex-1 text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
+                  {/* The title one weight under the website's headings, regular instead of medium, so the logo above it
+                      leads (design lead, 2026-12-05). */}
+                  <h3 className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
                     {item.title}
                   </h3>
                   <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>

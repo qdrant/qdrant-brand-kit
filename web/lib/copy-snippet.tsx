@@ -18,8 +18,8 @@ export const agents = {
 
 export type AgentId = keyof typeof agents
 
-// One line of text to copy, like an install command: a quiet label, the text in mono, and a copy button that
-// confirms for two seconds. A prompt for agents (`agents`) shows only the agents' marks and its label; the button
+// One line of text to copy, like an install command, in a field like the design system's input: a quiet label, the
+// text in mono, and a copy button that confirms for two seconds. A prompt for agents (`agents`) shows only the agents' marks and its label; the button
 // still copies the text, which shows when you hover it (design lead, 2026-11-24).
 export function CopySnippet({
   label,
@@ -65,10 +65,13 @@ export function CopySnippet({
     )
   }
 
+  // Drawn like the design system's input (design lead, 2026-12-03): its height, radius, border, fill and padding,
+  // through the input tokens, so a line to copy reads as a field; the text stays mono in its syntax colors and the
+  // copy button sits 4px inside the right edge.
   return (
     <div
       className={cn(
-        "web-plate flex w-full max-w-2xl items-center gap-3 rounded-lg py-1.5 pr-1.5 pl-4 text-left",
+        "flex h-(--qd-ui-input-height) w-full max-w-2xl items-center gap-3 rounded-(--qd-ui-input-radius) border border-(--qd-ui-input-border) bg-(--qd-ui-input-bg) pr-1 pl-(--qd-ui-input-padding-x) text-left",
         className
       )}
     >
