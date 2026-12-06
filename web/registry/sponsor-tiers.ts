@@ -16,7 +16,7 @@ export const sponsorTiers = defineSection<SponsorTiersProps>({
       id: "tiers",
       name: "Tiers",
       description:
-        "Vector Space Day San Francisco's sponsors and community sponsor, names as text until the logos are exported, with how to become one.",
+        "Vector Space Day San Francisco's sponsors and community sponsor with their logos, open slots in the rows' empty cells, and how to become one.",
       props: {
         layout: "tiers",
         header: { kicker: s.kicker, title: s.title, description: s.description, action: s.action },
@@ -28,17 +28,18 @@ export const sponsorTiers = defineSection<SponsorTiersProps>({
     use: ["On an event page, after the agenda and speakers."],
     rules: [
       "Tiers and names exactly as the event page lists them, highest tier first.",
-      "Logos are never redrawn or recolored; until a file is exported, the name stands in as text.",
-      "Higher tiers get larger cells; empty cells complete a row so the grid's lines stay whole.",
+      "Logos are never redrawn, in one muted color that follows the theme (content/brand-logos.ts); a sponsor without one shows its name as text.",
+      "Higher tiers get larger cells; the empty cells that complete a row each hold an open slot, a dashed \"Your logo\" linked to the heading's action (design lead, 2026-12-05).",
     ],
     anatomy: [
       { part: "Heading", note: "Optional: kicker, title, a line and an action." },
       { part: "Tier", note: "A mono label over a hairline cell grid." },
       { part: "Sponsor", note: "A logo, or the name as text, centered in its cell." },
+      { part: "Open slot", note: "A dashed \"Your logo\" in the row's empty cells." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "Optional." },
-      { name: "tiers", type: "{ name, sponsors: (string | { name, src? })[] }[]", note: "Highest tier first." },
+      { name: "tiers", type: "{ name, sponsors: (string | { name, logo? })[] }[]", note: "Highest tier first." },
     ],
   },
   fields: [],

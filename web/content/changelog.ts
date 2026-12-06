@@ -7,19 +7,20 @@ import type { ChangelogEntry } from "../sections/changelog"
 import type { Link } from "./site"
 
 // The products the changelog and the roadmap tell apart, with the line each filter tab shows on hover, as on the
-// site. The dots' colors are the website's tones (never amaranth).
+// site, each with its color, shown as a hexagon (design lead, 2026-12-05): Qdrant in amaranth, Qdrant Cloud in indigo,
+// Qdrant Private Cloud in purple.
 export const updateProducts: ProductOption[] = [
   {
     id: "qdrant",
     label: "Qdrant",
     title: "Open-source vector search",
-    tone: "indigo",
+    tone: "amaranth",
   },
   {
     id: "cloud",
     label: "Qdrant Cloud",
     title: "Managed and Hybrid Cloud",
-    tone: "teal",
+    tone: "indigo",
   },
   {
     id: "private-cloud",

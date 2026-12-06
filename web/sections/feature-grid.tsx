@@ -46,7 +46,7 @@ export function FeatureGrid({
 }: FeatureGridProps) {
   if (appearance === "index") {
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)">
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
         {header && (
           <SectionHeader
             kicker={header.kicker}
@@ -128,10 +128,12 @@ export function FeatureGrid({
           }
         />
       )}
+      {/* With no items the section is its heading alone (2026-12-05, Brand Resources' Trademarks). */}
       <ul
         className={cn(
           appearance === "cells" ? "web-grid grid-cols-1" : "grid grid-cols-1 gap-(--web-card-gap)",
-          cols[columns]
+          cols[columns],
+          items.length === 0 && "hidden"
         )}
       >
         {items.map((item, i) => {
@@ -141,10 +143,10 @@ export function FeatureGrid({
               {marker === "icon" && item.icon && (
                 <IconTile name={item.icon} tone={tone} />
               )}
-              {/* The number reads like a large icon: 40px, twice the card title, in indigo (--web-number; design lead,
-                  2026-12-01). */}
+              {/* The number reads like a large icon: 40px, twice the card title (design lead, 2026-12-01), in the
+                  primary text color like every large number (design lead, 2026-12-04; indigo before). */}
               {marker === "number" && (
-                <span className="font-mono text-(length:--qd-font-size-40) leading-none tracking-tight text-(--web-number) tabular-nums">
+                <span className="font-mono text-(length:--qd-font-size-40) leading-none tracking-tight text-foreground tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               )}
@@ -213,7 +215,7 @@ export function FeatureGrid({
                     </p>
                   )}
                 </div>
-                <div className="grid w-full grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-(--qd-layout-column-gap)">
+                <div className="grid w-full grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-x-(--web-split-gap)">
                   <div className="w-fit max-w-full justify-self-center sm:col-span-2 lg:order-2 lg:col-span-1">{item.visual}</div>
                   {side(points.slice(0, half), "lg:order-1 lg:justify-self-end", true)}
                   {side(points.slice(half), "lg:order-3 lg:justify-self-start")}
@@ -221,7 +223,7 @@ export function FeatureGrid({
                 {linkEl}
               </div>
             ) : item.wide && item.visual ? (
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)">
+              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
                 <div className="flex flex-col items-start gap-4">
                   {markerEl}
                   {textEl}
@@ -241,7 +243,7 @@ export function FeatureGrid({
               </>
             )
           return appearance === "cards" ? (
-            <Plate as="li" simple key={item.id ?? `${item.title}-${i}`} id={item.id} className={cn("flex scroll-mt-24 flex-col gap-4 rounded-xl p-6", item.wide && "col-span-full")}>
+            <Plate as="li" key={item.id ?? `${item.title}-${i}`} id={item.id} className={cn("flex scroll-mt-24 flex-col gap-4 rounded-xl p-6", item.wide && "col-span-full")}>
               {body}
             </Plate>
           ) : (

@@ -34,7 +34,7 @@ import { HexIcon, type HexStyle } from "../lib/hex-icon"
 import { Icon } from "../lib/icon"
 import { toneAt } from "../lib/tone"
 import { Plate } from "../lib/plate"
-import { LinkButton } from "../lib/link-button"
+import { ActionGroup, LinkButton } from "../lib/link-button"
 import { Logo } from "../lib/logo"
 import { useSiteHome } from "../lib/site-home"
 import { Section, type SectionProps } from "../lib/section"
@@ -112,9 +112,9 @@ export function Navbar({
         anchor={bar}
         align="center"
         sideOffset={8}
-        // The tray's double border (web.css .web-tray): the popup is the outer frame and its 6px band, and the
+        // The tray's double border (web.css .web-tray): the popup is the outer frame and its 4px band, and the
         // panel inside has its own line (design lead, 2026-11-23).
-        popupClassName="rounded-[calc(var(--radius-xl)+6px)] bg-[linear-gradient(var(--web-tray),var(--web-tray))] ring-(--web-line)"
+        popupClassName="rounded-[calc(var(--radius-xl)+4px)] bg-[linear-gradient(var(--web-tray),var(--web-tray))] ring-(--web-line)"
         className="hidden lg:flex"
         defaultValue={openMenu}
       >
@@ -125,7 +125,7 @@ export function Navbar({
                 <NavigationMenuTrigger className="text-sm">
                   {menu.label}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="p-1.5">
+                <NavigationMenuContent className="p-1">
                   <MegaPanel
                     groups={menu.groups}
                     featured={i === 0 ? featured : undefined}
@@ -149,6 +149,7 @@ export function Navbar({
       </NavigationMenu>
 
       <div className="ml-auto flex items-center gap-2 justify-self-end">
+        <ActionGroup className="contents">
         {login && (
           <LinkButton
             href={login.href}
@@ -172,6 +173,7 @@ export function Navbar({
         <LinkButton href={start.href} size="sm" className="text-sm">
           {start.label}
         </LinkButton>
+        </ActionGroup>
         <MobileMenu menus={shown} login={login} contact={contact} markStyle={markStyle} />
       </div>
     </Section>
@@ -512,9 +514,9 @@ function MobileMenu({
             side by side, half the width each (2026-12-01), or one across when there's only one; 48px tall with 16px
             labels, a full thumb's reach (2026-12-01). */}
         {(contact || login) && (
-          <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-(--web-line) px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] *:only:col-span-2">
+          <ActionGroup className="grid shrink-0 grid-cols-2 gap-2 border-t border-(--web-line) px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] *:only:col-span-2">
             {contact && (
-              <LinkButton href={contact.href} variant="secondary" size="lg" className="h-12 text-base">
+              <LinkButton href={contact.href} size="lg" className="h-12 text-base">
                 {contact.label}
               </LinkButton>
             )}
@@ -523,7 +525,7 @@ function MobileMenu({
                 {login.label}
               </LinkButton>
             )}
-          </div>
+          </ActionGroup>
         )}
       </SheetContent>
     </Sheet>
@@ -575,11 +577,10 @@ function HighlightTile({ item, plain = false }: { item: Link; plain?: boolean })
   const Drift = docsDrift.Layer
   const TileLink = plain ? "a" : NavigationMenuLink
   return (
-    // A simple plate (no inner top light) with a much quieter edge than a card's: the text color at 6%
+    // A plate with a much quieter edge than a card's: the text color at 6%
     // (design lead, 2026-11-24).
     <Plate
       as="div"
-      simple
       className="group/tile relative isolate flex h-11 shrink-0 overflow-hidden rounded-lg"
       style={{
         borderColor: "color-mix(in oklab, var(--foreground) 6%, transparent)",

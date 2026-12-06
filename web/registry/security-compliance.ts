@@ -45,7 +45,7 @@ export const securityCompliance = defineSection<SecurityComplianceProps>({
     ],
     anatomy: [
       { part: "Heading", note: "Title, a line and an action." },
-      { part: "Controls", note: "Grid: icon, optional tier tag, title, line and link per cell. Split: a checklist with teal checks." },
+      { part: "Controls", note: "Grid: icon, optional tier tag, title, line and link per cell. Split: a checklist with teal checks, 14px on 24px tiles." },
       { part: "Trust Center", note: "A plate with the badges, a title and line, and the action." },
     ],
     props: [

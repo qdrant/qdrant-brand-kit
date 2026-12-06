@@ -2,9 +2,11 @@
 // Add a page here with its route in app/pages/. They're grouped as qdrant.tech's main menu groups them (design lead, 2026-12-02): pages
 // outside a menu (Home, Pricing, Contact) first, then Products, Developers and Resources, each in its menu's order. The
 // Resilience page, a test page, isn't listed (design lead, 2026-12-02); its code stays in web/ for what imports it.
-export type WebPageGroup = "Products" | "Developers" | "Resources"
+export type WebPageGroup = "Products" | "Developers" | "Resources" | "Company" | "Legal"
 
-export const webPageGroups: WebPageGroup[] = ["Products", "Developers", "Resources"]
+// Company and Legal hold the pages outside the main menu that the footer links to (2026-12-05): the footer's Company
+// column and the pages it reaches (Customers, Demo, Brand Resources, the benchmark, Subscribe), then its legal line.
+export const webPageGroups: WebPageGroup[] = ["Products", "Developers", "Resources", "Company", "Legal"]
 
 export const webPages: { href: string; label: string; group?: WebPageGroup }[] = [
   { href: "/pages/home", label: "Home" },
@@ -32,4 +34,15 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/pages/integrations", label: "Integrations", group: "Resources" },
   { href: "/pages/security", label: "Security", group: "Resources" },
   { href: "/pages/bug-bounty", label: "Bug Bounty", group: "Resources" },
+  { href: "/pages/privacy-policy", label: "Privacy Policy", group: "Legal" },
+  { href: "/pages/terms", label: "Terms and Conditions", group: "Legal" },
+  { href: "/pages/impressum", label: "Impressum", group: "Legal" },
+  { href: "/pages/recruitment-privacy-policy", label: "Recruitment Privacy Policy", group: "Legal" },
+  { href: "/pages/subscribe", label: "Subscribe", group: "Company" },
+  { href: "/pages/subscribe-confirmation", label: "Subscribe confirmation", group: "Company" },
+  { href: "/pages/demo", label: "Demo", group: "Company" },
+  { href: "/pages/customers", label: "Customers", group: "Company" },
+  { href: "/pages/about", label: "About Us", group: "Company" },
+  { href: "/pages/brand-resources", label: "Brand Resources", group: "Company" },
+  { href: "/pages/filtered-search-benchmark", label: "Filtered Search Benchmark", group: "Company" },
 ]

@@ -1,7 +1,6 @@
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Feature } from "../content/sections"
-import { ArrowLink } from "../lib/arrow-link"
 import { FeaturePoints, FeatureTag } from "../lib/feature-parts"
 import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
@@ -48,7 +47,7 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
           const mediaLeft = (i % 2 === 0) === (start === "media-left")
           const single = !header && rows.length === 1
           return (
-            <div key={row.title} id={row.id} className="grid scroll-mt-24 grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)">
+            <div key={row.title || i} id={row.id} className="grid scroll-mt-24 grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
               {single ? (
                 <div className={cn("flex flex-col items-start gap-8 lg:max-w-lg", mediaLeft ? "lg:order-2 lg:justify-self-end" : "")}>
                   <SectionHeader kicker={row.tag} title={row.title} description={row.text} />
@@ -65,17 +64,21 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
                     section's H2 at every width: heading.row, 32px on desktop (20px with 01, 02… before). */}
                 {row.icon && <IconTile name={row.icon} tone={(row.tone as Tone) ?? "indigo"} />}
                 <FeatureTag tag={row.tag} />
-                {header ? <h3 className={heading.row}>{row.title}</h3> : <h2 className={heading.row}>{row.title}</h2>}
-                {row.text && (
-                  <p className={type.body}>
-                    <Inline text={row.text} />
+                {/* A row may have no title, a passage of a story beside its photo (About, 2026-12-05), and its text may
+                    hold more than one paragraph, a blank line between them. */}
+                {row.title && (header ? <h3 className={heading.row}>{row.title}</h3> : <h2 className={heading.row}>{row.title}</h2>)}
+                {row.text?.split("\n\n").map((para) => (
+                  <p key={para} className={type.body}>
+                    <Inline text={para} />
                   </p>
-                )}
+                ))}
                 <FeaturePoints points={row.points} className="w-full" />
+                {/* A row's link is a secondary button, like the single row's, 8px further from the text (design lead,
+                    2026-12-04; a text link until then). */}
                 {row.link && (
-                  <ArrowLink href={row.link.href} className="text-sm">
+                  <LinkButton href={row.link.href} variant="secondary" className="mt-2">
                     {row.link.label}
-                  </ArrowLink>
+                  </LinkButton>
                 )}
               </div>
               )}
@@ -86,14 +89,14 @@ export function FeatureRows({ header, rows, start = "media-right", theme, surfac
               ) : row.visual ? (
                 <div
                   className={cn(
-                    "web-tray w-fit max-w-full justify-self-center rounded-[calc(var(--radius-xl)+6px)]",
+                    "web-tray w-fit max-w-full justify-self-center rounded-[calc(var(--radius-xl)+4px)]",
                     mediaLeft ? "lg:order-1 lg:justify-self-start" : "lg:justify-self-end"
                   )}
                 >
                   <Plate className="overflow-hidden rounded-xl">{row.visual}</Plate>
                 </div>
               ) : (
-                <div className={cn("web-tray rounded-[calc(var(--radius-xl)+6px)]", mediaLeft && "lg:order-1")}>
+                <div className={cn("web-tray rounded-[calc(var(--radius-xl)+4px)]", mediaLeft && "lg:order-1")}>
                   <MediaFrame label="Illustration" className="web-plate" />
                 </div>
               )}
