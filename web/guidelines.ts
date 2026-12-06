@@ -136,6 +136,12 @@ export const guidelines: GuidelineGroup[] = [
         decided: "Design lead, 2026-12-01, 2026-12-02 (in characters, blog posts) and 2026-12-03 (the 600px post column)",
         source: "web/styles/web.css (--web-measure, --web-measure-centered, --web-measure-title), web/lib/type.tsx",
       },
+      {
+        title: "A heading with no text beside it takes more width",
+        text: "When a section's heading block has no paragraph (only a kicker, or an action on its right), its title isn't held to the paragraph's 52ch box: it wraps at its own measure, about 45 characters (34ch at the title's size, the centered title's measure), so a long title doesn't stack into five lines beside an empty space. With an action, the title takes the row and the action stays pinned to the right on the same line from md. A split header with nothing on its right but an action becomes that same row instead of a half-width column. A page's H1 keeps its hero's layout.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/lib/section-header.tsx",
+      },
     ],
   },
   {
