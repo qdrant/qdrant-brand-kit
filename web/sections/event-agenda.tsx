@@ -1,9 +1,9 @@
-import { Avatar, AvatarFallback, AvatarGroup } from "@qdrant/design-system/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@qdrant/design-system/components/ui/avatar"
 import { Badge } from "@qdrant/design-system/components/ui/badge"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
-import type { EventFact, EventSession } from "../content/platform"
+import type { EventFact, EventSession, EventSpeaker } from "../content/platform"
 import { BrandLogo, hasBrandLogo } from "../lib/brand-logo"
 import { LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
@@ -102,7 +102,7 @@ export function EventAgenda({
               <div className="col-span-2 flex flex-col gap-2 md:col-span-1">
                 <h3 className={cn(heading.card, "text-lg")}>{s.title}</h3>
                 <p className={type.small}>
-                  {s.speakers.map((p, i) => (
+                  {s.speakers.map(lineOf).map((p, i) => (
                     <span key={p} className="block">
                       {p}
                       {i < s.speakers.length - 1 && <span className="sr-only">; </span>}
@@ -138,15 +138,19 @@ export function EventAgenda({
   )
 }
 
-// A talk's speakers as avatars at the row's left (design lead, 2026-12-05), overlapping when there are two. The
-// event page has no photos of them, so each shows the speaker's initials, never a stock face.
-function Speakers({ speakers }: { speakers: string[] }) {
+const lineOf = (speaker: EventSpeaker) => (typeof speaker === "string" ? speaker : speaker.line)
+
+// A talk's speakers as avatars at the row's left (design lead, 2026-12-05), overlapping when there are two: each
+// speaker's photo when the event gives one, their initials when it doesn't, never a stock face.
+function Speakers({ speakers }: { speakers: EventSpeaker[] }) {
   return (
     <AvatarGroup aria-hidden className="-space-x-3">
-      {speakers.map((p) => {
-        const name = p.split(",")[0]!
+      {speakers.map((speaker) => {
+        const line = lineOf(speaker)
+        const name = line.split(",")[0]!
         return (
-          <Avatar key={p} className="size-12">
+          <Avatar key={line} className="size-12">
+            {typeof speaker !== "string" && <AvatarImage src={speaker.photo} alt="" width={48} height={48} loading="lazy" />}
             <AvatarFallback className="font-mono text-sm">
               {name
                 .split(" ")

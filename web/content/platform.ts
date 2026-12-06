@@ -361,8 +361,10 @@ export const cloudCapabilityTabs = {
 // in which track, nor any talk's time, so sessions have neither.
 
 export type EventFact = { icon: string; text: string }
-// `logo`: the company's logo by its id in content/brand-logos.ts; without one its name stands in.
-export type EventSession = { company: string; logo?: string; speakers: string[]; title: string; time?: string; track?: string }
+// `logo`: the company's logo by its id in content/brand-logos.ts; without one its name stands in. A speaker is their
+// line as the page writes it ("Name, Role"), or that line with their photo (a URL) when the event has one.
+export type EventSpeaker = string | { line: string; photo: string }
+export type EventSession = { company: string; logo?: string; speakers: EventSpeaker[]; title: string; time?: string; track?: string }
 
 export const vectorSpaceDay = {
   name: "Vector Space Day",

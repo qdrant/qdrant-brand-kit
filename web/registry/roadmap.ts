@@ -13,8 +13,7 @@ export const roadmap = defineSection<RoadmapProps>({
     {
       id: "stages",
       name: "Stages",
-      description: "qdrant.tech's roadmap: In Progress and Planned, for Qdrant and Qdrant Cloud.",
-      proposal: "Adds the site's roadmap page: a product filter with counts, then each stage with its count and line over a grid of plans (qdrant.tech's /roadmap/, 2026-12-02).",
+      description: "qdrant.tech's roadmap: In Progress and Planned, for Qdrant and Qdrant Cloud (approved by the design lead, 2026-12-05).",
       props: { products: roadmapProducts, stages: roadmapStages, emptyText: roadmapEmpty },
     },
   ],
