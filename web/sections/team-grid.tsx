@@ -62,7 +62,7 @@ export function TeamGrid({ header, people, layout = "grid", theme, surface, patt
       ) : (
         <ul className="web-grid grid-cols-1 md:grid-cols-2">
           {people.map((person) => (
-            <li key={person.name} className="flex items-center gap-4 px-6 py-5">
+            <li key={person.name} className="flex items-center gap-4 px-(--web-rail-gap) py-5">
               <span
                 aria-hidden
                 className="grid size-12 shrink-0 place-items-center rounded-full border border-(--web-line) bg-muted font-mono text-sm text-muted-foreground"

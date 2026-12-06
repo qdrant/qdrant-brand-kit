@@ -295,6 +295,7 @@ function PageFrame({ theme, query, editor }: { theme: Theme; query: Record<strin
         style={{ height: height * scale, width: width * scale, maxWidth: "100%" }}
       >
         <iframe
+          allow="clipboard-write"
           ref={frame}
           title={`${editor.world.name}, being built, ${theme}`}
           src={src}

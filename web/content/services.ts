@@ -32,26 +32,32 @@ export const servicesBuild = {
     "Our certified partners deliver end-to-end projects on Qdrant, from architecture and prototyping to production rollout and ongoing maintenance.",
   items: [
     {
+      icon: "Search",
       title: "Search",
       text: "Semantic, hybrid, and multimodal search over your own data, tuned for relevance at production scale.",
     },
     {
+      icon: "FileText",
       title: "Retrieval-Augmented Generation",
       text: "RAG pipelines grounded in your documents, with chunking, embedding, and evaluation built in.",
     },
     {
+      icon: "Bot",
       title: "Agentic AI",
       text: "Agents with long-term memory and tool use, backed by fast retrieval over structured and unstructured data.",
     },
     {
+      icon: "ThumbsUp",
       title: "Recommendation Systems",
       text: "Personalized recommendations from behavioral and content signals, with real-time updates and cold-start handling.",
     },
     {
+      icon: "Activity",
       title: "Anomaly Detection",
       text: "Outlier and pattern detection over high-dimensional data, for fraud and security monitoring.",
     },
     {
+      icon: "Container",
       title: "Deployment and Migration",
       text: "Kubernetes and Hybrid Cloud rollouts, performance tuning, and migrations from other vector search systems.",
     },

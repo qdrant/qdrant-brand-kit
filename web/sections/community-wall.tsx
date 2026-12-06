@@ -40,7 +40,7 @@ export function CommunityWall({ header, quotes, theme, surface, pattern, cardPat
           <Plate
             as="li"
             key={item.handle}
-            className="mb-(--qd-layout-column-gap) flex break-inside-avoid flex-col gap-5 rounded-xl p-6"
+            className="mb-(--web-card-gap) flex break-inside-avoid flex-col gap-5 rounded-xl p-6"
           >
             <blockquote className={cn(type.lead, "text-foreground")}>{item.quote}</blockquote>
             <div className="flex items-center gap-3">

@@ -22,20 +22,12 @@ export const stats = defineSection<StatsProps>({
         items: applications.cards.map((c) => ({ company: c.company, logo: c.logo, value: c.value, text: c.text, href: c.href })),
       },
     },
-    {
-      id: "lead",
-      name: "Lead figure",
-      description: "The first figure large across the width, the others in cells under it.",
-      props: { layout: "lead", items: aboutStats },
-      proposal:
-        "When one figure carries the claim (downloads), it gets the width and the size, and the rest support it. From Hashnode's stats block, kept in our hairline grid instead of a gradient card.",
-    },
   ],
   docs: {
     use: ["Cells for the company's own figures; results cards for what customers achieved."],
     rules: [
       "Only real figures, each with its source. Never a round number for the layout.",
-      "Figures are mono, so they read as data, and never in the accent.",
+      "Figures are mono, so they read as data, in the primary text color like every large number, never in the accent (design lead, 2026-12-04; indigo from 2026-12-03). A card's value is a line, in the same color.",
       "Four cells or cards in a row on desktop, two on phones.",
     ],
     anatomy: [
@@ -44,10 +36,10 @@ export const stats = defineSection<StatsProps>({
       { part: "Label or line", note: "What the figure counts, or the sentence it comes from." },
     ],
     props: [
-      { name: "layout", type: '"cells" | "cards" | "lead"', note: "Hairline grid, plates or lead figure (the last proposed)." },
+      { name: "layout", type: '"cells" | "cards"', note: "Hairline grid or plates." },
       { name: "items", type: "{ value, label?, company?, text?, href? }[]", note: "The figures." },
       { name: "header", type: "{ kicker?, title, description? }", note: "Optional." },
     ],
   },
-  fields: [{ prop: "layout", label: "Layout", kind: "select", options: [{ value: "cells", label: "Cells" }, { value: "cards", label: "Cards" }, { value: "lead", label: "Lead figure" }] }],
+  fields: [{ prop: "layout", label: "Layout", kind: "select", options: [{ value: "cells", label: "Cells" }, { value: "cards", label: "Cards" }] }],
 })

@@ -267,6 +267,7 @@ export const resilienceCaseStudy = {
   header: { kicker: "Resilience in Production", title: "How Teams Maintain Uptime at Scale" },
   story: {
     company: "Sapu Bioscience",
+    logo: "sapu",
     summary: "Sapu migrated from self-hosted to Qdrant Cloud Premium, indexing 28 million PubMed abstracts in a single collection.",
     link: { label: "Read the Case Study", href: "https://qdrant.tech/blog/case-study-sapu/" },
   },

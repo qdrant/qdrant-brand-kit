@@ -5,7 +5,6 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import type { Link } from "../content/site"
 import { ASSETS } from "../lib/assets"
 import { Logo } from "../lib/logo"
-import { Plate } from "../lib/plate"
 import { MonoImage } from "../lib/mono-image"
 import { Section, type SectionProps } from "../lib/section"
 import { type } from "../lib/type"
@@ -20,6 +19,8 @@ const social: { name: string; file: string; href?: string; className: string }[]
   { name: "YouTube", file: "youtube", className: "h-[14.2px] w-5" },
 ]
 
+// The certifications, under a short mono label (design lead, 2026-12-05).
+const badgesLabel = "Compliance"
 const badges = [
   { name: "SOC 2", file: "soc-2" },
   { name: "GDPR", file: "gdpr" },
@@ -29,12 +30,11 @@ const badges = [
 export type FooterProps = SectionProps & {
   // full: the brand block, link columns, newsletter, badges and the legal bar. minimal: the legal bar only, for
   // landing pages.
-  // Proposal (2026-11-24): signature, the link columns as cells split by hairlines with the brand block first, then
-  // the logo across the whole container as the page's last word, then the legal bar.
-  variant?: "full" | "minimal" | "signature"
+  variant?: "full" | "minimal"
   tagline?: string
   columns?: { title: string; links: Link[] }[]
-  newsletter?: { title: string; description?: string }
+  // The signup: its heading over the email field, no paragraph (design lead, 2026-12-05).
+  newsletter?: { title: string }
   legal?: string[]
   copyright: string
 }
@@ -69,69 +69,6 @@ export function Footer({
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="none" id={id} className={className} innerClassName="pb-8">
         {legalBar}
-      </Section>
-    )
-  }
-
-  const socialList = (
-    <ul className="flex items-center gap-4 text-muted-foreground">
-      {social.map((s) => (
-        <li key={s.name}>
-          <a href={s.href} className="flex hover:text-foreground" aria-label={s.name}>
-            <MonoImage src={`${ASSETS}/social/${s.file}.svg`} label={s.name} className={s.className} />
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
-
-  if (variant === "signature") {
-    return (
-      <Section
-        theme={theme}
-        surface={surface}
-        pattern={pattern}
-        cardPattern={cardPattern}
-        spacing="compact"
-        id={id}
-        className={cn("pb-8 lg:pb-8", className)}
-        innerClassName="flex flex-col gap-16"
-      >
-        <nav aria-label="Footer" className="web-grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          <div className="col-span-2 flex flex-col justify-between gap-8 px-6 py-8 md:col-span-3 lg:col-span-1">
-            {tagline && <p className={type.small}>{tagline}</p>}
-            {socialList}
-          </div>
-          {columns.map((col) => (
-            <div key={col.title} className="flex flex-col gap-4 px-6 py-8">
-              <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">{col.title}</p>
-              <ul className="flex flex-col gap-2.5 text-sm">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href} className="text-foreground/85 hover:text-foreground">
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-
-        <div className="flex flex-col gap-8">
-          <Logo className="h-auto w-full [&_img]:h-auto [&_img]:w-full" />
-          <div className="flex flex-wrap items-center justify-between gap-6">
-            <ul className="flex items-center gap-6 text-muted-foreground">
-              {badges.map((b) => (
-                <li key={b.name}>
-                  <MonoImage src={`${ASSETS}/badges/${b.file}.svg`} label={b.name} className="size-10" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="web-rule web-bleed">{legalBar}</div>
       </Section>
     )
   }
@@ -179,29 +116,35 @@ export function Footer({
         </nav>
       </div>
 
-      <div className="web-rule web-bleed grid gap-8 pt-10 lg:grid-cols-2 lg:items-end">
-        {newsletter && (
-          <Plate as="form" className="flex flex-col gap-4 rounded-xl p-6">
-            <div className="flex flex-col gap-1">
+      {/* The badges and the newsletter, minimal (design lead, 2026-12-05): no card, two halves split by a hairline at
+          the container's very center that runs from the line above to the legal bar's; the badges on the left, the
+          newsletter on the right. */}
+      <div>
+        <div className="web-rule web-bleed grid lg:grid-cols-2">
+          <div className="flex flex-col gap-4 py-10 lg:pr-(--web-rail-gap)">
+            <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">{badgesLabel}</p>
+            <ul className="flex items-center gap-6 text-muted-foreground">
+              {badges.map((b) => (
+                <li key={b.name}>
+                  <MonoImage src={`${ASSETS}/badges/${b.file}.svg`} label={b.name} className="size-12" />
+                </li>
+              ))}
+            </ul>
+          </div>
+          {newsletter && (
+            <form className="-mx-(--web-rail-gap) flex flex-col gap-4 border-t border-(--web-line) px-(--web-rail-gap) py-10 lg:mx-0 lg:border-t-0 lg:border-l lg:pr-0">
               <p className="font-medium text-foreground">{newsletter.title}</p>
-              {newsletter.description && <p className={cn(type.small, "max-w-md")}>{newsletter.description}</p>}
-            </div>
-            <div className="flex max-w-md gap-2">
-              <Input type="email" placeholder="Enter your email" aria-label="Email" />
-              <Button type="submit">Subscribe</Button>
-            </div>
-          </Plate>
-        )}
-        <ul className="flex items-center gap-6 text-muted-foreground lg:justify-end">
-          {badges.map((b) => (
-            <li key={b.name}>
-              <MonoImage src={`${ASSETS}/badges/${b.file}.svg`} label={b.name} className="size-12" />
-            </li>
-          ))}
-        </ul>
+              <div className="flex max-w-md gap-2">
+                <Input type="email" placeholder="Enter your email" aria-label="Email" />
+                <Button type="submit" variant="secondary" className="h-(--qd-ui-input-height)">
+                  Subscribe
+                </Button>
+              </div>
+            </form>
+          )}
+        </div>
+        <div className="web-rule web-bleed">{legalBar}</div>
       </div>
-
-      <div className="web-rule web-bleed">{legalBar}</div>
     </Section>
   )
 }

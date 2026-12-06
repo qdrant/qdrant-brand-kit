@@ -58,7 +58,7 @@ function ChipMark({ chip }: { chip: Chip }) {
       className={cn(
         "flex min-h-9 w-full items-center justify-center gap-2 rounded-[4px] border px-2 py-1 text-center text-balance",
         chip.kind === "data" &&
-          "border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_14%,var(--web-scene-surface))] text-(--web-indigo-text)",
+          "web-tint-light border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_14%,var(--web-scene-surface))] [--tint-light:var(--web-scene-glow)] text-(--web-indigo-text)",
         chip.kind === "control" &&
           "border-(--web-scene-line) bg-(--web-scene-surface) text-(--web-scene-star)",
         chip.kind === "none" &&

@@ -6,7 +6,7 @@ export const blogGrid = defineSection<BlogGridProps>({
   id: "blog-grid",
   name: "Blog grid",
   category: "listings",
-  summary: "Blog posts as cards: an image slot, a tag, the title, a line, and who wrote it when. One large post first, or a plain grid.",
+  summary: "Blog posts without cards: an image slot, a tag, the title, a line, and who wrote it when. One large post first, or a plain grid.",
   file: "blog-grid",
   component: BlogGrid,
   variants: [
@@ -29,15 +29,17 @@ export const blogGrid = defineSection<BlogGridProps>({
       "Featured at the top of the blog; grid for the rest, or for related posts under an article.",
     ],
     rules: [
-      "Each card is one link to the post; the title carries it.",
+      "No cards: each post is its image, then its text straight on the section, for legibility (design lead, 2026-12-05). Only the image keeps its frame. Beside the featured post, the posts sit one under another between hairlines.",
+      "Each post is one link; the title carries it.",
+      "A post's text runs its full width, the excerpt too, past the reading measure: the post's width holds the line (design lead, 2026-12-05).",
       "The tag is the post's category, in mono capitals. Leave it out when the posts have none.",
       "Dates and authors as the post gives them. Never invent an excerpt: leave it out.",
       "Images are the posts' own. Until they exist, the slot shows a placeholder, never a stock photo.",
     ],
     anatomy: [
       { part: "Heading", note: "Optional, with an action on the right." },
-      { part: "Featured post", note: "A large card: image, title, excerpt, authors and date." },
-      { part: "Post cards", note: "Image, tag, title, excerpt, authors and date. Beside the featured post they're rows." },
+      { part: "Featured post", note: "Large: image, title, excerpt, authors and date." },
+      { part: "Posts", note: "Image, tag, title, excerpt, authors and date. Beside the featured post they're rows between hairlines." },
     ],
     props: [
       { name: "layout", type: '"featured" | "grid"', note: "One large post and rows, or three columns." },

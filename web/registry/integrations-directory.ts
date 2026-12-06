@@ -6,7 +6,7 @@ export const integrationsDirectory = defineSection<IntegrationsDirectoryProps>({
   id: "integrations-directory",
   name: "Integrations directory",
   category: "listings",
-  summary: "Integrations by category: tabs with counts, a search field, and cards with the name, a line and the category.",
+  summary: "Integrations by category: tabs with counts, a search field, and cards with the logo, the name and a line, under their category's heading.",
   file: "integrations-directory",
   component: IntegrationsDirectory,
   variants: [
@@ -30,7 +30,7 @@ export const integrationsDirectory = defineSection<IntegrationsDirectoryProps>({
     ],
     rules: [
       "Tabs are the categories, each with its count, which follows the search.",
-      "All groups the cards by category under their names; a tab or a search shows one grid, with the category on each card.",
+      "The cards are always grouped under their category's heading and count: All shows every category, a tab its own, a search the categories it matches, so the view keeps one shape whichever tab is on (design lead, 2026-12-05). The heading names the category, so the cards carry no tag.",
       "The active tab is underlined in indigo. An empty search says so in the site's words.",
       "Each card's logo comes from the brand logo library (content/brand-logos.ts, design lead, 2026-12-02), in one color above its name; a company without a file there shows only its name. Never redraw a logo.",
     ],
@@ -38,7 +38,8 @@ export const integrationsDirectory = defineSection<IntegrationsDirectoryProps>({
       { part: "Heading", note: "Optional." },
       { part: "Tabs", note: "All, then each category, with counts in mono." },
       { part: "Search", note: "Filters by name, line and category as you type." },
-      { part: "Cards", note: "Name, category tag (outside the grouped view) and up to three lines." },
+      { part: "Category heading", note: "The category's name and its count, on All, on its tab and in a search." },
+      { part: "Cards", note: "Logo, name and up to three lines." },
       { part: "Empty state", note: "When nothing matches." },
     ],
     props: [

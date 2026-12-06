@@ -9,9 +9,29 @@ import { cn } from "@qdrant/design-system/lib/utils"
 // The website's copy button (design lead, 2026-12-02): every piece of code a visitor might run or paste has one, a
 // quiet icon button that copies the text exactly and shows a check for two seconds. Code panels and tabs put it at
 // the right of their title bar, outside the tabs, or in the code's top-right corner when they have none; one-line
-// snippets (CopySnippet) and install commands put it at the line's end. When the browser has no clipboard or refuses
-// it, the button shows an x in the error color for two seconds instead, and its title says to select the code. A
-// screen reader hears "Copied" or "Couldn't copy" through a live region.
+// snippets (CopySnippet) and install commands put it at the line's end. When the browser refuses the clipboard (a page
+// in a frame without clipboard access, like the studio's previews until 2026-12-05), it copies through a hidden text
+// field instead, so a click shows the check (design lead, 2026-12-05). Only when both fail does the button show an x
+// in the error color for two seconds, its title saying to select the code. A screen reader hears "Copied" or
+// "Couldn't copy" through a live region.
+// The older way to copy, for when the Clipboard API is refused: select the text in a hidden field and copy it.
+function copyThroughField(text: string) {
+  const field = document.createElement("textarea")
+  field.value = text
+  field.setAttribute("readonly", "")
+  field.style.position = "fixed"
+  field.style.opacity = "0"
+  document.body.append(field)
+  field.select()
+  try {
+    return document.execCommand("copy")
+  } catch {
+    return false
+  } finally {
+    field.remove()
+  }
+}
+
 export function CopyButton({
   text,
   label = "Copy",
@@ -39,7 +59,7 @@ export function CopyButton({
       await navigator.clipboard.writeText(text)
       show("copied")
     } catch {
-      show("failed")
+      show(copyThroughField(text) ? "copied" : "failed")
     }
   }
 
@@ -53,7 +73,7 @@ export function CopyButton({
         className={cn("shrink-0", className)}
         onClick={copy}
       >
-        {state === "copied" ? <Check /> : state === "failed" ? <X className="text-destructive" /> : <Copy />}
+        {state === "copied" ? <Check className="text-(--web-success)" /> : state === "failed" ? <X className="text-destructive" /> : <Copy />}
       </Button>
       <span aria-live="polite" className="sr-only">
         {state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy" : ""}

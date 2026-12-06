@@ -43,9 +43,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Cards sit one step closer than columns",
-        text: "Cards side by side or stacked (bento tiles, card grids, result cards, steps) are 16px apart, one step under the layout's 24px column gap; small stacked option cards are 8px apart. Columns of a layout, like text beside media, keep 24px (--qd-layout-column-gap). Use --web-card-gap for any new grid of cards.",
-        decided: "Design lead, 2026-11-26",
+        text: "Cards side by side or stacked (bento tiles, card grids, result cards, steps) are 16px apart, one step under the layout's 24px column gap; small stacked option cards are 8px apart. In a wall of quote cards, the gap between cards stacked in a column is the same 16px as between columns (2026-12-03). Columns of a layout, like text beside media, keep 24px (--qd-layout-column-gap). Use --web-card-gap for any new grid of cards.",
+        decided: "Design lead, 2026-11-26; quote walls 2026-12-03",
         source: "web/styles/web.css",
+      },
+      {
+        title: "Two blocks side by side are 64px apart",
+        text: "Wherever two blocks of content sit side by side from lg (a heading beside its steps, list, form, FAQ or tabs; text beside code, a terminal or a visual; a split heading, its title beside its text; a promo's text beside its cover; a group's title beside its cards; a sidebar beside an article), they're 64px apart, the same in every section, instead of the layout's 24px column gap, which read too tight. Under lg they stack with their own gap. Cards keep their 16px. The exceptions are 96px apart: the contact and sign-up forms from the content beside them, and a blog post's or legal page's text from its contents, the two centered on the page (2026-12-05).",
+        decided: "Design lead, 2026-12-03",
+        source: "web/styles/web.css (--web-split-gap)",
       },
       {
         title: "Pages are built from the library",
@@ -96,9 +102,21 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A list item's title is 16px",
-        text: "Under a card or column title, the title of a list item or a row (a with-and-without list, the blog's row cards) is 16px in the heading weight (heading.item), one step under the card title's 20px, so the list stays under its title. It's still a heading for screen readers.",
+        text: "Under a card or column title, the title of a list item or a row (a with-and-without list, the blog's rows beside its featured post) is 16px in the heading weight (heading.item), one step under the card title's 20px, so the list stays under its title. It's still a heading for screen readers.",
         decided: "Design lead, 2026-11-30",
         source: "web/lib/type.tsx",
+      },
+      {
+        title: "A large quote is one weight under the headings",
+        text: "A quote set large (a testimonial's single quote or a quote beside a result) is set one level under the row headings, H6 (20px) up to lg and H5 (24px) from lg (2026-12-03), and one weight lighter: Regular (400) with the trial type's Medium headings, Medium (500) with the current type's SemiBold, so a long quote reads as someone speaking, not as a heading.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/testimonials.tsx (largeQuote)",
+      },
+      {
+        title: "The single quote opens with a square quote mark",
+        text: "A testimonial's single large quote opens with a square quote mark, not a typed one: each half a narrow solid block with a slanted tail, in indigo, 44px on phones and 52px from tablets up, centered above the quote. A hexagon dither version was tried and dropped the same day.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/testimonials.tsx",
       },
       {
         title: "Mono is for code, uppercase eyebrows and numbers",
@@ -108,15 +126,27 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Kickers are 12px, and their node sits on the first line",
-        text: "A kicker (the mono label above a heading) is 12px at every size (it was 14px until 2026-11-24). Its hexagon node is centered on the kicker's first line, so a kicker that wraps keeps the node beside its first word, not between the lines.",
-        decided: "Design lead, 2026-11-24",
-        source: "web/lib/type.tsx, web/lib/section-header.tsx",
+        text: "A kicker (the mono label above a heading) is 12px at every size (it was 14px until 2026-11-24). It leads with the cube at the center of the logo's brandmark (2026-12-03; a hexagon node until then), its three faces in amaranth with more contrast than the logo's so they read apart at this size: a light top, a middle left face and a dark right face, softened so it blends a little into the page: amaranth 400, 500 and 700 on light, 500, 700 and 900 on dark (2026-12-03; 400, 600 and 800 on both before). The logo itself keeps its own colors. 10px tall and still (it blinked like a live readout until 2026-12-03). It's centered on the kicker's first line, so a kicker that wraps keeps it beside its first word, not between the lines.",
+        decided: "Design lead, 2026-11-24; the cube 2026-12-03",
+        source: "web/lib/type.tsx, web/lib/section-header.tsx, web/lib/node.tsx (Cube)",
       },
       {
         title: "Running text keeps a reading measure",
-        text: "A left-aligned paragraph never runs the full width of its container: a line of running text holds about 60 to 75 characters, the range that reads best (66 is the classic ideal; WCAG 1.4.8 asks for 80 at most). The measure counts characters, never pixels (2026-12-02): it's set in ch, the width of the font's zero, so it holds the same number of characters at every text size. The 20px, lead, body and small text styles stop at 52ch, which holds 66 to 72 characters of Mona Sans, even when the container is wider, like a section header above a full-width visual. A narrower container keeps its own width. A left-aligned section heading block (its kicker, title and text) is one box as wide as its text's measure, so the title wraps at the same edge as the paragraph under it and the block reads as one aligned column; a page's H1 in a left-aligned hero keeps its layout's width. A blog post doesn't take the measure (2026-12-02): its title takes the whole container, balanced across its lines, and its prose reads at 18px across the post's 600px column (2026-12-03; 680px ran to 86 characters a line and 640px to 83), 66 characters a line on average and 76 at most, inside WCAG's 80, filling it like its code and figures do. Centered blocks are the exception: they grow wider for balance, the title up to about 45 characters (34ch at its own size) and its text up to about 77 (56ch), still under 80, so a centered hero or closing call to action doesn't stack into a narrow tower of lines. Headings outside a heading block and single-line rows (a list of chips, a price line) aren't running text.",
+        text: "A left-aligned paragraph never runs the full width of its container: a line of running text holds about 60 to 75 characters, the range that reads best (66 is the classic ideal; WCAG 1.4.8 asks for 80 at most). The measure counts characters, never pixels (2026-12-02): it's set in ch, the width of the font's zero, so it holds the same number of characters at every text size. The 20px, lead, body and small text styles stop at 52ch, which holds 66 to 72 characters of Mona Sans, even when the container is wider, like a section header above a full-width visual. A narrower container keeps its own width. A left-aligned section heading block (its kicker, title and text) is one box as wide as its text's measure, so the title wraps at the same edge as the paragraph under it and the block reads as one aligned column; a page's H1 in a left-aligned hero keeps its layout's width. A blog post doesn't take the measure (2026-12-02): its title takes the whole container, balanced across its lines, and its prose reads at 18px across the post's 600px column (2026-12-03; 680px ran to 86 characters a line and 640px to 83), 66 characters a line on average and 76 at most, inside WCAG's 80, filling it like its code and figures do. Centered blocks are the exception: they grow wider for balance, the title up to about 45 characters (34ch at its own size) and its text up to about 77 (56ch), still under 80, so a centered hero or closing call to action doesn't stack into a narrow tower of lines. Headings outside a heading block and single-line rows (a list of chips, a price line) aren't running text. A post's excerpt in the blog's listing runs the post's full width: the post's width holds it, and it's three lines at most (design lead, 2026-12-05).",
         decided: "Design lead, 2026-12-01, 2026-12-02 (in characters, blog posts) and 2026-12-03 (the 600px post column)",
         source: "web/styles/web.css (--web-measure, --web-measure-centered, --web-measure-title), web/lib/type.tsx",
+      },
+      {
+        title: "A heading with no text beside it takes more width",
+        text: "When a section's heading block has no paragraph (only a kicker, or an action on its right), its title isn't held to the paragraph's 52ch box: it wraps at its own measure, about 45 characters (34ch at the title's size, the centered title's measure), so a long title doesn't stack into five lines beside an empty space. With an action, the title takes the row and the action stays pinned to the right on the same line from md. A split header with nothing on its right but an action becomes that same row instead of a half-width column. A page's H1 keeps its hero's layout.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/lib/section-header.tsx",
+      },
+      {
+        title: "A hyphenated word never breaks in a title",
+        text: "A section's title never breaks a line at a hyphen: \"High-Performance\" wraps as one word, never leaving \"High-\" alone at a line's end (SectionHeader keeps each hyphenated word whole).",
+        decided: "Design lead, 2026-12-05",
+        source: "web/lib/section-header.tsx",
       },
     ],
   },
@@ -134,9 +164,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Links are indigo",
-        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). A link inside running text is always underlined (underline underline-offset-4): in a paragraph, the hero's note, an FAQ answer, the changelog's highlights, contact's option cards, a comparison table's cell, legal and blog post text, the 404's help line. Indigo is 2.8:1 against the body text on dark and 2.1:1 on light, under the 3:1 WCAG 1.4.1 asks when color alone sets a link apart, so the underline is the cue (2026-11-30, confirmed 2026-12-03). A link that stands alone (the nav, menus, footer columns, card titles, a card's link row, breadcrumbs, ArrowLink) underlines only on hover. Buttons and tabs never underline. Menus and the footer keep their own hover. Calls to action are buttons, never links.",
+        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). It follows the link's last word like a letter: a link that wraps takes it to its second line, never leaves it alone at the far edge (2026-12-05). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). A link inside running text is always underlined (underline underline-offset-4): in a paragraph, the hero's note, an FAQ answer, the changelog's highlights, contact's option cards, a comparison table's cell, legal and blog post text, the 404's help line. Indigo is 2.8:1 against the body text on dark and 2.1:1 on light, under the 3:1 WCAG 1.4.1 asks when color alone sets a link apart, so the underline is the cue (2026-11-30, confirmed 2026-12-03). A link that stands alone (the nav, menus, footer columns, card titles, a card's link row, breadcrumbs, ArrowLink) underlines only on hover. Buttons and tabs never underline. Menus and the footer keep their own hover. Calls to action are buttons, never links.",
         decided: "Design lead, 2026-11-22, 2026-11-24, 2026-11-30 and 2026-12-03",
         source: "web/styles/web.css",
+      },
+      {
+        title: "Bullets take their text's color",
+        text: "A list's bullet is the same color as its text, never indigo or amaranth and never a line color: the browser's own marker, with no color of its own (no marker: class), in the post's and legal pages' lists, a note's list, the changelog's highlights and the FAQ's answers alike. A number in an ordered list does the same.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/sections/article.tsx (Prose), web/sections/changelog.tsx, web/sections/faq.tsx",
       },
       {
         title: "Amaranth is the accent",
@@ -146,13 +182,13 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Indigo is the second color",
-        text: "A thread through the website: nodes, the active state of tabs and steps, links and checkmarks. Marks use --web-indigo (indigo-400 on dark, 600 on light), text uses --web-indigo-text (400 on dark, 700 on light). It's the secondary color, so the website carries it strongly, always, not as an option (2026-11-24). Never a flat fill behind text.",
-        decided: "Design lead, 2026-11-21 and 2026-11-24",
+        text: "A thread through the website: nodes, the active state of tabs and steps, links and checkmarks. Marks use --web-indigo (indigo-400 on dark, 600 on light), text uses --web-indigo-text (400 on dark, 700 on light). Large numbers (a feature's, a stat, a story's or a result's figure) are never indigo: they're in the primary text color (2026-12-04; indigo from 2026-12-01 to 2026-12-03). It's the secondary color, so the website carries it strongly, always, not as an option (2026-11-24). Never a flat fill behind text.",
+        decided: "Design lead, 2026-11-21, 2026-11-24 and 2026-12-03",
         source: "web/styles/web.css",
       },
       {
         title: "Color peaks at the hero and the closing call to action",
-        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
+        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). A button to sign up, contact us or log in is amaranth, one at a time: side by side, sign up outranks contact, and contact outranks log in (design lead, 2026-12-04, below in Actions). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
         decided: "Design lead, 2026-11-30; primary buttons where qdrant.tech has them mid-page 2026-12-02",
         source: "studio/lib/color-guidelines.ts",
       },
@@ -183,16 +219,16 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Code never scrolls sideways",
-        text: "No code on the website scrolls sideways, at any width: code panels, code tabs, a code showcase and its response, an article's code and install commands. A line too long for its panel wraps, at a space when it can and inside a long word or URL when it can't, and its wrapped part hangs two characters in from where the line's text starts, so it reads as the same line and the indentation still shows the structure. The code itself is never changed to fit: no line breaks added, nothing cut, and copying it, by the button or by hand, gives the exact code. Where a copy button sits in the code's corner, the code keeps clear of it. One-line snippets (CopySnippet: the hero's prompt for agents, install lines) are the exception: they stay on one line and end in an ellipsis when they don't fit, since their copy button copies the whole command (design lead, 2026-12-03).",
+        text: "No code on the website scrolls sideways, at any width: code panels, code tabs, a code showcase and its response, an article's code and install commands. A line too long for its panel wraps, at a space when it can and inside a long word or URL when it can't, and its wrapped part hangs two characters in from where the line's text starts, so it reads as the same line and the indentation still shows the structure. The code itself is never changed to fit: no line breaks added, nothing cut, and copying it, by the button or by hand, gives the exact code. It shows every character as typed, with no ligatures: `--version` reads as two hyphens, never one joined dash (2026-12-05). Where a copy button sits in the code's corner, the code keeps clear of it. One-line snippets (CopySnippet: the hero's prompt for agents, install lines) are the exception: they stay on one line and end in an ellipsis when they don't fit, since their copy button copies the whole command (design lead, 2026-12-03).",
         decided: "Design lead, 2026-12-02",
         source: "web/lib/code.tsx (Code's block mode), web/styles/web.css (.web-code)",
       },
       {
         title:
           "Charts: Qdrant in amaranth, the rest in indigo and the supporting colors",
-        text: "A chart takes indigo and the supporting colors. Amaranth is only for Qdrant itself: in a comparison, like a benchmark, Qdrant's series is amaranth, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo). Every chart has labels or a legend, never color alone.",
-        decided: "Design lead, 2026-11-30 and 2026-12-01",
-        source: "primitives/colors/README.md (Using color)",
+        text: "A chart takes indigo and the supporting colors. Amaranth is only for Qdrant itself: in a comparison, like a benchmark, Qdrant's series is amaranth, the brand's color (--web-chart-qdrant: 500 on dark, 600 on light), so the eye goes to it (design lead, 2026-12-01; it was indigo). The other brands' series are one neutral that keeps 3:1 on the card (--web-chart-other: neutral-600 on dark, 500 on light), so they read as data, never as disabled (2026-12-03). Every chart has labels or a legend, never color alone.",
+        decided: "Design lead, 2026-11-30, 2026-12-01 and 2026-12-03",
+        source: "primitives/colors/README.md (Using color), web/styles/web.css (--web-chart-*)",
       },
       {
         title: "Diagrams take the palette color nearest to the Figma's",
@@ -213,9 +249,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Icons have color, never amaranth",
-        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family and a hairline in it, the icon in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, green, orange and pink (2026-11-30, when pink became a supporting color; cyan left the palette on 2026-12-03). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
-        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02; cyan removed 2026-12-03",
+        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family, a soft light from the bottom (transparent at the top, the icon's color at 10% at the bottom) and a hairline in it, a step quiet: the family's 950 at 70% on dark, its 100 on light (2026-12-03; 900 and 200 on a flat tint before). The icon is in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, green, orange and pink (2026-11-30, when pink became a supporting color; cyan left the palette on 2026-12-03). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. The changelog and roadmap tell products apart by color with the website's hexagon, not an icon (Nodes, below). Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
+        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02; cyan removed, the light from the bottom and the quieter edge 2026-12-03",
         source: "web/lib/tone.tsx",
+      },
+      {
+        title: "A tinted tile has a light from the bottom",
+        text: "Every tile with a colored fill and a colored edge has the same soft light from the bottom: clear at the top, its own color at 10% at the bottom, so tinted tiles read alike across the website. Icon tiles, the events' date tiles (2026-12-05), the architecture diagram's number tags and a diagram's highlighted chips (the engine page's deployment options, the blog's tracker tiers, nested filter and TurboQuant types) all have it, through one class (.web-tint-light, built into .web-icon-tile and .web-tone-tag). A new tinted tile uses it too; a tinted region that holds other tiles (a plane, a panel) doesn't.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/styles/web.css (.web-tint-light)",
       },
       {
         title: "Menu icons are bare and neutral",
@@ -240,6 +282,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "Web buttons may have one Lucide icon before or after their text, or be icon-only (close, copy, more). The creative button stays text only.",
         decided: "Design lead, 2026-11-18",
       },
+      {
+        title: "A check is teal, for success",
+        text: "Every check mark on the website is teal, the sign of success: bare, like a pricing tier's or a comparison table's included item and a copy button once it has copied, in the teal tone's icon color (--web-success: teal-400 on dark, teal-600 on light), or on a tile, in the teal tone (a bento's checklist, a case for, security's checklist). Never indigo or another family, whatever the set's tone around it. Red stays the X of what's wrong or against.",
+        decided: "Design lead, 2026-12-04",
+        source: "web/styles/web.css (--web-success)",
+      },
     ],
   },
   {
@@ -249,9 +297,15 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Primary and secondary buttons come from the design system",
-        text: "The primary action is the design system's primary button (amaranth). A secondary action is its secondary button, white on light.",
-        decided: "Design lead, 2026-11-21",
-        source: "design-system/styles/components/",
+        text: "The primary action is the design system's primary button (amaranth). A secondary action is its secondary button, white on light. Beside a secondary, the primary always comes first: on the left, and on top when the buttons stack on phones, whichever order the page passes them in (design lead, 2026-12-05; ActionGroup). The navbar keeps its own order, its primary ending the bar.",
+        decided: "Design lead, 2026-11-21; the primary first, 2026-12-05",
+        source: "design-system/styles/components/, web/lib/link-button.tsx (ActionGroup)",
+      },
+      {
+        title: "Sign up, contact and log in take the brand's color, one at a time",
+        text: "A button that reaches the reader's account or Qdrant's people, to sign up (Start Free, Get Started on Qdrant Cloud), contact us, talk to our team or sales, or log in, is the primary button, in amaranth, wherever it sits on its own: a card, a promo. In a row of plans (pricing tiers, a comparison table's columns) only the highlighted plan's button is primary, whatever the others lead to (design lead, 2026-12-04). Two primary buttons never sit side by side, so where they meet in a group (the navbar, a hero, a call to action, a heading's actions), one is primary by rank and the rest step down to secondary: 1 sign up, 2 contact us or sales, 3 log in. The navbar keeps Start Free primary, Contact Us secondary and Log in ghost; its phone menu makes Contact Us primary. A group with one of them makes it primary over any other action (a case study, the docs, a calculator); a group without one keeps the usual order, one primary and the rest secondary. LinkButton and ActionGroup tell them by where they go, Qdrant Cloud's sign-up, the contact page and the log-in, so a section never sets it by hand.",
+        decided: "Design lead, 2026-12-04 (the rank and one primary per group the same day)",
+        source: "web/lib/link-button.tsx (brandRank, ActionGroup)",
       },
       {
         title: "The navbar's buttons are small",
@@ -266,10 +320,28 @@ export const guidelines: GuidelineGroup[] = [
         source: "design-system/styles/components/button-web.css (--qd-ui-button-font-size-lg)",
       },
       {
+        title: "Fields are 40px tall",
+        text: "Every field on the website is 40px tall, one spacing step over the design system's 36px, for accessibility: a larger target to tap and click, and more room around the text. That's every input, select and search field (the newsletter, the footer's sign-up, contact, the pricing calculator, a directory's search) and the line to copy, which is drawn like one. A button beside a field takes its height, so the two line up. Set once for the website (--qd-ui-input-height on data-web), so a section never sets a field's height by hand. Product screens shown on a page keep the product's own sizes.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/styles/web.css (--qd-ui-input-height)",
+      },
+      {
+        title: "Buttons in a row of cards line up",
+        text: "Where cards or cells with a button sit side by side (pricing tiers, a grid of cards, a row of plans), every button sits on one line, so the row reads as one: a longer title or description in one card never pushes its button down. The cards share their rows (CSS subgrid: each card spans the grid's rows for its blocks, so a block is as tall as the tallest in its row), and what follows the button starts on one line too; a button at a card's foot sits at the foot of every card. Stacked on phones, each card keeps its own height.",
+        decided: "Design lead, 2026-12-04",
+        source: "web/sections/pricing-tiers.tsx, web/sections/sdk-grid.tsx",
+      },
+      {
         title: "Every tab is the same pill",
-        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill and the text color, the others with no fill and muted text. The fill is neutral-850 on dark, a step quieter than the secondary button, and white on light with the secondary button's raised edge and shadow, as the secondary button is on light (2026-12-01; neutral-800 and neutral-100 before). Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline. A row on its own sits in a tray that hugs it, its corners 16px around the tab's 8px so the two curves run parallel (2026-12-01); a row in a panel's header sits on the header bar. Feature tabs with their tabs on top (kept 2026-12-01) use this row centered above the media, the active tab's line under it, when the media matters more than the list.",
+        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill and the text color, the others with no fill and muted text. The fill is neutral-850 on dark, a step quieter than the secondary button, and white on light with the secondary button's raised edge and shadow, as the secondary button is on light (2026-12-01; neutral-800 and neutral-100 before). Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline. A row on its own sits in a tray that hugs it, its corners 12px around the tab's 8px so the two curves run parallel (2026-12-01; 16px around the tray's old 6px until 2026-12-03); a row in a panel's header sits on the header bar. Feature tabs with their tabs on top (kept 2026-12-01) use this row centered above the media, the active tab's line under it, when the media matters more than the list.",
         decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30; the quieter dark fill, the white raised light fill and the tray's corners 2026-12-01",
         source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
+      },
+      {
+        title: "A tab keeps its content's heading",
+        text: "Where tabs filter content that has headings (the integrations' categories), the content keeps its heading and count when a tab is selected, as it has under All, so the view keeps one shape whichever tab is on. A search does the same: the groups it matches, each under its heading with its count of matches. The heading names the group, so the cards carry no tag for it.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/sections/integrations-directory.tsx",
       },
       {
         title: "In-page links scroll with an ease",
@@ -279,7 +351,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Menus open in the center",
-        text: "The menus sit at the center of the page: from lg the bar is three columns, and the logo's and the actions' are always the same width, whatever each holds. Between 1024 and about 1064px the actions are wider than their column and reach up to 20px into the side margin, inside the rails. A menu's panel always opens centered under the whole navbar, whichever menu opened it, and slides between sizes as the reader moves from menu to menu. Its links have 12px padding (the step after 8 on the spacing scale), so they're easy to hit. A panel grows across, not down: a column holds up to five links, as wide as its longest label, and a group of six or more splits into columns of even length, filled top to bottom. Groups sit side by side, each a mono label over its columns, with a hairline between them, and 12px between a group's links and the line beside them, a hairline or the panel's edge, so a hovered link has the same gap on both sides (2026-11-24, it was 16px). The panel has the tray's double border: the outer frame with its 6px band, then the panel's own line. One item in a menu can be its highlight, the Developers menu's Documentation: a tile at the top of its group's column, above the group's other links, with only its link and an arrow, and the marketing designer's Pixel drift moving slowly on its right, masked toward the label. A simple plate with a quieter edge, the text color at 6% (2026-11-25, chosen over a feature card, a top band and a hub column).",
+        text: "The menus sit at the center of the page: from lg the bar is three columns, and the logo's and the actions' are always the same width, whatever each holds. Between 1024 and about 1064px the actions are wider than their column and reach up to 20px into the side margin, inside the rails. A menu's panel always opens centered under the whole navbar, whichever menu opened it, and slides between sizes as the reader moves from menu to menu. Its links have 12px padding (the step after 8 on the spacing scale), so they're easy to hit. A panel grows across, not down: a column holds up to five links, as wide as its longest label, and a group of six or more splits into columns of even length, filled top to bottom. Groups sit side by side, each a mono label over its columns, with a hairline between them, and 12px between a group's links and the line beside them, a hairline or the panel's edge, so a hovered link has the same gap on both sides (2026-11-24, it was 16px). The panel has the tray's double border: the outer frame with its 4px band, then the panel's own line. One item in a menu can be its highlight, the Developers menu's Documentation: a tile at the top of its group's column, above the group's other links, with only its link and an arrow, and the marketing designer's Pixel drift moving slowly on its right, masked toward the label. A plate with a quieter edge, the text color at 6% (2026-11-25, chosen over a feature card, a top band and a hub column).",
         decided: "Design lead, 2026-11-23",
         source: "web/sections/navbar.tsx",
       },
@@ -305,19 +377,25 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Rails, seams and nodes",
-        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 32px outside the container (the rails; 24px until 2026-12-01), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23). On phones, under 768px, there's no vertical line on the screen's edges: the rails would sit on them, so they're hidden there with the stars where they meet the seams, and the seams stay (marketing designer, 2026-12-01). Every page built from Section gets it, so a new page needs nothing of its own.",
-        decided: "Design lead, 2026-11-21 and 2026-11-24; marketing designer, 2026-12-01 (phones)",
+        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 32px outside the container (the rails; 24px until 2026-12-01), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23). On phones, under 768px, there's no vertical line on the screen's edges: the rails would sit on them, so they're hidden there with the stars where they meet the seams, and the seams stay (marketing designer, 2026-12-01). Every page built from Section gets it, so a new page needs nothing of its own. A divider inside a section, like the footer's center line, meets the section's other lines with no node: only the external lines, the rails and the seams, mark where lines meet (design lead, 2026-12-05).",
+        decided: "Design lead, 2026-11-21 and 2026-11-24; marketing designer, 2026-12-01 (phones); design lead, 2026-12-05 (dividers)",
         source: "web/styles/web.css",
       },
       {
         title: "Nodes are hexagons, like the brandmark",
-        text: "Where lines meet inside a section, and before a kicker, a step or an item in a vertical list of tabs, a small hexagon (7 by 8px) stands like the logo's brandmark, a point at the top and the bottom. Every node is filled in indigo, with no outline, like the pipeline's, on steps, timelines, tabs, connectors, kickers and diagrams alike (design lead, 2026-12-02; hollow until then); in a list with a current item, like vertical tabs or a changelog, the others are filled in a softer indigo. Where a seam meets the rails, at a section's outer edges, the mark is a four-point star instead (design lead, 2026-11-24): each corner the two lines make is filled with a curve in the lines' own color, tangent to both lines, so the lines widen into a sharp star, 11 by 11px, centered exactly on the crossing. A corner is drawn only where both its lines run: under the navbar, where no rail comes from above, only the two lower corners. The star is still. Never a dot or another shape. A kicker's node is alive: it blinks like a live readout, a hard step to 25% and back every 2s, each at its own offset (design lead, 2026-11-22), and holds still for reduced motion. Every other node is still (design lead, 2026-11-24). Never in a row of tabs, like tabs on a tray: the active tab's plate marks it (design lead, 2026-11-24).",
-        decided: "Design lead, 2026-11-22 and 2026-11-24; every node filled 2026-12-02",
+        text: "Where lines meet inside a section, and before an item in a vertical list of tabs, a small hexagon (7 by 8px) stands like the logo's brandmark, a point at the top and the bottom. Every node is filled in indigo, with no outline, on timelines, tabs, connectors and diagrams alike (design lead, 2026-12-02; hollow until then), except where a link meets a part in the architecture diagram: the link runs to the tile's edge with no node, since a node says nothing there (2026-12-03); in a list with a current item, like vertical tabs or a changelog, the others are filled in a softer indigo. A changelog entry's node takes its product's color instead, softened the same way (2026-12-05). The changelog and roadmap mark each product with the hexagon in its color, on its filter tab and in a roadmap card's tag (a changelog entry's tag has none, since its node sits beside it), the one place a node sits in a row of tabs and the one place it's amaranth: Qdrant in amaranth, Qdrant Cloud in indigo, Qdrant Private Cloud in purple (design lead, 2026-12-05; a Lucide icon earlier that day). The tag is a pill in the product's color, like qdrant.tech's, on the icon tiles' material: the family's quiet tint, its quiet 1px edge and the soft light from the bottom, the name in its text step, AA on the tint (amaranth is a tone only for this). Where a seam meets the rails, at a section's outer edges, the mark is a four-point star instead (design lead, 2026-11-24): each corner the two lines make is filled with a curve in the lines' own color, tangent to both lines, so the lines widen into a sharp star, 11 by 11px, centered exactly on the crossing. A corner is drawn only where both its lines run: under the navbar, where no rail comes from above, only the two lower corners. The star is still. Never a dot or another shape. Every node is still (design lead, 2026-11-24). A kicker leads with the brandmark's cube instead, and a step in a row or a list with its number's tile in the node's place, on the line (both 2026-12-03). Never in a row of tabs, like tabs on a tray: the active tab's plate marks it (design lead, 2026-11-24).",
+        decided: "Design lead, 2026-11-22 and 2026-11-24; every node filled 2026-12-02; none on the architecture diagram's parts 2026-12-03; the products' hexagons 2026-12-05",
         source: "web/lib/node.tsx",
       },
       {
+        title: "Number tags take the color families in order",
+        text: "A small number tag that keys a diagram's connection to its note (the architecture diagram's 01, 02…) is tinted like an icon tile, in the color families' default order by its number: 01 indigo, 02 teal, 03 blue, 04 purple, then green, orange and pink, so a number has the same color on its line and in the legend. Its number is in the family's text step (--web-tone-<family>-text: 400 on dark, 700 on light), which keeps 4.5:1 for small text where the icon's 600 wouldn't (.web-tone-tag). A step's number in the steps' row and list is an icon tile with the number in place of the icon (IconTile number), the icons' size, 40px, in the same order and text step, instead of a \"Step 01\" label; it sits on the line in the node's place, so the line joins the numbers, and the list beside its heading starts level with the title, not the kicker, each step at least as tall as its tile, so steps sit 40px apart below the tile or the text, whichever ends lower, never less (2026-12-03).",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/architecture-diagram.tsx, web/sections/steps.tsx, web/lib/tone.tsx (IconTile number), web/styles/web.css (.web-tone-tag)",
+      },
+      {
         title: "A node on a line stands 8px clear of it",
-        text: "Wherever a node sits on a line in the content, the line never touches it: it stops 8px short of the node on each side, the same gap on both sides and on every page, horizontal or vertical. That's the steps (a row, a list, a pipeline between cards), the changelog's timeline, a vertical list of tabs, and any connector to come. Use Node clear on a line, or LinkNode for a stop on a line between cards; never set the gap by hand. The page's structure (the rails and seams, with their four-point stars) is apart from this.",
+        text: "Wherever a node sits on a line in the content, the line never touches it: it stops 8px short of the node on each side, the same gap on both sides and on every page, horizontal or vertical. That's the steps (a row or a list, where each step's number tile sits on the line in the node's place, 8px clear of it the same way), the changelog's timeline, a vertical list of tabs, and any connector to come. The FAQ's category menu is a plain list with no line (design lead, 2026-12-04). Use Node clear on a line, or LinkNode for a stop on a line between cards; never set the gap by hand. The page's structure (the rails and seams, with their four-point stars) is apart from this.",
         decided: "Design lead, 2026-12-01 (4px first, then 8px, then for every node on a line)",
         source: "web/lib/node.tsx (Node clear, LinkNode), web/styles/web.css (--web-node-gap)",
       },
@@ -326,6 +404,36 @@ export const guidelines: GuidelineGroup[] = [
         text: "In a grid of customer logos, every logo turns to the text color on hover. A logo with a case study is a link: the whole cell is clickable with the hand cursor, and on hover an arrow appears in its top-right corner and a subtle indigo light rises from the bottom (the arrow only on hover, and no label, since 2026-11-26). The wall (kept 2026-12-01) is a denser grid, six across, for a customers page or a long home page: a short heading in the h6 style on the left and See more customers on the right above it, its logos in one muted color that turn to their own colors on hover. The marquee (kept 2026-12-01) shows more logos in the space of one row: it drifts left at 60s a lap, fades into the rails at both ends, and holds still under the pointer and for reduced motion. A logo grid's cells hold only logos, never a link like See more customers, and it never shows an empty cell: its logos fill its rows (the home page shows twelve: six across, three on tablets, two on phones, with Zscaler left out of the site's thirteen), and where a row comes up short at some width, the last cell spans the rest of it (2026-12-01; until then the grid's last cell was See more customers). Result cards show the customer's logo, not its name, and link to the case study.",
         decided: "Design lead, 2026-11-26",
         source: "web/sections/logo-cloud.tsx, web/sections/stats.tsx",
+      },
+      {
+        title: "A line to copy is drawn like an input",
+        text: "A one-line snippet to copy (an install command) is drawn like the design system's input, through its tokens: 40px tall like every field on the website (36px until 2026-12-05), 8px radius, the input's border and fill (neutral-925 on dark, neutral-25 on light) and 8px padding, not a raised plate. The text stays mono in its syntax colors, with the copy button 4px inside the right edge. A prompt for agents keeps its own hairline outline.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/lib/copy-snippet.tsx, design-system/styles/components/input.css",
+      },
+      {
+        title: "A language leads with its brandmark on a bordered tile",
+        text: "Where the website lists languages or client libraries, each leads with its brandmark from the diagram system's collection (Simple Icons, exact paths, never redrawn), 16px on a 32px tile with a border and no fill, about as tall as the title's line, then its name as a plain card title, never set on a tile. The mark is in its language's own color from Simple Icons, per theme; where that color falls under 3:1 on the page it takes the text color instead: Rust and Java always (their marks are black), .NET on dark, JavaScript and Go on light (.web-brand-mark in web.css).",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/sdk-grid.tsx, web/styles/web.css (.web-brand-mark), diagrams/brandmark.tsx",
+      },
+      {
+        title: "A case study names its company by its logo",
+        text: "A case study card and the featured story show the company's logo from the customer logo library, in the mono version and the primary text color, like the card's title, not muted. The name is set as text only while the logo isn't in the library.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/case-studies.tsx",
+      },
+      {
+        title: "The featured story has no quote",
+        text: "The featured case study shows its logo and summary at the top and its figures and link at the bottom, with the space between them left empty; from lg its media is 9:8, so the card keeps about the height it had with a quote. No quote: a quote goes in Testimonials.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/case-studies.tsx",
+      },
+      {
+        title: "A case study card's figure and what it measures are one heading",
+        text: "A result card leads with one heading, 24px in the display face, all in the primary text color: the figure, then what it measures (\"2-3x Revenue Lift\"), never two stacked lines and never the figure in indigo. The featured story's figures stay large, mono and indigo.",
+        decided: "Design lead, 2026-12-03",
+        source: "web/sections/case-studies.tsx",
       },
       {
         title: "The blog opens on its posts",
@@ -346,6 +454,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/logo-cloud.tsx",
       },
       {
+        title: "A list's mark is sized to its text",
+        text: "A check, an X or another mark before a list item sits on the 24px icon tile with a 14px icon (IconTile size xs), a little taller than a 14px or 16px item's line, so it balances the text instead of outweighing it: the security checklist and the with and without lists alike. The 32px tile and up are for a card's or a feature's lead icon, beside a title.",
+        decided: "Design lead, 2026-12-02 (with and without) and 2026-12-03 (the security checklist)",
+        source: "web/lib/tone.tsx, web/sections/security-compliance.tsx, web/sections/with-without.tsx",
+      },
+      {
         title: "A tall checklist tile ends in a pattern",
         text: "When a bento's checklist tile is taller than its list, Pixel drift fills its bottom half, faded up into the list, so the space isn't empty. A pattern in a card fades only toward the card's text, to keep it clear; the card's edge with no text keeps the pattern full, with no shade over it (2026-12-01).",
         decided: "Design lead, 2026-11-26 and 2026-12-01",
@@ -353,7 +467,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Cells sit on a section's lines",
-        text: "When a section ends with a horizontal row or grid of cells (a logo grid, a row of facts), the cells sit on the section's bottom line, with no padding under them: an empty band below the cells reads as meaningless. The same at the top: a section that starts with its cells (the home page's logo grid) sets them on its top line. The seams are the cells' lines there, so they don't draw their own. Sections with anything after or before the cells keep their padding (2026-11-26).",
+        text: "When a section ends with a horizontal row or grid of cells (a logo grid, a row of facts), the cells sit on the section's bottom line, with no padding under them: an empty band below the cells reads as meaningless. The same at the top: a section that starts with its cells (the home page's logo grid) sets them on its top line. The seams are the cells' lines there, so they don't draw their own. Sections with anything after or before the cells keep their padding (2026-11-26). A cell's text starts at the container's edge, like every heading: since the grid reaches the rails, a cell is padded by the rails' gap (--web-rail-gap, 24px on phones and 32px from 768px), never a fixed 24px that left its text 8px outside the container (2026-12-05).",
         decided: "Design lead, 2026-11-26",
         source: "web/styles/web.css",
       },
@@ -364,9 +478,9 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css (.web-grid)",
       },
       {
-        title: "A window's dots are lighter than its bar",
-        text: "The three dots in a code panel's or terminal's top bar are neutral-800 on dark and neutral-200 on light, with a very subtle glass: a touch lighter at the top and a hairline highlight. Visible, never drawing the eye.",
-        decided: "Design lead, 2026-11-22",
+        title: "A window's dots are in the brand's colors",
+        text: "The three dots in a window's top bar (code panels, terminals, the browser window) are colored like a Mac's, in the brand's colors: amaranth-500 on the left, the neutral in the middle (neutral-800 on dark, neutral-200 on light) and teal-500 on the right (2026-12-03; all neutral until then). They have a subtle glass, a bit stronger since 2026-12-03: lighter at the top and a hairline highlight.",
+        decided: "Design lead, 2026-12-03 (the glass 2026-11-22)",
         source: "web/styles/web.css (.web-window-dot)",
       },
       {
@@ -377,7 +491,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Product screens are the whole app in a browser window",
-        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a glass frame with the three window dots, scaled down to fit and fading into the page at the bottom. The glass has the website tray's look: sides 6px and a rim 1px on the page at any size, in the tray's line and fill colors with the plate's top highlight, and no glow or hover effect. The screens come from the product UI library (@qdrant/product): one app per product, started on the screen the section talks about, with labels from the real product and illustrative values from the library's content files. The parts are the design system's, in data-context=\"product\". The app is interactive: its side menu, tabs, rows, selects, sliders and switches work with local state and example data, no backend; menu items and tabs without a rebuilt screen are there, as in the product, and stay still. The window is one labelled group for assistive tech; a placement that only shows the product passes still and it becomes one image, inert inside. The app never catches the page's scroll: it's cut at the window's bottom. On phones a product screen shows the desktop app, never the app's own phone layout: the window keeps half its size and runs off the screen's right edge, past the page's margin, so a phone sees its top-left corner (the side menu and the start of the screen), as Linear's site does. Every container draws the app at a desktop width (1100px or more) and lets its frame cut it. The window is the frame, so the section shows it bare (visualFrame \"none\"). A section of a screen (a dialog, a chart, a list) can sit on its own in a card instead (product-frame.tsx; the Window, Card, Inset and Callout containers are being explored in the studio's App, Containers). The Resilience page's screens follow its own Figma: set in from the frame's corner, still.",
+        text: "A Qdrant Cloud or Web UI screenshot is rebuilt the way qdrant.tech shows it: the whole app (its side menu, top bar and full page, as in the site's screenshot) at its own size in a browser window, a glass frame with the three window dots, scaled down to fit and fading into the page at the bottom. The glass has the website tray's look: sides 4px and a rim 1px on the page at any size, in the tray's line and fill colors with the plate's top highlight, and no glow or hover effect. The screens come from the product UI library (@qdrant/product): one app per product, started on the screen the section talks about, with labels from the real product and illustrative values from the library's content files. The parts are the design system's, in data-context=\"product\". The app is interactive: its side menu, tabs, rows, selects, sliders and switches work with local state and example data, no backend; menu items and tabs without a rebuilt screen are there, as in the product, and stay still. The window is one labelled group for assistive tech; a placement that only shows the product passes still and it becomes one image, inert inside. The app never catches the page's scroll: it's cut at the window's bottom. On phones a product screen shows the desktop app, never the app's own phone layout: the window keeps half its size and runs off the screen's right edge, past the page's margin, so a phone sees its top-left corner (the side menu and the start of the screen), as Linear's site does. Every container draws the app at a desktop width (1100px or more) and lets its frame cut it. The window is the frame, so the section shows it bare (visualFrame \"none\"). A section of a screen (a dialog, a chart, a list) can sit on its own in a card instead (product-frame.tsx; the Window, Card, Inset and Callout containers are being explored in the studio's App, Containers). The Resilience page's screens follow its own Figma: set in from the frame's corner, still.",
         decided: "Design lead, 2026-11-27; interactive, from the product library, and the desktop app on phones, 2026-11-30; the glass frame, 2026-12-01",
         source: "product/ (@qdrant/product), web/visuals/browser-window.tsx, web/visuals/product-frame.tsx",
       },
@@ -413,9 +527,27 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Cards are plates",
-        text: "Every page has the material, always, not as an option (2026-11-24). Cards and panels are a touch lighter at the top, with a 1px inner highlight and a soft shadow on light. Their edge is one step under the strong line: the text color at 11% on dark (about neutral-850) and 10% on light (about neutral-100) (--web-plate-edge, 2026-11-24). A simple card, an icon with a title and a line of text (feature, value, channel and contact cards), has no inner highlight, so its top shows one line, not two (Plate simple, 2026-11-24). Media sit in a tray, a framed holder, whose outer line is quieter than the page's lines so the frame recedes behind what it holds: the text color at 5% on dark and 6% on light (--web-tray-edge, 2026-12-01). Rows of facts sit in a hairline grid.",
-        decided: "Design lead, 2026-11-21, 2026-11-24 and 2026-12-01 (the tray's edge)",
+        text: "Every page has the material, always, not as an option (2026-11-24). Cards and panels are a plain fill in the card color with a 1px edge: no gradient and no inner top light, so every card's top shows one line (2026-12-03; until then a touch lighter at the top, with a 1px highlight inside the edge except on simple cards). On light, a soft shadow. The edge is the page's line, the same color as the rails and seams: the text color at 8% on dark and 9% on light (--web-line, 2026-12-03; 11% and 10% from 2026-11-24). Media sit in a tray, a framed holder 4px inside its line (2026-12-03; 6px until then), what it holds rounded 4px less than the tray, whose outer line is quieter than the page's lines so the frame recedes behind what it holds: the text color at 5% on dark and 6% on light (--web-tray-edge, 2026-12-01); its band, the text color at 1% on dark, close to the cards' color, so the tray and its card read as one container (--web-tray, 2026-12-05; 2.5% until then). Rows of facts sit in a hairline grid.",
+        decided: "Design lead, 2026-11-21, 2026-11-24, 2026-12-01 (the tray's edge) and 2026-12-03 (a plain fill, no top light; the tray's 4px; the edge in the rails' line)",
         source: "web/lib/plate.tsx",
+      },
+      {
+        title: "What isn't built yet has a dashed edge",
+        text: "A card for work that isn't real yet, like a roadmap's planned stage, keeps the plate's fill and shadow with its edge dashed: 4px dashes 8px apart, on the spacing scale (a step wider than a browser's dashed border, 3px apart), in the stronger line (--web-line-strong) so the dashes read. What's being built now, or shipped, keeps the solid edge.",
+        decided: "Design lead, 2026-12-05",
+        source: "web/styles/web.css (.web-plate-dashed), web/sections/roadmap.tsx",
+      },
+      {
+        title: "A form sits in a tray",
+        text: "Every form's plate sits in a tray, the double border of the website's other containers (a visual's frame, the menus' panels): the tray's 1px edge, its 4px band, then the plate with its own edge, its corners 4px rounder than the plate's. That's the contact and sign-up forms and the pricing calculator, whose form and estimate share one tray 4px apart in both layouts. The newsletter band and the footer's sign-up sit on the section's hairlines instead, with no plate and no tray (design lead, 2026-12-05).",
+        decided: "Design lead, 2026-12-05",
+        source: "web/sections/contact.tsx (SiteForm), web/sections/pricing-calculator.tsx",
+      },
+      {
+        title: "One sign-up at a time, its button secondary",
+        text: "Every newsletter sign-up (the Newsletter band, the footer's) has a secondary Subscribe button, never the primary: the primary is kept for the page's main action. Since every footer has a sign-up, a page sets a Newsletter band only when at least two sections stand between it and the footer; closer, the band goes and the footer's sign-up stays (the Events page has none).",
+        decided: "Design lead, 2026-12-05",
+        source: "web/sections/newsletter.tsx, web/sections/footer.tsx, web/pages/",
       },
     ],
   },
@@ -489,7 +621,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Authors have an avatar",
-        text: "Wherever a post names its authors (blog cards, a post's header), each author has an avatar before the names: their GitHub picture, round, overlapping when there are several, 24px on cards and 32px on a post. The login is checked, never guessed from the name (the qdrant organization, their commits to Qdrant's repos, or their post's code), and listed in web/content/authors.ts; an author without one shows their initials.",
+        text: "Wherever a post names its authors (the blog's posts, a post's header), each author has an avatar before the names: their GitHub picture, round, overlapping when there are several, 24px on cards and 32px on a post. The login is checked, never guessed from the name (the qdrant organization, their commits to Qdrant's repos, or their post's code), and listed in web/content/authors.ts; an author without one shows their initials.",
         decided: "Design lead, 2026-11-26",
         source: "web/lib/authors.tsx",
       },
