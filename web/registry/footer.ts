@@ -29,7 +29,7 @@ export const footer = defineSection<FooterProps>({
       "Four link columns at most, each under a mono label, in the site's order.",
       "Certification badges are the ones in web/assets/badges, drawn in the muted text color.",
       "Social marks come from web/assets/social. A mark without a confirmed link has none.",
-      "The newsletter is its heading over the email field, no paragraph and no card; a hairline at the container's very center splits it from the badges, from the line above to the legal bar's, and the badges sit under a short mono label, Compliance (design lead, 2026-12-05).",
+      "The newsletter is its heading over the email field, no paragraph and no card; a hairline at the container's very center splits it from the badges, from the line above to the legal bar's: the badges on the left under a short mono label, Compliance, the newsletter on the right; on phones the badges come first (design lead, 2026-12-05).",
     ],
     anatomy: [
       { part: "Brand", note: "The logo, the tagline and the social marks." },

@@ -116,27 +116,12 @@ export function Footer({
         </nav>
       </div>
 
-      {/* The newsletter and the badges, minimal (design lead, 2026-12-05): no card, two halves split by a hairline at
-          the container's very center that runs from the line above to the legal bar's. */}
+      {/* The badges and the newsletter, minimal (design lead, 2026-12-05): no card, two halves split by a hairline at
+          the container's very center that runs from the line above to the legal bar's; the badges on the left, the
+          newsletter on the right. */}
       <div>
         <div className="web-rule web-bleed grid lg:grid-cols-2">
-          {newsletter && (
-            <form className="flex flex-col gap-4 py-10 lg:pr-(--web-rail-gap)">
-              <p className="font-medium text-foreground">{newsletter.title}</p>
-              <div className="flex max-w-md gap-2">
-                <Input type="email" placeholder="Enter your email" aria-label="Email" />
-                <Button type="submit" className="h-(--qd-ui-input-height)">
-                  Subscribe
-                </Button>
-              </div>
-            </form>
-          )}
-          <div
-            className={cn(
-              "flex flex-col gap-4 py-10",
-              newsletter && "-mx-(--web-rail-gap) border-t border-(--web-line) px-(--web-rail-gap) lg:mx-0 lg:border-t-0 lg:border-l lg:pr-0"
-            )}
-          >
+          <div className="flex flex-col gap-4 py-10 lg:pr-(--web-rail-gap)">
             <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">{badgesLabel}</p>
             <ul className="flex items-center gap-6 text-muted-foreground">
               {badges.map((b) => (
@@ -146,6 +131,17 @@ export function Footer({
               ))}
             </ul>
           </div>
+          {newsletter && (
+            <form className="-mx-(--web-rail-gap) flex flex-col gap-4 border-t border-(--web-line) px-(--web-rail-gap) py-10 lg:mx-0 lg:border-t-0 lg:border-l lg:pr-0">
+              <p className="font-medium text-foreground">{newsletter.title}</p>
+              <div className="flex max-w-md gap-2">
+                <Input type="email" placeholder="Enter your email" aria-label="Email" />
+                <Button type="submit" className="h-(--qd-ui-input-height)">
+                  Subscribe
+                </Button>
+              </div>
+            </form>
+          )}
         </div>
         <div className="web-rule web-bleed">{legalBar}</div>
       </div>
