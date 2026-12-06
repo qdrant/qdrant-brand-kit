@@ -39,16 +39,20 @@ export const benchmarkChart = defineSection<BenchmarkChartProps>({
     anatomy: [
       { part: "Heading", note: "Kicker, title and a line." },
       { part: "Dataset tabs", note: "One tab per dataset, in mono, the active one marked in indigo." },
-      { part: "Facts and switches", note: "The dataset's size, dimensions and distance; the metric and precision switches." },
+      { part: "Facts and switches", note: "The dataset's size, dimensions and distance, when the benchmark gives them; the metric and precision switches." },
       { part: "Bars", note: "One row per engine: rank, name, bar and value with its unit." },
-      { part: "Footer", note: "Which way is better, the search threads, the date, and the method and data links." },
+      { part: "Footer", note: "Which way is better, the search threads when known, the date, and the method and data links." },
+      { part: "Notes", note: "Optional: the benchmark's reading of its results, as prose under the chart." },
     ],
     props: [
-      { name: "header", type: "{ kicker?, title, description? }", note: "The heading block." },
+      { name: "header", type: "{ kicker?, title, description? }", note: "The heading block. Optional, when the page header already names the benchmark." },
       { name: "data", type: "BenchmarkData", note: "Engines, metrics, precision stops, datasets and results (content/platform.ts)." },
       { name: "highlight", type: "engine id", note: "The engine drawn in indigo. Qdrant by default." },
       { name: "methodology, rawData", type: "{ label, href }", note: "Links in the footer." },
       { name: "defaultPrecision", type: "string", note: "The precision stop shown first." },
+      { name: "switchLabels", type: "{ metric?, precision? }", note: "The switches' labels, Plot values and Precision unless given." },
+      { name: "stopLabels", type: "Record<stop, string>", note: "Names for stops that aren't precision thresholds, like the filtered search benchmark's Regular search and Filter search." },
+      { name: "notes", type: "ProseBlock[]", note: "The reading of the results, under the chart." },
     ],
   },
   fields: [

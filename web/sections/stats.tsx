@@ -12,7 +12,8 @@ export type StatsProps = SectionProps & {
   layout?: "cells" | "cards"
   header?: HeaderProps
   // logo: the company's id in the customer logo library, shown instead of its name (2026-11-26, the home page).
-  items: { value: string; label?: string; company?: string; logo?: string; text?: string; href?: string }[]
+  // A card's figure is optional (2026-12-05): a customer's card with only its logo and result (Customers' featured).
+  items: { value?: string; label?: string; company?: string; logo?: string; text?: string; href?: string }[]
 }
 
 // Numbers that prove a claim (2026-11-21): figures in mono, so they read as data, each with its label or source,
@@ -34,7 +35,7 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
               </>
             )
             return (
-              <li key={item.value + item.label} className="flex flex-col gap-2 px-6 py-8">
+              <li key={`${item.value}${item.label}`} className="flex flex-col gap-2 px-6 py-8">
                 {item.href ? (
                   <a href={item.href} className="flex flex-col gap-2 hover:opacity-80">
                     {inner}
@@ -69,12 +70,12 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
                 ) : (
                   item.company && <p className={cn(type.small, "font-mono uppercase")}>{item.company}</p>
                 )}
-                <p className="text-xl leading-snug font-medium tracking-tight text-foreground">{item.value}</p>
+                {item.value && <p className="text-xl leading-snug font-medium tracking-tight text-foreground">{item.value}</p>}
                 {item.text && <p className={type.small}>{item.text}</p>}
               </>
             )
             return (
-              <Plate as="li" key={item.value} className="group/card rounded-xl">
+              <Plate as="li" key={item.value ?? item.company} className="group/card rounded-xl">
                 {item.href ? (
                   <a href={item.href} aria-label={item.company} className="flex h-full flex-col gap-6 p-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)">
                     {body}

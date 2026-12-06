@@ -49,7 +49,7 @@ export const brandColors = {
     "Qdrant is a neutral brand with two accents. Neutrals carry the page, amaranth marks the brand and the main action, and indigo carries patterns, links, and highlights.",
   colors: [
     { name: "Amaranth", hex: "#DC244C", text: "The brandmark and the primary call to action.", token: "amaranth-600" },
-    { name: "Indigo", hex: "#6047FF", text: "Patterns, links, nodes, and focus.", token: "indigo-600" },
+    { name: "Indigo", hex: "#544DFF", text: "Patterns, links, nodes, and focus.", token: "indigo-600" },
     { name: "Neutral 950", hex: "#070B11", text: "Dark backgrounds, the default.", token: "neutral-950" },
     { name: "White", hex: "#FFFFFF", text: "Text on dark, and light backgrounds.", token: "neutral-0" },
   ] as BrandColor[],

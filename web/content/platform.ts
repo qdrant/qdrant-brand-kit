@@ -17,15 +17,18 @@ import type { Link } from "./site"
 // in minutes. The page's precision is a slider; these are three stops on it.
 
 export type BenchmarkEngine = "qdrant" | "weaviate" | "elasticsearch" | "redis" | "milvus"
-export type BenchmarkMetricId = "rps" | "latency" | "p95" | "index"
-export type BenchmarkResults = Record<string, Record<BenchmarkMetricId, Partial<Record<BenchmarkEngine, number>>>>
+// precision: the filtered search benchmark's, where precision is a result, not a stop (2026-12-05).
+export type BenchmarkMetricId = "rps" | "latency" | "p95" | "index" | "precision"
+export type BenchmarkResults = Record<string, Partial<Record<BenchmarkMetricId, Partial<Record<BenchmarkEngine, number>>>>>
 
 export type BenchmarkData = {
   updated: string
   engines: Record<BenchmarkEngine, string>
-  metrics: { id: BenchmarkMetricId; label: string; unit: string; lowerIsBetter: boolean; threads: number }[]
+  // threads: how many search threads ran, when the benchmark says.
+  metrics: { id: BenchmarkMetricId; label: string; unit: string; lowerIsBetter: boolean; threads?: number }[]
   precisions: string[]
-  datasets: { id: string; vectors: string; dimensions: string; distance: string }[]
+  // The facts shown above the bars, when the benchmark publishes them.
+  datasets: { id: string; vectors?: string; dimensions?: string; distance?: string }[]
   results: Record<string, BenchmarkResults>
 }
 

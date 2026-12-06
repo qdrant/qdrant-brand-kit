@@ -180,6 +180,13 @@ export type DirectoryItem = {
   // A customer's logo: an id in content/customer-logos.ts.
   logo?: string
   facets: Record<string, string[]>
+  // A demo's card (2026-12-05): a screenshot of the running app on top (a photo of the demo, loaded from qdrant.tech's
+  // img/demos), a line under the title, its category as the tag in the card's footer (a customer's shows its industry)
+  // and a link to its code on GitHub. A card with a screenshot leads with it instead of a logo or name.
+  image?: string
+  text?: string
+  tag?: string
+  github?: string
 }
 
 // ---------------------------------------------------------------------------------------------------------------

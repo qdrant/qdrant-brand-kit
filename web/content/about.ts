@@ -1,8 +1,9 @@
-// /about-us/ (read 2026-11-21, again 2026-12-02), word for word: the company's figures, the team photo strip, the
-// leadership with their photos, the investors, "Join our team", the engineering culture quotes and the Brand
-// Resources band. Photos of people stay photos, loaded from qdrant.tech (design lead, 2026-12-02). The story, its
-// vision and mission were cut with the About story section (design lead, 2026-12-05): a page tells them with the
-// library's other sections.
+// /about-us/ (read 2026-11-21, again 2026-12-02), word for word: the story with its three team photos, its closing line,
+// the vision and mission, the company's figures, the team photo strip, the leadership with their photos, the investors,
+// "Join our team", the engineering culture quotes and the Brand Resources band. Photos of people stay photos, loaded
+// from qdrant.tech (design lead, 2026-12-02). The page has no H1 on the site: "Our story" is promoted to it. The story
+// lost its own section on 2026-12-05 (design lead): the About page tells it with the library's other sections, a hero,
+// feature rows beside the photos and a grid for the vision and mission.
 
 import type { Person } from "./company"
 import type { Quote } from "./conversion"
@@ -97,4 +98,47 @@ export const engineeringCulture = {
 export const brandResourcesBand = {
   title: "Brand Resources",
   primary: { label: "View Brand Resources", href: "/brand-resources/" } as Link,
+}
+
+// About: "Our story", its three passages (each beside a team photo on the site), the closing line, and the
+// vision and mission.
+export const ourStory = {
+  title: "Our story",
+  description:
+    "In 2021, André Zayarni and Andrey Vasnetsov collaborated on a project aimed at leveraging vector similarity search to build a matching engine for unstructured data objects.",
+  chapters: [
+    {
+      text: [
+        "After exploring available options, including libraries like FAISS, it became clear that none of them met the requirements of features and scalability.",
+      ],
+      media: "Qdrant Team",
+      photo: "https://qdrant.tech/img/about-us/team-1x.jpg",
+    },
+    {
+      text: [
+        "As a result, Andrey decided to develop his own vision for a production-ready vector search engine from scratch.",
+        "The first version was published on GitHub, quickly attracting significant interest from developers. The overwhelming feedback and questions from developers and startups confirmed that there was a shared need for such a tool.",
+      ],
+      media: "Team",
+      photo: "https://qdrant.tech/img/about-us/team2-1x.jpg",
+    },
+    {
+      text: [
+        "As the project gained traction, the decision was made to formally establish Qdrant and continue developing the vector search engine into its current form.",
+        "Today, Qdrant is the backbone of the most ambitious AI applications, powering everything from groundbreaking startups to enterprise-scale deployments with the best open-source vector search and enterprise-ready solutions.",
+      ],
+      media: "Team",
+      photo: "https://qdrant.tech/img/about-us/team3-1x.jpg",
+    },
+  ],
+  statement:
+    "Our team has grown to 100+ experts across 20+ countries, but our mission remains unchanged: building the most scalable, high-performance vector search engine to fuel the future of AI and machine learning.",
+  vision: {
+    title: "Our Vision",
+    text: "To build the most efficient, scalable vector search engine, available as open source and managed cloud services, giving engineers explicit control over how they index, search, and retrieve high-dimensional data.",
+  },
+  mission: {
+    title: "Our Mission",
+    text: "To deliver cutting-edge vector search software, available as open-source and scalable cloud services, empowering developers and businesses to unlock the full potential of high-dimensional data.",
+  },
 }

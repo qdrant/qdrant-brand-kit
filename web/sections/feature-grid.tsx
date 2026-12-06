@@ -128,10 +128,12 @@ export function FeatureGrid({
           }
         />
       )}
+      {/* With no items the section is its heading alone (2026-12-05, Brand Resources' Trademarks). */}
       <ul
         className={cn(
           appearance === "cells" ? "web-grid grid-cols-1" : "grid grid-cols-1 gap-(--web-card-gap)",
-          cols[columns]
+          cols[columns],
+          items.length === 0 && "hidden"
         )}
       >
         {items.map((item, i) => {
