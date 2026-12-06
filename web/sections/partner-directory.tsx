@@ -26,7 +26,7 @@ function Wordmark({ name, logo, mark, level = 3 }: { name: string; logo?: string
   return (
     <Heading className={cn(heading.card, "flex h-10 items-center gap-3")}>
       {hasLogo && logo && (
-        <BrandLogo id={logo} decorative optical={mark ? { area: 784, max: 28 } : { area: 2400, max: 40 }} className="max-w-44 text-foreground" />
+        <BrandLogo id={logo} decorative optical={mark ? { area: 1600, max: 40 } : { area: 2400, max: 40 }} className="max-w-44 text-foreground" />
       )}
       {hasLogo && !mark ? <span className="sr-only">{name}</span> : name}
     </Heading>

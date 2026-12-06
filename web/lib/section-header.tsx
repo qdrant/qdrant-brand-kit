@@ -7,6 +7,21 @@ import { ActionGroup } from "./link-button"
 import { heading, type } from "./type"
 import { Cube } from "./node"
 
+// A hyphenated word in a title never breaks at its hyphen (design lead, 2026-12-05): "High-" alone at a line's end reads
+// as a broken word, so "High-Performance" wraps as one word.
+function whole(title: React.ReactNode): React.ReactNode {
+  if (typeof title !== "string" || !/\S-\S/.test(title)) return title
+  return title.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  )
+}
+
 // The heading block that opens most sections (2026-11-21): an optional kicker in mono capitals, the title, a
 // line or two of text, and actions.
 // - stacked: one column, left-aligned or centered.
@@ -68,7 +83,7 @@ export function SectionHeader({
       <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-x-(--web-split-gap)", className)}>
         <div className="flex flex-col gap-4">
           {kickerEl}
-          <Heading className={titleClass}>{title}</Heading>
+          <Heading className={titleClass}>{whole(title)}</Heading>
         </div>
         <div className="flex flex-col justify-end gap-6">
           {descriptionEl}
@@ -83,7 +98,7 @@ export function SectionHeader({
       <div className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
         <div className={cn("flex flex-col gap-4", box ?? "max-w-2xl", wide && "md:flex-1")}>
           {kickerEl}
-          <Heading className={cn(titleClass, titleWidth)}>{title}</Heading>
+          <Heading className={cn(titleClass, titleWidth)}>{whole(title)}</Heading>
           {descriptionEl}
         </div>
         {actions && <ActionGroup className="flex shrink-0 flex-wrap gap-3">{actions}</ActionGroup>}
@@ -101,7 +116,7 @@ export function SectionHeader({
       )}
     >
       {kickerEl}
-      <Heading className={cn(titleClass, (centered || wide) && "max-w-(--web-measure-title)")}>{title}</Heading>
+      <Heading className={cn(titleClass, (centered || wide) && "max-w-(--web-measure-title)")}>{whole(title)}</Heading>
       {descriptionEl}
       {actions && (
         <ActionGroup className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</ActionGroup>

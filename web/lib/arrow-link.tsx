@@ -14,28 +14,37 @@ export function ArrowLink({
   children,
   ...props
 }: React.ComponentProps<"a">) {
+  // A label given as text splits before its last word, which stays on one line with the chevron.
+  const split = typeof children === "string" ? children.lastIndexOf(" ") : -1
+  const head = split > 0 ? (children as string).slice(0, split + 1) : typeof children === "string" ? null : children
+  const last = split > 0 ? (children as string).slice(split + 1) : typeof children === "string" ? children : null
   return (
     <a
       className={cn(
-        "web-link web-arrow-link inline-flex items-center gap-1 text-(length:--qd-font-size-16) leading-(--qd-line-height-150) font-medium underline-offset-4 hover:underline",
+        "web-link web-arrow-link inline w-fit text-(length:--qd-font-size-16) leading-(--qd-line-height-150) font-medium underline-offset-4 hover:underline",
         className
       )}
       {...props}
     >
-      {children}
-      <svg
-        aria-hidden
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.75}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="web-arrow size-[1em] shrink-0 overflow-visible"
-      >
-        <path className="web-arrow-shaft" d="M6 12h11.5" />
-        <path className="web-arrow-head" d="m9 18 6-6-6-6" />
-      </svg>
+      {/* The chevron follows the last word, as text (2026-12-05): a link that wraps takes it to its second line with
+          that word, never leaves it at the far edge or alone on a line. */}
+      {head}
+      <span className="whitespace-nowrap">
+        {last}
+        <svg
+          aria-hidden
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.75}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="web-arrow ml-1 inline-block size-[1em] overflow-visible align-[-0.15em]"
+        >
+          <path className="web-arrow-shaft" d="M6 12h11.5" />
+          <path className="web-arrow-head" d="m9 18 6-6-6-6" />
+        </svg>
+      </span>
     </a>
   )
 }

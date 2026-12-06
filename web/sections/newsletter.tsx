@@ -24,7 +24,7 @@ function EmailForm({ placeholder, submit, className }: { placeholder: string; su
         Email
       </label>
       <Input id={fieldId} type="email" name="email" required placeholder={placeholder} autoComplete="email" />
-      <Button type="submit" className="h-(--qd-ui-input-height)">
+      <Button type="submit" variant="secondary" className="h-(--qd-ui-input-height)">
         {submit}
       </Button>
     </form>
@@ -41,11 +41,11 @@ export function Newsletter({ title, description, placeholder = "Enter your email
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className}>
       <div className="web-grid grid-cols-1 lg:grid-cols-2">
-        <div className="flex flex-col gap-2 px-6 py-12 lg:py-16">
+        <div className="flex flex-col gap-2 px-(--web-rail-gap) py-12 lg:py-16">
           <h2 className={heading.card}>{title}</h2>
           {description && <p className={cn(type.body, "text-pretty")}>{description}</p>}
         </div>
-        <div className="flex items-center px-6 py-12 lg:justify-center lg:py-16">
+        <div className="flex items-center px-(--web-rail-gap) py-12 lg:justify-center lg:py-16">
           <EmailForm placeholder={placeholder} submit={submit} />
         </div>
       </div>

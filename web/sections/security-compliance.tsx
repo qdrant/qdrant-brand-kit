@@ -143,7 +143,7 @@ export function SecurityCompliance({
       />
       <ul className="web-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
         {features.map((f, i) => (
-          <li key={f.title} className="flex flex-col gap-4 px-6 py-8">
+          <li key={f.title} className="flex flex-col gap-4 px-(--web-rail-gap) py-8">
             <IconTile name={f.icon} tone={tones === "mixed" ? toneAt(i) : tones} />
             <div className="flex flex-1 flex-col gap-2">
               {f.tag && (

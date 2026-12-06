@@ -136,7 +136,7 @@ export function Footer({
               <p className="font-medium text-foreground">{newsletter.title}</p>
               <div className="flex max-w-md gap-2">
                 <Input type="email" placeholder="Enter your email" aria-label="Email" />
-                <Button type="submit" className="h-(--qd-ui-input-height)">
+                <Button type="submit" variant="secondary" className="h-(--qd-ui-input-height)">
                   Subscribe
                 </Button>
               </div>

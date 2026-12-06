@@ -43,7 +43,7 @@ export function Values({ header, items, layout = "numbered", tones = "mixed", th
       {layout === "numbered" ? (
         <ol className={cn("web-grid grid-cols-1", cols(items.length))}>
           {items.map((item, i) => (
-            <li key={item.title} className="flex flex-col gap-10 px-6 py-8 lg:gap-16">
+            <li key={item.title} className="flex flex-col gap-10 px-(--web-rail-gap) py-8 lg:gap-16">
               <span className="flex items-center gap-3 font-mono text-sm text-muted-foreground">
                 <Node />
                 {String(i + 1).padStart(2, "0")}

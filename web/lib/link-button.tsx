@@ -40,20 +40,21 @@ function flatten(children: React.ReactNode): React.ReactNode[] {
 // lead, 2026-12-04). When the group holds a brand action, the highest ranked one is the primary and every other
 // primary steps down to secondary; a button set to another look (the navbar's ghost Log in) keeps it. Without a brand
 // action, the group keeps the variants it was given.
-export function ActionGroup({ children, className }: { children: React.ReactNode; className?: string }) {
+// The primary always comes first, on the left, and on top when the buttons stack on phones (design lead,
+// 2026-12-05), whichever order the page passed them in. The navbar keeps its own order (`primaryFirst={false}`):
+// its primary ends the bar.
+export function ActionGroup({ children, className, primaryFirst = true }: { children: React.ReactNode; className?: string; primaryFirst?: boolean }) {
   const items = flatten(children)
   const isButton = (c: React.ReactNode): c is React.ReactElement<LinkButtonProps> => React.isValidElement(c) && c.type === LinkButton
   const ranked = items.filter(isButton).filter((b) => brandRank(b.props.href) > 0)
-  if (!ranked.length) return <div className={className}>{children}</div>
-  const lead = ranked.reduce((best, b) => (brandRank(b.props.href) < brandRank(best.props.href) ? b : best))
-  return (
-    <div className={className}>
-      {items.map((c) => {
-        if (!isButton(c)) return c
-        const own = c.props.variant ?? "default"
-        const variant = c === lead ? "default" : own === "default" ? "secondary" : own
-        return React.cloneElement(c, { variant, decided: true })
-      })}
-    </div>
-  )
+  const lead = ranked.length ? ranked.reduce((best, b) => (brandRank(b.props.href) < brandRank(best.props.href) ? b : best)) : undefined
+  const resolved = items.map((c) => {
+    if (!isButton(c) || !lead) return c
+    const own = c.props.variant ?? "default"
+    const variant = c === lead ? "default" : own === "default" ? "secondary" : own
+    return React.cloneElement(c, { variant, decided: true })
+  })
+  const isPrimary = (c: React.ReactNode) => isButton(c) && (c.props.variant ?? "default") === "default"
+  const ordered = primaryFirst ? [...resolved.filter(isPrimary), ...resolved.filter((c) => !isPrimary(c))] : resolved
+  return <div className={className}>{ordered}</div>
 }
