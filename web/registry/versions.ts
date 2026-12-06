@@ -53,7 +53,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   backers: [
-    { version: "1.2", date: "2026-12-05", changes: ["A heading with no text beside it (only a kicker or an action) wraps its title at the title's own measure, about 45 characters, instead of the paragraph's 52ch box (design lead, 2026-12-05)."] },
+    { version: "1.2", date: "2026-12-05", changes: ["A heading with no text beside it (only a kicker or an action) wraps its title at the title's own measure, about 45 characters, instead of the paragraph's 52ch box (design lead, 2026-12-05).", "The funding line's links sit at the grid's right edge from 640px instead of its left (design lead, 2026-12-05)."] },
     { version: "1.1", date: "2026-12-03", changes: ["Investors show their SVG logos in one muted color (brand), at an even optical size; an investor without one shows its name.", "The kicker leads with the brandmark's cube, its faces in amaranth 400, 500 and 700 on light and 500, 700 and 900 on dark, instead of the hexagon node, and no longer blinks."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
