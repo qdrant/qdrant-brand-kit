@@ -88,16 +88,14 @@ export const relaunchDeploy = {
 // of Dec 7.
 export const relaunchResults = {
   title: "See What Teams Ship on Qdrant",
-  // Business outcomes (Meina, 2026-12-07; skill outcome-stats): the tier 1 outcomes lead in the stats band, so the
-  // cards carry the rest, each verbatim from its case study (ask_case_studies, 2026-12-07). Dust's RAM stays (Meina,
-  // Dec 4: RAM is the cluster bill). Live: Dust (Snowflake, Dec 4), Pathwork, My AskAI, GlassDollar (2026-11-09),
-  // Aracor (Closed Won 2026-11-05, open expansion).
   cards: [
-    { company: "Aracor", logo: "aracor", value: "90% faster due diligence", text: "Aracor's customers report 90% faster due diligence and 40% fewer legal hours.", href: "/blog/case-study-aracor/" },
-    { company: "My AskAI", logo: "my-askai", value: "~75% of requests deflected", text: "My AskAI deflects around 75% of support requests, with a resolution rate in the low to mid 70s.", href: "/blog/case-study-my-askai/" },
-    { company: "GlassDollar", logo: "glassdollar", value: "3x more bookmarks", text: "GlassDollar saw 3x more bookmarks in a quarter, driven by more engagement from existing users.", href: "/blog/case-study-glassdollar/" },
+    { company: "Tripadvisor", logo: "tripadvisor", value: "2x to 3x revenue", text: "Tripadvisor's AI Trip Planner searches more than a billion reviews and images. Users who engage with it bring 2x to 3x more revenue.", href: "/blog/case-study-tripadvisor/" },
+    { company: "Sprinklr", logo: "sprinklr", value: "30% lower retrieval cost", text: "Sprinklr cut its retrieval infrastructure costs by 30% and serves search at 20 ms P99 latency on 1 million vectors.", href: "/blog/case-study-sprinklr/" },
+    { company: "Deutsche Telekom", logo: "telekom", value: "2M+ AI-driven conversations", text: "Deutsche Telekom's multi-agent platform keeps real-time context across 2M+ AI-driven conversations.", href: "/blog/case-study-deutsche-telekom/" },
+    // Dust (Dec 4, Meina: a business outcome): case study chart "75% Reduction in RAM usage" and "Search latency reduced
+    // from 10s to sub-second". Live paid Cloud account, queried Dec 3 (Snowflake, Dec 4).
     { company: "Dust", logo: "dust", value: "75% less RAM", text: "Dust cut its RAM use by 75% with quantization, and search on large collections dropped from 10 seconds to under one.", href: "/blog/case-study-dust-v2/" },
-    { company: "Pathwork", logo: "pathwork", value: "50% monthly growth", text: "Pathwork's usage grows 50% month over month, with thousands of insurance cases processed in a month.", href: "/blog/case-study-pathwork/" },
+    { company: "Lyzr", logo: "lyzr", value: "90% lower latency", text: "Lyzr cut query latency by more than 90% from its earlier stack. Its agents sustain more than 250 queries per second.", href: "/blog/case-study-lyzr/" },
   ],
 }
 
@@ -185,18 +183,3 @@ export const relaunchLogos = [
   { name: "Sprinklr", logo: "sprinklr", href: "/blog/case-study-sprinklr/" },
 ]
 
-// Marquee numbers (Manuel, via Neil, 2026-12-07: "a section with some impressive numbers"; Meina, same day: business
-// outcomes, tier 1 customers first). Public figures only. Poshmark's numbers wait for a published case study. UNREVIEWED.
-export const relaunchScale = {
-  title: "Proven in Production at Global Scale",
-  // Tier 1 customers lead (Meina, 2026-12-07). Verbatim from each case study; live: Tripadvisor and Bayer
-  // (2026-11-17), Deutsche Telekom and Sprinklr (2026-11-09). Tier 1 with an outcome but unverified, left out:
-  // Flipkart (detection from 9 hours to under a minute; self-hosted) and Dailymotion (3x CTR on recommendations;
-  // last deal 2024). HubSpot, OpenTable, Bazaarvoice, Disney, Canva, Chewy: no published outcome figure.
-  items: [
-    { value: "2x to 3x", label: "more revenue from Tripadvisor travelers who use its AI trip planning", href: "/blog/case-study-tripadvisor/" },
-    { value: "20%", label: "employee efficiency gain across Bayer's 116K employees", href: "/blog/case-study-bayer/" },
-    { value: "2 days", label: "to build a new agent at Deutsche Telekom, down from 15", href: "/blog/case-study-deutsche-telekom/" },
-    { value: "30%", label: "lower retrieval infrastructure cost at Sprinklr", href: "/blog/case-study-sprinklr/" },
-  ],
-}

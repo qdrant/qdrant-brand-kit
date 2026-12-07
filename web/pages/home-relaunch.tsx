@@ -14,7 +14,6 @@ import {
   relaunchLogos,
   relaunchQuotes,
   relaunchResults,
-  relaunchScale,
   relaunchWhy,
 } from "../content/home-relaunch"
 import { type Menu, footer, menus, navActions } from "../content/site"
@@ -151,7 +150,6 @@ export function HomeRelaunchPage() {
         className="lg:py-0 lg:pt-30 lg:pb-20"
       />
       <LogoCloud layout="grid" logos={relaunchLogos} quotes={options.logos === "quotes" ? relaunchLogoQuotes : undefined} />
-      <Stats layout="lead" header={{ title: relaunchScale.title }} items={relaunchScale.items} />
       <FeatureRows
         pattern={[options.hover === "lift" ? "hex-parts-band" : "hex-parts-trail-band"]}
         header={{ title: relaunchWhy.title }}
