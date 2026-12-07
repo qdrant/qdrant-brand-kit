@@ -222,7 +222,7 @@ How the brand colors print. **HEX stays the master** (digital). Each color also 
 | Secondary text, dark | `neutral-500` | #889099 | 430 C | C45 M31 Y24 K15 | C50 M35 Y30 K5 |
 | Secondary text, light | `neutral-600` | #636D79 | 4129 C | C56 M42 Y29 K29 | C62 M47 Y38 K18 |
 | Headshot gradient, dark end | `indigo-900` | #2F2D84 | 6329 C | C96 M92 Y0 K5 | C96 M100 Y0 K0 |
-| Headshot gradient, light end | `indigo-400` | #7B88FF | 2715 C | C60 M40 Y0 K0 | same |
+| Headshot gradient, light end | `indigo-400` | #7B88FF | 2123 C | C60 M40 Y0 K0 | same |
 | Red | `red-500` | #F24134 | 3556 C | C0 M84 Y79 K0 | same |
 | Orange | `orange-500` | #FE9800 | 2013 C | C0 M45 Y90 K0 | C0 M48 Y95 K0 |
 | Green | `green-600` | #3CA042 | 7738 C | C71 M4 Y87 K6 | C75 M10 Y95 K0 |
@@ -235,7 +235,7 @@ How the brand colors print. **HEX stays the master** (digital). Each color also 
 
 - **CMYK:** ICC conversion with LittleCMS, relative colorimetric with black point compensation. Europe: PSO Coated v3 (FOGRA51). US: GRACoL 2006 (Coated GRACoL 2006). Each build is the one with the lowest ΔE 2000 for its region within the print rules: total ink 300% or less, no tint under 5%, and light text on dark prints as paper (no ink).
 - **Pantone:** the closest Solid Coated (C) color by ΔE 2000. On uncoated paper, use the same number (U); it looks a bit duller.
-- **Indigo's CMYK was converted again on 2026-12-03**, from its bluer values, the same way (the profiles, the print rules, ΔE against the color with the paper's black point). The 400 and the 600 keep one build for both regions, in steps of 5, as before. **Its Pantones are still the ones matched to the old values** (#6047FF at 600) until they are matched again with the Pantone library.
+- **Indigo's CMYK was converted again on 2026-12-03**, from its bluer values, the same way (the profiles, the print rules, ΔE against the color with the paper's black point). The 400 and the 600 keep one build for both regions, in steps of 5, as before. **Its Pantones were matched again on 2026-12-07** from the bluer values, the same way (the closest Solid Coated color by ΔE 2000): `indigo-600` keeps 2725 C, `indigo-900` keeps 6329 C, and `indigo-400` changes from 2715 C to 2123 C (visual designer, 2026-12-07).
 - **Screen-simulated, not proofed.** Check the printer's proof. If the printer gives a different profile, convert with theirs and compare.
 - **Out of the CMYK gamut, so expect them to look duller:** `indigo-600` (ΔE about 10), `indigo-400`, purple, and the 300 to 600 indigo and purple steps. A Pantone spot color is closer when the color matters (for example purple 2592 C, ΔE 2.0).
 
@@ -276,18 +276,18 @@ For reference: only the brand values above are set. Pantone for the other steps 
 | `amaranth-900` | #821F3B | C18 M90 Y42 K45 (0.3) | C30 M100 Y55 K35 (0.0) | 208 C (1.7) |
 | `amaranth-950` | #480D1C | C35 M91 Y45 K72 (0.5) | C44 M99 Y62 K69 (1.5) | 4102 C (3.9) |
 | `amaranth-975` | #24060E | C60 M86 Y44 K86 (1.1) | C65 M87 Y63 K87 (3.1) | 4975 C (8) |
-| `indigo-50` | #EEF2FF | C9 M5 Y0 K0 (1.5) | C9 M5 Y0 K0 (1.4) | 656 C (4.9) |
+| `indigo-50` | #EEF2FF | C9 M5 Y0 K0 (1.5) | C9 M5 Y0 K0 (1.4) | 656 C (4.6) |
 | `indigo-100` | #E0E8FF | C16 M9 Y0 K0 (2.6) | C15 M8 Y0 K0 (2.4) | 2706 C (4.7) |
-| `indigo-200` | #C6D2FF | C28 M16 Y0 K0 (4.7) | C27 M16 Y0 K0 (4.4) | 2120 C (4.7) |
-| `indigo-300` | #A3B4FF | C42 M22 Y0 K0 (4.6) | C41 M22 Y0 K0 (4.3) | 2716 C (3.7) |
-| `indigo-400` | #7B88FF | C60 M40 Y0 K0 (6.0) | C60 M40 Y0 K0 (5.9) | **2715 C (6.5)** (brand) |
-| `indigo-500` | #5E61FF | C72 M54 Y0 K0 (8.4) | C73 M54 Y0 K0 (8.5) | 2725 C (7.4) |
-| `indigo-600` | #544DFF | C80 M65 Y0 K0 (10.4) | C80 M65 Y0 K0 (10.4) | **2725 C (8.3)** (brand) |
-| `indigo-700` | #4031D5 | C89 M79 Y0 K0 (8.8) | C90 M83 Y0 K0 (9.2) | 2098 C (5.7) |
-| `indigo-800` | #352CAA | C95 M89 Y0 K0 (4.7) | C95 M95 Y0 K0 (5.2) | 2098 C (2) |
-| `indigo-900` | #2F2D84 | C96 M92 Y0 K5 (0.1) | C96 M100 Y0 K0 (0.2) | **6329 C (0.8)** (brand) |
-| `indigo-950` | #1D1B4C | C95 M92 Y16 K50 (0.1) | C98 M100 Y27 K40 (1.7) | 275 C (1.3) |
-| `indigo-975` | #0E0E26 | C95 M83 Y28 K77 (0.0) | C94 M90 Y44 K72 (1.6) | 5255 C (4) |
+| `indigo-200` | #C6D2FF | C28 M16 Y0 K0 (4.7) | C27 M16 Y0 K0 (4.4) | 2120 C (4.2) |
+| `indigo-300` | #A3B4FF | C42 M22 Y0 K0 (4.6) | C41 M22 Y0 K0 (4.3) | 2122 C (3.6) |
+| `indigo-400` | #7B88FF | C60 M40 Y0 K0 (6.0) | C60 M40 Y0 K0 (5.9) | **2123 C (5.8)** (brand) |
+| `indigo-500` | #5E61FF | C72 M54 Y0 K0 (8.4) | C73 M54 Y0 K0 (8.5) | 2366 C (7.3) |
+| `indigo-600` | #544DFF | C80 M65 Y0 K0 (10.4) | C80 M65 Y0 K0 (10.4) | **2725 C (7.9)** (brand) |
+| `indigo-700` | #4031D5 | C89 M79 Y0 K0 (8.8) | C90 M83 Y0 K0 (9.2) | 2369 C (5.3) |
+| `indigo-800` | #352CAA | C95 M89 Y0 K0 (4.7) | C95 M95 Y0 K0 (5.2) | 2736 C (2.8) |
+| `indigo-900` | #2F2D84 | C96 M92 Y0 K5 (0.1) | C96 M100 Y0 K0 (0.2) | **6329 C (1.4)** (brand) |
+| `indigo-950` | #1D1B4C | C95 M92 Y16 K50 (0.1) | C98 M100 Y27 K40 (1.7) | 2766 C (1.9) |
+| `indigo-975` | #0E0E26 | C95 M83 Y28 K77 (0.0) | C94 M90 Y44 K72 (1.6) | 4146 C (4.3) |
 | `red-50` | #FDF2F2 | C1 M6 Y3 K0 (1.2) | C0 M7 Y3 K0 (1.4) | 663 C (5.2) |
 | `red-100` | #FDE3E1 | C0 M14 Y8 K0 (0.8) | C0 M14 Y7 K0 (0.0) | 705 C (3.6) |
 | `red-200` | #FDCBC9 | C0 M26 Y14 K0 (0.8) | C0 M26 Y13 K0 (0.8) | 6275 C (3) |
