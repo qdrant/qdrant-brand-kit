@@ -11,11 +11,12 @@ import {
   relaunchEnterprise,
   relaunchHero,
   relaunchLogoQuotes,
+  relaunchLogos,
   relaunchQuotes,
   relaunchResults,
+  relaunchScale,
   relaunchWhy,
 } from "../content/home-relaunch"
-import { customers } from "../content/sections"
 import { type Menu, footer, menus, navActions } from "../content/site"
 import { tabClass } from "../lib/tabs"
 import { Bento } from "../sections/bento"
@@ -149,7 +150,8 @@ export function HomeRelaunchPage() {
         visualFrame="none"
         className="lg:py-0 lg:pt-30 lg:pb-20"
       />
-      <LogoCloud layout="grid" logos={customers.home} quotes={options.logos === "quotes" ? relaunchLogoQuotes : undefined} />
+      <LogoCloud layout="grid" logos={relaunchLogos} quotes={options.logos === "quotes" ? relaunchLogoQuotes : undefined} />
+      <Stats layout="lead" header={{ title: relaunchScale.title }} items={relaunchScale.items} />
       <FeatureRows
         pattern={[options.hover === "lift" ? "hex-parts-band" : "hex-parts-trail-band"]}
         header={{ title: relaunchWhy.title }}
