@@ -62,12 +62,12 @@ node scripts/build-prompt.mjs "an astronaut walking toward a spaceship on a plan
 | Astronaut with screens | Indigo | Passed first time |
 | Astronaut with screens | Amaranth | Readable text on the screens. Screens now say "with no text, letters or numbers on them"; the retry passed |
 | Astronaut with a rocket | Teal | Passed first time |
-| Astronaut playing a piano | Indigo | Rejected: off topic. Led to the topic guard (the builder now refuses it) |
-| Rocket next to a dome city | Indigo | Rejected: crowded, unrealistic scale. Led to the composition phrase (realistic proportions, at most three depth layers, clean details) |
-| Astronaut in a server room | Indigo | Passed |
+| Astronaut playing a piano | Amaranth | Rejected: off topic. Led to the topic guard (the builder now refuses it) |
+| Rocket next to a dome city | Teal | Rejected: crowded, unrealistic scale. Led to the composition phrase (realistic proportions, at most three depth layers, clean details) |
+| Astronaut in a server room | Amaranth | Passed |
 | Rocket launch, no astronaut | Teal | Passed |
-| DevRel "energy burst" request, trimmed by Claude | Amaranth | Passed |
-| Astronaut pulling data points (from a karate-pose reference, restyled to the brand) | Indigo | Passed; VEC-01 carries smoke into the image (open question) |
+| DevRel "energy burst" request, trimmed by Claude | Indigo | Passed |
+| Astronaut pulling data points (from a karate-pose reference, restyled to the brand) | Amaranth | Passed; VEC-01 carries smoke into the image (open question) |
 
 `scripts/check-image.py` failed the piano image (10.8% off-color light) and passed the rest. `scripts/test-builder.mjs` checks 21 requests (8 built, 13 refused): 21/21 pass.
 
