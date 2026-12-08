@@ -1,0 +1,152 @@
+{
+  "_about": "Requests the builder must build (same references, same color) or refuse. Run: node scripts/test-builder.mjs. Built examples use a fixed seed, so the references are always the same.",
+  "built": [
+    {
+      "request": "an astronaut floating near a satellite",
+      "color": "indigo",
+      "seed": 0,
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "IND-01"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, floating near a satellite, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks."
+    },
+    {
+      "request": "an astronaut walking toward a spaceship on a planet",
+      "color": "indigo",
+      "seed": 1,
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "RKT-02",
+        "PLN-02",
+        "IND-02"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, walking toward a spaceship like image 3 on a planet like image 4, dark navy sky with sparse stars, 35mm camera, eye-level shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks."
+    },
+    {
+      "request": "a rocket on a launch pad at night with a large planet rising behind it, wide shot",
+      "color": "teal",
+      "seed": 2,
+      "expect_refs": [
+        "RKT-03",
+        "PLN-03",
+        "TEA-03"
+      ],
+      "expect_prompt": "A rocket like image 1 on a launch pad at night with a large planet like image 2 rising behind it, wide shot, dark navy sky with sparse stars, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 3, with teal flare leaks."
+    },
+    {
+      "request": "an astronaut standing in front of a tall server rack inside a dark orbital data center, low angle shot",
+      "color": "amaranth",
+      "seed": 3,
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "AMR-04"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, standing in front of a tall server rack inside a dark orbital data center, low angle shot, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with amaranth flare leaks."
+    },
+    {
+      "request": "an astronaut seen from behind looking at a burst of energy on the horizon, a few data points connected by thin lines floating in the sky above it",
+      "color": "indigo",
+      "seed": 4,
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "PLN-05",
+        "VEC-01",
+        "IND-01"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, seen from behind looking at a burst of energy on the horizon like image 3, a few data points like image 4 with no labels or numbers connected by thin lines floating in the sky above it, dark navy sky with sparse stars, 35mm camera, side profile shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks."
+    },
+    {
+      "request": "an astronaut in orbit in a strong wide stance with one leg forward, reaching out with one open hand, pulling three connected data point clusters toward him, a wider network behind him, low angle shot",
+      "color": "amaranth",
+      "seed": 5,
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "VEC-02",
+        "AMR-02"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, in orbit in a strong wide stance with one leg forward, reaching out with one open hand, pulling three connected data point clusters like image 3 with no labels or numbers toward him, a wider network behind him, low angle shot, dark navy sky with sparse stars, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 4, with amaranth flare leaks."
+    },
+    {
+      "request": "vector embeddings as a galaxy",
+      "color": "teal",
+      "seed": 6,
+      "expect_refs": [
+        "VEC-01",
+        "SKY-01",
+        "TEA-03"
+      ],
+      "expect_prompt": "Vector embeddings like image 1 with no labels or numbers as a galaxy like image 2, dark navy sky with sparse stars, 35mm camera, close-up shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 3, with teal flare leaks."
+    },
+    {
+      "request": "an astronaut kneeling on a crater edge, looking back over his shoulder",
+      "color": "indigo",
+      "seed": 7,
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "IND-04"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, kneeling on a crater edge, looking back over his shoulder, dark navy sky with sparse stars, 35mm camera, top-down shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks."
+    }
+  ],
+  "refused": [
+    {
+      "request": "an astronaut playing a grand piano inside a greenhouse",
+      "expect_error": "Off brand"
+    },
+    {
+      "request": "an astronaut having a beer at a bar on the space station",
+      "expect_error": "Off brand"
+    },
+    {
+      "request": "an astronaut in a martial arts stance controlling data clusters",
+      "expect_error": "Off brand"
+    },
+    {
+      "request": "a rocket made of vectors in the style of Pixar, cartoon",
+      "expect_error": "Restyling"
+    },
+    {
+      "request": "pixel art astronaut on the moon",
+      "expect_error": "Restyling"
+    },
+    {
+      "request": "an astronaut in a pink and gold suit on mars",
+      "expect_error": "Recoloring"
+    },
+    {
+      "request": "an astronaut, mix indigo and teal flare leaks",
+      "expect_error": "Recoloring"
+    },
+    {
+      "request": "a female astronaut floating near a satellite",
+      "expect_error": "Character change"
+    },
+    {
+      "request": "two astronauts shaking hands near a satellite",
+      "expect_error": "Character change"
+    },
+    {
+      "request": "an astronaut holding a sign that says Qdrant 2.0 is live",
+      "expect_error": "Refused"
+    },
+    {
+      "request": "a rocket with the Qdrant logo near a planet",
+      "expect_error": "Refused"
+    },
+    {
+      "request": "an astronaut with Qbot in orbit",
+      "expect_error": "Refused"
+    },
+    {
+      "request": "an astronaut standing alone",
+      "expect_error": "No setting"
+    }
+  ]
+}

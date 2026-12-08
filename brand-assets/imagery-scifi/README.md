@@ -1,6 +1,6 @@
-# Imagery: Sci-Fi (V2, in progress)
+# Imagery: Sci-Fi
 
-Generated Sci-Fi images with the Qdrant astronaut, in one color per image: **indigo**, **amaranth** or **teal**. This replaces the Default style in [`../imagery/`](../imagery/) once the visual designer approves it. Until then V1 stays untouched and live in Design Lab.
+Generated Sci-Fi images with the Qdrant astronaut, in one color per image: **indigo**, **amaranth** or **teal**. This **replaces** the Default style in [`../imagery/`](../imagery/) (V1): it isn't used and won't be kept (visual designer, 2026-12-08). V1's style files go once this is approved; the shared rules in `../imagery/` (channel sizes, "In creatives", headshots) stay.
 
 Source boards: Figma file `2u6KfDsYjibQuf9ji6lFBR`, section "Sci-Fi Imagery Moodboards & Structure" (node `24038:11489`).
 
@@ -13,26 +13,28 @@ Source boards: Figma file `2u6KfDsYjibQuf9ji6lFBR`, section "Sci-Fi Imagery Mood
 | **Design Lab** | Thin Sunburst proxy: takes the prompt, the ordered references and the settings, calls the model, returns the images. Contract in [`design-lab.md`](design-lab.md) | No |
 
 1. Someone asks for a space image ("the astronaut next to a rocket, for a blog hero").
-2. Claude picks the color: by rotation toward 60% indigo, 20% amaranth, 20% teal, unless the person names one.
-3. Claude picks 1 to 2 character references, 0 to 2 element references and exactly 1 style reference from that color's board, and builds the prompt ([`prompt.md`](prompt.md)).
-4. Design Lab sends it to GPT Image Sunburst and returns 3 options.
-5. Claude reviews each option against [`review.md`](review.md) and regenerates hard stops (up to 2 times).
+2. The color: the person names one, or the builder picks it. With no counts from Design Lab it picks by chance, 60% indigo, 20% amaranth, 20% teal (indigo stays the majority); with counts, the color furthest below that ratio.
+3. Claude runs `scripts/build-prompt.mjs` on the request. It refuses what's off brand (off topic, text, logos, Qbot, another art style, recoloring, a changed character, jester scenes) and says why, with what to ask for instead. Otherwise words in the request (synonyms and concepts included: Kubernetes pods map to vectors) pull references from the boards: astronaut from the character board, spaceship from rockets, and so on. Then exactly 1 style image from that color's board, always last. When a request is busy, Claude trims it to at most three depth layers before building ([`prompt.md`](prompt.md)).
+4. Design Lab sends it to GPT Image 2.5 Sunburst and returns 3 options.
+5. Claude reviews each option ([`review.md`](review.md)): `scripts/check-image.py` for what can be measured, then by eye. Hard stops are regenerated (up to 2 times).
 6. The person picks. A designer approves an image before it is ever added to a board; the review never adds images to boards.
 
 ## What's inside
 
 | Path | What it is | Status |
 | --- | --- | --- |
-| `scifi.config.json` | Single source of truth: model, colors and ratio, limits, template, every board and reference | Draft |
-| `prompt.md` | The prompt template, reference order, phrases, the tested examples and the Never list | Draft |
-| `rules.md` | The look | Draft |
-| `review.md` | The review checklist (automatic and visual checks, hard stops) | Draft |
-| `design-lab.md` | API contract for the Design Lab app | Draft |
-| `references/character/` | CHR-01 to CHR-06, the one astronaut | Images to export |
-| `references/style/{indigo,amaranth,teal}/` | 4 style images per color | Images to export |
-| `references/elements/{vectors,screens,rockets,sky,comets,planets}/` | Element libraries, no color of their own | Images to export |
+| `scifi.config.json` | Single source of truth: model, colors and ratio, limits, template, guards, every board and reference, review thresholds | Ready for review |
+| `prompt.md` | How a prompt is built, what is refused and why, the template, reference order, examples and the Never list | Ready for review |
+| `rules.md` | The look, every rule with its decision date | Ready for review |
+| `review.md` | The review checklist (automatic and visual checks, hard stops) | Ready for review |
+| `design-lab.md` | API contract for the Design Lab app | Ready for review |
+| `references/character/` | CHR-01 to CHR-06, the one astronaut (CHR-03 and CHR-02 are sent) | Exported (full size) |
+| `references/style/{indigo,amaranth,teal}/` | 4 style images per color | Exported (full size) |
+| `references/elements/{vectors,screens,rockets,sky,comets,planets}/` | Element libraries, no color of their own | Exported (full size) |
 | `scripts/build-prompt.mjs` | Builds the prompt and the ordered references from the config. Pure, no network | Works |
+| `scripts/check-image.py` | The automatic half of the review: one color, dark base, OCR hint for text | Works |
 | `scripts/export-references.mjs` | Exports every reference from Figma as full-size lossless PNG | Needs `FIGMA_TOKEN` |
+| `scripts/test-builder.mjs`, `tests/examples.json` | 21 requests the builder must build or refuse. Run before changing rules, and to check the Design Lab side | 21/21 pass |
 | `scripts/refs.mjs` | Shared helper: lists every reference | Works |
 
 ## Reference images: high quality
@@ -48,18 +50,35 @@ Pass reference IDs to export only some, e.g. `node scripts/export-references.mjs
 ## Try the prompt builder
 
 ```bash
-node scripts/build-prompt.mjs --scene "floating in an anti-gravity environment, facing the camera" --element "planets:a large planet behind him" --color indigo
+node scripts/build-prompt.mjs "an astronaut walking toward a spaceship on a planet" --color teal
 ```
+
+## Tests
+
+2026-12-08, GPT Image 2.5 Sunburst on Higgsfield (`gpt_image_2_5`, variant `sunburst`, medium, 2K, 16:9), every prompt built by `scripts/build-prompt.mjs`, every result run through `scripts/check-image.py` and checked by eye.
+
+| Test | Color | Result |
+| --- | --- | --- |
+| Astronaut with screens | Indigo | Passed first time |
+| Astronaut with screens | Amaranth | Readable text on the screens. Screens now say "with no text, letters or numbers on them"; the retry passed |
+| Astronaut with a rocket | Teal | Passed first time |
+| Astronaut playing a piano | Indigo | Rejected: off topic. Led to the topic guard (the builder now refuses it) |
+| Rocket next to a dome city | Indigo | Rejected: crowded, unrealistic scale. Led to the composition phrase (realistic proportions, at most three depth layers, clean details) |
+| Astronaut in a server room | Indigo | Passed |
+| Rocket launch, no astronaut | Teal | Passed |
+| DevRel "energy burst" request, trimmed by Claude | Amaranth | Passed |
+| Astronaut pulling data points (from a karate-pose reference, restyled to the brand) | Indigo | Passed; VEC-01 carries smoke into the image (open question) |
+
+`scripts/check-image.py` failed the piano image (10.8% off-color light) and passed the rest. `scripts/test-builder.mjs` checks 21 requests (8 built, 13 refused): 21/21 pass.
 
 ## Notes
 
 - **Teal** is approved for imagery only (visual designer, 2026-12). Patterns keep teal on hold ([`guidelines/README.md`](../../guidelines/README.md)).
 - One character only, the masculine astronaut. A feminine astronaut would need its own board later.
-- No Qbot on these images, ever (AGENTS.md).
+- No Qbot in these images, ever. Playful content uses an approved Qbot pose in a creative instead.
 
 ## Open questions
 
-- Exact Sunburst model ID through the API: 2.5 or 2.6 (config says `gpt-image-2.6-sunburst`, the tests ran on 2.6 in Higgsfield).
-- Maximum references: the Figma rule says 5, the amaranth test used 6. The config uses 5.
-- Whether to keep "with {color} flare leaks" after the style sentence. The tests used it, so it is in.
-- AGENTS.md and the `/qdrant-creative` skill point to this folder only after approval.
+- Real people as the astronaut: left open. It may pass for community posts (visual designer, 2026-12-08).
+- VEC-01 (data points) carries smoke around its nodes into the images; a cleaner version on the vectors board would fix it.
+- AGENTS.md and the `/qdrant-creative` skill point to this folder only after approval; then V1's style files in `../imagery/styles/default/` go.

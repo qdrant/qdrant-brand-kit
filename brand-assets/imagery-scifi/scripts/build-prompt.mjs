@@ -1,18 +1,26 @@
-// Assembles the Sci-Fi prompt and the ordered reference list from scifi.config.json.
-// Pure function, no network. This is the request Claude sends to Design Lab, which only
-// forwards it to Sunburst: every rule lives here, in the repo.
+// Builds the Sci-Fi prompt and the ordered reference list from a plain request.
+// Pure function, no network. This is what Claude sends to Design Lab, which only forwards
+// it to Sunburst: every rule lives here, in the repo.
 //
-//   node scripts/build-prompt.mjs --scene "floating in an anti-gravity environment, facing the camera" \
-//     --element "planets:a large planet behind him" --color indigo
+//   node scripts/build-prompt.mjs "an astronaut walking toward a spaceship on a planet"
+//   node scripts/build-prompt.mjs "a rocket launching at night, wide shot" --color teal
+//
+// How it works (visual designer, 2026-12-08):
+// - The subject is free. Words in the request, synonyms included, pull a reference from the
+//   matching board: astronaut -> character, spaceship -> rockets, planet -> planets, and so on.
+//   Only the boards the request needs are used; anything else is written with no reference.
+// - The styling is not free: the last image is always one style image from the indigo,
+//   amaranth or teal board, and the prompt ends "with <color> flare leaks".
+// - On topic only (space, technology, data, vectors), clean and minimal: realistic proportions,
+//   at most three depth layers, few elements.
+// - Always an editorial crop. The angle comes from the request, otherwise it rotates.
 //
 // Options:
-//   --scene     what happens, in the person's words (required)
-//   --element   board:what[:REF-ID], repeatable (up to the limit). The ref is picked if left out.
-//   --character CHR-03,CHR-02 (default from the config) or "none" for a scene without him
-//   --color     indigo | amaranth | teal. Leave out to pick by ratio (pass --counts)
-//   --counts    indigo=30,amaranth=10,teal=8: approved Sci-Fi images so far, for the automatic pick
-//   --style     a style ref of the chosen color (picked if left out)
-//   --aspect    16:9 (default), 4:3, 1:1, 4:5, 9:16
+//   --color   indigo | amaranth | teal. Leave out to pick: 60/20/20 by chance, or by --counts
+//   --counts  indigo=30,amaranth=10,teal=8: kept Sci-Fi images so far, for the automatic pick
+//   --style   a style ref of the chosen color (picked if left out)
+//   --aspect  16:9 (default), 4:3, 1:1, 4:5, 9:16
+//   --seed    number, to rotate which board image and angle are used
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -21,78 +29,161 @@ import { findRef } from "./refs.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const config = JSON.parse(readFileSync(path.join(ROOT, "scifi.config.json"), "utf8"));
 
-// The color furthest below its ratio. Ties go to indigo, then amaranth, then teal.
-export function pickColor(counts = {}) {
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const wordRe = (w) => new RegExp(`\\b${esc(w)}\\b`, "i");
+
+// With counts (kept images per color from Design Lab): the color furthest below its ratio.
+// Without counts: by chance, weighted 60/20/20, so indigo stays the majority and amaranth
+// and teal still appear (visual designer, 2026-12-08). A seed makes the pick repeatable.
+export function pickColor(counts, seed) {
   const { options, ratio } = config.color;
-  const total = options.reduce((s, c) => s + (counts[c] ?? 0), 0);
-  if (total === 0) return options[0];
-  return options
-    .map((c) => ({ c, gap: ratio[c] - (counts[c] ?? 0) / total }))
-    .reduce((best, x) => (x.gap > best.gap ? x : best)).c;
+  const total = options.reduce((s, c) => s + (counts?.[c] ?? 0), 0);
+  if (total > 0) {
+    return options
+      .map((c) => ({ c, gap: ratio[c] - (counts[c] ?? 0) / total }))
+      .reduce((best, x) => (x.gap > best.gap ? x : best)).c;
+  }
+  let r = seed === undefined ? Math.random() : ((Math.abs(seed) * 9301 + 49297) % 233280) / 233280;
+  for (const c of options) { if ((r -= ratio[c]) < 0) return c; }
+  return options[0];
 }
 
-// Rotates through a board so repeated requests don't always send the same image.
-function pickFrom(refsObj, seed = Date.now()) {
-  const ids = Object.keys(refsObj);
-  return ids[Math.abs(seed) % ids.length];
+const pickFrom = (refsObj, seed) => { const ids = Object.keys(refsObj); return ids[Math.abs(seed) % ids.length]; };
+
+// First keyword of a board found in the text (longest keywords first), with its position.
+function match(text, keywords) {
+  let best = null;
+  for (const k of [...keywords].sort((a, b) => b.length - a.length)) {
+    const m = wordRe(k).exec(text);
+    if (m && (!best || m.index < best.index)) best = { word: m[0], index: m.index };
+  }
+  // Take the whole phrase: following words from the same board join it ("Kubernetes pods").
+  if (best) {
+    const lower = keywords.map((k) => k.toLowerCase());
+    for (;;) {
+      const next = /^(\s+)([\w-]+)/.exec(text.slice(best.index + best.word.length));
+      if (!next || !lower.includes(next[2].toLowerCase())) break;
+      best.word += next[1] + next[2];
+    }
+  }
+  return best;
 }
 
-export function buildRequest({ scene, elements = [], character, color, counts, style, aspect, seed } = {}) {
-  if (!scene) throw new Error("scene is required");
+export function buildRequest(request, { color, counts, style, aspect, seed } = {}) {
+  const seedGiven = seed !== undefined;
+  seed ??= Date.now();
+  if (!request) throw new Error("request is required");
   const { limits, prompt: p, boards } = config;
 
-  const chosenColor = color ?? pickColor(counts);
+  const chosenColor = color ?? pickColor(counts, seedGiven ? seed : undefined);
   if (!config.color.options.includes(chosenColor)) throw new Error(`Unknown color "${chosenColor}". Options: ${config.color.options.join(", ")}`);
-
-  const charIds = character === "none" ? [] : (character ?? boards.character.default_refs);
-  if (charIds.length > limits.character[1]) throw new Error(`At most ${limits.character[1]} character references`);
-  if (elements.length > limits.elements[1]) throw new Error(`At most ${limits.elements[1]} element references`);
-
   const styleBoard = boards.style[chosenColor];
   const styleId = style ?? pickFrom(styleBoard.refs, seed);
   if (!styleBoard.refs[styleId]) throw new Error(`${styleId} is not on the ${chosenColor} board: never mix colors`);
 
-  // Reference order: character, elements, style (always last).
+  let scene = request.trim().replace(/[.\s]+$/, "");
+
+  // On topic only: space, technology, data or vectors. Nothing unrelated, even next to the astronaut.
+  const off = p.topic.off_topic.filter((w) => wordRe(w).test(scene));
+  if (off.length) throw new Error(`Off brand: "${off.join('", "')}". ${p.tone.rule} ${p.tone.suggest}`);
+  const boardWords = [boards.character, ...Object.values(boards.elements)].flatMap((b) => b?.keywords ?? []);
+  if (![...p.topic.keywords, ...boardWords].some((w) => wordRe(w).test(scene))) throw new Error(`Not clearly about space, technology, data or vectors. ${p.topic.rule}`);
+
+  // No text, no logos or brands, never Qbot.
+  for (const g of [p.no_text, p.no_brands, p.no_qbot]) {
+    const hit = g.words.filter((w) => (/^\W$/.test(w) ? scene.includes(w) : wordRe(w).test(scene)));
+    if (hit.length) throw new Error(`Refused: "${hit.join('", "')}". ${g.rule}`);
+  }
+
+  // Styling is fixed: no other art style, no recoloring, the astronaut exactly as on the board.
+  const st = p.styling;
+  const restyle = st.restyle_words.filter((w) => wordRe(w).test(scene));
+  if (restyle.length) throw new Error(`Restyling: "${restyle.join('", "')}". ${st.rule}`);
+  let colorCheck = scene;
+  for (const a of st.allowed_phrases) colorCheck = colorCheck.replace(new RegExp(esc(a), "gi"), "");
+  const colors = st.color_words.filter((w) => wordRe(w).test(colorCheck));
+  if (colors.length) throw new Error(`Recoloring: "${colors.join('", "')}". Colors come only from the indigo, amaranth or teal style (pick one with --color). ${st.rule}`);
+  if (match(scene, boards.character.keywords) || /\bastronauts\b/i.test(scene)) {
+    const changes = st.character_changes.filter((w) => wordRe(w).test(scene));
+    if (changes.length) throw new Error(`Character change: "${changes.join('", "')}". The astronaut is used exactly as on the character board: one, masculine, same suit and helmet. ${st.rule}`);
+  }
+
+  // Tone: an explorer, never a jester. With the astronaut, also a space or technology setting.
+  const tn = p.tone;
+  const jester = tn.jester_words.filter((w) => wordRe(w).test(scene));
+  if (jester.length) throw new Error(`Off brand: "${jester.join('", "')}". ${tn.rule} ${tn.suggest}`);
+  if (match(scene, boards.character.keywords)) {
+    const settingWords = [...p.topic.keywords, ...Object.values(boards.elements).flatMap((b) => b?.keywords ?? [])];
+    let rest = scene;
+    for (const k of boards.character.keywords) rest = rest.replace(wordRe(k), "");
+    if (!settingWords.some((w) => wordRe(w).test(rest))) throw new Error(`No setting. ${tn.setting_needed}`);
+  }
+
   const refs = [];
   const push = (id, role) => { refs.push({ n: refs.length + 1, id, role, path: findRef(config, id).path }); return refs.length; };
 
-  const charNums = charIds.map((id) => push(id, "character"));
-  const elementPhrases = elements.map(({ board, what, ref }) => {
-    const b = boards.elements[board];
-    if (!b?.refs) throw new Error(`Unknown element board "${board}". Options: ${Object.keys(boards.elements).filter((k) => boards.elements[k].refs).join(", ")}`);
-    const id = ref ?? pickFrom(b.refs, seed);
-    if (!b.refs[id]) throw new Error(`${id} is not on the ${board} board`);
-    const n = push(id, `element:${board}`);
-    return b.phrase.replace("{what}", what ?? b.label.toLowerCase()).replace("{n}", n);
+  // 1. Character: only when the request has him. His words leave the scene: the references describe him.
+  const hasCharacter = !!match(scene, boards.character.keywords);
+  const charNums = hasCharacter ? boards.character.default_refs.slice(0, limits.character[1]).map((id) => push(id, "character")) : [];
+  if (hasCharacter) {
+    for (const k of [...boards.character.keywords].sort((a, b) => b.length - a.length)) {
+      scene = scene.replace(new RegExp(`\\b(?:(?:an?|the)\\s+)?${esc(k)}\\b`, "gi"), " ");
+    }
+    scene = scene.replace(/\s{2,}/g, " ").replace(/\s+,/g, ",").replace(/^[\s,]+/, "").replace(/^(is|are|who is|that is)\s+/i, "").trim();
+  }
+
+  // 2. Elements: each board the request mentions, in the order the words appear, up to what is left.
+  const room = (limits.hard_max_references ?? limits.max_references) - refs.length - 1;
+  const found = Object.entries(boards.elements)
+    .filter(([, b]) => b?.refs)
+    .map(([name, b]) => ({ name, b, m: match(scene, b.keywords) }))
+    .filter((x) => x.m)
+    .sort((a, b) => a.m.index - b.m.index)
+    .slice(0, room);
+  // Inline from the end so earlier positions stay valid; numbers follow reading order.
+  const nums = found.map(({ name, b }) => push(pickFrom(b.refs, seed), `element:${name}`));
+  [...found.keys()].reverse().forEach((i) => {
+    const { m } = found[i];
+    const phrase = p.inline_phrase.replace("{word}", m.word).replace("{n}", nums[i]) + (found[i].b.inline_suffix ?? "");
+    scene = scene.slice(0, m.index) + phrase + scene.slice(m.index + m.word.length);
   });
+
+  // 3. Style, always last.
   const styleNum = push(styleId, `style:${chosenColor}`);
 
-  if (refs.length > limits.max_references) throw new Error(`At most ${limits.max_references} references (got ${refs.length})`);
+  // Angle: the request's own, otherwise rotate.
+  const hasAngle = p.angle_words.some((w) => wordRe(w).test(request));
+  const angle = hasAngle ? "" : p.angles[Math.abs(seed) % p.angles.length];
 
   const charText = charNums.length === 2 ? `image ${charNums[0]} and ${charNums[1]}` : `image ${charNums[0]}`;
-  const tpl = charNums.length ? p.template : p.template_no_character;
-  const text = tpl
-    .replace("{character_refs}", charText)
+  let text = p.template
+    .replace("{character}", hasCharacter ? p.character_lead.replace("{character_refs}", charText) : "")
     .replace("{scene}", scene)
-    .replace("{element_phrases}", elementPhrases.map((e) => `, ${e}`).join(""))
+    .replace("{angle}", angle)
+    .replace("{sky}", p.indoor_words.some((w) => wordRe(w).test(request)) ? "" : p.sky)
+    .replace("{composition}", p.composition)
+    .replace("{energy}", hasCharacter ? p.energy : "")
     .replace("{style_ref}", `image ${styleNum}`)
-    .replace("{color}", chosenColor);
+    .replace("{color}", chosenColor)
+    .replace(", , ", ", ");
 
   const m = config.model;
+  const notes = [];
+  if (refs.length > limits.max_references) notes.push(`${refs.length} references, above the usual ${limits.max_references}: fine when the request needs it; drop one if a board element is not essential.`);
+  if (found.length > p.trim.warn_above) notes.push(`${found.length} board elements: ${p.trim.rule}`);
   return {
+    notes,
     prompt: text.charAt(0).toUpperCase() + text.slice(1),
     references: refs,
     color: chosenColor,
-    settings: { model: m.image, quality: m.quality, resolution: m.resolution, aspect_ratio: aspect ?? m.default_aspect_ratio, output_format: m.output_format, n: m.options_per_run },
+    settings: { model: m.image, variant: m.variant, quality: m.quality, resolution: m.resolution, aspect_ratio: aspect ?? m.default_aspect_ratio, output_format: m.output_format, n: m.options_per_run },
   };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2);
   const get = (k) => { const i = argv.indexOf(`--${k}`); return i > -1 ? argv[i + 1] : undefined; };
-  const all = (k) => argv.flatMap((a, i) => (a === `--${k}` ? [argv[i + 1]] : []));
-  const elements = all("element").map((s) => { const [board, what, ref] = s.split(":"); return { board, what, ref }; });
+  const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--"))).join(" ");
   const counts = get("counts") ? Object.fromEntries(get("counts").split(",").map((kv) => { const [k, v] = kv.split("="); return [k, Number(v)]; })) : undefined;
-  const character = get("character") === "none" ? "none" : get("character")?.split(",");
-  console.log(JSON.stringify(buildRequest({ scene: get("scene"), elements, character, color: get("color"), counts, style: get("style"), aspect: get("aspect"), seed: 0 }), null, 2));
+  console.log(JSON.stringify(buildRequest(request, { color: get("color"), counts, style: get("style"), aspect: get("aspect"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
 }

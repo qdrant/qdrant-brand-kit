@@ -2,32 +2,66 @@
 
 The template, built by `scripts/build-prompt.mjs` from `scifi.config.json`. Describe the **scene**, never the character or the style: the references carry those.
 
+## How a prompt is built (visual designer, 2026-12-08)
+
+- **On topic only.** Every subject is about space, technology, data or vectors. Nothing unrelated (instruments, plants, animals, food, furniture, cities, everyday scenes), even next to the astronaut. The builder refuses those requests.
+- **Clean and minimal, trimmed by Claude.** Realistic proportions, at most three depth layers. More than two elements is fine when composed editorially. Before building, Claude refines the request: one hero, the rest grouped into the foreground or background layer, anything that would add a fourth layer dropped. The builder adds a note when there are more than two board elements.
+- **No text, logos, brands or Qbot.** The builder refuses signs, words, captions, slogans, logos, brand names and Qbot. Text and the logo are added in design afterwards (the logo for example white on a red flag); logos in generated images are for stickers only.
+- **No restyling, no recoloring.** The builder refuses art-style words (cartoon, pixel art, vector style, painting, 3D render, retro, neon...) and color words (pink suit, gold rocket, white background, "mix indigo and teal"). Space terms like black hole and red planet are fine. The color is picked with `--color` or picked by the builder at 60/20/20, never written in the request.
+- **The same character, new poses welcome.** Any natural pose is fine if it's proportional and anatomically correct. The builder refuses another suit or color, a feminine astronaut, two astronauts, or the helmet off.
+- **An explorer, never a jester.** The builder refuses partying, drinking (coffee too), jokes, sports, holidays and comic props, tells the person it's out of style and out of the brand archetype, and suggests on-brand scenes instead. It also refuses and a request with the astronaut must say where he is in space or a space and technology setting. For playful requests, suggest Qbot.
+- **The subject is free within the topic, the styling is not.** The style is always one image from the indigo, amaranth or teal board, sent last.
+- **References come from the words in the request**, synonyms included (keywords per board in `scifi.config.json`):
+
+| The request says | Reference from |
+| --- | --- |
+| astronaut, spaceman, cosmonaut, explorer, crew, spacesuit, helmet | Character board (CHR-03 and CHR-02) |
+| spaceship, spacecraft, starship, rocket, shuttle, capsule, ship | Rockets |
+| planet, moon, earth, mars, saturn, globe, horizon, orbit | Planets |
+| comet, meteor, shooting star, light streak | Comets |
+| stars, starfield, galaxy, milky way, night sky, cosmos | Sky |
+| data points, nodes, vectors, network, constellation, connections | Vectors & data points |
+| screens, displays, holograms, dashboards, interfaces, HUD | Digital screens |
+| embeddings, clusters, vector or semantic search, graphs, index, shards, pods, containers, Kubernetes | Vectors & data points (closest board) |
+| metrics, analytics, monitoring, logs, console, control panel | Digital screens (closest board) |
+
+Abstract tech concepts map to the closest board; only truly new objects go without a reference (visual designer, 2026-12-08).
+
+- **Only what the request needs.** No astronaut in the request, no character reference and no "masculine energy". A subject that isn't on a board (a lighthouse, a city) is written in the prompt with no reference. Fewer images than the examples is fine.
+- **Always an editorial crop. The angle is free:** the one in the request, otherwise one of low angle, eye level, high angle, wide, side profile, over the shoulder, close-up or top-down.
+
 ## Template
 
-> Exactly the character from image {1 and 2}, {scene}, {element phrases}, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, masculine energy. The whole image should be in the style of image {last}, with {color} flare leaks.
+> Exactly the character from image {1 and 2}, {the request, with "like image N" after each board word}, dark navy sky with sparse stars, 35mm camera, {angle}, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image {last}, with {color} flare leaks.
 
-Without the character: drop "Exactly the character from …" and "masculine energy".
+- "dark navy sky with sparse stars" only for outdoor scenes. Indoors (inside, data center, cockpit, hangar, corridor) it's left out.
+- No extra color wording for subjects: the color comes only from the style image and "with {color} flare leaks".
+- The astronaut's words leave the scene ("an astronaut walking" becomes "walking"): image 1 and 2 describe him.
+- Screens add "with no text, letters or numbers on them"; data points add "with no labels or numbers".
+- The last sentence is always the style image, from one color board, then that color's flare leaks.
+
+### Examples from the builder
+
+`an astronaut walking toward a spaceship on a planet`
+> Exactly the character from image 1 and 2, walking toward a spaceship like image 3 on a planet like image 4, dark navy sky with sparse stars, 35mm camera, high angle shot, editorial crop, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks.
+
+`a rocket launching at night with a comet overhead, wide shot` (no astronaut, 3 images)
+> A rocket like image 1 launching at night with a comet like image 2 overhead, wide shot, dark navy sky with sparse stars, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 3, with indigo flare leaks.
+
+`an astronaut in front of a server rack in an orbital data center` (character plus a subject not on a board)
+> Exactly the character from image 1 and 2, standing in front of a tall server rack inside a dark orbital data center, low angle shot, …, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with amaranth flare leaks.
+
+Refused: `an astronaut playing a piano in a greenhouse`, `a rocket beside a dome city` (off topic, crowded), `a rocket in the style of Pixar`, `pixel art astronaut`, `a satellite in vector style` (restyling), `an astronaut in a pink and gold suit` (recoloring), `a female astronaut`, `two astronauts`, `astronaut with his helmet off` (character change), `an astronaut having a beer at a bar on the space station`, `dancing at a party in orbit`, `giving a thumbs up` (off brand), `an astronaut standing alone` (no setting).
 
 ## Reference order
 
-1. **Character**: 1 or 2 images (default CHR-03 helmet close-up, CHR-02 float).
-2. **Elements**: 0 to 2 images, from any element board.
+1. **Character**: 0 or 2 images, only if the request has the astronaut.
+2. **Elements**: one per board the request mentions, in the order the words appear.
 3. **Style**: exactly 1, from the chosen color's board, **always last**.
 
-At most 5 references in total. The model has no per-image roles, so the role of each image is said in the prompt as "image N".
+Usually at most 5 references; up to 6 when the request needs it (the builder adds a note). Not a hard wall (visual designer, 2026-12-08). The model has no per-image roles, so each image's role is said in the prompt as "image N".
 
-## Element phrases
-
-| Board | Phrase | Rule |
-| --- | --- | --- |
-| Vectors & data points | "{what} like image N" | |
-| Digital screens | "{what} like image N" | No readable text or numbers |
-| Spaceship, rocket | "{what} like image N" | |
-| Sky | "in space that resembles image N" | |
-| Comets and light streaks | "{what} like image N" | Elegant, thin lines in the sky |
-| Planets and moons | "{what} like image N" | |
-
-## Tested examples (Higgsfield, GPT Image 2.6 Sunburst)
+## Earlier tests (Higgsfield, GPT Image 2.6 Sunburst)
 
 **Amaranth** (6 references, over today's limit):
 > Exactly the character from image 1 and 2, touching nodes like in image 3, set against digital screens like image 4, dark navy sky with sparse stars and a moon at the top right of the frame like in image 5, 35mm camera, low angle perspective shot, editorial crop, masculine energy. The whole image should be in the style of image 6, with amaranth flare leaks.
@@ -45,3 +79,6 @@ At most 5 references in total. The model has no per-image roles, so the role of 
 - Send more than 5 references.
 - Put the style sentence anywhere but last.
 - Ask for readable text, numbers or logos on screens or data points.
+- Crowd the image: at most three depth layers, composed editorially.
+- Put anything unrelated to space, technology, data or vectors in the image.
+- Change the styling on request: the subject is the person's, the style is always one of the three boards.
