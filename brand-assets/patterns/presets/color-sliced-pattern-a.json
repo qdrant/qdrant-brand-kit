@@ -21,8 +21,7 @@
     {
       "name": "Neutral 975 → Teal 800",
       "from": "color.neutral.975",
-      "to": "color.teal.800",
-      "onHold": "Waiting for the council's approval of the sub-direction (visual designer, 2026-11-24). Don't use it in creatives yet."
+      "to": "color.teal.800"
     },
     {
       "name": "Neutral 1000 → Neutral 800",

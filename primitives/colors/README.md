@@ -53,7 +53,7 @@ How much of the area each color takes, read by eye on the finished piece: guides
 | Context | Shares |
 | --- | --- |
 | Brand (creatives), by colorway, measured on 16 approved creatives (2026-11-25 to 11-30) | Indigo: about 80 indigo, 14 neutral, 4 white text, 2 amaranth. Dark neutral: 90 neutral, 6 text, 2 indigo, 2 amaranth. Amaranth (with a yes): about 72 amaranth, 24 neutral, 4 text. Light card: 55 pattern, 40 card. Space imagery: 45 image, 37 neutral, 9 text, 8 indigo, 1 amaranth |
-| Brand, across creatives **(visual designer's yes)** | About 7 in 10 indigo, 2 in 10 dark neutral, 1 in 10 amaranth. Teal stays on hold |
+| Brand, across creatives **(visual designer's yes)** | About 7 in 10 indigo, 2 in 10 dark neutral, 1 in 10 amaranth. Teal is approved as a pattern colorway (visual designer, 2026-12-08, Sci-Fi direction); its share isn't set yet |
 | Website (estimate) | About 85 neutral, 8 indigo, 5 supporting colors, 2 amaranth |
 | Product (estimate) | About 90 neutral, 5 indigo, 5 status and charts, no amaranth |
 
