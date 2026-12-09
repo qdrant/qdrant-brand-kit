@@ -44,6 +44,9 @@ export function FeatureGrid({
   id,
   className,
 }: FeatureGridProps) {
+  // An item's title is one step under the section's heading: an H3 under the header, an H2 when the section has
+  // none, so the page's headings never skip a level (About's vision and mission, the review, 2026-12-09).
+  const ItemHeading = header ? "h3" : "h2"
   if (appearance === "index") {
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
@@ -81,7 +84,7 @@ export function FeatureGrid({
                   ) : (
                     <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                   )}
-                  <h3 className={heading.card}>
+                  <ItemHeading className={heading.card}>
                     {item.href ? (
                       <a href={item.href} className="web-link-quiet">
                         {item.title}
@@ -89,7 +92,7 @@ export function FeatureGrid({
                     ) : (
                       item.title
                     )}
-                  </h3>
+                  </ItemHeading>
                 </div>
                 <div className="flex flex-col items-start gap-3">
                   {item.text && (
@@ -128,12 +131,13 @@ export function FeatureGrid({
           }
         />
       )}
-      {/* With no items the section is its heading alone (2026-12-05, Brand Resources' Trademarks). */}
+      {/* With no items the section is its heading alone, and renders no list (2026-12-05, Brand Resources'
+          Trademarks; an empty list hidden by a class until 2026-12-09). */}
+      {items.length > 0 && (
       <ul
         className={cn(
           appearance === "cells" ? "web-grid grid-cols-1" : "grid grid-cols-1 gap-(--web-card-gap)",
-          cols[columns],
-          items.length === 0 && "hidden"
+          cols[columns]
         )}
       >
         {items.map((item, i) => {
@@ -155,7 +159,7 @@ export function FeatureGrid({
           const textEl = (
             <div className="flex flex-1 flex-col items-start gap-2">
               <FeatureTag tag={item.tag} className="mb-2" />
-              <h3 className={heading.card}>
+              <ItemHeading className={heading.card}>
                 {item.href ? (
                   <a href={item.href} className="web-link-quiet">
                     {item.title}
@@ -163,7 +167,7 @@ export function FeatureGrid({
                 ) : (
                   item.title
                 )}
-              </h3>
+              </ItemHeading>
               {item.text && (
                     <p className={type.small}>
                       <Inline text={item.text} />
@@ -208,7 +212,7 @@ export function FeatureGrid({
                 <div className="flex flex-col items-center gap-4 text-center">
                   {markerEl}
                   <FeatureTag tag={item.tag} />
-                  <h3 className={heading.card}>{item.title}</h3>
+                  <ItemHeading className={heading.card}>{item.title}</ItemHeading>
                   {item.text && (
                     <p className={type.small}>
                       <Inline text={item.text} />
@@ -253,6 +257,7 @@ export function FeatureGrid({
           )
         })}
       </ul>
+      )}
     </Section>
   )
 }

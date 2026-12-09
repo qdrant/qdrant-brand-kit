@@ -133,7 +133,9 @@ export function IntegrationsDirectory({
           </Plate>
         ) : (
           <div className="flex flex-col gap-12">
-            {categories.map((category) => {
+            {/* The listed categories in their order, then any category an item has that isn't listed, so no item
+                disappears (the review, 2026-12-09). */}
+            {[...categories, ...new Set(results.map((item) => item.category).filter((c) => !categories.includes(c)))].map((category) => {
               const list = results.filter((item) => item.category === category)
               if (!list.length) return null
               return (

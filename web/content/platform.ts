@@ -365,9 +365,11 @@ export const cloudCapabilityTabs = {
 
 export type EventFact = { icon: string; text: string }
 // `logo`: the company's logo by its id in content/brand-logos.ts; without one its name stands in. A speaker is their
-// line as the page writes it ("Name, Role"), or that line with their photo (a URL) when the event has one.
+// line as the page writes it ("Name, Role"), or that line with their photo (a URL) when the event has one. `byline`:
+// the page's speaker line word for word when it joins two speakers in one line ("A, Role & B, Role"); the text shows
+// it, and `speakers` still gives one face each (the review, 2026-12-09).
 export type EventSpeaker = string | { line: string; photo: string }
-export type EventSession = { company: string; logo?: string; speakers: EventSpeaker[]; title: string; time?: string; track?: string }
+export type EventSession = { company: string; logo?: string; speakers: EventSpeaker[]; byline?: string; title: string; time?: string; track?: string }
 
 export const vectorSpaceDay = {
   name: "Vector Space Day",
@@ -398,7 +400,7 @@ export const vectorSpaceDay = {
       { company: "Adobe", logo: "events/adobe", speakers: ["Murthy Chandrapaty, Principal Engineer", "Ankush Gumber, Software Engineer"], title: "Using GraphRAG to Improve Enterprise Governance" },
       { company: "Google DeepMind", logo: "events/google-deepmind", speakers: ["Paige Bailey, Developer Relations Lead"], title: "Literal Skill Issue: Are SKILLS.md Holding Your Agents Back?" },
       { company: "Neo4j", logo: "events/neo4j", speakers: ["Stephen Chin, VP of Developer Relations"], title: "Free Your Agent's Mind...with Context Graphs" },
-      { company: "Hubspot", logo: "events/hubspot", speakers: ["Oleg Tereshin, Sr Software Engineer", "Xin Liu, Tech Lead"], title: "Building the Infra Behind 20 Billion+ Vectors" },
+      { company: "Hubspot", logo: "events/hubspot", speakers: ["Oleg Tereshin, Sr Software Engineer", "Xin Liu, Tech Lead"], byline: "Oleg Tereshin, Sr Software Engineer & Xin Liu, Tech Lead", title: "Building the Infra Behind 20 Billion+ Vectors" },
       { company: "Slack", logo: "events/slack", speakers: ["Avirek Ghatia, Staff Software Engineer"], title: "Scaling to Billions: Lessons from Slack’s Semantic Search Indexing" },
       { company: "Vultr", logo: "events/vultr", speakers: ["Gabriel Lebow, Sr GPU Solutions Engineer"], title: "Building Distributed, Enterprise-ready Agentic AI" },
       { company: "LlamaIndex", speakers: ["Preston Carlson, AI Engineer"], title: "The Document Harness: What Your AI Misses in the 90%" },

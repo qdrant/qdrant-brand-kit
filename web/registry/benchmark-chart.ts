@@ -47,7 +47,7 @@ export const benchmarkChart = defineSection<BenchmarkChartProps>({
     props: [
       { name: "header", type: "{ kicker?, title, description? }", note: "The heading block. Optional, when the page header already names the benchmark." },
       { name: "data", type: "BenchmarkData", note: "Engines, metrics, precision stops, datasets and results (content/platform.ts)." },
-      { name: "highlight", type: "engine id", note: "The engine drawn in indigo. Qdrant by default." },
+      { name: "highlight", type: "engine id", note: "The engine drawn in amaranth. Qdrant by default." },
       { name: "methodology, rawData", type: "{ label, href }", note: "Links in the footer." },
       { name: "defaultPrecision", type: "string", note: "The precision stop shown first." },
       { name: "switchLabels", type: "{ metric?, precision? }", note: "The switches' labels, Plot values and Precision unless given." },

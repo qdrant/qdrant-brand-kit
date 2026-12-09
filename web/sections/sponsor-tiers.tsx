@@ -87,16 +87,20 @@ export function SponsorTiers({ header, tiers, theme, surface, pattern, cardPatte
   )
 }
 
-// An open sponsor slot: a dashed outline the size of a logo with "Your logo" in mono, a link to become a sponsor
-// when the section has one.
+// An open sponsor slot: an outline the size of a logo, its edge in the site's dashes (4px, 8px apart), with "Your logo"
+// in mono (design lead, 2026-12-05), a link to become a sponsor when the section has one. The slots repeat the
+// heading's action, so they're for the pointer only: out of the tab order and hidden from screen readers, which reach
+// the action once, by its own name (the review, 2026-12-09).
 function OpenSlot({ href }: { href?: string }) {
   const cls =
-    "flex h-12 w-40 max-w-full items-center justify-center rounded-lg border border-dashed border-(--web-line-strong) font-mono text-xs text-muted-foreground uppercase"
+    "web-dashed flex h-12 w-40 max-w-full items-center justify-center rounded-lg border font-mono text-xs text-muted-foreground uppercase"
   return href ? (
-    <a href={href} className={cn(cls, "transition-colors hover:text-foreground")}>
+    <a href={href} tabIndex={-1} aria-hidden className={cn(cls, "transition-colors hover:text-foreground")}>
       Your logo
     </a>
   ) : (
-    <span className={cls}>Your logo</span>
+    <span aria-hidden className={cls}>
+      Your logo
+    </span>
   )
 }

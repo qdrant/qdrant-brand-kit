@@ -244,13 +244,13 @@ function CustomerCard({ item, view }: { item: DirectoryItem; view: "grid" | "lis
 // A demo's card (2026-12-05, the Demo page): the screenshot of the running app on top, its title (the link to the
 // demo, stretched over the card so the whole card opens it), its line, then its category and a link to its code on
 // GitHub in the footer, like qdrant.tech's demo cards. The GitHub link sits above the stretched link, so it stays its
-// own target. In the list, the screenshot is a small cover beside the text from md.
+// own target, with its own focus ring: the card's ring shows only for the title's link (the review, 2026-12-09). In the list, the screenshot is a small cover beside the text from md.
 function DemoCard({ item, view }: { item: DirectoryItem; view: "grid" | "list" }) {
   const tag = item.tag ?? item.facets.industry?.[0]
   return (
     <Plate
       className={cn(
-        "group relative flex flex-1 rounded-xl p-5 has-[a:focus-visible]:ring-(length:--qd-ui-focus-width) has-[a:focus-visible]:ring-(--qd-ui-focus-color)",
+        "group relative flex flex-1 rounded-xl p-5 has-[h3>a:focus-visible]:ring-(length:--qd-ui-focus-width) has-[h3>a:focus-visible]:ring-(--qd-ui-focus-color)",
         view === "grid" ? "flex-col gap-4" : "flex-col gap-4 md:flex-row md:items-center md:gap-6"
       )}
     >
