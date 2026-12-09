@@ -33,7 +33,8 @@ export const contact = defineSection<ContactProps>({
     props: [
       { name: "title, description", type: "string", note: "The intro." },
       { name: "options", type: "{ icon?, title, text?, link }[]", note: "Other ways to reach the team." },
-      { name: "form", type: "{ title?, fields, submit, note? }", note: "Fields: { name, label, type, required?, options?, placeholder?, half? }." },
+      { name: "form", type: "{ title?, fields, submit, note? }", note: "Fields: { name, label, type, required?, options?, placeholder?, half? }. type radio is one choice as tab pills, choices any of the options as checkboxes." },
+      { name: "titleAs", type: '"h1" | "h2"', note: "h1 on the contact page; h2 where the form closes another page (Partners, Services, Integrations)." },
     ],
   },
   fields: [

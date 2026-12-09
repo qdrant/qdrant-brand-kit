@@ -1,6 +1,6 @@
 # Design system (for agents)
 
-`@qdrant/design-system` is Qdrant's UI component library: shadcn on Base UI, styled only through the Qdrant primitives. Web sections ([`web/`](../web/)) are built from it, and the [studio](../studio/) shows it. Product UI comes later and will use it too.
+`@qdrant/design-system` is Qdrant's UI component library: shadcn on Base UI, styled only through the Qdrant primitives. Web sections ([`web/`](../web/)) and the product screens ([`product/`](../product/)) are built from it, and the [studio](../studio/) shows it.
 
 Read the [root `AGENTS.md`](../AGENTS.md) first. This file adds the rules for UI code.
 

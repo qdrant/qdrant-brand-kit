@@ -8,22 +8,22 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { labelRow, mono, prefersStill, textWidth } from "./lib"
-import { clamp, ease } from "./rand"
+import { labelRow, mono, prefersStill, textWidth } from "@qdrant/diagrams/lib"
+import { clamp, ease } from "@qdrant/diagrams/rand"
 
 // The single node benchmark (home page, "Performance by Design", "Highest-Performance Vector Search Engine";
 // design lead, 2026-11-26), instead of the site's chart image. Only the published figures in content/platform.ts,
 // read from qdrant.tech/benchmarks ("Updated: January/June 2024", raw data 2024-06-15): requests per second with
 // 100 threads on dbpedia-openai-1M-1536-angular, for each engine its best configuration at or above a precision.
 // The library has them at three precision stops, not as curves, so they're drawn as bars, one per engine, the
-// fastest first, stepping through the stops: 0.9, 0.95, 0.99. Qdrant's bar is indigo with the accent's mark, the
+// fastest first, stepping through the stops: 0.9, 0.95, 0.99. Qdrant's bar is amaranth, the brand's color (design lead, 2026-12-01), the
 // others quiet. Reduced motion shows the 0.99 stop, still.
 
 const DATASET = "dbpedia-openai-1M-1536-angular"
-const STOPS = benchmark.data.precisions
-const STEP = 3.6
-const MOVE = 0.9
-const ENGINES = Object.keys(benchmark.data.engines) as BenchmarkEngine[]
+export const STOPS = benchmark.data.precisions
+export const STEP = 3.6
+export const MOVE = 0.9
+export const ENGINES = Object.keys(benchmark.data.engines) as BenchmarkEngine[]
 
 type Row = { engine: BenchmarkEngine; value: number; rank: number }
 
@@ -34,11 +34,11 @@ function rows(stop: string): Row[] {
     .map(([engine, value], rank) => ({ engine, value, rank }))
 }
 
-const byStop = STOPS.map(rows)
+export const byStop = STOPS.map(rows)
 // One scale for every stop, so a bar's change in length is the real change.
-const MAX = Math.max(...byStop.flat().map((r) => r.value))
+export const MAX = Math.max(...byStop.flat().map((r) => r.value))
 
-const rps = (value: number) =>
+export const rps = (value: number) =>
   value.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -152,16 +152,6 @@ const scene: CanvasScene<State> = {
         y + 9,
         { opacity: text }
       )
-      if (qdrant) {
-        // The accent's mark, in the gap between the rank and the name.
-        ctx.fillStyle = alpha(p.accent, text)
-        ctx.fillRect(
-          Math.round(pad + textWidth(ctx, p, place) + gap / 2 - 2.5),
-          Math.round(y + 9) - 3,
-          5,
-          5
-        )
-      }
       labelRow(
         ctx,
         p,
@@ -183,7 +173,7 @@ const scene: CanvasScene<State> = {
         barH,
         [0, 4, 4, 0]
       )
-      ctx.fillStyle = qdrant ? p.glow : p.line
+      ctx.fillStyle = qdrant ? p.accent : p.line
       ctx.fill()
     }
 
@@ -201,7 +191,7 @@ const scene: CanvasScene<State> = {
 }
 
 // What the chart shows, for screen readers: every figure at every stop.
-const summary = STOPS.map(
+export const summary = STOPS.map(
   (stop, i) =>
     `Precision ${stop} or higher: ${(byStop[i] ?? []).map((r) => `${benchmark.data.engines[r.engine]} ${rps(r.value)}`).join(", ")}.`
 ).join(" ")

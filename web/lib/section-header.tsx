@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { Inline } from "./inline"
 import { heading, type } from "./type"
 import { Node } from "./node"
 
@@ -30,18 +31,28 @@ export function SectionHeader({
   className?: string
 }) {
   const titleClass = cn(Heading === "h1" ? heading.page : heading.section, "text-balance")
+  // A left-aligned heading block is one box as wide as its text's reading measure (design lead, 2026-12-01): the
+  // kicker, title and description wrap at the same edge. The box sets the lead's 18px so its 52ch is the description's
+  // own measure. A page's H1 (a hero) keeps its layout's width: at 56px the measure would break it into three or four
+  // lines. A centered block grows wider for balance instead, still counted in characters (web.css): the title up to
+  // about 45 at its own size, the text up to about 77.
+  const centered = align === "center"
+  const box = Heading === "h1" || centered ? undefined : "max-w-(--web-measure) text-(length:--qd-font-size-18)"
   // The kicker starts with a node, the same hexagon as where the page's lines meet (web.css), centered on the
   // kicker's first line, however many lines it takes (design lead, 2026-11-24).
   const kickerEl = kicker ? (
     <p className={cn(type.kicker, "flex items-start gap-2.5")}>
       <span className="flex h-[1lh] shrink-0 items-center">
-        <Node blink filled />
+        <Node blink />
       </span>
       {kicker}
     </p>
   ) : null
   const descriptionEl = description ? (
-    <p className={cn(type.lead, "text-pretty", align === "center" && "mx-auto max-w-2xl")}>{description}</p>
+    <p className={cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)")}>
+      {/* A string can mark `code`, **bold** and [links](href) (2026-12-02). */}
+      {typeof description === "string" ? <Inline text={description} /> : description}
+    </p>
   ) : null
 
   if (layout === "split") {
@@ -62,7 +73,7 @@ export function SectionHeader({
   if (layout === "action") {
     return (
       <div className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
-        <div className="flex max-w-2xl flex-col gap-4">
+        <div className={cn("flex flex-col gap-4", box ?? "max-w-2xl")}>
           {kickerEl}
           <Heading className={titleClass}>{title}</Heading>
           {descriptionEl}
@@ -76,15 +87,16 @@ export function SectionHeader({
     <div
       className={cn(
         "flex flex-col gap-4",
-        align === "center" ? "items-center text-center" : "items-start",
+        box,
+        centered ? "items-center text-center" : "items-start",
         className
       )}
     >
       {kickerEl}
-      <Heading className={cn(titleClass, align === "center" && "max-w-4xl")}>{title}</Heading>
+      <Heading className={cn(titleClass, centered && "max-w-(--web-measure-title)")}>{title}</Heading>
       {descriptionEl}
       {actions && (
-        <div className={cn("mt-4 flex flex-wrap gap-3", align === "center" && "justify-center")}>{actions}</div>
+        <div className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</div>
       )}
     </div>
   )

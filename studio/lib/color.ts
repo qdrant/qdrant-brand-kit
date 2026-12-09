@@ -11,6 +11,12 @@
 
 export const colorTabs = [
   {
+    id: "guidelines",
+    label: "Guidelines",
+    intro:
+      "How to use Qdrant's colors, for the brand, the website and the product: nine sections, each with its rules and a visual.",
+  },
+  {
     id: "palette",
     label: "Palette",
     intro:
@@ -56,7 +62,7 @@ export const colorTabs = [
     id: "dataviz",
     label: "Data viz",
     intro:
-      "Eight chart colors, used in order: amaranth, indigo, teal, blue, orange, purple, green and cyan. Each one is its family's solid, the 600, and the same in both themes.",
+      "Seven chart colors, used in order: amaranth, indigo, teal, blue, orange, purple and green. Each one is its family's solid, the 600, and the same in both themes.",
   },
   {
     id: "static",
@@ -78,14 +84,25 @@ export type ColorTab = (typeof colorTabs)[number]["id"]
 export type Primitives = Record<string, string>
 
 export const families = [
-  { id: "neutral", label: "Neutral", use: "Backgrounds, surfaces, text and borders" },
-  { id: "amaranth", label: "Amaranth", use: "Brand identity: calls to action, highlights, the logo" },
-  { id: "indigo", label: "Indigo", use: "Brand action and accent, and product" },
+  {
+    id: "neutral",
+    label: "Neutral",
+    use: "Backgrounds, surfaces, text and borders",
+  },
+  {
+    id: "amaranth",
+    label: "Amaranth",
+    use: "Brand identity: calls to action, highlights, the logo",
+  },
+  {
+    id: "indigo",
+    label: "Indigo",
+    use: "Brand action and accent, and product",
+  },
   { id: "red", label: "Red", use: "Error and destructive" },
   { id: "orange", label: "Orange", use: "Warning" },
   { id: "green", label: "Green", use: "Charts" },
   { id: "teal", label: "Teal", use: "Success" },
-  { id: "cyan", label: "Cyan", use: "Charts" },
   { id: "blue", label: "Blue", use: "Info" },
   { id: "purple", label: "Purple", use: "Charts" },
   { id: "pink", label: "Pink", use: "Expressive only" },
@@ -108,10 +125,26 @@ export const steps = [
 ] as const
 
 export const stepGroups = [
-  { group: "Backgrounds", range: "1–3", note: "Fills for components: tags, chips, alerts, selected rows. In dark, 2 and 3 are both the 950." },
-  { group: "Borders", range: "4–6", note: "Edges and dividers, and their hover and active states." },
-  { group: "Solids", range: "7–8", note: "Strong fills: buttons, badges, bars in a chart." },
-  { group: "Text", range: "9–10", note: "Colored text and icons, at 4.5:1 or more on the backgrounds." },
+  {
+    group: "Backgrounds",
+    range: "1–3",
+    note: "Fills for components: tags, chips, alerts, selected rows. In dark, 2 and 3 are both the 950.",
+  },
+  {
+    group: "Borders",
+    range: "4–6",
+    note: "Edges and dividers, and their hover and active states.",
+  },
+  {
+    group: "Solids",
+    range: "7–8",
+    note: "Strong fills: buttons, badges, bars in a chart.",
+  },
+  {
+    group: "Text",
+    range: "9–10",
+    note: "Colored text and icons, at 4.5:1 or more on the backgrounds.",
+  },
 ] as const
 
 // Every palette step is a primitive. A ramp has six tints lighter than its 600 but only four shades darker, so each
@@ -122,37 +155,61 @@ export const stepGroups = [
 // tints that art on dark backgrounds uses. Step 7 is the same in both, so the brand colors never change.
 function colorScale(f: string): Record<"light" | "dark", string[]> {
   return {
-    light: [50, 100, 200, 300, 400, 500, 600, 700, 800, 950].map((s) => `${f}-${s}`),
-    dark: [975, 950, 950, 900, 800, 700, 600, 500, 400, 200].map((s) => `${f}-${s}`),
+    light: [50, 100, 200, 300, 400, 500, 600, 700, 800, 950].map(
+      (s) => `${f}-${s}`
+    ),
+    dark: [975, 950, 950, 900, 800, 700, 600, 500, 400, 200].map(
+      (s) => `${f}-${s}`
+    ),
   }
 }
 
 // Neutral is the ramp from 50 to 900, and the same in reverse in dark.
 const neutralScale: Record<"light" | "dark", string[]> = {
-  light: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((s) => `neutral-${s}`),
-  dark: [900, 850, 800, 700, 600, 500, 400, 300, 200, 50].map((s) => `neutral-${s}`),
+  light: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map(
+    (s) => `neutral-${s}`
+  ),
+  dark: [900, 850, 800, 700, 600, 500, 400, 300, 200, 50].map(
+    (s) => `neutral-${s}`
+  ),
 }
 
 // Each family's ten steps, by theme, as primitive names ("indigo-975").
-export const scales: Record<FamilyId, Record<"light" | "dark", string[]>> = Object.fromEntries(
-  families.map(({ id }) => [id, id === "neutral" ? neutralScale : colorScale(id)])
+export const scales: Record<
+  FamilyId,
+  Record<"light" | "dark", string[]>
+> = Object.fromEntries(
+  families.map(({ id }) => [
+    id,
+    id === "neutral" ? neutralScale : colorScale(id),
+  ])
 ) as Record<FamilyId, Record<"light" | "dark", string[]>>
 
 // The CSS name of a step, --qd-palette-red-2 (palette/red/2 in Figma), so it never reads as a primitive (red-200).
-export const paletteVar = (family: FamilyId, step: number) => `--qd-palette-${family}-${step}`
+export const paletteVar = (family: FamilyId, step: number) =>
+  `--qd-palette-${family}-${step}`
 
 // The palette steps as CSS variables: dark on :root and [data-theme="dark"], light on [data-theme="light"], so
 // they flip with the theme of the closest section.
 export function paletteCss() {
   const block = (mode: "light" | "dark") =>
     families
-      .flatMap(({ id }) => scales[id][mode].map((p, i) => `  ${paletteVar(id, i + 1)}: var(--qd-color-${p});`))
+      .flatMap(({ id }) =>
+        scales[id][mode].map(
+          (p, i) => `  ${paletteVar(id, i + 1)}: var(--qd-color-${p});`
+        )
+      )
       .join("\n")
   return `:root,\n[data-theme="dark"] {\n${block("dark")}\n}\n[data-theme="light"] {\n${block("light")}\n}`
 }
 
 // A step's hex value in one theme.
-export function stepHex(family: FamilyId, step: number, mode: "light" | "dark", primitives: Primitives) {
+export function stepHex(
+  family: FamilyId,
+  step: number,
+  mode: "light" | "dark",
+  primitives: Primitives
+) {
   return primitives[scales[family][mode][step - 1]] ?? "#000000"
 }
 
@@ -178,8 +235,12 @@ export function contrast(a: string, b: string) {
 
 // Text on a solid (step 7): white when it reaches 4.5:1 in both themes, otherwise the darkest neutral.
 export function onSolid(family: FamilyId, primitives: Primitives) {
-  const solids = (["light", "dark"] as const).map((m) => stepHex(family, 7, m, primitives))
-  return solids.every((hex) => contrast(hex, primitives["neutral-0"]) >= 4.5) ? "neutral-0" : "neutral-950"
+  const solids = (["light", "dark"] as const).map((m) =>
+    stepHex(family, 7, m, primitives)
+  )
+  return solids.every((hex) => contrast(hex, primitives["neutral-0"]) >= 4.5)
+    ? "neutral-0"
+    : "neutral-950"
 }
 
 // ---- The four background surfaces (brand and marketing), the background group ----
@@ -392,16 +453,14 @@ export const semanticTokens: SemanticToken[] = [
       cssVar: css(`status-${status}-border`),
     },
   ]),
-  ...surfaces.map(
-    (s): SemanticToken => ({
-      id: `background-${s.id}`,
-      name: s.name,
-      group: "background",
-      use: s.use,
-      default: pair(s.light, s.dark),
-      cssVar: css(`background-${s.id}`),
-    })
-  ),
+  ...surfaces.map((s): SemanticToken => ({
+    id: `background-${s.id}`,
+    name: s.name,
+    group: "background",
+    use: s.use,
+    default: pair(s.light, s.dark),
+    cssVar: css(`background-${s.id}`),
+  })),
   {
     id: "border-subtle",
     name: "border/subtle",
@@ -436,18 +495,15 @@ export const semanticTokens: SemanticToken[] = [
       "orange",
       "purple",
       "green",
-      "cyan",
     ] as const
-  ).map(
-    (family, i): SemanticToken => ({
-      id: `dataviz-${i + 1}`,
-      name: `dataviz/${i + 1}`,
-      group: "dataviz",
-      use: `Chart series ${i + 1}`,
-      default: pair(`${family}-600`),
-      cssVar: css(`dataviz-${i + 1}`),
-    })
-  ),
+  ).map((family, i): SemanticToken => ({
+    id: `dataviz-${i + 1}`,
+    name: `dataviz/${i + 1}`,
+    group: "dataviz",
+    use: `Chart series ${i + 1}`,
+    default: pair(`${family}-600`),
+    cssVar: css(`dataviz-${i + 1}`),
+  })),
   {
     id: "static-white",
     name: "static/white",
@@ -476,10 +532,22 @@ export type GroupGuide = {
 export const groupGuides: Record<GroupId, GroupGuide> = {
   text: {
     cards: [
-      { title: "text/primary", note: "Titles and body text, at 4.5:1 or more on every background." },
-      { title: "text/secondary", note: "Labels, captions and supporting text. Still 4.5:1, so it's safe for body text that matters less." },
-      { title: "text/disabled", note: "Placeholders and disabled controls only. It's under 4.5:1 on purpose: never for text people need to read." },
-      { title: "text/on-accent", note: "Text on primary/primary, like a button label. White in both themes." },
+      {
+        title: "text/primary",
+        note: "Titles and body text, at 4.5:1 or more on every background.",
+      },
+      {
+        title: "text/secondary",
+        note: "Labels, captions and supporting text. Still 4.5:1, so it's safe for body text that matters less.",
+      },
+      {
+        title: "text/disabled",
+        note: "Placeholders and disabled controls only. It's under 4.5:1 on purpose: never for text people need to read.",
+      },
+      {
+        title: "text/on-accent",
+        note: "Text on primary/primary, like a button label. White in both themes.",
+      },
     ],
     notes: [
       {
@@ -494,10 +562,22 @@ export const groupGuides: Record<GroupId, GroupGuide> = {
   },
   primary: {
     cards: [
-      { title: "primary/primary", note: "Buttons and the one strong mark. Text on it is text/on-accent." },
-      { title: "primary/hover", note: "The primary button on hover: amaranth-700 in both themes, so hover always darkens." },
-      { title: "primary/subtle", note: "Soft fills: kickers, chips and highlighted areas. Pair it with primary/text." },
-      { title: "primary/text", note: "Colored text, links and icons, at 4.5:1 on the backgrounds." },
+      {
+        title: "primary/primary",
+        note: "Buttons and the one strong mark. Text on it is text/on-accent.",
+      },
+      {
+        title: "primary/hover",
+        note: "The primary button on hover: amaranth-700 in both themes, so hover always darkens.",
+      },
+      {
+        title: "primary/subtle",
+        note: "Soft fills: kickers, chips and highlighted areas. Pair it with primary/text.",
+      },
+      {
+        title: "primary/text",
+        note: "Colored text, links and icons, at 4.5:1 on the backgrounds.",
+      },
     ],
     notes: [
       {
@@ -516,9 +596,18 @@ export const groupGuides: Record<GroupId, GroupGuide> = {
   },
   secondary: {
     cards: [
-      { title: "secondary/secondary", note: "Secondary marks, and the accent in product UI. indigo-600 in both themes." },
-      { title: "secondary/subtle", note: "Tags and soft fills. Pair it with secondary/text." },
-      { title: "secondary/text", note: "Text and icons on its soft fill, and indigo links, at 4.5:1." },
+      {
+        title: "secondary/secondary",
+        note: "Secondary marks, and the accent in product UI. indigo-600 in both themes.",
+      },
+      {
+        title: "secondary/subtle",
+        note: "Tags and soft fills. Pair it with secondary/text.",
+      },
+      {
+        title: "secondary/text",
+        note: "Text and icons on its soft fill, and indigo links, at 4.5:1.",
+      },
     ],
     notes: [
       {
@@ -533,10 +622,22 @@ export const groupGuides: Record<GroupId, GroupGuide> = {
   },
   status: {
     cards: [
-      { title: "status/<state>/text", note: "Text and icons in badges and alerts: the 900 in light, the 200 in dark, at 7:1 or more on the fills." },
-      { title: "status/<state>/subtle", note: "The fill of badges: the 100 in light, the 950 in dark, so a badge shows on a card without a border." },
-      { title: "status/<state>/alert-fill and /border", note: "The alert's box: the 50 and the 975, with a border at the 200 and the 950." },
-      { title: "Only for status, never color alone", note: "Say how something went or what needs attention, always with an icon or a word. For categories, use the palette or data viz." },
+      {
+        title: "status/<state>/text",
+        note: "Text and icons in badges and alerts: the 900 in light, the 200 in dark, at 7:1 or more on the fills.",
+      },
+      {
+        title: "status/<state>/subtle",
+        note: "The fill of badges: the 100 in light, the 950 in dark, so a badge shows on a card without a border.",
+      },
+      {
+        title: "status/<state>/alert-fill and /border",
+        note: "The alert's box: the 50 and the 975, with a border at the 200 and the 950.",
+      },
+      {
+        title: "Only for status, never color alone",
+        note: "Say how something went or what needs attention, always with an icon or a word. For categories, use the palette or data viz.",
+      },
     ],
     notes: [
       {
@@ -568,9 +669,18 @@ export const groupGuides: Record<GroupId, GroupGuide> = {
   },
   border: {
     cards: [
-      { title: "border/subtle", note: "Dividers and card outlines: quiet lines that only separate." },
-      { title: "border/default", note: "Lines people read along: chart gridlines and tables." },
-      { title: "border/strong", note: "Fields and outline buttons, at 3:1 so controls are easy to find." },
+      {
+        title: "border/subtle",
+        note: "Dividers and card outlines: quiet lines that only separate.",
+      },
+      {
+        title: "border/default",
+        note: "Lines people read along: chart gridlines and tables.",
+      },
+      {
+        title: "border/strong",
+        note: "Fields and outline buttons, at 3:1 so controls are easy to find.",
+      },
     ],
     notes: [
       {
@@ -585,9 +695,18 @@ export const groupGuides: Record<GroupId, GroupGuide> = {
   },
   dataviz: {
     cards: [
-      { title: "In order", note: "Series 1 is amaranth, 2 indigo, 3 teal, and so on. Keep the order, so charts look alike everywhere." },
-      { title: "Never color alone", note: "Label the series, or use shape and position too, so a chart reads without color." },
-      { title: "Marks, not text", note: "For bars, lines and points. Labels and values stay text/primary or text/secondary." },
+      {
+        title: "In order",
+        note: "Series 1 is amaranth, 2 indigo, 3 teal, and so on. Keep the order, so charts look alike everywhere.",
+      },
+      {
+        title: "Never color alone",
+        note: "Label the series, or use shape and position too, so a chart reads without color.",
+      },
+      {
+        title: "Marks, not text",
+        note: "For bars, lines and points. Labels and values stay text/primary or text/secondary.",
+      },
     ],
     notes: [
       {
@@ -598,8 +717,14 @@ export const groupGuides: Record<GroupId, GroupGuide> = {
   },
   static: {
     cards: [
-      { title: "static/white", note: "Text and logos on photos, and art on patterns." },
-      { title: "static/black", note: "Scrims on images, under static/white text." },
+      {
+        title: "static/white",
+        note: "Text and logos on photos, and art on patterns.",
+      },
+      {
+        title: "static/black",
+        note: "Scrims on images, under static/white text.",
+      },
     ],
     notes: [
       {
@@ -612,12 +737,18 @@ export const groupGuides: Record<GroupId, GroupGuide> = {
 
 export const semanticVar = (id: string) => `--sem-${id}`
 
-export function mappingHex(mapping: Mapping, mode: "light" | "dark", primitives: Primitives) {
+export function mappingHex(
+  mapping: Mapping,
+  mode: "light" | "dark",
+  primitives: Primitives
+) {
   return primitives[mapping[mode]] ?? "#000000"
 }
 
 export function mappingLabel(mapping: Mapping) {
-  return mapping.light === mapping.dark ? mapping.light : `${mapping.light} / ${mapping.dark}`
+  return mapping.light === mapping.dark
+    ? mapping.light
+    : `${mapping.light} / ${mapping.dark}`
 }
 
 export function sameMapping(a: Mapping, b: Mapping) {
@@ -639,7 +770,10 @@ export function isMapping(value: unknown): value is Mapping {
 export function semanticCss(mappings: Record<string, Mapping>) {
   const block = (mode: "light" | "dark") =>
     semanticTokens
-      .map((t) => `  ${semanticVar(t.id)}: var(--qd-color-${(mappings[t.id] ?? t.default)[mode]});`)
+      .map(
+        (t) =>
+          `  ${semanticVar(t.id)}: var(--qd-color-${(mappings[t.id] ?? t.default)[mode]});`
+      )
       .join("\n")
   return `:root,\n[data-theme="dark"] {\n${block("dark")}\n}\n[data-theme="light"] {\n${block("light")}\n}`
 }

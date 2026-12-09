@@ -76,14 +76,12 @@ export const hero = defineSection<HeroProps>({
         media: "code",
         trust: homeHero.trust,
       },
-      proposal:
-        "The title gets the left half at full size while the description and actions hold the right, both ending on the same line; the media then takes the full 1200px, so a product screen or code is shown at a size people can read. From Linear's and Vercel's product heroes, with our proof points as cells under it.",
     },
   ],
   docs: {
     use: [
       "Once per page, first after the navbar. It holds the page's only H1.",
-      "Centered for the home page and index pages; split when a visual (a screenshot, code, an illustration) proves the claim.",
+      "Centered for the home page and index pages; split when a visual (a screenshot, code, an illustration) proves the claim; wide when that visual is a product screen or code people should read, so it takes the whole container.",
     ],
     rules: [
       "One primary action at most, and one secondary (the design system's secondary button). Pills and proof points are not buttons.",
@@ -101,7 +99,7 @@ export const hero = defineSection<HeroProps>({
       { part: "Proof points", note: "Optional: a hairline, then facts with icons." },
     ],
     props: [
-      { name: "layout", type: '"centered" | "split" | "wide"', note: "Split puts the media on the right from lg; wide (proposed) puts it across the container under a split heading." },
+      { name: "layout", type: '"centered" | "split" | "wide"', note: "Split puts the media on the right from lg; wide puts it across the container under the heading, with the text and actions beside the title from xl." },
       { name: "kicker, title, description", type: "string", note: "title is required." },
       { name: "primary, secondary", type: "{ label, href }", note: "The actions." },
       { name: "snippet", type: "{ label?, text, agents? }", note: "One line to copy. With agents (claude, codex, cursor), a prompt for agents: their marks and the label show, and the text is only copied." },
@@ -109,7 +107,7 @@ export const hero = defineSection<HeroProps>({
       { name: "trust", type: "{ label, icon? }[]", note: "Proof points, each with a Lucide icon name." },
       { name: "media", type: '"none" | "code" | "image"', note: "What fills the media slot." },
       { name: "visual", type: "ReactNode", note: "A real image or product screen for the media slot (web/visuals), instead of the placeholder." },
-      { name: "note", type: "{ text, link, after? }", note: "One small line under the buttons, with a link in it." },
+      { name: "note", type: "{ text, link?, after? }", note: "One small line under the buttons, with an optional link in it (the Edge page's beta notice has none)." },
     ],
   },
   fields: [

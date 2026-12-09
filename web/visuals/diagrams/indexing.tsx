@@ -1,6 +1,13 @@
 "use client"
 
-import { clamp, ease, neighborGraph, rng, spread, type Point } from "./rand"
+import {
+  clamp,
+  ease,
+  neighborGraph,
+  rng,
+  spread,
+  type Point,
+} from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -15,9 +22,9 @@ import {
   ids,
   labelRow,
   prefersStill,
-  readout,
   textWidth,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
+import { plate, readout } from "./plated"
 
 // Real-time indexing (qdrant.tech/documentation/ops-optimization/optimizer and /manage-data/storage): each upsert
 // goes to the write-ahead log, then into the appendable segment, where it is searchable at once (a small segment is
@@ -26,20 +33,20 @@ import {
 // HNSW index in the background for that segment only, while it stays readable; the indexed segment already there
 // is left as it is. No whole-index rebuild.
 
-const CYCLE = 12
-const POINTS = 8
+export const CYCLE = 12
+export const POINTS = 8
 const OLD = 12
-const UPSERT = (i: number) => 0.6 + i * 0.5
-const QUERY = 2.4
-const OPTIMIZE = 4.8
-const BUILT = 8
+export const UPSERT = (i: number) => 0.6 + i * 0.5
+export const QUERY = 2.4
+export const OPTIMIZE = 4.8
+export const BUILT = 8
 
 type Graph = {
   nodes: Point[]
   edges: [number, number][]
   adjacency: number[][]
 }
-type Run = {
+export type Run = {
   fresh: string[]
   old: string[]
   seg1: Graph
@@ -80,7 +87,7 @@ function path(adjacency: number[][], a: number, b: number) {
   return out
 }
 
-function make(cycle: number): Run {
+export function make(cycle: number): Run {
   const rand = rng(530 + cycle)
   const names = ids(POINTS + OLD, rand)
   const seg1 = graph(OLD, rand)
@@ -109,23 +116,7 @@ function box(
   h: number,
   opacity: number
 ) {
-  if (opacity <= 0) return
-  ctx.save()
-  ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(
-    Math.round(x) + 0.5,
-    Math.round(y) + 0.5,
-    Math.round(w),
-    Math.round(h),
-    6
-  )
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  ctx.stroke()
-  ctx.restore()
+  plate(ctx, p, { x, y, w, h }, { opacity })
 }
 
 function dot(

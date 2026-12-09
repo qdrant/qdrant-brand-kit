@@ -28,6 +28,10 @@
   --web-surface-popover: var(--qd-color-neutral-925);
   --web-surface-highlight: var(--qd-color-neutral-900);
   --web-surface-raised-card: var(--qd-color-neutral-900);
+  /* The secondary button a step lighter than the highlight, neutral-800, keeping its raised edges, so it stands apart
+     from the page (the marketing designer's proof of concept, liked by the design lead, 2026-12-01): its fill against
+     the page goes from 1.14:1 to 1.59:1, its label stays 11.2:1. Light keeps its white raised button. */
+  --qd-ui-button-secondary-fill: var(--qd-color-neutral-800);
 }
 [data-web],
 [data-web] [data-theme],
@@ -52,12 +56,23 @@
 /* The website's lines and material (design lead, 2026-11-21): a subtle, shared structure every section draws on, before
    any pattern or shader. Both are always on, on every page (design lead, 2026-11-24, when their switches were
    removed).
-   - Lines: rails, a hairline down each side of the page, 24px outside the 1200px container, so content never
+   - Lines: rails, a hairline down each side of the page, 32px outside the 1200px container (--web-rail-gap), so content never
      touches them; seams, a hairline
-     between sections; nodes, small hollow hexagons where a seam meets a rail, upright like the logo's brandmark (design lead,
+     between sections; nodes, small hexagons filled in indigo (2026-12-02) where a seam meets a rail, upright like the logo's brandmark (design lead,
      2026-11-22; lib/node.tsx).
    - Material: plates, a card whose fill is a touch lighter at the top, with a 1px inner highlight; trays, a framed
      holder around media (code, a screenshot); cells, hairline grids for rows of facts. */
+[data-web] {
+  /* The reading measure (design lead, 2026-12-01; in characters, 2026-12-02): a line of running text holds about 65
+     to 75 characters, the range that reads best (WCAG 1.4.8 asks for 80 at most). The limits are in ch, the width of
+     the font's zero, so they count characters at each text's own size and never pixels (lib/type.tsx). Mona Sans's
+     letters are narrower than its zero, about 0.73ch each: 52ch holds 66 to 72 characters (65ch held 80 to 84). */
+  --web-measure: 52ch;
+  /* Centered blocks grow wider for balance (2026-12-01): their text up to about 77 characters, still under 80, and
+     their title up to about 45, counted at the title's own size. */
+  --web-measure-centered: 56ch;
+  --web-measure-title: 34ch;
+}
 [data-web],
 [data-web] [data-theme] {
   --web-line-mix: 8%;
@@ -69,6 +84,9 @@
   --web-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
   --web-plate-shadow: 0 0 0 0 transparent;
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
+  /* A tray's outer line, quieter than the page's lines so the frame recedes behind what it holds (design lead,
+     2026-12-01; it was --web-line, 8% on dark and 9% on light). */
+  --web-tray-edge: color-mix(in oklab, var(--foreground) 5%, transparent);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -82,6 +100,7 @@
   --web-highlight: rgb(255 255 255 / 0.9);
   --web-plate-shadow: 0 1px 2px rgb(7 11 17 / 0.04), 0 4px 12px -4px rgb(7 11 17 / 0.05);
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
+  --web-tray-edge: color-mix(in oklab, var(--foreground) 6%, transparent);
 }
 
 /* The gap between cards side by side or stacked (bento tiles, card grids, result cards): one step under the layout's
@@ -137,24 +156,15 @@
 .web-seam-bottom:is(:last-child, :has(+ :not(:has(> .web-rails)))) > .web-rails > .web-star .web-star-down {
   display: none;
 }
+/* Every node is filled in indigo, with no outline, like the pipeline's (design lead, 2026-12-02; hollow until then,
+   with indigo only for the active one). A quiet node, not the current item of a list that has one, is filled in a
+   softer indigo mixed into the section's background, so it stays opaque and a line under it still stops at its edge. */
 .web-hex polygon {
-  fill: transparent;
-  stroke: var(--web-node, var(--web-line-strong));
-  stroke-width: 1;
-  transition: fill 150ms, stroke 150ms;
-}
-.web-hex-solid polygon {
-  fill: var(--background);
-}
-/* A filled node (a kicker's, design lead, 2026-11-24): a fill in the node color and no outline; its points reach the
-   full 7 by 8px (Node draws them), so it's the same size as an outlined node. */
-.web-hex-filled polygon {
-  fill: var(--web-node, var(--web-line-strong));
-  stroke: none;
-}
-.web-hex-active polygon {
   fill: var(--web-indigo);
-  stroke: var(--web-indigo);
+  transition: fill 150ms;
+}
+.web-hex-quiet polygon {
+  fill: color-mix(in oklab, var(--web-indigo) 45%, var(--background));
 }
 /* A kicker's node is alive (design lead, 2026-11-22; only the kicker's since 2026-11-24, the rest are still): it
    blinks like the telemetry mark on the Space page, a hard step to 25% and back every 2s, each at its own offset
@@ -176,11 +186,30 @@
 .web-cells {
   border-block: 1px solid var(--web-line);
 }
-/* A horizontal line inside a section reaches the rails, 24px out on each side of the container, so the lines meet
-   (design lead, 2026-11-21). Put it on a cell row, a divider or a band. */
+/* The space between a line and a node on it, on each side, wherever a node sits on a line in the content: steps,
+   timelines, a vertical list of tabs, a connector between cards (design lead, 2026-12-01; 4px first). A clear node
+   (Node clear) covers the line around it with an outline in the section's background. */
+[data-web] {
+  --web-node-gap: 8px;
+}
+.web-hex-clear {
+  outline: var(--web-node-gap) solid var(--background);
+}
+/* The gap between the content container and the rails (design lead, 2026-12-01; 24px before): 32px from md. On
+   phones the rails are hidden and the section's 24px padding is the edge, so lines reach out 24px there. */
+[data-web] {
+  --web-rail-gap: 24px;
+}
+@media (width >= 48rem) {
+  [data-web] {
+    --web-rail-gap: 32px;
+  }
+}
+/* A horizontal line inside a section reaches the rails, --web-rail-gap out on each side of the container, so the
+   lines meet (design lead, 2026-11-21). Put it on a cell row, a divider or a band. */
 .web-bleed {
-  margin-inline: -24px;
-  padding-inline: 24px;
+  margin-inline: calc(var(--web-rail-gap) * -1);
+  padding-inline: var(--web-rail-gap);
 }
 .web-rule {
   border-top: 1px solid var(--web-line);
@@ -196,8 +225,19 @@
 }
 .web-tray {
   padding: 6px;
-  border: 1px solid var(--web-line);
+  border: 1px solid var(--web-tray-edge);
   background: var(--web-tray);
+}
+/* A row of tabs that scrolls on phones (useTabRow sets data-more) fades out over its last 32px on the side with more
+   tabs, so the row shows it goes on (design lead, 2026-12-03). */
+.web-tray[data-more="end"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+.web-tray[data-more="start"] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
+}
+.web-tray[data-more="both"] {
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
 }
 /* A simple card (Plate simple: an icon, a title and a line of text) has no inner top light (design lead, 2026-11-24). */
 .web-plate-simple {
@@ -241,13 +281,27 @@
   --web-grid-line: color-mix(in srgb, var(--foreground) var(--web-line-mix, 8%), var(--background));
   display: grid;
   gap: 1px;
-  margin-inline: -24px;
+  margin-inline: calc(var(--web-rail-gap) * -1);
   background: var(--web-grid-line);
   background-clip: padding-box;
   border: 1px solid var(--web-grid-line);
 }
 .web-grid > * {
   background: var(--background);
+}
+/* Phones (marketing designer, 2026-12-01): no vertical line on the screen's edges. Under 768px the rails sit on the
+   edges (they move 16px in from md), so there they're hidden with their junctions, and a hairline grid drops its
+   sides; the seams and the grids' inner lines stay. Every page built from Section gets it. */
+@media (width < 48rem) {
+  .web-rails {
+    border-inline-color: transparent;
+  }
+  .web-rails > .web-node {
+    display: none;
+  }
+  .web-grid {
+    border-inline-width: 0;
+  }
 }
 /* A section that ends in a row or grid of cells sets it on the section's bottom line, with no padding under it, so no
    empty band is left below the cells (design lead, 2026-11-26). The next section's seam is the cells' bottom line, so
@@ -272,8 +326,8 @@
 /* Tones (design lead, 2026-11-21): color for icons, in a subtle way. An icon sits on a small tile tinted with its color
    family, with a hairline edge in that family, and the icon itself in a solid color of it: on dark the 975
    (mixed into the surface) with a 400 icon, on light the 50 with a 600 icon, the icon contrast steps in
-   primitives/colors. Families: indigo (the default), teal, blue, purple, cyan, green and orange. Never amaranth
-   for icons; red stays for errors. */
+   primitives/colors. Families: indigo (the default), teal, blue, purple, green, orange and pink (added
+   2026-11-30, when pink became a supporting color; cyan left the palette on 2026-12-03). Never amaranth for icons; red stays for errors. */
 [data-web],
 [data-web] [data-theme],
 [data-web][data-theme="dark"],
@@ -291,15 +345,20 @@
   --web-tone-purple-bg: color-mix(in oklab, var(--qd-color-purple-975) 70%, var(--background));
   --web-tone-purple-edge: color-mix(in oklab, var(--qd-color-purple-900) 70%, transparent);
   --web-tone-purple-fg: var(--qd-color-purple-400);
-  --web-tone-cyan-bg: color-mix(in oklab, var(--qd-color-cyan-975) 70%, var(--background));
-  --web-tone-cyan-edge: color-mix(in oklab, var(--qd-color-cyan-900) 70%, transparent);
-  --web-tone-cyan-fg: var(--qd-color-cyan-400);
   --web-tone-green-bg: color-mix(in oklab, var(--qd-color-green-975) 70%, var(--background));
   --web-tone-green-edge: color-mix(in oklab, var(--qd-color-green-900) 70%, transparent);
   --web-tone-green-fg: var(--qd-color-green-400);
   --web-tone-orange-bg: color-mix(in oklab, var(--qd-color-orange-975) 70%, var(--background));
   --web-tone-orange-edge: color-mix(in oklab, var(--qd-color-orange-900) 70%, transparent);
   --web-tone-orange-fg: var(--qd-color-orange-400);
+  --web-tone-pink-bg: color-mix(in oklab, var(--qd-color-pink-975) 70%, var(--background));
+  --web-tone-pink-edge: color-mix(in oklab, var(--qd-color-pink-900) 70%, transparent);
+  --web-tone-pink-fg: var(--qd-color-pink-400);
+  /* Error (design lead, 2026-12-02): not a family to cycle through, only for what's wrong or against, like the X
+     before a case against. Its icon is the design system's --destructive, red-400 on dark and red-700 on light. */
+  --web-tone-error-bg: color-mix(in oklab, var(--qd-color-red-975) 70%, var(--background));
+  --web-tone-error-edge: color-mix(in oklab, var(--qd-color-red-900) 70%, transparent);
+  --web-tone-error-fg: var(--destructive);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -316,20 +375,28 @@
   --web-tone-purple-bg: var(--qd-color-purple-50);
   --web-tone-purple-edge: var(--qd-color-purple-200);
   --web-tone-purple-fg: var(--qd-color-purple-600);
-  --web-tone-cyan-bg: var(--qd-color-cyan-50);
-  --web-tone-cyan-edge: var(--qd-color-cyan-200);
-  --web-tone-cyan-fg: var(--qd-color-cyan-600);
   --web-tone-green-bg: var(--qd-color-green-50);
   --web-tone-green-edge: var(--qd-color-green-200);
   --web-tone-green-fg: var(--qd-color-green-600);
   --web-tone-orange-bg: var(--qd-color-orange-50);
   --web-tone-orange-edge: var(--qd-color-orange-200);
   --web-tone-orange-fg: var(--qd-color-orange-600);
+  --web-tone-pink-bg: var(--qd-color-pink-50);
+  --web-tone-pink-edge: var(--qd-color-pink-200);
+  --web-tone-pink-fg: var(--qd-color-pink-600);
+  --web-tone-error-bg: var(--qd-color-red-50);
+  --web-tone-error-edge: var(--qd-color-red-200);
+  --web-tone-error-fg: var(--destructive);
 }
 .web-tone-indigo {
   --tone-bg: var(--web-tone-indigo-bg);
   --tone-edge: var(--web-tone-indigo-edge);
   --tone-fg: var(--web-tone-indigo-fg);
+}
+.web-tone-error {
+  --tone-bg: var(--web-tone-error-bg);
+  --tone-edge: var(--web-tone-error-edge);
+  --tone-fg: var(--web-tone-error-fg);
 }
 .web-tone-teal {
   --tone-bg: var(--web-tone-teal-bg);
@@ -346,11 +413,6 @@
   --tone-edge: var(--web-tone-purple-edge);
   --tone-fg: var(--web-tone-purple-fg);
 }
-.web-tone-cyan {
-  --tone-bg: var(--web-tone-cyan-bg);
-  --tone-edge: var(--web-tone-cyan-edge);
-  --tone-fg: var(--web-tone-cyan-fg);
-}
 .web-tone-green {
   --tone-bg: var(--web-tone-green-bg);
   --tone-edge: var(--web-tone-green-edge);
@@ -360,6 +422,11 @@
   --tone-bg: var(--web-tone-orange-bg);
   --tone-edge: var(--web-tone-orange-edge);
   --tone-fg: var(--web-tone-orange-fg);
+}
+.web-tone-pink {
+  --tone-bg: var(--web-tone-pink-bg);
+  --tone-edge: var(--web-tone-pink-edge);
+  --tone-fg: var(--web-tone-pink-fg);
 }
 /* Icon lines are pixel perfect (design lead, 2026-11-22): a Lucide icon's line is always 1px, 1.5px or 2px, by the icon's
    size: 1px up to 18px (12, 14, 16, 18), 1.5px from 20 to 32px (20, 24, 32), 2px from 40px. The icon is a size
@@ -415,7 +482,9 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-300);
-  --web-node: color-mix(in oklab, var(--web-indigo) 60%, var(--web-line-strong));
+  /* A large number, read like an icon (a feature's, a step's in cells): indigo-400 on dark (design lead,
+     2026-12-01; 300 first). */
+  --web-number: var(--qd-color-indigo-400);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -424,7 +493,8 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-600);
-  --web-node: color-mix(in oklab, var(--web-indigo) 55%, var(--web-line-strong));
+  /* The lightest indigo that keeps 3:1 on the light page at this size. */
+  --web-number: var(--qd-color-indigo-500);
 }
 /* The selected pill in a row of tabs or a toggle (a code panel's language, a chart's option, grid or list), design lead,
    2026-11-22: a clear fill that stands out on a card, neutral-800 on dark and neutral-100 on light, with the text
@@ -434,16 +504,24 @@
 [data-web][data-theme="dark"],
 [data-web] [data-theme="dark"],
 [data-theme="dark"] [data-web] {
-  --web-selected: var(--qd-color-neutral-800);
+  /* The selected tab one step quieter than the secondary button's neutral-800 (design lead, 2026-12-01). */
+  --web-selected: var(--qd-color-neutral-850);
+  --web-selected-muted: var(--qd-color-neutral-400);
+  --web-selected-edge: none;
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
 [data-theme="light"] [data-web] {
-  --web-selected: var(--qd-color-neutral-100);
+  /* White and raised, like the secondary button on light (design lead, 2026-12-01; neutral-100 before). */
+  --web-selected: var(--qd-color-neutral-0);
+  --web-selected-muted: var(--qd-color-neutral-700);
+  --web-selected-edge: var(--qd-ui-button-raised);
 }
 .web-selected {
   background: var(--web-selected);
+  box-shadow: var(--web-selected-edge);
   color: var(--foreground);
+  --muted-foreground: var(--web-selected-muted);
 }
 
 /* The three dots in a code panel's or terminal's top bar (design lead, 2026-11-22): lighter than the bar, neutral-800 on
@@ -475,7 +553,8 @@
 
 /* Syntax colors for code (web/lib/code.tsx, design lead, 2026-11-24): VS Code's Dark+ and Light+ roles in the
    palette, 300 on dark and 700 on light, each at 5:1 or more on a code panel. Comments take the muted text color;
-   names, operators and brackets keep the text color. Never amaranth or red. */
+   names, properties, operators and brackets keep the text color (properties were cyan until 2026-12-03, when cyan
+   left the palette). Never amaranth or red. */
 [data-web],
 [data-web] [data-theme],
 [data-web][data-theme="dark"],
@@ -487,7 +566,6 @@
   --web-code-string: var(--qd-color-orange-300);
   --web-code-number: var(--qd-color-green-300);
   --web-code-constant: var(--qd-color-indigo-300);
-  --web-code-property: var(--qd-color-cyan-300);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -498,7 +576,6 @@
   --web-code-string: var(--qd-color-orange-700);
   --web-code-number: var(--qd-color-green-700);
   --web-code-constant: var(--qd-color-indigo-700);
-  --web-code-property: var(--qd-color-cyan-700);
 }
 .web-tok-keyword { color: var(--web-code-keyword); }
 .web-tok-function { color: var(--web-code-function); }
@@ -506,8 +583,20 @@
 .web-tok-string { color: var(--web-code-string); }
 .web-tok-number { color: var(--web-code-number); }
 .web-tok-constant { color: var(--web-code-constant); }
-.web-tok-property { color: var(--web-code-property); }
 .web-tok-comment { color: var(--muted-foreground); }
+
+/* Code never scrolls sideways (design lead, 2026-12-02): a long line wraps, at a space when it can and anywhere in a
+   long word or URL, and its wrapped part hangs two characters in from where the line's text starts, so it reads as
+   the same line. Each line is a span from Code's `block` mode (lib/code.tsx), --indent its indent's columns plus 2, a tab to the
+   next stop of 4. */
+.web-code { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+.web-code-line {
+  display: block;
+  min-height: 1lh;
+  padding-left: calc(var(--indent, 2) * 1ch);
+  text-indent: calc(var(--indent, 2) * -1ch);
+}
+.web-code-lead { white-space: pre; }
 
 /* A text link: indigo, underlined on hover. A title that is a link but reads as text (a card's title) is
    .web-link-quiet: the text color, indigo on hover. */
@@ -592,6 +681,32 @@
 [data-web][data-theme="light"] .web-depth-haze,
 [data-theme="light"] [data-web] .web-depth-haze {
   opacity: 0.4;
+}
+
+/* Space (design lead, 2026-11-30): the stars' tints and the light at the bottom, in the palette's blues (the light) and
+   two blues, indigo and purple (a few stars; the second blue was cyan until 2026-12-03); the light very subtle and dark, its deepest blues on dark, the palest on light. */
+[data-web] .web-space,
+[data-web][data-theme="dark"] .web-space,
+[data-theme="dark"] [data-web] .web-space {
+  --web-space-tint-1: var(--qd-color-blue-300);
+  --web-space-tint-2: var(--qd-color-blue-200);
+  --web-space-tint-3: var(--qd-color-indigo-300);
+  --web-space-tint-4: var(--qd-color-purple-300);
+  --web-space-light: var(--qd-color-blue-950);
+  --web-space-light-edge: var(--qd-color-blue-800);
+  /* Subtler since 2026-12-01 (0.38 before), with a softer, taller rise (patterns/space.tsx). */
+  --web-space-light-strength: 0.3;
+}
+[data-web][data-theme="light"] .web-space,
+[data-theme="light"] [data-web] .web-space {
+  --web-space-tint-1: var(--qd-color-blue-500);
+  --web-space-tint-2: var(--qd-color-blue-700);
+  --web-space-tint-3: var(--qd-color-indigo-500);
+  --web-space-tint-4: var(--qd-color-purple-500);
+  --web-space-light: var(--qd-color-blue-100);
+  --web-space-light-edge: var(--qd-color-blue-200);
+  --web-space-light-strength: 0.28;
+  opacity: 0.7;
 }
 
 /* Patterns being explored (web/patterns/explorations, 2026-11-23, not approved): the Pattern Studio looks, at a
@@ -710,6 +825,28 @@
   opacity: 0.8;
 }
 
+/* A marquee of logos (logo cloud, 2026-11-24, kept 2026-12-01): the row drifts left, 60s a lap, and holds still on hover and
+   for reduced motion; both ends fade into the page. The list is drawn twice, so a lap ends where it began. */
+.web-marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.web-marquee-track {
+  animation: web-marquee 60s linear infinite;
+}
+.web-marquee:hover .web-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes web-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-marquee-track {
+    animation: none;
+  }
+}
+
 /* ---------------------------------------------------------------------------------------------------------------
    Proposals (2026-11-24): visual enhancements to review, each behind its own switch in the studio's bottom bar
    (studio/components/web/blocks.tsx), off by default. They take the space, developer-tool and instrument themes
@@ -783,28 +920,6 @@
 [data-web-bevel="on"] .web-tray[class*="radius-xl"] > * {
   corner-shape: bevel;
   border-radius: 14px;
-}
-
-/* A marquee of logos (logo cloud, proposal 2026-11-24): the row drifts left, 60s a lap, and holds still on hover and
-   for reduced motion; both ends fade into the page. The list is drawn twice, so a lap ends where it began. */
-.web-marquee {
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.web-marquee-track {
-  animation: web-marquee 60s linear infinite;
-}
-.web-marquee:hover .web-marquee-track {
-  animation-play-state: paused;
-}
-@keyframes web-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .web-marquee-track {
-    animation: none;
-  }
 }
 
 /* A caret that blinks like the nodes, a hard step on and off every second (the CTA's command layout, proposal
@@ -943,4 +1058,31 @@
   --web-scene-haze: var(--qd-color-amaranth-100);
   --web-scene-violet: var(--qd-color-amaranth-200);
   --web-scene-plum: var(--qd-color-amaranth-100);
+}
+
+/* The navbar sticks to the top below lg (sections/navbar.tsx, marketing designer, 2026-12-01), 64px tall, so what else
+   sticks (an anchor bar, sections/anchor-nav.tsx) sits under it. From lg the navbar scrolls away: no offset. */
+@media (width < 64rem) {
+  [data-web] {
+    --web-nav-offset: 4rem;
+  }
+}
+
+/* The Qdrant Stars hero's constellation (visuals/stars.tsx, a proposal, 2026-12-02): each line draws itself in once,
+   over 2.4 seconds, then holds; drawn from the start for reduced motion. */
+.web-constellation {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: web-constellation-draw 2.4s ease-out forwards;
+}
+@keyframes web-constellation-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-constellation {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
 }

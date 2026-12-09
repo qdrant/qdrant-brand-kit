@@ -85,7 +85,7 @@ function NodeContent({ node, gap }: { node: Node; gap: "gap-2" | "gap-4" }) {
 }
 
 // The request's lines to the three nodes, with a dot where each one lands: light violet on the nodes that
-// are up, the accent (the Figma's Primary, amaranth-600) on the node that's down, whose line is gray.
+// are up, a gray dot on the node that's down (status, never amaranth, design lead 2026-12-01), whose line is gray.
 function Connectors() {
   return (
     <div className="relative h-8 w-full">
@@ -100,7 +100,7 @@ function Connectors() {
       <span className="absolute top-1/2 right-1/6 bottom-0 left-1/2 rounded-tr-md border-t border-r border-muted-foreground" />
       <span className="absolute bottom-0 left-1/6 size-3 -translate-x-1/2 translate-y-1/2 rounded-full bg-(--qd-color-indigo-200) light:bg-(--qd-color-indigo-600)" />
       <span className="absolute right-1/6 bottom-0 size-3 translate-x-1/2 translate-y-1/2 rounded-full bg-(--qd-color-indigo-200) light:bg-(--qd-color-indigo-600)" />
-      <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-primary" />
+      <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-(--qd-color-neutral-500)" />
     </div>
   )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -15,11 +15,11 @@ import {
   labelRow,
   nearest,
   prefersStill,
-  readout,
   textWidth,
   type Box,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 
 // Anomaly detection with Qdrant: normal data is indexed as a baseline; each new item searches its k nearest
 // neighbors in it, and when its distance to them (the mean of the k) is past a threshold, it's flagged.
@@ -27,20 +27,20 @@ import {
 // chart below against the threshold. Normal ones join the baseline; about one in six lands far away and is
 // flagged. The distances are computed for real.
 
-const CYCLE = 12
-const K = 3
-const THRESHOLD = 0.12
-const ARRIVALS = 6
-const EVERY = 1.45
-const FIRST = 0.5
-const AR = 2.2
-const CENTERS: Pt[] = [
+export const CYCLE = 12
+export const K = 3
+export const THRESHOLD = 0.12
+export const ARRIVALS = 6
+export const EVERY = 1.45
+export const FIRST = 0.5
+export const AR = 2.2
+export const CENTERS: Pt[] = [
   { x: 0.45, y: 0.4 },
   { x: 1.1, y: 0.66 },
   { x: 1.76, y: 0.36 },
 ]
 
-type Arrival = {
+export type Arrival = {
   at: Pt
   hits: { i: number; d: number }[]
   score: number
@@ -64,7 +64,7 @@ function measure(points: Pt[], at: Pt) {
 }
 
 // The arrivals of one cycle: normal ones from the clusters, under the threshold, and one far from everything.
-function arrive(baseline: Pt[], cycle: number): Arrival[] {
+export function arrive(baseline: Pt[], cycle: number): Arrival[] {
   const rand = rng(400 + cycle * 31)
   const odd = 2 + Math.floor(rand() * 3)
   const known = [...baseline]
@@ -233,7 +233,7 @@ const scene: CanvasScene<State> = {
           if (!target) return
           const b = px(target)
           ctx.strokeStyle = alpha(
-            anomaly && settle > 0.5 ? p.accent : p.glow,
+            anomaly && settle > 0.5 ? p.bright : p.glow,
             0.75 * lines
           )
           ctx.beginPath()
@@ -270,9 +270,7 @@ const scene: CanvasScene<State> = {
         const right = q.x < w - 150
         const text = a.score.toFixed(3)
         const parts: (string | [string, string])[] =
-          anomaly && settle > 0.5 && wide
-            ? [["ANOMALY", p.accent], text]
-            : [text]
+          anomaly && settle > 0.5 && wide ? [["ANOMALY", p.star], text] : [text]
         readout(ctx, p, parts, right ? q.x + 14 : q.x - 14, q.y - 18, {
           opacity: label,
           align: right ? "left" : "right",
@@ -285,7 +283,7 @@ const scene: CanvasScene<State> = {
       const bar = measured
       if (bar > 0) {
         const y = barY(a.score * bar)
-        ctx.fillStyle = alpha(anomaly ? p.accent : p.glow, 0.9 * bar)
+        ctx.fillStyle = alpha(anomaly ? p.bright : p.glow, 0.9 * bar)
         ctx.fillRect(Math.round(bx - 4), y, 8, chart.y + chart.h - y)
       }
     })

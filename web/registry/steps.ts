@@ -17,25 +17,23 @@ export const steps = defineSection<StepsProps>({
     {
       id: "cells",
       name: "Cells",
-      description: "Each step a cell in a hairline grid, led by a large mono number.",
+      description: "Each step a cell in a hairline grid, led by a large mono number in indigo, so the order reads at a glance (kept by the design lead, 2026-12-02).",
       props: { header, steps: hybridSteps.steps, layout: "cells" },
-      proposal:
-        "The step's number does the work of the line: a large, quiet mono figure at the top of each cell, so the order reads at a glance from across the page. From the numbered feature grids on Vercel's and Linear's pages, in our cells.",
     },
     {
       id: "pipeline",
       name: "Pipeline",
-      description: "Each step on a plate, the plates joined by a line through a node.",
+      description: "Each step on a plate, the plates joined by a line through a node, like the stages of a deploy (kept by the design lead, 2026-12-02).",
       props: { header, steps: hybridSteps.steps, layout: "pipeline" },
-      proposal:
-        "Steps as the stages of a pipeline, the way a CI run or a deploy is drawn in developer tools: each a plate with its position (1/3), joined by the page's own line and node, the first node lit. Combines Railway's build-and-deploy cards with our rails.",
     },
   ],
   docs: {
     use: ["How to get started or how something works, in three or four steps."],
     rules: [
-      "Each step has a mono label (Step 01); a title only when the steps need one.",
+      "Each step has a mono label (Step 01) in indigo (--web-indigo-text); a title only when the steps need one.",
       "The line and nodes are the page's lines (web.css), not decoration of their own.",
+      "In a row, the steps' texts sit at least 40px apart, while their lines keep the 16px card gap (design lead, 2026-12-01).",
+      "Four layouts, all kept (design lead, 2026-12-02): row and list on the page's line; cells, a hairline grid led by large indigo numbers, when the order matters at a glance; pipeline, steps on plates joined by connectors (LinkNode), when they're stages one feeds into the next.",
     ],
     anatomy: [
       { part: "Heading", note: "Above the row, or beside the list (sticky from lg)." },

@@ -80,6 +80,8 @@ export const telekomResult = {
 
 export type CaseStudy = {
   company: string
+  // Its id in the customer logo library: a result card shows the logo, not the name (design lead, 2026-11-26).
+  logo?: string
   // The headline figure and the words after it ("2-3x" "Revenue Lift").
   metric: string
   metricLabel?: string
@@ -96,6 +98,7 @@ export const cloudCustomers = {
   items: [
     {
       company: "Tripadvisor",
+      logo: "tripadvisor",
       metric: "2-3x",
       metricLabel: "Revenue Lift",
       text: "Travelers using the generative AI experience show 2-3x more revenue than those using traditional search.",
@@ -105,6 +108,7 @@ export const cloudCustomers = {
     },
     {
       company: "Deutsche Telekom",
+      logo: "telekom",
       metric: "7x Faster",
       metricLabel: "Production Time",
       text: "After replacing their vector stack with Qdrant, Deutsche Telekom cut AI agent development from 15 days to 2 days.",
@@ -114,6 +118,7 @@ export const cloudCustomers = {
     },
     {
       company: "FAZ",
+      logo: "faz",
       metric: "<1s",
       metricLabel: "Filtered query response on 14M vectors",
       text: "Sub-second response times on complex, highly filtered semantic queries across an indexed archive of more than 14 million vectors.",
@@ -392,7 +397,9 @@ export const securityMatrix = {
 // FAQ
 
 // A question with no answer yet (the design has none) shows, but doesn't open.
-export type Faq = { question: string; answer?: string }
+// A question and its answer, word for word; `list` is a list the site puts under the answer (2026-12-02). Answers can
+// mark `code`, **bold** and [links](href).
+export type Faq = { question: string; answer?: string; list?: string[] }
 
 // Pricing: "FAQs".
 export const pricingFaq = {
@@ -614,7 +621,9 @@ export const cloudFaq = {
 export type FormField = {
   name: string
   label: string
-  type: "text" | "email" | "url" | "textarea" | "select" | "checkbox"
+  // radio: one choice of its options, as the website's tab pills (2026-12-02, the partner and integration forms).
+  // choices: any of its options, as checkboxes (the services form).
+  type: "text" | "email" | "url" | "textarea" | "select" | "checkbox" | "radio" | "choices"
   required?: boolean
   placeholder?: string
   options?: string[]

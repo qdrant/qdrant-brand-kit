@@ -49,9 +49,9 @@ function NoteMark({ note }: { note: string }) {
 function Part({ part, node }: { part: ArchitecturePart; node?: "left" | "right" }) {
   return (
     <Plate pattern="" className="flex min-h-14 flex-col justify-center gap-1 overflow-visible rounded-lg px-4 py-3">
-      {node && <Node solid className={cn("absolute top-1/2 -translate-y-1/2", node === "left" ? "-left-1" : "-right-1")} />}
+      {node && <Node className={cn("absolute top-1/2 -translate-y-1/2", node === "left" ? "-left-1" : "-right-1")} />}
       <span className="text-sm text-foreground">{part.name}</span>
-      {part.detail && <span className="font-mono text-xs break-words text-muted-foreground">{part.detail}</span>}
+      {part.detail && <span className="text-xs break-words text-muted-foreground">{part.detail}</span>}
     </Plate>
   )
 }
@@ -181,7 +181,7 @@ export function ArchitectureDiagram({
             )
           })}
           <div className="relative col-start-3 px-5 pt-2 pb-5" style={{ gridRowStart: rows.length + 2 }}>
-            {footnote && <p className={cn(type.xsmall, "font-mono")}>{footnote}</p>}
+            {footnote && <p className={type.xsmall}>{footnote}</p>}
           </div>
         </div>
 
@@ -205,7 +205,7 @@ export function ArchitectureDiagram({
             {rows.flatMap((r) => r.data ?? []).map((part) => (
               <Part key={part.name} part={part} />
             ))}
-            {footnote && <p className={cn(type.xsmall, "font-mono")}>{footnote}</p>}
+            {footnote && <p className={type.xsmall}>{footnote}</p>}
           </Plate>
         </div>
 

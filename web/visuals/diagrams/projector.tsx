@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, rng } from "./rand"
+import { clamp, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -18,24 +18,24 @@ import {
   nearest,
   prefersStill,
   project,
-  readout,
   turn,
   type V3,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
+import { readout } from "./plated"
 
 // Embedding projector: a 3D cloud of 280 points in five clusters over a floor grid, turning slowly in
 // perspective. Every few seconds a query appears beside one cluster; its 6 nearest neighbors, computed in
 // 3D, connect to it in rank order, and the ranked list reads out on the left.
 
-const CLUSTERS = 5
-const PER = 56
-const K = 6
-const CYCLE = 6.5
-const QUERIES = 8
-const FLOOR = -0.9
-const HALF = 0.85
+export const CLUSTERS = 5
+export const PER = 56
+export const K = 6
+export const CYCLE = 6.5
+export const QUERIES = 8
+export const FLOOR = -0.9
+export const HALF = 0.85
 
-type Search = { q: V3; hits: { i: number; d: number }[] }
+export type Search = { q: V3; hits: { i: number; d: number }[] }
 type State = {
   w: number
   h: number

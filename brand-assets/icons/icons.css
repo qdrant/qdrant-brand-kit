@@ -26,7 +26,7 @@
 .qd-icon-row { align-items: center; }
 
 /* Colors. Dark is the default theme: the 400s. [data-theme="light"] and the light card switch to the 600s.
-   With the Figma ramps the brand colors sit at 600 (amaranth-600 #DC244C, indigo-600 #6047FF), and every 600 keeps
+   With the Figma ramps the brand colors sit at 600 (amaranth-600 #DC244C, indigo-600 #544DFF), and every 600 keeps
    3:1 on white (2026-11-12, was 400 and 500 with the old ramps). */
 .qd-icon--amaranth { --qd-icon-color: var(--qd-color-amaranth-400); }
 .qd-icon--indigo   { --qd-icon-color: var(--qd-color-indigo-400); }

@@ -90,6 +90,7 @@ export const customerLogos: CustomerLogoData[] = [
   { id: "microsoft", name: "Microsoft", width: 120, height: 25.6, bytes: 2364, source: "qdrant.tech", color: { width: 337.6, height: 72, bytes: 2549 }, colorFrom: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Microsoft_logo_(2012).svg" } },
   { id: "mistral-ai", name: "Mistral AI", width: 91.06, height: 16.05, bytes: 1860, source: "qdrant.tech", color: { width: 91.06, height: 16.05, bytes: 2015 }, colorFrom: { kind: "Brand page", url: "https://mistral.ai/brand" }, rebrand: true },
   { id: "mixpeek", name: "Mixpeek", width: 201, height: 48.93, bytes: 2724, source: "Figma", color: { width: 201, height: 48.02, bytes: 4041 } },
+  { id: "moonsift", name: "Moonsift", width: 155.99, height: 29.33, bytes: 3572, source: "qdrant.tech" },
   { id: "mozilla", name: "Mozilla", width: 703.5, height: 147.1, bytes: 919, source: "qdrant.tech", color: { width: 703.5, height: 147.1, bytes: 907 }, colorFrom: { kind: "Brand page", url: "https://brand.mozilla.com/document/235" }, rebrand: true },
   { id: "my-askai", name: "My AskAI", width: 163.01, height: 32.01, bytes: 3244, source: "Figma", color: { width: 163.01, height: 32.01, bytes: 3251 } },
   { id: "n8n", name: "n8n", width: 480, height: 96, bytes: 1975, source: "qdrant.tech", color: { width: 480, height: 96, bytes: 1984 }, colorFrom: { kind: "Brand page", url: "https://guidelines.n8n.design/logo" }, rebrand: true },

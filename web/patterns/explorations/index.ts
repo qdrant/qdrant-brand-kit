@@ -1,9 +1,14 @@
 import type { PatternDefinition, PatternNote } from "../types"
 import { cosmosPatterns } from "./cosmos"
 import { depthHazeVivid, depthHazeVividBackground } from "./depth-haze-vivid"
+import { fiberPatterns } from "./fibers"
 import { generativePattern } from "./generative"
+import { graphicPatterns } from "./graphics"
+import { heroSpacePatterns } from "./hero-space"
+import { instrumentPatterns } from "./instruments"
 import { qbotPeek } from "./qbot"
 import { referencePatterns } from "./references"
+import { signaturePatterns } from "./signature"
 import { spacePatterns } from "./space"
 
 // Patterns being explored, not approved: they show only in the studio's Patterns tab, marked Exploring, and not in
@@ -77,6 +82,50 @@ const HORIZON_FIELD = {
   drift: 0.4,
   seed: 7,
 } as const
+
+// Pixel drift's look, shared with its open version below.
+const pixelDriftLook = {
+  id: "pixel-drift",
+  name: "Pixel drift",
+  kind: "surface",
+  description: "Dithered hexagons along a 40° gradient, thinning out as it drifts.",
+  // From: Pattern Studio, Deploy Card, 6.
+  notes: [
+    LOOPS,
+    {
+      rule: "No twinkling stars behind data",
+      source: "design-system/DESIGN.md, References: Space, subtly",
+      text: "Its dither turns single hexagons on and off as the noise drifts, which can read as twinkling.",
+    },
+  ],
+  params: {
+    layout: "grid",
+    cell: 10,
+    shape: "gradient",
+    rotation: 40,
+    size: 1,
+    shaping: "fill",
+    softness: 1.2,
+    noiseAmount: 0.45,
+    blend: "add",
+    noiseScale: 4,
+    octaves: 2,
+    warp: 0,
+    element: "hexagon",
+    orientation: "fixed",
+    elementRotation: 30,
+    scale: 0.7,
+    sizeByValue: false,
+    density: "stochastic",
+    threshold: 0,
+    seed: 7,
+  },
+} satisfies Parameters<typeof generativePattern>[0]
+
+// Pixel drift without its own fade (design lead, 2026-12-01): for a tile whose text sits above the pattern (the
+// bento's checklist), which fades the pattern up into the text itself and leaves the empty edge unshaded. Not
+// listed, so it isn't offered as a pattern of its own.
+export const pixelDriftOpen = generativePattern({ ...pixelDriftLook, id: "pixel-drift-open", fade: false })
 
 export const explorations: PatternDefinition[] = [
   // Recreated from a screenshot (2026-11-23) with what the repo already has: Hex pulse's rings of hexagons on a hex
@@ -299,43 +348,7 @@ export const explorations: PatternDefinition[] = [
       threshold: 0.02,
     },
   }),
-  generativePattern({
-    id: "pixel-drift",
-    name: "Pixel drift",
-    kind: "surface",
-    description: "Dithered hexagons along a 40° gradient, thinning out as it drifts.",
-    // From: Pattern Studio, Deploy Card, 6.
-    notes: [
-      LOOPS,
-      {
-        rule: "No twinkling stars behind data",
-        source: "design-system/DESIGN.md, References: Space, subtly",
-        text: "Its dither turns single hexagons on and off as the noise drifts, which can read as twinkling.",
-      },
-    ],
-    params: {
-      layout: "grid",
-      cell: 10,
-      shape: "gradient",
-      rotation: 40,
-      size: 1,
-      shaping: "fill",
-      softness: 1.2,
-      noiseAmount: 0.45,
-      blend: "add",
-      noiseScale: 4,
-      octaves: 2,
-      warp: 0,
-      element: "hexagon",
-      orientation: "fixed",
-      elementRotation: 30,
-      scale: 0.7,
-      sizeByValue: false,
-      density: "stochastic",
-      threshold: 0,
-      seed: 7,
-    },
-  }),
+  generativePattern(pixelDriftLook),
   generativePattern({
     id: "terminal",
     name: "Terminal",
@@ -782,6 +795,16 @@ export const explorations: PatternDefinition[] = [
   ...cosmosPatterns,
   // From the references the team shared (references.tsx).
   ...referencePatterns,
+  // From a fiber-optic image: hairline strands curling into a fan, with hexagon tips (fibers.tsx).
+  ...fiberPatterns,
+  // From a globe over orbit rings, an isometric field of nodes and a spiral of letters (instruments.tsx).
+  ...instrumentPatterns,
+  // From the brand's own world: the sky, the dunes, the LED panel, Qbot and the brand's patterns (signature.tsx).
+  ...signaturePatterns,
+  // The hero lab's three.js backgrounds, brought in as they are (hero-space.tsx, hero-lab/).
+  ...heroSpacePatterns,
+  // The website's diagrams rebuilt in three.js, shown under Surfaces, Graphics (graphics.tsx, three/).
+  ...graphicPatterns,
   // An easter egg for a hero: Qbot peeks over the heading on the first hover (qbot.tsx).
   qbotPeek,
   // Depth haze with stars in more contrast and more movement, as a surface and a background (depth-haze-vivid.tsx).

@@ -1,5 +1,5 @@
 import { TeamGrid, type TeamGridProps } from "../sections/team-grid"
-import { leadership } from "../content/company"
+import { leadership } from "../content/about"
 import { defineSection } from "./types"
 
 export const teamGrid = defineSection<TeamGridProps>({

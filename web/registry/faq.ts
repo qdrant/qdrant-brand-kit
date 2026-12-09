@@ -37,7 +37,7 @@ export const faq = defineSection<FaqProps>({
       "The site's questions and answers, word for word.",
       "Questions sit on hairlines, without a box; the open one stays in the page's color, never a fill.",
       "The active category is marked in indigo; inactive ones are muted.",
-      "Tabs scroll sideways on phones instead of wrapping into a wall.",
+      "On phones the category tabs stay on one line and scroll and swipe, the selected one kept in view (design lead, 2026-12-03).",
     ],
     anatomy: [
       { part: "Heading", note: "Title, optional line and action." },
@@ -47,7 +47,7 @@ export const faq = defineSection<FaqProps>({
     props: [
       { name: "layout", type: '"narrow" | "split" | "categories"', note: "The arrangement." },
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block." },
-      { name: "items", type: "{ question, answer? }[]", note: "Narrow and split. A question with no answer yet shows but doesn't open." },
+      { name: "items", type: "{ question, answer?, list? }[]", note: "Narrow and split. list: points under the answer, or in its place (2026-12-02). A question with neither an answer nor a list yet shows but doesn't open." },
       { name: "categories", type: "{ label, items }[]", note: "Categories." },
     ],
   },

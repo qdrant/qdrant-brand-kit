@@ -19,7 +19,7 @@ export const footer = defineSection<FooterProps>({
     {
       id: "minimal",
       name: "Minimal",
-      description: "The legal bar only, for landing pages with the minimal navbar.",
+      description: "The legal bar only, for landing pages.",
       props: { variant: "minimal", legal: content.legal, copyright: content.copyright },
     },
     {
@@ -32,7 +32,7 @@ export const footer = defineSection<FooterProps>({
     },
   ],
   docs: {
-    use: ["Full on every page; minimal with the minimal navbar."],
+    use: ["Full on every page; minimal on landing pages."],
     rules: [
       "Four link columns at most, each under a mono label, in the site's order.",
       "Certification badges are the ones in web/assets/badges, drawn in the muted text color.",

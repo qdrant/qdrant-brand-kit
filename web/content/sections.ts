@@ -21,6 +21,12 @@ export type Feature = {
   points?: { label?: string; text: string; icon?: string }[]
   // In a grid, take the whole row (a closing card under the others).
   wide?: boolean
+  // The title itself links here, for a card the site links by its title alone, with no link text (2026-11-26).
+  href?: string
+  // More than one link, in a row under the text (a demo's Live Demo, GitHub and post, 2026-11-26).
+  links?: Link[]
+  // A drawing on top of a card, edge to edge in a hairline frame (a demo's cover, 2026-11-26); it sets its own size.
+  cover?: ReactNode
   // A real image, product screen or diagram for the feature's media (web/visuals), instead of a placeholder. It sits
   // in a frame (a plate in a tray) that hugs it, on the outer side of the row when there's room; "none" shows it
   // bare, for a visual with its own look (the globe).
@@ -36,20 +42,27 @@ export const customers = {
   names: ["HubSpot", "Bayer", "Tripadvisor", "OpenTable", "Bazaarvoice", "Flipkart", "Sprinklr", "Deutsche Telekom"],
   // Each name's logo in the customer logo library (content/customer-logos.ts).
   logos: ["hubspot", "bayer", "tripadvisor", "opentable", "bazaarvoice", "flipkart", "sprinklr", "telekom"],
-  // A wider selection for a wall of logos (2026-11-24), from the customer logo library: a proposal, not a decided list.
+  // A wider selection for the wall and the marquee (2026-11-24, kept 2026-12-01), from the customer logo library.
+  // Names without a published case study (Canva, Roche, Discord, ServiceNow, Zscaler) need product marketing's
+  // approval before a page ships them (qdrant-messaging, proof).
   wall: [
     "hubspot", "bayer", "tripadvisor", "opentable", "bazaarvoice", "flipkart", "sprinklr", "telekom", "canva", "roche",
     "discord", "perplexity", "cognizant", "dailymotion", "zscaler", "servicenow", "voiceflow", "deloitte",
   ],
   action: { label: "See more customers", href: "/customers/" },
-  // The home page's logos in the site's order (read 2026-11-26): thirteen, eight of them with a case study.
+  // The heading above a wall of logos (design lead, 2026-12-01): not on qdrant.tech; written on request, shortened
+  // from the approved narrative ("Teams from first prototypes to household names run Qdrant in production",
+  // qdrant-messaging), with no customer count, since none is approved.
+  intro: "From First Prototypes to Household Names",
+  // The home page's logos in the site's order (read 2026-11-26): thirteen on the site, eight of them with a case study.
+  // Twelve here, so the grid fills its rows at every width (6, 3 and 2 across): Zscaler is left out (design lead,
+  // 2026-12-01).
   home: [
     { name: "Disney", logo: "disney" },
     { name: "ServiceNow", logo: "servicenow" },
     { name: "HubSpot", logo: "hubspot", href: "/blog/case-study-hubspot/" },
     { name: "Discord", logo: "discord" },
     { name: "Canva", logo: "canva" },
-    { name: "Zscaler", logo: "zscaler" },
     { name: "Bayer", logo: "bayer", href: "/blog/case-study-bayer/" },
     { name: "Tripadvisor", logo: "tripadvisor", href: "/blog/case-study-tripadvisor/" },
     { name: "OpenTable", logo: "opentable", href: "/blog/case-study-opentable/" },
@@ -59,14 +72,6 @@ export const customers = {
     { name: "Deutsche Telekom", logo: "telekom", href: "/blog/case-study-deutsche-telekom/" },
   ],
 }
-
-// About: the stats row.
-export const aboutStats = [
-  { value: "250+", label: "Million Downloads" },
-  { value: "29K", label: "GitHub Stars", href: "https://github.com/qdrant/qdrant" },
-  { value: "9k", label: "Members", href: "/community/" },
-  { value: "100+", label: "employees" },
-]
 
 // Home: "One Engine, Endless Applications", the customer metric cards, each linking to its case study (read again
 // 2026-11-26). HubSpot's value is the words the site highlights in its line.
@@ -177,9 +182,9 @@ export const hybridSteps = {
   title: "Set Up Your Hybrid Cluster in a Few Steps From the Console",
   description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console.",
   steps: [
-    { label: "Step 01", text: "Open the Qdrant Cloud Console and start the Hybrid Cloud setup." },
-    { label: "Step 02", text: "Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster." },
-    { label: "Step 03", text: "Create a Qdrant cluster and select your Hybrid Cloud environment as the target." },
+    { text: "Open the Qdrant Cloud Console and start the Hybrid Cloud setup." },
+    { text: "Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster." },
+    { text: "Create a Qdrant cluster and select your Hybrid Cloud environment as the target." },
   ],
 }
 

@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from "react"
 import { Check, Minus } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
@@ -8,8 +11,10 @@ import { LinkButton } from "../lib/link-button"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
+import { tabClass, tabListClass } from "../lib/tabs"
 import { IconTile, toneAt } from "../lib/tone"
 import { type } from "../lib/type"
+import { useTabRow } from "../lib/use-tab-row"
 
 export type ComparisonTableProps = SectionProps & {
   // plans: grouped rows of checks and dashes per plan, the header row sticks on desktop. versus: Qdrant beside
@@ -52,11 +57,65 @@ function CellValue({ value }: { value: Cell }) {
   )
 }
 
+// On phones (design lead, 2026-12-02; the table used to scroll sideways, its columns cut at the screen's edge): one
+// column at a time, picked in a row of tabs over the rows (the highlighted plan first), each row its label beside the
+// picked column's value, and that column's button under them.
+function PhoneColumns({ columns, groups, actions, className }: Pick<ComparisonTableProps, "columns" | "groups" | "actions"> & { className?: string }) {
+  const tabRow = useTabRow()
+  const uid = React.useId()
+  const [picked, setPicked] = React.useState(() => Math.max(0, columns.findIndex((col) => col.highlight)))
+  const action = actions?.[picked]
+  return (
+    <div className={cn("flex flex-col gap-6", className)}>
+      <div role="tablist" aria-label="Columns" ref={tabRow} className={cn(tabListClass, "self-start")}>
+        {columns.map((col, i) => (
+          <button
+            key={col.label}
+            type="button"
+            role="tab"
+            id={`${uid}-tab-${i}`}
+            aria-selected={i === picked}
+            aria-controls={`${uid}-panel`}
+            onClick={() => setPicked(i)}
+            className={tabClass(i === picked)}
+          >
+            {col.label}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${picked}`} className="flex flex-col">
+        {groups.map((group, gi) => (
+          <div key={group.title ?? gi} className="flex flex-col">
+            {group.title && <p className={cn(type.xsmall, "pt-6 pb-2 font-mono text-foreground uppercase", gi === 0 && "pt-0")}>{group.title}</p>}
+            <dl className="border-t border-(--web-line)">
+              {group.rows.map((row) => (
+                <div key={row.label} className="grid grid-cols-2 gap-4 border-b border-(--web-line) py-3">
+                  <dt className={cn(type.small, "max-w-none text-foreground")}>{row.label}</dt>
+                  <dd className={cn(type.small, "max-w-none")}>
+                    <CellValue value={row.values[picked] ?? null} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      {action && (
+        <LinkButton href={action.href} variant={columns[picked]?.highlight ? "default" : "secondary"} className="self-start">
+          {action.label}
+        </LinkButton>
+      )}
+    </div>
+  )
+}
+
 // A comparison in a real table (2026-11-21): hairline rows, the first column the label, values as checks,
-// dashes or the site's own words. On phones the table scrolls sideways inside its own box; the page never does.
+// dashes or the site's own words. On phones, one column at a time (PhoneColumns); the page never scrolls sideways.
 export function ComparisonTable({ layout = "plans", header, rowHeader, columns, groups, actions, theme, surface, pattern, cardPattern, id, className }: ComparisonTableProps) {
   const sticky = layout === "plans"
   const span = columns.length + 1
+  // versus tables hold text in every cell, so they need a laptop's width; the others fit from a tablet's.
+  const wide = layout === "versus"
   // The section clips instead of hiding its overflow, so the plans' header row can stick to the page.
   return (
     <Section
@@ -81,7 +140,8 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
           ) : undefined
         }
       />
-      <div className={cn("overflow-x-auto border-y border-(--web-line) web-bleed", sticky && "lg:overflow-visible")}>
+      <PhoneColumns columns={columns} groups={groups} actions={actions} className={wide ? "lg:hidden" : "md:hidden"} />
+      <div className={cn("hidden overflow-x-auto border-y border-(--web-line) web-bleed", wide ? "lg:block" : "md:block", sticky && "lg:overflow-visible")}>
         <table className={cn("w-full border-collapse text-left", layout === "versus" ? "min-w-[820px]" : "min-w-[640px]")}>
           <thead className={cn(sticky && "lg:sticky lg:top-0 lg:z-10")}>
             <tr className="border-b border-(--web-line-strong) bg-background">
@@ -117,7 +177,7 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
               )}
               {group.rows.map((row) => (
                 <tr key={row.label} className="border-b border-(--web-line) last:border-b-0">
-                  <th scope="row" className={cn(type.small, "py-4 pr-6 align-top font-normal text-foreground")}>
+                  <th scope="row" className={cn(type.small, "max-w-none py-4 pr-6 align-top font-normal text-foreground")}>
                     {row.label}
                   </th>
                   {columns.map((col, ci) => (
@@ -125,7 +185,7 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
                       key={col.label}
                       className={cn(
                         type.small,
-                        "px-4 py-4 align-top",
+                        "max-w-none px-4 py-4 align-top",
                         col.highlight && "bg-(--web-tray) text-foreground"
                       )}
                     >

@@ -6,6 +6,8 @@ node_modules
 out/
 build
 dist
+# The diagram system's plain-page build is committed: decks and social posts load it from the repo (2026-12-01).
+!diagrams/dist/
 coverage
 *.tsbuildinfo
 next-env.d.ts

@@ -44,7 +44,7 @@ export const article = defineSection<ArticleProps>({
     ],
     props: [
       { name: "title, authors, date", type: "string", note: "The post's heading and byline." },
-      { name: "blocks", type: "ProseBlock[]", note: "h2, h3 (with ids), p, list, code, quote, note (a callout with a list), figure (with its visual from web/visuals). Text marks `code` and **bold**." },
+      { name: "blocks", type: "ProseBlock[]", note: "h2, h3 (with ids), p, list, code, quote, note (a callout with a list), figure (with its visual from web/visuals). Text marks `code` and **bold**. A line break in text reads as a space, except in a p with lines: true (an address)." },
       { name: "toc", type: "{ id, label, level? }[]", note: "The contents; from the headings when left out." },
       { name: "share", type: "{ label, href }[]", note: "Share links." },
       { name: "heroImage", type: "boolean", note: "Show the hero slot. On by default." },

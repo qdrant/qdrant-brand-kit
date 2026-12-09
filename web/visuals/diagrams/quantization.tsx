@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng } from "./rand"
+import { clamp, ease, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -9,18 +9,18 @@ import {
   type CanvasScene,
   type Palette,
 } from "../scene"
-import { TAU, gauss, labelRow, prefersStill } from "./lib"
+import { TAU, gauss, labelRow, prefersStill } from "@qdrant/diagrams/lib"
 
 // Quantization: one vector of 32 values, compressed step by step. Float32 bars first, then scalar
 // quantization to int8 (round(v / max * 127), drawn as dot stacks), then binary quantization (the sign, one
 // bit per value, packed into four bytes). Each step reads out its size, its ratio and, for int8, the mean
 // error after decoding. One value is followed through all three. A new vector every cycle.
 
-const D = 32
-const CYCLE = 10
-const PITCH = 4
+export const D = 32
+export const CYCLE = 10
+export const PITCH = 4
 
-type Vector = {
+export type Vector = {
   v: number[]
   q: number[]
   bits: number[]
@@ -37,7 +37,7 @@ type State = {
   still: boolean
 }
 
-function make(cycle: number): Vector {
+export function make(cycle: number): Vector {
   const rand = rng(610 + cycle)
   const v = Array.from({ length: D }, () =>
     clamp(gauss(rand) * 0.36, -0.98, 0.98)
@@ -193,7 +193,7 @@ const scene: CanvasScene<State> = {
       })
     })
 
-    // The followed value at each step, with the accent mark over it.
+    // The followed value at each step, with a mark in the family over it.
     const values = [
       v[follow]!.toFixed(4),
       String(q[follow]),
@@ -209,7 +209,7 @@ const scene: CanvasScene<State> = {
         opacity: on,
       })
     })
-    ctx.fillStyle = alpha(p.accent, followOn)
+    ctx.fillStyle = alpha(p.bright, followOn)
     ctx.beginPath()
     ctx.moveTo(fx - 4, rows[0] - A - 26)
     ctx.lineTo(fx + 4, rows[0] - A - 26)

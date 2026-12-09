@@ -27,16 +27,16 @@ export const featureRows = defineSection<FeatureRowsProps>({
     use: ["Two to five features that each need a visual: a diagram, a screenshot, a short demo."],
     rules: [
       "Rows alternate sides; never two media on the same side in a row.",
-      "Each row has a number, a card title, one or two lines and a link.",
+      "Each row has a title one step under the section's H2 (heading.row: 20px on phones, 24px from md, 32px from lg), one or two lines and a link, and no number; an icon on a tile only when the row has one (design lead, 2026-12-01).",
       "Media sit on a plate in a tray. A placeholder is for review only.",
     ],
     anatomy: [
       { part: "Heading", note: "Split: title on the left, description on the right." },
-      { part: "Row", note: "Number, title, text and link beside the media." },
+      { part: "Row", note: "Optional icon, title, text and link beside the media." },
     ],
     props: [
-      { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block." },
-      { name: "rows", type: "{ title, text?, icon?, tone?, link?, id?, tag?, points?, visual? }[]", note: "The features. A row starts with its icon on a tile (or its number), and shows its visual (web/visuals) or a placeholder." },
+      { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block. Optional: without it each row's title is an h2, and a single row is the whole section (its tag as the kicker, its title at section size, its link as a button)." },
+      { name: "rows", type: "{ title, text?, icon?, tone?, link?, id?, tag?, points?, visual? }[]", note: "The features. A row can start with its icon on a tile, and shows its visual (web/visuals) or a placeholder." },
       { name: "start", type: '"media-right" | "media-left"', note: "The first row's media side." },
     ],
   },

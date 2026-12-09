@@ -1,6 +1,6 @@
 "use client"
 
-import { clamp, ease, rng, spread, type Point } from "./rand"
+import { clamp, ease, rng, spread, type Point } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
   alpha,
@@ -15,22 +15,22 @@ import {
   labelRow,
   mono,
   prefersStill,
-  readout,
   textWidth,
   type Pt,
-} from "./lib"
+} from "@qdrant/diagrams/lib"
+import { plate, readout } from "./plated"
 
 // Native Cloud Inference (qdrant.tech/documentation/cloud/inference): the request carries raw text or an image;
 // the cluster embeds it with a hosted model and runs the search, in one round trip. The input changes every
 // cycle: text with mixedbread-ai/mxbai-embed-large-v1, then an image with clip-vit-b-32-vision. The vector's
 // values and the results are illustrative.
 
-const CYCLE = 11
-const TOP = 3
-const QUERY = '"wireless headphones"'
-const MODELS = ["MXBAI-EMBED-LARGE-V1", "CLIP-VIT-B-32-VISION"] as const
+export const CYCLE = 11
+export const TOP = 3
+export const QUERY = '"wireless headphones"'
+export const MODELS = ["MXBAI-EMBED-LARGE-V1", "CLIP-VIT-B-32-VISION"] as const
 
-type Run = {
+export type Run = {
   image: boolean
   vector: number[]
   pixels: number[]
@@ -47,7 +47,7 @@ type State = {
   still: boolean
 }
 
-function make(cycle: number): Run {
+export function make(cycle: number): Run {
   const rand = rng(610 + cycle)
   const vector = Array.from({ length: 16 }, () => rand() * 2 - 1)
   const pixels = Array.from({ length: 24 }, () => 0.15 + rand() * 0.7)
@@ -75,22 +75,7 @@ function box(
   h: number,
   opacity: number
 ) {
-  ctx.save()
-  ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(
-    Math.round(x) + 0.5,
-    Math.round(y) + 0.5,
-    Math.round(w),
-    Math.round(h),
-    6
-  )
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  ctx.stroke()
-  ctx.restore()
+  plate(ctx, p, { x, y, w, h }, { opacity })
 }
 
 // The image input: a small grid of pixels in the glow, framed.
