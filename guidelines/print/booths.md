@@ -93,7 +93,6 @@ From common exhibit guidance (1 in of capital height per 10 ft of viewing distan
 - **Export:** `print.py --format booth --dpi 20`: layout and checks at `final.layoutDpi`.
 - **Walls over 5.08 m** (the largest PDF page Acrobat opens): at the scale the vendor asks for.
 - **Color:** CMYK with the vendor's profile. The solid background is the brand's regional rich black ([`README.md`](README.md) section 3): **C90 M70 Y45 K90 in Europe, C25 M10 Y0 K100 in the US** (`background.richBlack`, picked with `--profile`), set after the conversion, not the profile's conversion of the screen color. **When the vendor's spec sets its own rich black, the vendor's value wins** (`print.py --rich-black`) (visual designer, 2026-12-09). It replaces C40 M0 Y0 K100 (2026-12-09, earlier that day).
-- **Indigo prints duller:** the indigo look's colors (500 to 700) are outside the CMYK range, so an indigo booth prints duller than the screen; amaranth prints almost true. The proof is to show the screen and print colors side by side with a 👀 (not built in `print.py` yet; until then the agent says it in plain words with the drafts), and nothing changes in the file (visual designer, 2026-12-09).
 - **File name:** the vendor's naming rule when the spec has one (for example "1COPY - 2880x2500mm - WALL - SCALE 1"). Otherwise event, piece and size: `kubecon-eu-26_backwall_2880x2500mm.pdf` (`fileName`) (visual designer, 2026-12-09).
 
 ## 7. Color profile
