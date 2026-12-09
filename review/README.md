@@ -85,7 +85,7 @@ python3 review/print.py wall.html --format booth --trim 2976.6x2417.8 --bleed 0 
 ```
 
 - **Profile:** `--icc` with the vendor's profile. When the spec names none, `--profile europe` (PSO Coated v3) or `--profile us` (GRACoL 2013) instead: downloaded from color.org at run time into a temp folder, never into the repo (`booths.tokens.json` `color.profiles`). `--icc` always wins. The Color check says which profile was used.
-- **Rich black:** in the CMYK file, the solid background is C40 M0 Y0 K100 (140% ink), not the profile's conversion. Text, logo, QR code and look keep the profile's conversion. The Color check fails unless the file has exactly one background fill at `0.4 0 0 1`.
+- **Rich black:** in the CMYK file, the solid background is `background.richBlack` from `booths.tokens.json` (now C40 M0 Y0 K100, 140% ink), not the profile's conversion. The token holds one value or one per region (`europe`, `us`); with a pair, `--profile` picks it, also when `--icc` gives the profile. Text, logo, QR code and look keep the profile's conversion. The Color check fails unless the file has exactly one background fill at that value.
 - **Needs** Ghostscript (`brew install ghostscript` on a Mac, `apt install ghostscript` on Linux) and pikepdf (`pip install pikepdf`). The PDF/X-4 output intent, version and trim and bleed boxes are written after Ghostscript.
 
 `check.py`'s grid and title-length checks are for social posts and don't apply to booths.

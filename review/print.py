@@ -89,7 +89,20 @@ def css_hex(var, css_file):
     return tuple(int(m.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
 
-RICH_BLACK = (0.4, 0.0, 0.0, 1.0)  # C40 M0 Y0 K100 (booths.tokens.json background.richBlack)
+def rich_black_of(booth, region):
+    """The booth background's CMYK in the print file, from booths.tokens.json background.richBlack (never hard-coded
+    here): one value ("C40 M0 Y0 K100") or one per region ({"europe": ..., "us": ...}), picked with --profile.
+    Returns ((c, m, y, k) 0..1, its text) or (None, why not)."""
+    v = booth["background"]["richBlack"]["$value"]
+    if isinstance(v, dict):
+        if region not in v:
+            return None, ("the rich black depends on where it's printed (booths.tokens.json background.richBlack): "
+                          "add --profile europe or --profile us, also with --icc")
+        v = v[region]
+    m = re.fullmatch(r"\s*C(\d+(?:\.\d+)?)\s+M(\d+(?:\.\d+)?)\s+Y(\d+(?:\.\d+)?)\s+K(\d+(?:\.\d+)?)\s*", str(v))
+    if not m:
+        return None, f"background.richBlack {v!r} isn't like 'C40 M0 Y0 K100'"
+    return tuple(float(x) / 100 for x in m.groups()), str(v).strip()
 
 
 def _page_ops(pdf):
@@ -102,9 +115,9 @@ def _set_page_ops(pdf, ops):
     pdf.pages[0].obj.Contents = pdf.make_stream(pikepdf.unparse_content_stream(ops))
 
 
-def mark_rich_black(rgb_pdf, out_pdf, bg_rgb):
+def mark_rich_black(rgb_pdf, out_pdf, bg_rgb, rich):
     """Booths (booths.md section 6, visual designer, 2026-12-09): before the CMYK conversion, set the canvas's solid
-    background fill to rich black C40 M0 Y0 K100 as DeviceCMYK. Chrome writes only RGB, so this is the page's one CMYK
+    background fill to the rich black (rich, CMYK 0..1, from booths.tokens.json) as DeviceCMYK. Chrome writes only RGB, so this is the page's one CMYK
     color, and Ghostscript keeps DeviceCMYK as it is instead of converting it with the profile.
     The background is the fill in the screen background color (colors.css, dark) whose path is one rectangle covering
     at least 80% of the page. Returns how many fills were changed (1 when it worked)."""
@@ -139,7 +152,7 @@ def mark_rich_black(rgb_pdf, out_pdf, bg_rgb):
                     changed.append(color_at)
             rects = []
     for i in changed:
-        ops[i] = pikepdf.ContentStreamInstruction(list(RICH_BLACK), pikepdf.Operator("k"))
+        ops[i] = pikepdf.ContentStreamInstruction(list(rich), pikepdf.Operator("k"))
     _set_page_ops(pdf, ops)
     pdf.save(out_pdf)
     return len(changed)
@@ -147,8 +160,8 @@ def mark_rich_black(rgb_pdf, out_pdf, bg_rgb):
 
 def finish_print_pdf(final_pdf, icc, pdfx, title, trim_mm, bleed_mm, rich_black):
     """After Ghostscript.
-    - Rich black (booths): Ghostscript writes DeviceCMYK at its own precision (0.399902 for 0.4), so the background
-      goes back to exactly 0.4 0 0 1.
+    - Rich black (booths; rich_black is its CMYK, or None): Ghostscript writes DeviceCMYK at its own precision
+      (0.399902 for 0.4), so the background goes back to exactly the token's value.
     - PDF/X-4: Ghostscript's pdfwrite doesn't write the output intent, the PDF/X version or the page boxes without a
       PostScript prologue, so they're added here, as review/sticker/pdfx.py does: the profile as the output intent,
       GTS_PDFXVersion in the info and XMP, Trapped False, TrimBox and BleedBox.
@@ -164,9 +177,9 @@ def finish_print_pdf(final_pdf, icc, pdfx, title, trim_mm, bleed_mm, rich_black)
         for i, (args, op) in enumerate(ops):
             if str(op) == "k":
                 v = tuple(float(x) for x in args)
-                if all(abs(x - y) < 0.002 for x, y in zip(v, RICH_BLACK)):
-                    ops[i] = pikepdf.ContentStreamInstruction(list(RICH_BLACK), pikepdf.Operator("k"))
-                    v = RICH_BLACK
+                if all(abs(x - y) < 0.002 for x, y in zip(v, rich_black)):
+                    ops[i] = pikepdf.ContentStreamInstruction(list(rich_black), pikepdf.Operator("k"))
+                    v = tuple(rich_black)
                 fills.append(v)
         _set_page_ops(pdf, ops)
     if pdfx == "4":
@@ -225,9 +238,11 @@ def main():
                     "spec: overrides the format's minDpi, the vendor wins (visual designer, 2026-11-26)")
     ap.add_argument("--hidden-bottom", type=float, help="mm at the bottom that won't be seen (roll-up base)")
     ap.add_argument("--icc", help="the printer's CMYK profile (.icc), from the spec. Always wins over --profile")
-    ap.add_argument("--profile", choices=["europe", "us"], help="booths only, when the spec names no profile: where "
-                    "it's printed. Downloads PSO Coated v3 (europe) or GRACoL 2013 (us) from color.org at run time "
-                    "(booths.tokens.json color.profiles), never stored in the repo (guidelines/print/booths.md section 7)")
+    ap.add_argument("--profile", choices=["europe", "us"], help="booths only: where it's printed. When the spec names no "
+                    "profile, downloads PSO Coated v3 (europe) or GRACoL 2013 (us) from color.org at run time "
+                    "(booths.tokens.json color.profiles), never stored in the repo (guidelines/print/booths.md section 7). "
+                    "With --icc, the vendor's profile is used and this only picks the region's rich black, if "
+                    "background.richBlack has one per region")
     ap.add_argument("--pdfx", default=None, help="PDF/X version from the vendor's spec: 4 or 1a. No brand default (visual designer, 2026-11-26); falls back to 4 and the checks flag it")
     ap.add_argument("--print-scale", choices=["normal", "small"], default="normal",
                     help="small: the smaller text sizes (titleMin, supportingMin), to keep text in the calm sky")
@@ -431,12 +446,14 @@ def main():
     else:
         gs_in = rgb_pdf
         if booth:
-            # Rich black (booths.md section 6, visual designer, 2026-12-09): the solid background goes in as
-            # C40 M0 Y0 K100, not the profile's conversion of the screen color (about 300% ink).
-            gs_in = os.path.join(layer_dir, "rich-black.pdf")
-            n_bg = mark_rich_black(rgb_pdf, gs_in, css_hex("--qd-color-background-default",
-                                                            os.path.join(REPO, "primitives", "colors", "colors.css")))
-            rich_black = {"marked": n_bg}
+            # Rich black (booths.md section 6, visual designer, 2026-12-09): the solid background goes in as the
+            # rich black from booths.tokens.json, not the profile's conversion of the screen color (about 300% ink).
+            rb, rb_text = rich_black_of(booth, a.profile)
+            rich_black = {"cmyk": rb, "text": rb_text, "marked": 0}
+            if rb:
+                gs_in = os.path.join(layer_dir, "rich-black.pdf")
+                rich_black["marked"] = mark_rich_black(rgb_pdf, gs_in, css_hex(
+                    "--qd-color-background-default", os.path.join(REPO, "primitives", "colors", "colors.css")), rb)
         cmd = [gs, "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pdfwrite", "-dPDFSETTINGS=/prepress",
                "-sColorConversionStrategy=CMYK", "-sProcessColorModel=DeviceCMYK",
                f"-sOutputICCProfile={os.path.abspath(icc)}",
@@ -447,7 +464,7 @@ def main():
             color_note = "Ghostscript couldn't convert the PDF:\n" + (r.stderr or r.stdout)[-800:]
         else:
             color_note = f"Converted to CMYK with {icc_name} (PDF/X-{a.pdfx})."
-            fills = finish_print_pdf(final_pdf, icc, a.pdfx, name, trim, bleed, bool(booth))
+            fills = finish_print_pdf(final_pdf, icc, a.pdfx, name, trim, bleed, rich_black and rich_black["cmyk"])
             if booth:
                 rich_black["fills"] = fills
     if icc_tmp:
@@ -637,14 +654,18 @@ def main():
                 color_ok = False
                 color_detail += " Not PDF/X-4: no output intent or PDF/X version in the file."
     if color_ok and rich_black is not None:
-        # Booths: exactly one background fill, and it's C40 M0 Y0 K100 in the delivered file (booths.md section 6).
-        n_rb = sum(1 for f in rich_black.get("fills", []) if f == RICH_BLACK)
-        if rich_black["marked"] == 1 and n_rb == 1:
-            color_detail += " Background: rich black C40 M0 Y0 K100 (140% ink)."
+        # Booths: exactly one background fill, at the token's rich black in the delivered file (booths.md section 6).
+        rb, rb_text = rich_black["cmyk"], rich_black["text"]
+        n_rb = sum(1 for f in rich_black.get("fills", []) if rb and f == tuple(rb))
+        if not rb:
+            color_ok = False
+            color_detail += f" Background: no rich black: {rb_text}."
+        elif rich_black["marked"] == 1 and n_rb == 1:
+            color_detail += f" Background: rich black {rb_text} ({sum(rb) * 100:g}% ink)."
         else:
             color_ok = False
             color_detail += (f" Background: rich black not set ({rich_black['marked']} background fills found, "
-                             f"{n_rb} at C40 M0 Y0 K100 in the CMYK file; there must be one).")
+                             f"{n_rb} at {rb_text} in the CMYK file; there must be one).")
     row("Color", color_ok, color_detail)
     md = [f"# Print checks: {name}", "", f"{fmt['name']}: {trim[0]} × {trim[1]} mm, bleed {bleed} mm, "
           f"safe area {safe} mm, margin {margin:g} mm"
