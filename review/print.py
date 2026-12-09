@@ -346,6 +346,85 @@ def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px
         "would reach a keep-clear zone. Check it")
 
 
+QR_JXA = """ObjC.import('CoreImage');
+function run(argv){
+  var img=$.CIImage.imageWithContentsOfURL($.NSURL.fileURLWithPath(argv[0]));
+  var det=$.CIDetector.detectorOfTypeContextOptions($.CIDetectorTypeQRCode,$(),
+    $.NSDictionary.dictionaryWithObjectForKey($.CIDetectorAccuracyHigh,$.CIDetectorAccuracy));
+  var f=det.featuresInImage(img), out=[];
+  for (var i=0;i<f.count;i++) out.push(ObjC.unwrap(f.objectAtIndex(i).messageString));
+  return out.join("\\n");
+}"""
+
+
+def read_qr(png):
+    """The text of the QR code in an image, with the first reader available: zxing-cpp (pip install zxing-cpp,
+    the one the cloud agent installs at run time), OpenCV, or macOS's own detector. None if none is available,
+    "" if a reader ran and found no code."""
+    try:
+        import zxingcpp
+        from PIL import Image
+        r = zxingcpp.read_barcodes(Image.open(png))
+        return r[0].text if r else ""
+    except ImportError:
+        pass
+    try:
+        import cv2
+        text, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.imread(png))
+        return text or ""
+    except ImportError:
+        pass
+    if sys.platform == "darwin" and shutil.which("osascript"):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+            f.write(QR_JXA)
+        r = subprocess.run(["osascript", "-l", "JavaScript", f.name, png], capture_output=True, text=True)
+        os.unlink(f.name)
+        return r.stdout.strip().splitlines()[0] if r.returncode == 0 and r.stdout.strip() else ""
+    return None
+
+
+def qr_scan_check(row, geo, pinfo, full_png, dpi):
+    """A QR code only when the requester asked for one, and it must open exactly their link (booths.md section 4,
+    visual designer, 2026-12-09). The link is in the page's #qd-booth as "qr"; the code is read back from the
+    render, so one that doesn't scan or opens anything else is blocked."""
+    want, codes = geo.get("qr"), pinfo["qr"]
+    if not want and not codes:
+        return
+    if codes and not want:
+        row("QR link", False, "the page has a QR code but #qd-booth doesn't say its link (\"qr\": the requester's link)")
+        return
+    if want and not codes:
+        row("QR link", False, f"#qd-booth asks for a QR code for {want}, but the page has none (.qd-qr)")
+        return
+    from PIL import Image
+    im = Image.open(full_png).convert("L")
+    bad, unread = [], 0
+    for n, q in enumerate(codes):
+        pad = q["w"] * 0.15
+        box = (max(0, int(q["x"] - pad)), max(0, int(q["y"] - pad)),
+               min(im.width, int(q["x"] + q["w"] + pad)), min(im.height, int(q["y"] + q["h"] + pad)))
+        crop = im.crop(box)
+        crop = crop.resize((crop.width * 4, crop.height * 4), Image.NEAREST)
+        path = os.path.join(tempfile.mkdtemp(), f"qr{n}.png")
+        crop.save(path)
+        got = read_qr(path)
+        if got is None:
+            row("QR link", "look", "no QR reader here (pip install zxing-cpp): test-scan it from the proof, it must open " + want)
+            return
+        if got == "":
+            unread += 1
+        elif got != want:
+            bad.append(f"it opens {got}, not {want}")
+    if bad:
+        row("QR link", False, "Blocked: " + "; ".join(bad))
+    elif unread:
+        # At draft resolution a module can be under 4 px; the final render decides.
+        row("QR link", "look" if dpi < 20 else False, f"the QR code didn't scan at {dpi:g} dpi" +
+            (": check it on the final render" if dpi < 20 else ". Blocked: make it again with review/booth/qr.mjs"))
+    else:
+        row("QR link", True, f"scans and opens {want}")
+
+
 def draw_booth_guides(proof, booth, geo, trim, margin, safe, out):
     """The draft guides (booths.md section 8), on a copy of the proof only, never in the PDF: safe area, margin,
     each keep-clear zone by name, the eye-level band and the floor line."""
@@ -756,6 +835,8 @@ def main():
         ("nothing within the safe area of a fold" if not cross else "; ".join(cross[:4])))
     if booth:
         booth_checks(row, booth, geo, meas, pinfo, trim, bleed, PX_PER_MM, PT_PER_PX)
+        if geo is not None:
+            qr_scan_check(row, geo, pinfo, full_png, DPI)
     elif meas["logos"]:
         lh = meas["logos"][0]["rect"]["h"] / PX_PER_MM
         row("Logo size", lh >= 8.4, f"{lh:.1f} mm tall (at least 8.4 mm)")

@@ -19,7 +19,8 @@ The agent runs only on Claude's cloud servers. Nothing is saved on the requester
    - **the vendor's spec sheet, attached in chat. Required** (visual designer, 2026-12-09): without it the agent asks for it again and doesn't start. It never builds a booth from defaults or a guessed size;
    - where it's printed, Europe or US, only if the spec names no color profile (section 7);
    - for each wall: does it stand on the floor or hang, and what covers it (counter, cabinet, TV, furniture);
-   - the copy and partner logos. Never invented; "Write it for me" uses the writing-style and messaging skills.
+   - the copy and partner logos. Never invented; "Write it for me" uses the writing-style and messaging skills;
+   - a QR code? Only if the requester wants one, and then its link, from the requester (visual designer, 2026-12-09).
 2. **Read the spec:** every piece's size, bleed, safe area, keep-clear zones (TV, cut-outs, seams, hardware), dpi, color profile, file format and deadline. Look at every page: many vendor sheets are flattened drawings. Anything missing or contradictory goes to the requester in one message, with what was found (for example labels that don't match the size list, or notes left from another show). Two gaps never block (visual designer, 2026-12-09): **no safe area** (many vendors don't give one): the print margin (section 2) keeps content well inside, and the checks mark the safe area 👀; **no color profile:** the region's standard profile (section 7).
 3. **Three draft previews** of each wall, at `drafts.dpi` (10 dpi, a few seconds each), with the guides drawn on them (section 8). Same copy and content positions; a different look or look variant, all in the booth's one color (section 3). The requester picks one, so nothing in the final file is a surprise (visual designer, 2026-11-27).
 4. **The final render** of the chosen draft only (section 6), then the checks (section 8). Only a file that passes every hard stop is delivered.
@@ -66,7 +67,7 @@ Top to bottom on the page; `booths.tokens.json` says which piece types use which
 | Heading | Yes on walls | The main message, `.qd-title` | Left column, eye level |
 | Supporting text | Optional | Short lines, stats, labels, `.qd-supporting` | Under the heading, or by the TV |
 | Partner or customer logos | Optional | Official SVGs only, never PNGs: first from the repo's [`web/assets/logos/`](../../web/assets/logos/) when it has one, otherwise from the requester (visual designer, 2026-12-09). In [`partner-lockup`](../../brand-components/partner-lockup/) or logo tiles. Labels such as "Trusted by" are the requester's call (product or field marketing); the agent doesn't check them | In the open area, with their line of text |
-| Footer row | Optional | QR code (replaces the button), handle, one short line | QR code `qr.fromFloor` above the floor |
+| Footer row | Optional | QR code (replaces the button), handle, one short line. **A QR code only when the requester asks for one**, for the link they give, never invented, made only with [`review/booth/qr.mjs`](../../review/booth/qr.mjs): vector, black on white, quiet zone, error correction Q (visual designer, 2026-12-09) | QR code `qr.fromFloor` above the floor |
 | Photos, screenshots, Qbot | Never (visual designer, 2026-12-09) | No photos, screenshots or space imagery on booths. No Qbot for now: its files are too small for a wall. The agent says so and offers the look instead | |
 | Guides | Never printed | Bleed, trim, safe area, keep-clear zones, eye level, floor line | Drafts and checks only |
 
@@ -111,6 +112,7 @@ The vendor's spec gives the profile. When it doesn't, the agent uses the standar
 - **Counters and cabinets** (`"piece": "counter"`) (visual designer, 2026-12-09): about 1 m tall, so no floor line (unless the spec gives one), no eye level and no heading; the logo is `logo.counterHeightShare` (12%) of the front's height (hard stop).
 - Contrast, and text on a calm background (the look never behind text).
 - The QR code's size (with 0.5 mm tolerance) and its center height (hard stop).
+- **QR link** (hard stop) (visual designer, 2026-12-09): `print.py` reads the code back from the render; it must open exactly the requester's link (`"qr"` in `#qd-booth`). A code with no link given, a link with no code, or a code that opens anything else is blocked. On a draft that doesn't scan at 10 dpi, a 👀; on the final, a stop.
 - CMYK only, no RGB; no fonts left; no images, or only ones someone added, each at the vendor's dpi or more at its printed size.
 - `check.py`'s social-post checks (grid, title and supporting size, logo size, icons) don't apply to booths: it marks them n/a and leaves them to `print.py` (visual designer, 2026-12-09).
 
