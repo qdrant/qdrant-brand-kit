@@ -24,7 +24,7 @@ Every request is read as three settings (visual designer, 2026-11-27). Take them
 
 ## 2. The image
 
-- **Contour:** one element in the approved style (astronaut, helmet, planet, rocket, Qbot pose), isolated on a plain background, generated through Design Lab ([`brand-assets/imagery/`](../../brand-assets/imagery/)), then cut out.
+- **Contour:** one element in the approved style (astronaut, helmet, planet, rocket, Qbot pose), isolated on a plain background, generated through Design Lab in the Sci-Fi style ([`brand-assets/imagery-scifi/`](../../brand-assets/imagery-scifi/)), then cut out.
 - **Predefined shape:** a full image with its background, by the imagery rules, never split from the background (visual designer, 2026-11-27). Ask Design Lab for calm sky or ground at the top or bottom center, where the logo goes (section 4).
 - **Resolution: 300 ppi at the printed size, a hard stop** ([`README.md`](README.md) section 5). A 1024 px image holds 300 ppi up to about 85 mm. Never enlarged to pass.
 

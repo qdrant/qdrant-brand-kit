@@ -173,7 +173,7 @@ Rules:
 | Background | Hero allowed |
 | --- | --- |
 | A pattern | Qbot **or** a product screen **or** a code block, or nothing |
-| A generated image | Nothing extra. Images are never combined with Qbot ([`brand-assets/imagery/`](../brand-assets/imagery/)) |
+| A generated image | Nothing extra. Images are never combined with Qbot ([`brand-assets/imagery/`](../brand-assets/imagery/), [`imagery-scifi/`](../brand-assets/imagery-scifi/)) |
 
 Never allowed:
 

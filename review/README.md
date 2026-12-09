@@ -2,7 +2,7 @@
 
 Review a creative before it's shown: render it at exact sizes, check it against the repo's rules, and put the results on one contact sheet. For agents and people making creatives, and for testing the repo.
 
-For generated images, also use the image checklist in [`brand-assets/imagery/guidance/review.md`](../brand-assets/imagery/guidance/review.md). A brand taste review (scoring and calibrated likes and dislikes) will be added here later.
+For generated images, also use the image review in [`brand-assets/imagery-scifi/review.md`](../brand-assets/imagery-scifi/review.md) and its `scripts/check-image.py`. A brand taste review (scoring and calibrated likes and dislikes) will be added here later.
 
 **Mechanics only.** These scripts never decide a size, color or layout. Every rule value comes from the repo's own files (`guidelines/layout/layout.tokens.json`, `primitives/typography/typography.tokens.json`, `brand-assets/logo/logo.css`, `primitives/colors/colors.css`). If the repo doesn't give a value, the check says so instead of guessing.
 

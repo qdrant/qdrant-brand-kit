@@ -79,7 +79,7 @@ Start with `AGENTS.md` and follow it: it says what to read and in what order. On
 | --- | --- |
 | Qbot | `brand-assets/mascot/README.md`, `brand-assets/mascot/3d/README.md` |
 | Speakers | `brand-assets/imagery/headshots/README.md`, `brand-components/headshot-card/README.md` or `brand-components/headshot-circle/README.md` |
-| Astronaut or other generated imagery | `brand-assets/imagery/README.md`, `brand-assets/imagery/guidance/images.md` |
+| Astronaut or other generated imagery | `brand-assets/imagery/README.md`, `brand-assets/imagery/guidance/images.md`, and the Sci-Fi style: `brand-assets/imagery-scifi/README.md`, `rules.md`, `prompt.md`, `review.md` |
 | A pattern | `brand-assets/patterns/README.md` and the pattern's preset in `brand-assets/patterns/presets/` |
 | A button | `brand-components/button/README.md` |
 | A partner logo | `brand-components/partner-lockup/README.md` |
@@ -149,8 +149,9 @@ Use the **Qdrant Design Lab connector** (an MCP server: a connector in Claude, a
 
 1. **Astronaut or space-themed imagery:** generate a new image for every creative that uses it.
 2. **A new Qbot pose:** only when the person asks for a pose the approved ones don't have.
-3. **`create_asset`:** ask for the image only, no text, with the sizes and what the content is about. Then `get_asset` until it's waiting. Answer Design Lab's questions yourself when the request already answers them; pass on only the ones you can't, together in one pop-up, and send the answers back with `reply`. If a `reply` comes back with the same questions again, call `get_asset` once before replying a second time, so the go-ahead isn't sent twice. One set per request.
-4. Download the image into your temporary folder and pick the option that best fits the repo's image rules (`brand-assets/imagery/` and `guidelines/README.md` section 5).
+3. **Astronaut or space imagery: build the prompt first** with `node brand-assets/imagery-scifi/scripts/build-prompt.mjs "<the scene>"`. Indigo, unless the person asked for amaranth or teal (`--color`). If it refuses the request, tell the person its reason in one short line and offer what it suggests. Send Design Lab the built prompt and its references, in order, as `brand-assets/imagery-scifi/design-lab.md` says.
+4. **`create_asset`:** ask for the image only, no text, with the sizes and what the content is about. Then `get_asset` until it's waiting. Answer Design Lab's questions yourself when the request already answers them; pass on only the ones you can't, together in one pop-up, and send the answers back with `reply`. If a `reply` comes back with the same questions again, call `get_asset` once before replying a second time, so the go-ahead isn't sent twice. One set per request.
+5. Download the image into your temporary folder, review each option with `brand-assets/imagery-scifi/review.md` and its `scripts/check-image.py`, and pick the one that best fits the repo's image rules (`brand-assets/imagery-scifi/`, `brand-assets/imagery/` and `guidelines/README.md` section 5).
 
 If the connector isn't connected, use the web app in the browser: https://qdrant-design-lab.vercel.app/
 
