@@ -36,7 +36,7 @@ export const steps = defineSection<StepsProps>({
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description? }", note: "The heading block." },
-      { name: "steps", type: "{ label?, title?, text, icon? }[]", note: "The steps. icon (proposal): a Lucide icon on the step's tile in place of its number." },
+      { name: "steps", type: "{ label?, title?, text, icon?, link? }[]", note: "The steps. icon (proposal): a Lucide icon on the step's tile in place of its number. link (proposal): one arrow link under the text." },
       { name: "layout", type: '"row" | "list"', note: "Side by side, or down a line beside the heading." },
     ],
   },

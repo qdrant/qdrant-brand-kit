@@ -15,6 +15,7 @@ import { FeatureTabs } from "../sections/feature-tabs"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
+import { Steps } from "../sections/steps"
 import { TurboQuantRotate } from "../visuals/diagrams/turboquant-rotate"
 import {
   FilteringDiagram,
@@ -97,7 +98,7 @@ export function VectorSearchRelaunchPage() {
         </>
       )}
       {version === "timeline" && (
-        <FeatureGrid appearance="index" marker="none" header={{ title: eras.title, description: eras.description }} items={eras.items} />
+        <Steps layout="row" header={{ title: eras.title, description: eras.description }} steps={eras.steps} />
       )}
       {version !== "pillars" && (
         <>

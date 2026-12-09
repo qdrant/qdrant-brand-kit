@@ -1,5 +1,7 @@
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import type { Link } from "../content/site"
+import { ArrowLink } from "../lib/arrow-link"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
@@ -11,7 +13,8 @@ export type StepsProps = SectionProps & {
   header: HeaderProps
   // icon (proposal, PMM 2026-12-09): a Lucide icon on the step's tile in place of its number, for stages that explain
   // how something works and aren't a count of things to do (the FPO design registry's icon flow).
-  steps: { label?: string; title?: string; text: string; icon?: string }[]
+  // link (proposal, PMM 2026-12-09): one arrow link under a step's text, for a stage with a story or docs page behind it.
+  steps: { label?: string; title?: string; text: string; icon?: string; link?: Link }[]
   // row: steps side by side on a line through their numbers. list: steps down a line, beside the heading. The cells
   // and the pipeline left on 2026-12-03 (design lead).
   layout?: "row" | "list"
@@ -54,6 +57,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
               {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
               {s.title && <h3 className={heading.card}>{s.title}</h3>}
               <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
+            {s.link && <ArrowLink href={s.link.href}>{s.link.label}</ArrowLink>}
             </li>
           ))}
         </ol>
@@ -75,6 +79,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
             {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
             {s.title && <h3 className={heading.card}>{s.title}</h3>}
             <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
+            {s.link && <ArrowLink href={s.link.href}>{s.link.label}</ArrowLink>}
           </li>
         ))}
       </ol>
