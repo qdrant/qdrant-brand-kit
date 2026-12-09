@@ -87,6 +87,7 @@ export function FrameView({
         style={{ height: height * scale, width: width * scale, maxWidth: "100%" }}
       >
         <iframe
+          allow="clipboard-write"
           title={`${section} ${variant} ${theme}`}
           ref={frameRef}
           src={frameUrl}

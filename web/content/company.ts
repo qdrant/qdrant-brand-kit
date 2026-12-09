@@ -10,8 +10,9 @@ export type Person = { name: string; role: string }
 // A community profile. `photo` is a photo of the person, loaded from qdrant.tech (photos of people stay photos;
 // design lead, 2026-12-02); without one the card shows initials. `location` and `linkedin` as the site gives them.
 export type Profile = Person & { bio?: string; distinguished?: boolean; photo?: string; location?: string; linkedin?: string }
-// `logo`: its id in content/brand-logos.ts; without one the name stands in, set as text.
-export type Partner = { name: string; text: string; logo?: string; link?: Link }
+// `logo`: its id in content/brand-logos.ts; without one the name stands in, set as text. `mark`: the logo is a symbol
+// alone (Azure's, Airnauts'), so the name sits beside it.
+export type Partner = { name: string; text: string; logo?: string; mark?: boolean; link?: Link }
 export type PartnerGroup = { title: string; text: string; partners: Partner[] }
 // A way to join: a Lucide icon, or `mark`, a social mark in web/assets/social (github, discord, x).
 export type Channel = { title: string; text: string; icon?: string; mark?: string; link?: Link }
@@ -49,34 +50,34 @@ export const partnerDirectory = {
       title: "Cloud Service Providers",
       text: "Run Qdrant on the cloud platform your team already uses.",
       partners: [
-        { name: "AWS", text: "Run Qdrant Cloud on Amazon Web Services, and choose to subscribe through AWS Marketplace.", link: { label: "Get started for free", href: "https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg?sr=0-1&ref_=beagle&applicationId=AWS-Marketplace-Console" } },
-        { name: "Google Cloud", text: "Run Qdrant Cloud on Google Cloud, and choose to subscribe through Google Cloud Marketplace.", link: { label: "Get started for free", href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant?project=qdrant-public" } },
-        { name: "Microsoft Azure", text: "Run Qdrant Cloud on Microsoft Azure, and choose to subscribe through Azure Marketplace.", link: { label: "Get started for free", href: "https://azuremarketplace.microsoft.com/en-en/marketplace/apps/qdrantsolutionsgmbh1698769709989.qdrant-db" } },
+        { name: "AWS", logo: "partners/aws", text: "Run Qdrant Cloud on Amazon Web Services, and choose to subscribe through AWS Marketplace.", link: { label: "Get started for free", href: "https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg?sr=0-1&ref_=beagle&applicationId=AWS-Marketplace-Console" } },
+        { name: "Google Cloud", logo: "partners/google-cloud", text: "Run Qdrant Cloud on Google Cloud, and choose to subscribe through Google Cloud Marketplace.", link: { label: "Get started for free", href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant?project=qdrant-public" } },
+        { name: "Microsoft Azure", logo: "partners/azure", mark: true, text: "Run Qdrant Cloud on Microsoft Azure, and choose to subscribe through Azure Marketplace.", link: { label: "Get started for free", href: "https://azuremarketplace.microsoft.com/en-en/marketplace/apps/qdrantsolutionsgmbh1698769709989.qdrant-db" } },
       ],
     },
     {
       title: "Implementation Partners",
       text: "Experts who design, build, and ship vector search and AI applications with Qdrant.",
       partners: [
-        { name: "Airnauts", text: "Airnauts is a digital product agency with offices in Warsaw, New York, and Paris that combines strategy, design, and technology." },
+        { name: "Airnauts", logo: "partners/airnauts", mark: true, text: "Airnauts is a digital product agency with offices in Warsaw, New York, and Paris that combines strategy, design, and technology." },
         { name: "Antz AI", text: "Antz AI is an agentic AI consulting and automation company based in Hyderabad, India." },
-        { name: "Bloomteq", text: "Bloomteq is an enterprise software and product development company based in Sarajevo, Bosnia and Herzegovina." },
-        { name: "dida", text: "dida is a Berlin-based AI company that develops tailor-made AI software for process automation." },
-        { name: "LAB3", text: "LAB3 is an AI and cloud consulting company headquartered in Seongnam, South Korea, serving public sector and enterprise customers." },
-        { name: "Pento", text: "Pento is an AI and machine learning consulting company serving clients across the Americas." },
+        { name: "Bloomteq", logo: "partners/bloomteq", text: "Bloomteq is an enterprise software and product development company based in Sarajevo, Bosnia and Herzegovina." },
+        { name: "dida", logo: "partners/dida", text: "dida is a Berlin-based AI company that develops tailor-made AI software for process automation." },
+        { name: "LAB3", logo: "partners/lab3", text: "LAB3 is an AI and cloud consulting company headquartered in Seongnam, South Korea, serving public sector and enterprise customers." },
+        { name: "Pento", logo: "partners/pento", text: "Pento is an AI and machine learning consulting company serving clients across the Americas." },
       ],
     },
     {
       title: "Resell Partners",
       text: "Local partners who sell, license, and support Qdrant in your region.",
       partners: [
-        { name: "Aman Group", text: "Aman Group is an international IT group with offices in Israel, Europe, the United States, and Australia." },
-        { name: "boxxe", text: "boxxe is a UK tech solutions provider based in York, England, serving public and corporate sector organizations." },
+        { name: "Aman Group", logo: "partners/aman", text: "Aman Group is an international IT group with offices in Israel, Europe, the United States, and Australia." },
+        { name: "boxxe", logo: "partners/boxxe", text: "boxxe is a UK tech solutions provider based in York, England, serving public and corporate sector organizations." },
         { name: "Genesis Data Culture", text: "Genesis Data Culture is an AI and data analytics company based in São José dos Campos, Brazil." },
-        { name: "Hewlett Packard Enterprise", text: "Hewlett Packard Enterprise (HPE) is a global technology company that helps organizations use AI, cloud, and networking to turn data into results." },
-        { name: "Tata Communications", text: "Tata Communications, part of the Tata Group, is a global digital ecosystem enabler serving enterprises in more than 190 countries and territories." },
+        { name: "Hewlett Packard Enterprise", logo: "partners/hpe", text: "Hewlett Packard Enterprise (HPE) is a global technology company that helps organizations use AI, cloud, and networking to turn data into results." },
+        { name: "Tata Communications", logo: "partners/tata-communications", text: "Tata Communications, part of the Tata Group, is a global digital ecosystem enabler serving enterprises in more than 190 countries and territories." },
         { name: "Tegara Corporation", text: "Tegara Corporation is a research and development platform company based in Hamamatsu, Japan, that has supported developers since 1991." },
-        { name: "tkxel", text: "tkxel is a technology partner with offices in the United States, Saudi Arabia, Portugal, and Pakistan." },
+        { name: "tkxel", logo: "partners/tkxel", text: "tkxel is a technology partner with offices in the United States, Saudi Arabia, Portugal, and Pakistan." },
       ],
     },
   ] as PartnerGroup[],

@@ -33,17 +33,16 @@ export const cta = defineSection<CtaProps>({
       name: "Command",
       description: "The title as a command at a prompt, in a terminal window, with a blinking caret.",
       props: { layout: "command", ...closingCta, secondary: navActions.contact },
-      proposal:
-        "The closing line already speaks like a console (\"Awaiting Your Command\"), so the CTA becomes one: a window bar, a prompt, the title with a caret that blinks in steps like the nodes, the description as a comment. The terminal is the developer's home; Bird's and Supabase's pages put code at the close, this puts the call itself there.",
     },
   ],
   docs: {
     use: [
       "Centered once, at the end of a page, before the footer.",
       "Panel or band in the middle of a long page, after the section that earns the click.",
+      "Command to close a page whose closing line speaks like a console, as Engines Ready. Awaiting Your Command. does (approved by the design lead, 2026-12-04).",
     ],
     rules: [
-      "One primary action. A second action is the secondary button and goes to a person (Contact Us) or a calculator.",
+      "One primary action, never two side by side. A second action is the secondary button. When one of them is to sign up, contact us or log in, it's the primary, ranked sign up, then contact, then log in, and the other steps down to secondary (design lead, 2026-12-04).",
       "No glows or patterns for now (design lead, 2026-11-21); they come in a later style stage.",
     ],
     anatomy: [
@@ -52,7 +51,7 @@ export const cta = defineSection<CtaProps>({
       { part: "Actions", note: "Primary, then an optional secondary button." },
     ],
     props: [
-      { name: "layout", type: '"centered" | "panel" | "band"', note: "Closing, framed, slim, or a command in a terminal (proposed)." },
+      { name: "layout", type: '"centered" | "panel" | "band" | "command"', note: "Closing, framed, slim, or a command in a terminal." },
       { name: "title, description", type: "string", note: "title is required." },
       { name: "primary, secondary", type: "{ label, href }", note: "primary is required." },
     ],

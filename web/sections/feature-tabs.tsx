@@ -35,13 +35,13 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
   if (item?.visual && item.visualFrame === "none") return <div className={cn("flex w-full min-w-0 justify-center", end && "lg:justify-end")}>{item.visual}</div>
   if (item?.visual) {
     return (
-      <div className={cn("web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+6px)]", end && "lg:mr-0")}>
+      <div className={cn("web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+4px)]", end && "lg:mr-0")}>
         <Plate className="overflow-hidden rounded-xl">{item.visual}</Plate>
       </div>
     )
   }
   return (
-    <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+    <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
       <MediaFrame label={item?.title ?? "Image"} className="web-plate" />
     </div>
   )
@@ -101,7 +101,7 @@ export function FeatureTabs({ header, items, layout = "vertical", theme, surface
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-(--qd-layout-column-gap)">
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
         <ul role="tablist" aria-orientation="vertical" className="flex flex-col border-l border-(--web-line)">
           {items.map((item, i) => {
             const on = i === active

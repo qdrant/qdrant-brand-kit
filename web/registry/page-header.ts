@@ -41,7 +41,7 @@ export const pageHeader = defineSection<PageHeaderProps>({
       "It's compact (80px of padding) so the page's content starts high.",
     ],
     anatomy: [
-      { part: "Kicker", note: "Mono capitals with the node. Optional." },
+      { part: "Kicker", note: "Mono capitals led by the brandmark's cube. Optional." },
       { part: "Title", note: "The page's H1." },
       { part: "Description", note: "A line or two. Optional." },
       { part: "Search or actions", note: "A search field (search layout; lib/search-field.tsx, 40px tall, the icon 12px in), or up to two buttons." },

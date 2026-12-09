@@ -23,7 +23,7 @@ export const caseStudies = defineSection<CaseStudiesProps>({
     {
       id: "featured",
       name: "Featured story",
-      description: "One story at full width: media, summary, quote, figures and a link (Deutsche Telekom, Customers).",
+      description: "One story at full width: media, then the logo and summary at the top and the figures and a link at the bottom (Deutsche Telekom, Customers).",
       props: {
         layout: "featured",
         header: { kicker: featuredStory.kicker, title: featuredStory.title, action: featuredStory.action },
@@ -38,19 +38,19 @@ export const caseStudies = defineSection<CaseStudiesProps>({
     ],
     rules: [
       "Only figures and lines the site states, each with its case study link.",
-      "The figure is mono and large; never in the accent.",
-      "Company names are text until their logo files are exported from the Figma.",
+      "A card's figure and what it measures are one heading, 24px, all in the primary text color (design lead, 2026-12-03). The featured story's figures are large and mono, in the primary text color like every large number (design lead, 2026-12-04; indigo before). Never in the accent.",
+      "Each card and the featured story show the company's logo from the customer logo library, in the primary text color, 28px tall on a card and 30px in the featured story (design lead, 2026-12-03); the name as text only while its logo isn't in the library.",
       "The featured story's media is a placeholder until the page supplies the image.",
     ],
     anatomy: [
       { part: "Heading", note: "Kicker, title and an optional action." },
-      { part: "Card", note: "Company, figure, what it measures, the line, a link, and a footer with the category." },
-      { part: "Featured story", note: "Media on the left; company, summary, quote, figures in cells and a link on the right." },
+      { part: "Card", note: "Logo, one heading with the figure and what it measures, the line, a link, and a footer with the category." },
+      { part: "Featured story", note: "Media on the left; logo and summary at the top and the figures in cells and a link at the bottom on the right, the space between them empty; no quote." },
     ],
     props: [
       { name: "layout", type: '"cards" | "featured"', note: "Cards or one story." },
       { name: "items", type: "{ company, metric, metricLabel?, text, category?, detail?, link }[]", note: "The cards." },
-      { name: "story", type: "{ company, summary?, quote?, metrics?, link, mediaLabel?, visual? }", note: "The featured story; visual is the real image for its media (a logo on a plate)." },
+      { name: "story", type: "{ company, logo?, summary?, metrics?, link, mediaLabel?, visual? }", note: "The featured story; logo is the company's id in the logo library; visual is the real image for its media (a logo on a plate)." },
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "Optional." },
     ],
   },

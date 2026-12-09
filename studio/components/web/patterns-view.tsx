@@ -189,6 +189,7 @@ function PatternDetail({
           <SurfaceStage p={p} theme={theme} tone={tone} large />
         ) : (
           <iframe
+            allow="clipboard-write"
             key={`${theme}-${tone}`}
             title={`${p.name}, ${theme}, in detail`}
             src={frameSrc("", "", theme, key, {

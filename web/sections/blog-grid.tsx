@@ -17,7 +17,6 @@ import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { SearchField } from "../lib/search-field"
-import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
@@ -51,43 +50,38 @@ function Meta({ post }: { post: Post }) {
   )
 }
 
-function PostCard({ post, images, size = "md", className }: { post: Post; images: boolean; size?: "md" | "lg" | "row"; className?: string }) {
+// A post without a card (design lead, 2026-12-05): its image, then its text straight on the section, so the posts
+// read as a clean listing instead of a wall of plates. The image keeps its frame; nothing else does.
+function PostItem({ post, images, size = "md", className }: { post: Post; images: boolean; size?: "md" | "lg" | "row"; className?: string }) {
   const row = size === "row"
   // A post's own thumbnail (a JPG, the one raster image the website allows, 2026-11-26) or visual, else a placeholder
   // while images are on.
   const media = post.visual ?? (post.image ? <img src={post.image} alt="" loading="lazy" className="size-full object-cover" /> : null)
+  const frame = cn("rounded-xl", row ? "aspect-[4/3] rounded-lg" : "aspect-[16/9]")
   return (
-    <Plate as="article" className={cn("group flex rounded-xl", row ? "flex-row gap-4 p-4" : "flex-col", className)}>
+    <article className={cn("group relative flex", row ? "flex-row gap-5" : "flex-col gap-5", className)}>
       {(media || images) && (
-        <div className={cn("shrink-0", row ? "w-28 sm:w-40" : "p-1.5 pb-0")}>
-          {media ? (
-            <div className={cn("overflow-hidden", row ? "aspect-[4/3] rounded-lg" : "aspect-[16/9] rounded-[calc(var(--radius-xl)-4px)]")}>
-              {media}
-            </div>
-          ) : (
-            <MediaFrame
-              label={row ? "Image" : "Post image"}
-              className={cn(row ? "aspect-[4/3] rounded-lg" : "rounded-[calc(var(--radius-xl)-4px)]", size === "lg" && "aspect-[16/9]")}
-            />
-          )}
+        <div className={cn("shrink-0", row && "w-28 sm:w-40")}>
+          {media ? <div className={cn("web-plate overflow-hidden", frame)}>{media}</div> : <MediaFrame label={row ? "Image" : "Post image"} className={frame} />}
         </div>
       )}
-      <div className={cn("flex flex-1 flex-col gap-2", !row && (size === "lg" ? "p-6 lg:p-8" : "p-6"), row && "min-w-0")}>
+      <div className={cn("flex flex-1 flex-col gap-2", row && "min-w-0")}>
         {post.tag && <p className={cn(type.xsmall, "font-mono uppercase")}>{post.tag}</p>}
         <h3 className={cn(size === "lg" ? `${type.h6} md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height)` : row ? heading.item : heading.card)}>
-          {/* The whole card is the link: the title's link stretches over it. */}
+          {/* The whole post is the link: the title's link stretches over it. */}
           <a href={post.href} className="web-link-quiet outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline">
             {post.title}
           </a>
         </h3>
         {post.excerpt && !row && (
-          <p className={cn(size === "lg" ? type.body : type.small, "line-clamp-3")}>
+          // The excerpt runs the post's full width, past the reading measure: the post's width holds it (2026-12-05).
+          <p className={cn(size === "lg" ? type.body : type.small, "line-clamp-3 max-w-none")}>
             <Inline text={post.excerpt} />
           </p>
         )}
         <Meta post={post} />
       </div>
-    </Plate>
+    </article>
   )
 }
 
@@ -130,8 +124,8 @@ function Pages({ current, total, base }: { current: number; total: number; base:
   )
 }
 
-// Blog posts (2026-11-21): cards with an image slot, an optional tag in mono, the title, a line and who wrote it
-// when. Featured puts the newest post large beside the next ones, for the top of the blog; grid lists the rest.
+// Blog posts (2026-11-21): an image slot, an optional tag in mono, the title, a line and who wrote it when, on the
+// section without cards (2026-12-05). Featured puts the newest post large beside the next ones, for the top of the blog; grid lists the rest.
 export function BlogGrid({
   layout = "grid",
   header,
@@ -177,21 +171,23 @@ export function BlogGrid({
         />
       )}
       {layout === "featured" && featured ? (
-        <div className="grid gap-(--web-card-gap) lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <PostCard post={featured} images={images} size="lg" />
-          <ul className="flex flex-col gap-(--web-card-gap)">
+        // The newest post beside the next ones, those one under another between hairlines (2026-12-05).
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-x-(--web-split-gap)">
+          <PostItem post={featured} images={images} size="lg" />
+          <ul className="flex flex-col divide-y divide-(--web-line)">
             {posts.map((post) => (
-              <li key={post.href} className="flex flex-1">
-                <PostCard post={post} images={images} size="row" className="flex-1" />
+              <li key={post.href} className="py-6 first:pt-0 last:pb-0">
+                <PostItem post={post} images={images} size="row" />
               </li>
             ))}
           </ul>
         </div>
       ) : (
-        <ul className="grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-3">
+        // Columns 24px apart, the layout's column gap, and rows 48px apart, since the posts have no cards (2026-12-05).
+        <ul className="grid gap-x-(--qd-layout-column-gap) gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <li key={post.href} className="flex">
-              <PostCard post={post} images={images} className="flex-1" />
+              <PostItem post={post} images={images} className="flex-1" />
             </li>
           ))}
         </ul>

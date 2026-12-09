@@ -64,7 +64,7 @@ export function IdTrackerTiers() {
               <span className="min-h-9 text-(--web-scene-label) uppercase @lg:min-h-0">
                 {tier}
               </span>
-              <span className="flex h-10 items-center justify-center self-center rounded-md border border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_14%,var(--web-scene-surface))] px-2 whitespace-nowrap text-(--web-indigo-text) @lg:w-full @lg:max-w-[8.75rem] @lg:px-3">
+              <span className="flex h-10 items-center justify-center self-center rounded-md border web-tint-light border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_14%,var(--web-scene-surface))] [--tint-light:var(--web-scene-glow)] px-2 whitespace-nowrap text-(--web-indigo-text) @lg:w-full @lg:max-w-[8.75rem] @lg:px-3">
                 {setting}
               </span>
               <span className="text-center text-(--web-scene-label)">

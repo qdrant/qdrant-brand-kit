@@ -125,7 +125,7 @@ function Row({ size }: { size: Size }) {
         className={cn(
           "flex h-5 items-center justify-center rounded-[3px] border",
           size.turbo
-            ? "border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_14%,var(--web-scene-surface))] text-(--web-indigo-text)"
+            ? "web-tint-light border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_14%,var(--web-scene-surface))] [--tint-light:var(--web-scene-glow)] text-(--web-indigo-text)"
             : "border-(--web-scene-line) bg-(--web-scene-surface) text-(--web-scene-label)"
         )}
         style={{ width: size.bits * 4 }}

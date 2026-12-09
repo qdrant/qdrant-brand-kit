@@ -21,6 +21,21 @@ export const filteredSearchControls = {
   download: { text: "Download raw data:", link: { label: "here", href: "https://qdrant.tech/benchmarks/filter-result-2023-02-03.json" } as Link },
 }
 
+// The datasets in the order of the page's Dataset menu, the first one shown (read 2026-12-05).
+export const filteredSearchDatasets = [
+  "keyword-100",
+  "range-100",
+  "int-2048",
+  "100-kw-small-vocab",
+  "keyword-2048",
+  "geo-radius-100",
+  "range-2048",
+  "geo-radius-2048",
+  "int-100",
+  "h-and-m-2048",
+  "arxiv-titles-384",
+]
+
 // One row per engine and dataset; a dataset's "-filters" and "-no-filters" runs are the two plot values.
 export type FilterResult = { engine: string; dataset: string; rps: number; precision: number; meanTime: number; p95Time: number; p99Time: number }
 

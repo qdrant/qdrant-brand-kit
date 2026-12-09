@@ -98,4 +98,48 @@ export const webPageComponents: Record<string, Page> = {
     () => import("@qdrant/web/pages/contact"),
     (m) => m.ContactPage
   ),
+  "privacy-policy": lazy(
+    () => import("@qdrant/web/pages/legal"),
+    (m) => m.PrivacyPolicyPage
+  ),
+  terms: lazy(
+    () => import("@qdrant/web/pages/legal"),
+    (m) => m.TermsPage
+  ),
+  impressum: lazy(
+    () => import("@qdrant/web/pages/legal"),
+    (m) => m.ImpressumPage
+  ),
+  "recruitment-privacy-policy": lazy(
+    () => import("@qdrant/web/pages/legal"),
+    (m) => m.RecruitmentPrivacyPolicyPage
+  ),
+  subscribe: lazy(
+    () => import("@qdrant/web/pages/subscribe"),
+    (m) => m.SubscribePage
+  ),
+  "subscribe-confirmation": lazy(
+    () => import("@qdrant/web/pages/subscribe"),
+    (m) => m.SubscribeConfirmationPage
+  ),
+  demo: lazy(
+    () => import("@qdrant/web/pages/demo"),
+    (m) => m.DemoPage
+  ),
+  customers: lazy(
+    () => import("@qdrant/web/pages/customers"),
+    (m) => m.CustomersPage
+  ),
+  about: lazy(
+    () => import("@qdrant/web/pages/about"),
+    (m) => m.AboutPage
+  ),
+  "brand-resources": lazy(
+    () => import("@qdrant/web/pages/brand-resources"),
+    (m) => m.BrandResourcesPage
+  ),
+  "filtered-search-benchmark": lazy(
+    () => import("@qdrant/web/pages/filtered-search-benchmark"),
+    (m) => m.FilteredSearchBenchmarkPage
+  ),
 }

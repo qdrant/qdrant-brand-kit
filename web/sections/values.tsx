@@ -43,7 +43,7 @@ export function Values({ header, items, layout = "numbered", tones = "mixed", th
       {layout === "numbered" ? (
         <ol className={cn("web-grid grid-cols-1", cols(items.length))}>
           {items.map((item, i) => (
-            <li key={item.title} className="flex flex-col gap-10 px-6 py-8 lg:gap-16">
+            <li key={item.title} className="flex flex-col gap-10 px-(--web-rail-gap) py-8 lg:gap-16">
               <span className="flex items-center gap-3 font-mono text-sm text-muted-foreground">
                 <Node />
                 {String(i + 1).padStart(2, "0")}
@@ -58,7 +58,7 @@ export function Values({ header, items, layout = "numbered", tones = "mixed", th
       ) : (
         <ul className={cn("grid grid-cols-1 gap-(--web-card-gap)", cols(items.length))}>
           {items.map((item, i) => (
-            <Plate as="li" simple key={item.title} className="flex flex-col gap-4 rounded-xl p-6">
+            <Plate as="li" key={item.title} className="flex flex-col gap-4 rounded-xl p-6">
               <IconTile name={item.icon} tone={tones === "mixed" ? toneAt(i) : tones} />
               <div className="flex flex-col gap-2">
                 <h3 className={heading.card}>{item.title}</h3>

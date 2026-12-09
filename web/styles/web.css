@@ -18,12 +18,17 @@
   --web-surface-highlight: var(--qd-color-background-highlight);
   --web-surface-raised: var(--qd-color-background-raised);
   --web-surface-raised-card: var(--qd-color-background-overlay);
+  /* The kicker's cube softer on light, its sides a step lighter, so it blends a little (design lead, 2026-12-03). */
+  --web-cube-top: var(--qd-color-amaranth-400);
+  --web-cube-left: var(--qd-color-amaranth-500);
+  --web-cube-right: var(--qd-color-amaranth-700);
 }
 [data-web][data-theme="dark"],
 [data-web] [data-theme="dark"],
 [data-theme="dark"] [data-web] {
   /* Cards a touch darker than neutral-925, 40% of the way to the page's neutral-950, for a quieter, more modern
-     site (design lead, 2026-11-22). The palette has no step between them, so it's a mix of the two. */
+     site (design lead, 2026-11-22; 10% darker again for part of 2026-12-05, reverted that day). The palette has no
+     step between them, so it's a mix of the two. */
   --web-surface-card: color-mix(in oklab, var(--qd-color-neutral-925) 60%, var(--qd-color-neutral-950));
   --web-surface-popover: var(--qd-color-neutral-925);
   --web-surface-highlight: var(--qd-color-neutral-900);
@@ -32,6 +37,10 @@
      from the page (the marketing designer's proof of concept, liked by the design lead, 2026-12-01): its fill against
      the page goes from 1.14:1 to 1.59:1, its label stays 11.2:1. Light keeps its white raised button. */
   --qd-ui-button-secondary-fill: var(--qd-color-neutral-800);
+  /* The kicker's cube one step darker on dark, so it blends a little (design lead, 2026-12-03). */
+  --web-cube-top: var(--qd-color-amaranth-500);
+  --web-cube-left: var(--qd-color-amaranth-700);
+  --web-cube-right: var(--qd-color-amaranth-900);
 }
 [data-web],
 [data-web] [data-theme],
@@ -46,6 +55,15 @@
   --secondary: var(--qd-ui-highlight);
   --muted: var(--qd-ui-highlight);
   --sidebar: var(--qd-ui-card);
+}
+/* Fields are 40px on the website, one spacing step over the design system's 36px, for accessibility: a larger target
+   and more room around the text (design lead, 2026-12-05). Every input, select, input group and the line to copy,
+   which is drawn like one. Product screens shown on a page keep the product's 36px. */
+[data-web],
+[data-web][data-context],
+[data-web] [data-theme]:not([data-context="product"], [data-context="product"] *),
+[data-web] [data-context="marketing"] {
+  --qd-ui-input-height: calc(var(--spacing) * 10);
 }
 [data-web][data-surface="raised"],
 [data-web] [data-surface="raised"] {
@@ -75,15 +93,21 @@
 }
 [data-web],
 [data-web] [data-theme] {
+  /* Which theme a part sits in, for a value CSS variables can't pick on their own (a brand's own color per theme,
+     .web-brand-mark): one is a space, the other invalid, so var(--web-if-dark) x is x on dark and invalid on light. */
+  --web-if-dark: ;
+  --web-if-light: initial;
   --web-line-mix: 8%;
   --web-line: color-mix(in oklab, var(--foreground) 8%, transparent);
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
-  /* Cards' edge (design lead, 2026-11-24): one step under the strong line, about neutral-850 over a card. */
-  --web-plate-edge: color-mix(in oklab, var(--foreground) 11%, transparent);
-  --web-plate-top: color-mix(in oklab, var(--foreground) 2%, var(--card));
+  /* The browser window frame's 1px light inside its top edge (visuals/browser-window.tsx); cards have none since
+     2026-12-03. */
   --web-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
   --web-plate-shadow: 0 0 0 0 transparent;
-  --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
+  /* A tray's band, the text color at 1% on dark, so it sits at about the cards' color and the tray and its card mix
+     into one container (design lead, 2026-12-05; 2.5% until then, which read lighter than the cards while they were
+     10% darker; the cards went back that day and the tray stayed at 1%). */
+  --web-tray: color-mix(in oklab, var(--foreground) 1%, transparent);
   /* A tray's outer line, quieter than the page's lines so the frame recedes behind what it holds (design lead,
      2026-12-01; it was --web-line, 8% on dark and 9% on light). */
   --web-tray-edge: color-mix(in oklab, var(--foreground) 5%, transparent);
@@ -91,12 +115,11 @@
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
 [data-theme="light"] [data-web] {
+  --web-if-dark: initial;
+  --web-if-light: ;
   --web-line-mix: 9%;
   --web-line: color-mix(in oklab, var(--foreground) 9%, transparent);
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
-  /* About neutral-100 over a white card, one step under the strong line's neutral-200. */
-  --web-plate-edge: color-mix(in oklab, var(--foreground) 10%, transparent);
-  --web-plate-top: var(--card);
   --web-highlight: rgb(255 255 255 / 0.9);
   --web-plate-shadow: 0 1px 2px rgb(7 11 17 / 0.04), 0 4px 12px -4px rgb(7 11 17 / 0.05);
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
@@ -104,10 +127,13 @@
 }
 
 /* The gap between cards side by side or stacked (bento tiles, card grids, result cards): one step under the layout's
-   column gap, 16px instead of 24px (design lead, 2026-11-26). Columns of a layout (text beside media) keep
-   --qd-layout-column-gap. */
+   column gap, 16px instead of 24px (design lead, 2026-11-26).
+   The gap between two blocks side by side, from lg (a heading beside its content, text beside code or media, a list,
+   a form or a visual, a split heading, a sidebar beside an article): 64px, the same everywhere (design lead,
+   2026-12-03; the layout's 24px column gap until then, which read too tight). Under lg they stack with their own gap. */
 :root {
   --web-card-gap: var(--qd-spacing-16);
+  --web-split-gap: var(--qd-spacing-64);
 }
 
 .web-seam {
@@ -159,29 +185,26 @@
 /* Every node is filled in indigo, with no outline, like the pipeline's (design lead, 2026-12-02; hollow until then,
    with indigo only for the active one). A quiet node, not the current item of a list that has one, is filled in a
    softer indigo mixed into the section's background, so it stays opaque and a line under it still stops at its edge. */
+/* A node takes --web-hex-fill when it marks something with its own color (a changelog entry's product, design lead,
+   2026-12-05); indigo otherwise. */
 .web-hex polygon {
-  fill: var(--web-indigo);
+  fill: var(--web-hex-fill, var(--web-indigo));
   transition: fill 150ms;
 }
 .web-hex-quiet polygon {
-  fill: color-mix(in oklab, var(--web-indigo) 45%, var(--background));
+  fill: color-mix(in oklab, var(--web-hex-fill, var(--web-indigo)) 45%, var(--background));
 }
-/* A kicker's node is alive (design lead, 2026-11-22; only the kicker's since 2026-11-24, the rest are still): it
-   blinks like the telemetry mark on the Space page, a hard step to 25% and back every 2s, each at its own offset
-   (--web-node-delay, set by Node). Still for reduced motion. */
-@keyframes web-node-blink {
-  50% {
-    opacity: 0.25;
-  }
+/* A kicker's mark is the brandmark's inner cube (Cube in lib/node.tsx, design lead, 2026-12-03): its faces in amaranth,
+   apart so they read at 10px, and softened into the page: the sides a step lighter on light (400, 500, 700) and every
+   face a step darker on dark (500, 700, 900), set with the surfaces above (design lead, 2026-12-03; 400, 600, 800 on both before). */
+.web-cube-top {
+  fill: var(--web-cube-top, var(--qd-color-amaranth-400));
 }
-.web-hex-blink {
-  animation: web-node-blink 2s step-end infinite;
-  animation-delay: var(--web-node-delay, 0s);
+.web-cube-left {
+  fill: var(--web-cube-left, var(--qd-color-amaranth-600));
 }
-@media (prefers-reduced-motion: reduce) {
-  .web-hex-blink {
-    animation: none;
-  }
+.web-cube-right {
+  fill: var(--web-cube-right, var(--qd-color-amaranth-800));
 }
 .web-cells {
   border-block: 1px solid var(--web-line);
@@ -192,7 +215,9 @@
 [data-web] {
   --web-node-gap: 8px;
 }
-.web-hex-clear {
+/* A number's tile on a line (the steps' row and list, design lead, 2026-12-03) keeps the same 8px clear of it. */
+.web-hex-clear,
+.web-tile-clear {
   outline: var(--web-node-gap) solid var(--background);
 }
 /* The gap between the content container and the rails (design lead, 2026-12-01; 24px before): 32px from md. On
@@ -218,13 +243,38 @@
   border-inline-start: 1px solid var(--web-line);
 }
 
+/* A card's material: a plain fill in the card color and its 1px edge, with no gradient and no inner top light, so its
+   top shows one line (design lead, 2026-12-03; until then a touch lighter at the top, with a 1px highlight inside the
+   edge). Its edge is the page's line, the rails' and seams' color (--web-line: the text color at 8% on dark, 9% on
+   light; design lead, 2026-12-03; 11% and 10% from 2026-11-24). On light, a soft shadow. */
 .web-plate {
-  background: linear-gradient(to bottom, var(--web-plate-top), var(--card) 70%);
-  border: 1px solid var(--web-plate-edge);
-  box-shadow: inset 0 1px 0 var(--web-highlight), var(--web-plate-shadow);
+  background: var(--card);
+  border: 1px solid var(--web-line);
+  box-shadow: var(--web-plate-shadow);
 }
+/* A plate for what isn't real yet (a roadmap's planned work, design lead, 2026-12-05): its edge dashed, in the stronger
+   line so the dashes read: 4px dashes 8px apart, the spacing scale's steps (a step wider than the browser's dashed
+   border, 3px apart, at the design lead's ask that day). A border can't set its gap, so the edge is drawn: the border
+   turns clear, and a layer over it, the plate's size, shows the line's color through a dashed rounded rectangle (its
+   stroke 2px on the outer edge, so 1px shows inside, rx the plate's 8px corner). The plate clips at its outer edge
+   instead of inside the border, so the layer shows. */
+.web-plate.web-plate-dashed {
+  border-color: transparent;
+  overflow: clip;
+  overflow-clip-margin: border-box;
+}
+.web-plate.web-plate-dashed::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: var(--web-line-strong);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8' fill='none' stroke='black' stroke-width='2' stroke-dasharray='4 8'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+/* A tray: a framed holder for media, tabs and panels, 4px inside its line (design lead, 2026-12-03; 6px until then).
+   What it holds is rounded 4px less than the tray: a tray around an 8px card is var(--radius-xl) + 4px. */
 .web-tray {
-  padding: 6px;
+  padding: 4px;
   border: 1px solid var(--web-tray-edge);
   background: var(--web-tray);
 }
@@ -238,10 +288,6 @@
 }
 .web-tray[data-more="both"] {
   mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-}
-/* A simple card (Plate simple: an icon, a title and a line of text) has no inner top light (design lead, 2026-11-24). */
-.web-plate-simple {
-  box-shadow: var(--web-plate-shadow);
 }
 /* A section alone (in a frame) or first on a page has no seam above it, so no nodes either. */
 .web-seam:first-child .web-node {
@@ -315,6 +361,28 @@
 .web-seam:has(> div:last-child > :first-child:is(.web-cells, .web-grid)) {
   padding-top: 0;
 }
+/* A block whose rows end in cells (the partner directory's categories, design lead, 2026-12-05) sits on the section's
+   bottom line the same way. */
+.web-seam:has(> div:last-child > :last-child.web-cells-end) {
+  padding-bottom: 0;
+}
+/* A hairline grid at the end of a row (the partner directory's categories, design lead, 2026-12-05): it reaches the
+   right rail and the row's lines above and below, so it drops its own top and bottom lines (the rows' rules and the
+   section's seam draw them). From lg its left line stands between it and the row's title; below lg it sits under the
+   title, reaching both rails, with its top line. */
+.web-grid.web-grid-end {
+  border-block-width: 0;
+}
+@media (width < 64rem) {
+  .web-grid.web-grid-end {
+    border-top-width: 1px;
+  }
+}
+@media (width >= 64rem) {
+  .web-grid.web-grid-end {
+    margin-inline-start: 0;
+  }
+}
 .web-seam > div:last-child > :first-child:is(.web-cells, .web-grid) {
   border-top-width: 0;
 }
@@ -334,99 +402,140 @@
 [data-web] [data-theme="dark"],
 [data-theme="dark"] [data-web] {
   --web-tone-indigo-bg: color-mix(in oklab, var(--qd-color-indigo-975) 70%, var(--background));
-  --web-tone-indigo-edge: color-mix(in oklab, var(--qd-color-indigo-900) 70%, transparent);
+  --web-tone-indigo-edge: color-mix(in oklab, var(--qd-color-indigo-950) 70%, transparent);
   --web-tone-indigo-fg: var(--qd-color-indigo-400);
   --web-tone-teal-bg: color-mix(in oklab, var(--qd-color-teal-975) 70%, var(--background));
-  --web-tone-teal-edge: color-mix(in oklab, var(--qd-color-teal-900) 70%, transparent);
+  --web-tone-teal-edge: color-mix(in oklab, var(--qd-color-teal-950) 70%, transparent);
   --web-tone-teal-fg: var(--qd-color-teal-400);
   --web-tone-blue-bg: color-mix(in oklab, var(--qd-color-blue-975) 70%, var(--background));
-  --web-tone-blue-edge: color-mix(in oklab, var(--qd-color-blue-900) 70%, transparent);
+  --web-tone-blue-edge: color-mix(in oklab, var(--qd-color-blue-950) 70%, transparent);
   --web-tone-blue-fg: var(--qd-color-blue-400);
   --web-tone-purple-bg: color-mix(in oklab, var(--qd-color-purple-975) 70%, var(--background));
-  --web-tone-purple-edge: color-mix(in oklab, var(--qd-color-purple-900) 70%, transparent);
+  --web-tone-purple-edge: color-mix(in oklab, var(--qd-color-purple-950) 70%, transparent);
   --web-tone-purple-fg: var(--qd-color-purple-400);
   --web-tone-green-bg: color-mix(in oklab, var(--qd-color-green-975) 70%, var(--background));
-  --web-tone-green-edge: color-mix(in oklab, var(--qd-color-green-900) 70%, transparent);
+  --web-tone-green-edge: color-mix(in oklab, var(--qd-color-green-950) 70%, transparent);
   --web-tone-green-fg: var(--qd-color-green-400);
   --web-tone-orange-bg: color-mix(in oklab, var(--qd-color-orange-975) 70%, var(--background));
-  --web-tone-orange-edge: color-mix(in oklab, var(--qd-color-orange-900) 70%, transparent);
+  --web-tone-orange-edge: color-mix(in oklab, var(--qd-color-orange-950) 70%, transparent);
   --web-tone-orange-fg: var(--qd-color-orange-400);
   --web-tone-pink-bg: color-mix(in oklab, var(--qd-color-pink-975) 70%, var(--background));
-  --web-tone-pink-edge: color-mix(in oklab, var(--qd-color-pink-900) 70%, transparent);
+  --web-tone-pink-edge: color-mix(in oklab, var(--qd-color-pink-950) 70%, transparent);
   --web-tone-pink-fg: var(--qd-color-pink-400);
+  /* Amaranth, only as a product among products (Qdrant in the changelog and the roadmap, design lead, 2026-12-05):
+     its hexagon, nodes and pill. Never an icon's family. */
+  --web-tone-amaranth-bg: color-mix(in oklab, var(--qd-color-amaranth-975) 70%, var(--background));
+  --web-tone-amaranth-edge: color-mix(in oklab, var(--qd-color-amaranth-950) 70%, transparent);
+  --web-tone-amaranth-fg: var(--qd-color-amaranth-400);
   /* Error (design lead, 2026-12-02): not a family to cycle through, only for what's wrong or against, like the X
      before a case against. Its icon is the design system's --destructive, red-400 on dark and red-700 on light. */
   --web-tone-error-bg: color-mix(in oklab, var(--qd-color-red-975) 70%, var(--background));
-  --web-tone-error-edge: color-mix(in oklab, var(--qd-color-red-900) 70%, transparent);
+  --web-tone-error-edge: color-mix(in oklab, var(--qd-color-red-950) 70%, transparent);
   --web-tone-error-fg: var(--destructive);
+  /* A tone's text step, for a number or a word in the family's color (a diagram's number tag): small text needs
+     4.5:1, so on light it's the 700, darker than the icon's 600 (design lead, 2026-12-03). */
+  --web-tone-indigo-text: var(--qd-color-indigo-400);
+  --web-tone-teal-text: var(--qd-color-teal-400);
+  --web-tone-blue-text: var(--qd-color-blue-400);
+  --web-tone-purple-text: var(--qd-color-purple-400);
+  --web-tone-green-text: var(--qd-color-green-400);
+  --web-tone-orange-text: var(--qd-color-orange-400);
+  --web-tone-pink-text: var(--qd-color-pink-400);
+  --web-tone-amaranth-text: var(--qd-color-amaranth-400);
+  --web-tone-error-text: var(--destructive);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
 [data-theme="light"] [data-web] {
   --web-tone-indigo-bg: var(--qd-color-indigo-50);
-  --web-tone-indigo-edge: var(--qd-color-indigo-200);
+  --web-tone-indigo-edge: var(--qd-color-indigo-100);
   --web-tone-indigo-fg: var(--qd-color-indigo-600);
   --web-tone-teal-bg: var(--qd-color-teal-50);
-  --web-tone-teal-edge: var(--qd-color-teal-200);
+  --web-tone-teal-edge: var(--qd-color-teal-100);
   --web-tone-teal-fg: var(--qd-color-teal-600);
   --web-tone-blue-bg: var(--qd-color-blue-50);
-  --web-tone-blue-edge: var(--qd-color-blue-200);
+  --web-tone-blue-edge: var(--qd-color-blue-100);
   --web-tone-blue-fg: var(--qd-color-blue-600);
   --web-tone-purple-bg: var(--qd-color-purple-50);
-  --web-tone-purple-edge: var(--qd-color-purple-200);
+  --web-tone-purple-edge: var(--qd-color-purple-100);
   --web-tone-purple-fg: var(--qd-color-purple-600);
   --web-tone-green-bg: var(--qd-color-green-50);
-  --web-tone-green-edge: var(--qd-color-green-200);
+  --web-tone-green-edge: var(--qd-color-green-100);
   --web-tone-green-fg: var(--qd-color-green-600);
   --web-tone-orange-bg: var(--qd-color-orange-50);
-  --web-tone-orange-edge: var(--qd-color-orange-200);
+  --web-tone-orange-edge: var(--qd-color-orange-100);
   --web-tone-orange-fg: var(--qd-color-orange-600);
   --web-tone-pink-bg: var(--qd-color-pink-50);
-  --web-tone-pink-edge: var(--qd-color-pink-200);
+  --web-tone-pink-edge: var(--qd-color-pink-100);
   --web-tone-pink-fg: var(--qd-color-pink-600);
+  --web-tone-amaranth-bg: var(--qd-color-amaranth-50);
+  --web-tone-amaranth-edge: var(--qd-color-amaranth-100);
+  --web-tone-amaranth-fg: var(--qd-color-amaranth-600);
   --web-tone-error-bg: var(--qd-color-red-50);
-  --web-tone-error-edge: var(--qd-color-red-200);
+  --web-tone-error-edge: var(--qd-color-red-100);
   --web-tone-error-fg: var(--destructive);
+  --web-tone-indigo-text: var(--qd-color-indigo-700);
+  --web-tone-teal-text: var(--qd-color-teal-700);
+  --web-tone-blue-text: var(--qd-color-blue-700);
+  --web-tone-purple-text: var(--qd-color-purple-700);
+  --web-tone-green-text: var(--qd-color-green-700);
+  --web-tone-orange-text: var(--qd-color-orange-700);
+  --web-tone-pink-text: var(--qd-color-pink-700);
+  --web-tone-amaranth-text: var(--qd-color-amaranth-700);
 }
 .web-tone-indigo {
   --tone-bg: var(--web-tone-indigo-bg);
   --tone-edge: var(--web-tone-indigo-edge);
   --tone-fg: var(--web-tone-indigo-fg);
+  --tone-text: var(--web-tone-indigo-text);
 }
 .web-tone-error {
   --tone-bg: var(--web-tone-error-bg);
   --tone-edge: var(--web-tone-error-edge);
   --tone-fg: var(--web-tone-error-fg);
+  --tone-text: var(--web-tone-error-text);
 }
 .web-tone-teal {
   --tone-bg: var(--web-tone-teal-bg);
   --tone-edge: var(--web-tone-teal-edge);
   --tone-fg: var(--web-tone-teal-fg);
+  --tone-text: var(--web-tone-teal-text);
 }
 .web-tone-blue {
   --tone-bg: var(--web-tone-blue-bg);
   --tone-edge: var(--web-tone-blue-edge);
   --tone-fg: var(--web-tone-blue-fg);
+  --tone-text: var(--web-tone-blue-text);
 }
 .web-tone-purple {
   --tone-bg: var(--web-tone-purple-bg);
   --tone-edge: var(--web-tone-purple-edge);
   --tone-fg: var(--web-tone-purple-fg);
+  --tone-text: var(--web-tone-purple-text);
 }
 .web-tone-green {
   --tone-bg: var(--web-tone-green-bg);
   --tone-edge: var(--web-tone-green-edge);
   --tone-fg: var(--web-tone-green-fg);
+  --tone-text: var(--web-tone-green-text);
 }
 .web-tone-orange {
   --tone-bg: var(--web-tone-orange-bg);
   --tone-edge: var(--web-tone-orange-edge);
   --tone-fg: var(--web-tone-orange-fg);
+  --tone-text: var(--web-tone-orange-text);
 }
 .web-tone-pink {
   --tone-bg: var(--web-tone-pink-bg);
   --tone-edge: var(--web-tone-pink-edge);
   --tone-fg: var(--web-tone-pink-fg);
+  --tone-text: var(--web-tone-pink-text);
+}
+.web-tone-amaranth {
+  --tone-bg: var(--web-tone-amaranth-bg);
+  --tone-edge: var(--web-tone-amaranth-edge);
+  --tone-fg: var(--web-tone-amaranth-fg);
+  --tone-text: var(--web-tone-amaranth-text);
 }
 /* Icon lines are pixel perfect (design lead, 2026-11-22): a Lucide icon's line is always 1px, 1.5px or 2px, by the icon's
    size: 1px up to 18px (12, 14, 16, 18), 1.5px from 20 to 32px (20, 24, 32), 2px from 40px. The icon is a size
@@ -456,10 +565,32 @@
   stroke-width: inherit;
 }
 
+/* A tile with a colored fill and a colored edge gets a soft light from the bottom: clear at the top, its color at 10% at
+   the bottom (design lead, 2026-12-03), so every tinted tile on the website reads the same: icon tiles, number tags and
+   a diagram's highlighted chips. The color is the tile's family (--tone-fg); a tile outside the families sets
+   --tint-light (a diagram chip: [--tint-light:var(--web-scene-glow)] with web-tint-light). */
+.web-icon-tile,
+.web-tone-tag,
+.web-tint-light {
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--tint-light, var(--tone-fg)) 10%, transparent)
+  );
+}
+/* An icon tile: its family's tint and a 1px edge one step quieter than it was: 950 at 70% on dark, 100 on light (design
+   lead, 2026-12-03; 900 and 200, with a flat tint, until then). The edge is shared with the number tag. */
 .web-icon-tile {
-  background: var(--tone-bg);
+  background-color: var(--tone-bg);
   box-shadow: inset 0 0 0 1px var(--tone-edge);
   color: var(--tone-fg);
+}
+/* A number tag in a color family (a diagram's 01, 02…): the icon tile's tint, edge and light, its text in the family's
+   text step for 4.5:1 (design lead, 2026-12-03). */
+.web-tone-tag {
+  background-color: var(--tone-bg);
+  box-shadow: inset 0 0 0 1px var(--tone-edge);
+  color: var(--tone-text);
 }
 
 /* Indigo (design lead, 2026-11-21): the second brand color as a thread through the website, never a fill behind text. It
@@ -482,9 +613,12 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-300);
-  /* A large number, read like an icon (a feature's, a step's in cells): indigo-400 on dark (design lead,
-     2026-12-01; 300 first). */
-  --web-number: var(--qd-color-indigo-400);
+  /* Success (design lead, 2026-12-04): every check mark, bare or on a tile, is teal, the tone's icon color. */
+  --web-success: var(--qd-color-teal-400);
+  /* A comparison chart (a benchmark): Qdrant's series in amaranth, the brand's color, and every other engine's in a
+     neutral that keeps 3:1 on the card, so they read as data, not as disabled (design lead, 2026-12-03). */
+  --web-chart-qdrant: var(--qd-color-amaranth-500);
+  --web-chart-other: var(--qd-color-neutral-600);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -493,8 +627,9 @@
   --web-indigo-text: var(--qd-color-secondary-text);
   --web-link: var(--web-indigo-text);
   --web-link-hover: var(--qd-color-indigo-600);
-  /* The lightest indigo that keeps 3:1 on the light page at this size. */
-  --web-number: var(--qd-color-indigo-500);
+  --web-success: var(--qd-color-teal-600);
+  --web-chart-qdrant: var(--qd-color-amaranth-600);
+  --web-chart-other: var(--qd-color-neutral-500);
 }
 /* The selected pill in a row of tabs or a toggle (a code panel's language, a chart's option, grid or list), design lead,
    2026-11-22: a clear fill that stands out on a card, neutral-800 on dark and neutral-100 on light, with the text
@@ -524,31 +659,43 @@
   --muted-foreground: var(--web-selected-muted);
 }
 
-/* The three dots in a code panel's or terminal's top bar (design lead, 2026-11-22): lighter than the bar, neutral-800 on
-   dark and neutral-200 on light, so they read without drawing the eye. */
+/* The three dots in a window's top bar (code panels, terminals, the browser window), like a Mac's but in the brand's
+   colors (design lead, 2026-12-03; all neutral until then): amaranth-500 on the left, the neutral in the middle
+   (neutral-800 on dark, neutral-200 on light) and teal-500 on the right. Set by their order, so any three dots in a
+   row take them. */
 [data-web],
 [data-web] [data-theme],
 [data-web][data-theme="dark"],
 [data-web] [data-theme="dark"],
 [data-theme="dark"] [data-web] {
-  --web-window-dot: var(--qd-color-neutral-800);
-  --web-window-dot-top: color-mix(in oklab, var(--qd-color-neutral-0) 10%, var(--web-window-dot));
-  --web-window-dot-shine: color-mix(in oklab, var(--qd-color-neutral-0) 16%, transparent);
+  --web-window-dot-neutral: var(--qd-color-neutral-800);
+  --web-window-dot-shine: color-mix(in oklab, var(--qd-color-neutral-0) 30%, transparent);
   --web-window-dot-rim: inset 0 0 0 0.5px color-mix(in oklab, var(--qd-color-neutral-0) 6%, transparent);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
 [data-theme="light"] [data-web] {
-  --web-window-dot: var(--qd-color-neutral-200);
-  --web-window-dot-top: color-mix(in oklab, var(--qd-color-neutral-0) 45%, var(--web-window-dot));
-  --web-window-dot-shine: color-mix(in oklab, var(--qd-color-neutral-0) 70%, transparent);
-  --web-window-dot-rim: inset 0 -0.5px 0 color-mix(in oklab, var(--qd-color-neutral-1000) 6%, transparent);
+  --web-window-dot-neutral: var(--qd-color-neutral-200);
+  --web-window-dot-shine: color-mix(in oklab, var(--qd-color-neutral-0) 90%, transparent);
+  --web-window-dot-rim: inset 0 -0.5px 0 color-mix(in oklab, var(--qd-color-neutral-1000) 10%, transparent);
 }
-/* With a very subtle glass (design lead, 2026-11-22): a touch lighter at the top, a hairline highlight along the top edge
-   and a faint rim (on light, a faint shade at the bottom), in the palette's white and black. */
+/* With a subtle glass (design lead, 2026-11-22; a bit stronger since 2026-12-03): lighter at the top (a quarter of the
+   way to white), a hairline highlight along the top edge and a faint rim (on light, a faint shade at the bottom), in
+   the palette's white and black. */
 .web-window-dot {
-  background: linear-gradient(to bottom, var(--web-window-dot-top), var(--web-window-dot) 70%);
+  --web-window-dot: var(--qd-color-amaranth-500);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--qd-color-neutral-0) 25%, var(--web-window-dot)),
+    var(--web-window-dot) 75%
+  );
   box-shadow: inset 0 0.5px 0 var(--web-window-dot-shine), var(--web-window-dot-rim);
+}
+.web-window-dot + .web-window-dot {
+  --web-window-dot: var(--web-window-dot-neutral);
+}
+.web-window-dot + .web-window-dot + .web-window-dot {
+  --web-window-dot: var(--qd-color-teal-500);
 }
 
 /* Syntax colors for code (web/lib/code.tsx, design lead, 2026-11-24): VS Code's Dark+ and Light+ roles in the
@@ -584,6 +731,10 @@
 .web-tok-number { color: var(--web-code-number); }
 .web-tok-constant { color: var(--web-code-constant); }
 .web-tok-comment { color: var(--muted-foreground); }
+
+/* Code shows every character as typed (2026-12-05): no ligatures, so `--version` reads as two hyphens and `->` or `!=`
+   as their characters, never joined into one glyph. */
+[data-web] :where(code, kbd, samp, pre) { font-variant-ligatures: none; }
 
 /* Code never scrolls sideways (design lead, 2026-12-02): a long line wraps, at a space when it can and anywhere in a
    long word or URL, and its wrapped part hangs two characters in from where the line's text starts, so it reads as
@@ -1085,4 +1236,12 @@
     stroke-dashoffset: 0;
     animation: none;
   }
+}
+
+/* A third party's mark in its own color, per theme (design lead, 2026-12-03): --mark-dark and --mark-light set on the
+   element; one that's missing (a color under 3:1 on that theme) falls back to the text color. */
+[data-web] .web-brand-mark {
+  --web-mark-on-light: var(--web-if-light) var(--mark-light, var(--foreground));
+  --web-mark-on-dark: var(--web-if-dark) var(--mark-dark, var(--foreground));
+  color: var(--web-mark-on-light, var(--web-mark-on-dark));
 }
