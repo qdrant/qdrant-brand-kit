@@ -1,0 +1,76 @@
+{
+  "$description": "Booth settings (guidelines/print/booths.md, visual designer, 2026-11-27). Sizes in mm unless named in in. The vendor's spec always wins for size, bleed, safe area, keep-clear zones, dpi, color profile and file format. Values marked 'to confirm' are proposals from the WCNA26 test.",
+  "pieces": {
+    "backwall": { "name": "Back wall", "stands": true, "layers": ["logo", "heading", "supporting", "partnerLogos", "footerRow"] },
+    "counter":  { "name": "Counter or cabinet front", "stands": true, "layers": ["logo", "supporting"] },
+    "header":   { "name": "Header or fascia", "stands": false, "layers": ["logo", "heading"] },
+    "banner":   { "name": "Banner or roll-up", "stands": true, "layers": ["logo", "heading", "supporting", "footerRow"] },
+    "hanging":  { "name": "Hanging sign", "stands": false, "layers": ["logo", "heading"] }
+  },
+  "margin": { "$value": "8% of the short side, at least 1.5 x safe", "$description": "Print margin (README.md section 2); also the logo's clear space" },
+  "type": {
+    "title": { "$value": 440, "$description": "pt, the largest the heading may be; it shrinks until its longest word fits its column" },
+    "titleMin": { "$value": 360, "$description": "pt, about 90 mm cap height. Never smaller: if the longest word doesn't fit, ask for shorter copy (visual designer, 2026-12-09)" },
+    "titleSteps": { "$value": [360, 400, 440], "$description": "pt: the heading takes the largest step whose longest word fits its column (review/booth/booth.js fitHeading)" },
+    "supporting": { "$value": 128, "$description": "pt, about 32 mm cap height: supporting text, stats and labels" },
+    "capRatio": { "$value": 0.71, "$description": "Mona Sans cap height / font size, for the size checks" }
+  },
+  "logo": {
+    "file": "brand-assets/logo/qdrant-logo-white.svg",
+    "heightShare": { "$value": 0.062, "$description": "Logo height as a share of the wall's shorter side (2026-12-09; was its height): 5.9 in on the 95 in WCNA26 wall, 20% smaller than the first test (visual designer, 2026-11-27). Never under minCap" },
+    "minCap": { "$value": 100, "$description": "mm, the wordmark's smallest cap height on a wall, readable from about 10 m. Sized from the wall's shorter side, so narrow, tall walls work too. If it doesn't fit outside the keep-clear zones, the largest that fits, with a 👀 (visual designer, 2026-12-09)" },
+    "maxGrow": { "$value": 1.5, "$description": "The logo may grow up to this times its size when there's free space, never into keep-clear zones (visual designer, 2026-12-09)" },
+    "capRatio": { "$value": 0.6, "$description": "About the wordmark's cap height / the logo file's height (300 x 80)" },
+    "counterHeightShare": { "$value": 0.12, "$description": "On counters and cabinets, front only; a wrap gets a 👀 and the agent asks where the folds are (visual designer, 2026-12-09)" }
+  },
+  "eyeLevel": {
+    "band": { "$value": [48, 72], "$description": "in from the floor, standing walls" },
+    "floorClear": { "$value": 30, "$description": "in from the floor: nothing important below (people, stools, counters)" }
+  },
+  "qr": {
+    "min": { "$value": 300, "$description": "mm side, booth walls (README.md section 4)" },
+    "fromFloor": { "$value": [1000, 1600], "$description": "mm, where its center sits" }
+  },
+  "background": {
+    "richBlack": { "$value": { "europe": "C90 M70 Y45 K90", "us": "C25 M10 Y0 K100" }, "$description": "The solid background in the CMYK file: the brand's regional rich black (README.md section 3), picked with --profile. The vendor's own rich black, when the spec sets one, always wins (print.py --rich-black). Replaces C40 M0 Y0 K100 (visual designer, 2026-12-09)" },
+    "lookColors": { "$value": { "indigo": 0.6, "amaranth": 0.2, "teal": 0.2 }, "$description": "The look's color family and its rough share across all booths. Indigo is the default; amaranth or teal only when the requester says yes. One family per booth, never mixed. Teal is approved for booth looks only (visual designer, 2026-12-09)" },
+    "base": { "color": "{color.background.default}", "$description": "One solid color, the dark theme's page color. No gradient, no Motion Streaks (visual designer, 2026-12-09)" },
+    "looks": { "$value": ["generative-cluster-pattern", "generative-outline-pattern", "generative-rings-pattern", "generative-pulse-pattern"], "$description": "Hexagon looks only, for now (visual designer, 2026-12-09). Any other pattern stops the build (booth.js). Each look's values may change within its look.ranges, so booths don't all look the same" },
+    "placement": { "$description": "Not fixed: the look is centered where the wall feels balanced, with no empty area and not too much pattern. It may run behind the TV and other keep-clear zones (visual designer, 2026-12-09)" },
+    "lookAsLayer": { "$description": "No background at all: settings.background null, every colorway backdrop null, engine backdrop 'none'" },
+    "maxDpi": { "$value": 100, "$description": "Only if a background ever has a raster (canvas) layer: never over 100 dpi. The solid color is vector, so a booth PDF has no image" },
+    "paintDpi": { "$value": 25, "$description": "Only for a raster (canvas) background layer: painted this small, then enlarged" },
+    "vendorDpiExempt": { "$value": true, "$description": "The vendor's minimum dpi is for artwork with detail, not a background layer: no warning for one (visual designer, 2026-11-27)" }
+  },
+  "look": {
+    "output": { "$value": "svg", "$description": "Vector, from the pattern engine's own SVG output (renderPatternSvg): no dpi, no background; the fade is each shape's opacity (visual designer, 2026-11-27)" },
+    "clear": { "$value": 2.5, "$description": "in of empty space around each content block" },
+    "fade": { "$value": 8, "$description": "in over which the look fades back in, linear" }
+  },
+  "dpi": {
+    "default": { "$value": 100, "$description": "For raster artwork with detail (a partner logo that only exists as an image) when the spec gives none. The background has its own cap (background.maxDpi)" },
+    "min": { "$value": 100, "$description": "Never below: the print minimum for booths (README.md section 5) (visual designer, 2026-12-09; was 75)" },
+    "max": { "$value": 250, "$description": "Vendors reject heavier files (Freeman's maximum)" }
+  },
+  "drafts": {
+    "count": 3,
+    "dpi": { "$value": 10, "$description": "A few seconds each; checks run on them" },
+    "vary": { "$value": ["look", "values", "placement"], "$description": "The three drafts look completely different: a different hexagon look, different values and a different placement each, so the requester has a real choice (visual designer, 2026-12-09)" },
+    "guides": ["safe", "margin", "keepClear", "eyeLevel", "floorClear"]
+  },
+  "final": {
+    "layoutDpi": { "$value": 20, "$description": "Layout and checks. Everything in the PDF is vector: the solid background, the look, the text, the logo and the QR code" },
+    "maxPageIn": { "$value": 200, "$description": "Largest PDF page Acrobat opens; bigger walls go at the vendor's scale" }
+  },
+  "color": {
+    "profiles": {
+      "europe": { "profile": "PSO Coated v3", "url": "https://www.color.org/registry/profiles/PSOcoated_v3.icc" },
+      "us": { "profile": "GRACoL2013_CRPC6", "url": "https://www.color.org/registry/profiles/GRACoL2013_CRPC6.icc" }
+    },
+    "$description": "Only when the spec names no profile (same exception and files as stickers): downloaded at run time, never stored in the repo (visual designer, 2026-12-09). The proof says which was used"
+  },
+  "fileName": { "$value": "{event}_{piece}_{w}x{h}mm.pdf", "$description": "When the vendor's spec has no naming rule; the vendor's rule wins (visual designer, 2026-12-09)" },
+  "review": { "firstBooths": { "$value": 5, "$description": "The agent asks the requester to have a designer check the proof for the first five booths, then only for a new vendor or a 👀 (visual designer, 2026-12-09)" } },
+  "safe": { "$value": "spec", "$description": "From the vendor's spec. Not a blocker when it's missing: the print margin keeps content inside and the checks mark it 👀 (visual designer, 2026-12-09; replaces asking the vendor)" },
+  "spec": { "$value": "required", "$description": "The vendor's spec sheet, attached by the requester (usually field marketing). Without it the agent asks again and doesn't start: no booth from defaults (visual designer, 2026-12-09)" }
+}

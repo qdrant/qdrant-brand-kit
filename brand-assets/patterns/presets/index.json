@@ -7,5 +7,7 @@
   "generative-burst-pattern",
   "generative-dash-pattern",
   "generative-pulse-pattern",
-  "generative-rings-pattern"
+  "generative-rings-pattern",
+  "generative-cluster-pattern",
+  "generative-outline-pattern"
 ]
