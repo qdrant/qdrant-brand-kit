@@ -1,8 +1,10 @@
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@qdrant/design-system/components/ui/avatar"
 import { Badge } from "@qdrant/design-system/components/ui/badge"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
-import type { EventFact, EventSession } from "../content/platform"
+import type { EventFact, EventSession, EventSpeaker } from "../content/platform"
+import { BrandLogo, hasBrandLogo } from "../lib/brand-logo"
 import { LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
@@ -66,7 +68,7 @@ export function EventAgenda({
         {facts.length > 0 && (
           <ul className="web-grid grid-cols-1 sm:grid-cols-3">
             {facts.map((f) => (
-              <li key={f.text} className="flex items-center gap-3 px-6 py-4 text-sm text-foreground">
+              <li key={f.text} className="flex items-center gap-3 px-(--web-rail-gap) py-4 text-sm text-foreground">
                 <IconTile name={f.icon} size="sm" />
                 {f.text}
               </li>
@@ -81,16 +83,26 @@ export function EventAgenda({
             <li
               key={s.title}
               className={cn(
-                "grid gap-x-(--qd-layout-column-gap) gap-y-2 border-t border-(--web-line) py-6",
-                timed ? "md:grid-cols-[7rem_10rem_minmax(0,1fr)]" : "md:grid-cols-[12rem_minmax(0,1fr)]"
+                "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-(--qd-layout-column-gap) gap-y-4 border-t border-(--web-line) py-6",
+                timed
+                  ? "md:grid-cols-[7rem_5rem_minmax(0,1fr)_10rem]"
+                  : "md:grid-cols-[5rem_minmax(0,1fr)_10rem]"
               )}
             >
-              {timed && <span className="font-mono text-sm text-foreground tabular-nums">{s.time}</span>}
-              <span className="font-mono text-xs text-muted-foreground uppercase md:pt-1">{s.company}</span>
-              <div className="flex flex-col gap-2">
+              {timed && <span className="col-span-2 font-mono text-sm text-foreground tabular-nums md:col-span-1">{s.time}</span>}
+              <Speakers speakers={s.speakers} />
+              {/* The company's logo at the row's right end (design lead, 2026-12-05); on phones beside the faces. */}
+              <span className="flex justify-end md:order-last">
+                {s.logo && hasBrandLogo(s.logo) ? (
+                  <BrandLogo id={s.logo} optical={{ area: 1600, max: 32 }} className="max-w-40 text-muted-foreground" />
+                ) : (
+                  <span className="font-display text-lg font-medium tracking-tight text-muted-foreground">{s.company}</span>
+                )}
+              </span>
+              <div className="col-span-2 flex flex-col gap-2 md:col-span-1">
                 <h3 className={cn(heading.card, "text-lg")}>{s.title}</h3>
                 <p className={type.small}>
-                  {s.speakers.map((p, i) => (
+                  {s.speakers.map(lineOf).map((p, i) => (
                     <span key={p} className="block">
                       {p}
                       {i < s.speakers.length - 1 && <span className="sr-only">; </span>}
@@ -123,5 +135,32 @@ export function EventAgenda({
         </ol>
       )}
     </Section>
+  )
+}
+
+const lineOf = (speaker: EventSpeaker) => (typeof speaker === "string" ? speaker : speaker.line)
+
+// A talk's speakers as avatars at the row's left (design lead, 2026-12-05), overlapping when there are two: each
+// speaker's photo when the event gives one, their initials when it doesn't, never a stock face.
+function Speakers({ speakers }: { speakers: EventSpeaker[] }) {
+  return (
+    <AvatarGroup aria-hidden className="-space-x-3">
+      {speakers.map((speaker) => {
+        const line = lineOf(speaker)
+        const name = line.split(",")[0]!
+        return (
+          <Avatar key={line} className="size-12">
+            {typeof speaker !== "string" && <AvatarImage src={speaker.photo} alt="" width={48} height={48} />}
+            <AvatarFallback className="font-mono text-sm">
+              {name
+                .split(" ")
+                .map((part) => part[0])
+                .slice(0, 2)
+                .join("")}
+            </AvatarFallback>
+          </Avatar>
+        )
+      })}
+    </AvatarGroup>
   )
 }

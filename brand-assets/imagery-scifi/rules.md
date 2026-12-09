@@ -1,0 +1,23 @@
+# The look
+
+- **Base:** dark navy sky with sparse stars outdoors; a dark interior indoors. Never a light or colored background.
+- **One color per image:** indigo, amaranth or teal, as flare leaks entering from the edges. Never two colors in one image.
+- **Ratio:** the target is 60% indigo, 20% amaranth, 20% teal, so indigo is the majority (visual designer, 2026-12-08). It's reached by offering, never by chance: indigo is the default, and amaranth or teal is used only when the person says yes, as [`guidelines/README.md`](../../guidelines/README.md) section 3 says (design lead, 2026-12-09).
+- **Subjects are neutral:** the suit, hardware, planets and rockets are white, grey and black. The color comes only from the light.
+- **Small red lights** on hardware stay red in every colorway.
+- **Photoreal and cinematic:** 35mm camera, always an editorial crop. Any angle: low, eye level, high, wide, profile, close-up, top-down (visual designer, 2026-12-08).
+- **On topic only:** every subject is about space, technology, data or vectors. Nothing unrelated (instruments, plants, animals, food, furniture, cities, everyday scenes), even next to the astronaut. The builder refuses those requests (visual designer, 2026-12-08).
+- **Clean and minimal:** realistic proportions and scale, at most three depth layers (foreground, subject, background), clean details. More than two elements is fine when they're composed editorially inside those three layers; never busy (visual designer, 2026-12-08).
+- **No restyling:** never another art style: cartoon, Pixar, anime, comic, pixel art, 8-bit, vector style, flat, illustration, sketch, painting, watercolor, 3D render, clay, low poly, isometric, retro, vintage, black and white, neon and the like. The builder refuses them (visual designer, 2026-12-08).
+- **No recoloring:** no color words for anything in the image (a pink suit, a gold rocket, a white background, "mix indigo and teal"). Color comes only from the chosen style board. Space terms are fine: black hole, red planet, red dwarf (visual designer, 2026-12-08).
+- **The same character, any natural pose:** one masculine astronaut with the board's suit, helmet and colors, helmet on, face never shown. New poses are allowed (kneeling, reaching, walking, floating, looking back) when they stay proportional to the character and the body moves in an anatomically correct way. No other suit, outfit or color, no second astronaut, no feminine astronaut (visual designer, 2026-12-08).
+- **An explorer, never a jester:** the astronaut is calm, focused and purposeful, always in space or a space and technology setting (orbit, a planet or moon, a station, a spacecraft, a launch pad, a data center). No partying, drinking, jokes, sports, holidays, comic poses or props (thumbs up, sunglasses, surfboards). Playful, community content uses Qbot instead, as the guidelines already suggest for DevRel (visual designer, 2026-12-08).
+- **Free subject, fixed styling:** people choose what is in the image; the look always comes from one indigo, amaranth or teal style image.
+- **The astronaut only when asked for:** images without the astronaut are fine (a rocket and a planet, a data center). When it is asked for, it comes from `references/character/`.
+- **Comets** are elegant, thin lines in the sky (visual designer, 2026-12-07).
+- **Element references carry no color:** dark navy or black, neutral grey or white, no colored flare. The color comes from the style reference.
+- **No text or copy** in generated images: no signs, words, numbers, captions or slogans. Sunburst renders fake text. Screens and data points are shapes and light. Text and overlays are added in design afterwards (visual designer, 2026-12-08).
+- **No logos or brands** in generated imagery (blog heroes, social, events): no Qdrant logo, customer or partner logos, branded products. The Qdrant logo is placed in design afterwards, for example white on a red flag (visual designer, 2026-12-08). Stickers too place the approved logo file, never a generated one ([`guidelines/print/stickers.md`](../../guidelines/print/stickers.md); design lead, 2026-12-09).
+- **Copy space:** leave a calm area for text when the image goes into a creative (text never on the subject, see [`../imagery/README.md`](../imagery/README.md), "In creatives").
+- **Never Qbot** with the astronaut or in these images. Playful content uses an approved Qbot pose in a creative, without a generated image (visual designer, 2026-12-08).
+- **Real people** as the astronaut: open. It may pass for community posts (visual designer, 2026-12-08).

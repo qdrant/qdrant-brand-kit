@@ -219,8 +219,6 @@ export const footer = {
   ],
   newsletter: {
     title: "Sign up for Qdrant updates",
-    description:
-      "We'll occasionally send you best practices for using vector data and similarity search, as well as product news.",
   },
   legal: ["Terms", "Privacy Policy", "Impressum", "Recruitment Privacy Policy", "Cookie Consent"],
   copyright: "© 2026 Qdrant.",

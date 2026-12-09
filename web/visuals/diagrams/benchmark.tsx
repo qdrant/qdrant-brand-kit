@@ -17,7 +17,7 @@ import { clamp, ease } from "@qdrant/diagrams/rand"
 // 100 threads on dbpedia-openai-1M-1536-angular, for each engine its best configuration at or above a precision.
 // The library has them at three precision stops, not as curves, so they're drawn as bars, one per engine, the
 // fastest first, stepping through the stops: 0.9, 0.95, 0.99. Qdrant's bar is amaranth, the brand's color (design lead, 2026-12-01), the
-// others quiet. Reduced motion shows the 0.99 stop, still.
+// others in a neutral that keeps 3:1 (2026-12-03). Reduced motion shows the 0.99 stop, still.
 
 const DATASET = "dbpedia-openai-1M-1536-angular"
 export const STOPS = benchmark.data.precisions
@@ -44,11 +44,14 @@ export const rps = (value: number) =>
     maximumFractionDigits: 2,
   })
 
-type State = { w: number; h: number; p: Palette; still: boolean }
+// other: the other engines' bars, in the website's comparison neutral (--web-chart-other), which keeps 3:1 so they
+// read as data, not as disabled (design lead, 2026-12-03); the scene palette's line color was too faint.
+type State = { w: number; h: number; p: Palette; other: string; still: boolean }
 
 const scene: CanvasScene<State> = {
-  setup({ width: w, height: h }, p) {
-    return { w, h, p, still: prefersStill() }
+  setup({ width: w, height: h }, p, canvas) {
+    const other = getComputedStyle(canvas).getPropertyValue("--web-chart-other").trim() || p.line
+    return { w, h, p, other, still: prefersStill() }
   },
   draw(ctx, s, t) {
     const { p, w, h } = s
@@ -173,7 +176,7 @@ const scene: CanvasScene<State> = {
         barH,
         [0, 4, 4, 0]
       )
-      ctx.fillStyle = qdrant ? p.accent : p.line
+      ctx.fillStyle = qdrant ? p.accent : s.other
       ctx.fill()
     }
 

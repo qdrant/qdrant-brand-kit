@@ -29,19 +29,6 @@ export const pricingTiers = defineSection<PricingTiersProps>({
       description: "Hybrid and Private Cloud as wide cards with what they're best for and their benefits (Pricing, On-Premise).",
       props: { layout: "enterprise", groups: onPremise, calculator: content.calculator },
     },
-    {
-      id: "rows",
-      name: "Price list",
-      description: "Each tier one row of a hairline table: name, price, what's included, action.",
-      props: {
-        layout: "rows",
-        header: { title: content.title, description: content.description },
-        groups: content.groups,
-        calculator: content.calculator,
-      },
-      proposal:
-        "Prices line up in one column and every tier's action sits on the same edge, so the page reads like a price list, the way infrastructure is usually priced (fal's GPU table, Browserbase's plan rows). The highlighted tier is marked by an indigo edge on its left instead of its top.",
-    },
   ],
   docs: {
     use: [
@@ -49,8 +36,9 @@ export const pricingTiers = defineSection<PricingTiersProps>({
     ],
     rules: [
       "Price lines exactly as the site writes them. Never a number for the layout.",
-      "Tiers are split by hairlines, not floating cards. One tier is highlighted: an indigo mark on its top edge and the primary button; the rest have secondary buttons.",
-      "Feature checks are small indigo marks; no other icons.",
+      "Tiers are split by hairlines, not floating cards. One tier is highlighted: an indigo mark on its top edge and the primary button; the rest have secondary buttons, even one to sign up or contact us (design lead, 2026-12-04).",
+      "Feature checks are small teal marks, the sign of success (design lead, 2026-12-04); no other icons.",
+      "In the grid, every tier's button sits on one line, and its list starts on one line, whatever the text above (design lead, 2026-12-04).",
       "The toggle shows only with two or more groups.",
     ],
     anatomy: [
@@ -60,11 +48,11 @@ export const pricingTiers = defineSection<PricingTiersProps>({
       { part: "Calculator line", note: "A question and a link to the calculator." },
     ],
     props: [
-      { name: "layout", type: '"grid" | "enterprise" | "rows"', note: "Hairline grid, wide cards, or rows (proposed)." },
+      { name: "layout", type: '"grid" | "enterprise"', note: "Hairline grid or wide cards." },
       { name: "groups", type: "{ label, tiers: { name, price?, description?, features?, featureGroups?, note?, cta, highlight? }[] }[]", note: "One group per tab." },
       { name: "header", type: "{ kicker?, title, description?, action?, secondaryAction? }", note: "Optional." },
       { name: "calculator", type: "{ text, prefix?, link }", note: "The line under the tiers." },
     ],
   },
-  fields: [{ prop: "layout", label: "Layout", kind: "select", options: [{ value: "grid", label: "Tier grid" }, { value: "enterprise", label: "Enterprise cards" }, { value: "rows", label: "Price list" }] }],
+  fields: [{ prop: "layout", label: "Layout", kind: "select", options: [{ value: "grid", label: "Tier grid" }, { value: "enterprise", label: "Enterprise cards" }] }],
 })

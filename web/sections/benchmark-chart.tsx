@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import type { ProseBlock } from "../content/listings"
 import type { Link } from "../content/site"
 import type { BenchmarkData, BenchmarkEngine, BenchmarkMetricId } from "../content/platform"
 import { ArrowLink } from "../lib/arrow-link"
@@ -14,17 +15,26 @@ import type { HeaderProps } from "../lib/section-props"
 import { type } from "../lib/type"
 import { tabBarClass, tabClass, tabListClass } from "../lib/tabs"
 import { useTabRow } from "../lib/use-tab-row"
+import { Prose } from "./article"
 
 export type BenchmarkChartProps = SectionProps & {
-  header: HeaderProps
+  // Left out when the page header above already names the benchmark.
+  header?: HeaderProps
   data: BenchmarkData
-  // The engine drawn in indigo; the others stay neutral.
+  // The engine drawn in amaranth (Qdrant); the others in a neutral that keeps 3:1.
   highlight?: BenchmarkEngine
   // How the page explains its method, and where its raw data is.
   methodology?: Link
   rawData?: Link
   // The first precision stop shown.
   defaultPrecision?: string
+  // The switches' labels, Plot values and Precision unless given.
+  switchLabels?: { metric?: string; precision?: string }
+  // Names for the stops when they aren't precision thresholds, like the filtered search benchmark's regular and
+  // filtered runs (2026-12-05). Without them a stop reads as "≥ 0.95".
+  stopLabels?: Record<string, string>
+  // The benchmark's reading of its results, under the chart, as prose.
+  notes?: ProseBlock[]
   // bars: one horizontal bar per engine, the best first.
   layout?: "bars"
 }
@@ -67,8 +77,11 @@ function Switch<T extends string>({
 }
 
 // An interactive benchmark (2026-11-21): dataset tabs, a metric and a precision switch, and one horizontal bar per
-// engine, the best first. The highlighted engine is indigo, the others neutral; never the accent. Only published
-// figures, with a link to how they were measured.
+// engine, the best first. Qdrant, the highlighted engine, is amaranth, the brand's color, and the others a neutral that
+// keeps 3:1 on the card, so they don't read as disabled (design lead, 2026-12-01 and 2026-12-03). Only published
+// figures, with a link to how they were measured. The filtered search benchmark (2026-12-05) names its stops (regular and
+// filtered search), plots precision as a result, has no dataset facts or thread counts, and reads its results under the
+// chart.
 export function BenchmarkChart({
   header,
   data,
@@ -76,6 +89,9 @@ export function BenchmarkChart({
   methodology,
   rawData,
   defaultPrecision,
+  switchLabels,
+  stopLabels,
+  notes,
   theme,
   surface,
   pattern,
@@ -94,6 +110,13 @@ export function BenchmarkChart({
     metric?.lowerIsBetter ? a[1] - b[1] : b[1] - a[1]
   )
   const max = Math.max(...rows.map(([, v]) => v), 0)
+  const facts = (
+    [
+      [dataset?.vectors, "vectors"],
+      [dataset?.dimensions, "dimensions"],
+      [dataset?.distance, "distance"],
+    ] as const
+  ).filter(([value]) => value)
 
   return (
     <Section
@@ -105,9 +128,9 @@ export function BenchmarkChart({
       className={className}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
     >
-      <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />
+      {header && <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />}
 
-      <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+      <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
         <Plate as="figure" className="flex min-w-0 flex-col rounded-xl">
           {/* Dataset tabs */}
           <div role="tablist" aria-label="Dataset" className={tabBarClass}>
@@ -130,31 +153,26 @@ export function BenchmarkChart({
 
           {/* The dataset's facts and the switches */}
           <div className="flex flex-col gap-6 border-b border-(--web-line) p-5 md:flex-row md:items-end md:justify-between md:p-6">
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground tabular-nums">
-              {dataset && (
-                <>
-                  <span>
-                    <span className="text-foreground">{dataset.vectors}</span> vectors
+            {/* Without facts the switches start on the left. */}
+            {facts.length > 0 && (
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground tabular-nums">
+                {facts.map(([value, name]) => (
+                  <span key={name}>
+                    <span className="text-foreground">{value}</span> {name}
                   </span>
-                  <span>
-                    <span className="text-foreground">{dataset.dimensions}</span> dimensions
-                  </span>
-                  <span>
-                    <span className="text-foreground">{dataset.distance}</span> distance
-                  </span>
-                </>
-              )}
-            </div>
+                ))}
+              </div>
+            )}
             <div className="flex flex-wrap gap-6">
               <Switch
-                label="Plot values"
+                label={switchLabels?.metric ?? "Plot values"}
                 options={data.metrics.map((m) => ({ value: m.id, label: m.label }))}
                 value={metricId}
                 onChange={setMetricId}
               />
               <Switch
-                label="Precision"
-                options={data.precisions.map((p) => ({ value: p, label: `≥ ${p}` }))}
+                label={switchLabels?.precision ?? "Precision"}
+                options={data.precisions.map((p) => ({ value: p, label: stopLabels?.[p] ?? `≥ ${p}` }))}
                 value={precision}
                 onChange={setPrecision}
               />
@@ -163,7 +181,8 @@ export function BenchmarkChart({
 
           {/* Bars */}
           <figcaption className="sr-only">
-            {metric?.label} on {dataset?.id} at precision {precision} or higher
+            {metric?.label} on {dataset?.id}
+            {stopLabels ? `, ${stopLabels[precision] ?? precision}` : ` at precision ${precision} or higher`}
           </figcaption>
           <ol className="flex flex-col gap-4 p-5 md:p-6">
             {rows.map(([engine, value], i) => {
@@ -182,7 +201,7 @@ export function BenchmarkChart({
                     <span
                       className={cn(
                         "block h-full rounded-xs transition-[width] duration-500 ease-out",
-                        on ? "bg-(--web-indigo)" : "bg-(--web-line-strong)"
+                        on ? "bg-(--web-chart-qdrant)" : "bg-(--web-chart-other)"
                       )}
                       style={{ width: `${width}%` }}
                     />
@@ -203,8 +222,13 @@ export function BenchmarkChart({
           {/* Footer: how to read it, and the method */}
           <div className="flex flex-col gap-3 border-t border-(--web-line) px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
             <p className={type.xsmall}>
-              {metric?.lowerIsBetter ? "Lower is better" : "Higher is better"} · {metric?.threads}{" "}
-              {metric?.threads === 1 ? "search thread" : "search threads"} · {data.updated}
+              {[
+                metric?.lowerIsBetter ? "Lower is better" : "Higher is better",
+                metric?.threads && `${metric.threads} ${metric.threads === 1 ? "search thread" : "search threads"}`,
+                data.updated,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               {methodology && (
@@ -221,6 +245,8 @@ export function BenchmarkChart({
           </div>
         </Plate>
       </div>
+
+      {notes && notes.length > 0 && <Prose blocks={notes} />}
     </Section>
   )
 }

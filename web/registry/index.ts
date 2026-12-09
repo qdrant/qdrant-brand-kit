@@ -28,7 +28,6 @@ import { legal } from "./legal"
 import { notFound } from "./not-found"
 import { pageHeader } from "./page-header"
 import { resourceCards } from "./resource-cards"
-import { aboutStory } from "./about-story"
 import { backers } from "./backers"
 import { communityChannels } from "./community-channels"
 import { communityWall } from "./community-wall"
@@ -97,7 +96,6 @@ export const sections = [
   teamGrid,
   profileGrid,
   partnerDirectory,
-  aboutStory,
   values,
   backers,
   communityChannels,

@@ -88,6 +88,7 @@ function CanvasFrame({
       </figcaption>
       {proposal && <p className="-mt-2 max-w-[1440px] text-[22px] text-muted-foreground">{proposal}</p>}
       <iframe
+        allow="clipboard-write"
         title={`${label} ${theme}`}
         data-frame-key={key}
         ref={frameRef}

@@ -89,6 +89,7 @@ export function PageViewport({ children }: { children: React.ReactNode }) {
         style={{ width: PHONE.width + 2, height: `min(${PHONE.height + 2}px, calc(100svh - 10rem))` }}
       >
         <iframe
+          allow="clipboard-write"
           key={`${slug}-${theme}`}
           title={`${slug}, mobile`}
           src={`/web/frame?web-page=${encodeURIComponent(slug)}&theme=${theme}`}

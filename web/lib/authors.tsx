@@ -21,7 +21,6 @@ export function Authors({ authors, size = "sm" }: { authors: string; size?: "sm"
                   alt=""
                   width={px}
                   height={px}
-                  loading="lazy"
                 />
               )}
               <AvatarFallback>

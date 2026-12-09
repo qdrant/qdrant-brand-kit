@@ -1,5 +1,6 @@
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { BrandLogo, hasBrandLogo } from "../lib/brand-logo"
 import { LinkButton } from "../lib/link-button"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -7,9 +8,9 @@ import type { HeaderProps } from "../lib/section-props"
 
 export type SponsorTiersProps = SectionProps & {
   header?: HeaderProps
-  // Highest tier first. Each sponsor is its name, and its logo file in web/assets/logos when there is one; without
-  // a file the name stands in, set as text.
-  tiers: { name: string; sponsors: (string | { name: string; src?: string })[] }[]
+  // Highest tier first. Each sponsor is its name, and its logo by its id in content/brand-logos.ts when the library
+  // has one; without one the name stands in, set as text.
+  tiers: { name: string; sponsors: (string | { name: string; logo?: string })[] }[]
   // tiers: one cell grid per tier, larger cells for higher tiers.
   layout?: "tiers"
 }
@@ -17,13 +18,15 @@ export type SponsorTiersProps = SectionProps & {
 // Cell size and columns by rank: the first tier gets the largest cells. One column on phones; from the breakpoint,
 // empty cells fill the last row so the grid's lines stay whole.
 const ranks = [
-  { cols: "grid-cols-1 sm:grid-cols-2", count: 2, filler: "hidden sm:block", cell: "h-40 md:h-48", name: "text-2xl md:text-3xl" },
-  { cols: "grid-cols-1 md:grid-cols-3", count: 3, filler: "hidden md:block", cell: "h-32", name: "text-xl" },
-  { cols: "grid-cols-1 md:grid-cols-4", count: 4, filler: "hidden md:block", cell: "h-24", name: "text-lg" },
+  { cols: "grid-cols-1 sm:grid-cols-2", count: 2, filler: "hidden sm:grid", cell: "h-40 md:h-48", name: "text-2xl md:text-3xl", logo: { area: 4800, max: 56 } },
+  { cols: "grid-cols-1 md:grid-cols-3", count: 3, filler: "hidden md:grid", cell: "h-32", name: "text-xl", logo: { area: 2400, max: 40 } },
+  { cols: "grid-cols-1 md:grid-cols-4", count: 4, filler: "hidden md:grid", cell: "h-24", name: "text-lg", logo: { area: 1600, max: 32 } },
 ]
 
 // An event's sponsors grouped by tier (2026-11-21): each tier a mono label over a hairline cell grid, the cells
-// larger for higher tiers. Logos are never redrawn; until a file exists, the sponsor's name stands in as text.
+// larger for higher tiers. Logos are never redrawn, in one muted color that follows the theme; a sponsor without one
+// shows its name as text. The empty cells that complete a row hold an open slot, "Your logo", linked to the
+// heading's action when there is one (design lead, 2026-12-05).
 export function SponsorTiers({ header, tiers, theme, surface, pattern, cardPattern, id, className }: SponsorTiersProps) {
   const action = header?.action ? (
     <LinkButton href={header.action.href} variant="secondary">
@@ -62,8 +65,8 @@ export function SponsorTiers({ header, tiers, theme, surface, pattern, cardPatte
                   const sponsor = typeof s === "string" ? { name: s } : s
                   return (
                     <li key={sponsor.name} className={cn("grid place-items-center px-6", rank.cell)}>
-                      {sponsor.src ? (
-                        <img src={sponsor.src} alt={sponsor.name} className="h-1/3 w-auto max-w-[60%] opacity-90" />
+                      {sponsor.logo && hasBrandLogo(sponsor.logo) ? (
+                        <BrandLogo id={sponsor.logo} optical={rank.logo} className="max-w-[60%] text-muted-foreground" />
                       ) : (
                         <span className={cn("font-display font-medium tracking-tight text-foreground", rank.name)}>{sponsor.name}</span>
                       )}
@@ -71,7 +74,9 @@ export function SponsorTiers({ header, tiers, theme, surface, pattern, cardPatte
                   )
                 })}
                 {Array.from({ length: fillers }, (_, i) => (
-                  <li key={`empty-${i}`} aria-hidden className={rank.filler} />
+                  <li key={`empty-${i}`} className={cn("place-items-center px-6", rank.filler, rank.cell)}>
+                    <OpenSlot href={header?.action?.href} />
+                  </li>
                 ))}
               </ul>
             </section>
@@ -79,5 +84,19 @@ export function SponsorTiers({ header, tiers, theme, surface, pattern, cardPatte
         })}
       </div>
     </Section>
+  )
+}
+
+// An open sponsor slot: a dashed outline the size of a logo with "Your logo" in mono, a link to become a sponsor
+// when the section has one.
+function OpenSlot({ href }: { href?: string }) {
+  const cls =
+    "flex h-12 w-40 max-w-full items-center justify-center rounded-lg border border-dashed border-(--web-line-strong) font-mono text-xs text-muted-foreground uppercase"
+  return href ? (
+    <a href={href} className={cn(cls, "transition-colors hover:text-foreground")}>
+      Your logo
+    </a>
+  ) : (
+    <span className={cls}>Your logo</span>
   )
 }

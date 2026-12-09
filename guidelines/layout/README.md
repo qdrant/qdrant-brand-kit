@@ -16,7 +16,7 @@ Covers image canvases only. Web page layout stays in [`spacing/`](../../primitiv
 1. **Read [`guidelines/`](../) and ask its one question** (the main visual). Take the pattern, hero and canvas layout from its rules (section 1, 2026-11-20).
 2. **Pick the shape** from width ÷ height (table below). It sets the reference canvas, margins, columns and gaps.
 3. **Compose it** from the content you're given, following [`guidelines/`](../) section 11 (Composition) and using only the approved parts in [`brand-components/`](../../brand-components/). There are no fixed post templates.
-4. **Build it** with the four pieces below. Load `primitives/colors/colors.css`, `primitives/typography/typography.css` and `guidelines/layout/layout.css`. Colors come from [`colors/`](../../primitives/colors/), type from [`typography/`](../../primitives/typography/), images from [`imagery/`](../../brand-assets/imagery/), backgrounds from [`patterns/`](../../brand-assets/patterns/), the mascot from [`mascot/`](../../brand-assets/mascot/).
+4. **Build it** with the four pieces below. Load `primitives/colors/colors.css`, `primitives/typography/typography.css` and `guidelines/layout/layout.css`. Colors come from [`colors/`](../../primitives/colors/), type from [`typography/`](../../primitives/typography/), images from [`imagery/`](../../brand-assets/imagery/) in the Sci-Fi style ([`imagery-scifi/`](../../brand-assets/imagery-scifi/)), backgrounds from [`patterns/`](../../brand-assets/patterns/), the mascot from [`mascot/`](../../brand-assets/mascot/).
 5. **Run the checks** in [`checks.md`](checks.md), with [`review/check.py`](../../review/) for the measurable ones. Fix and check again before showing it.
 
 ## Shapes

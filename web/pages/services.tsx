@@ -34,7 +34,7 @@ export function ServicesPage() {
         }}
         items={servicesBuild.items}
         appearance="cards"
-        marker="number"
+        marker="icon"
       />
       <Steps
         layout="row"

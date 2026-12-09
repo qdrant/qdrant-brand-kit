@@ -1,0 +1,193 @@
+// Builds the Sci-Fi prompt and the ordered reference list from a plain request.
+// Pure function, no network. This is what Claude sends to Design Lab, which only forwards
+// it to Sunburst: every rule lives here, in the repo.
+//
+//   node scripts/build-prompt.mjs "an astronaut walking toward a spaceship on a planet"
+//   node scripts/build-prompt.mjs "a rocket launching at night, wide shot" --color teal
+//
+// How it works (visual designer, 2026-12-08):
+// - The subject is free. Words in the request, synonyms included, pull a reference from the
+//   matching board: astronaut -> character, spaceship -> rockets, planet -> planets, and so on.
+//   Only the boards the request needs are used; anything else is written with no reference.
+// - The styling is not free: the last image is always one style image from the indigo,
+//   amaranth or teal board, and the prompt ends "with <color> flare leaks". Indigo unless the
+//   person says yes to amaranth or teal: the builder never picks them on its own (design lead,
+//   2026-12-09, following guidelines/README.md section 3).
+// - On topic only (space, technology, data, vectors), clean and minimal: realistic proportions,
+//   at most three depth layers, few elements.
+// - Always an editorial crop. The angle comes from the request, otherwise it rotates.
+//
+// Options:
+//   --color   indigo (default) | amaranth | teal. Amaranth or teal only when the person said yes
+//   --style   a style ref of the chosen color (picked if left out)
+//   --aspect  16:9 (default), 4:3, 1:1, 4:5, 9:16
+//   --seed    number, to rotate which board image and angle are used
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { findRef } from "./refs.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const config = JSON.parse(readFileSync(path.join(ROOT, "scifi.config.json"), "utf8"));
+
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const wordRe = (w) => new RegExp(`\\b${esc(w)}\\b`, "i");
+
+const pickFrom = (refsObj, seed) => { const ids = Object.keys(refsObj); return ids[Math.abs(seed) % ids.length]; };
+
+// First keyword of a board found in the text (longest keywords first), with its position.
+function match(text, keywords) {
+  let best = null;
+  for (const k of [...keywords].sort((a, b) => b.length - a.length)) {
+    const m = wordRe(k).exec(text);
+    if (m && (!best || m.index < best.index)) best = { word: m[0], index: m.index };
+  }
+  // Take the whole phrase: following words from the same board join it ("Kubernetes pods").
+  if (best) {
+    const lower = keywords.map((k) => k.toLowerCase());
+    for (;;) {
+      const next = /^(\s+)([\w-]+)/.exec(text.slice(best.index + best.word.length));
+      if (!next || !lower.includes(next[2].toLowerCase())) break;
+      best.word += next[1] + next[2];
+    }
+  }
+  return best;
+}
+
+export function buildRequest(request, { color, style, aspect, seed } = {}) {
+  seed ??= Date.now();
+  if (!request) throw new Error("request is required");
+  const { limits, prompt: p, boards } = config;
+
+  const chosenColor = color ?? config.color.default;
+  if (!config.color.options.includes(chosenColor)) throw new Error(`Unknown color "${chosenColor}". Options: ${config.color.options.join(", ")}`);
+  const styleBoard = boards.style[chosenColor];
+  const styleId = style ?? pickFrom(styleBoard.refs, seed);
+  if (!styleBoard.refs[styleId]) throw new Error(`${styleId} is not on the ${chosenColor} board: never mix colors`);
+
+  let scene = request.trim().replace(/[.\s]+$/, "");
+
+  // On topic only: space, technology, data or vectors. Nothing unrelated, even next to the astronaut.
+  const off = p.topic.off_topic.filter((w) => wordRe(w).test(scene));
+  if (off.length) throw new Error(`Off brand: "${off.join('", "')}". ${p.tone.rule} ${p.tone.suggest}`);
+  const boardWords = [boards.character, ...Object.values(boards.elements)].flatMap((b) => b?.keywords ?? []);
+  if (![...p.topic.keywords, ...boardWords].some((w) => wordRe(w).test(scene))) throw new Error(`Not clearly about space, technology, data or vectors. ${p.topic.rule}`);
+
+  // No text, no logos or brands, never Qbot.
+  for (const g of [p.no_text, p.no_brands, p.no_qbot]) {
+    const hit = g.words.filter((w) => (/^\W$/.test(w) ? scene.includes(w) : wordRe(w).test(scene)));
+    if (hit.length) throw new Error(`Refused: "${hit.join('", "')}". ${g.rule}`);
+  }
+
+  // Styling is fixed: no other art style, no recoloring, the astronaut exactly as on the board.
+  const st = p.styling;
+  const restyle = st.restyle_words.filter((w) => wordRe(w).test(scene));
+  if (restyle.length) throw new Error(`Restyling: "${restyle.join('", "')}". ${st.rule}`);
+  let colorCheck = scene;
+  for (const a of st.allowed_phrases) colorCheck = colorCheck.replace(new RegExp(esc(a), "gi"), "");
+  const colors = st.color_words.filter((w) => wordRe(w).test(colorCheck));
+  if (colors.length) throw new Error(`Recoloring: "${colors.join('", "')}". Colors come only from the indigo, amaranth or teal style (pick one with --color). ${st.rule}`);
+  if (match(scene, boards.character.keywords) || /\bastronauts\b/i.test(scene)) {
+    const changes = st.character_changes.filter((w) => wordRe(w).test(scene));
+    if (changes.length) throw new Error(`Character change: "${changes.join('", "')}". The astronaut is used exactly as on the character board: one, masculine, same suit and helmet. ${st.rule}`);
+  }
+
+  // Tone: an explorer, never a jester. With the astronaut, also a space or technology setting.
+  const tn = p.tone;
+  const jester = tn.jester_words.filter((w) => wordRe(w).test(scene));
+  if (jester.length) throw new Error(`Off brand: "${jester.join('", "')}". ${tn.rule} ${tn.suggest}`);
+  if (match(scene, boards.character.keywords)) {
+    const settingWords = [...p.topic.keywords, ...Object.values(boards.elements).flatMap((b) => b?.keywords ?? [])];
+    let rest = scene;
+    for (const k of boards.character.keywords) rest = rest.replace(wordRe(k), "");
+    if (!settingWords.some((w) => wordRe(w).test(rest))) throw new Error(`No setting. ${tn.setting_needed}`);
+  }
+
+  const refs = [];
+  const push = (id, role) => { refs.push({ n: refs.length + 1, id, role, path: findRef(config, id).path }); return refs.length; };
+
+  // 1. Character: only when the request has him. His words leave the scene: the references describe him.
+  //    Gear words (helmet, spacesuit) stay, and "the astronaut's helmet" becomes "his helmet".
+  const hasCharacter = !!match(scene, boards.character.keywords);
+  const charNums = hasCharacter ? boards.character.default_refs.slice(0, limits.character[1]).map((id) => push(id, "character")) : [];
+  if (hasCharacter) {
+    const keep = (boards.character.keep_in_scene ?? []).map((k) => k.toLowerCase());
+    for (const k of [...boards.character.keywords].filter((k) => !keep.includes(k.toLowerCase())).sort((a, b) => b.length - a.length)) {
+      scene = scene.replace(new RegExp(`\\b(?:(?:an?|the)\\s+)?${esc(k)}(?:'s|\u2019s)\\b`, "gi"), " his ");
+      scene = scene.replace(new RegExp(`\\b(?:(?:an?|the)\\s+)?${esc(k)}\\b`, "gi"), " ");
+    }
+    scene = scene.replace(/\s{2,}/g, " ").replace(/\s+,/g, ",").replace(/^[\s,]+/, "").replace(/^(is|are|who is|that is)\s+/i, "").trim();
+  }
+
+  // 2. Elements: each board the request mentions, in the order the words appear, up to what is left.
+  const room = (limits.hard_max_references ?? limits.max_references) - refs.length - 1;
+  const found = Object.entries(boards.elements)
+    .filter(([, b]) => b?.refs)
+    .map(([name, b]) => ({ name, b, m: match(scene, b.keywords) }))
+    .filter((x) => x.m)
+    .sort((a, b) => a.m.index - b.m.index)
+    .slice(0, room);
+  // Inline from the end so earlier positions stay valid; numbers follow reading order.
+  const nums = found.map(({ name, b }) => push(pickFrom(b.refs, seed), `element:${name}`));
+  // A board's suffix ("with no text ... on them") goes after the last word of that board in the same
+  // clause (before a comma or the next board's word), so "a dashboard on screens" reads "a dashboard like image 1 on screens with no text".
+  [...found.keys()].reverse().forEach((i) => {
+    const { m, b } = found[i];
+    const end = m.index + m.word.length;
+    const comma = scene.indexOf(",", end);
+    const stop = Math.min(i + 1 < found.length ? found[i + 1].m.index : scene.length, comma === -1 ? scene.length : comma);
+    let suffixAt = end;
+    for (const k of b.keywords) {
+      const re = new RegExp(`\\b${esc(k)}\\b`, "gi");
+      re.lastIndex = end;
+      for (let x; (x = re.exec(scene)) && x.index < stop; ) suffixAt = Math.max(suffixAt, x.index + x[0].length);
+    }
+    const suffix = b.inline_suffix ?? "";
+    scene = scene.slice(0, suffixAt) + suffix + scene.slice(suffixAt);
+    scene = scene.slice(0, m.index) + p.inline_phrase.replace("{word}", m.word).replace("{n}", nums[i]) + scene.slice(end);
+  });
+
+  // 3. Style, always last.
+  const styleNum = push(styleId, `style:${chosenColor}`);
+
+  // Angle: the request's own, otherwise rotate.
+  const hasAngle = p.angle_words.some((w) => wordRe(w).test(request));
+  const angle = hasAngle ? "" : p.angles[Math.abs(seed) % p.angles.length];
+
+  const charText = charNums.length === 2 ? `image ${charNums[0]} and ${charNums[1]}` : `image ${charNums[0]}`;
+  let text = p.template
+    .replace("{character}", hasCharacter ? p.character_lead.replace("{character_refs}", charText) : "")
+    .replace("{scene}", scene)
+    .replace("{angle}", angle)
+    .replace("{sky}", p.indoor_words.some((w) => wordRe(w).test(request)) ? "" : p.sky)
+    .replace("{composition}", p.composition)
+    .replace("{energy}", hasCharacter ? p.energy : "")
+    .replace("{style_ref}", `image ${styleNum}`)
+    .replace("{color}", chosenColor)
+    .replace(", , ", ", ");
+
+  const m = config.model;
+  const notes = [];
+  if (refs.length > limits.max_references) notes.push(`${refs.length} references, above the usual ${limits.max_references}: fine when the request needs it; drop one if a board element is not essential.`);
+  if (found.length > p.trim.warn_above) notes.push(`${found.length} board elements: ${p.trim.rule}`);
+  return {
+    notes,
+    prompt: text.charAt(0).toUpperCase() + text.slice(1),
+    references: refs,
+    color: chosenColor,
+    settings: { model: m.image, variant: m.variant, quality: m.quality, resolution: m.resolution, aspect_ratio: aspect ?? m.default_aspect_ratio, output_format: m.output_format, n: m.options_per_run },
+  };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const argv = process.argv.slice(2);
+  const get = (k) => { const i = argv.indexOf(`--${k}`); return i > -1 ? argv[i + 1] : undefined; };
+  const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--"))).join(" ");
+  try {
+    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
+  } catch (e) {
+    // A refusal is an answer for the person, not a crash: print the reason only.
+    console.error(e.message);
+    process.exit(1);
+  }
+}

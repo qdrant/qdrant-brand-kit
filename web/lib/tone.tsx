@@ -18,22 +18,38 @@ const sizes = {
   lg: "size-12 rounded-xl [&_svg]:size-6",
 }
 
+// A number in place of the icon (design lead, 2026-12-03: the pipeline's steps), in mono at about the icon's size, in
+// the family's text step so it keeps AA (--tone-text, 5.3:1 or more, like the number tags).
+const numberSizes = {
+  xs: "text-[11px]",
+  sm: "text-xs",
+  md: "text-sm",
+  lg: "text-base",
+}
+
 // A Lucide icon on a small tile tinted with its color family, the icon in a solid color of the family. "error" is
 // the status color, red, only for what's wrong or against (an X), never a family to cycle through (2026-12-02).
+// With `number`, the tile holds that number instead of an icon (01, 02…), the same tile at the same size.
 export function IconTile({
   name,
+  number,
   tone = "indigo",
   size = "md",
   className,
 }: {
   name?: string
+  number?: string
   tone?: Tone | "error"
   size?: keyof typeof sizes
   className?: string
 }) {
   return (
     <span className={cn("web-icon-tile grid shrink-0 place-items-center", `web-tone-${tone}`, sizes[size], className)}>
-      <Icon name={name} />
+      {number ? (
+        <span className={cn("font-mono leading-none text-(--tone-text) tabular-nums", numberSizes[size])}>{number}</span>
+      ) : (
+        <Icon name={name} />
+      )}
     </span>
   )
 }

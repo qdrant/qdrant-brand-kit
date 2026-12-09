@@ -8,8 +8,8 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
+import { toneAt } from "../lib/tone"
 import { type } from "../lib/type"
-import { Node } from "../lib/node"
 
 export type ArchitectureDiagramProps = SectionProps & {
   header: HeaderProps
@@ -37,19 +37,29 @@ function Arrow({ className }: { className?: string }) {
   )
 }
 
+// A note's number on a small tag tinted in a color family, the families in their default order by number (01 indigo,
+// 02 teal, 03 blue, 04 purple…), so a number has the same color on its line and in the legend (design lead,
+// 2026-12-03; muted on the background before). The number in the family's text step, which keeps 4.5:1.
 function NoteMark({ note }: { note: string }) {
+  const n = Number.parseInt(note, 10)
+  const tone = toneAt(Number.isNaN(n) ? 0 : n - 1)
   return (
-    <span className="inline-flex h-5 min-w-7 items-center justify-center rounded-sm border border-(--web-line-strong) bg-background px-1 font-mono text-[11px] text-muted-foreground">
+    <span
+      className={cn(
+        "web-tone-tag inline-flex h-5 min-w-7 items-center justify-center rounded-sm px-1 font-mono text-[11px]",
+        `web-tone-${tone}`
+      )}
+    >
       {note}
     </span>
   )
 }
 
-// A part of either plane: a tile on the plane's plate, with a node on the side its link leaves from.
-function Part({ part, node }: { part: ArchitecturePart; node?: "left" | "right" }) {
+// A part of either plane: a tile on the plane's plate. A link meets its edge with no node on it (design lead,
+// 2026-12-03: the hexagons said nothing here).
+function Part({ part }: { part: ArchitecturePart }) {
   return (
-    <Plate pattern="" className="flex min-h-14 flex-col justify-center gap-1 overflow-visible rounded-lg px-4 py-3">
-      {node && <Node className={cn("absolute top-1/2 -translate-y-1/2", node === "left" ? "-left-1" : "-right-1")} />}
+    <Plate pattern="" className="flex min-h-14 flex-col justify-center gap-1 rounded-lg px-4 py-3">
       <span className="text-sm text-foreground">{part.name}</span>
       {part.detail && <span className="text-xs break-words text-muted-foreground">{part.detail}</span>}
     </Plate>
@@ -97,8 +107,8 @@ function VerticalLink({ note, to }: { note: string; to: "control" | "data" }) {
 }
 
 // A deployment's architecture (2026-11-21), drawn with the website's lines and plates: Qdrant's control plane on
-// one side, the customer's Kubernetes data plane on the other, parts as tiles, connections as hairlines with nodes
-// and a numbered note each, and a legend with the notes. Only the parts and relations the product page states.
+// one side, the customer's Kubernetes data plane on the other, parts as tiles, connections as hairlines with an
+// arrowhead and a numbered note each, and a legend with the notes. Only the parts and relations the product page states.
 export function ArchitectureDiagram({
   header,
   control,
@@ -160,7 +170,7 @@ export function ArchitectureDiagram({
               <React.Fragment key={i}>
                 {row.control && (
                   <div className="relative col-start-1 px-5" style={rowStart}>
-                    <Part part={row.control} node={linked ? "right" : undefined} />
+                    <Part part={row.control} />
                   </div>
                 )}
                 {linked && (
@@ -172,8 +182,8 @@ export function ArchitectureDiagram({
                 )}
                 {row.data && (
                   <div className={cn("relative col-start-3 grid gap-3 px-5", row.data.length > 1 && "grid-cols-2")} style={rowStart}>
-                    {row.data.map((part, j) => (
-                      <Part key={part.name} part={part} node={linked && j === 0 ? "left" : undefined} />
+                    {row.data.map((part) => (
+                      <Part key={part.name} part={part} />
                     ))}
                   </div>
                 )}

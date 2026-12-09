@@ -3,12 +3,11 @@
 import * as React from "react"
 import {
   Box,
-  CircuitBoard,
   Cpu,
-  ExternalLink,
   HardDrive,
   LayoutGrid,
   List,
+  LoaderPinwheel,
   MemoryStick,
   Plus,
   Search,
@@ -49,8 +48,8 @@ import {
   clusterType,
   providerNames,
 } from "../content/console"
-import { CloudLogo } from "../lib/cloud-logo"
-import { indigoText, K8sMark, Stat, StatusBadge, statIcon } from "../lib/parts"
+import { CloudLogo, K3sLogo } from "../lib/cloud-logo"
+import { Stat, StatusBadge, statIcon } from "../lib/parts"
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
 
@@ -66,7 +65,7 @@ export function ProviderMark({
   className?: string
 }) {
   return provider === "hybrid" ? (
-    <K8sMark className={className} />
+    <K3sLogo alt="" className={className} />
   ) : (
     <CloudLogo provider={provider} alt="" className={cn("size-5", className)} />
   )
@@ -119,7 +118,8 @@ const resources = (c: Cluster, gpu: boolean) => [
     ? [
         {
           key: "GPU",
-          icon: CircuitBoard,
+          // The Console's GPU icon, Lucide's pinwheel (design lead, 2026-12-03).
+          icon: LoaderPinwheel,
           total: `${c.gpu * c.nodes} GPU`,
           perNode: amount(c.gpu),
         },
@@ -128,30 +128,14 @@ const resources = (c: Cluster, gpu: boolean) => [
 ]
 const hasGpu = (clusters: Cluster[]) => clusters.some((c) => c.gpu > 0)
 
-function ClusterName({
-  cluster,
-  onOpenUi,
-}: {
-  cluster: Cluster
-  onOpenUi: () => void
-}) {
+// A cluster's name, with its type and version under it. No Open Cluster UI link in the list (design lead,
+// 2026-12-03): a row opens the cluster.
+function ClusterName({ cluster }: { cluster: Cluster }) {
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-base">{cluster.name}</span>
-      <span className="flex items-center gap-2 text-xs text-muted-foreground">
-        {clusterType(cluster)} ·
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation()
-            onOpenUi()
-          }}
-          className={cn("flex items-center gap-1 hover:underline", indigoText)}
-        >
-          <ExternalLink aria-hidden className="size-3" />
-          Open Cluster UI
-        </button>
-        · {cluster.version}
+      <span className="text-xs text-muted-foreground">
+        {clusterType(cluster)} · {cluster.version}
       </span>
     </div>
   )
@@ -207,12 +191,7 @@ export function ClusterTable({ clusters }: { clusters: Cluster[] }) {
               className="cursor-pointer focus-visible:bg-muted/50 focus-visible:outline-none"
             >
               <TableCell className="px-4 py-4">
-                <ClusterName
-                  cluster={c}
-                  onOpenUi={() =>
-                    go({ screen: "collections", cluster: c.name })
-                  }
-                />
+                <ClusterName cluster={c} />
               </TableCell>
               <TableCell className="px-4">
                 <StatusBadge
@@ -264,10 +243,7 @@ function ClusterGrid({ clusters }: { clusters: Cluster[] }) {
         >
           <CardContent className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
-              <ClusterName
-                cluster={c}
-                onOpenUi={() => go({ screen: "collections", cluster: c.name })}
-              />
+              <ClusterName cluster={c} />
               <StatusBadge
                 tone={c.status === "HEALTHY" ? "success" : "neutral"}
               >
@@ -385,14 +361,14 @@ export function ClusterBrowser({ clusters }: { clusters: Cluster[] }) {
           <ToggleGroupItem
             value="grid"
             aria-label="Grid"
-            className="aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
+            className="h-8 min-w-8 aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
           >
             <LayoutGrid />
           </ToggleGroupItem>
           <ToggleGroupItem
             value="list"
             aria-label="List"
-            className="aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
+            className="h-8 min-w-8 aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
           >
             <List />
           </ToggleGroupItem>
@@ -419,7 +395,7 @@ export function ClustersScreen() {
     <div className="flex flex-col gap-6 px-8 pt-8 pb-10 @max-[36rem]:px-4">
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold">Clusters</h1>
-        <Button onClick={() => go({ screen: "create-cluster" })}>
+        <Button size="sm" onClick={() => go({ screen: "create-cluster" })}>
           Create Cluster
           <Plus aria-hidden />
         </Button>

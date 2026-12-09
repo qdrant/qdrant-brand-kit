@@ -40,7 +40,8 @@ export const loadPatterns = (base = "presets") => loadAllPresets(base);
 export const isGenerativePattern = (preset) => preset.recipe === "generative-pattern";
 
 // On hold (visual designer, 2026-11-24): a pattern or colorway marked "onHold" is never used to
-// make a new asset (guidelines/ section 2a). Every teal colorway is on hold now. The other
+// make a new asset (guidelines/ section 2a). Every light-mode colorway is on hold now; teal came
+// off hold on 2026-12-08, when the council picked the Sci-Fi direction. The other
 // patterns that were on hold were removed from the repo on 2026-11-25; they live in the
 // Pattern Library artifact until the visual designer asks to add one back.
 export const isOnHold = (preset, colorway) =>

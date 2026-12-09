@@ -31,14 +31,14 @@ export const architectureDiagram = defineSection<ArchitectureDiagramProps>({
     use: ["On deployment pages (Hybrid Cloud, Private Cloud) and security pages, where buyers ask what runs where."],
     rules: [
       "Only parts and relations the product page or docs state. Never add a box or an arrow for the picture.",
-      "Each connection carries a number, and the legend gives its sentence from the page, word for word.",
-      "Lines are hairlines with nodes; arrowheads in indigo show which way a connection goes. No fills behind text.",
+      "Each connection carries a number, tinted in the color families' order (01 indigo, 02 teal, 03 blue, 04 purple), and the legend gives its sentence from the page, word for word, under the same tag.",
+      "Lines are hairlines that meet a part's edge with no node; arrowheads in indigo show which way a connection goes. No fills behind text.",
       "On phones the planes stack, with the connections between them.",
     ],
     anatomy: [
       { part: "Heading", note: "Kicker, title, a line and an action on the right." },
       { part: "Planes", note: "Two plates, each with a mono label and a title; the data plane can carry a note." },
-      { part: "Parts", note: "Tiles on the plates, a node where a connection leaves." },
+      { part: "Parts", note: "Tiles on the plates; a connection meets a tile's edge." },
       { part: "Connections", note: "Hairlines between the planes, a number on each, an arrowhead at the end it goes to." },
       { part: "Legend", note: "The numbered notes under a rule." },
     ],

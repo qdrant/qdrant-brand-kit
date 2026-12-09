@@ -1,0 +1,1054 @@
+{
+  "version": "0.1.0",
+  "status": "Ready: boards approved in Figma 2026-12-08, all 37 reference PNGs exported at full size (scripts/export-references.mjs).",
+  "_source": "Figma, Qdrant Brand Design, Sci-Fi Imagery Moodboards & Structure (node 24038:11489), visual designer, 2026-12-08",
+  "figma": {
+    "file_key": "2u6KfDsYjibQuf9ji6lFBR",
+    "section_node": "24038:11489"
+  },
+  "model": {
+    "image": "gpt-image-2.5",
+    "_model_note": "Boards and tests were made on GPT Image 2.6 Sunburst (Higgsfield). The mascot config uses gpt-image-2.5-sunburst. Confirm the exact API model id before Design Lab goes live.",
+    "quality": "medium",
+    "resolution": "2k",
+    "output_format": "png",
+    "options_per_run": 3,
+    "aspect_ratios": [
+      "16:9",
+      "4:3",
+      "1:1",
+      "4:5",
+      "9:16"
+    ],
+    "default_aspect_ratio": "16:9",
+    "variant": "sunburst",
+    "_note": "GPT Image 2.5 Sunburst, the model behind the Design Lab API (visual designer, 2026-12-08). On Higgsfield: gpt_image_2_5 with variant sunburst."
+  },
+  "color": {
+    "options": [
+      "indigo",
+      "amaranth",
+      "teal"
+    ],
+    "default": "indigo",
+    "pick": "Indigo unless the person names amaranth or teal. Claude offers amaranth for pieces that need to grab attention, and teal, and uses either only when the person says yes; the builder never picks them on its own (guidelines/README.md section 3; design lead, 2026-12-09). The visual designer's 60/20/20 target (2026-12-08) is reached by offering them, not by chance.",
+    "one_per_image": true,
+    "flare_phrase": "{color} flare leaks"
+  },
+  "limits": {
+    "max_references": 5,
+    "hard_max_references": 6,
+    "character": [
+      0,
+      2
+    ],
+    "elements": [
+      0,
+      4
+    ],
+    "style": [
+      1,
+      1
+    ],
+    "_limits_note": "5 references is the default (Figma rule, visual designer 2026-12-08), but not a hard wall: when the request needs it, up to 6 are sent with a note, like the amaranth test. Extra elements beyond that are written in the prompt without a reference."
+  },
+  "prompt": {
+    "template_file": "prompt.md",
+    "template": "{character}{scene}{sky}, 35mm camera, {angle}, editorial crop, {composition}{energy}. The whole image should be in the style of {style_ref}, with {color} flare leaks.",
+    "reference_order": [
+      "character",
+      "elements",
+      "style"
+    ],
+    "character_phrase": "image {n}",
+    "character_phrase_two": "image {n} and {m}",
+    "style_phrase": "image {n}",
+    "character_lead": "Exactly the character from {character_refs}, ",
+    "energy": ", masculine energy",
+    "inline_phrase": "{word} like image {n}",
+    "angles": [
+      "low angle perspective shot",
+      "eye-level shot",
+      "high angle shot",
+      "wide shot",
+      "side profile shot",
+      "over-the-shoulder shot",
+      "close-up shot",
+      "top-down shot"
+    ],
+    "angle_words": [
+      "angle",
+      "shot",
+      "close-up",
+      "closeup",
+      "profile",
+      "top-down",
+      "overhead",
+      "bird",
+      "worm",
+      "eye-level",
+      "wide",
+      "portrait",
+      "over-the-shoulder"
+    ],
+    "_rules": [
+      "Use only the references the request needs: fewer is fine (visual designer, 2026-12-08).",
+      "Board references come from words in the request, synonyms included: astronaut from the character board, spaceship from the rockets board, and so on. Subjects not on a board are written in the prompt with no reference.",
+      "The subject is free; the styling is not: the last image is always one style image from the indigo, amaranth or teal board, and the prompt ends with that colors flare leaks.",
+      "Always an editorial crop. The angle is free: taken from the request, otherwise rotated.",
+      "Only subjects about space, technology, data or vectors; the builder refuses anything else.",
+      "Clean and minimal: realistic proportions, at most three depth layers, few elements, clean details. Never crowded (visual designer, 2026-12-08).",
+      "\"dark navy sky with sparse stars\" only for outdoor scenes; left out when the request is indoors (visual designer, 2026-12-08).",
+      "No extra color wording for the subjects: only the style image and \"with {color} flare leaks\", as in the tests (visual designer, 2026-12-08).",
+      "Styling is fixed: no other art style (cartoon, pixel, vector style, painting, 3D render, retro, neon...) and no color words; the builder refuses them (visual designer, 2026-12-08).",
+      "The astronaut is exactly as on the character board: no other suit, color, gender, second astronaut or visible face (visual designer, 2026-12-08).",
+      "The astronaut is an explorer, never a jester: no partying, drinking, jokes, sports, holidays or comic props, and always in space or a space and technology setting (visual designer, 2026-12-08).",
+      "No text or copy in generated images; text is added in design (visual designer, 2026-12-08).",
+      "No logos or brands in generated imagery; the logo goes in design afterwards (for example white on a red flag). Logos only on stickers (visual designer, 2026-12-08).",
+      "Never Qbot with the astronaut (visual designer, 2026-12-08).",
+      "More than two elements is fine if Claude composes them editorially in at most three depth layers (visual designer, 2026-12-08).",
+      "New poses of the same character are allowed: same suit, helmet and colors, proportional to the character, anatomically correct movement (visual designer, 2026-12-08)."
+    ],
+    "composition": "clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details",
+    "topic": {
+      "rule": "Every subject is about space, technology, data or vectors. Nothing unrelated (instruments, plants, animals, food, furniture, everyday scenes), even next to the astronaut (visual designer, 2026-12-08).",
+      "keywords": [
+        "space",
+        "orbit",
+        "orbital",
+        "satellite",
+        "station",
+        "spacewalk",
+        "zero gravity",
+        "anti-gravity",
+        "asteroid",
+        "nebula",
+        "eclipse",
+        "lunar",
+        "crater",
+        "launch pad",
+        "mission control",
+        "technology",
+        "tech",
+        "data",
+        "database",
+        "data center",
+        "server",
+        "servers",
+        "cloud",
+        "chip",
+        "processor",
+        "circuit",
+        "cable",
+        "cables",
+        "network",
+        "signal",
+        "antenna",
+        "radar",
+        "telescope",
+        "robot",
+        "drone",
+        "ai",
+        "vector",
+        "vectors",
+        "search",
+        "grid",
+        "cube",
+        "cubes",
+        "sphere",
+        "light",
+        "beam",
+        "portal",
+        "module",
+        "hangar",
+        "black hole",
+        "black holes",
+        "supernova",
+        "sun",
+        "solar",
+        "solar flare",
+        "star",
+        "aurora",
+        "deep space",
+        "void",
+        "wormhole",
+        "quasar",
+        "pulsar",
+        "iss",
+        "spacecraft",
+        "airlock",
+        "rover",
+        "red planet",
+        "alien planet",
+        "exoplanet"
+      ],
+      "off_topic": [
+        "piano",
+        "guitar",
+        "violin",
+        "instrument",
+        "greenhouse",
+        "plant",
+        "plants",
+        "flower",
+        "flowers",
+        "tree",
+        "trees",
+        "forest",
+        "garden",
+        "vines",
+        "animal",
+        "dog",
+        "cat",
+        "horse",
+        "bird",
+        "fish",
+        "food",
+        "coffee",
+        "cake",
+        "sofa",
+        "couch",
+        "chair",
+        "bed",
+        "kitchen",
+        "beach",
+        "ocean",
+        "city",
+        "cars",
+        "car",
+        "street",
+        "house",
+        "dome city"
+      ]
+    },
+    "sky": ", dark navy sky with sparse stars",
+    "indoor_words": [
+      "inside",
+      "indoors",
+      "interior",
+      "room",
+      "data center",
+      "server room",
+      "control room",
+      "mission control",
+      "cockpit",
+      "corridor",
+      "hallway",
+      "hangar",
+      "lab",
+      "laboratory",
+      "cabin",
+      "module interior",
+      "bridge of"
+    ],
+    "styling": {
+      "rule": "The styling is fixed: photoreal and cinematic, in the indigo, amaranth or teal style from the boards. No other art style, no recoloring, and the astronaut is the same character as on the board (suit, helmet, colors); new poses are fine when they are proportional and anatomically correct (visual designer, 2026-12-08).",
+      "restyle_words": [
+        "in the style of",
+        "style of",
+        "art style",
+        "cartoon",
+        "cartoonish",
+        "pixar",
+        "disney",
+        "anime",
+        "manga",
+        "comic",
+        "comic book",
+        "cel shaded",
+        "pixel",
+        "pixel art",
+        "pixelated",
+        "8-bit",
+        "16-bit",
+        "vector style",
+        "vector art",
+        "vector illustration",
+        "flat design",
+        "flat style",
+        "illustration",
+        "illustrated",
+        "drawing",
+        "drawn",
+        "sketch",
+        "doodle",
+        "line art",
+        "watercolor",
+        "watercolour",
+        "oil painting",
+        "painting",
+        "painted",
+        "pastel",
+        "3d render",
+        "cgi",
+        "clay",
+        "claymation",
+        "lego",
+        "low poly",
+        "isometric",
+        "voxel",
+        "papercut",
+        "paper cut",
+        "origami",
+        "vaporwave",
+        "synthwave",
+        "retro",
+        "vintage",
+        "polaroid",
+        "film grain",
+        "black and white",
+        "monochrome",
+        "sepia",
+        "noir",
+        "neon",
+        "psychedelic",
+        "rainbow",
+        "glitch art",
+        "ukiyo-e",
+        "minecraft",
+        "studio ghibli",
+        "ghibli"
+      ],
+      "color_words": [
+        "red",
+        "blue",
+        "green",
+        "yellow",
+        "orange",
+        "pink",
+        "purple",
+        "violet",
+        "magenta",
+        "cyan",
+        "turquoise",
+        "gold",
+        "golden",
+        "bronze",
+        "copper",
+        "brown",
+        "beige",
+        "lime",
+        "navy",
+        "indigo",
+        "amaranth",
+        "teal",
+        "rose",
+        "crimson",
+        "scarlet",
+        "maroon",
+        "lavender",
+        "mint",
+        "colorful",
+        "colourful",
+        "multicolored",
+        "multicoloured",
+        "colored",
+        "coloured",
+        "black",
+        "white",
+        "grey",
+        "gray",
+        "silver",
+        "chrome"
+      ],
+      "allowed_phrases": [
+        "red planet",
+        "red lights",
+        "red light",
+        "black hole",
+        "black holes",
+        "white dwarf",
+        "red dwarf",
+        "red giant",
+        "blue giant",
+        "dark navy"
+      ],
+      "character_changes": [
+        "suit",
+        "spacesuit",
+        "space suit",
+        "outfit",
+        "costume",
+        "uniform",
+        "armor",
+        "armour",
+        "helmet off",
+        "no helmet",
+        "without helmet",
+        "without a helmet",
+        "face visible",
+        "his face",
+        "her face",
+        "visor up",
+        "female",
+        "woman",
+        "women",
+        "girl",
+        "feminine",
+        "lady",
+        "child",
+        "kid",
+        "robot astronaut",
+        "alien astronaut",
+        "two astronauts",
+        "astronauts",
+        "crew",
+        "team of"
+      ]
+    },
+    "tone": {
+      "rule": "This is out of style and out of the brand archetype: the astronaut is an explorer, never a jester, and Qdrant does not stand for jester mode. Calm, focused, purposeful, always in space or a space and technology setting (visual designer, 2026-12-08).",
+      "jester_words": [
+        "beer",
+        "beers",
+        "wine",
+        "drink",
+        "drinks",
+        "drinking",
+        "cocktail",
+        "cocktails",
+        "champagne",
+        "toast",
+        "cheers",
+        "bar",
+        "pub",
+        "club",
+        "party",
+        "parties",
+        "partying",
+        "celebrate",
+        "celebrating",
+        "birthday",
+        "balloons",
+        "confetti",
+        "party hat",
+        "dance",
+        "dancing",
+        "disco",
+        "dj",
+        "karaoke",
+        "joke",
+        "joking",
+        "funny",
+        "silly",
+        "goofy",
+        "meme",
+        "prank",
+        "clown",
+        "jester",
+        "juggling",
+        "selfie",
+        "sunglasses",
+        "surfboard",
+        "surfing",
+        "skateboard",
+        "skateboarding",
+        "skating",
+        "golf",
+        "football",
+        "soccer",
+        "basketball",
+        "tennis",
+        "gaming",
+        "video game",
+        "sleeping",
+        "napping",
+        "asleep",
+        "cooking",
+        "barbecue",
+        "bbq",
+        "pizza",
+        "burger",
+        "hot dog",
+        "ice cream",
+        "vacation",
+        "holiday",
+        "santa",
+        "christmas",
+        "halloween",
+        "costume",
+        "thumbs up",
+        "winking",
+        "dabbing",
+        "flexing",
+        "yoga",
+        "hugging",
+        "kissing",
+        "laughing",
+        "high five",
+        "fist bump",
+        "cute",
+        "chibi",
+        "coffee",
+        "tea",
+        "beach",
+        "food",
+        "snack",
+        "karate",
+        "kung fu",
+        "martial arts",
+        "ninja",
+        "samurai",
+        "belt",
+        "fighting",
+        "fight",
+        "punching",
+        "punch",
+        "kicking",
+        "kick",
+        "superhero",
+        "super hero",
+        "wizard",
+        "magic",
+        "spell",
+        "jedi",
+        "lightsaber",
+        "sword",
+        "weapon",
+        "gun",
+        "shooting",
+        "action pose",
+        "battle"
+      ],
+      "setting_needed": "With the astronaut, the request must also say where he is in space or a space and technology setting (orbit, a planet or moon, a station, a spacecraft, a launch pad, a data center, among stars or data).",
+      "suggest": "Try instead: the astronaut at the window of a space station looking at Earth; floating near a satellite; standing on a rocky ridge looking at a planet; in front of a server rack in an orbital data center; or no astronaut, a rocket launching from a launch pad."
+    },
+    "no_text": {
+      "rule": "No text or copy in generated images: no signs, words, numbers, captions or slogans. Sunburst renders fake text. Text is added in design afterwards, on a calm area of the image (visual designer, 2026-12-08).",
+      "words": [
+        "sign",
+        "signs",
+        "says",
+        "saying",
+        "that says",
+        "which says",
+        "reads",
+        "reading",
+        "text",
+        "words",
+        "word",
+        "letters",
+        "lettering",
+        "caption",
+        "captions",
+        "headline",
+        "title",
+        "titles",
+        "label",
+        "labels",
+        "written",
+        "writing",
+        "typography",
+        "font",
+        "slogan",
+        "tagline",
+        "quote",
+        "copy",
+        "message",
+        "banner",
+        "poster",
+        "billboard",
+        "announcement",
+        "\"",
+        "“",
+        "”"
+      ]
+    },
+    "no_brands": {
+      "rule": "No logos or brands in generated imagery (blog heroes, social, events): no Qdrant logo, customer or partner logos, or branded products. The Qdrant logo is placed in design afterwards, for example white on a red flag. Stickers too place the approved logo file, never a generated one (guidelines/print/stickers.md) (visual designer, 2026-12-08).",
+      "words": [
+        "logo",
+        "logos",
+        "brandmark",
+        "wordmark",
+        "branding",
+        "branded",
+        "brand",
+        "qdrant",
+        "iphone",
+        "apple",
+        "samsung",
+        "google",
+        "microsoft",
+        "aws",
+        "amazon",
+        "nvidia",
+        "openai",
+        "tesla",
+        "spacex",
+        "nasa",
+        "nike",
+        "coca-cola",
+        "starbucks",
+        "mcdonalds"
+      ]
+    },
+    "no_qbot": {
+      "rule": "Never Qbot with the astronaut or in a generated image (AGENTS.md, visual designer 2026-12-08). For playful content, use an approved Qbot pose in a creative, without a generated image.",
+      "words": [
+        "qbot",
+        "mascot",
+        "robot mascot"
+      ]
+    },
+    "trim": {
+      "rule": "Many elements are fine if composed editorially in at most three depth layers, never busy. Claude trims and refines the request before building: one hero, the rest grouped into the foreground or background layer, anything that would add a fourth layer dropped (visual designer, 2026-12-08).",
+      "warn_above": 2
+    },
+    "open_questions": [
+      "Real people as the astronaut: left open; may pass for community posts (visual designer, 2026-12-08)."
+    ]
+  },
+  "boards": {
+    "character": {
+      "label": "Character Board",
+      "path": "references/character",
+      "rule": "One character only: the masculine astronaut. Never describe him in the prompt; the references carry him.",
+      "refs": {
+        "CHR-01": {
+          "file": "CHR-01.png",
+          "figma_node": "24000:13804",
+          "about": "side profile, waist up, white suit, red light strips"
+        },
+        "CHR-02": {
+          "file": "CHR-02.png",
+          "figma_node": "24000:13807",
+          "about": "full body, floating, facing the camera"
+        },
+        "CHR-03": {
+          "file": "CHR-03.png",
+          "figma_node": "24000:13809",
+          "about": "helmet and chest, front close-up"
+        },
+        "CHR-04": {
+          "file": "CHR-04.png",
+          "figma_node": "24000:13812",
+          "about": "full body, front"
+        },
+        "CHR-05": {
+          "file": "CHR-05.png",
+          "figma_node": "24000:13811",
+          "about": "full body, back"
+        },
+        "CHR-06": {
+          "file": "CHR-06.png",
+          "figma_node": "24000:13810",
+          "about": "full body, dynamic reaching pose"
+        }
+      },
+      "default_refs": [
+        "CHR-03",
+        "CHR-02"
+      ],
+      "keywords": [
+        "astronaut",
+        "spaceman",
+        "cosmonaut",
+        "space explorer",
+        "spacesuit",
+        "space suit",
+        "helmet",
+        "character"
+      ],
+      "keep_in_scene": [
+        "spacesuit",
+        "space suit",
+        "helmet"
+      ],
+      "_keep_note": "Gear words pull the character references but stay in the scene, so \"an astronaut's helmet reflecting a planet\" keeps the helmet; the astronaut himself becomes \"his\" (2026-12-09)."
+    },
+    "style": {
+      "label": "Style Boards",
+      "rule": "Always exactly one style image, always the last reference, from the board of the chosen color.",
+      "indigo": {
+        "path": "references/style/indigo",
+        "refs": {
+          "IND-01": {
+            "file": "IND-01.png",
+            "figma_node": "24002:12434",
+            "about": "astronaut walking on rocky terrain"
+          },
+          "IND-02": {
+            "file": "IND-02.png",
+            "figma_node": "24002:12435",
+            "about": "crew walking, editorial crop with a leg in the foreground"
+          },
+          "IND-03": {
+            "file": "IND-03.png",
+            "figma_node": "24002:12436",
+            "about": "astronaut standing among floating screens"
+          },
+          "IND-04": {
+            "file": "IND-04.png",
+            "figma_node": "24002:12437",
+            "about": "astronaut reaching for a screen, close"
+          }
+        }
+      },
+      "amaranth": {
+        "path": "references/style/amaranth",
+        "refs": {
+          "AMR-01": {
+            "file": "AMR-01.png",
+            "figma_node": "24002:12447",
+            "about": "metal chip in space"
+          },
+          "AMR-02": {
+            "file": "AMR-02.png",
+            "figma_node": "24002:12448",
+            "about": "rocket engines firing"
+          },
+          "AMR-03": {
+            "file": "AMR-03.png",
+            "figma_node": "24002:12449",
+            "about": "astronaut scene"
+          },
+          "AMR-04": {
+            "file": "AMR-04.png",
+            "figma_node": "24002:12450",
+            "about": "astronaut scene, wide"
+          }
+        }
+      },
+      "teal": {
+        "path": "references/style/teal",
+        "refs": {
+          "TEA-01": {
+            "file": "TEA-01.png",
+            "figma_node": "24002:12460",
+            "about": "astronaut in front of a planet"
+          },
+          "TEA-02": {
+            "file": "TEA-02.png",
+            "figma_node": "24002:12461",
+            "about": "rocket engines firing"
+          },
+          "TEA-03": {
+            "file": "TEA-03.png",
+            "figma_node": "24002:12462",
+            "about": "astronaut scene"
+          },
+          "TEA-04": {
+            "file": "TEA-04.png",
+            "figma_node": "24002:12463",
+            "about": "astronaut with screens"
+          }
+        }
+      }
+    },
+    "elements": {
+      "label": "Graphic Element Boards",
+      "rule": "Element references carry no color of their own: dark navy or black, neutral grey or white, no colored flare. Red only as the hardware light accent.",
+      "vectors": {
+        "label": "Vectors & Data Points",
+        "path": "references/elements/vectors",
+        "keywords": [
+          "data points",
+          "data point",
+          "vector points",
+          "vectors",
+          "vector",
+          "nodes",
+          "node",
+          "network",
+          "constellation",
+          "embeddings",
+          "graph",
+          "connections",
+          "connected dots",
+          "vector embeddings",
+          "embedding",
+          "clusters",
+          "cluster",
+          "similarity search",
+          "semantic search",
+          "vector search",
+          "search results",
+          "nearest neighbors",
+          "knowledge graph",
+          "neural network",
+          "index",
+          "indexes",
+          "retrieval",
+          "rag",
+          "shards",
+          "replicas",
+          "pods",
+          "containers",
+          "microservices",
+          "kubernetes"
+        ],
+        "phrase": "{what} like image {n}",
+        "refs": {
+          "VEC-01": {
+            "file": "VEC-01.png",
+            "figma_node": "24000:13885",
+            "about": "network of connected points"
+          },
+          "VEC-02": {
+            "file": "VEC-02.png",
+            "figma_node": "24000:13904",
+            "about": "one bright node with connections"
+          }
+        },
+        "inline_suffix": " with no labels or numbers"
+      },
+      "screens": {
+        "label": "Digital Screens",
+        "path": "references/elements/screens",
+        "keywords": [
+          "digital screens",
+          "screens",
+          "screen",
+          "displays",
+          "display",
+          "holograms",
+          "hologram",
+          "dashboards",
+          "dashboard",
+          "interfaces",
+          "interface",
+          "monitors",
+          "monitor",
+          "panels",
+          "hud",
+          "metrics",
+          "analytics",
+          "monitoring",
+          "observability",
+          "logs",
+          "console",
+          "terminal",
+          "control panel"
+        ],
+        "phrase": "{what} like image {n}",
+        "rule": "No readable text or numbers on the screens.",
+        "refs": {
+          "SCR-01": {
+            "file": "SCR-01.png",
+            "figma_node": "24000:13908",
+            "about": "many small floating screens"
+          },
+          "SCR-02": {
+            "file": "SCR-02.png",
+            "figma_node": "24000:13910",
+            "about": "one glowing screen, soft focus"
+          },
+          "SCR-03": {
+            "file": "SCR-03.png",
+            "figma_node": "24000:13909",
+            "about": "angled glass panels"
+          }
+        },
+        "inline_suffix": " with no text, letters or numbers on them"
+      },
+      "rockets": {
+        "label": "Spaceship, Rocket",
+        "path": "references/elements/rockets",
+        "keywords": [
+          "spaceship",
+          "spaceships",
+          "space ship",
+          "spacecraft",
+          "starship",
+          "rocket",
+          "rockets",
+          "shuttle",
+          "vessel",
+          "capsule",
+          "lander"
+        ],
+        "phrase": "{what} like image {n}",
+        "refs": {
+          "RKT-01": {
+            "file": "RKT-01.png",
+            "figma_node": "24000:13920",
+            "about": "rocket, full side view"
+          },
+          "RKT-02": {
+            "file": "RKT-02.png",
+            "figma_node": "24000:13919",
+            "about": "slim rocket, full view"
+          },
+          "RKT-03": {
+            "file": "RKT-03.png",
+            "figma_node": "24000:13921",
+            "about": "engines firing, close-up"
+          }
+        }
+      },
+      "sky": {
+        "label": "Sky (Sparse and Dense Stars)",
+        "path": "references/elements/sky",
+        "keywords": [
+          "starfield",
+          "star field",
+          "dense stars",
+          "night sky",
+          "milky way",
+          "galaxy",
+          "cosmos",
+          "stars"
+        ],
+        "phrase": "in space that resembles image {n}",
+        "refs": {
+          "SKY-01": {
+            "file": "SKY-01.png",
+            "figma_node": "24000:13925",
+            "about": "sparse stars"
+          },
+          "SKY-02": {
+            "file": "SKY-02.png",
+            "figma_node": "24000:13923",
+            "about": "sparse stars"
+          },
+          "SKY-03": {
+            "file": "SKY-03.png",
+            "figma_node": "24038:11422",
+            "about": "denser stars"
+          }
+        }
+      },
+      "comets": {
+        "label": "Comets and light streaks",
+        "path": "references/elements/comets",
+        "keywords": [
+          "shooting stars",
+          "shooting star",
+          "light streaks",
+          "light streak",
+          "comets",
+          "comet",
+          "meteors",
+          "meteor"
+        ],
+        "phrase": "{what} like image {n}",
+        "rule": "Elegant, thin lines in the sky (visual designer, 2026-12-07).",
+        "refs": {
+          "CMT-01": {
+            "file": "CMT-01.png",
+            "figma_node": "24000:13931",
+            "about": "thin comet line"
+          },
+          "CMT-02": {
+            "file": "CMT-02.png",
+            "figma_node": "24000:13930",
+            "about": "brighter comet with tail"
+          },
+          "CMT-03": {
+            "file": "CMT-03.png",
+            "figma_node": "24038:11421",
+            "about": "comet close-up"
+          }
+        }
+      },
+      "planets": {
+        "label": "Planets and Moons",
+        "path": "references/elements/planets",
+        "keywords": [
+          "planets",
+          "planet",
+          "moons",
+          "moon",
+          "earth",
+          "mars",
+          "saturn",
+          "globe",
+          "horizon",
+          "rings"
+        ],
+        "phrase": "{what} like image {n}",
+        "refs": {
+          "PLN-01": {
+            "file": "PLN-01.png",
+            "figma_node": "24000:13940",
+            "about": "half moon"
+          },
+          "PLN-02": {
+            "file": "PLN-02.png",
+            "figma_node": "24000:13939",
+            "about": "ringed gas giant"
+          },
+          "PLN-03": {
+            "file": "PLN-03.png",
+            "figma_node": "24000:13943",
+            "about": "backlit ringed planet"
+          },
+          "PLN-04": {
+            "file": "PLN-04.png",
+            "figma_node": "24000:13944",
+            "about": "planet rising at the bottom of the frame"
+          },
+          "PLN-05": {
+            "file": "PLN-05.png",
+            "figma_node": "24000:13945",
+            "about": "large ringed planet, wide"
+          }
+        }
+      },
+      "_concept_map_note": "Abstract tech concepts map to the closest board: embeddings, clusters, search, graphs, shards, pods, containers -> vectors & data points; metrics, analytics, monitoring, consoles -> screens. Only truly new objects go without a reference (visual designer, 2026-12-08)."
+    }
+  },
+  "review": {
+    "checklist": "review.md",
+    "regenerate_on_hard_stop": 2,
+    "auto": {
+      "script": "scripts/check-image.py",
+      "saturation_min": 0.35,
+      "value_min": 0.2,
+      "hue_bands": {
+        "indigo": [
+          [
+            200,
+            285
+          ]
+        ],
+        "amaranth": [
+          [
+            285,
+            360
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "teal": [
+          [
+            150,
+            225
+          ]
+        ],
+        "red_lights": [
+          [
+            350,
+            15
+          ]
+        ]
+      },
+      "off_band_warn": 0.02,
+      "off_band_fail": 0.05,
+      "max_median_luma": 0.25,
+      "ocr_min_confidence": 70,
+      "ocr_min_length": 3,
+      "_note": "Thresholds set on the 2026-12-08 tests: clean images 0 to 1.7% off band; the greenhouse image 10.8%. Bands narrowed 2026-12-09: red lights 350 to 15 (was 345 to 20, which let amaranth at about 347 through), indigo 200 to 285 (was 290, overlapping amaranth). Teal stays 150 to 225: the approved teal boards sit at 170 to 200."
+    },
+    "visual": [
+      "no readable text, letters or numbers anywhere, screens included (OCR misses small screen text)",
+      "same character as the board (suit, helmet, colors), one astronaut, helmet on",
+      "pose proportional and anatomically correct (joints, balance, hands, fingers)",
+      "on topic: space, technology, data or vectors",
+      "explorer, not jester: no costume, comic pose or prop",
+      "clean: realistic scale, at most three depth layers, not busy",
+      "photoreal: no cartoon, pixel, vector, painted or neon look",
+      "no logo, brand or Qbot",
+      "elements look like their references (thin comets, screens without text)"
+    ]
+  },
+  "references_export": {
+    "format": "png",
+    "scale": 1,
+    "rule": "High quality: lossless PNG, each Figma frame rendered at its full size (about 2400 px on the long edge), with crops and Figma color edits exactly as approved on the boards. Never JPEG, never downscaled in the repo.",
+    "script": "scripts/export-references.mjs"
+  }
+}
