@@ -84,6 +84,8 @@ export function measure({ probes }) {
       padTop: parseFloat(cs.paddingTop),
       padBottom: parseFloat(cs.paddingBottom),
       flushTop: flush("top"),
+      railsTop: s.dataset.paddingTop === "rails",
+      railsBottom: s.dataset.paddingBottom === "rails",
       flushBottom: flush("bottom"),
     }
   })

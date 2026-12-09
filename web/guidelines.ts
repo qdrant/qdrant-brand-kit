@@ -494,6 +494,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/pages/blog.tsx",
       },
       {
+        title: "The blog's posts sit as close to their lines as to the rails",
+        text: "The featured post and the grid of all posts meet at one line, and each sits the rails' gap from it (24px on phones, 32px from md), the same distance as from the rails at their sides, instead of a section's padding: the featured post ends that gap above the line, and the grid, which has no heading, starts that gap under it. The same for any grid of posts without a heading.",
+        decided: "Design lead, 2026-12-09",
+        source: "web/sections/blog-grid.tsx",
+      },
+      {
         title: "The hero has no rails, and its proof row is plain",
         text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the primary text color (2026-11-30, for visibility) with an indigo icon, under the hero's visual (centered in a centered hero, from the left in a split one), never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual in a centered hero gets more room around it, 64px above and below (2026-11-26). The home page's hero is split (2026-11-30): its text on the left and the vector planet on the right (its ring tilted toward the viewer and rolled from lower left to upper right; from lg the planet reaches into the page's right margin and the hero's padding, never nearer the text), over the Space pattern (sparse square stars, 2px at most, a few with a small halo and blinking (2026-12-01), and a faint, dark blue light at the bottom, with no grain). On desktop it has 120px above (the section maximum), 96px between the text and planet and the proof row, and 80px below (the minimum), for more room around the hero (2026-12-01). A wide hero (kept 2026-12-01) puts its title on the left and its text and actions on the right, 60% and 40% of the container, 64px apart, from xl (1280px), and stacks them below it, so the title never breaks word by word; its visual then takes the whole container, for a product screen or code people should read.",
         decided: "Design lead, 2026-11-26, 2026-11-30 and 2026-12-01",
@@ -685,7 +691,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Blog thumbnails are Sci-Fi images",
-        text: "A post's thumbnail, and its hero on the post, is one of the Sci-Fi imagery's approved images (brand-assets/imagery-scifi, the style images of its indigo, amaranth and teal boards), cut to 16:9 at 1440×810 and never recolored, retouched or overlaid with text. Each image keeps its one color, and across the blog the colors follow the Sci-Fi ratio, 60% indigo, 20% amaranth and 20% teal, so indigo is most of the page: the featured post is indigo, and amaranth and teal are spread out, never side by side. A new image comes from the Sci-Fi boards once a designer approves it, never made for the site on its own. They replace the Lightspeed concept's thumbnails.",
+        text: "A post's thumbnail, and its hero on the post, is one of the Sci-Fi imagery's approved images (brand-assets/imagery-scifi, the style images of its indigo, amaranth and teal boards), cut to 16:9 at 1440×810 with 4px corners (its tray on a post 8px; 2026-12-09) and never recolored, retouched or overlaid with text. Each image keeps its one color, and across the blog the colors follow the Sci-Fi ratio, 60% indigo, 20% amaranth and 20% teal, so indigo is most of the page: the featured post is indigo, and amaranth and teal are spread out, never side by side. A new image comes from the Sci-Fi boards once a designer approves it, never made for the site on its own. They replace the Lightspeed concept's thumbnails.",
         decided: "Design lead, 2026-12-09",
         source: "web/content/blog.ts",
       },

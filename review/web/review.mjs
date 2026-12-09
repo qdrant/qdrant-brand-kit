@@ -472,7 +472,8 @@ function checks(r) {
   }
 
   // Section padding: 80px minimum (spacing.css), 120px maximum. Chrome (the navbar, bars, the footer's bottom) is left
-  // out; cells set on the section's line are the rules' exception.
+  // out; cells set on the section's line, and a side marked data-padding-top or -bottom="rails" (the blog's posts), are
+  // the rules' exceptions.
   for (const s of m.sections) {
     if (s.kind === "navbar" || s.kind === "bar") continue
     for (const side of ["top", "bottom"]) {
@@ -480,6 +481,7 @@ function checks(r) {
       const v = side === "top" ? s.padTop : s.padBottom
       if (v >= PADDING.min && v <= PADDING.max) continue
       if (v === 0 && (side === "top" ? s.flushTop : s.flushBottom)) continue // "Cells sit on a section's lines"
+      if (side === "top" ? s.railsTop : s.railsBottom) continue // data-padding-top/bottom="rails": "The blog's posts sit as close to their lines as to the rails"
       if (v > PADDING.max) add("padding", "warn", s.index, `${side} padding over ${PADDING.max}px`, `${v}px`)
       else add("padding", "fail", s.index, `${side} padding under ${PADDING.min}px`, `${v}px`)
     }

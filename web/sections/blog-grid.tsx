@@ -57,7 +57,8 @@ function PostItem({ post, images, size = "md", className }: { post: Post; images
   // A post's own thumbnail (a JPG, the one raster image the website allows, 2026-11-26) or visual, else a placeholder
   // while images are on.
   const media = post.visual ?? (post.image ? <img src={post.image} alt="" loading="lazy" className="size-full object-cover" /> : null)
-  const frame = cn("rounded-xl", row ? "aspect-[4/3] rounded-lg" : "aspect-[16/9]")
+  // A post's image has 4px corners, a step under the site's 8px plates (design lead, 2026-12-09).
+  const frame = cn("rounded-sm", row ? "aspect-[4/3]" : "aspect-[16/9]")
   return (
     <article className={cn("group relative flex", row ? "flex-row gap-5" : "flex-col gap-5", className)}>
       {(media || images) && (
@@ -157,7 +158,18 @@ export function BlogGrid({
       pattern={pattern}
       cardPattern={cardPattern}
       id={id}
-      className={className}
+      // Posts sit as close to the section's lines as to the rails (design lead, 2026-12-09): a grid of posts with no
+      // header, like the blog's all posts, starts the rails' gap under its top line, and the featured post ends the
+      // rails' gap above the line under it (24px on phones, 32px from md), instead of the section's padding. Like the
+      // rails, which are 1px lines inside that gap, both paddings are 1px less, so the posts sit as far from each line's
+      // near edge as from the rails'.
+      data-padding-top={layout === "grid" && !header ? "rails" : undefined}
+      data-padding-bottom={layout === "featured" ? "rails" : undefined}
+      className={cn(
+        layout === "grid" && !header && "pt-[calc(var(--web-rail-gap)-1px)] lg:pt-[calc(var(--web-rail-gap)-1px)]",
+        layout === "featured" && "pb-[calc(var(--web-rail-gap)-1px)] lg:pb-[calc(var(--web-rail-gap)-1px)]",
+        className
+      )}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
     >
       {header && (

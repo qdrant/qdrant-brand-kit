@@ -258,8 +258,9 @@ export function Article({
         )}
       </header>
       {hero ? (
-        <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
-          <div className="web-plate aspect-[21/9] overflow-hidden rounded-xl">
+        // The post's image, like its thumbnail on the blog, has 4px corners, its tray 4px more (design lead, 2026-12-09).
+        <div className="web-tray rounded-[calc(var(--radius-sm)+4px)]">
+          <div className="web-plate aspect-[21/9] overflow-hidden rounded-sm">
             <img src={hero} alt="" className="size-full object-cover" />
           </div>
         </div>
