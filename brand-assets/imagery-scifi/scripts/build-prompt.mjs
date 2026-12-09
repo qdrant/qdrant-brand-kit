@@ -10,14 +10,15 @@
 //   matching board: astronaut -> character, spaceship -> rockets, planet -> planets, and so on.
 //   Only the boards the request needs are used; anything else is written with no reference.
 // - The styling is not free: the last image is always one style image from the indigo,
-//   amaranth or teal board, and the prompt ends "with <color> flare leaks".
+//   amaranth or teal board, and the prompt ends "with <color> flare leaks". Indigo unless the
+//   person says yes to amaranth or teal: the builder never picks them on its own (design lead,
+//   2026-12-09, following guidelines/README.md section 3).
 // - On topic only (space, technology, data, vectors), clean and minimal: realistic proportions,
 //   at most three depth layers, few elements.
 // - Always an editorial crop. The angle comes from the request, otherwise it rotates.
 //
 // Options:
-//   --color   indigo | amaranth | teal. Leave out to pick: 60/20/20 by chance, or by --counts
-//   --counts  indigo=30,amaranth=10,teal=8: kept Sci-Fi images so far, for the automatic pick
+//   --color   indigo (default) | amaranth | teal. Amaranth or teal only when the person said yes
 //   --style   a style ref of the chosen color (picked if left out)
 //   --aspect  16:9 (default), 4:3, 1:1, 4:5, 9:16
 //   --seed    number, to rotate which board image and angle are used
@@ -31,22 +32,6 @@ const config = JSON.parse(readFileSync(path.join(ROOT, "scifi.config.json"), "ut
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const wordRe = (w) => new RegExp(`\\b${esc(w)}\\b`, "i");
-
-// With counts (kept images per color from Design Lab): the color furthest below its ratio.
-// Without counts: by chance, weighted 60/20/20, so indigo stays the majority and amaranth
-// and teal still appear (visual designer, 2026-12-08). A seed makes the pick repeatable.
-export function pickColor(counts, seed) {
-  const { options, ratio } = config.color;
-  const total = options.reduce((s, c) => s + (counts?.[c] ?? 0), 0);
-  if (total > 0) {
-    return options
-      .map((c) => ({ c, gap: ratio[c] - (counts[c] ?? 0) / total }))
-      .reduce((best, x) => (x.gap > best.gap ? x : best)).c;
-  }
-  let r = seed === undefined ? Math.random() : ((Math.abs(seed) * 9301 + 49297) % 233280) / 233280;
-  for (const c of options) { if ((r -= ratio[c]) < 0) return c; }
-  return options[0];
-}
 
 const pickFrom = (refsObj, seed) => { const ids = Object.keys(refsObj); return ids[Math.abs(seed) % ids.length]; };
 
@@ -69,13 +54,12 @@ function match(text, keywords) {
   return best;
 }
 
-export function buildRequest(request, { color, counts, style, aspect, seed } = {}) {
-  const seedGiven = seed !== undefined;
+export function buildRequest(request, { color, style, aspect, seed } = {}) {
   seed ??= Date.now();
   if (!request) throw new Error("request is required");
   const { limits, prompt: p, boards } = config;
 
-  const chosenColor = color ?? pickColor(counts, seedGiven ? seed : undefined);
+  const chosenColor = color ?? config.color.default;
   if (!config.color.options.includes(chosenColor)) throw new Error(`Unknown color "${chosenColor}". Options: ${config.color.options.join(", ")}`);
   const styleBoard = boards.style[chosenColor];
   const styleId = style ?? pickFrom(styleBoard.refs, seed);
@@ -123,10 +107,13 @@ export function buildRequest(request, { color, counts, style, aspect, seed } = {
   const push = (id, role) => { refs.push({ n: refs.length + 1, id, role, path: findRef(config, id).path }); return refs.length; };
 
   // 1. Character: only when the request has him. His words leave the scene: the references describe him.
+  //    Gear words (helmet, spacesuit) stay, and "the astronaut's helmet" becomes "his helmet".
   const hasCharacter = !!match(scene, boards.character.keywords);
   const charNums = hasCharacter ? boards.character.default_refs.slice(0, limits.character[1]).map((id) => push(id, "character")) : [];
   if (hasCharacter) {
-    for (const k of [...boards.character.keywords].sort((a, b) => b.length - a.length)) {
+    const keep = (boards.character.keep_in_scene ?? []).map((k) => k.toLowerCase());
+    for (const k of [...boards.character.keywords].filter((k) => !keep.includes(k.toLowerCase())).sort((a, b) => b.length - a.length)) {
+      scene = scene.replace(new RegExp(`\\b(?:(?:an?|the)\\s+)?${esc(k)}(?:'s|\u2019s)\\b`, "gi"), " his ");
       scene = scene.replace(new RegExp(`\\b(?:(?:an?|the)\\s+)?${esc(k)}\\b`, "gi"), " ");
     }
     scene = scene.replace(/\s{2,}/g, " ").replace(/\s+,/g, ",").replace(/^[\s,]+/, "").replace(/^(is|are|who is|that is)\s+/i, "").trim();
@@ -142,10 +129,22 @@ export function buildRequest(request, { color, counts, style, aspect, seed } = {
     .slice(0, room);
   // Inline from the end so earlier positions stay valid; numbers follow reading order.
   const nums = found.map(({ name, b }) => push(pickFrom(b.refs, seed), `element:${name}`));
+  // A board's suffix ("with no text ... on them") goes after the last word of that board in the same
+  // clause (before a comma or the next board's word), so "a dashboard on screens" reads "a dashboard like image 1 on screens with no text".
   [...found.keys()].reverse().forEach((i) => {
-    const { m } = found[i];
-    const phrase = p.inline_phrase.replace("{word}", m.word).replace("{n}", nums[i]) + (found[i].b.inline_suffix ?? "");
-    scene = scene.slice(0, m.index) + phrase + scene.slice(m.index + m.word.length);
+    const { m, b } = found[i];
+    const end = m.index + m.word.length;
+    const comma = scene.indexOf(",", end);
+    const stop = Math.min(i + 1 < found.length ? found[i + 1].m.index : scene.length, comma === -1 ? scene.length : comma);
+    let suffixAt = end;
+    for (const k of b.keywords) {
+      const re = new RegExp(`\\b${esc(k)}\\b`, "gi");
+      re.lastIndex = end;
+      for (let x; (x = re.exec(scene)) && x.index < stop; ) suffixAt = Math.max(suffixAt, x.index + x[0].length);
+    }
+    const suffix = b.inline_suffix ?? "";
+    scene = scene.slice(0, suffixAt) + suffix + scene.slice(suffixAt);
+    scene = scene.slice(0, m.index) + p.inline_phrase.replace("{word}", m.word).replace("{n}", nums[i]) + scene.slice(end);
   });
 
   // 3. Style, always last.
@@ -184,6 +183,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2);
   const get = (k) => { const i = argv.indexOf(`--${k}`); return i > -1 ? argv[i + 1] : undefined; };
   const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--"))).join(" ");
-  const counts = get("counts") ? Object.fromEntries(get("counts").split(",").map((kv) => { const [k, v] = kv.split("="); return [k, Number(v)]; })) : undefined;
-  console.log(JSON.stringify(buildRequest(request, { color: get("color"), counts, style: get("style"), aspect: get("aspect"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
+  try {
+    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
+  } catch (e) {
+    // A refusal is an answer for the person, not a crash: print the reason only.
+    console.error(e.message);
+    process.exit(1);
+  }
 }

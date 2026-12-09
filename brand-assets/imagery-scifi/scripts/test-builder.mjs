@@ -15,7 +15,7 @@ for (const b of ex.built) {
   try {
     const o = buildRequest(b.request, { color: b.color, seed: b.seed });
     const refs = o.references.map((r) => r.id).join(" ");
-    ok(refs === b.expect_refs.join(" ") && o.color === b.color && o.prompt === b.expect_prompt, `built    ${b.request}`, `refs ${refs}, color ${o.color}`);
+    ok(refs === b.expect_refs.join(" ") && o.color === (b.color ?? "indigo") && o.prompt === b.expect_prompt, `built    ${b.request}`, `refs ${refs}, color ${o.color}`);
   } catch (e) { ok(false, `built    ${b.request}`, e.message); }
 }
 for (const r of ex.refused) {

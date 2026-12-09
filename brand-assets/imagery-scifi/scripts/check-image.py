@@ -13,7 +13,8 @@ Checks
 Exit code 0 when everything passes, 1 when anything fails. The visual half (same
 character, pose and anatomy, on topic, not jester, clean with at most three layers,
 no restyling) is Claude's: see review.md.
-Needs Pillow and numpy; Tesseract (apt install tesseract-ocr) for the text check.
+Needs Pillow and numpy; Tesseract for the text check (brew install tesseract on a Mac,
+apt install tesseract-ocr on Linux).
 """
 import argparse, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -46,7 +47,8 @@ def check_color(img, color):
     # Name the stray colors, for the note.
     names = {"red/orange": [(20, 50)], "yellow": [(50, 75)], "green": [(75, 150)], "teal": [(150, 200)],
              "blue/indigo": [(200, 285)], "magenta/amaranth": [(285, 345)]}
-    stray = {n: round(float(in_bands(hs[~allowed], b).mean() * off * 100), 1) for n, b in names.items()}
+    rest = hs[~allowed]
+    stray = {n: round(float(in_bands(rest, b).mean() * off * 100), 1) for n, b in names.items()} if rest.size else {}
     stray = {n: p for n, p in stray.items() if p >= 0.5}
     result = "fail" if off > AUTO["off_band_fail"] else "warn" if off > AUTO["off_band_warn"] else "pass"
     return {"check": "color", "result": result,
@@ -65,7 +67,7 @@ def check_text(path):
         return {"check": "text", "result": "not checked", "detail": "Tesseract is not installed: Claude checks for text by eye"}
     words = []
     with tempfile.TemporaryDirectory() as d:
-        # Upscaled grayscale and its inverse: screen text is often light on dark.
+        # Grayscale and its inverse: screen text is often light on dark.
         g = Image.open(path).convert("L")
         for i, im in enumerate([g, Image.eval(g, lambda x: 255 - x)]):
             p = Path(d) / f"{i}.png"; im.save(p)

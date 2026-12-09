@@ -2,7 +2,7 @@
 
 - **Base:** dark navy sky with sparse stars outdoors; a dark interior indoors. Never a light or colored background.
 - **One color per image:** indigo, amaranth or teal, as flare leaks entering from the edges. Never two colors in one image.
-- **Ratio:** 60% indigo, 20% amaranth, 20% teal, so indigo is the majority. The person can name a color; otherwise the builder picks one by chance at that ratio, or, when Design Lab sends the counts so far, the color furthest below it (visual designer, 2026-12-08).
+- **Ratio:** the target is 60% indigo, 20% amaranth, 20% teal, so indigo is the majority (visual designer, 2026-12-08). It's reached by offering, never by chance: indigo is the default, and amaranth or teal is used only when the person says yes, as [`guidelines/README.md`](../../guidelines/README.md) section 3 says (design lead, 2026-12-09).
 - **Subjects are neutral:** the suit, hardware, planets and rockets are white, grey and black. The color comes only from the light.
 - **Small red lights** on hardware stay red in every colorway.
 - **Photoreal and cinematic:** 35mm camera, always an editorial crop. Any angle: low, eye level, high, wide, profile, close-up, top-down (visual designer, 2026-12-08).
@@ -17,7 +17,7 @@
 - **Comets** are elegant, thin lines in the sky (visual designer, 2026-12-07).
 - **Element references carry no color:** dark navy or black, neutral grey or white, no colored flare. The color comes from the style reference.
 - **No text or copy** in generated images: no signs, words, numbers, captions or slogans. Sunburst renders fake text. Screens and data points are shapes and light. Text and overlays are added in design afterwards (visual designer, 2026-12-08).
-- **No logos or brands** in generated imagery (blog heroes, social, events): no Qdrant logo, customer or partner logos, branded products. The Qdrant logo is placed in design afterwards, for example white on a red flag. Logos in generated images are for stickers only ([`guidelines/print/stickers.md`](../../guidelines/print/stickers.md)) (visual designer, 2026-12-08).
+- **No logos or brands** in generated imagery (blog heroes, social, events): no Qdrant logo, customer or partner logos, branded products. The Qdrant logo is placed in design afterwards, for example white on a red flag (visual designer, 2026-12-08). Stickers too place the approved logo file, never a generated one ([`guidelines/print/stickers.md`](../../guidelines/print/stickers.md); design lead, 2026-12-09).
 - **Copy space:** leave a calm area for text when the image goes into a creative (text never on the subject, see [`../imagery/README.md`](../imagery/README.md), "In creatives").
 - **Never Qbot** with the astronaut or in these images. Playful content uses an approved Qbot pose in a creative, without a generated image (visual designer, 2026-12-08).
 - **Real people** as the astronaut: open. It may pass for community posts (visual designer, 2026-12-08).

@@ -8,7 +8,7 @@ Claude runs this on every option right after generation, in the flow, for people
    ```bash
    python3 scripts/check-image.py <option.png> --color indigo
    ```
-   Exit code 1 means a hard stop. Needs Pillow and numpy; Tesseract (`apt install tesseract-ocr`) adds the OCR hint.
+   Exit code 1 means a hard stop. Needs Pillow and numpy; Tesseract adds the OCR hint (`brew install tesseract` on a Mac, `apt install tesseract-ocr` on Linux).
 2. **Look at each option** and go through the visual checks below.
 3. **Hard stop?** Regenerate that option, up to 2 times (`review.regenerate_on_hard_stop`). If it still fails, show the best one with a note saying what's wrong.
 4. **Show the person** the options that pass, with a one-line note each. They pick. Nothing goes on a board without a designer.

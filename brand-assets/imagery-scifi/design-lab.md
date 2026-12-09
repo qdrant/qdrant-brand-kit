@@ -1,6 +1,6 @@
 # Design Lab contract
 
-Design Lab is the Sunburst API and nothing else. It holds **no** rules: Claude builds every request from this folder, and Claude reviews every result. The Sci-Fi style **replaces** the Default style (V1), which won't be kept (visual designer, 2026-12-08).
+Design Lab is the Sunburst API and nothing else. It holds **no** rules: Claude builds every request from this folder, and Claude reviews every result. The Sci-Fi style **replaces** the Default style (V1), which isn't kept (visual designer, 2026-12-08; V1's style files removed 2026-12-09).
 
 ## Flow
 
@@ -38,7 +38,7 @@ The images (URLs or files), the request echoed back, and the asset IDs in the Li
 
 ## Color pick
 
-Not needed to start: without counts, the builder picks by chance, 60% indigo, 20% amaranth, 20% teal (visual designer, 2026-12-08). Optional later, for the exact ratio: return the number of kept Sci-Fi images per color, for example `{ "indigo": 30, "amaranth": 10, "teal": 8 }`. Claude passes them to the builder (`counts`), which then picks the color furthest below 60/20/20.
+Nothing for the app to do. The color is indigo unless the person says yes to amaranth or teal: Claude offers them and passes the answer to the builder (`--color`). The builder never picks a color by chance or by counts (design lead, 2026-12-09).
 
 ## References
 

@@ -1,6 +1,6 @@
 # Imagery: Sci-Fi
 
-Generated Sci-Fi images with the Qdrant astronaut, in one color per image: **indigo**, **amaranth** or **teal**. This **replaces** the Default style in [`../imagery/`](../imagery/) (V1): it isn't used and won't be kept (visual designer, 2026-12-08). V1's style files go once this is approved; the shared rules in `../imagery/` (channel sizes, "In creatives", headshots) stay.
+Generated Sci-Fi images with the Qdrant astronaut, in one color per image: **indigo**, **amaranth** or **teal**. This **replaces** the Default style (V1), which isn't used and isn't kept (visual designer, 2026-12-08). V1's style files are gone since 2026-12-09 (design lead); the shared rules in [`../imagery/`](../imagery/) (channel sizes, "In creatives", headshots) stay.
 
 Source boards: Figma file `2u6KfDsYjibQuf9ji6lFBR`, section "Sci-Fi Imagery Moodboards & Structure" (node `24038:11489`).
 
@@ -13,7 +13,7 @@ Source boards: Figma file `2u6KfDsYjibQuf9ji6lFBR`, section "Sci-Fi Imagery Mood
 | **Design Lab** | Thin Sunburst proxy: takes the prompt, the ordered references and the settings, calls the model, returns the images. Contract in [`design-lab.md`](design-lab.md) | No |
 
 1. Someone asks for a space image ("the astronaut next to a rocket, for a blog hero").
-2. The color: the person names one, or the builder picks it. With no counts from Design Lab it picks by chance, 60% indigo, 20% amaranth, 20% teal (indigo stays the majority); with counts, the color furthest below that ratio.
+2. The color: indigo, unless the person says yes to amaranth or teal. Claude offers amaranth for pieces that need to grab attention, and teal, and never picks either on its own ([`guidelines/README.md`](../../guidelines/README.md) section 3; design lead, 2026-12-09).
 3. Claude runs `scripts/build-prompt.mjs` on the request. It refuses what's off brand (off topic, text, logos, Qbot, another art style, recoloring, a changed character, jester scenes) and says why, with what to ask for instead. Otherwise words in the request (synonyms and concepts included: Kubernetes pods map to vectors) pull references from the boards: astronaut from the character board, spaceship from rockets, and so on. Then exactly 1 style image from that color's board, always last. When a request is busy, Claude trims it to at most three depth layers before building ([`prompt.md`](prompt.md)).
 4. Design Lab sends it to GPT Image 2.5 Sunburst and returns 3 options.
 5. Claude reviews each option ([`review.md`](review.md)): `scripts/check-image.py` for what can be measured, then by eye. Hard stops are regenerated (up to 2 times).
@@ -34,7 +34,7 @@ Source boards: Figma file `2u6KfDsYjibQuf9ji6lFBR`, section "Sci-Fi Imagery Mood
 | `scripts/build-prompt.mjs` | Builds the prompt and the ordered references from the config. Pure, no network | Works |
 | `scripts/check-image.py` | The automatic half of the review: one color, dark base, OCR hint for text | Works |
 | `scripts/export-references.mjs` | Exports every reference from Figma as full-size lossless PNG | Needs `FIGMA_TOKEN` |
-| `scripts/test-builder.mjs`, `tests/examples.json` | 21 requests the builder must build or refuse. Run before changing rules, and to check the Design Lab side | 21/21 pass |
+| `scripts/test-builder.mjs`, `tests/examples.json` | 24 requests the builder must build or refuse. Run before changing rules, and to check the Design Lab side | 24/24 pass |
 | `scripts/refs.mjs` | Shared helper: lists every reference | Works |
 
 ## Reference images: high quality
@@ -69,7 +69,7 @@ node scripts/build-prompt.mjs "an astronaut walking toward a spaceship on a plan
 | DevRel "energy burst" request, trimmed by Claude | Indigo | Passed |
 | Astronaut pulling data points (from a karate-pose reference, restyled to the brand) | Amaranth | Passed; VEC-01 carries smoke into the image (open question) |
 
-`scripts/check-image.py` failed the piano image (10.8% off-color light) and passed the rest. `scripts/test-builder.mjs` checks 21 requests (8 built, 13 refused): 21/21 pass.
+`scripts/check-image.py` failed the piano image (10.8% off-color light) and passed the rest. `scripts/test-builder.mjs` checks 24 requests (11 built, 13 refused): 24/24 pass.
 
 ## Notes
 
@@ -81,4 +81,4 @@ node scripts/build-prompt.mjs "an astronaut walking toward a spaceship on a plan
 
 - Real people as the astronaut: left open. It may pass for community posts (visual designer, 2026-12-08).
 - VEC-01 (data points) carries smoke around its nodes into the images; a cleaner version on the vectors board would fix it.
-- AGENTS.md and the `/qdrant-creative` skill point to this folder only after approval; then V1's style files in `../imagery/styles/default/` go.
+- Two approved style images measure above the color check's 5% limit: IND-04 (6.7%, magenta network lines) and AMR-02 (5.0%, orange). They stay, as the visual designer approved them (design lead, 2026-12-09), so an image built on them may need a regeneration; cleaner versions on the boards would fix it.
