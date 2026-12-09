@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendHero, blendPillars, blendStages, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -48,6 +48,7 @@ const versions = [
   { id: "research", label: "As of Dec 4" },
   { id: "pillars", label: "Pillars" },
   { id: "timeline", label: "Timeline" },
+  { id: "blend", label: "Blended" },
 ] as const
 type Version = (typeof versions)[number]["id"]
 
@@ -74,13 +75,14 @@ export function VectorSearchRelaunchPage() {
       <Hero
         layout="split"
         pattern={["space"]}
-        {...(version === "pillars" ? pillarsHero : version === "timeline" ? timelineHero : vectorHero)}
+        {...(version === "blend" ? blendHero : version === "pillars" ? pillarsHero : version === "timeline" ? timelineHero : vectorHero)}
         visual={<CodePanel title="Terminal" code={runCommands} language="shell" className="w-[480px] max-w-full" />}
         visualFrame="none"
       />
-      {version === "pillars" && (
+      {version === "blend" && <Steps layout="row" header={{ title: blendStages.title, description: blendStages.description }} steps={blendStages.steps} />}
+      {(version === "pillars" || version === "blend") && (
         <>
-          {[pillars.speed, pillars.accuracy].map((p) => (
+          {(version === "blend" ? blendPillars : [pillars.speed, pillars.accuracy]).map((p) => (
             <FeatureTabs
               key={p.kicker}
               header={{ kicker: p.kicker, title: p.title, description: p.description }}
@@ -98,9 +100,18 @@ export function VectorSearchRelaunchPage() {
         </>
       )}
       {version === "timeline" && (
-        <Steps layout="row" header={{ title: eras.title, description: eras.description }} steps={eras.steps} />
+        <>
+          <Steps layout="row" header={{ title: eras.title, description: eras.description }} steps={eras.steps} />
+          {eras.sections.map((p) => (
+            <FeatureTabs
+              key={p.kicker}
+              header={{ kicker: p.kicker, title: p.title, description: p.description }}
+              items={p.stages.map((i) => ({ ...engineTabs.items[i]!, visual: tabVisuals[i] }))}
+            />
+          ))}
+        </>
       )}
-      {version !== "pillars" && (
+      {version === "research" && (
         <>
           {/* The research timeline as index rows: main removed the changelog's compact layout (design lead, 2026-12-05). */}
           <FeatureGrid

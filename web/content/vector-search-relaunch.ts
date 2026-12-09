@@ -96,9 +96,7 @@ export const pillars = {
 // (skills.qdrant.tech). The stages carry no years: none is sourced yet.
 // Terms (read 2026-12-09): a harness is the runtime around the model, and skills are one of its extension surfaces
 // (Barbaste et al., "Harness Engineering", arXiv 2609.00006, July 2026: nine of the eleven coding agents it studies
-// support SKILL.md skills). A software factory is many harnessed loops running at once behind a review gate (Addy
-// Osmani, "Software Factories, Light and Dark", July 20, 2026). The fourth stage is where the field is heading: it
-// makes no claim that Qdrant runs in anyone's factory.
+// support SKILL.md skills).
 export const timelineHero = {
   ...vectorHero,
   title: "Vector Search That Keeps Up With Your Team as It Moves From Search to Agents",
@@ -106,12 +104,45 @@ export const timelineHero = {
     "Search teams came to Qdrant to add meaning to keyword search. Agent teams came when every retrieval hop started to count. Now coding agents load Qdrant's skills to deploy and tune the engine.",
 }
 export const eras = {
-  title: "Find Your Team on the Path From Search to Software Factories",
+  title: "Find Your Team on the Path From Search to Agent Harnesses",
   description: "Each stage asks more of retrieval. Start at the stage your team is in.",
+  // The body of the timeline version follows the stages: the engine's retrieval tabs grouped under the stage that asks
+  // for them (indexes into engineTabs.items). The harness stage has no section of its own yet: the page has no visual
+  // of the agent skills.
+  sections: [
+    { kicker: "Then: Search Teams", title: "Bring Semantic Results Into Your Keyword Search and Filter During the Search", description: "Combine keyword and semantic search, and filter across any metadata during the search.", stages: [1, 0] },
+    { kicker: "Now: Agents", title: "Tune Relevance and Memory for the Searches Your Agents Run", description: "Rerank and diversify the top results, score documents on their best-matching parts, and store vectors at the bit depth you pick.", stages: [3, 2, 4] },
+  ],
   steps: [
     { label: "Then: Search Teams", icon: "Search", title: "Add Meaning to the Keyword Search You Already Run", text: "Teams running keyword search wanted semantic results in the same pipeline. Score BM25 on a full-text index, fuse it with dense results by rank or score, and filter during the search.", link: { label: "Read the Hybrid Search Docs", href: "/documentation/search/hybrid-queries/" } },
     { label: "Now: Agents", icon: "Bot", title: "Keep Every Retrieval Hop Fast and On Target for Your Agents", text: "An agent searches many times for one task, and each hop adds to the wait. Bayer found its deep agents far hungrier for search than its earlier systems. Steer each call with hybrid queries, relevance feedback, and MMR.", link: { label: "Read the Bayer Story", href: "/blog/case-study-bayer/" } },
     { label: "Next: Agent Harnesses", icon: "SquareTerminal", title: "Let Your Coding Agent Deploy and Tune Qdrant With Agent Skills", text: "A harness is the runtime around the model: its loop, its tools, and its memory. Claude Code and Codex are harnesses, and skills are how you extend one. Load Qdrant's agent skills, and the agent learns to deploy, tune, and scale the engine.", link: { label: "Browse the Agent Skills", href: "https://skills.qdrant.tech/" } },
-    { label: "Ahead: Software Factories", icon: "Factory", title: "Plan Retrieval for Many Agents Working at Once", text: "A software factory runs many harnessed agent loops at once, with people reviewing what ships. Each loop gathers context before it acts, which puts search in the path of every agent.", link: { label: "Read About Software Factories", href: "https://addyosmani.com/blog/software-factories/" } },
   ],
 }
+
+// Blended (PMM, 2026-12-09): the three narratives on one page. The stages say who the page is for, the pillars are
+// its body, and the research is dated proof inside each pillar instead of a section of its own (Neil, Dec 4: not a
+// research page). Dates are the releases' own, from `research` above.
+// Reader (Daniel, Dec 9): search practitioners of every level who are checking out the product. So the hero says what
+// the engine is and how to run it, a newcomer gets a plain line and the quickstart, and the stages are named for what
+// the reader is building, with "you" as the person at the keyboard.
+export const blendHero = {
+  ...vectorHero,
+  title: "Open Source Vector Search for the Search and Agents You Build",
+  description:
+    "A vector search engine finds the items closest in meaning to a query. Qdrant is an open source one, written in Rust and compiled to a single binary: pull the image, run it, and send your first search. Each release brings a new retrieval method into the engine.",
+  note: { text: "New to vector search?", link: { label: "Start With the Quickstart", href: "/documentation/quickstart/" } },
+}
+export const blendStages = {
+  title: "Find the Retrieval Features Your Project Needs",
+  description: "Start with the project in front of you. Each one asks more of retrieval.",
+  steps: [
+    { ...eras.steps[0]!, label: "Building Search", text: "Keyword search matches words, and vector search matches meaning. Score BM25 on a full-text index, fuse it with dense results by rank or score, and filter during the search." },
+    { ...eras.steps[1]!, label: "Building an Agent", title: "Keep Every Retrieval Hop Fast and On Target for Your Agent" },
+    { ...eras.steps[2]!, label: "Working in a Coding Agent", text: "Claude Code and Codex load skills to learn a tool. Load Qdrant's agent skills, and your agent learns to deploy, tune, and scale the engine." },
+  ],
+}
+export const blendPillars = [
+  { ...pillars.speed, description: `${pillars.speed.description} Recent releases: TurboQuant (May 2026), TurboQuant datatypes (October 2026), and PiPNN index builds (November 2026).` },
+  { ...pillars.accuracy, description: `${pillars.accuracy.description} Recent releases: Maximal Marginal Relevance (July 2025), ACORN (November 2025), and Relevance Feedback Query (February 2026).` },
+]
