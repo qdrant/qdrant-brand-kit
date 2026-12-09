@@ -90,22 +90,24 @@ function Row({ event }: { event: EventItem }) {
 function Group({ title, events }: { title?: string; events: EventItem[] }) {
   if (!events.length) return null
   return (
-    <div className="flex flex-col gap-6">
+    // The group's name is a kicker, not a heading (2026-12-05): 12px mono reads as a label, so it's a labeled section
+    // with its name in a <p>, the way SectionHeader sets a kicker.
+    <section aria-label={title} className="flex flex-col gap-6">
       {title && (
-        <h2 className={cn(type.kicker, "flex items-start gap-2.5")}>
+        <p className={cn(type.kicker, "flex items-start gap-2.5")}>
           <span className="flex h-[1lh] shrink-0 items-center">
             <Cube />
           </span>
           {title}
           <span className="font-mono tabular-nums">{events.length}</span>
-        </h2>
+        </p>
       )}
       <ul className="flex flex-col [&>li:last-child]:border-b [&>li:last-child]:border-(--web-line)">
         {events.map((event) => (
           <Row key={event.date + event.title} event={event} />
         ))}
       </ul>
-    </div>
+    </section>
   )
 }
 

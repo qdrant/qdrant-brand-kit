@@ -149,7 +149,7 @@ export function Navbar({
       </NavigationMenu>
 
       <div className="ml-auto flex items-center gap-2 justify-self-end">
-        <ActionGroup className="contents">
+        <ActionGroup className="contents" primaryFirst={false}>
         {login && (
           <LinkButton
             href={login.href}

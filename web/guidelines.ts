@@ -142,6 +142,12 @@ export const guidelines: GuidelineGroup[] = [
         decided: "Design lead, 2026-12-05",
         source: "web/lib/section-header.tsx",
       },
+      {
+        title: "A hyphenated word never breaks in a title",
+        text: "A section's title never breaks a line at a hyphen: \"High-Performance\" wraps as one word, never leaving \"High-\" alone at a line's end (SectionHeader keeps each hyphenated word whole).",
+        decided: "Design lead, 2026-12-05",
+        source: "web/lib/section-header.tsx",
+      },
     ],
   },
   {
@@ -158,7 +164,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Links are indigo",
-        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). A link inside running text is always underlined (underline underline-offset-4): in a paragraph, the hero's note, an FAQ answer, the changelog's highlights, contact's option cards, a comparison table's cell, legal and blog post text, the 404's help line. Indigo is 2.8:1 against the body text on dark and 2.1:1 on light, under the 3:1 WCAG 1.4.1 asks when color alone sets a link apart, so the underline is the cue (2026-11-30, confirmed 2026-12-03). A link that stands alone (the nav, menus, footer columns, card titles, a card's link row, breadcrumbs, ArrowLink) underlines only on hover. Buttons and tabs never underline. Menus and the footer keep their own hover. Calls to action are buttons, never links.",
+        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). It follows the link's last word like a letter: a link that wraps takes it to its second line, never leaves it alone at the far edge (2026-12-05). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). A link inside running text is always underlined (underline underline-offset-4): in a paragraph, the hero's note, an FAQ answer, the changelog's highlights, contact's option cards, a comparison table's cell, legal and blog post text, the 404's help line. Indigo is 2.8:1 against the body text on dark and 2.1:1 on light, under the 3:1 WCAG 1.4.1 asks when color alone sets a link apart, so the underline is the cue (2026-11-30, confirmed 2026-12-03). A link that stands alone (the nav, menus, footer columns, card titles, a card's link row, breadcrumbs, ArrowLink) underlines only on hover. Buttons and tabs never underline. Menus and the footer keep their own hover. Calls to action are buttons, never links.",
         decided: "Design lead, 2026-11-22, 2026-11-24, 2026-11-30 and 2026-12-03",
         source: "web/styles/web.css",
       },
@@ -213,7 +219,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Code never scrolls sideways",
-        text: "No code on the website scrolls sideways, at any width: code panels, code tabs, a code showcase and its response, an article's code and install commands. A line too long for its panel wraps, at a space when it can and inside a long word or URL when it can't, and its wrapped part hangs two characters in from where the line's text starts, so it reads as the same line and the indentation still shows the structure. The code itself is never changed to fit: no line breaks added, nothing cut, and copying it, by the button or by hand, gives the exact code. Where a copy button sits in the code's corner, the code keeps clear of it. One-line snippets (CopySnippet: the hero's prompt for agents, install lines) are the exception: they stay on one line and end in an ellipsis when they don't fit, since their copy button copies the whole command (design lead, 2026-12-03).",
+        text: "No code on the website scrolls sideways, at any width: code panels, code tabs, a code showcase and its response, an article's code and install commands. A line too long for its panel wraps, at a space when it can and inside a long word or URL when it can't, and its wrapped part hangs two characters in from where the line's text starts, so it reads as the same line and the indentation still shows the structure. The code itself is never changed to fit: no line breaks added, nothing cut, and copying it, by the button or by hand, gives the exact code. It shows every character as typed, with no ligatures: `--version` reads as two hyphens, never one joined dash (2026-12-05). Where a copy button sits in the code's corner, the code keeps clear of it. One-line snippets (CopySnippet: the hero's prompt for agents, install lines) are the exception: they stay on one line and end in an ellipsis when they don't fit, since their copy button copies the whole command (design lead, 2026-12-03).",
         decided: "Design lead, 2026-12-02",
         source: "web/lib/code.tsx (Code's block mode), web/styles/web.css (.web-code)",
       },
@@ -291,9 +297,9 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Primary and secondary buttons come from the design system",
-        text: "The primary action is the design system's primary button (amaranth). A secondary action is its secondary button, white on light.",
-        decided: "Design lead, 2026-11-21",
-        source: "design-system/styles/components/",
+        text: "The primary action is the design system's primary button (amaranth). A secondary action is its secondary button, white on light. Beside a secondary, the primary always comes first: on the left, and on top when the buttons stack on phones, whichever order the page passes them in (design lead, 2026-12-05; ActionGroup). The navbar keeps its own order, its primary ending the bar.",
+        decided: "Design lead, 2026-11-21; the primary first, 2026-12-05",
+        source: "design-system/styles/components/, web/lib/link-button.tsx (ActionGroup)",
       },
       {
         title: "Sign up, contact and log in take the brand's color, one at a time",
@@ -371,8 +377,8 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Rails, seams and nodes",
-        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 32px outside the container (the rails; 24px until 2026-12-01), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23). On phones, under 768px, there's no vertical line on the screen's edges: the rails would sit on them, so they're hidden there with the stars where they meet the seams, and the seams stay (marketing designer, 2026-12-01). Every page built from Section gets it, so a new page needs nothing of its own.",
-        decided: "Design lead, 2026-11-21 and 2026-11-24; marketing designer, 2026-12-01 (phones)",
+        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 32px outside the container (the rails; 24px until 2026-12-01), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23). On phones, under 768px, there's no vertical line on the screen's edges: the rails would sit on them, so they're hidden there with the stars where they meet the seams, and the seams stay (marketing designer, 2026-12-01). Every page built from Section gets it, so a new page needs nothing of its own. A divider inside a section, like the footer's center line, meets the section's other lines with no node: only the external lines, the rails and the seams, mark where lines meet (design lead, 2026-12-05).",
+        decided: "Design lead, 2026-11-21 and 2026-11-24; marketing designer, 2026-12-01 (phones); design lead, 2026-12-05 (dividers)",
         source: "web/styles/web.css",
       },
       {
@@ -461,7 +467,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Cells sit on a section's lines",
-        text: "When a section ends with a horizontal row or grid of cells (a logo grid, a row of facts), the cells sit on the section's bottom line, with no padding under them: an empty band below the cells reads as meaningless. The same at the top: a section that starts with its cells (the home page's logo grid) sets them on its top line. The seams are the cells' lines there, so they don't draw their own. Sections with anything after or before the cells keep their padding (2026-11-26).",
+        text: "When a section ends with a horizontal row or grid of cells (a logo grid, a row of facts), the cells sit on the section's bottom line, with no padding under them: an empty band below the cells reads as meaningless. The same at the top: a section that starts with its cells (the home page's logo grid) sets them on its top line. The seams are the cells' lines there, so they don't draw their own. Sections with anything after or before the cells keep their padding (2026-11-26). A cell's text starts at the container's edge, like every heading: since the grid reaches the rails, a cell is padded by the rails' gap (--web-rail-gap, 24px on phones and 32px from 768px), never a fixed 24px that left its text 8px outside the container (2026-12-05).",
         decided: "Design lead, 2026-11-26",
         source: "web/styles/web.css",
       },
@@ -533,9 +539,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A form sits in a tray",
-        text: "Every form's plate sits in a tray, the double border of the website's other containers (a visual's frame, the menus' panels): the tray's 1px edge, its 4px band, then the plate with its own edge, its corners 4px rounder than the plate's. That's the contact and sign-up forms, the footer's sign-up and the pricing calculator, whose form and estimate share one tray 4px apart in both layouts. The newsletter band sits on the section's hairlines instead, with no plate.",
+        text: "Every form's plate sits in a tray, the double border of the website's other containers (a visual's frame, the menus' panels): the tray's 1px edge, its 4px band, then the plate with its own edge, its corners 4px rounder than the plate's. That's the contact and sign-up forms and the pricing calculator, whose form and estimate share one tray 4px apart in both layouts. The newsletter band and the footer's sign-up sit on the section's hairlines instead, with no plate and no tray (design lead, 2026-12-05).",
         decided: "Design lead, 2026-12-05",
-        source: "web/sections/contact.tsx (SiteForm), web/sections/footer.tsx, web/sections/pricing-calculator.tsx",
+        source: "web/sections/contact.tsx (SiteForm), web/sections/pricing-calculator.tsx",
+      },
+      {
+        title: "One sign-up at a time, its button secondary",
+        text: "Every newsletter sign-up (the Newsletter band, the footer's) has a secondary Subscribe button, never the primary: the primary is kept for the page's main action. Since every footer has a sign-up, a page sets a Newsletter band only when at least two sections stand between it and the footer; closer, the band goes and the footer's sign-up stays (the Events page has none).",
+        decided: "Design lead, 2026-12-05",
+        source: "web/sections/newsletter.tsx, web/sections/footer.tsx, web/pages/",
       },
     ],
   },
