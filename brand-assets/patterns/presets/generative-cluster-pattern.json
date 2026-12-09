@@ -5,6 +5,7 @@
   "extends": "generative-pattern.shared",
   "source": "The visual designer's Pattern Studio export (filled hex clusters), 2026-12-09",
   "$description": "Filled hexagons on a hex grid, gathered into organic clusters by heavy warped noise, faint at the cluster edges. Approved for booths (visual designer, 2026-12-09); anywhere else it goes through the Pattern Library review first.",
+  "onlyFor": "booths",
   "colorways": [
     {
       "name": "Background → Indigo 900",

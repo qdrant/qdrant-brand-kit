@@ -12,7 +12,8 @@ The format preset comes from guidelines/print/print.tokens.json. Everything the 
 It writes, in OUT_DIR:
   <name>.pdf          the print file: trim + bleed + crop marks, all text outlined, converted to the printer's
                       CMYK profile (PDF/X as the vendor asks, --pdfx). Only with --icc (booths: or --profile)
-                      and Ghostscript. Booths: the solid background is rich black C40 M0 Y0 K100
+                      and Ghostscript. Booths: the solid background is the rich black in booths.tokens.json
+                      (background.richBlack, per region)
   <name>-rgb.pdf      the same before CMYK conversion (screen colors), for review. Not for the printer
   <name>-proof.png    what the printed piece looks like after cutting, folds dashed, for review
   <name>-full.png     the full render with bleed, and <name>-full.json, its measurements for review/check.py
@@ -27,7 +28,8 @@ imagery). All from guidelines/print/ (visual designer, 2026-11-20).
 The page is built like any creative (one .qd-canvas, canvas.js, repo CSS). It's laid out at 300 dpi
 (about 11.8 px per mm), so patterns and images come out at print resolution.
 Mechanics only: every size comes from the preset or the spec, never from this script.
-Needs Google Chrome and Pillow; the CMYK conversion needs Ghostscript (gs) and pikepdf (PDF/X-4, booths' rich black).
+Needs Google Chrome and Pillow; the CMYK conversion needs Ghostscript (gs);
+pikepdf adds the PDF/X-4 output intent and is required for booths (rich black).
 """
 import argparse, html, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -35,6 +37,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import render  # noqa: E402  (the same Chrome, server and measurements as social creatives)
+
+try:  # Booths need pikepdf (rich black, PDF/X-4); other prints work without it, as before 2026-12-09.
+    import pikepdf  # noqa: F401
+    HAVE_PIKEPDF = True
+except ImportError:
+    HAVE_PIKEPDF = False
 
 DPI = 300
 PX_PER_MM = DPI / 25.4
@@ -287,7 +295,7 @@ def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px
     pts = lambda t: round(t["fontSize"] * pt_per_px)
     heads = [t for t in texts if "qd-title" in (t.get("cls") or "")]
     others = [t for t in texts if t not in heads]
-    tmin, sup = booth["type"]["titleMin"]["$value"], booth["type"]["supporting"]["$value"]
+    tmin, tmax, sup = booth["type"]["titleMin"]["$value"], booth["type"]["title"]["$value"], booth["type"]["supporting"]["$value"]
     bad = []
     if not heads and "heading" in layers:
         bad.append("no heading (.qd-title)")
@@ -296,6 +304,8 @@ def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px
     for h in heads:
         if pts(h) < tmin - 1:
             bad.append(f"the heading is {pts(h)} pt (at least {tmin} pt)")
+        elif pts(h) > tmax + 1:
+            bad.append(f"the heading is {pts(h)} pt (at most {tmax} pt: use fitHeading in review/booth/booth.js)")
     top = max((pts(h) for h in heads), default=0)
     bad += [f"\"{t['text'][:20]}\" {pts(t)} pt is as large as the heading" for t in others if pts(t) >= top and heads]
     sizes = sorted({pts(t) for t in texts})
@@ -658,11 +668,8 @@ def main():
     rgb_pdf = os.path.join(a.out, f"{name}-rgb.pdf")
     backdrop = Image.open(backdrop_png).convert("RGB")
     # Grain on image fades, print only, so large fades don't band in CMYK (guidelines/print/ section 3).
-    # Grain over the whole pattern layer, so its gradients and glows don't band in CMYK, like the image fades
-    # below (guidelines/print/booths.md section 3).
-    if pinfo["canvases"]:
-        noise = Image.effect_noise(backdrop.size, 4).convert("RGB")
-        backdrop = ImageChops.add(backdrop, noise, 1.0, -128)
+    # Booths have no grain (booths.md section 3: a solid color can't band), and other prints keep main's grain on
+    # image fades only (2026-12-09).
     for f in pinfo.get("fades", []):
         box = (max(0, int(f["x"] * s_bg)), max(0, int(f["y"] * s_bg)), min(W_bg, int((f["x"] + f["w"]) * s_bg)), min(H_bg, int((f["y"] + f["h"]) * s_bg)))
         if box[2] > box[0] and box[3] > box[1]:
@@ -721,9 +728,17 @@ def main():
             color_note = "Ghostscript couldn't convert the PDF:\n" + (r.stderr or r.stdout)[-800:]
         else:
             color_note = f"Converted to CMYK with {icc_name} (PDF/X-{a.pdfx})."
-            fills = finish_print_pdf(final_pdf, icc, a.pdfx, name, trim, bleed, rich_black and rich_black["cmyk"])
-            if booth:
-                rich_black["fills"] = fills
+            if HAVE_PIKEPDF:
+                fills = finish_print_pdf(final_pdf, icc, a.pdfx, name, trim, bleed, rich_black and rich_black["cmyk"])
+                if booth:
+                    rich_black["fills"] = fills
+            elif booth:
+                color_note = "pikepdf is needed for a booth's rich black and PDF/X-4 (pip install pikepdf)."
+            else:
+                # Without pikepdf a flyer or poster still converts, as before 2026-12-09; only the PDF/X-4 output intent
+                # and page boxes aren't added.
+                color_note += " PDF/X-4 output intent not added: pip install pikepdf for it."
+
     if icc_tmp:
         shutil.rmtree(icc_tmp, ignore_errors=True)
 
@@ -917,7 +932,7 @@ def main():
     # Color is always checked (visual designer, 2026-11-20): without the printer's profile the piece isn't deliverable.
     color_ok = True if (rgb_only or "Converted" in color_note) else False
     color_detail = color_note.split(". ")[0] if no_profile else color_note.split("\n")[0]
-    if color_ok and not rgb_only and a.pdfx == "4":
+    if color_ok and not rgb_only and a.pdfx == "4" and HAVE_PIKEPDF:
         import pikepdf
         with pikepdf.open(final_pdf) as f:
             if "/OutputIntents" not in f.Root or str(f.docinfo.get("/GTS_PDFXVersion", "")) != "PDF/X-4":

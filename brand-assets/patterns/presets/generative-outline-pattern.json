@@ -5,6 +5,7 @@
   "extends": "generative-pattern.shared",
   "source": "The visual designer's Pattern Studio export (outlined hex field), 2026-12-09",
   "$description": "Outlined hexagons on a hex grid that grow toward the middle of a soft hexagon field and shrink to dots at its edge. Approved for booths (visual designer, 2026-12-09); anywhere else it goes through the Pattern Library review first.",
+  "onlyFor": "booths",
   "colorways": [
     {
       "name": "Background → Indigo 900",

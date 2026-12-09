@@ -23,6 +23,7 @@ Brand patterns written as code, ready to live in Design Lab as primitives. No im
 The rules are in [`guidelines/`](../../guidelines/) section 2a. In short:
 
 - **Never use anything on hold:** every light-mode colorway (Neutral 100 → 300, white top layer; 2026-11-26). Teal came off hold on 2026-12-08 (visual designer: the council picked the Sci-Fi direction). Check with `isOnHold(preset, colorway)`, or pick from `usableColorways(preset)`. The color ratio is in [`guidelines/`](../../guidelines/) section 2a.
+- **Booths only: Cluster and Outline** (`"onlyFor": "booths"`, 2026-12-09). `isOnHold` and `usableColorways` count them as on hold anywhere else; pass `"booths"` as the last argument to use them on a booth.
 - **The top layer blends in (2026-11-25, letters updated 2026-11-26):** Color-Sliced-B letters in the family's 950, 900, 800, Motion-Streaks-B letters in 900, 800, 700 (`settings.letterSteps`); never lighter than the 600. Generative elements never lighter than the 500 step. The validator checks it.
 - **Color-Sliced (2026-11-26):** colours run from Neutral 975 to the family's 800, and the engine adds an ordered dither so gradients don't band.
 - **Open looks (2026-11-25):** Dash (data bars), Burst (hyperspace), Pulse and Rings (hex pulse), Cluster and Outline (hexagons, booths only, 2026-12-09) can make new variations on their own, without the Pattern Studio connector: `renderPattern(..., { look: n })` or `{ look: { ... } }`, inside `settings.look.ranges` (see `patterns/look-variations.js`).

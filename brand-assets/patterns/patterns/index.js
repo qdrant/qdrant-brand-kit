@@ -44,12 +44,16 @@ export const isGenerativePattern = (preset) => preset.recipe === "generative-pat
 // off hold on 2026-12-08, when the council picked the Sci-Fi direction. The other
 // patterns that were on hold were removed from the repo on 2026-11-25; they live in the
 // Pattern Library artifact until the visual designer asks to add one back.
-export const isOnHold = (preset, colorway) =>
-  Boolean(preset.onHold) || (colorway != null && Boolean(preset.colorways?.[colorway]?.onHold));
+// A pattern marked "onlyFor" (Cluster and Outline: "booths", 2026-12-09) counts as on hold anywhere else: pass the
+// use ("booths") to use it there. review/booth/booth.js picks its looks from booths.tokens.json.
+export const isOnHold = (preset, colorway, use) =>
+  Boolean(preset.onHold) || (preset.onlyFor != null && preset.onlyFor !== use) ||
+  (colorway != null && Boolean(preset.colorways?.[colorway]?.onHold));
 
-// The colorway indexes an agent may use for this pattern: none when the whole pattern is on hold.
-export const usableColorways = (preset) =>
-  preset.onHold ? [] : (preset.colorways ?? []).map((_, i) => i).filter((i) => !isOnHold(preset, i));
+// The colorway indexes an agent may use for this pattern: none when the whole pattern is on hold, or is only for
+// another use.
+export const usableColorways = (preset, use) =>
+  isOnHold(preset, null, use) ? [] : (preset.colorways ?? []).map((_, i) => i).filter((i) => !isOnHold(preset, i, use));
 
 // The choices a person can make for a pattern. Color patterns: colorways, and for a
 // colorway with {family}, the families that have its steps.
