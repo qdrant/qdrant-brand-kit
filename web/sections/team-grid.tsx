@@ -71,7 +71,7 @@ export function TeamGrid({ header, people, layout = "grid", theme, surface, patt
       ) : (
         <ul className="web-grid grid-cols-1 md:grid-cols-2">
           {people.map((person) => (
-            <li key={person.name} className="flex items-center gap-4 px-6 py-5">
+            <li key={person.name} className="flex items-center gap-4 px-(--web-rail-gap) py-5">
               <Avatar name={person.name} photo={person.photo} className="size-12 shrink-0 text-sm" />
               <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <h3 className={heading.card}>{person.name}</h3>

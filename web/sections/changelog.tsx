@@ -101,7 +101,8 @@ function Feed({ entries, products, emptyText }: { entries: ChangelogEntry[]; pro
                     {/* The product's name with its version beside it (design lead, 2026-12-05), then the kind. */}
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       {p && <ProductTag product={p} bare />}
-                      {version && <h3 className="font-mono text-sm text-foreground">{e.title}</h3>}
+                      {/* A version is a label beside its product, not a heading (2026-12-05). */}
+                      {version && <span className="font-mono text-sm text-foreground">{e.title}</span>}
                       {e.kind && <span className={cn(type.xsmall, "font-mono uppercase")}>{e.kind}</span>}
                     </div>
                     {!version && <h3 className={heading.card}>{e.title}</h3>}

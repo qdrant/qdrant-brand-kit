@@ -35,7 +35,7 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
               </>
             )
             return (
-              <li key={`${item.value}${item.label}`} className="flex flex-col gap-2 px-6 py-8">
+              <li key={`${item.value}${item.label}`} className="flex flex-col gap-2 px-(--web-rail-gap) py-8">
                 {item.href ? (
                   <a href={item.href} className="flex flex-col gap-2 hover:opacity-80">
                     {inner}

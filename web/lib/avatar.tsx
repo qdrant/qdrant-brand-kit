@@ -9,6 +9,8 @@ import { cn } from "@qdrant/design-system/lib/utils"
 // qdrant.tech; design lead, 2026-12-02), or their initials on the muted fill until it does. Built on the design
 // system's Avatar, so a photo that fails to load (qdrant.tech down, a file renamed) falls back to the initials. The
 // name always sits beside it, so the picture itself is silent to screen readers.
+// Never `loading="lazy"` (2026-12-05): the Avatar loads the photo first to know it can show it and hides the initials
+// once it has, so a lazy img left blank circles, with neither photo nor initials, until it was scrolled to.
 const initials = (name: string) =>
   name
     .replace(/^@/, "")
@@ -45,7 +47,6 @@ export function Avatar({
         <AvatarImage
           src={photo}
           alt=""
-          loading="lazy"
           decoding="async"
           className="bg-muted"
         />

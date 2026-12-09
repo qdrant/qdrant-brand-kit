@@ -64,7 +64,7 @@ function GroupedLists({ tier }: { tier: Tier }) {
 // 2026-12-04).
 function TierCell({ tier }: { tier: Tier }) {
   return (
-    <li className="relative row-span-3 grid grid-rows-subgrid gap-y-8 px-6 py-10">
+    <li className="relative row-span-3 grid grid-rows-subgrid gap-y-8 px-(--web-rail-gap) py-10">
       {tier.highlight && <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-(--web-indigo)" />}
       <div className="flex flex-col gap-3">
         <h3 className={heading.card}>{tier.name}</h3>

@@ -210,26 +210,31 @@ export const providerNames: Record<Provider, string> = {
 // A cluster's overview (the live Console, 2026-11-30; Update Cluster from the Resilience Figma and the docs'
 // cluster-detail.png).
 export const latestVersion = "v1.20.2"
+// Each row's icon and color as the Console shows them (design lead, 2026-12-03).
 export const accessTheCluster = [
   {
     title: "Manage Collections",
     description: "Create and view collections.",
-    icon: "database",
+    icon: "rectangle-ellipsis",
+    tone: "teal",
   },
   {
     title: "Access Cluster",
     description: "Start working with your data.",
-    icon: "lock-open",
+    icon: "lock-keyhole-open",
+    tone: "blue",
   },
   {
     title: "Try Sample Datasets",
     description: "Explore ready-made datasets.",
-    icon: "file-text",
+    icon: "file-spreadsheet",
+    tone: "indigo",
   },
   {
     title: "Explore Tutorials",
     description: "Learn Qdrant with interactive examples.",
-    icon: "notebook-text",
+    icon: "book-text",
+    tone: "orange",
   },
 ] as const
 export const useTheApi =

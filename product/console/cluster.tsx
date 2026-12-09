@@ -63,17 +63,16 @@ import {
   latestVersion,
   useTheApi,
 } from "../content/console"
-import { CloudLogo } from "../lib/cloud-logo"
+import { CloudLogo, K3sLogo } from "../lib/cloud-logo"
 import {
   icons,
+  iconTones,
   indigoIcon,
   indigoText,
-  K8sMark,
   ProductTabs,
   Stat,
   StatusBadge,
   statIcon,
-  tint,
 } from "../lib/parts"
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
@@ -126,6 +125,7 @@ export function ClusterScreen({
         </div>
         <div className="ml-auto flex items-center gap-2">
           <Button
+            size="sm"
             variant="outline"
             onClick={() =>
               go({ screen: "scale-cluster", cluster: cluster.name })
@@ -135,12 +135,13 @@ export function ClusterScreen({
             <ArrowUpDown aria-hidden />
           </Button>
           <Button
+            size="sm"
             onClick={() => go({ screen: "collections", cluster: cluster.name })}
           >
             Cluster UI
             <SquareCode aria-hidden />
           </Button>
-          <Button variant="ghost" size="icon" aria-label="More actions">
+          <Button variant="ghost" size="icon-sm" aria-label="More actions">
             <Ellipsis aria-hidden />
           </Button>
         </div>
@@ -166,7 +167,7 @@ function Region({ cluster }: { cluster: Cluster }) {
   return (
     <>
       {cluster.provider === "hybrid" ? (
-        <K8sMark />
+        <K3sLogo className="size-4" />
       ) : (
         <CloudLogo provider={cluster.provider} className="size-4" />
       )}
@@ -364,7 +365,9 @@ function UpdateCard() {
               </SelectContent>
             </Select>
           </div>
-          <Button variant="outline">Update</Button>
+          <Button size="sm" variant="outline">
+            Update
+          </Button>
         </CardAction>
       </CardHeader>
     </Card>
@@ -380,7 +383,7 @@ function AccessCard({ cluster }: { cluster: Cluster }) {
       </CardHeader>
       <CardContent>
         <ItemGroup className="gap-1">
-          {accessTheCluster.map(({ title, description, icon }) => {
+          {accessTheCluster.map(({ title, description, icon, tone }) => {
             const Icon = icons[icon]!
             return (
               <Item
@@ -399,7 +402,7 @@ function AccessCard({ cluster }: { cluster: Cluster }) {
               >
                 <ItemMedia
                   variant="icon"
-                  className={cn("size-10 rounded-full", tint, indigoIcon)}
+                  className={cn("size-10 rounded-full", iconTones[tone])}
                 >
                   <Icon />
                 </ItemMedia>

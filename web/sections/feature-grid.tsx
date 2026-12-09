@@ -247,7 +247,7 @@ export function FeatureGrid({
               {body}
             </Plate>
           ) : (
-            <li key={item.id ?? `${item.title}-${i}`} id={item.id} className={cn("flex scroll-mt-24 flex-col gap-4 px-6 py-8", item.wide && "col-span-full")}>
+            <li key={item.id ?? `${item.title}-${i}`} id={item.id} className={cn("flex scroll-mt-24 flex-col gap-4 px-(--web-rail-gap) py-8", item.wide && "col-span-full")}>
               {body}
             </li>
           )

@@ -194,10 +194,11 @@ export function BackupScheduleCard({
         )}
       </CardContent>
       <CardFooter className="justify-end gap-2 border-t">
-        <Button variant="outline" onClick={onClose}>
+        <Button size="sm" variant="outline" onClick={onClose}>
           Cancel
         </Button>
         <Button
+          size="sm"
           disabled={(!cluster && !picked) || invalid || !retention}
           onClick={onClose}
         >

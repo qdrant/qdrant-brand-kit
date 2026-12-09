@@ -732,6 +732,10 @@
 .web-tok-constant { color: var(--web-code-constant); }
 .web-tok-comment { color: var(--muted-foreground); }
 
+/* Code shows every character as typed (2026-12-05): no ligatures, so `--version` reads as two hyphens and `->` or `!=`
+   as their characters, never joined into one glyph. */
+[data-web] :where(code, kbd, samp, pre) { font-variant-ligatures: none; }
+
 /* Code never scrolls sideways (design lead, 2026-12-02): a long line wraps, at a space when it can and anywhere in a
    long word or URL, and its wrapped part hangs two characters in from where the line's text starts, so it reads as
    the same line. Each line is a span from Code's `block` mode (lib/code.tsx), --indent its indent's columns plus 2, a tab to the

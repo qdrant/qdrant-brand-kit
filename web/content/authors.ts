@@ -11,5 +11,7 @@ export const authorGithub: Record<string, string> = {
   "Clelia Bertelli": "AstraBert",
   "Daniel Azoulai": "daniel-azoulai",
   "Andrei Cristea": "havenousername",
-  "Qdrant Team": "qdrant",
+  // An organization by its account id: avatars.githubusercontent.com/<login> gives an organization GitHub's placeholder,
+  // and u/<id> gives its avatar (github.com/qdrant.png redirects there; 2026-12-05).
+  "Qdrant Team": "u/73504361",
 }

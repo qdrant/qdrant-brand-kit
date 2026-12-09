@@ -12,6 +12,8 @@ export type Space = {
   endpoint: string
 }
 
+// Six spaces (design lead, 2026-12-03). All in Frankfurt and READY: the only Serverless region and status the live
+// Console showed. The names and IDs are illustrative.
 export const spaces: Space[] = [
   {
     name: "extra-brown-leech",
@@ -23,6 +25,34 @@ export const spaces: Space[] = [
   {
     name: "quiet-silver-heron",
     id: "9b1d3f5a-2c4e-4a6b-8d0f-1e3a5c7b9d42",
+    status: "READY",
+    region: "🇩🇪 Frankfurt",
+    endpoint: "https://serverless.eu-central.cloud.qdrant.io",
+  },
+  {
+    name: "bold-amber-otter",
+    id: "096f5b0f-29f7-46b5-914e-7b442c80ad1c",
+    status: "READY",
+    region: "🇩🇪 Frankfurt",
+    endpoint: "https://serverless.eu-central.cloud.qdrant.io",
+  },
+  {
+    name: "calm-indigo-finch",
+    id: "44117c30-fc4e-4509-960b-f3e2016b400f",
+    status: "READY",
+    region: "🇩🇪 Frankfurt",
+    endpoint: "https://serverless.eu-central.cloud.qdrant.io",
+  },
+  {
+    name: "swift-copper-lynx",
+    id: "fa764740-01b1-48b3-88cd-c7e0a47b63ad",
+    status: "READY",
+    region: "🇩🇪 Frankfurt",
+    endpoint: "https://serverless.eu-central.cloud.qdrant.io",
+  },
+  {
+    name: "gentle-jade-crane",
+    id: "fd706a53-c555-47ca-814b-142ab0036696",
     status: "READY",
     region: "🇩🇪 Frankfurt",
     endpoint: "https://serverless.eu-central.cloud.qdrant.io",
@@ -138,10 +168,13 @@ export const spaceGettingStarted = [
     title: "View Quickstart Guide",
     description: "Start working with your data.",
     icon: "book-marked",
+    // Access Cluster's color, the row with the same line in a cluster's overview.
+    tone: "blue",
   },
   {
     title: "Explore Tutorials",
     description: "Learn Qdrant with interactive examples.",
     icon: "book-text",
+    tone: "orange",
   },
 ] as const

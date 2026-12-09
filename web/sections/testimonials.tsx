@@ -111,7 +111,7 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
         {headerEl}
         <div className="web-grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           {q && (
-            <figure className="flex flex-col justify-between gap-10 px-6 py-10 lg:py-12 lg:pr-12">
+            <figure className="flex flex-col justify-between gap-10 px-(--web-rail-gap) py-10 lg:py-12 lg:pr-12">
               <blockquote className={cn(largeQuote, "text-pretty")}>{q.quote}</blockquote>
               <div className="flex flex-wrap items-center justify-between gap-6">
                 <Author quote={q} size="lg" />
@@ -120,7 +120,7 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
             </figure>
           )}
           {metric && (
-            <div className="flex flex-col justify-between gap-10 px-6 py-10 lg:py-12">
+            <div className="flex flex-col justify-between gap-10 px-(--web-rail-gap) py-10 lg:py-12">
               <div className="flex flex-col gap-2">
                 {/* In the primary text color, like every large number on the site (design lead, 2026-12-04; indigo before). */}
                 <span className="font-mono text-5xl tracking-tight text-foreground tabular-nums md:text-6xl">{metric.value}</span>
