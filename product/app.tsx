@@ -16,6 +16,13 @@ import { WebUiApp } from "./web-ui/app"
 
 export type { ProductRoute } from "./lib/route"
 
+// No control in a product is taller than 32px (design lead, 2026-12-03): buttons take the design system's sm sizes,
+// and text fields and selects read --qd-ui-input-height, which the design system sets on every [data-context] at the
+// control height (36px); the product's root sets it to 32px, inline so it wins on that same element.
+const controls = {
+  "--qd-ui-input-height": "calc(var(--spacing) * 8)",
+} as React.CSSProperties
+
 // No part of a product scrolls sideways inside itself (design lead, 2026-11-30): a table fits its width, its cells
 // wrap instead of pushing it wider, so the design system's table never shows its horizontal scrollbar here.
 const fit =
@@ -57,6 +64,7 @@ export function ProductApp({
           fit,
           className
         )}
+        style={controls}
       >
         <PortalContext.Provider value={host ?? root}>
           <Product scroll={scroll} />
@@ -85,6 +93,7 @@ export function ProductPart({
         ref={setRoot}
         data-context="product"
         className={cn("@container relative text-foreground", fit, className)}
+        style={controls}
       >
         <PortalContext.Provider value={host ?? root}>
           {children}

@@ -74,7 +74,7 @@ import {
   spaceTabs,
   useTheApi,
 } from "../content/serverless"
-import { ProductTabs, Stat, StatusBadge } from "../lib/parts"
+import { iconTones, ProductTabs, Stat, StatusBadge } from "../lib/parts"
 import { useProduct } from "../lib/route"
 import { SelectContent } from "../lib/select"
 
@@ -89,7 +89,7 @@ const gettingStartedIcons = {
 }
 
 const toggleOn =
-  "aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
+  "h-8 min-w-8 aria-pressed:bg-(--qd-color-indigo-400)/16 aria-pressed:text-(--qd-color-indigo-400) light:aria-pressed:bg-(--qd-color-indigo-600)/10 light:aria-pressed:text-(--qd-color-indigo-600)"
 
 function SpaceGrid({ spaces }: { spaces: Space[] }) {
   const { go } = useProduct()
@@ -121,33 +121,45 @@ function SpaceGrid({ spaces }: { spaces: Space[] }) {
   )
 }
 
+// The spaces as a list, in the cluster list's format (design lead, 2026-12-03): a bordered box, small uppercase
+// headings, roomy rows with the name at the list's size; a row opens the space, by click or Enter.
 function SpaceTable({ spaces }: { spaces: Space[] }) {
   const { go } = useProduct()
+  const open = (s: Space) => go({ screen: "serverless-space", space: s.name })
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Region</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {spaces.map((s) => (
-          <TableRow
-            key={s.name}
-            onClick={() => go({ screen: "serverless-space", space: s.name })}
-            className="cursor-pointer"
-          >
-            <TableCell className="font-medium">{s.name}</TableCell>
-            <TableCell>
-              <StatusBadge>{s.status}</StatusBadge>
-            </TableCell>
-            <TableCell>{s.region}</TableCell>
+    <div className="overflow-hidden rounded-lg border">
+      <Table>
+        <TableHeader>
+          <TableRow className="text-xs uppercase hover:bg-transparent">
+            {["Name", "Status", "Region"].map((h) => (
+              <TableHead
+                key={h}
+                className="h-12 px-4 font-normal text-muted-foreground"
+              >
+                {h}
+              </TableHead>
+            ))}
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {spaces.map((s) => (
+            <TableRow
+              key={s.name}
+              tabIndex={0}
+              onClick={() => open(s)}
+              onKeyDown={(e) => e.key === "Enter" && open(s)}
+              className="cursor-pointer focus-visible:bg-muted/50 focus-visible:outline-none"
+            >
+              <TableCell className="px-4 py-4 text-base">{s.name}</TableCell>
+              <TableCell className="px-4">
+                <StatusBadge>{s.status}</StatusBadge>
+              </TableCell>
+              <TableCell className="px-4">{s.region}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   )
 }
 
@@ -174,6 +186,7 @@ export function SpacesScreen() {
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold">Serverless Spaces</h1>
         <Button
+          size="sm"
           onClick={() => go({ screen: "create-cluster", plan: "serverless" })}
         >
           Create Space
@@ -311,13 +324,13 @@ export function SpaceScreen({ space: name }: { space?: string }) {
           <StatusBadge>{space.status}</StatusBadge>
         </div>
         <div className="flex items-center gap-2">
-          <Button>
+          <Button size="sm">
             Create Collection
             <Plus aria-hidden />
           </Button>
           <Button
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             aria-label="More actions"
             title="More actions"
           >
@@ -427,26 +440,28 @@ export function SpaceScreen({ space: name }: { space?: string }) {
             </CardHeader>
             <CardContent>
               <ItemGroup>
-                {spaceGettingStarted.map(({ title, description, icon }) => (
-                  <Item key={title} className="px-0">
-                    <ItemMedia
-                      variant="icon"
-                      className={cn("size-10 rounded-full bg-muted")}
-                    >
-                      {React.createElement(gettingStartedIcons[icon])}
-                    </ItemMedia>
-                    <ItemContent>
-                      <ItemTitle>{title}</ItemTitle>
-                      <ItemDescription>{description}</ItemDescription>
-                    </ItemContent>
-                    <ItemActions>
-                      <ArrowRight
-                        aria-hidden
-                        className="size-4 text-muted-foreground"
-                      />
-                    </ItemActions>
-                  </Item>
-                ))}
+                {spaceGettingStarted.map(
+                  ({ title, description, icon, tone }) => (
+                    <Item key={title} className="px-0">
+                      <ItemMedia
+                        variant="icon"
+                        className={cn("size-10 rounded-full", iconTones[tone])}
+                      >
+                        {React.createElement(gettingStartedIcons[icon])}
+                      </ItemMedia>
+                      <ItemContent>
+                        <ItemTitle>{title}</ItemTitle>
+                        <ItemDescription>{description}</ItemDescription>
+                      </ItemContent>
+                      <ItemActions>
+                        <ArrowRight
+                          aria-hidden
+                          className="size-4 text-muted-foreground"
+                        />
+                      </ItemActions>
+                    </Item>
+                  )
+                )}
               </ItemGroup>
             </CardContent>
           </Card>
