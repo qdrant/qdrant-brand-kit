@@ -4,7 +4,7 @@
   "textMask": "mask",
   "recipe": "color-sliced-pattern",
   "extends": "shared",
-  "$colorways": "Amaranth, Indigo and Teal each run from Neutral 975 to the family's 800 (visual designer, 2026-11-26, Lower contrast #8): a near-black start, so the colour reads as the accent. It replaced the family's 975 → 700 (S6, 2026-11-24). Teal stays on hold. Dark neutral (Neutral 1000 → 800) added 2026-11-24. Every render has an ordered dither against banding (2026-11-26).",
+  "$colorways": "Amaranth, Indigo and Teal each run from Neutral 975 to the family's 800 (visual designer, 2026-11-26, Lower contrast #8): a near-black start, so the colour reads as the accent. It replaced the family's 975 → 700 (S6, 2026-11-24). Teal approved (visual designer, 2026-12-08). Dark neutral (Neutral 1000 → 800) added 2026-11-24. Every render has an ordered dither against banding (2026-11-26).",
   "colorways": [
     {
       "name": "Neutral 975 → Amaranth 800",
