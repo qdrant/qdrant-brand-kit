@@ -73,7 +73,7 @@ node scripts/build-prompt.mjs "an astronaut walking toward a spaceship on a plan
 
 ## Notes
 
-- **Teal** is approved for imagery only (visual designer, 2026-12). Patterns keep teal on hold ([`guidelines/README.md`](../../guidelines/README.md)).
+- **Teal** is approved for imagery and for patterns (visual designer, 2026-12-08, Sci-Fi direction; see [`guidelines/README.md`](../../guidelines/README.md) section 3).
 - One character only, the masculine astronaut. A feminine astronaut would need its own board later.
 - No Qbot in these images, ever. Playful content uses an approved Qbot pose in a creative instead.
 
