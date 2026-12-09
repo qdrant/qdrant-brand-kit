@@ -93,7 +93,7 @@ def main():
                          "Booths: the vendor's dpi, capped at 100 (guidelines/print/booths.tokens.json background.maxDpi)")
     ap.add_argument("--paint-dpi", type=float, default=None,
                     help="paint the background at this dpi, then enlarge it smoothly to --pattern-dpi. Booths: about 25 "
-                         "(background.paintDpi); the gradient and streaks have no detail, so a little blur is wanted")
+                         "(background.paintDpi); a booth's background is one solid color, with no detail")
     a = ap.parse_args()
     global DPI, PX_PER_MM, PT_PER_PX
     if a.dpi:
@@ -102,10 +102,10 @@ def main():
         PT_PER_PX = 72 / DPI
 
     defaults, fmt = load_format(a.format)
-    # Booths (guidelines/print/booths.md section 6, visual designer, 2026-11-27): the background is one raster
-    # image, never over background.maxDpi (100) even when the vendor asks for more, painted small at
-    # background.paintDpi (25) and enlarged smoothly. It's exempt from the vendor's dpi: that minimum is for
-    # artwork with detail. The look is vector (review/booth/booth.js), so nothing is painted at full size.
+    # Booths (guidelines/print/booths.md section 6, visual designer, 2026-11-27 and 2026-12-09): the background
+    # is one solid color, a flat image never over background.maxDpi (100), painted small at background.paintDpi
+    # (25) and enlarged. It's exempt from the vendor's dpi: that minimum is for artwork with detail. The look is
+    # vector (review/booth/booth.js), so nothing is painted at full size.
     booth = None
     if a.format == "booth":
         booth = json.load(open(os.path.join(REPO, "guidelines", "print", "booths.tokens.json")))

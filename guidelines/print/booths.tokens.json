@@ -29,13 +29,12 @@
     "fromFloor": { "$value": [1000, 1600], "$description": "mm, where its center sits" }
   },
   "background": {
-    "base": { "preset": "motion-streaks-pattern-a", "colorway": "Background → Indigo 900", "$description": "Gradient + streaks; direction fixed at 110°. Draft preset: needs approval before real booths" },
+    "base": { "color": "{color.background.default}", "$description": "One solid color, the dark theme's page color. No gradient, no Motion Streaks (visual designer, 2026-12-09)" },
     "looks": ["generative-rings-pattern", "generative-pulse-pattern", "generative-hexagon-pattern", "generative-burst-pattern", "generative-dash-pattern"],
     "lookAsLayer": { "$description": "No background at all: settings.background null, every colorway backdrop null, engine backdrop 'none'" },
-    "grain": { "$value": 4, "$description": "Noise on the enlarged background, so the gradient doesn't band in CMYK" },
-    "maxDpi": { "$value": 100, "$description": "The background (gradient + streaks) is one raster image, never over 100 dpi, even when the vendor's spec asks for 150 (visual designer, 2026-11-27)" },
-    "paintDpi": { "$value": 25, "$description": "Painted this small (seconds), then enlarged smoothly to the delivered size; a little blur is wanted: it has no detail (visual designer, 2026-11-27)" },
-    "vendorDpiExempt": { "$value": true, "$description": "The vendor's minimum dpi is for artwork with detail, not this layer: no warning for it (visual designer, 2026-11-27)" }
+    "maxDpi": { "$value": 100, "$description": "The solid color ends up as one flat image under the vector layers; never over 100 dpi" },
+    "paintDpi": { "$value": 25, "$description": "Painted this small, then enlarged: a solid color has no detail" },
+    "vendorDpiExempt": { "$value": true, "$description": "The vendor's minimum dpi is for artwork with detail, not a solid color: no warning for it (visual designer, 2026-11-27)" }
   },
   "look": {
     "output": { "$value": "svg", "$description": "Vector, from the pattern engine's own SVG output (renderPatternSvg): no dpi, no background; the fade is each shape's opacity (visual designer, 2026-11-27)" },

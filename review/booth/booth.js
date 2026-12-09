@@ -1,20 +1,19 @@
-// Booth background and guides (guidelines/print/booths.md, visual designer, 2026-11-27).
+// Booth background and guides (guidelines/print/booths.md, visual designer, 2026-11-27 and 2026-12-09).
 //
-//   <canvas class="qd-booth-base"></canvas>      first child of the .qd-canvas: gradient + streaks
-//   <svg class="qd-booth-look"></svg>            second: the look, vector, drawn as a layer
+//   <svg class="qd-booth-look"></svg>            first child of the .qd-canvas: the look, vector, drawn as a layer
 //   <script type="module">
 //     import { boothBackground } from "/review/booth/booth.js";
-//     await boothBackground({ booth: BOOTH, base: { colorway: "Background → Indigo 900" },
-//                             look: { preset: "Generative-Pulse-Pattern" }, content: ["logo", "heading", ...] });
+//     await boothBackground({ booth: BOOTH, look: { preset: "Generative-Pulse-Pattern" },
+//                             content: ["logo", "heading", ...] });
 //   </script>
 //
 // BOOTH is the piece's geometry in inches from the top left of the trim, written into the page as JSON in
 // <script type="application/json" id="qd-booth">: { trim: [w, h], safe, stands, zones: [{ name, x, y, w, h }] }.
 // print.py reads it to draw the guides on the drafts and to check keep-clear zones.
 //
-// Why this shape (2026-11-27): the base is soft (gradient and streaks), so it's painted at the page's own
-// size, which print.py keeps small and enlarges; the look has sharp edges, so it's vector and stays sharp at
-// any size. Nothing here paints a full-size high-resolution image, so a 10 ft wall renders in seconds.
+// The base is one solid color (base.color, default the dark theme's page color), set on the .qd-canvas: no
+// gradient and no Motion Streaks (2026-12-09). The look has sharp edges, so it's vector and stays sharp at any
+// size. Nothing here paints a full-size high-resolution image, so a 10 ft wall renders in seconds.
 
 const REPO = "/repo/brand-assets/patterns";
 
@@ -37,7 +36,7 @@ function fadeAround(group, blocks, clearPx, fadePx) {
 }
 
 export async function boothBackground({ booth, base = {}, look = {}, content = [], tokensFile } = {}) {
-  const { loadTokens, loadPatterns, renderPattern, renderPatternSvg } = await import(REPO + "/patterns/index.js");
+  const { loadTokens, loadPatterns, renderPatternSvg } = await import(REPO + "/patterns/index.js");
   const tokens = await loadTokens(tokensFile || REPO + "/tokens/placeholder.tokens.json");
   const patterns = await loadPatterns(REPO + "/presets");
   const by = (name) => { const p = patterns.find((x) => x.name === name); if (!p) throw new Error("No preset " + name); return p; };
@@ -48,12 +47,8 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
   const inch = (P.pxPerMm || W / (booth.trim[0] * 25.4)) * 25.4, B = P.bleedPx || 0;
   const cv = document.querySelector(".qd-canvas");
 
-  // 1. Base: Motion Streaks A (gradient + streaks), at the page's own size.
-  const streaks = by(base.preset || "Motion-Streaks-Pattern-A");
-  const cw = Math.max(0, streaks.colorways.findIndex((c) => c.name === (base.colorway || "Background → Indigo 900")));
-  const canvas = cv.querySelector("canvas.qd-booth-base");
-  renderPattern(canvas, tokens, streaks, { colorway: cw, width: W, height: H, streaks: base.streaks });
-  Object.assign(canvas.style, { position: "absolute", left: 0, top: 0, width: W + "px", height: H + "px", zIndex: 0 });
+  // 1. Base: one solid color (booths.tokens.json background.base), no gradient, no streaks.
+  cv.style.background = base.color || "var(--qd-color-background-default)";
 
   // 2. Look: one approved generative pattern, vector, as a layer with no background. Centred in the open
   //    area (look.center, in inches; default: the middle of the right third) and drawn on a frame big enough
