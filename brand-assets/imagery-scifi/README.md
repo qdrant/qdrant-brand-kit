@@ -9,7 +9,7 @@ Source boards: Figma file `2u6KfDsYjibQuf9ji6lFBR`, section "Sci-Fi Imagery Mood
 | Part | Does | Holds rules? |
 | --- | --- | --- |
 | **This folder (GitHub)** | Every rule, reference image, prompt template and the review checklist | Yes, all of them |
-| **Claude** (`/qdrant-creative`) | Reads this folder, picks the color, references and phrases, builds the prompt with `scripts/build-prompt.mjs`, reviews the results | No, it follows this folder |
+| **Claude** (`/qdrant-creative`) | Reads this folder, takes the color (indigo unless the person says yes to another), picks the references and phrases, builds the prompt with `scripts/build-prompt.mjs`, reviews the results | No, it follows this folder |
 | **Design Lab** | Thin Sunburst proxy: takes the prompt, the ordered references and the settings, calls the model, returns the images. Contract in [`design-lab.md`](design-lab.md) | No |
 
 1. Someone asks for a space image ("the astronaut next to a rocket, for a blog hero").
