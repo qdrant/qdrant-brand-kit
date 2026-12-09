@@ -277,6 +277,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "logo-cloud": [
+    { version: "1.6", date: "2026-12-09", changes: ["The grid takes 16 logos in rows of eight from xl, four across below (design lead, 2026-12-09)."] },
     { version: "1.5", date: "2026-12-05", changes: ["Logos are at least 16px tall, the logo rule's floor, instead of 14px (design lead, 2026-12-05)."] },
     { version: "1.4", date: "2026-12-02", changes: ["Takes a partner's or an integration's logo (brand), in one muted color, the text color on hover."] },
     { version: "1.3", date: "2026-12-01", changes: ["An optional short heading in the h6 style sits on the left above the logos, with the link on the right.", "The grid holds only logos: its link moves above the grid, and the last logo spans what its row has left, so no cell is empty.", "Columns count the logos only, so twelve logos sit six across."] },

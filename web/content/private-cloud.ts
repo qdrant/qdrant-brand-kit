@@ -18,7 +18,8 @@ export const privateAbout: Feature = {
   text: "Designed for enterprise-grade demands, it provides a seamless management experience for your vector workloads, ensuring optimal performance and security for vector search and AI applications.",
 }
 
-// The shared customer list (headless/customer-list), in the site's order.
+// The shared customer list (headless/customer-list), in the site's order. Sixteen of the site's seventeen, so the grid
+// fills two rows of eight: HRS Group, with no case study, is left out (design lead, 2026-12-09).
 export const privateCustomers = [
   { name: "AlphaSense", logo: "alphasense" },
   { name: "Deutsche Telekom", logo: "telekom" },
@@ -33,7 +34,6 @@ export const privateCustomers = [
   { name: "GLG", logo: "glg" },
   { name: "Mozilla", logo: "mozilla" },
   { name: "Johnson & Johnson", logo: "johnson-and-johnson" },
-  { name: "HRS Group", logo: "hrs-group" },
   { name: "Kaufland", logo: "kaufland" },
   { name: "Deloitte", logo: "deloitte" },
   { name: "Hewlett Packard Enterprise", logo: "hewlett-packard-enterprise" },
