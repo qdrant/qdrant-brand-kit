@@ -72,3 +72,35 @@ export const vectorCta = {
   primary: { label: "Start Free", href: "https://cloud.qdrant.io/signup" },
   secondary: { label: "Read the Quickstart", href: "/documentation/quickstart/" },
 }
+
+// Two more versions for the Dec 9 1:1 with Daniel (PMM, 2026-12-09), for search practitioners. All copy UNREVIEWED.
+// Pillars: the three messaging pillars, each a section built from the stages above and the Deploy options.
+export const pillarsHero = {
+  ...vectorHero,
+  title: "Fast, Accurate Vector Search on Any Deployment",
+  description:
+    "Qdrant is an open source vector search engine for teams that tune speed, accuracy, and cost. The same engine, written in Rust, runs on Qdrant Cloud, your own servers, and Qdrant Edge.",
+}
+export const pillars = {
+  speed: { kicker: "Speed", title: "Keep Search and Index Builds Fast as Data Grows", description: "Filter during the search, store vectors at the bit depth you pick, and build indexes 5 to 8 times faster with PiPNN (preview).", stages: [0, 4, 5] },
+  accuracy: { kicker: "Accuracy", title: "Tune Relevance at Every Stage of Retrieval", description: "Combine keyword and semantic search, score documents on their best-matching parts, and rerank the top results.", stages: [1, 2, 3] },
+  deployment: { kicker: "Deployment Flexibility" },
+}
+
+// Timeline: databases, agents, harnesses. Sources: the docs (HNSW, payload filtering), the Bayer case study (its deep
+// agents are "far hungrier for search" than its earlier systems), and the agent skills catalog (skills.qdrant.tech).
+export const timelineHero = {
+  ...vectorHero,
+  title: "Vector Search for Databases, Agents, and Agent Harnesses",
+  description:
+    "Qdrant started as an open source vector database. Agents now lean on it for retrieval, and agent harnesses load its skills. The same engine runs underneath all three.",
+}
+export const eras = {
+  title: "Follow Vector Search From Databases to Harnesses",
+  description: "Each stage asks more of retrieval. The engine and its API stay the same.",
+  items: [
+    { tag: "Then: Databases", title: "Store and Search Embeddings at Scale", text: "Store vectors with their payloads, index them with HNSW, and filter during the search.", link: { label: "Read the Quickstart", href: "/documentation/quickstart/" } },
+    { tag: "Now: Agents", title: "Give Agents Retrieval They Can Steer", text: "Bayer found its deep agents far hungrier for search than its earlier systems. Hybrid queries, relevance feedback, and MMR let each call trade recall, precision, and variety.", link: { label: "Read the Bayer Story", href: "/blog/case-study-bayer/" } },
+    { tag: "Next: Harnesses", title: "Put Retrieval Inside the Agent Harness", text: "Harnesses such as Claude Code, Codex, and Cursor run the agent loop. Qdrant publishes agent skills that teach an agent to deploy, tune, and scale the engine.", link: { label: "Browse the Agent Skills", href: "https://skills.qdrant.tech/" } },
+  ] as Feature[],
+}

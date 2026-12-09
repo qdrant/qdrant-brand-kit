@@ -26,15 +26,17 @@ export const hybridHero = {
 }
 
 // "Fully Managed, Without Access to Your Data": the large card and the three beside it.
-// Proposal (PMM, 2026-12-09): a logo row under the hero; the live page has none. Each name has a published case
-// study, a won Hybrid Cloud deal in Salesforce (Deployment Type), and live clusters on contract. Waiting on a case
-// study: Discord (in review), Poshmark, ServiceNow, Deloitte.
-export const hybridLogos = {
-  label: "Trusted by Enterprise Teams",
-  logos: [
-    { name: "Bayer", logo: "bayer" },
-    { name: "FAZ", logo: "faz" },
-    { name: "GoodData", logo: "gooddata" },
+// Proposal (PMM, 2026-12-09): a result card per Hybrid Cloud customer, each linked to its case study, in place of a
+// logo row (three logos read thin). Each name has a published case study, a won Hybrid Cloud deal in Salesforce
+// (Deployment Type), and live clusters on contract. Every figure is from the linked case study. GoodData's case study
+// doesn't name Hybrid Cloud, so its card doesn't either. Waiting on a case study: Discord (in review), Poshmark,
+// ServiceNow, Deloitte.
+export const hybridResults = {
+  title: "See What Enterprise Teams Run on Qdrant",
+  cards: [
+    { company: "Bayer", logo: "bayer", value: "135M points on four nodes", text: "Bayer serves 116,000 employees from a four-node Hybrid Cloud cluster, with data kept inside its own certified cloud.", href: "/blog/case-study-bayer/" },
+    { company: "FAZ", logo: "faz", value: "14M+ vectors indexed", text: "FAZ searches 75 years of journalism with hybrid search and more than 60 metadata fields, on infrastructure it controls.", href: "/blog/case-study-faz/" },
+    { company: "GoodData", logo: "gooddata", value: "Search within 100 ms", text: "GoodData deployed Qdrant in Kubernetes with the official Helm chart and returns semantic search results within 100 milliseconds.", href: "/blog/case-study-gooddata/" },
   ],
 }
 

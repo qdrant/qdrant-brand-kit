@@ -44,18 +44,19 @@ export const privateContact = {
   primary: { label: "Contact us", href: "/contact-us/" } as Link,
 }
 
-// Proposal (PMM, 2026-12-09, from the 1:1 with Daniel): Private Cloud customers, anonymized and grouped by use case,
-// since none has a published case study. Each card is one won Private Cloud deal in Salesforce (Deployment Type),
-// described by vertical and reach, never by name. TO CHECK with each account's AE before this ships: that the
-// customer is fine with the anonymized line, and that the use case is still current.
+// Proposal (PMM, 2026-12-09, from the 1:1 with Daniel): Private Cloud customers as result cards, anonymized, since
+// none has a published case study. Each card is one won Private Cloud deal in Salesforce (Deployment Type), named by
+// vertical only. Private Cloud sends Qdrant no usage data, so "biggest usage" can't be measured: the order follows
+// contract value where Salesforce has one. The lines come from deal notes, which a rep wrote: TO CHECK with each
+// account's AE before this ships (that the customer accepts the anonymized line, and that it's still true). Figures
+// held back until then: the workflow automation company's vector count (a 2024 forecast).
 export const privateUseCases = {
-  title: "What Teams Run on Qdrant Private Cloud",
-  description: "These teams run Qdrant inside their own infrastructure. Ask us for a reference conversation under NDA.",
-  items: [
-    { tag: "RAG", title: "A global pharmaceutical company", text: "Runs a self-service RAG platform where employees upload documents and query them." },
-    { tag: "RAG", title: "A workflow automation software company", text: "Serves a customer-facing knowledge base on AWS and self-hosts to meet its customer contracts." },
-    { tag: "RAG", title: "A public sector organization", text: "Answers call center questions from internal documentation, on premises with a disaster recovery site." },
-    { tag: "Advanced Search", title: "A defense and aerospace manufacturer", text: "Searches engineering documentation with advanced search and RAG to speed up new builds." },
-    { tag: "Image Search", title: "A global education company", text: "Verifies identity at test centers by matching images on infrastructure it controls." },
-  ] as Feature[],
+  title: "See What Teams Run on Qdrant Private Cloud",
+  cards: [
+    { company: "Global pharmaceutical company", value: "A self-service RAG platform", text: "Employees upload documents and query them, on infrastructure the company runs." },
+    { company: "Workflow automation software company", value: "A customer-facing knowledge base", text: "The team self-hosts on AWS to meet its customer contracts, with replicas across availability zones." },
+    { company: "Defense and aerospace manufacturer", value: "Search over engineering documentation", text: "Engineers use advanced search and RAG to speed up new builds." },
+    { company: "Public sector organization", value: "Call center answers from internal documents", text: "The platform runs on premises with a disaster recovery site." },
+    { company: "Global education company", value: "Identity checks at test centers", text: "The system matches images on infrastructure the company controls." },
+  ],
 }

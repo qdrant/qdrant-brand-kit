@@ -18,6 +18,7 @@ import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
+import { Stats } from "../sections/stats"
 import { tabClass } from "../lib/tabs"
 import { DataPrivacyDiagram, PrivateCloudHero } from "../visuals/private-cloud"
 
@@ -44,7 +45,7 @@ export function PrivateCloudPage() {
       <FeatureRows
         rows={[{ ...privateAbout, visual: <DataPrivacyDiagram /> }]}
       />
-      <FeatureGrid header={{ title: privateUseCases.title, description: privateUseCases.description }} items={privateUseCases.items} columns={3} appearance="cells" marker="none" />
+      <Stats layout="cards" header={{ title: privateUseCases.title }} items={privateUseCases.cards} />
       {chooser && (
         <FeatureGrid header={{ title: deployChooser.title, description: deployChooser.description }} items={deployChooser.items} columns={3} appearance="cards" marker="icon" tones="mixed" />
       )}

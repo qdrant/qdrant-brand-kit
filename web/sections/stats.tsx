@@ -55,7 +55,10 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
             "grid gap-(--web-card-gap) sm:grid-cols-2",
             items.length === 5
               ? "lg:grid-cols-6 lg:[&>li:nth-child(-n+3)]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3"
-              : "lg:grid-cols-4"
+              : // Proposal (PMM, 2026-12-09): three cards fill the row instead of leaving a fourth column empty.
+                items.length === 3
+                ? "lg:grid-cols-3"
+                : "lg:grid-cols-4"
           )}
         >
           {items.map((item) => {

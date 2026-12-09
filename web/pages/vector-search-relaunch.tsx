@@ -1,9 +1,14 @@
 "use client"
 
-import { builders } from "../content/sections"
+import * as React from "react"
+
+import { cn } from "@qdrant/design-system/lib/utils"
+
+import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { engineTabs, research, runCommands, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
+import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
 import { FeatureGrid } from "../sections/feature-grid"
 import { FeatureTabs } from "../sections/feature-tabs"
@@ -38,7 +43,17 @@ import {
 // the API tools and a start. Cut from the first draft: the how-it-works cards, Deploy, and Stats, which the home page
 // carries. Copy in content/vector-search-relaunch.ts.
 
+const versions = [
+  { id: "research", label: "Research (Dec 4)" },
+  { id: "pillars", label: "Pillars" },
+  { id: "timeline", label: "Timeline" },
+] as const
+type Version = (typeof versions)[number]["id"]
+
 export function VectorSearchRelaunchPage() {
+  // Three versions for review (2026-12-09): the Dec 4 remock, the messaging pillars, and the databases-agents-harnesses
+  // timeline. The tray at the bottom right switches between them.
+  const [version, setVersion] = React.useState<Version>("research")
   const tabVisuals = [
     <FlipVisual key="filter" faces={[{ label: "Concept", node: <FilteringDiagram /> }, { label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
     <FlipVisual key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
@@ -58,22 +73,48 @@ export function VectorSearchRelaunchPage() {
       <Hero
         layout="split"
         pattern={["space"]}
-        {...vectorHero}
+        {...(version === "pillars" ? pillarsHero : version === "timeline" ? timelineHero : vectorHero)}
         visual={<CodePanel title="Terminal" code={runCommands} language="shell" className="w-[480px] max-w-full" />}
         visualFrame="none"
       />
-      {/* The research timeline as index rows: main removed the changelog's compact layout (design lead, 2026-12-05). */}
-      <FeatureGrid
-        appearance="index"
-        marker="none"
-        header={{ title: research.title, description: research.description, action: research.action }}
-        items={research.items.map((r) => ({ tag: `${r.version} · ${r.date}`, title: r.title ?? r.version, text: r.changes[0]?.text, link: r.links[0] }))}
-      />
-      <FeatureTabs
-        autoplay={8000}
-        header={{ title: engineTabs.title, description: engineTabs.description }}
-        items={engineTabs.items.map((item, i) => ({ ...item, visual: tabVisuals[i] }))}
-      />
+      {version === "pillars" && (
+        <>
+          {[pillars.speed, pillars.accuracy].map((p) => (
+            <FeatureTabs
+              key={p.kicker}
+              header={{ kicker: p.kicker, title: p.title, description: p.description }}
+              items={p.stages.map((i) => ({ ...engineTabs.items[i]!, visual: tabVisuals[i] }))}
+            />
+          ))}
+          <FeatureGrid
+            header={{ kicker: pillars.deployment.kicker, title: deployChooser.title, description: deployChooser.description }}
+            items={deployChooser.items}
+            columns={3}
+            appearance="cards"
+            marker="icon"
+            tones="mixed"
+          />
+        </>
+      )}
+      {version === "timeline" && (
+        <FeatureGrid appearance="index" marker="none" header={{ title: eras.title, description: eras.description }} items={eras.items} />
+      )}
+      {version !== "pillars" && (
+        <>
+          {/* The research timeline as index rows: main removed the changelog's compact layout (design lead, 2026-12-05). */}
+          <FeatureGrid
+            appearance="index"
+            marker="none"
+            header={{ title: research.title, description: research.description, action: research.action }}
+            items={research.items.map((r) => ({ tag: `${r.version} · ${r.date}`, title: r.title ?? r.version, text: r.changes[0]?.text, link: r.links[0] }))}
+          />
+          <FeatureTabs
+            autoplay={8000}
+            header={{ title: engineTabs.title, description: engineTabs.description }}
+            items={engineTabs.items.map((item, i) => ({ ...item, visual: tabVisuals[i] }))}
+          />
+        </>
+      )}
       <FeatureTabs
         layout="top"
         header={{ title: vectorBuilders.title, description: vectorBuilders.description }}
@@ -81,6 +122,14 @@ export function VectorSearchRelaunchPage() {
       />
       <Cta layout="centered" {...vectorCta} />
       <Footer variant="full" {...footer} />
+      <div className="web-tray fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
+        <span className="px-1 text-muted-foreground">Version</span>
+        {versions.map((v) => (
+          <button key={v.id} type="button" aria-pressed={version === v.id} onClick={() => setVersion(v.id)} className={cn(tabClass(version === v.id), "px-2 py-1 text-xs")}>
+            {v.label}
+          </button>
+        ))}
+      </div>
     </main>
   )
 }

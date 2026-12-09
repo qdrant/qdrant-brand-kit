@@ -4,7 +4,7 @@ import {
   hybridFeatures,
   hybridFit,
   hybridHero,
-  hybridLogos,
+  hybridResults,
   hybridSetup,
 } from "../content/hybrid-cloud"
 import { hybridArchitecture } from "../content/platform"
@@ -17,8 +17,8 @@ import { FeatureGrid } from "../sections/feature-grid"
 import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
-import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
+import { Stats } from "../sections/stats"
 import { Steps } from "../sections/steps"
 import {
   HybridAgenticDiagram,
@@ -44,7 +44,7 @@ export function HybridCloudPage() {
         visual={<HybridHero />}
         visualFrame="none"
       />
-      <LogoCloud layout="grid" label={hybridLogos.label} logos={hybridLogos.logos} />
+      <Stats layout="cards" header={{ title: hybridResults.title }} items={hybridResults.cards} />
       <FeatureGrid
         header={{
           kicker: hybridFeatures.kicker,
