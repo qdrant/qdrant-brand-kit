@@ -60,3 +60,22 @@ export const privateUseCases = {
     { company: "Global education company", value: "Identity checks at test centers", text: "The system matches images on infrastructure the company controls." },
   ],
 }
+
+// Proposal (PMM, 2026-12-09): a bento of what Private Cloud includes, since the live page says little. The six cards
+// follow what buyers ask about on calls (the FPO engine run of 2026-12-09: operator and deployment, management,
+// support, data residency), and every fact is from the Private Cloud docs (overview, setup, backups, logging and
+// monitoring, managing a cluster), read 2026-12-09. Left out, with no docs fact to rest on: licensing and pricing,
+// and migration. UNREVIEWED.
+export const privateIncluded = {
+  title: "Run Qdrant Entirely on Your Own Infrastructure",
+  description: "Private Cloud adds the Qdrant Operator and Qdrant Enterprise Support Services to the open source engine, in any Kubernetes cluster.",
+  action: { label: "Read the Private Cloud Docs", href: "/documentation/private-cloud/" } as Link,
+  cards: [
+    { icon: "Lock", title: "Keep Every Connection Inside Your Network", text: "Mirror the images and Helm charts into your own registry, and the cluster runs with no outbound connection to Qdrant. Your databases, data, API keys, backups, and logs stay with you.", link: { label: "Read the Setup Docs", href: "/documentation/private-cloud/private-cloud-setup/" } },
+    { icon: "Boxes", title: "Manage Clusters With the Kubernetes API", text: "Create and change clusters as `QdrantCluster` resources. The same Qdrant Operator that powers Managed Cloud and Hybrid Cloud carries out the changes.", link: { label: "Read About Managing a Cluster", href: "/documentation/private-cloud/qdrant-cluster-management/" } },
+    { icon: "CircleArrowUp", title: "Upgrade With Zero Downtime and Scale as You Grow", text: "Upgrade Qdrant with zero downtime on replicated clusters, and scale up, down, or out with automatic shard rebalancing." },
+    { icon: "DatabaseBackup", title: "Back Up and Restore in Your Own Account", text: "Create snapshots, schedules, and restores as Kubernetes resources. Each backup is a volume snapshot in your own Kubernetes cluster and cloud account.", link: { label: "Read the Backup Docs", href: "/documentation/private-cloud/backups/" } },
+    { icon: "Activity", title: "Monitor With the Tools You Already Run", text: "The cluster exporter exposes metrics in Prometheus format, and logs go to kubectl or your own log tooling.", link: { label: "Read the Monitoring Docs", href: "/documentation/private-cloud/logging-monitoring/" } },
+    { icon: "KeyRound", title: "Set Authentication, TLS, and Audit Logging per Cluster", text: "Configure authentication, TLS, and audit logging on each `QdrantCluster` resource." },
+  ] as Feature[],
+}

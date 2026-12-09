@@ -80,7 +80,8 @@ export function HybridCloudPage() {
           description: hybridSetup.description,
           action: hybridSetup.secondary,
         }}
-        steps={hybridSteps.steps}
+        // Proposal (PMM, 2026-12-09): icons in place of 01, 02, 03, as the FPO design registry's icon flow does.
+        steps={hybridSteps.steps.map((step, i) => ({ ...step, icon: ["MonitorCog", "Terminal", "Boxes"][i] }))}
       />
       <FeatureRows
         rows={[{ ...hybridFit, visual: <HybridAgenticDiagram /> }]}
