@@ -70,7 +70,13 @@ export function HybridCloudPage() {
       <ArchitectureDiagram
         layout="hybrid"
         {...hybridArchitecture}
-        header={{ ...hybridArchitecture.header, title: "How Your Cluster Connects to Qdrant Cloud" }}
+        header={{
+          ...hybridArchitecture.header,
+          title: "How Your Cluster Connects to Qdrant Cloud",
+          // The library's description repeats the hero's trust line; this one describes the picture, from its legend.
+          description:
+            "The Cloud Agent in your cluster opens outbound connections to Qdrant Cloud, and your data plane stays in your Kubernetes cluster.",
+        }}
       />
       <Steps
         layout="row"

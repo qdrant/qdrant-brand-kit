@@ -193,7 +193,7 @@ export type ArchitectureRow = {
 export const hybridArchitecture = {
   header: {
     kicker: "Qdrant Hybrid Cloud",
-    title: "A clear split between what you own and what Qdrant operates.",
+    title: "Know Which Parts You Own and Which Parts Qdrant Operates",
     description: "Manage every cluster from the central Qdrant Cloud control plane.",
     action: { label: "See the Quickstart", href: "https://qdrant.tech/documentation/hybrid-cloud/hybrid-cloud-setup/" } as Link,
   },
@@ -227,7 +227,7 @@ export const hybridArchitecture = {
     {
       note: "02",
       icon: "Activity",
-      text: "Qdrant Cloud receives operational metadata only: cluster health and resource usage, your Kubernetes configuration, and collection names and counts.",
+      text: "Qdrant Cloud receives only operational metadata: cluster health and resource usage, your Kubernetes configuration, and collection names and counts.",
     },
     {
       note: "03",

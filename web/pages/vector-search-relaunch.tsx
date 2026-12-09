@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendBuilders, blendHero, blendSections, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendBuilders, blendHero, blendSections, blendTabs, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -85,11 +85,11 @@ export function VectorSearchRelaunchPage() {
             <FeatureTabs
               key={p.title}
               header={{ kicker: "kicker" in p ? (p.kicker as string) : undefined, title: p.title, description: p.description }}
-              items={p.stages.map((i) => ({ ...engineTabs.items[i]!, visual: tabVisuals[i] }))}
+              items={p.stages.map((i) => ({ ...engineTabs.items[i]!, ...(version === "blend" ? blendTabs[i] : {}), visual: tabVisuals[i] }))}
             />
           ))}
           <FeatureGrid
-            header={{ kicker: pillars.deployment.kicker, title: deployChooser.title, description: deployChooser.description }}
+            header={{ kicker: version === "blend" ? undefined : pillars.deployment.kicker, title: deployChooser.title, description: deployChooser.description }}
             items={deployChooser.items}
             columns={3}
             appearance="cards"

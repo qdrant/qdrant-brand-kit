@@ -179,7 +179,7 @@ export const performance = {
 // Hybrid Cloud: "Set Up Your Hybrid Cluster in a Few Steps From the Console".
 export const hybridSteps = {
   kicker: "Getting Started",
-  title: "Set Up Your Hybrid Cluster in a Few Steps From the Console",
+  title: "Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console",
   description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console.",
   steps: [
     { text: "Open the Qdrant Cloud Console and start the Hybrid Cloud setup." },

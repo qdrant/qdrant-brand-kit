@@ -441,10 +441,10 @@ export const hybridFaq = {
   items: [
     {
       question: "Does Qdrant have access to my data in Hybrid Cloud?",
-      answer: "In Hybrid Cloud, your data plane runs inside your own Kubernetes environment. Qdrant Cloud receives operational metadata only: cluster health and resource usage, your Kubernetes configuration, and collection names and counts. No user data leaves your environment.",
+      answer: "In Hybrid Cloud, your data plane runs inside your own Kubernetes environment. Qdrant Cloud receives only operational metadata: cluster health and resource usage, your Kubernetes configuration, and collection names and counts. User data stays in your environment.",
     },
     {
-      question: "What Kubernetes distributions does Hybrid Cloud support?",
+      question: "Which Kubernetes distributions does Hybrid Cloud support?",
       answer: "Hybrid Cloud requires a standard-compliant Kubernetes cluster. AWS EKS, Google GKE, and Azure AKS all qualify, as does any other conformant distribution.",
     },
     {
