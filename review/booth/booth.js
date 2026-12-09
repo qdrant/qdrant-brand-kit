@@ -7,9 +7,10 @@
 //                             content: ["logo", "heading", ...] });
 //   </script>
 //
-// BOOTH is the piece's geometry in inches from the top left of the trim, written into the page as JSON in
-// <script type="application/json" id="qd-booth">: { trim: [w, h], safe, stands, zones: [{ name, x, y, w, h }] }.
-// print.py reads it to draw the guides on the drafts and to check keep-clear zones.
+// BOOTH is the piece's trim in inches, for drawing the look. The keep-clear zones go separately into the page, in mm
+// from the top left of the trim, from the vendor's spec, as
+// <script type="application/json" id="qd-booth">{ "stands": true, "zones": [{ "name", "x", "y", "w", "h" }] }:
+// print.py reads it to draw the guides and run the booth checks (review/README.md, Booths).
 //
 // The base is one solid color, the dark theme's page color (any other base.color is an error), set on the .qd-canvas: no
 // gradient and no Motion Streaks (2026-12-09). The look has sharp edges, so it's vector and stays sharp at any

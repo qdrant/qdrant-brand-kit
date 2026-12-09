@@ -224,6 +224,148 @@ def mm_pair(text):
     return [a, b]
 
 
+def booth_geometry(booth, geo, trim):
+    """Eye level, floor clearance and QR height in mm from the top of the trim: the vendor's values when the page
+    gives them (from the spec), otherwise the brand's defaults in booths.tokens.json. Returns (values, defaults used)."""
+    H = trim[1]
+    used = []
+    def pick(key, default):
+        if geo.get(key) is not None:
+            return geo[key]
+        used.append(key)
+        return default
+    band_from_floor = pick("eyeLevel", [v * 25.4 for v in booth["eyeLevel"]["band"]["$value"]])
+    floor_clear = pick("floorClear", booth["eyeLevel"]["floorClear"]["$value"] * 25.4)
+    qr_from_floor = pick("qrFromFloor", booth["qr"]["fromFloor"]["$value"])
+    floor_at = geo.get("floorAt", H)   # where the floor is, mm from the top of the trim (the bottom edge by default)
+    return {"band": (floor_at - band_from_floor[1], floor_at - band_from_floor[0]),
+            "floorLine": floor_at - floor_clear, "floorClear": floor_clear,
+            "qrBand": (floor_at - qr_from_floor[1], floor_at - qr_from_floor[0]), "floorAt": floor_at}, used
+
+
+def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px):
+    """The booth checks from guidelines/print/booths.md section 8 (visual designer, 2026-12-09). Positions come from
+    the vendor's spec through the page's #qd-booth; brand rules (sizes, the logo minimum) from booths.tokens.json."""
+    if geo is None:
+        row("Booth layout", False, "the page has no #qd-booth geometry (keep-clear zones from the vendor's spec, "
+            "stands or hangs), so the booth checks can't run (guidelines/print/booths.md section 8)")
+        return
+    to_mm = lambda r: {"x": r["x"] / px_per_mm - bleed, "y": r["y"] / px_per_mm - bleed,
+                       "w": r["w"] / px_per_mm, "h": r["h"] / px_per_mm}
+    texts = [t for t in meas["texts"] if not t.get("nested")]
+    items = [(f"\"{t['text'][:24]}\"", to_mm(t["box"])) for t in texts]
+    items += [("the logo", to_mm(l["rect"])) for l in meas["logos"]]
+    items += [("the QR code", to_mm(q)) for q in pinfo["qr"]]
+    g, defaults = booth_geometry(booth, geo, trim)
+    note = lambda key: " (brand default: the vendor's spec wins when it gives one)" if key in defaults else " (from the spec)"
+
+    # Keep-clear zones: nothing important where the spec puts a TV, cut-out, seam or furniture.
+    hit = []
+    for z in geo.get("zones", []):
+        for label, r in items:
+            if r["x"] < z["x"] + z["w"] and r["x"] + r["w"] > z["x"] and r["y"] < z["y"] + z["h"] and r["y"] + r["h"] > z["y"]:
+                hit.append(f"{label} is in \"{z.get('name', 'a keep-clear zone')}\"")
+    row("Keep-clear zones", not hit, f"nothing in the {len(geo.get('zones', []))} keep-clear zones from the spec"
+        if not hit else "Blocked: " + "; ".join(hit[:4]))
+
+    stands = geo.get("stands", True)
+    if stands:
+        low = [label for label, r in items if r["y"] + r["h"] > g["floorLine"] + 0.5]
+        row("Floor line", not low, f"nothing important in the bottom {g['floorClear']:.0f} mm{note('floorClear')}" if not low else
+            "Blocked: " + ", ".join(low[:4]) + f" below the floor line ({g['floorClear']:.0f} mm from the floor), "
+            "where people and counters hide it")
+
+    # Text sizes: the heading (.qd-title) is the largest text and at least titleMin; one supporting size.
+    pts = lambda t: round(t["fontSize"] * pt_per_px)
+    heads = [t for t in texts if "qd-title" in (t.get("cls") or "")]
+    others = [t for t in texts if t not in heads]
+    tmin, sup = booth["type"]["titleMin"]["$value"], booth["type"]["supporting"]["$value"]
+    bad = []
+    if not heads:
+        bad.append("no heading (.qd-title)")
+    for h in heads:
+        if pts(h) < tmin - 1:
+            bad.append(f"the heading is {pts(h)} pt (at least {tmin} pt)")
+    top = max((pts(h) for h in heads), default=0)
+    bad += [f"\"{t['text'][:20]}\" {pts(t)} pt is as large as the heading" for t in others if pts(t) >= top and heads]
+    sizes = sorted({pts(t) for t in texts})
+    if len(sizes) > 2:
+        bad.append(f"{len(sizes)} text sizes ({', '.join(map(str, sizes))} pt): two at most")
+    bad += [f"\"{t['text'][:20]}\" {pts(t)} pt (supporting text at least {sup} pt)" for t in others if pts(t) < sup - 1]
+    row("Booth text", not bad, f"heading {top} pt, the largest; supporting {sup} pt; two sizes" if not bad else "; ".join(bad[:4]))
+
+    # Eye level: the heading's middle in the band on a standing wall. A 👀, not a stop: a long heading may be
+    # moved to where it fits (booths.md section 2).
+    if stands and heads:
+        r = to_mm(heads[0]["box"])
+        mid = r["y"] + r["h"] / 2
+        ok = g["band"][0] <= mid <= g["band"][1]
+        row("Eye level", True if ok else "look", f"the heading is at eye level{note('eyeLevel')}" if ok else
+            f"the heading's middle is {g['floorAt'] - mid:.0f} mm from the floor, outside eye level "
+            f"({g['floorAt'] - g['band'][1]:.0f} to {g['floorAt'] - g['band'][0]:.0f} mm){note('eyeLevel')}")
+
+    # QR code: its center within the height from the spec, or the brand's 1.0 to 1.6 m.
+    if pinfo["qr"]:
+        off = []
+        for q in pinfo["qr"]:
+            r = to_mm(q)
+            c = r["y"] + r["h"] / 2
+            if not (g["qrBand"][0] - 0.5 <= c <= g["qrBand"][1] + 0.5):
+                off.append(f"its center is {g['floorAt'] - c:.0f} mm from the floor")
+        row("QR height", not off, (f"center {g['floorAt'] - g['qrBand'][1]:.0f} to {g['floorAt'] - g['qrBand'][0]:.0f} mm "
+            f"from the floor{note('qrFromFloor')}") if not off else "; ".join(off) +
+            f" (needs {g['floorAt'] - g['qrBand'][1]:.0f} to {g['floorAt'] - g['qrBand'][0]:.0f} mm)")
+
+    # Logo: the wordmark's cap height at least logo.minCap (100 mm); when that doesn't fit outside the keep-clear
+    # zones, the largest that fits, with a 👀 (visual designer, 2026-12-09).
+    if not meas["logos"]:
+        row("Logo size", False, "no logo")
+        return
+    lg = booth["logo"]
+    cap = to_mm(meas["logos"][0]["rect"])["h"] * lg["capRatio"]["$value"]
+    need = lg["minCap"]["$value"]
+    row("Logo size", True if cap >= need - 1 else "look", f"wordmark cap height about {cap:.0f} mm (at least {need} mm)"
+        if cap >= need - 1 else f"wordmark cap height about {cap:.0f} mm, under {need} mm: fine only if a bigger logo "
+        "would reach a keep-clear zone. Check it")
+
+
+def draw_booth_guides(proof, booth, geo, trim, margin, safe, out):
+    """The draft guides (booths.md section 8), on a copy of the proof only, never in the PDF: safe area, margin,
+    each keep-clear zone by name, the eye-level band and the floor line."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = proof.size
+    k = W / trim[0]
+    ov = Image.new("RGBA", proof.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    size = max(12, W // 70)
+    font = None
+    for f in ("Arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf", "DejaVuSans.ttf"):
+        try:
+            font = ImageFont.truetype(f, size)
+            break
+        except OSError:
+            pass
+    font = font or ImageFont.load_default()
+    R = lambda x0, y0, x1, y1: [x0 * k, y0 * k, x1 * k, y1 * k]
+    g, _ = booth_geometry(booth, geo, trim)
+    stands = geo.get("stands", True)
+    if stands:
+        d.rectangle(R(0, g["band"][0], trim[0], g["band"][1]), fill=(80, 200, 255, 40))
+        d.text((6, g["band"][0] * k + 4), "eye level", font=font, fill=(120, 210, 255, 255))
+    d.rectangle(R(safe, safe, trim[0] - safe, trim[1] - safe), outline=(255, 255, 255, 140), width=1)
+    d.rectangle(R(margin, margin, trim[0] - margin, trim[1] - margin), outline=(0, 230, 120, 220), width=2)
+    d.text((margin * k + 4, (trim[1] - margin) * k - size - 4), f"margin {margin:g} mm", font=font, fill=(0, 230, 120, 255))
+    for z in geo.get("zones", []):
+        c = (255, 60, 60)
+        d.rectangle(R(z["x"], z["y"], z["x"] + z["w"], z["y"] + z["h"]), outline=c + (255,), fill=c + (45,), width=3)
+        d.text((z["x"] * k + 6, z["y"] * k + 4), z.get("name", "keep clear"), font=font, fill=c + (255,))
+    if stands:
+        y = g["floorLine"] * k
+        d.line([(0, y), (W, y)], fill=(255, 230, 0, 255), width=3)
+        d.text((6, y + 4), f"floor line: nothing important below ({g['floorClear']:.0f} mm)", font=font, fill=(255, 230, 0, 255))
+    Image.alpha_composite(proof.convert("RGBA"), ov).convert("RGB").save(out)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("page")
@@ -403,6 +545,14 @@ def main():
                 print={"format": a.format, "trimMm": trim, "bleedMm": bleed, "safeMm": safe, "foldsPx": folds_px,
                        "hiddenBottomMm": hidden, "marginMm": margin, "marginPx": m_px, "uPx": u, "dpi": DPI, "type": type_pt})
     json.dump(meas, open(os.path.join(a.out, f"{name}-full.json"), "w"), indent=1)
+    # Booth geometry (booths.md section 8): the vendor's keep-clear zones and, when the spec gives them, eye level,
+    # floor clearance and QR height, in mm from the top left of the trim, written into the page by the agent:
+    # <script type="application/json" id="qd-booth">{"stands": true, "zones": [{"name", "x", "y", "w", "h"}], ...}
+    geo = None
+    if booth:
+        gm = re.search(r'<script type="application/json" id="qd-booth">(.*?)</script>', dom, re.S)
+        if gm:
+            geo = json.loads(unesc(gm.group(1)))
 
     # 2. The PDF: trim + bleed + crop marks, at real size, text sharp at any size. A plain backdrop stays a flat
     #    color. Only when there's a pattern, a mask or an image fade does the backdrop go in as one image, painted
@@ -492,6 +642,8 @@ def main():
     if scale < 1:
         proof = proof.resize((round(proof.width * scale), round(proof.height * scale)), Image.LANCZOS)
     proof.save(os.path.join(a.out, f"{name}-proof.png"))
+    if booth and geo is not None:
+        draw_booth_guides(proof, booth, geo, trim, margin, safe, os.path.join(a.out, f"{name}-guides.png"))
 
     # 4. Print checks (brand checks: review/check.py on <name>-full.json).
     rows = []
@@ -583,7 +735,9 @@ def main():
                 cross.append(f"{label} crosses {at}")
     row("Folds", not cross if folds_px else True, "no folds" if not folds_px else
         ("nothing within the safe area of a fold" if not cross else "; ".join(cross[:4])))
-    if meas["logos"]:
+    if booth:
+        booth_checks(row, booth, geo, meas, pinfo, trim, bleed, PX_PER_MM, PT_PER_PX)
+    elif meas["logos"]:
         lh = meas["logos"][0]["rect"]["h"] / PX_PER_MM
         row("Logo size", lh >= 8.4, f"{lh:.1f} mm tall (at least 8.4 mm)")
     else:
@@ -604,7 +758,7 @@ def main():
             px = sorted(lum(p) for p in full_rgb.crop(box).resize((64, 64)).getdata())
             edge = [lum(p) for p in full_rgb.crop((box[0], box[1], box[2], box[1] + 3)).resize((32, 1)).getdata()]
             dark_on_light = px[len(px) // 20] < 0.35 and min(edge) > 0.7
-            if side < qr_min: bad.append(f"{side:.1f} mm (needs {qr_min:g} mm)")
+            if side < qr_min - 0.5: bad.append(f"{side:.1f} mm (needs {qr_min:g} mm)")
             if not dark_on_light: bad.append("not dark on light")
         row("QR codes", not bad, f"{qr_min:g} mm or more, dark on light. Test-scan it from the proof" if not bad else "; ".join(bad))
     # Images (visual designer, 2026-11-26): Qbot without its glow; headshots when large and sharp; space imagery

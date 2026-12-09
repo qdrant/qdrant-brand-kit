@@ -102,13 +102,15 @@ The vendor's spec gives the profile. When it doesn't, the agent uses the standar
 
 ## 8. Checks
 
-Hard stops never reach the requester as files. The proof and the pass/fail list use plain words ("Ready for the vendor", "Blocked: the heading sits behind the TV").
+`print.py` runs these on every draft and final (visual designer, 2026-12-09). The agent writes the spec's keep-clear zones into the page (`#qd-booth`, [`review/README.md`](../../review/README.md#booths)); eye level, the floor line and the QR height come from the spec when it gives them, otherwise from `booths.tokens.json`, and the check says which. Hard stops never reach the requester as files. The proof and the pass/fail list use plain words ("Ready for the vendor", "Blocked: the heading sits behind the TV").
 
 - Every spec value used; a default gets a 👀.
-- Logo top left at the margin; all content inside the safe area and out of every keep-clear zone and below-floor zone.
-- The heading is the largest text; only two text sizes; sizes at or above section 5.
+- **Keep-clear zones** and the **floor line** (hard stops): no text, logo or QR code in a zone or below the floor line.
+- **Booth text** (hard stop): the heading is the largest text and at least 360 pt; supporting text at its size; two sizes at most.
+- **Eye level** (👀): the heading's middle in the band on a standing wall. A 👀, not a stop, because a long heading may move to where it fits (section 2).
+- **Logo size** (👀 when under): wordmark cap height at least 100 mm (section 5).
 - Contrast, and text on a calm background (the look never behind text).
-- The QR code's size and height.
+- The QR code's size (with 0.5 mm tolerance) and its center height (hard stop).
 - CMYK only, no RGB; no fonts left; no images, or only ones someone added, each at the vendor's dpi or more at its printed size.
 - `check.py`'s social-post checks (grid, title size by length) don't apply to booths.
 
