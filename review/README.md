@@ -78,7 +78,7 @@ python3 review/sticker/sticker.py shape space.png --shape circle --size 70 --out
 For booths, read [`guidelines/print/booths.md`](../guidelines/print/booths.md) first. The same `print.py`, with two options:
 
 - **Drafts:** `--dpi 10`, a few seconds each. Three per wall, with the guides drawn on the preview.
-- **Final:** `--dpi 20`: layout and checks at 20 dpi. The look is vector (`review/booth/booth.js`), and the background is one solid color, painted small and delivered as a flat image of at most 100 dpi. Nothing is painted at full size, so it takes seconds. The image check skips the background.
+- **Final:** `--dpi 20`: layout and checks at 20 dpi. The look is vector (`review/booth/booth.js`), and the background is one solid color, also vector: the PDF has no images. Nothing is painted at full size, so it takes seconds. The image check skips the background.
 
 ```bash
 python3 review/print.py wall.html --format booth --trim 2976.6x2417.8 --bleed 0 --safe 51 --dpi 20 --icc printer.icc --pdfx 4 --out out/ --name wall

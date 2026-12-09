@@ -103,9 +103,9 @@ def main():
 
     defaults, fmt = load_format(a.format)
     # Booths (guidelines/print/booths.md section 6, visual designer, 2026-11-27 and 2026-12-09): the background
-    # is one solid color, a flat image never over background.maxDpi (100), painted small at background.paintDpi
-    # (25) and enlarged. It's exempt from the vendor's dpi: that minimum is for artwork with detail. The look is
-    # vector (review/booth/booth.js), so nothing is painted at full size.
+    # is one solid color and the look is vector (review/booth/booth.js), so the PDF has no images. If a page
+    # ever has a raster (canvas) background layer, it's capped at background.maxDpi (100), painted small at
+    # background.paintDpi (25) and enlarged, and exempt from the vendor's dpi.
     booth = None
     if a.format == "booth":
         booth = json.load(open(os.path.join(REPO, "guidelines", "print", "booths.tokens.json")))
@@ -438,7 +438,7 @@ def main():
         dpi = src_w / (shown["w"] / PX_PER_MM / 25.4) if shown["w"] else 0
         if dpi < need:
             low.append(f"the image is {dpi:.0f} dpi, needs {need:g} ({os.path.basename(img['src'])})")
-    exempt = f"; the background ({pat_dpi:g} dpi) is exempt (guidelines/print/booths.md section 6)" if booth else ""
+    exempt = f"; the background ({pat_dpi:g} dpi) is exempt (guidelines/print/booths.md section 6)" if booth and pinfo["canvases"] else ""
     row("Image resolution", not low, f"every image {min_dpi:g} dpi or more (space imagery 300){exempt}" if not low else
         "Not doable for now: " + "; ".join(low[:3]) + ". No plain resize")
     # Fonts: all text is outlined before print (visual designer, 2026-11-26), so the printer's file has no fonts left.

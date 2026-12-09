@@ -79,8 +79,8 @@ Proposed from common exhibit guidance (1 in of capital height per 10 ft of viewi
 ## 6. The final file
 
 - **Vector:** the logo, text, QR code and the look. The text is outlined in the CMYK step, so the vendor needs no fonts.
-- **The solid color is one flat image** under the vector layers, as on every print format ([`review/print.js`](../../review/print.js)): at most 100 dpi (`background.maxDpi`), painted small (`background.paintDpi`) and enlarged. It's one color with no detail, so its dpi doesn't matter: it's exempt from the vendor's dpi (`background.vendorDpiExempt`), with no 👀 or warning.
-- **The image check** skips the background and checks only other raster images, such as a partner logo that exists only as an image, against the vendor's dpi.
+- **The whole PDF is vector, with no images:** the solid color, the look, the logo, the text and the QR code. So a vendor's dpi (often 300) is met at any size. Tested on 2026-12-09: a 2880 × 2500 mm wall exported in 7 s, 79 KB, no images.
+- **The image check** applies only to a raster image someone adds, such as a partner logo that exists only as an image: it must meet the vendor's dpi at its printed size.
 - **Why:** nothing is rendered at full size and high resolution, so the export takes seconds and the file stays small. A full-size render was the slow step that hung a 40-minute cloud run.
 - **Not chosen:** gradients and Motion Streaks (visual designer, 2026-12-09, after a print-quality review): see section 3.
 - **Export:** `print.py --format booth --dpi 20`: layout and checks at `final.layoutDpi`.
@@ -100,7 +100,7 @@ Hard stops never reach the requester as files. The proof and the pass/fail list 
 - The heading is the largest text; only two text sizes; sizes at or above section 5.
 - Contrast, and text on a calm background (the look never behind text).
 - The QR code's size and height.
-- CMYK only, no RGB; no fonts left; one image, at the vendor's dpi or more at its printed size.
+- CMYK only, no RGB; no fonts left; no images, or only ones someone added, each at the vendor's dpi or more at its printed size.
 - `check.py`'s social-post checks (grid, title size by length) don't apply to booths.
 
 **Guides on the drafts:** safe area, content margin, each keep-clear zone by name (TV, cabinet...), the eye-level band and the floor line, drawn on the preview only.
