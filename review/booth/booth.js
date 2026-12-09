@@ -3,7 +3,7 @@
 //   <svg class="qd-booth-look"></svg>            first child of the .qd-canvas: the look, vector, drawn as a layer
 //   <script type="module">
 //     import { boothBackground } from "/review/booth/booth.js";
-//     await boothBackground({ booth: BOOTH, look: { preset: "Generative-Pulse-Pattern" },
+//     await boothBackground({ booth: BOOTH, look: { preset: "Generative-Cluster-Pattern" },
 //                             content: ["logo", "heading", ...] });
 //   </script>
 //
@@ -17,6 +17,7 @@
 // size. Nothing here paints a full-size high-resolution image, so a 10 ft wall renders in seconds.
 
 const REPO = "/repo/brand-assets/patterns";
+const BOOTH_TOKENS = "/repo/guidelines/print/booths.tokens.json";
 
 // A rule broken in the page stops the build: the message goes on <html data-qd-booth-error>, where print.py
 // reads it and stops, so a wrong color never ships as an empty or silently changed wall.
@@ -47,7 +48,7 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
   const { loadTokens, loadPatterns, renderPatternSvg } = await import(REPO + "/patterns/index.js");
   const tokens = await loadTokens(tokensFile || REPO + "/tokens/placeholder.tokens.json");
   const patterns = await loadPatterns(REPO + "/presets");
-  const by = (name) => { const p = patterns.find((x) => x.name === name); if (!p) throw new Error("No preset " + name); return p; };
+  const by = (name) => { const p = patterns.find((x) => x.name === name); if (!p) fail("booth: no pattern named " + name); return p; };
   await document.fonts.ready;
   const q = new URLSearchParams(location.search);
   const W = +q.get("w") || innerWidth, H = +q.get("h") || innerHeight;   // the window print.py opened
@@ -61,14 +62,19 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
     fail(`booth: the base is the dark page color only (booths.md section 3), not ${base.color}`);
   cv.style.background = "var(--qd-color-background-default)";
 
-  // 2. Look: one approved generative pattern, vector, as a layer with no background. Centred in the open
-  //    area (look.center, in inches; default: the middle of the right third) and drawn on a frame big enough
-  //    to cover the whole piece from there, so it fills the full height with no cut edge.
+  // 2. Look: one hexagon look, vector, as a layer with no background. Centred where the wall feels balanced
+  //    (look.center, in inches; default: the middle of the right third), which may be behind the TV, and drawn
+  //    on a frame big enough to cover the whole piece from there, so it fills the full height with no cut edge.
   const svg = cv.querySelector("svg.qd-booth-look");
   Object.assign(svg.style, { position: "absolute", left: 0, top: 0, zIndex: 0, overflow: "hidden" });
   svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   if (look.preset !== null) {
-    const preset = by(look.preset || "Generative-Rings-Pattern");
+    const preset = by(look.preset || "Generative-Cluster-Pattern");
+    // Hexagon looks only, for now (booths.md section 3, 2026-12-09): any other pattern stops the build.
+    // Their values may change inside each look's ranges (look.look), checked by renderPatternSvg.
+    const allowed = (await (await fetch(BOOTH_TOKENS)).json()).background.looks.$value;
+    if (!allowed.includes(preset.name.toLowerCase()))
+      fail(`booth: ${preset.name} isn't a booth look; use a hexagon look: ${allowed.join(", ")} (booths.md section 3)`);
     // Pattern color (booths.md section 3, 2026-12-09): indigo by default; amaranth or teal only with the requester's
     // yes; one family per booth. A name the preset doesn't have is an error, never a silent indigo.
     const want = look.colorway || "Background → Indigo 900";
@@ -79,8 +85,11 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
     const cx = B + (look.center ? look.center[0] : booth.trim[0] * 5 / 6) * inch;
     const cy = B + (look.center ? look.center[1] : booth.trim[1] / 2) * inch;
     const fw = 2 * Math.max(cx, W - cx), fh = 2 * Math.max(cy, H - cy);
-    const g = renderPatternSvg(svg, tokens, preset, { layer: true, colorway: lcw, variant: look.variant, look: look.look,
-      width: fw, height: fh, offsetX: cx - fw / 2, offsetY: cy - fh / 2 });
+    let g;
+    try {
+      g = renderPatternSvg(svg, tokens, preset, { layer: true, colorway: lcw, variant: look.variant, look: look.look,
+        width: fw, height: fh, offsetX: cx - fw / 2, offsetY: cy - fh / 2 });
+    } catch (e) { fail("booth: " + e.message); }   // a value outside the look's ranges stops the build
     g.__dx = cx - fw / 2; g.__dy = cy - fh / 2;
     g.classList.add("qd-booth-look__shapes");
     const blocks = content.map((id) => document.getElementById(id)).filter(Boolean).map((el) => el.getBoundingClientRect());

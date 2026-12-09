@@ -22,7 +22,7 @@ The agent runs only on Claude's cloud servers. Nothing is saved on the requester
    - the copy and partner logos. Never invented; "Write it for me" uses the writing-style and messaging skills;
    - a QR code? Only if the requester wants one, and then its link, from the requester (visual designer, 2026-12-09).
 2. **Read the spec:** every piece's size, bleed, safe area, keep-clear zones (TV, cut-outs, seams, hardware), dpi, color profile, file format and deadline. Look at every page: many vendor sheets are flattened drawings. Anything missing or contradictory goes to the requester in one message, with what was found (for example labels that don't match the size list, or notes left from another show). Two gaps never block (visual designer, 2026-12-09): **no safe area** (many vendors don't give one): the print margin (section 2) keeps content well inside, and the checks mark the safe area 👀; **no color profile:** the region's standard profile (section 7).
-3. **Three draft previews** of each wall, at `drafts.dpi` (10 dpi, a few seconds each), with the guides drawn on them (section 8). Same copy and content positions; a different look or look variant, all in the booth's one color (section 3). The requester picks one, so nothing in the final file is a surprise (visual designer, 2026-11-27).
+3. **Three draft previews** of each wall, at `drafts.dpi` (10 dpi, a few seconds each), with the guides drawn on them (section 8). Same copy and content positions, all in the booth's one color (section 3). **The three look completely different** (visual designer, 2026-12-09): a different hexagon look, different values and a different placement each, so the requester has a real choice. The requester picks one, so nothing in the final file is a surprise (visual designer, 2026-11-27).
 4. **The final render** of the chosen draft only (section 6), then the checks (section 8). Only a file that passes every hard stop is delivered.
 5. **A designer checks the first five booths** (visual designer, 2026-12-09): with each of the first five, the agent asks the requester to share the proof with a designer before it goes to the vendor. After that, only for a new vendor or when the checks show a 👀.
 
@@ -47,12 +47,22 @@ A solid color with a generative pattern on top (visual designer, 2026-12-09). **
 | Layer | What | What may change per event |
 | --- | --- | --- |
 | **Base** | One solid color: the dark theme's page color, `color.background.default` (`background.base`). No gradient, no streaks. Any other color stops the build | Nothing |
-| **Look** | One approved generative pattern (Rings, Pulse, Hexagon, Burst, Dash), **generated as SVG by the pattern engine** (`renderPatternSvg`, the engine's own `appendSvg`), so it's vector in the PDF with no dpi. **No background at all**, on top of the base | Which pattern, its approved `variant`, or an open `look` within its ranges; its color (below) ([patterns README](../../brand-assets/patterns/README.md)). Never new values outside them |
+| **Look** | One hexagon look (Cluster, Outline, Rings, Pulse; below), **generated as SVG by the pattern engine** (`renderPatternSvg`, the engine's own `appendSvg`), so it's vector in the PDF with no dpi. **No background at all**, on top of the base | Which hexagon look, its values within the look's ranges (`look`) or an approved `variant`, its placement, and its color (below) ([patterns README](../../brand-assets/patterns/README.md)). Never values outside the ranges |
 
 - **Where the look goes:** the content is placed first. The look fills the space without text, so the wall never looks empty, and fades out around every content block: the logo, heading, supporting text, partner logos and the footer row (`look.clear`, `look.fade`). **The fade is each shape's own opacity**, so the look stays vector. It never sits behind text.
-- **It fills the full height of the piece.** Its rings or burst are centered in the open area, drawn on a canvas wide enough to cover the piece, never moved in a way that leaves a cut edge. Ring fade and softness stay at values that let the pattern run to the edges.
+- **Placement is not fixed** (visual designer, 2026-12-09): the look is centered where the wall feels balanced, with no empty area and not too much pattern. It may run behind the TV and other keep-clear zones (they're covered anyway, and not every booth has a TV). The agent tries a few centers and keeps the one where the pattern spreads most evenly over the parts of the wall people see.
+- **It fills the full height of the piece.** Its field is drawn on a canvas wide enough to cover the piece, never moved in a way that leaves a cut edge. Ring fade and softness stay at values that let the pattern run to the edges.
 - **Color** (visual designer, 2026-12-09): the look is indigo, amaranth or teal (`background.lookColors`), one family per booth, never mixed. **Indigo is the default**, about 6 in 10 booths. Amaranth and teal, about 2 in 10 each, only when the requester says yes: the agent may offer them. Teal is approved for booth looks only; elsewhere it stays on hold ([patterns README](../../brand-assets/patterns/README.md)). A colorway name the pattern doesn't have stops the build.
-- **Which look:** any approved generative pattern; the team picks what fits the event (visual designer, 2026-12-09). Some read as nearly empty from a few meters on a wall (in tests: Burst and Hexagon). When a draft uses one, the agent says so in plain words, and the requester may keep it.
+- **Which look: hexagons only, for now** (visual designer, 2026-12-09), `background.looks`. Any other pattern stops the build ([`booth.js`](../../review/booth/booth.js)).
+
+  | Look | What it is |
+  | --- | --- |
+  | `Generative-Cluster-Pattern` | Filled hexagons in organic clusters; the boldest from across a hall |
+  | `Generative-Outline-Pattern` | Bold outlined hexagons in a soft field |
+  | `Generative-Rings-Pattern` | Filled hexagons in broken rings |
+  | `Generative-Pulse-Pattern` | Outlined hexagons in clusters |
+
+  **Their values may change** (visual designer, 2026-12-09): each look is open, so the agent varies its values within the look's ranges (`settings.look.ranges`) and booths don't all look the same. A value outside the ranges stops the build. Thin outlines fade at booth distance: filled looks, or outlines at 2.5 px and up, read best.
 - **Mask:** the contrast score decides ([`guidelines/`](../README.md) section 4). Because the look never sits behind text, no mask is the usual result.
 - **No grain:** a solid color can't band.
 - Picking an approved pattern, variant or colorway is not making a pattern. Anything outside the approved ranges goes through the Pattern Library review first.

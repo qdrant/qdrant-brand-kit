@@ -34,9 +34,9 @@
   "background": {
     "richBlack": { "$value": { "europe": "C90 M70 Y45 K90", "us": "C25 M10 Y0 K100" }, "$description": "The solid background in the CMYK file: the brand's regional rich black (README.md section 3), picked with --profile. The vendor's own rich black, when the spec sets one, always wins (print.py --rich-black). Replaces C40 M0 Y0 K100 (visual designer, 2026-12-09)" },
     "lookColors": { "$value": { "indigo": 0.6, "amaranth": 0.2, "teal": 0.2 }, "$description": "The look's color family and its rough share across all booths. Indigo is the default; amaranth or teal only when the requester says yes. One family per booth, never mixed. Teal is approved for booth looks only (visual designer, 2026-12-09)" },
-    "sparseLooks": { "$value": ["generative-burst-pattern", "generative-hexagon-pattern"], "$description": "Read as nearly empty from a few meters on a wall: the agent tells the requester, who may keep it (visual designer, 2026-12-09)" },
     "base": { "color": "{color.background.default}", "$description": "One solid color, the dark theme's page color. No gradient, no Motion Streaks (visual designer, 2026-12-09)" },
-    "looks": ["generative-rings-pattern", "generative-pulse-pattern", "generative-hexagon-pattern", "generative-burst-pattern", "generative-dash-pattern"],
+    "looks": { "$value": ["generative-cluster-pattern", "generative-outline-pattern", "generative-rings-pattern", "generative-pulse-pattern"], "$description": "Hexagon looks only, for now (visual designer, 2026-12-09). Any other pattern stops the build (booth.js). Each look's values may change within its look.ranges, so booths don't all look the same" },
+    "placement": { "$description": "Not fixed: the look is centred where the wall feels balanced, with no empty area and not too much pattern. It may run behind the TV and other keep-clear zones (visual designer, 2026-12-09)" },
     "lookAsLayer": { "$description": "No background at all: settings.background null, every colorway backdrop null, engine backdrop 'none'" },
     "maxDpi": { "$value": 100, "$description": "Only if a background ever has a raster (canvas) layer: never over 100 dpi. The solid color is vector, so a booth PDF has no image" },
     "paintDpi": { "$value": 25, "$description": "Only for a raster (canvas) background layer: painted this small, then enlarged" },
@@ -55,7 +55,7 @@
   "drafts": {
     "count": 3,
     "dpi": { "$value": 10, "$description": "A few seconds each; checks run on them" },
-    "vary": ["look", "variant"],
+    "vary": { "$value": ["look", "values", "placement"], "$description": "The three drafts look completely different: a different hexagon look, different values and a different placement each, so the requester has a real choice (visual designer, 2026-12-09)" },
     "guides": ["safe", "margin", "keepClear", "eyeLevel", "floorClear"]
   },
   "final": {
