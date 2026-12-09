@@ -126,7 +126,7 @@ The photo background follows the pattern's color family, darker at the top and l
 | --- | --- | --- |
 | Indigo | `indigo-975` | `indigo-700` |
 | Amaranth | `amaranth-975` | `amaranth-700` |
-| Teal (on hold) | `teal-975` | `teal-700` |
+| Teal | `teal-975` | `teal-700` |
 | Dark neutral | `neutral-1000` | `neutral-800` |
 
 Never a different family from the pattern: no indigo photo backgrounds on an amaranth pattern. Put `data-pattern-family="indigo"` (or `amaranth`, `teal`, `neutral`) on the canvas. Without it, the photo keeps the indigo headshot gradient.

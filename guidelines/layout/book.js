@@ -29,7 +29,13 @@ async function layout(cv) {
   }
   const minH = bw * 979.2 / 794.4 * u;
   let ch = card.getBoundingClientRect().height;
-  if (ch < minH) { card.style.setProperty("--qd-book-g", (bw * 0.0604 * u + (minH - ch) / 4) + "px"); ch = card.getBoundingClientRect().height; }
+  if (ch < minH) {
+    // Count the gaps that exist: top to bottom block, the divider's top padding, and the gaps inside each block.
+    const top = card.querySelector(".qd-book__top"), bottom = card.querySelector(".qd-book__bottom");
+    const n = 2 + Math.max(0, (top?.children.length ?? 1) - 1) + Math.max(0, (bottom?.children.length ?? 1) - 1);
+    card.style.setProperty("--qd-book-g", (bw * 0.0604 * u + (minH - ch) / n) + "px");
+    ch = card.getBoundingClientRect().height;
+  }
   const mt = num("--qd-canvas-margin-top") * u, mb = num("--qd-canvas-margin-bottom") * u;
   const btnGap = bw * 0.0544 * u, bh = cta ? cta.getBoundingClientRect().height : 0;
   const top = Math.max(mt, mt + (H - mt - mb - (ch + (cta ? btnGap + bh : 0))) / 2);

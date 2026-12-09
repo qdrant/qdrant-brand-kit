@@ -70,3 +70,4 @@ The visual designer is reviewing every pattern in this folder and every combinat
 | Color-Sliced-A, B | Banding | The engine works out the slices in full precision and turns them into 8-bit colour with an 8 × 8 ordered (Bayer) dither (`orderedDither` in effects.js), so dark gradients don't band | 2026-11-26 |
 | Color-Sliced-B | Letter colors | Letters in the family's 950, 900, 800 (dark neutral: Neutral 950, 900, 800) with the new `settings.letterSteps`; light mode keeps white letters | 2026-11-26 |
 | Motion-Streaks-B | Letter colors | Letters in the family's 900, 800, 700 (`settings.letterSteps`); letter variation 1 keeps 800, 600, 200 (`letterColorSteps`); light mode keeps white letters | 2026-11-26 |
+| Every pattern | Teal colorways | Off hold: the council picked the Sci-Fi direction, which uses all four families (neutral, indigo, amaranth, teal). Every teal colorway can be used; its share in the color ratio is set later | 2026-12-08 |
