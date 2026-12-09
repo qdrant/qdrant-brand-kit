@@ -1,17 +1,24 @@
+"use client"
+
+import * as React from "react"
+
+import { cn } from "@qdrant/design-system/lib/utils"
+
 import {
   privateAbout,
   privateContact,
-  privateCustomers,
   privateHero,
+  privateUseCases,
 } from "../content/private-cloud"
-import { customers } from "../content/sections"
+import { deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
 import { Cta } from "../sections/cta"
+import { FeatureGrid } from "../sections/feature-grid"
 import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
-import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
+import { tabClass } from "../lib/tabs"
 import { DataPrivacyDiagram, PrivateCloudHero } from "../visuals/private-cloud"
 
 // The Qdrant Private Cloud page of qdrant.tech (/private-cloud/, read 2026-11-26), built from the section library like
@@ -19,6 +26,8 @@ import { DataPrivacyDiagram, PrivateCloudHero } from "../visuals/private-cloud"
 // (web/visuals/private-cloud.tsx). The logo grid ends in the home page's "See more customers" cell, so its rows are
 // full.
 export function PrivateCloudPage() {
+  // Two mocks for review (2026-12-09): the anonymized use cases alone, or with the how-to-choose block under them.
+  const [chooser, setChooser] = React.useState(true)
   return (
     <main
       data-web
@@ -35,13 +44,20 @@ export function PrivateCloudPage() {
       <FeatureRows
         rows={[{ ...privateAbout, visual: <DataPrivacyDiagram /> }]}
       />
-      <LogoCloud
-        layout="grid"
-        logos={privateCustomers}
-        action={customers.action}
-      />
+      <FeatureGrid header={{ title: privateUseCases.title, description: privateUseCases.description }} items={privateUseCases.items} columns={3} appearance="cells" marker="none" />
+      {chooser && (
+        <FeatureGrid header={{ title: deployChooser.title, description: deployChooser.description }} items={deployChooser.items} columns={3} appearance="cards" marker="icon" tones="mixed" />
+      )}
       <Cta layout="band" {...privateContact} />
       <Footer variant="full" {...footer} />
+      <div className="web-tray fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
+        <span className="px-1 text-muted-foreground">Chooser block</span>
+        {[true, false].map((on) => (
+          <button key={String(on)} type="button" aria-pressed={chooser === on} onClick={() => setChooser(on)} className={cn(tabClass(chooser === on), "px-2 py-1 text-xs")}>
+            {on ? "On" : "Off"}
+          </button>
+        ))}
+      </div>
     </main>
   )
 }

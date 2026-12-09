@@ -26,6 +26,18 @@ export const hybridHero = {
 }
 
 // "Fully Managed, Without Access to Your Data": the large card and the three beside it.
+// Proposal (PMM, 2026-12-09): a logo row under the hero; the live page has none. Each name has a published case
+// study, a won Hybrid Cloud deal in Salesforce (Deployment Type), and live clusters on contract. Waiting on a case
+// study: Discord (in review), Poshmark, ServiceNow, Deloitte.
+export const hybridLogos = {
+  label: "Trusted by Enterprise Teams",
+  logos: [
+    { name: "Bayer", logo: "bayer" },
+    { name: "FAZ", logo: "faz" },
+    { name: "GoodData", logo: "gooddata" },
+  ],
+}
+
 export const hybridFeatures = {
   kicker: "Why Teams Choose Hybrid Cloud",
   title: "Fully Managed, Without Access to Your Data",

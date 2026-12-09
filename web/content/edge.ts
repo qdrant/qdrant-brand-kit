@@ -11,7 +11,7 @@ export const edgeHero = {
   kicker: "Edge Vector Search",
   title: "Run Vector Search On Device",
   description:
-    "Qdrant Edge is an embedded vector search engine that runs inside your application process, with no Docker, no background service, and an install footprint of around 11 MB. Ship it on robots, kiosks, home assistants, and mobile phones, or anywhere connectivity is limited or intermittent, then sync with a central Qdrant server when you need to.",
+    "Qdrant Edge is an embedded vector search engine that runs in your application process. Ship it on robots, kiosks, home assistants, and phones, search offline, and sync with a Qdrant server when a connection is available.",
   primary: {
     label: "Get Started",
     href: "/documentation/edge/edge-quickstart/",
@@ -21,7 +21,7 @@ export const edgeHero = {
     href: "/documentation/edge/",
   } as Link,
   note: {
-    text: "Qdrant Edge is in beta as of August 2026. The API and functionality may change in future releases.",
+    text: "Qdrant Edge is in beta. The API and functionality may change in future releases.",
   },
   code: `pip install qdrant-edge-py
 
@@ -320,7 +320,7 @@ export const edgeFaq = {
     {
       question: "Is Qdrant Edge ready for production?",
       answer:
-        "Qdrant Edge is in beta as of August 2026, and the API and functionality may change in future releases. It's publicly available and you can start building with it today. Talk to us about your device class and timeline if you need stability guarantees.",
+        "Qdrant Edge is in beta, and the API and functionality may change in future releases. It's publicly available and you can start building with it today. Talk to us about your device class and timeline if you need stability guarantees.",
     },
     {
       question: "Which Qdrant features does Qdrant Edge support?",
