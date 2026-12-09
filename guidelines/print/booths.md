@@ -14,23 +14,22 @@ How to make booth graphics (back walls, counters, cabinets, headers, banners, ha
 
 The agent runs only on Claude's cloud servers. Nothing is saved on the requester's computer, and the only file it delivers is the final PDF for each piece (visual designer, 2026-11-27).
 
-1. **One set of questions**, in as few pop-ups as possible:
+1. **One set of questions** to the requester (usually field marketing, who talks to the vendor), in as few pop-ups as possible:
    - the event;
-   - the vendor's spec sheet (attached in chat), or "I don't have it";
+   - **the vendor's spec sheet, attached in chat. Required** (visual designer, 2026-12-09): without it the agent asks for it again and doesn't start. It never builds a booth from defaults or a guessed size;
    - where it's printed, Europe or US, only if the spec names no color profile (section 7);
-   - the safe area, only if the spec gives none: the requester asks the vendor, never a default (visual designer, 2026-12-09);
    - for each wall: does it stand on the floor or hang, and what covers it (counter, cabinet, TV, furniture);
    - the copy and partner logos. Never invented; "Write it for me" uses the writing-style and messaging skills.
-2. **Read the spec:** every piece's size, bleed, safe area, keep-clear zones (TV, cut-outs, seams, hardware), dpi, color profile, file format and deadline. Look at every page: many vendor sheets are flattened drawings. Anything missing or contradictory goes to the requester in one message, with what was found (for example labels that don't match the size list, or notes left from another show).
+2. **Read the spec:** every piece's size, bleed, safe area, keep-clear zones (TV, cut-outs, seams, hardware), dpi, color profile, file format and deadline. Look at every page: many vendor sheets are flattened drawings. Anything missing or contradictory goes to the requester in one message, with what was found (for example labels that don't match the size list, or notes left from another show). Two gaps never block (visual designer, 2026-12-09): **no safe area** (many vendors don't give one): the print margin (section 2) keeps content well inside, and the checks mark the safe area 👀; **no color profile:** the region's standard profile (section 7).
 3. **Three draft previews** of each wall, at `drafts.dpi` (10 dpi, a few seconds each), with the guides drawn on them (section 8). Same copy and content positions; a different look or look variant, all in the booth's one color (section 3). The requester picks one, so nothing in the final file is a surprise (visual designer, 2026-11-27).
 4. **The final render** of the chosen draft only (section 6), then the checks (section 8). Only a file that passes every hard stop is delivered.
 5. **A designer checks the first five booths** (visual designer, 2026-12-09): with each of the first five, the agent asks the requester to share the proof with a designer before it goes to the vendor. After that, only for a new vendor or when the checks show a 👀.
 
 ## 2. Pieces and layout
 
-Every booth is built from scratch from these rules: there is no master booth design (visual designer, 2026-11-27). Sizes come from the vendor's spec, never from a default. The piece types are in `booths.tokens.json`.
+Every booth is built from scratch from these rules: there is no master booth design (visual designer, 2026-11-27). Sizes, bleed, keep-clear zones and file format come from the vendor's spec, never from a default. The piece types are in `booths.tokens.json`.
 
-- **Margins:** the print margin, 8% of the short side, never under 1.5 × the safe area ([`README.md`](README.md) section 2).
+- **Margins:** the print margin, 8% of the short side, never under 1.5 × the safe area when the spec gives one ([`README.md`](README.md) section 2).
 - **Logo top left,** with the margin as its clear space (visual designer, 2026-11-27). Its size is in section 5.
 - **Heading:** the left column, in the eye-level band of a standing wall (section 5). Never under a TV or behind a cabinet.
 - **The heading is always the largest and most prominent text on a booth** (visual designer, 2026-11-27). Everything else uses the supporting size, including labels like "Launch Pad" over a TV.
@@ -99,7 +98,7 @@ From common exhibit guidance (1 in of capital height per 10 ft of viewing distan
 
 ## 7. Color profile
 
-The vendor's spec gives the profile. When it doesn't, decide from where the booth is printed, or the event's city, and ask in one short question only if neither says. Europe: PSO Coated v3. US: GRACoL 2013. The agent downloads the profile from the ICC registry at color.org at run time (`color.profiles`), the same files as [`stickers.md`](stickers.md); nothing is stored in the repo (visual designer, 2026-12-09): `print.py --profile europe` or `--profile us`; the vendor's file with `--icc` always wins. The proof says which was used.
+The vendor's spec gives the profile. When it doesn't, the agent uses the standard profile for where the booth is printed, without asking the vendor (visual designer, 2026-12-09); it decides from the event's city, and asks the requester in one short question only if that doesn't say. Europe: PSO Coated v3. US: GRACoL 2013. The agent downloads the profile from the ICC registry at color.org at run time (`color.profiles`), the same files as [`stickers.md`](stickers.md); nothing is stored in the repo (visual designer, 2026-12-09): `print.py --profile europe` or `--profile us`; the vendor's file with `--icc` always wins. The proof says which was used.
 
 ## 8. Checks
 

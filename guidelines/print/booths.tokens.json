@@ -71,5 +71,6 @@
   },
   "fileName": { "$value": "{event}_{piece}_{w}x{h}mm.pdf", "$description": "When the vendor's spec has no naming rule; the vendor's rule wins (visual designer, 2026-12-09)" },
   "review": { "firstBooths": { "$value": 5, "$description": "The agent asks the requester to have a designer check the proof for the first five booths, then only for a new vendor or a 👀 (visual designer, 2026-12-09)" } },
-  "safe": { "$value": "ask", "$description": "No default: when the spec gives no safe area, the requester asks the vendor (visual designer, 2026-12-09)" }
+  "safe": { "$value": "spec", "$description": "From the vendor's spec. Not a blocker when it's missing: the print margin keeps content inside and the checks mark it 👀 (visual designer, 2026-12-09; replaces asking the vendor)" },
+  "spec": { "$value": "required", "$description": "The vendor's spec sheet, attached by the requester (usually field marketing). Without it the agent asks again and doesn't start: no booth from defaults (visual designer, 2026-12-09)" }
 }

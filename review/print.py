@@ -297,9 +297,13 @@ def main():
     if a.pdfx: from_spec.append("file format")
     a.pdfx = a.pdfx or "4"
     rgb_only = fmt.get("color") == "rgb"
+    if booth and safe is None:
+        # Many vendors give no safe area: not a blocker (booths.md section 1, visual designer, 2026-12-09). The
+        # print margin keeps content well inside; the checks list the safe area as not from the spec (👀).
+        safe = defaults["safe"]
     if not trim or bleed is None or safe is None:
-        sys.exit(f"{fmt['name']} has no default size: take the finished size, bleed and safe area from the "
-                 "printer's spec (--trim, --bleed, --safe).")
+        sys.exit(f"{fmt['name']} has no default size: take the finished size and bleed from the printer's spec "
+                 "(--trim, --bleed)" + ("." if booth else ", and the safe area (--safe)."))
 
     name = a.name or os.path.splitext(os.path.basename(a.page))[0]
     os.makedirs(a.out, exist_ok=True)
