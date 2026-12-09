@@ -95,7 +95,7 @@ From common exhibit guidance (1 in of capital height per 10 ft of viewing distan
 
 ## 7. Color profile
 
-The vendor's spec gives the profile. When it doesn't, decide from where the booth is printed, or the event's city, and ask in one short question only if neither says. Europe: PSO Coated v3. US: GRACoL 2013. The agent downloads the profile from the ICC registry at color.org at run time (`color.profiles`), the same files as [`stickers.md`](stickers.md); nothing is stored in the repo (visual designer, 2026-12-09). The proof says which was used.
+The vendor's spec gives the profile. When it doesn't, decide from where the booth is printed, or the event's city, and ask in one short question only if neither says. Europe: PSO Coated v3. US: GRACoL 2013. The agent downloads the profile from the ICC registry at color.org at run time (`color.profiles`), the same files as [`stickers.md`](stickers.md); nothing is stored in the repo (visual designer, 2026-12-09): `print.py --profile europe` or `--profile us`; the vendor's file with `--icc` always wins. The proof says which was used.
 
 ## 8. Checks
 
