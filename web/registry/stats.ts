@@ -37,7 +37,7 @@ export const stats = defineSection<StatsProps>({
     ],
     props: [
       { name: "layout", type: '"cells" | "cards"', note: "Hairline grid or plates." },
-      { name: "items", type: "{ value, label?, company?, text?, href? }[]", note: "The figures." },
+      { name: "items", type: "{ value?, label?, company?, logo?, text?, href? }[]", note: "The figures. On cards, a value is optional: a card may show only the company's logo (or name) and its text." },
       { name: "header", type: "{ kicker?, title, description? }", note: "Optional." },
     ],
   },

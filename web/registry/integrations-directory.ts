@@ -31,7 +31,7 @@ export const integrationsDirectory = defineSection<IntegrationsDirectoryProps>({
     rules: [
       "Tabs are the categories, each with its count, which follows the search.",
       "The cards are always grouped under their category's heading and count: All shows every category, a tab its own, a search the categories it matches, so the view keeps one shape whichever tab is on (design lead, 2026-12-05). The heading names the category, so the cards carry no tag.",
-      "The active tab is underlined in indigo. An empty search says so in the site's words.",
+      "The tabs are the site's pills in a tray, the active one filled. An empty search says so in the site's words.",
       "Each card's logo comes from the brand logo library (content/brand-logos.ts, design lead, 2026-12-02), in one color above its name; a company without a file there shows only its name. Never redraw a logo.",
     ],
     anatomy: [

@@ -18,25 +18,24 @@ export type PartnerDirectoryProps = SectionProps & {
 
 // The partner's logo in place of its name (design lead, 2026-12-05; above it until then), in one color
 // (lib/brand-logo.tsx) at an even optical size in a 40px row; a partner without a logo shows its name in the same row.
-// A logo that's a symbol alone (`mark`: Azure's, Airnauts') keeps the name beside it, so the card still names the
-// company. The heading always holds the name for screen readers: an H4 under a category's H3, an H3 in the grid.
-function Wordmark({ name, logo, mark, level = 3 }: { name: string; logo?: string; mark?: boolean; level?: 3 | 4 }) {
-  const Heading = level === 4 ? "h4" : "h3"
+// A logo that's a symbol alone (`mark`: Azure's, Airnauts') keeps the name beside it, so the cell still names the
+// company. The heading always holds the name for screen readers, an H4 under its category's H3.
+function Wordmark({ name, logo, mark }: { name: string; logo?: string; mark?: boolean }) {
   const hasLogo = Boolean(logo && hasBrandLogo(logo))
   return (
-    <Heading className={cn(heading.card, "flex h-10 items-center gap-3")}>
+    <h4 className={cn(heading.card, "flex h-10 items-center gap-3")}>
       {hasLogo && logo && (
         <BrandLogo id={logo} decorative optical={mark ? { area: 1600, max: 40 } : { area: 2400, max: 40 }} className="max-w-44 text-foreground" />
       )}
       {hasLogo && !mark ? <span className="sr-only">{name}</span> : name}
-    </Heading>
+    </h4>
   )
 }
 
 function PartnerBody({ partner }: { partner: Partner }) {
   return (
     <>
-      <Wordmark name={partner.name} logo={partner.logo} mark={partner.mark} level={4} />
+      <Wordmark name={partner.name} logo={partner.logo} mark={partner.mark} />
       <p className={cn(type.small, "flex-1")}>{partner.text}</p>
       {partner.link && (
         <ArrowLink href={partner.link.href} className="text-sm">
@@ -51,7 +50,7 @@ function PartnerBody({ partner }: { partner: Partner }) {
 const pads = (count: number, columns: number) => Array.from({ length: (columns - (count % columns)) % columns }, (_, k) => k)
 
 // A directory of partners by category (2026-11-21), in the site's categories and order, each with its logo in place of
-// its name (its name where it has none); a card links out only where the site does.
+// its name (its name where it has none); a cell links out only where the site does.
 export function PartnerDirectory({ header, groups, theme, surface, pattern, cardPattern, id, className }: PartnerDirectoryProps) {
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">

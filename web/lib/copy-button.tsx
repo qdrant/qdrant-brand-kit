@@ -14,8 +14,11 @@ import { cn } from "@qdrant/design-system/lib/utils"
 // field instead, so a click shows the check (design lead, 2026-12-05). Only when both fail does the button show an x
 // in the error color for two seconds, its title saying to select the code. A screen reader hears "Copied" or
 // "Couldn't copy" through a live region.
-// The older way to copy, for when the Clipboard API is refused: select the text in a hidden field and copy it.
+// The older way to copy, for when the Clipboard API is refused: select the text in a hidden field and copy it. The
+// field takes focus to be selected, so focus goes back to where it was (the button) once it's removed, and a
+// keyboard user stays in place (the review, 2026-12-09).
 function copyThroughField(text: string) {
+  const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null
   const field = document.createElement("textarea")
   field.value = text
   field.setAttribute("readonly", "")
@@ -23,12 +26,14 @@ function copyThroughField(text: string) {
   field.style.opacity = "0"
   document.body.append(field)
   field.select()
+  field.setSelectionRange(0, text.length)
   try {
     return document.execCommand("copy")
   } catch {
     return false
   } finally {
     field.remove()
+    focused?.focus({ preventScroll: true })
   }
 }
 

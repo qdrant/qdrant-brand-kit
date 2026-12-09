@@ -110,7 +110,7 @@ export function BrandResourcesPage() {
       />
       <FeatureGrid
         id={trademarks && brandTrademarks.id}
-        header={{ title: brandTrademarks.title, description: brandTrademarks.text.join(" ") }}
+        header={{ title: brandTrademarks.title, description: brandTrademarks.text.join("\n\n") }}
         items={[]}
       />
       <Footer variant="full" {...footer} />

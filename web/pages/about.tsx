@@ -18,21 +18,7 @@ import { Navbar } from "../sections/navbar"
 import { Stats } from "../sections/stats"
 import { TeamGrid } from "../sections/team-grid"
 import { Testimonials } from "../sections/testimonials"
-
-// A team photo from qdrant.tech beside a passage of the story, at its own proportions, as wide as the row allows.
-function TeamPhoto({ src, alt, width, height }: { src: string; alt: string; width: number; height: number }) {
-  return (
-    <img
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      loading="lazy"
-      decoding="async"
-      className="block h-auto w-[34rem] max-w-full"
-    />
-  )
-}
+import { TeamPhoto } from "../visuals/team-photo"
 
 // The photos' sizes on qdrant.tech (read 2026-12-05).
 const photoSizes = [
