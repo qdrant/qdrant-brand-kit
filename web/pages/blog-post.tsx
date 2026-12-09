@@ -6,7 +6,7 @@ import { Navbar } from "../sections/navbar"
 import { postFigures } from "../visuals/blog"
 
 // A blog post of qdrant.tech (/blog/qdrant-1.20.x/, read 2026-11-26), built from the section library (design lead,
-// 2026-11-26): the whole post from content/blog.ts, its hero the Lightspeed thumbnail it has on the blog, and its
+// 2026-11-26): the whole post from content/blog.ts, its hero the Sci-Fi thumbnail it has on the blog, and its
 // figures redrawn as diagrams (web/visuals/blog.tsx). One theme for the whole page, the site's.
 export function BlogPostPage() {
   const blocks = releasePostFull.blocks.map((block) =>
