@@ -2,6 +2,7 @@
 // and "Get started for free". Each card's screenshot is a photo of the demo app, kept and loaded from qdrant.tech
 // (design lead, 2026-12-02: customer cards and demo screenshots keep their photos).
 
+import type { DirectoryItem } from "./listings"
 import type { Link } from "./site"
 
 export type Demo = { id: string; name: string; category: string; text: string; image: string; href: string; github?: string }
@@ -15,6 +16,8 @@ export const demoHeader = {
 export const demos = {
   filterTitle: "Filter and Sort",
   categoryLabel: "Categories",
+  // The search field's placeholder, as on the site (read again 2026-12-05).
+  searchPlaceholder: "Search demos...",
   allLabel: "All",
   categories: ["Anomaly Detection", "Classification", "Code Search", "Hybrid Search", "Recommendations"],
   clearLabel: "Clear Filters",
@@ -27,6 +30,18 @@ export const demos = {
     { id: "semantic-code-search", name: "Semantic Code Search", category: "Code Search", text: "Search the Qdrant codebase by describing what the code does, using MiniLM and UniXcoder embeddings.", image: "https://qdrant.tech/img/demos/demo-3.png", href: "https://code-search.qdrant.tech/", github: "https://github.com/qdrant/demo-code-search" },
   ] as Demo[],
 }
+
+// The demos as the filterable index's cards: each with its screenshot, line, category and GitHub link.
+export const demoItems: DirectoryItem[] = demos.items.map((d) => ({
+  name: d.name,
+  title: d.name,
+  href: d.href,
+  image: d.image,
+  text: d.text,
+  tag: d.category,
+  github: d.github,
+  facets: { category: [d.category] },
+}))
 
 export const demoGetStarted = {
   title: "Get started for free",

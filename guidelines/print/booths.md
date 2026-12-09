@@ -1,0 +1,146 @@
+# Booths
+
+How to make booth graphics (back walls, counters, cabinets, headers, banners, hanging signs) from one request, with no Figma or Adobe step, ready for the vendor. Decided by the visual designer on 2026-11-27. Booths are large-format print: everything in [`README.md`](README.md) holds unless this page says otherwise.
+
+**Agents: when the request is for a booth, read only this page, [`booths.tokens.json`](booths.tokens.json) and the files this page links to.** Not the rest of `guidelines/`, social sizes, headshots, imagery or other print formats. Don't ask the main-visual or channel questions. The rules a booth needs from those files are in section 9, and the [`AGENTS.md`](../../AGENTS.md) Never list still applies (visual designer, 2026-12-09).
+
+| File | What it is |
+| --- | --- |
+| `booths.md` | The booth rules (this page) |
+| `booths.tokens.json` | Piece types, sizes for reading distance, logo size, eye level, QR code, dpi, profiles, draft and final settings |
+| [`review/print.py`](../../review/print.py) | Builds the drafts and the final PDF, and runs the checks ([`review/README.md`](../../review/README.md#booths)) |
+
+## 1. How a booth request runs
+
+The agent runs only on Claude's cloud servers. Nothing is saved on the requester's computer, and the only file it delivers is the final PDF for each piece (visual designer, 2026-11-27).
+
+1. **One set of questions** to the requester (usually field marketing, who talks to the vendor), in as few pop-ups as possible:
+   - the event;
+   - **the vendor's spec sheet, attached in chat. Required** (visual designer, 2026-12-09): without it the agent asks for it again and doesn't start. It never builds a booth from defaults or a guessed size;
+   - where it's printed, Europe or US, only if the spec names no color profile (section 7);
+   - for each wall: does it stand on the floor or hang, and what covers it (counter, cabinet, TV, furniture);
+   - the copy and partner logos. Never invented; "Write it for me" uses the writing-style and messaging skills;
+   - a QR code? Only if the requester wants one, and then its link, from the requester (visual designer, 2026-12-09).
+2. **Read the spec:** every piece's size, bleed, safe area, keep-clear zones (TV, cut-outs, seams, hardware), dpi, color profile, file format and deadline. Look at every page: many vendor sheets are flattened drawings. Anything missing or contradictory goes to the requester in one message, with what was found (for example labels that don't match the size list, or notes left from another show). Two gaps never block (visual designer, 2026-12-09): **no safe area** (many vendors don't give one): the print margin (section 2) keeps content well inside, and the checks mark the safe area 👀; **no color profile:** the region's standard profile (section 7).
+3. **Three draft previews** of each wall, at `drafts.dpi` (10 dpi, a few seconds each), with the guides drawn on them (section 8). Same copy and content positions, all in the booth's one color (section 3). **The three look completely different** (visual designer, 2026-12-09): a different hexagon look, different values and a different placement each, so the requester has a real choice. The requester picks one, so nothing in the final file is a surprise (visual designer, 2026-11-27).
+4. **The final render** of the chosen draft only (section 6), then the checks (section 8). Only a file that passes every hard stop is delivered.
+5. **A designer checks the first five booths** (visual designer, 2026-12-09): with each of the first five, the agent asks the requester to share the proof with a designer before it goes to the vendor. After that, only for a new vendor or when the checks show a 👀.
+
+## 2. Pieces and layout
+
+Every booth is built from scratch from these rules: there is no master booth design (visual designer, 2026-11-27). Sizes, bleed, keep-clear zones and file format come from the vendor's spec, never from a default. The piece types are in `booths.tokens.json`.
+
+- **Margins:** the print margin, 8% of the short side, never under 1.5 × the safe area when the spec gives one ([`README.md`](README.md) section 2).
+- **Logo top left,** with the margin as its clear space (visual designer, 2026-11-27). Its size is in section 5.
+- **Heading:** the left column, in the eye-level band of a standing wall (section 5). Never under a TV or behind a cabinet.
+- **The heading is always the largest and most prominent text on a booth** (visual designer, 2026-11-27). Everything else uses the supporting size, including labels like "Launch Pad" over a TV.
+- **Two text sizes,** the heading's and the supporting size ([`AGENTS.md`](../../AGENTS.md) Never). The heading starts at `type.title` and gets smaller only until its longest word fits its column, never below `type.titleMin` (360 pt) (visual designer, 2026-12-09). When the longest word doesn't fit at 360 pt, the agent offers the requester both: shorter copy, or the heading moved to where it fits (for example a wide strip above a TV) (visual designer, 2026-12-09). It never goes smaller.
+- **Too much copy:** when the copy doesn't fit at the two sizes, outside the keep-clear zones, the agent asks the requester what to keep and what to cut (visual designer, 2026-12-09). It never shrinks text or adds a size.
+- **Dark only** (visual designer, 2026-12-09): every booth uses the dark theme, white text on the solid background (section 3). No light booths.
+- **Counters and cabinets:** the logo at `logo.counterHeightShare` (12% of the piece's height), on the front only (visual designer, 2026-12-09). A counter that wraps (front plus sides) gets a 👀, and the agent asks where the folds are before placing anything.
+- **Keep-clear zones:** nothing important where the spec puts a TV, cut-out or seam, or where a counter, cabinet or furniture covers the wall. Nothing important below `eyeLevel.floorClear` from the floor.
+
+## 3. The background: always two layers
+
+A solid color with a generative pattern on top (visual designer, 2026-12-09). **No gradients and no Motion Streaks:** after a print-quality review, large smooth blends were judged too risky on booth walls (banding, muddy darks near the ink limit, color shift across the blend). It replaces "never a flat color" and the Motion Streaks base (2026-11-27). [`review/booth/booth.js`](../../review/booth/booth.js) draws both layers.
+
+| Layer | What | What may change per event |
+| --- | --- | --- |
+| **Base** | One solid color: the dark theme's page color, `color.background.default` (`background.base`). No gradient, no streaks. Any other color stops the build | Nothing |
+| **Look** | One hexagon look (Cluster, Outline, Rings, Pulse; below), **generated as SVG by the pattern engine** (`renderPatternSvg`, the engine's own `appendSvg`), so it's vector in the PDF with no dpi. **No background at all**, on top of the base | Which hexagon look, its values within the look's ranges (`look`) or an approved `variant`, its placement, and its color (below) ([patterns README](../../brand-assets/patterns/README.md)). Never values outside the ranges |
+
+- **Where the look goes:** the content is placed first. The look fills the space without text, so the wall never looks empty, and fades out around every content block: the logo, heading, supporting text, partner logos and the footer row (`look.clear`, `look.fade`). **The fade is each shape's own opacity**, so the look stays vector. It never sits behind text.
+- **Placement is not fixed** (visual designer, 2026-12-09): the look is centered where the wall feels balanced, with no empty area and not too much pattern. It may run behind the TV and other keep-clear zones (they're covered anyway, and not every booth has a TV). The agent tries a few centers and keeps the one where the pattern spreads most evenly over the parts of the wall people see.
+- **It fills the full height of the piece.** Its field is drawn on a canvas wide enough to cover the piece, never moved in a way that leaves a cut edge. Ring fade and softness stay at values that let the pattern run to the edges.
+- **Color** (visual designer, 2026-12-09): the look is indigo, amaranth or teal (`background.lookColors`), one family per booth, never mixed. **Indigo is the default**, about 6 in 10 booths. Amaranth and teal, about 2 in 10 each, only when the requester says yes: the agent may offer them. Teal is approved for every pattern since the Sci-Fi direction (visual designer, 2026-12-08; [patterns README](../../brand-assets/patterns/README.md)). A colorway name the pattern doesn't have stops the build.
+- **Which look: hexagons only, for now** (visual designer, 2026-12-09), `background.looks`. Any other pattern stops the build ([`booth.js`](../../review/booth/booth.js)).
+
+  | Look | What it is |
+  | --- | --- |
+  | `Generative-Cluster-Pattern` | Filled hexagons in organic clusters; the boldest from across a hall |
+  | `Generative-Outline-Pattern` | Bold outlined hexagons in a soft field |
+  | `Generative-Rings-Pattern` | Filled hexagons in broken rings |
+  | `Generative-Pulse-Pattern` | Outlined hexagons in clusters |
+
+  **Their values may change** (visual designer, 2026-12-09): each look is open, so the agent varies its values within the look's ranges (`settings.look.ranges`) and booths don't all look the same. A value outside the ranges stops the build. Thin outlines fade at booth distance: filled looks, or outlines at 2.5 px and up, read best.
+- **Mask:** the contrast score decides ([`guidelines/`](../README.md) section 4). Because the look never sits behind text, no mask is the usual result.
+- **No grain:** a solid color can't band.
+- Picking an approved pattern, variant or colorway is not making a pattern. Anything outside the approved ranges goes through the Pattern Library review first.
+
+## 4. Content layers
+
+Top to bottom on the page; `booths.tokens.json` says which piece types use which.
+
+| Layer | Required | Made of | Where |
+| --- | --- | --- | --- |
+| Logo | Yes | The repo's White logo SVG, full logo | Top left, at the margin |
+| Heading | Yes on walls | The main message, `.qd-title` | Left column, eye level |
+| Supporting text | Optional | Short lines, stats, labels, `.qd-supporting` | Under the heading, or by the TV |
+| Partner or customer logos | Optional | Official SVGs only, never PNGs: first from the repo's [`web/assets/logos/`](../../web/assets/logos/) when it has one, otherwise from the requester (visual designer, 2026-12-09). In [`partner-lockup`](../../brand-components/partner-lockup/) or logo tiles. Labels such as "Trusted by" are the requester's call (product or field marketing); the agent doesn't check them | In the open area, with their line of text |
+| Footer row | Optional | QR code (replaces the button), handle, one short line. **A QR code only when the requester asks for one**, for the link they give, never invented, made only with [`review/booth/qr.mjs`](../../review/booth/qr.mjs): vector, black on white, quiet zone, error correction Q (visual designer, 2026-12-09) | QR code `qr.fromFloor` above the floor |
+| Photos, screenshots, Qbot | Never (visual designer, 2026-12-09) | No photos, screenshots or space imagery on booths. No Qbot for now: its files are too small for a wall. The agent says so and offers the look instead | |
+| Guides | Never printed | Bleed, trim, safe area, keep-clear zones, eye level, floor line | Drafts and checks only |
+
+## 5. Sizes for reading distance
+
+From common exhibit guidance (1 in of capital height per 10 ft of viewing distance; 1 in per 3 ft for headlines). The heading minimum is confirmed (visual designer, 2026-12-09).
+
+| What | Minimum (`booths.tokens.json`) |
+| --- | --- |
+| Heading cap height | `type.titleMin` (about 90 mm) |
+| Supporting text cap height | 30 mm (`type.supporting`, 128 pt) |
+| Logo | Wordmark cap height at least `logo.minCap` (100 mm, readable from about 10 m), and `logo.heightShare` of the wall's **shorter side**, so narrow, tall walls work too. It may grow up to `logo.maxGrow` (1.5×) in free space, never into a keep-clear zone. When the minimum doesn't fit outside the keep-clear zones, the largest that fits, with a 👀 (visual designer, 2026-12-09). A request for a bigger logo "seen from across the hall" points to a header or hanging sign |
+| QR code | `qr.min`, 300 mm, its center between 1.0 and 1.6 m from the floor |
+
+**Eye level** on a standing wall: `eyeLevel.band` (48 to 72 in from the floor). On a hanging piece, the lower third.
+
+## 6. The final file
+
+- **Vector:** the logo, text, QR code and the look. The text is outlined in the CMYK step, so the vendor needs no fonts.
+- **The whole PDF is vector, with no images:** the solid color, the look, the logo, the text and the QR code. So a vendor's dpi (often 300) is met at any size. Tested on 2026-12-09: a 2880 × 2500 mm wall exported in 7 s, 79 KB, no images.
+- **The image check** applies only to a raster image someone adds, such as a partner logo that exists only as an image: it must meet the vendor's dpi at its printed size.
+- **Why:** nothing is rendered at full size and high resolution, so the export takes seconds and the file stays small. A full-size render was the slow step that hung a 40-minute cloud run.
+- **Not chosen:** gradients and Motion Streaks (visual designer, 2026-12-09, after a print-quality review): see section 3.
+- **Export:** `print.py --format booth --dpi 20`: layout and checks at `final.layoutDpi`.
+- **Walls over 5.08 m** (the largest PDF page Acrobat opens): at the scale the vendor asks for.
+- **Color:** CMYK with the vendor's profile. The solid background is the brand's regional rich black ([`README.md`](README.md) section 3): **C90 M70 Y45 K90 in Europe, C25 M10 Y0 K100 in the US** (`background.richBlack`, picked with `--profile`), set after the conversion, not the profile's conversion of the screen color. **When the vendor's spec sets its own rich black, the vendor's value wins** (`print.py --rich-black`) (visual designer, 2026-12-09). It replaces C40 M0 Y0 K100 (2026-12-09, earlier that day).
+- **File name:** the vendor's naming rule when the spec has one (for example "1COPY - 2880x2500mm - WALL - SCALE 1"). Otherwise event, piece and size: `kubecon-eu-26_backwall_2880x2500mm.pdf` (`fileName`) (visual designer, 2026-12-09).
+
+## 7. Color profile
+
+The vendor's spec gives the profile. When it doesn't, the agent uses the standard profile for where the booth is printed, without asking the vendor (visual designer, 2026-12-09); it decides from the event's city, and asks the requester in one short question only if that doesn't say. Europe: PSO Coated v3. US: GRACoL 2013. The agent downloads the profile from the ICC registry at color.org at run time (`color.profiles`), the same files as [`stickers.md`](stickers.md); nothing is stored in the repo (visual designer, 2026-12-09): `print.py --profile europe` or `--profile us`; the vendor's file with `--icc` always wins. The proof says which was used.
+
+## 8. Checks
+
+`print.py` runs these on every draft and final (visual designer, 2026-12-09). The agent writes the spec's keep-clear zones into the page (`#qd-booth`, [`review/README.md`](../../review/README.md#booths)); eye level, the floor line and the QR height come from the spec when it gives them, otherwise from `booths.tokens.json`, and the check says which. Hard stops never reach the requester as files. The proof and the pass/fail list use plain words ("Ready for the vendor", "Blocked: the heading sits behind the TV").
+
+- Every spec value used; a default gets a 👀.
+- **Keep-clear zones** and the **floor line** (hard stops): no text, logo or QR code in a zone or below the floor line.
+- **Booth text** (hard stop): the heading is the largest text and at least 360 pt; supporting text at its size; two sizes at most.
+- **Eye level** (👀): the heading's middle in the band on a standing wall. A 👀, not a stop, because a long heading may move to where it fits (section 2).
+- **Logo size** (👀 when under): wordmark cap height at least 100 mm (section 5).
+- **Counters and cabinets** (`"piece": "counter"`) (visual designer, 2026-12-09): about 1 m tall, so no floor line (unless the spec gives one), no eye level and no heading; the logo is `logo.counterHeightShare` (12%) of the front's height (hard stop).
+- Contrast, and text on a calm background (the look never behind text).
+- The QR code's size (with 0.5 mm tolerance) and its center height (hard stop).
+- **QR link** (hard stop) (visual designer, 2026-12-09): `print.py` reads the code back from the render; it must open exactly the requester's link (`"qr"` in `#qd-booth`). A code with no link given, a link with no code, or a code that opens anything else is blocked. On a draft that doesn't scan at 10 dpi, a 👀; on the final, a stop.
+- CMYK only, no RGB; no fonts left; no images, or only ones someone added, each at the vendor's dpi or more at its printed size.
+- `check.py`'s social-post checks (grid, title and supporting size, logo size, icons) don't apply to booths: it marks them n/a and leaves them to `print.py` (visual designer, 2026-12-09).
+
+**Guides on the drafts:** safe area, content margin, each keep-clear zone by name (TV, cabinet...), the eye-level band and the floor line, drawn on the preview only.
+
+## 9. Rules from elsewhere that booths keep
+
+Restated here so a booth agent never has to read past this page (visual designer, 2026-12-09). Each links to its source.
+
+- **Never invent content:** copy, dates, booth numbers, speakers, links ([`AGENTS.md`](../../AGENTS.md) Never).
+- **No photos, screenshots or space imagery (the astronaut) on booths:** space imagery is for small prints only ([`README.md`](README.md) section 3). A request for a "space" feel gets the closest approved look, never drawn stars or planets.
+- **No Qbot on booths for now** (section 4). Qbot's own rules: [`brand-assets/mascot/`](../../brand-assets/mascot/).
+- **Amaranth only with a yes** ([`guidelines/`](../README.md) section 3), and teal the same on booths (section 3). Never amaranth on amaranth.
+- **No red or light background:** the base is always the dark page color (section 3). A request for a red booth gets the amaranth look, with the requester's yes.
+- **Patterns:** approved presets and ranges only ([patterns README](../../brand-assets/patterns/README.md)). Anything new goes through the Pattern Library review.
+- **The logo, patterns and approved parts** are never redrawn or changed ([`brand-assets/logo/`](../../brand-assets/logo/)).
+- **When a requester pushes for something these rules rule out,** the agent says which rule and why, in plain words, offers the closest option, and points to the visual designer for an exception. It never builds the ruled-out version.
+
+## Changing these rules
+
+Ask the visual designer first. Add the date and what changed next to the rule. A new piece type or vendor is an entry in `booths.tokens.json`, not a new rule.

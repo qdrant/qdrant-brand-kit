@@ -8,7 +8,11 @@
 // the TurboQuant article, the MMR docs, and the PiPNN blog post (Nov 27, 2026).
 
 import type { Feature } from "./sections"
-import type { Release } from "./listings"
+import type { Link } from "./site"
+
+// A release on the research timeline. main's changelog section is the feed alone (design lead, 2026-12-05), so the
+// type lives here and the page shows the timeline as the feature grid's index rows.
+type Release = { version: string; date: string; title?: string; changes: { kind: string; text: string }[]; links: Link[] }
 
 export const vectorHero = {
   title: "The Vector Search Engine That Ships Retrieval Research",

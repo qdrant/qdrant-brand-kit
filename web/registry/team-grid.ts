@@ -13,7 +13,7 @@ export const teamGrid = defineSection<TeamGridProps>({
     {
       id: "grid",
       name: "Cards, 4 columns",
-      description: "The leadership team on cards with a square photo slot (About). Initials hold the photos' place.",
+      description: "The leadership team on cards, each photo round in a square slot (About).",
       props: { header: { title: leadership.title }, people: leadership.people, layout: "grid" },
     },
     {
@@ -30,17 +30,17 @@ export const teamGrid = defineSection<TeamGridProps>({
     ],
     rules: [
       "Only people the site names, with their roles as written. Never invent a person or a role.",
-      "Photos stay the initials placeholder until real photos are supplied. Never a stock face.",
+      "A person's photo from qdrant.tech, round, when the site has one; their initials when it doesn't. Never a stock face.",
       "Roles are in mono, one line.",
     ],
     anatomy: [
       { part: "Heading", note: "Title, with an optional kicker, description and action on the right." },
-      { part: "Photo slot", note: "Square on cards, round in rows. Initials until a photo exists." },
+      { part: "Photo slot", note: "A round photo, centered in a square slot on cards and 48px in rows. Initials when there's no photo." },
       { part: "Name and role", note: "A card title and the role in mono." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block." },
-      { name: "people", type: "{ name, role }[]", note: "The team, in the site's order." },
+      { name: "people", type: "{ name, role, photo? }[]", note: "The team, in the site's order; photo is the person's image on qdrant.tech." },
       { name: "layout", type: '"grid" | "compact"', note: "Cards or rows." },
     ],
   },

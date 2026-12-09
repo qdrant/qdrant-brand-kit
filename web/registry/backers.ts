@@ -28,11 +28,12 @@ export const backers = defineSection<BackersProps>({
       "Logos as their makers drew them, never redrawn, in one muted color like the customer logos (content/brand-logos.ts). An investor without a file that survives one color shows its name as text.",
       "Funding figures only as the site states them, with a link to the story.",
       "Three columns from md, two on phones. Empty cells fill the last row.",
+      "The funding line sits at the grid's right edge from 640px, its links in a row; on phones they stack at the left (design lead, 2026-12-05).",
     ],
     anatomy: [
       { part: "Heading", note: "Title, with an optional kicker and description." },
       { part: "Logo grid", note: "Cells that reach the rails, one investor each." },
-      { part: "Funding line", note: "Text links to each round's story." },
+      { part: "Funding line", note: "Text links to each round's story, at the right." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description? }", note: "The heading block." },

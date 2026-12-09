@@ -59,7 +59,7 @@ function Chip({
       className={cn(
         "inline-flex h-6 shrink-0 items-center rounded-[4px] border px-2 whitespace-nowrap",
         meets
-          ? "border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_14%,var(--web-scene-surface))] text-(--web-indigo-text)"
+          ? "web-tint-light border-(--web-scene-glow) bg-[color-mix(in_oklab,var(--web-scene-glow)_14%,var(--web-scene-surface))] [--tint-light:var(--web-scene-glow)] text-(--web-indigo-text)"
           : "border-(--web-scene-line) bg-(--web-scene-surface) text-(--web-scene-star)"
       )}
     >

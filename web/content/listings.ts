@@ -1,8 +1,7 @@
 // Copy from the current qdrant.tech (read 2026-11-21), verbatim, for the listings and content sections: page
 // headers (/blog/, /customers/, /integrations/), blog posts (/blog/), articles (/articles/) and courses (/course/),
 // the integrations directory (/integrations/), events (/events/), the opening of a post
-// (/blog/qdrant-1.20.x/), releases (the
-// qdrant/qdrant GitHub releases) and the 404 page (/404). Where a passage was long, only its first full sentence is
+// (/blog/qdrant-1.20.x/) and the 404 page (/404). Where a passage was long, only its first full sentence is
 // used, never a paraphrase. Inline code is marked with backticks and bold with **, as on the pages. Labels the site
 // has no copy for (a result count, an empty state, a placeholder quote) are marked as placeholders where they're set.
 
@@ -181,6 +180,13 @@ export type DirectoryItem = {
   // A customer's logo: an id in content/customer-logos.ts.
   logo?: string
   facets: Record<string, string[]>
+  // A demo's card (2026-12-05): a screenshot of the running app on top (a photo of the demo, loaded from qdrant.tech's
+  // img/demos), a line under the title, its category as the tag in the card's footer (a customer's shows its industry)
+  // and a link to its code on GitHub. A card with a screenshot leads with it instead of a logo or name.
+  image?: string
+  text?: string
+  tag?: string
+  github?: string
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -366,87 +372,6 @@ export const releasePost = {
     { type: "p", text: "`turbo8` stores each dimension in 1 byte, half the size of `float16`. We benchmarked it separately, on 11 datasets. The following chart shows recall@10 for `turbo8` compared to `turbo4` and `float16` on six of them. Benchmarks ran on x86 with HNSW configured with `m=16` and `ef_construct=100`, searching with `hnsw_ef=128`." },
     { type: "figure", label: "Chart", caption: "Recall@10 for turbo4, turbo8, and float16 on six datasets, ordered by vector dimensions." },
   ] as ProseBlock[],
-}
-
-// ---------------------------------------------------------------------------------------------------------------
-// Releases: the latest qdrant/qdrant GitHub releases, with their dates and the first changes of each group from the
-// release notes, verbatim. The minor releases take the title of their blog post. "Release notes" is a link label the
-// page sets (the site has none).
-
-export type Release = {
-  version: string
-  date: string
-  title?: string
-  changes: { kind: string; text: string }[]
-  links: Link[]
-}
-
-export const releases = {
-  title: "Releases",
-  action: { label: "All releases on GitHub", href: "https://github.com/qdrant/qdrant/releases" } as Link,
-  items: [
-    {
-      version: "v1.20.2",
-      date: "2026-11-16",
-      changes: [
-        { kind: "Improvements", text: "Make batch searches with the same filter on the same vector significantly faster" },
-        { kind: "Improvements", text: "Build HNSW graphs with the classic algorithm again by default, so `ef_construct` tunes graph quality on large segments" },
-        { kind: "Bug Fixes", text: "Fix a new peer failing to join the cluster when it joins right after a leader election" },
-      ],
-      links: [{ label: "Release notes", href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.2" }],
-    },
-    {
-      version: "v1.20.1",
-      date: "2026-11-13",
-      changes: [
-        { kind: "Improvements", text: "Build HNSW graphs of large segments faster with PiPNN" },
-        { kind: "Improvements", text: "Make filters with several conditions much faster on cold on-disk payload indexes" },
-        { kind: "Bug Fixes", text: "Fix HNSW index builds being up to 3x slower on hosts with many cores, a regression in v1.20.0" },
-        { kind: "Security", text: "Hide snapshot telemetry of collections a collection-scoped JWT has no access to" },
-      ],
-      links: [{ label: "Release notes", href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.1" }],
-    },
-    {
-      version: "v1.20.0",
-      date: "2026-10-22",
-      title: "Qdrant 1.20 - Full-Text Search Improvements",
-      changes: [
-        { kind: "Features", text: "BM25 scoring directly on the full-text payload index" },
-        { kind: "Features", text: "TurboQuant: new `turbo8` and `turbo16` vector datatypes" },
-        { kind: "Features", text: "Per-element payload indexes: new `nested` index parameter, faster nested condition filtering." },
-        { kind: "Security", text: "Internal auth is enforced by default: `service.enforce_internal_auth` now defaults to `true` when an API key is configured" },
-      ],
-      links: [
-        { label: "Release notes", href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.0" },
-        { label: "Qdrant 1.20 - Full-Text Search Improvements", href: "/blog/qdrant-1.20.x/" },
-      ],
-    },
-    {
-      version: "v1.19.2",
-      date: "2026-10-05",
-      changes: [
-        { kind: "Improvements", text: "Don't rewrite full sparse posting list on every upsert, making sparse vector upserts significantly faster" },
-        { kind: "Bug Fixes", text: "Fix zero search results when HNSW entry point does not satisfy filter" },
-        { kind: "Security", text: "Accept only read-write API keys on the internal gRPC API" },
-      ],
-      links: [{ label: "Release notes", href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.2" }],
-    },
-    {
-      version: "v1.19.0",
-      date: "2026-08-05",
-      title: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers",
-      changes: [
-        { kind: "Features", text: "TurboQuant 4-bit as a datatype of primary vector storage. Only store 4-bit quantized vectors and spare disk space on original vectors." },
-        { kind: "Features", text: "Allow `\"match\": {\"prefix\": \"...\"}` in `filter` to match keywords by prefix, must be enabled in keyword index." },
-        { kind: "Improvements", text: "Use batched reads in vector and payload storage" },
-        { kind: "Bug Fixes", text: "Fix data loss when a payload index drop races the background segment flush" },
-      ],
-      links: [
-        { label: "Release notes", href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.0" },
-        { label: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers", href: "/blog/qdrant-1.19.x/" },
-      ],
-    },
-  ] as Release[],
 }
 
 // ---------------------------------------------------------------------------------------------------------------

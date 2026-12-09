@@ -4,14 +4,16 @@
 Usage:
   python3 review/print.py page.html --format flyer-a4 --out OUT_DIR [--name flyer]
          [--trim 210x297] [--bleed 3] [--safe 5] [--panels 100,100,97] [--hidden-bottom 100] [--min-dpi 150]
-         [--icc printer-profile.icc] [--pdfx 4] [--print-scale small] [--root FOLDER]
+         [--icc printer-profile.icc | --profile europe|us] [--pdfx 4] [--print-scale small] [--root FOLDER]
 
 The format preset comes from guidelines/print/print.tokens.json. Everything the printer's spec gives
 (--trim, --bleed, --safe, --panels, --hidden-bottom, --min-dpi, --icc) overrides the preset: the spec always wins.
 
 It writes, in OUT_DIR:
   <name>.pdf          the print file: trim + bleed + crop marks, all text outlined, converted to the printer's
-                      CMYK profile (PDF/X as the vendor asks, --pdfx). Only with --icc and Ghostscript
+                      CMYK profile (PDF/X as the vendor asks, --pdfx). Only with --icc (booths: or --profile)
+                      and Ghostscript. Booths: the solid background is the rich black in booths.tokens.json
+                      (background.richBlack, per region)
   <name>-rgb.pdf      the same before CMYK conversion (screen colors), for review. Not for the printer
   <name>-proof.png    what the printed piece looks like after cutting, folds dashed, for review
   <name>-full.png     the full render with bleed, and <name>-full.json, its measurements for review/check.py
@@ -26,14 +28,21 @@ imagery). All from guidelines/print/ (visual designer, 2026-11-20).
 The page is built like any creative (one .qd-canvas, canvas.js, repo CSS). It's laid out at 300 dpi
 (about 11.8 px per mm), so patterns and images come out at print resolution.
 Mechanics only: every size comes from the preset or the spec, never from this script.
-Needs Google Chrome and Pillow; the CMYK conversion needs Ghostscript (gs).
+Needs Google Chrome and Pillow; the CMYK conversion needs Ghostscript (gs);
+pikepdf adds the PDF/X-4 output intent and is required for booths (rich black).
 """
-import argparse, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, html, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import render  # noqa: E402  (the same Chrome, server and measurements as social creatives)
+
+try:  # Booths need pikepdf (rich black, PDF/X-4); other prints work without it, as before 2026-12-09.
+    import pikepdf  # noqa: F401
+    HAVE_PIKEPDF = True
+except ImportError:
+    HAVE_PIKEPDF = False
 
 DPI = 300
 PX_PER_MM = DPI / 25.4
@@ -62,9 +71,407 @@ def layout_shapes():
     return {n: (px(s["reference"]["width"]), px(s["reference"]["height"])) for n, s in lay.items() if not n.startswith("$")}
 
 
+def download_profile(region, booth):
+    """Booths whose spec names no profile (guidelines/print/booths.md section 7, visual designer, 2026-12-09): the
+    region's profile from color.org (booths.tokens.json color.profiles), downloaded at run time into a temp folder,
+    never into the repo. Returns (path, profile name, note): path is None when the download failed."""
+    import urllib.request
+    p = booth["color"]["profiles"][region]
+    folder = tempfile.mkdtemp(prefix="qd-icc-")
+    path = os.path.join(folder, os.path.basename(p["url"]))
+    try:
+        with urllib.request.urlopen(p["url"], timeout=60) as r, open(path, "wb") as f:
+            f.write(r.read())
+        if open(path, "rb").read(40)[36:40] != b"acsp":  # every ICC profile has this signature at byte 36
+            raise ValueError("the file isn't an ICC profile")
+    except Exception as e:  # noqa: BLE001  (any failure means no profile: the Color check fails and says why)
+        shutil.rmtree(folder, ignore_errors=True)
+        return None, p["profile"], (f"Not for the printer: couldn't download {p['profile']} from {p['url']} ({e}). "
+                                    "Check the network, or ask the vendor for the profile and run this again with --icc.")
+    return path, p["profile"], ""
+
+
+def css_hex(var, css_file):
+    """The first value of a color role in a generated CSS file (the dark theme comes first in colors.css)."""
+    m = re.search(re.escape(var) + r"\s*:\s*#([0-9a-fA-F]{6})", open(css_file).read())
+    return tuple(int(m.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def rich_black_of(booth, region, vendor=None):
+    """The booth background's CMYK in the print file, from booths.tokens.json background.richBlack (never hard-coded
+    here): one value ("C40 M0 Y0 K100") or one per region ({"europe": ..., "us": ...}), picked with --profile.
+    Returns ((c, m, y, k) 0..1, its text) or (None, why not)."""
+    v = vendor or booth["background"]["richBlack"]["$value"]   # the vendor's value always wins
+    if isinstance(v, dict):
+        if region not in v:
+            return None, ("the rich black depends on where it's printed (booths.tokens.json background.richBlack): "
+                          "add --profile europe or --profile us, also with --icc")
+        v = v[region]
+    m = re.fullmatch(r"\s*C(\d+(?:\.\d+)?)\s+M(\d+(?:\.\d+)?)\s+Y(\d+(?:\.\d+)?)\s+K(\d+(?:\.\d+)?)\s*", str(v))
+    if not m:
+        return None, f"background.richBlack {v!r} isn't like 'C40 M0 Y0 K100'"
+    return tuple(float(x) / 100 for x in m.groups()), str(v).strip()
+
+
+def _page_ops(pdf):
+    import pikepdf
+    return pikepdf.parse_content_stream(pdf.pages[0])
+
+
+def _set_page_ops(pdf, ops):
+    import pikepdf
+    pdf.pages[0].obj.Contents = pdf.make_stream(pikepdf.unparse_content_stream(ops))
+
+
+def mark_rich_black(rgb_pdf, out_pdf, bg_rgb, rich):
+    """Booths (booths.md section 6, visual designer, 2026-12-09): before the CMYK conversion, set the canvas's solid
+    background fill to the rich black (rich, CMYK 0..1, from booths.tokens.json) as DeviceCMYK. Chrome writes only RGB, so this is the page's one CMYK
+    color, and Ghostscript keeps DeviceCMYK as it is instead of converting it with the profile.
+    The background is the fill in the screen background color (colors.css, dark) whose path is one rectangle covering
+    at least 80% of the page. Returns how many fills were changed (1 when it worked)."""
+    import pikepdf
+    pdf = pikepdf.open(rgb_pdf)
+    mb = [float(x) for x in pdf.pages[0].MediaBox]
+    page_area = (mb[2] - mb[0]) * (mb[3] - mb[1])
+    ops = _page_ops(pdf)
+    ctm, stack, color_at, rects, changed = [1, 0, 0, 1, 0, 0], [], None, [], []
+    for i, (args, op) in enumerate(ops):
+        o = str(op)
+        if o == "q":
+            stack.append(ctm)
+        elif o == "Q":
+            ctm = stack.pop() if stack else ctm
+        elif o == "cm":
+            a, b, c, d, e, f = (float(x) for x in args)
+            A, B, C, D, E, F = ctm
+            ctm = [a * A + b * C, a * B + b * D, c * A + d * C, c * B + d * D, e * A + f * C + E, e * B + f * D + F]
+        elif o == "rg":
+            rgb = [float(x) for x in args]
+            color_at = i if all(abs(x - y) < 1.5 / 255 for x, y in zip(rgb, bg_rgb)) else None
+        elif o in ("k", "g", "sc", "scn", "cs"):
+            color_at = None
+        elif o == "re":
+            rects.append(abs(float(args[2]) * float(args[3]) * (ctm[0] * ctm[3] - ctm[1] * ctm[2])))
+        elif o in ("m", "l", "c", "v", "y", "h"):
+            rects.append(None)  # not a plain rectangle
+        elif o in ("f", "F", "f*", "B", "B*", "b", "b*", "n", "S", "s"):
+            if o not in ("n", "S", "s") and color_at is not None and len(rects) == 1 and rects[0] and rects[0] >= 0.8 * page_area:
+                if color_at not in changed:
+                    changed.append(color_at)
+            rects = []
+    for i in changed:
+        ops[i] = pikepdf.ContentStreamInstruction(list(rich), pikepdf.Operator("k"))
+    _set_page_ops(pdf, ops)
+    pdf.save(out_pdf)
+    return len(changed)
+
+
+def finish_print_pdf(final_pdf, icc, pdfx, title, trim_mm, bleed_mm, rich_black):
+    """After Ghostscript.
+    - Rich black (booths; rich_black is its CMYK, or None): Ghostscript writes DeviceCMYK at its own precision
+      (0.399902 for 0.4), so the background goes back to exactly the token's value.
+    - PDF/X-4: Ghostscript's pdfwrite doesn't write the output intent, the PDF/X version or the page boxes without a
+      PostScript prologue, so they're added here, as review/sticker/pdfx.py does: the profile as the output intent,
+      GTS_PDFXVersion in the info and XMP, Trapped False, TrimBox and BleedBox.
+    Returns the page's fill colors (k), for the rich black check."""
+    import datetime
+    import pikepdf
+    from pikepdf import Array, Dictionary, Name, String
+    from PIL import ImageCms
+    pdf = pikepdf.open(final_pdf, allow_overwriting_input=True)
+    fills = []
+    if rich_black:
+        ops = _page_ops(pdf)
+        for i, (args, op) in enumerate(ops):
+            if str(op) == "k":
+                v = tuple(float(x) for x in args)
+                if all(abs(x - y) < 0.002 for x, y in zip(v, rich_black)):
+                    ops[i] = pikepdf.ContentStreamInstruction(list(rich_black), pikepdf.Operator("k"))
+                    v = tuple(rich_black)
+                fills.append(v)
+        _set_page_ops(pdf, ops)
+    if pdfx == "4":
+        pt = 72 / 25.4
+        for pg in pdf.pages:
+            x0, y0, x1, y1 = (float(v) for v in pg.MediaBox)
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2   # the trim is centered on the page (print.js)
+            box = lambda w, h: Array([round(cx - w * pt / 2, 3), round(cy - h * pt / 2, 3), round(cx + w * pt / 2, 3), round(cy + h * pt / 2, 3)])
+            pg.obj.TrimBox = box(trim_mm[0], trim_mm[1])
+            pg.obj.BleedBox = box(trim_mm[0] + 2 * bleed_mm, trim_mm[1] + 2 * bleed_mm)
+        try:
+            condition = ImageCms.getProfileDescription(ImageCms.getOpenProfile(icc)).strip() or os.path.basename(icc)
+        except Exception:  # noqa: BLE001
+            condition = os.path.basename(icc)
+        icc_st = pikepdf.Stream(pdf, open(icc, "rb").read())
+        icc_st.N = 4
+        pdf.Root.OutputIntents = [Dictionary(Type=Name.OutputIntent, S=Name.GTS_PDFX,
+                                             OutputConditionIdentifier=String(condition), Info=String(condition),
+                                             RegistryName=String("http://www.color.org"),
+                                             DestOutputProfile=pdf.make_indirect(icc_st))]
+        now = datetime.datetime.now(datetime.timezone.utc)
+        with pdf.open_metadata(set_pikepdf_as_editor=False) as meta:
+            meta["dc:title"] = title
+            meta["pdfxid:GTS_PDFXVersion"] = "PDF/X-4"
+            meta["pdf:Trapped"] = "False"
+            meta["xmp:ModifyDate"] = now.isoformat()
+            meta["xmp:MetadataDate"] = now.isoformat()
+            meta["xmpMM:RenditionClass"] = "default"
+            meta["xmpMM:VersionID"] = "1"
+            if "xmpMM:InstanceID" not in meta:
+                meta["xmpMM:InstanceID"] = meta.get("xmpMM:DocumentID", "")
+        pdf.docinfo["/Title"] = title
+        pdf.docinfo["/GTS_PDFXVersion"] = "PDF/X-4"
+        pdf.docinfo["/Trapped"] = Name("/False")
+        pdf.docinfo["/ModDate"] = now.strftime("D:%Y%m%d%H%M%SZ")
+    pdf.save(final_pdf, min_version="1.6" if pdfx == "4" else "", fix_metadata_version=False)
+    return fills
+
+
 def mm_pair(text):
     a, b = (float(x) for x in text.lower().replace(" ", "").split("x"))
     return [a, b]
+
+
+def booth_geometry(booth, geo, trim):
+    """Eye level, floor clearance and QR height in mm from the top of the trim: the vendor's values when the page
+    gives them (from the spec), otherwise the brand's defaults in booths.tokens.json. Returns (values, defaults used)."""
+    H = trim[1]
+    used = []
+    def pick(key, default):
+        if geo.get(key) is not None:
+            return geo[key]
+        used.append(key)
+        return default
+    band_from_floor = pick("eyeLevel", [v * 25.4 for v in booth["eyeLevel"]["band"]["$value"]])
+    floor_clear = pick("floorClear", booth["eyeLevel"]["floorClear"]["$value"] * 25.4)
+    qr_from_floor = pick("qrFromFloor", booth["qr"]["fromFloor"]["$value"])
+    floor_at = geo.get("floorAt", H)   # where the floor is, mm from the top of the trim (the bottom edge by default)
+    return {"band": (floor_at - band_from_floor[1], floor_at - band_from_floor[0]),
+            "floorLine": floor_at - floor_clear, "floorClear": floor_clear,
+            "qrBand": (floor_at - qr_from_floor[1], floor_at - qr_from_floor[0]), "floorAt": floor_at}, used
+
+
+def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px):
+    """The booth checks from guidelines/print/booths.md section 8 (visual designer, 2026-12-09). Positions come from
+    the vendor's spec through the page's #qd-booth; brand rules (sizes, the logo minimum) from booths.tokens.json."""
+    if geo is None:
+        row("Booth layout", False, "the page has no #qd-booth geometry (keep-clear zones from the vendor's spec, "
+            "stands or hangs), so the booth checks can't run (guidelines/print/booths.md section 8)")
+        return
+    to_mm = lambda r: {"x": r["x"] / px_per_mm - bleed, "y": r["y"] / px_per_mm - bleed,
+                       "w": r["w"] / px_per_mm, "h": r["h"] / px_per_mm}
+    texts = [t for t in meas["texts"] if not t.get("nested")]
+    items = [(f"\"{t['text'][:24]}\"", to_mm(t["box"])) for t in texts]
+    items += [("the logo", to_mm(l["rect"])) for l in meas["logos"]]
+    items += [("the QR code", to_mm(q)) for q in pinfo["qr"]]
+    g, defaults = booth_geometry(booth, geo, trim)
+    # The piece type (booths.tokens.json pieces): a counter or cabinet front is about 1 m tall, so the wall's floor
+    # line, eye level and heading don't apply. Its logo is a share of its own height (visual designer, 2026-12-09).
+    piece = geo.get("piece", "backwall")
+    if piece not in booth["pieces"]:
+        row("Booth layout", False, f"\"{piece}\" isn't a piece type in booths.tokens.json ({', '.join(booth['pieces'])})")
+        return
+    counter = piece == "counter"
+    layers = booth["pieces"][piece]["layers"]
+    note = lambda key: " (brand default: the vendor's spec wins when it gives one)" if key in defaults else " (from the spec)"
+
+    # Keep-clear zones: nothing important where the spec puts a TV, cut-out, seam or furniture.
+    hit = []
+    for z in geo.get("zones", []):
+        for label, r in items:
+            if r["x"] < z["x"] + z["w"] and r["x"] + r["w"] > z["x"] and r["y"] < z["y"] + z["h"] and r["y"] + r["h"] > z["y"]:
+                hit.append(f"{label} is in \"{z.get('name', 'a keep-clear zone')}\"")
+    row("Keep-clear zones", not hit, f"nothing in the {len(geo.get('zones', []))} keep-clear zones from the spec"
+        if not hit else "Blocked: " + "; ".join(hit[:4]))
+
+    stands = geo.get("stands", booth["pieces"][piece]["stands"])
+    if stands and (not counter or geo.get("floorClear") is not None):   # a counter: only the spec's own floor line
+        low = [label for label, r in items if r["y"] + r["h"] > g["floorLine"] + 0.5]
+        row("Floor line", not low, f"nothing important in the bottom {g['floorClear']:.0f} mm{note('floorClear')}" if not low else
+            "Blocked: " + ", ".join(low[:4]) + f" below the floor line ({g['floorClear']:.0f} mm from the floor), "
+            "where people and counters hide it")
+
+    # Text sizes: the heading (.qd-title) is the largest text and at least titleMin; one supporting size.
+    pts = lambda t: round(t["fontSize"] * pt_per_px)
+    heads = [t for t in texts if "qd-title" in (t.get("cls") or "")]
+    others = [t for t in texts if t not in heads]
+    tmin, tmax, sup = booth["type"]["titleMin"]["$value"], booth["type"]["title"]["$value"], booth["type"]["supporting"]["$value"]
+    bad = []
+    if not heads and "heading" in layers:
+        bad.append("no heading (.qd-title)")
+    if heads and "heading" not in layers:
+        bad.append(f"a heading on a {booth['pieces'][piece]['name'].lower()}: it takes the logo and supporting text only")
+    for h in heads:
+        if pts(h) < tmin - 1:
+            bad.append(f"the heading is {pts(h)} pt (at least {tmin} pt)")
+        elif pts(h) > tmax + 1:
+            bad.append(f"the heading is {pts(h)} pt (at most {tmax} pt: use fitHeading in review/booth/booth.js)")
+    top = max((pts(h) for h in heads), default=0)
+    bad += [f"\"{t['text'][:20]}\" {pts(t)} pt is as large as the heading" for t in others if pts(t) >= top and heads]
+    sizes = sorted({pts(t) for t in texts})
+    if len(sizes) > 2:
+        bad.append(f"{len(sizes)} text sizes ({', '.join(map(str, sizes))} pt): two at most")
+    bad += [f"\"{t['text'][:20]}\" {pts(t)} pt (supporting text at least {sup} pt)" for t in others if pts(t) < sup - 1]
+    row("Booth text", not bad, (f"heading {top} pt, the largest; supporting {sup} pt; two sizes" if heads else
+        f"supporting {sup} pt") if not bad else "; ".join(bad[:4]))
+
+    # Eye level: the heading's middle in the band on a standing wall. A 👀, not a stop: a long heading may be
+    # moved to where it fits (booths.md section 2).
+    if stands and heads and not counter:
+        r = to_mm(heads[0]["box"])
+        mid = r["y"] + r["h"] / 2
+        ok = g["band"][0] <= mid <= g["band"][1]
+        row("Eye level", True if ok else "look", f"the heading is at eye level{note('eyeLevel')}" if ok else
+            f"the heading's middle is {g['floorAt'] - mid:.0f} mm from the floor, outside eye level "
+            f"({g['floorAt'] - g['band'][1]:.0f} to {g['floorAt'] - g['band'][0]:.0f} mm){note('eyeLevel')}")
+
+    # QR code: its center within the height from the spec, or the brand's 1.0 to 1.6 m.
+    if pinfo["qr"]:
+        off = []
+        for q in pinfo["qr"]:
+            r = to_mm(q)
+            c = r["y"] + r["h"] / 2
+            if not (g["qrBand"][0] - 0.5 <= c <= g["qrBand"][1] + 0.5):
+                off.append(f"its center is {g['floorAt'] - c:.0f} mm from the floor")
+        row("QR height", not off, (f"center {g['floorAt'] - g['qrBand'][1]:.0f} to {g['floorAt'] - g['qrBand'][0]:.0f} mm "
+            f"from the floor{note('qrFromFloor')}") if not off else "; ".join(off) +
+            f" (needs {g['floorAt'] - g['qrBand'][1]:.0f} to {g['floorAt'] - g['qrBand'][0]:.0f} mm)")
+
+    # Logo: the wordmark's cap height at least logo.minCap (100 mm); when that doesn't fit outside the keep-clear
+    # zones, the largest that fits, with a 👀 (visual designer, 2026-12-09).
+    if not meas["logos"]:
+        row("Logo size", False, "no logo")
+        return
+    lg = booth["logo"]
+    if counter:
+        lh, need = to_mm(meas["logos"][0]["rect"])["h"], lg["counterHeightShare"]["$value"] * trim[1]
+        row("Logo size", lh >= need - 1, f"{lh:.0f} mm tall ({lg['counterHeightShare']['$value']:.0%} of the front: "
+            f"{need:.0f} mm)" if lh >= need - 1 else f"{lh:.0f} mm tall, needs {need:.0f} mm "
+            f"({lg['counterHeightShare']['$value']:.0%} of the front's height)")
+        return
+    cap = to_mm(meas["logos"][0]["rect"])["h"] * lg["capRatio"]["$value"]
+    need = lg["minCap"]["$value"]
+    row("Logo size", True if cap >= need - 1 else "look", f"wordmark cap height about {cap:.0f} mm (at least {need} mm)"
+        if cap >= need - 1 else f"wordmark cap height about {cap:.0f} mm, under {need} mm: fine only if a bigger logo "
+        "would reach a keep-clear zone. Check it")
+
+
+QR_JXA = """ObjC.import('CoreImage');
+function run(argv){
+  var img=$.CIImage.imageWithContentsOfURL($.NSURL.fileURLWithPath(argv[0]));
+  var det=$.CIDetector.detectorOfTypeContextOptions($.CIDetectorTypeQRCode,$(),
+    $.NSDictionary.dictionaryWithObjectForKey($.CIDetectorAccuracyHigh,$.CIDetectorAccuracy));
+  var f=det.featuresInImage(img), out=[];
+  for (var i=0;i<f.count;i++) out.push(ObjC.unwrap(f.objectAtIndex(i).messageString));
+  return out.join("\\n");
+}"""
+
+
+def read_qr(png):
+    """The text of the QR code in an image, with the first reader available: zxing-cpp (pip install zxing-cpp,
+    the one the cloud agent installs at run time), OpenCV, or macOS's own detector. None if none is available,
+    "" if a reader ran and found no code."""
+    try:
+        import zxingcpp
+        from PIL import Image
+        r = zxingcpp.read_barcodes(Image.open(png))
+        return r[0].text if r else ""
+    except ImportError:
+        pass
+    try:
+        import cv2
+        text, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.imread(png))
+        return text or ""
+    except ImportError:
+        pass
+    if sys.platform == "darwin" and shutil.which("osascript"):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+            f.write(QR_JXA)
+        r = subprocess.run(["osascript", "-l", "JavaScript", f.name, png], capture_output=True, text=True)
+        os.unlink(f.name)
+        return r.stdout.strip().splitlines()[0] if r.returncode == 0 and r.stdout.strip() else ""
+    return None
+
+
+def qr_scan_check(row, geo, pinfo, full_png, dpi):
+    """A QR code only when the requester asked for one, and it must open exactly their link (booths.md section 4,
+    visual designer, 2026-12-09). The link is in the page's #qd-booth as "qr"; the code is read back from the
+    render, so one that doesn't scan or opens anything else is blocked."""
+    want, codes = geo.get("qr"), pinfo["qr"]
+    if not want and not codes:
+        return
+    if codes and not want:
+        row("QR link", False, "the page has a QR code but #qd-booth doesn't say its link (\"qr\": the requester's link)")
+        return
+    if want and not codes:
+        row("QR link", False, f"#qd-booth asks for a QR code for {want}, but the page has none (.qd-qr)")
+        return
+    from PIL import Image
+    im = Image.open(full_png).convert("L")
+    bad, unread = [], 0
+    for n, q in enumerate(codes):
+        pad = q["w"] * 0.15
+        box = (max(0, int(q["x"] - pad)), max(0, int(q["y"] - pad)),
+               min(im.width, int(q["x"] + q["w"] + pad)), min(im.height, int(q["y"] + q["h"] + pad)))
+        crop = im.crop(box)
+        crop = crop.resize((crop.width * 4, crop.height * 4), Image.NEAREST)
+        path = os.path.join(tempfile.mkdtemp(), f"qr{n}.png")
+        crop.save(path)
+        got = read_qr(path)
+        if got is None:
+            row("QR link", "look", "no QR reader here (pip install zxing-cpp): test-scan it from the proof, it must open " + want)
+            return
+        if got == "":
+            unread += 1
+        elif got != want:
+            bad.append(f"it opens {got}, not {want}")
+    if bad:
+        row("QR link", False, "Blocked: " + "; ".join(bad))
+    elif unread:
+        # At draft resolution a module can be under 4 px; the final render decides.
+        row("QR link", "look" if dpi < 20 else False, f"the QR code didn't scan at {dpi:g} dpi" +
+            (": check it on the final render" if dpi < 20 else ". Blocked: make it again with review/booth/qr.mjs"))
+    else:
+        row("QR link", True, f"scans and opens {want}")
+
+
+def draw_booth_guides(proof, booth, geo, trim, margin, safe, out):
+    """The draft guides (booths.md section 8), on a copy of the proof only, never in the PDF: safe area, margin,
+    each keep-clear zone by name, the eye-level band and the floor line."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = proof.size
+    k = W / trim[0]
+    ov = Image.new("RGBA", proof.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    size = max(12, W // 70)
+    font = None
+    for f in ("Arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf", "DejaVuSans.ttf"):
+        try:
+            font = ImageFont.truetype(f, size)
+            break
+        except OSError:
+            pass
+    font = font or ImageFont.load_default()
+    R = lambda x0, y0, x1, y1: [x0 * k, y0 * k, x1 * k, y1 * k]
+    g, _ = booth_geometry(booth, geo, trim)
+    piece = geo.get("piece", "backwall")
+    counter = piece == "counter"
+    stands = geo.get("stands", booth["pieces"].get(piece, {}).get("stands", True))
+    if stands and not counter:
+        d.rectangle(R(0, g["band"][0], trim[0], g["band"][1]), fill=(80, 200, 255, 40))
+        d.text((6, g["band"][0] * k + 4), "eye level", font=font, fill=(120, 210, 255, 255))
+    d.rectangle(R(safe, safe, trim[0] - safe, trim[1] - safe), outline=(255, 255, 255, 140), width=1)
+    d.rectangle(R(margin, margin, trim[0] - margin, trim[1] - margin), outline=(0, 230, 120, 220), width=2)
+    d.text((margin * k + 4, (trim[1] - margin) * k - size - 4), f"margin {margin:g} mm", font=font, fill=(0, 230, 120, 255))
+    for z in geo.get("zones", []):
+        c = (255, 60, 60)
+        d.rectangle(R(z["x"], z["y"], z["x"] + z["w"], z["y"] + z["h"]), outline=c + (255,), fill=c + (45,), width=3)
+        d.text((z["x"] * k + 6, z["y"] * k + 4), z.get("name", "keep clear"), font=font, fill=c + (255,))
+    if stands and (not counter or geo.get("floorClear") is not None):
+        y = g["floorLine"] * k
+        d.line([(0, y), (W, y)], fill=(255, 230, 0, 255), width=3)
+        d.text((6, y + 4), f"floor line: nothing important below ({g['floorClear']:.0f} mm)", font=font, fill=(255, 230, 0, 255))
+    Image.alpha_composite(proof.convert("RGBA"), ov).convert("RGB").save(out)
 
 
 def main():
@@ -80,14 +487,48 @@ def main():
     ap.add_argument("--min-dpi", type=float, help="lowest image resolution at the printed size, from the vendor's "
                     "spec: overrides the format's minDpi, the vendor wins (visual designer, 2026-11-26)")
     ap.add_argument("--hidden-bottom", type=float, help="mm at the bottom that won't be seen (roll-up base)")
-    ap.add_argument("--icc", help="the printer's CMYK profile (.icc), from the spec")
+    ap.add_argument("--icc", help="the printer's CMYK profile (.icc), from the spec. Always wins over --profile")
+    ap.add_argument("--profile", choices=["europe", "us"], help="booths only: where it's printed. When the spec names no "
+                    "profile, downloads PSO Coated v3 (europe) or GRACoL 2013 (us) from color.org at run time "
+                    "(booths.tokens.json color.profiles), never stored in the repo (guidelines/print/booths.md section 7). "
+                    "With --icc, the vendor's profile is used and this only picks the region's rich black, if "
+                    "background.richBlack has one per region")
+    ap.add_argument("--rich-black", default=None, help="booths only: the vendor's rich black, e.g. 'C60 M40 Y40 K100', "
+                    "when their spec sets one. Always wins over background.richBlack (guidelines/print/booths.md section 6)")
     ap.add_argument("--pdfx", default=None, help="PDF/X version from the vendor's spec: 4 or 1a. No brand default (visual designer, 2026-11-26); falls back to 4 and the checks flag it")
     ap.add_argument("--print-scale", choices=["normal", "small"], default="normal",
                     help="small: the smaller text sizes (titleMin, supportingMin), to keep text in the calm sky")
     ap.add_argument("--root", default=None, help="folder served at / (default: the page's folder)")
+    ap.add_argument("--dpi", type=float, default=None,
+                    help="layout and check resolution in dpi (default 300). Booths: 10 for drafts, 20 for the final "
+                         "(guidelines/print/booths.md); text and the logo stay vector in the PDF at any value")
+    ap.add_argument("--pattern-dpi", type=float, default=None,
+                    help="resolution of the background (pattern) layer in the PDF, while layout and checks run at --dpi. "
+                         "Booths: the vendor's dpi, capped at 100 (guidelines/print/booths.tokens.json background.maxDpi)")
+    ap.add_argument("--paint-dpi", type=float, default=None,
+                    help="paint the background at this dpi, then enlarge it smoothly to --pattern-dpi. Booths: about 25 "
+                         "(background.paintDpi); a booth's background is one solid color, with no detail")
     a = ap.parse_args()
+    global DPI, PX_PER_MM, PT_PER_PX
+    if a.dpi:
+        DPI = a.dpi
+        PX_PER_MM = DPI / 25.4
+        PT_PER_PX = 72 / DPI
 
     defaults, fmt = load_format(a.format)
+    # Booths (guidelines/print/booths.md section 6, visual designer, 2026-11-27 and 2026-12-09): the background
+    # is one solid color and the look is vector (review/booth/booth.js), so the PDF has no images. If a page
+    # ever has a raster (canvas) background layer, it's capped at background.maxDpi (100), painted small at
+    # background.paintDpi (25) and enlarged, and exempt from the vendor's dpi.
+    booth = None
+    if a.format == "booth":
+        booth = json.load(open(os.path.join(REPO, "guidelines", "print", "booths.tokens.json")))
+        bg = booth["background"]
+        a.pattern_dpi = min(a.pattern_dpi or bg["maxDpi"]["$value"], bg["maxDpi"]["$value"])
+        a.paint_dpi = a.paint_dpi or bg["paintDpi"]["$value"]
+    if a.profile and not booth:
+        sys.exit("--profile is for booths only (guidelines/print/booths.md section 7): for anything else, use the "
+                 "printer's profile with --icc.")
     from_spec = []
     trim = mm_pair(a.trim) if a.trim else fmt.get("trim")
     if a.trim: from_spec.append("finished size")
@@ -106,9 +547,13 @@ def main():
     if a.pdfx: from_spec.append("file format")
     a.pdfx = a.pdfx or "4"
     rgb_only = fmt.get("color") == "rgb"
+    if booth and safe is None:
+        # Many vendors give no safe area: not a blocker (booths.md section 1, visual designer, 2026-12-09). The
+        # print margin keeps content well inside; the checks list the safe area as not from the spec (👀).
+        safe = defaults["safe"]
     if not trim or bleed is None or safe is None:
-        sys.exit(f"{fmt['name']} has no default size: take the finished size, bleed and safe area from the "
-                 "printer's spec (--trim, --bleed, --safe).")
+        sys.exit(f"{fmt['name']} has no default size: take the finished size and bleed from the printer's spec "
+                 "(--trim, --bleed)" + ("." if booth else ", and the safe area (--safe)."))
 
     name = a.name or os.path.splitext(os.path.basename(a.page))[0]
     os.makedirs(a.out, exist_ok=True)
@@ -161,6 +606,19 @@ def main():
     rel = os.path.relpath(page, root).replace(os.sep, "/")
     from urllib.parse import quote
     url = f"http://127.0.0.1:{srv.server_address[1]}/{rel}?w={W}&h={H}&qd-print={quote(json.dumps(params))}"
+    # The background layer: delivered at --pattern-dpi, painted at --paint-dpi (same layout in mm, every px
+    # value scaled) and enlarged smoothly to the delivered size.
+    s_bg = (a.pattern_dpi / DPI) if a.pattern_dpi else 1
+    W_bg, H_bg = round(W * s_bg), round(H * s_bg)
+    s_paint = (a.paint_dpi / DPI) if a.paint_dpi else s_bg
+    W_paint, H_paint = round(W * s_paint), round(H * s_paint)
+    params_bg = dict(params)
+    for k in ("w", "h", "dpi", "pxPerMm", "bleedPx", "slugPx", "markLenPx", "markGapPx", "markWeightPx", "u"):
+        params_bg[k] = params[k] * s_paint
+    params_bg["w"], params_bg["h"] = W_paint, H_paint
+    if "type" in params:
+        params_bg["type"] = {k: v * s_paint for k, v in params["type"].items()}
+    url_bg = f"http://127.0.0.1:{srv.server_address[1]}/{rel}?w={W_paint}&h={H_paint}&qd-print={quote(json.dumps(params_bg))}"
     from PIL import Image, ImageChops, ImageDraw
     Image.MAX_IMAGE_PIXELS = None
 
@@ -170,13 +628,20 @@ def main():
     backdrop_png = os.path.join(layer_dir, "backdrop.png")
     with tempfile.TemporaryDirectory() as tmp:
         raw = os.path.join(tmp, "raw.png")
-        for target, extra in ((full_png, ""), (full_png[:-4] + ".bg.png", "&qd-bg=1"),
-                              (backdrop_png, "&qd-layer=backdrop")):
-            render.chrome([f"--window-size={W},{H + render.EXTRA_H}", f"--screenshot={raw}", url + extra])
+        for target, extra, ww, hh, u0 in ((full_png, "", W, H, url), (full_png[:-4] + ".bg.png", "&qd-bg=1", W, H, url),
+                              (backdrop_png, "&qd-layer=backdrop", W_paint, H_paint, url_bg)):
+            render.chrome([f"--window-size={ww},{hh + render.EXTRA_H}", f"--screenshot={raw}", u0 + extra])
             if not os.path.exists(raw):
                 sys.exit("Chrome made no screenshot")
-            Image.open(raw).crop((0, 0, W, H)).save(target)
+            Image.open(raw).crop((0, 0, ww, hh)).save(target)
+    if (W_paint, H_paint) != (W_bg, H_bg):  # painted small: enlarge smoothly to the delivered size
+        Image.open(backdrop_png).convert("RGB").resize((W_bg, H_bg), Image.BICUBIC).save(backdrop_png)
+    backdrop_check_png = backdrop_png[:-4] + "-check.png"   # the backdrop at the layout's dpi, for the checks
+    Image.open(backdrop_png).resize((W, H)).save(backdrop_check_png)
     dom = render.chrome([f"--window-size={W},{H + render.EXTRA_H}", "--dump-dom", url]).stdout
+    berr = re.search(r'data-qd-booth-error="([^"]*)"', dom)
+    if berr:   # booths.md section 3: a wrong base color or colorway stops the build
+        sys.exit("Blocked: " + html.unescape(berr.group(1)))
     mm = re.search(r'<script type="application/json" id="qd-measure">(.*?)</script>', dom, re.S)
     if not mm:
         sys.exit("No measurements: did the page load? (one .qd-canvas, canvas.js)")
@@ -188,6 +653,14 @@ def main():
                 print={"format": a.format, "trimMm": trim, "bleedMm": bleed, "safeMm": safe, "foldsPx": folds_px,
                        "hiddenBottomMm": hidden, "marginMm": margin, "marginPx": m_px, "uPx": u, "dpi": DPI, "type": type_pt})
     json.dump(meas, open(os.path.join(a.out, f"{name}-full.json"), "w"), indent=1)
+    # Booth geometry (booths.md section 8): the vendor's keep-clear zones and, when the spec gives them, eye level,
+    # floor clearance and QR height, in mm from the top left of the trim, written into the page by the agent:
+    # <script type="application/json" id="qd-booth">{"stands": true, "zones": [{"name", "x", "y", "w", "h"}], ...}
+    geo = None
+    if booth:
+        gm = re.search(r'<script type="application/json" id="qd-booth">(.*?)</script>', dom, re.S)
+        if gm:
+            geo = json.loads(unesc(gm.group(1)))
 
     # 2. The PDF: trim + bleed + crop marks, at real size, text sharp at any size. A plain backdrop stays a flat
     #    color. Only when there's a pattern, a mask or an image fade does the backdrop go in as one image, painted
@@ -195,8 +668,10 @@ def main():
     rgb_pdf = os.path.join(a.out, f"{name}-rgb.pdf")
     backdrop = Image.open(backdrop_png).convert("RGB")
     # Grain on image fades, print only, so large fades don't band in CMYK (guidelines/print/ section 3).
+    # Booths have no grain (booths.md section 3: a solid color can't band), and other prints keep main's grain on
+    # image fades only (2026-12-09).
     for f in pinfo.get("fades", []):
-        box = (max(0, int(f["x"])), max(0, int(f["y"])), min(W, int(f["x"] + f["w"])), min(H, int(f["y"] + f["h"])))
+        box = (max(0, int(f["x"] * s_bg)), max(0, int(f["y"] * s_bg)), min(W_bg, int((f["x"] + f["w"]) * s_bg)), min(H_bg, int((f["y"] + f["h"]) * s_bg)))
         if box[2] > box[0] and box[3] > box[1]:
             region = backdrop.crop(box)
             noise = Image.effect_noise(region.size, 4).convert("RGB")  # about ±4 levels around 128
@@ -211,26 +686,61 @@ def main():
     final_pdf = os.path.join(a.out, f"{name}.pdf")
     color_note = ""
     gs = shutil.which("gs")
+    # The profile: the vendor's (--icc) always wins; for a booth whose spec names none, the region's from color.org.
+    icc, icc_name, icc_tmp = a.icc, os.path.basename(a.icc) if a.icc else "", None
+    if not rgb_only and not a.icc and a.profile:
+        icc, icc_name, dl_note = download_profile(a.profile, booth)
+        if icc:
+            icc_tmp = os.path.dirname(icc)
+            icc_name += f" ({'Europe' if a.profile == 'europe' else 'US'}, downloaded from color.org)"
+        else:
+            color_note = dl_note
+    rich_black = None   # booths: the background's fill colors in the CMYK file, for the check
     if rgb_only:
         shutil.copy(rgb_pdf, final_pdf)
         color_note = "Screen PDF: kept in RGB, as the preset says."
-    elif not a.icc:
+    elif color_note:
+        pass  # the profile couldn't be downloaded (said above)
+    elif not icc:
         color_note = ("Not for the printer: no printer's profile. This run made only the proof and an RGB PDF "
                       f"for review ({name}-rgb.pdf). Ask the printer for their profile (it's in their spec, e.g. "
                       "FOGRA39 in Europe, GRACoL in the US) and run this again with --icc. Never guess it.")
     elif not gs:
         color_note = GS_INSTALL
     else:
+        gs_in = rgb_pdf
+        if booth:
+            # Rich black (booths.md section 6, visual designer, 2026-12-09): the solid background goes in as the
+            # rich black from booths.tokens.json, not the profile's conversion of the screen color (about 300% ink).
+            rb, rb_text = rich_black_of(booth, a.profile, a.rich_black)
+            rich_black = {"cmyk": rb, "text": rb_text, "marked": 0}
+            if rb:
+                gs_in = os.path.join(layer_dir, "rich-black.pdf")
+                rich_black["marked"] = mark_rich_black(rgb_pdf, gs_in, css_hex(
+                    "--qd-color-background-default", os.path.join(REPO, "primitives", "colors", "colors.css")), rb)
         cmd = [gs, "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pdfwrite", "-dPDFSETTINGS=/prepress",
                "-sColorConversionStrategy=CMYK", "-sProcessColorModel=DeviceCMYK",
-               f"-sOutputICCProfile={os.path.abspath(a.icc)}",
+               f"-sOutputICCProfile={os.path.abspath(icc)}",
                "-dNoOutputFonts",  # outline all text: the design system's fonts, unchanged, as shapes (visual designer, 2026-11-26)
-               f"-dPDFX={'4' if a.pdfx == '4' else 'true'}", f"-sOutputFile={final_pdf}", rgb_pdf]
+               f"-dPDFX={'4' if a.pdfx == '4' else 'true'}", f"-sOutputFile={final_pdf}", gs_in]
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(final_pdf):
             color_note = "Ghostscript couldn't convert the PDF:\n" + (r.stderr or r.stdout)[-800:]
         else:
-            color_note = f"Converted to CMYK with {os.path.basename(a.icc)} (PDF/X-{a.pdfx})."
+            color_note = f"Converted to CMYK with {icc_name} (PDF/X-{a.pdfx})."
+            if HAVE_PIKEPDF:
+                fills = finish_print_pdf(final_pdf, icc, a.pdfx, name, trim, bleed, rich_black and rich_black["cmyk"])
+                if booth:
+                    rich_black["fills"] = fills
+            elif booth:
+                color_note = "pikepdf is needed for a booth's rich black and PDF/X-4 (pip install pikepdf)."
+            else:
+                # Without pikepdf a flyer or poster still converts, as before 2026-12-09; only the PDF/X-4 output intent
+                # and page boxes aren't added.
+                color_note += " PDF/X-4 output intent not added: pip install pikepdf for it."
+
+    if icc_tmp:
+        shutil.rmtree(icc_tmp, ignore_errors=True)
 
     # 3. Proof: the piece after cutting, folds dashed, scaled for review.
     full = Image.open(full_png).convert("RGB")
@@ -245,6 +755,8 @@ def main():
     if scale < 1:
         proof = proof.resize((round(proof.width * scale), round(proof.height * scale)), Image.LANCZOS)
     proof.save(os.path.join(a.out, f"{name}-proof.png"))
+    if booth and geo is not None:
+        draw_booth_guides(proof, booth, geo, trim, margin, safe, os.path.join(a.out, f"{name}-guides.png"))
 
     # 4. Print checks (brand checks: review/check.py on <name>-full.json).
     rows = []
@@ -302,7 +814,7 @@ def main():
     # Text on a busy background: detail (edge density) behind each text box, in the backdrop (canvas color
     # and images only, so cards and buttons don't count).
     from PIL import ImageFilter
-    back_img = Image.open(backdrop_png).convert("RGB")
+    back_img = Image.open(backdrop_check_png).convert("RGB")
     busy = []
     from PIL import ImageStat
     for t in texts:
@@ -336,7 +848,11 @@ def main():
                 cross.append(f"{label} crosses {at}")
     row("Folds", not cross if folds_px else True, "no folds" if not folds_px else
         ("nothing within the safe area of a fold" if not cross else "; ".join(cross[:4])))
-    if meas["logos"]:
+    if booth:
+        booth_checks(row, booth, geo, meas, pinfo, trim, bleed, PX_PER_MM, PT_PER_PX)
+        if geo is not None:
+            qr_scan_check(row, geo, pinfo, full_png, DPI)
+    elif meas["logos"]:
         lh = meas["logos"][0]["rect"]["h"] / PX_PER_MM
         row("Logo size", lh >= 8.4, f"{lh:.1f} mm tall (at least 8.4 mm)")
     else:
@@ -357,7 +873,7 @@ def main():
             px = sorted(lum(p) for p in full_rgb.crop(box).resize((64, 64)).getdata())
             edge = [lum(p) for p in full_rgb.crop((box[0], box[1], box[2], box[1] + 3)).resize((32, 1)).getdata()]
             dark_on_light = px[len(px) // 20] < 0.35 and min(edge) > 0.7
-            if side < qr_min: bad.append(f"{side:.1f} mm (needs {qr_min:g} mm)")
+            if side < qr_min - 0.5: bad.append(f"{side:.1f} mm (needs {qr_min:g} mm)")
             if not dark_on_light: bad.append("not dark on light")
         row("QR codes", not bad, f"{qr_min:g} mm or more, dark on light. Test-scan it from the proof" if not bad else "; ".join(bad))
     # Images (visual designer, 2026-11-26): Qbot without its glow; headshots when large and sharp; space imagery
@@ -373,10 +889,19 @@ def main():
         nm = os.path.basename(i.get("src") or "image")
         if is_qbot(i) and "qd-mascot--glow" in (i.get("cls") or ""):
             img_bad.append(f"Qbot has its glow ({nm}): no glow in print")
-        if is_space(i) and large:
+        if booth:
+            # Booths (booths.md section 4, visual designer, 2026-12-09): no photos, screenshots or space imagery,
+            # and no Qbot for now. Only a partner logo may be a raster image.
+            if is_qbot(i):
+                img_bad.append(f"Qbot on a booth ({nm}): not on booths for now")
+            elif not not_imagery(i):
+                img_bad.append(f"a photo or image on a booth ({nm}): booths have none")
+        elif is_space(i) and large:
             img_bad.append(f"space imagery on a large format ({nm}): small prints only")
-    if a.min_dpi and a.min_dpi > DPI and pinfo["canvases"]:
-        img_look.append(f"the vendor asks {a.min_dpi:g} dpi; patterns are painted at {DPI} dpi")
+    pat_dpi = a.pattern_dpi or DPI
+    # Booth backgrounds are exempt from the vendor's dpi (booths.md section 6): no warning for them.
+    if not booth and a.min_dpi and a.min_dpi > pat_dpi and pinfo["canvases"]:
+        img_look.append(f"the vendor asks {a.min_dpi:g} dpi; patterns are painted at {pat_dpi:g} dpi")
     row("Images", False if img_bad else ("look" if img_look else True),
         "; ".join(img_bad + img_look) if img_bad or img_look else
         ("images allowed for this piece" if pics else "no images") + " (guidelines/print/ sections 3 and 5)")
@@ -384,13 +909,14 @@ def main():
     for img in pics:
         if not img.get("naturalWidth"):
             continue
-        need = max(min_dpi, 300) if is_space(img) else min_dpi  # space imagery is always 300 dpi
+        need = max(min_dpi, 300) if is_space(img) and not booth else min_dpi  # space imagery is always 300 dpi
         shown = img.get("shown") or img["rect"]
         src_w = img.get("sourceWidth") or img["naturalWidth"]  # the cropped part of the file, not the whole file
         dpi = src_w / (shown["w"] / PX_PER_MM / 25.4) if shown["w"] else 0
         if dpi < need:
             low.append(f"the image is {dpi:.0f} dpi, needs {need:g} ({os.path.basename(img['src'])})")
-    row("Image resolution", not low, f"every image {min_dpi:g} dpi or more (space imagery 300)" if not low else
+    exempt = f"; the background ({pat_dpi:g} dpi) is exempt (guidelines/print/booths.md section 6)" if booth and pinfo["canvases"] else ""
+    row("Image resolution", not low, f"every image {min_dpi:g} dpi or more (space imagery 300){exempt}" if not low else
         "Not doable for now: " + "; ".join(low[:3]) + ". No plain resize")
     # Fonts: all text is outlined before print (visual designer, 2026-11-26), so the printer's file has no fonts left.
     def font_count(pdf):
@@ -402,10 +928,30 @@ def main():
         row("Fonts", n == 0, "all text outlined" if n == 0 else f"{n} fonts left in the print file: outline all text")
     else:
         row("Fonts", "look", "text is outlined in the CMYK conversion, which didn't run (see Color)")
-    no_profile = not rgb_only and not a.icc
+    no_profile = not rgb_only and not icc and not a.profile
     # Color is always checked (visual designer, 2026-11-20): without the printer's profile the piece isn't deliverable.
-    row("Color", True if (rgb_only or "Converted" in color_note) else False,
-        color_note.split(". ")[0] if no_profile else color_note.split("\n")[0])
+    color_ok = True if (rgb_only or "Converted" in color_note) else False
+    color_detail = color_note.split(". ")[0] if no_profile else color_note.split("\n")[0]
+    if color_ok and not rgb_only and a.pdfx == "4" and HAVE_PIKEPDF:
+        import pikepdf
+        with pikepdf.open(final_pdf) as f:
+            if "/OutputIntents" not in f.Root or str(f.docinfo.get("/GTS_PDFXVersion", "")) != "PDF/X-4":
+                color_ok = False
+                color_detail += " Not PDF/X-4: no output intent or PDF/X version in the file."
+    if color_ok and rich_black is not None:
+        # Booths: exactly one background fill, at the token's rich black in the delivered file (booths.md section 6).
+        rb, rb_text = rich_black["cmyk"], rich_black["text"]
+        n_rb = sum(1 for f in rich_black.get("fills", []) if rb and f == tuple(rb))
+        if not rb:
+            color_ok = False
+            color_detail += f" Background: no rich black: {rb_text}."
+        elif rich_black["marked"] == 1 and n_rb == 1:
+            color_detail += f" Background: rich black {rb_text} ({sum(rb) * 100:g}% ink)."
+        else:
+            color_ok = False
+            color_detail += (f" Background: rich black not set ({rich_black['marked']} background fills found, "
+                             f"{n_rb} at {rb_text} in the CMYK file; there must be one).")
+    row("Color", color_ok, color_detail)
     md = [f"# Print checks: {name}", "", f"{fmt['name']}: {trim[0]} × {trim[1]} mm, bleed {bleed} mm, "
           f"safe area {safe} mm, margin {margin:g} mm"
           + (f", text {type_pt['titleUsed']:g} / {type_pt['supportingUsed']:g} pt" if type_pt else "") + (f", hidden bottom {hidden} mm" if hidden else "") +

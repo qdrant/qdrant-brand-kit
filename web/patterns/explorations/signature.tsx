@@ -33,7 +33,7 @@ const SPACE: PatternNote = {
 }
 const OWN: PatternNote = {
   rule: "Patterns come from the brand",
-  source: "brand-assets/imagery/styles/default/references; web/guidelines.ts, Patterns and effects",
+  source: "brand-assets/imagery V1 Default references (removed 2026-12-09, replaced by brand-assets/imagery-scifi); web/guidelines.ts, Patterns and effects",
   text: "Drawn from the brand's own image references (night skies over dunes), not a third party's. Stars never sit under letters (a text guard inside the shader); the sky's light and the grain do.",
 }
 const LED: PatternNote = {

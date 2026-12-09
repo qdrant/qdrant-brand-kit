@@ -152,7 +152,7 @@ export function EdgePage() {
         marker="none"
       />
       <Steps
-        layout="cells"
+        layout="row"
         header={{
           kicker: edgeSteps.kicker,
           title: edgeSteps.title,

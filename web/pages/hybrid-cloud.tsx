@@ -73,7 +73,7 @@ export function HybridCloudPage() {
         header={{ ...hybridArchitecture.header, title: "How Your Cluster Connects to Qdrant Cloud" }}
       />
       <Steps
-        layout="cells"
+        layout="row"
         header={{
           kicker: hybridSteps.kicker,
           title: hybridSteps.title,

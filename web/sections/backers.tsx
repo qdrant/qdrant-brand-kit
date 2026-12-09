@@ -50,8 +50,9 @@ export function Backers({ header, investors, links = [], theme, surface, pattern
             <li key={`md-${k}`} aria-hidden className="hidden md:block" />
           ))}
         </ul>
+        {/* The funding line sits at the grid's right edge from sm (design lead, 2026-12-05), on phones stacked at the left. */}
         {links.length > 0 && (
-          <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
+          <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-end sm:gap-x-8">
             {links.map((link) => (
               <li key={link.href}>
                 <ArrowLink href={link.href} className="text-sm">

@@ -70,7 +70,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Brand, across creatives: about 7 in 10 indigo, 2 in 10 dark neutral, 1 in 10 amaranth.",
-        text: "This is the color ratio guidelines/README.md left to be defined. Teal stays on hold.",
+        text: "This is the color ratio guidelines/README.md left to be defined. Teal is approved (visual designer, 2026-12-08); its share isn't set yet, so offer it like amaranth and use it only with a yes.",
       },
       {
         lead: "Website and product: neutral carries the page.",

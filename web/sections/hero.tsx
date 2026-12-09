@@ -100,11 +100,11 @@ export function Hero({
   const mediaEl = visual && visualFrame === "none" ? (
     <div className={cn("w-full max-w-full", centered ? "mx-auto [&>*]:mx-auto" : "justify-self-center lg:justify-self-end")}>{visual}</div>
   ) : visual ? (
-    <div className={cn("web-tray w-fit max-w-full rounded-[calc(var(--radius-xl)+6px)]", centered ? "mx-auto" : "justify-self-center lg:justify-self-end")}>
+    <div className={cn("web-tray w-fit max-w-full rounded-[calc(var(--radius-xl)+4px)]", centered ? "mx-auto" : "justify-self-center lg:justify-self-end")}>
       <div className="web-plate overflow-hidden rounded-xl">{visual}</div>
     </div>
   ) : media === "none" ? null : (
-      <div className="web-tray w-full rounded-[calc(var(--radius-xl)+6px)]">
+      <div className="web-tray w-full rounded-[calc(var(--radius-xl)+4px)]">
         {media === "code" ? (
           <CodePanel title="quickstart.py" code={quickstartQuery} className="web-plate w-full" />
         ) : (
@@ -166,7 +166,7 @@ export function Hero({
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-16">
         <div className="flex flex-col gap-8">
           {snippetEl && <div className="flex">{snippetEl}</div>}
-          <SectionHeader as="h1" layout="split" kicker={kicker} title={title} description={description} actions={actions} className="lg:grid-cols-1 xl:grid-cols-[3fr_2fr] xl:gap-(--qd-spacing-64)" />
+          <SectionHeader as="h1" layout="split" kicker={kicker} title={title} description={description} actions={actions} className="lg:grid-cols-1 xl:grid-cols-[3fr_2fr] xl:gap-x-(--web-split-gap)" />
           {(pills || note) && <div className="flex flex-col items-start gap-6 lg:items-end">{extras}</div>}
         </div>
         {mediaEl && <div className="w-full [&>.web-tray]:w-full">{mediaEl}</div>}
@@ -199,7 +199,7 @@ export function Hero({
 
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-24">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap) *:min-w-0">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-x-(--web-split-gap) *:min-w-0">
         <div className="flex flex-col items-start gap-6">
           {snippetEl}
           <SectionHeader as="h1" kicker={kicker} title={title} description={description} actions={actions} />

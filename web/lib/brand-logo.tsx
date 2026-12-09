@@ -23,7 +23,7 @@ export function BrandLogo({
   style,
 }: {
   id: string
-  // The area in px² every logo gets, between 14 and `max` px tall.
+  // The area in px² every logo gets, between 16 (the logo rule's floor, 2026-12-05) and `max` px tall.
   optical?: { area: number; max: number }
   decorative?: boolean
   className?: string
@@ -32,7 +32,7 @@ export function BrandLogo({
   const logo = byId.get(id)
   if (!logo) return null
   const ratio = logo.width / logo.height
-  const height = optical ? Math.round(Math.min(optical.max, Math.max(14, Math.sqrt(optical.area / ratio)))) : undefined
+  const height = optical ? Math.round(Math.min(optical.max, Math.max(16, Math.sqrt(optical.area / ratio)))) : undefined
   const mask = `url(${ASSETS}/logos/${logo.id}.svg)`
   return (
     <span

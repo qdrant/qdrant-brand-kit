@@ -74,7 +74,7 @@ export function SecurityPage() {
         <Cta layout="band" title={compare.title} primary={compare.link} />
       )}
       <Faq
-        layout="narrow"
+        layout="split"
         header={{ title: securityFaq.title }}
         items={securityFaq.items}
       />

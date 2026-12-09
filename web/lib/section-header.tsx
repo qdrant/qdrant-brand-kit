@@ -3,8 +3,24 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Inline } from "./inline"
+import { ActionGroup } from "./link-button"
 import { heading, type } from "./type"
-import { Node } from "./node"
+import { Cube } from "./node"
+
+// A hyphenated word in a title never breaks at its hyphen (design lead, 2026-12-05): "High-" alone at a line's end reads
+// as a broken word, so "High-Performance" wraps as one word.
+function whole(title: React.ReactNode): React.ReactNode {
+  if (typeof title !== "string" || !/\S-\S/.test(title)) return title
+  return title.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  )
+}
 
 // The heading block that opens most sections (2026-11-21): an optional kicker in mono capitals, the title, a
 // line or two of text, and actions.
@@ -37,13 +53,20 @@ export function SectionHeader({
   // lines. A centered block grows wider for balance instead, still counted in characters (web.css): the title up to
   // about 45 at its own size, the text up to about 77.
   const centered = align === "center"
-  const box = Heading === "h1" || centered ? undefined : "max-w-(--web-measure) text-(length:--qd-font-size-18)"
-  // The kicker starts with a node, the same hexagon as where the page's lines meet (web.css), centered on the
-  // kicker's first line, however many lines it takes (design lead, 2026-11-24).
+  // A heading with no text beside or under it (only a kicker, or an action) takes more width (design lead,
+  // 2026-12-05): there's no lead to keep in step with, so the title wraps at its own measure, about 45 characters at
+  // its size (--web-measure-title, the centered title's), and a split header without its text on the right becomes
+  // the action layout, the title on the left and the action pinned right, instead of half the width.
+  const wide = !description && Heading !== "h1" && !centered
+  const shape = wide && layout === "split" ? "action" : layout
+  const box = Heading === "h1" || centered ? undefined : wide ? "min-w-0" : "max-w-(--web-measure) text-(length:--qd-font-size-18)"
+  const titleWidth = wide && "max-w-(--web-measure-title)"
+  // The kicker starts with the brandmark's cube (Cube, design lead, 2026-12-03; the lines' hexagon node until then),
+  // centered on the kicker's first line, however many lines it takes (design lead, 2026-11-24).
   const kickerEl = kicker ? (
     <p className={cn(type.kicker, "flex items-start gap-2.5")}>
       <span className="flex h-[1lh] shrink-0 items-center">
-        <Node blink />
+        <Cube />
       </span>
       {kicker}
     </p>
@@ -55,30 +78,30 @@ export function SectionHeader({
     </p>
   ) : null
 
-  if (layout === "split") {
+  if (shape === "split") {
     return (
-      <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)", className)}>
+      <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-x-(--web-split-gap)", className)}>
         <div className="flex flex-col gap-4">
           {kickerEl}
-          <Heading className={titleClass}>{title}</Heading>
+          <Heading className={titleClass}>{whole(title)}</Heading>
         </div>
         <div className="flex flex-col justify-end gap-6">
           {descriptionEl}
-          {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+          {actions && <ActionGroup className="flex flex-wrap gap-3">{actions}</ActionGroup>}
         </div>
       </div>
     )
   }
 
-  if (layout === "action") {
+  if (shape === "action") {
     return (
       <div className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
-        <div className={cn("flex flex-col gap-4", box ?? "max-w-2xl")}>
+        <div className={cn("flex flex-col gap-4", box ?? "max-w-2xl", wide && "md:flex-1")}>
           {kickerEl}
-          <Heading className={titleClass}>{title}</Heading>
+          <Heading className={cn(titleClass, titleWidth)}>{whole(title)}</Heading>
           {descriptionEl}
         </div>
-        {actions && <div className="flex shrink-0 flex-wrap gap-3">{actions}</div>}
+        {actions && <ActionGroup className="flex shrink-0 flex-wrap gap-3">{actions}</ActionGroup>}
       </div>
     )
   }
@@ -93,10 +116,10 @@ export function SectionHeader({
       )}
     >
       {kickerEl}
-      <Heading className={cn(titleClass, centered && "max-w-(--web-measure-title)")}>{title}</Heading>
+      <Heading className={cn(titleClass, (centered || wide) && "max-w-(--web-measure-title)")}>{whole(title)}</Heading>
       {descriptionEl}
       {actions && (
-        <div className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</div>
+        <ActionGroup className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</ActionGroup>
       )}
     </div>
   )

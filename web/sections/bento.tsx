@@ -195,7 +195,6 @@ export function Bento({
             return (
               <Plate
                 as="li"
-                simple
                 key={card.title}
                 className={cn(
                   "flex flex-col rounded-xl",
@@ -284,7 +283,7 @@ export function Bento({
             >
               {(list?.items ?? []).map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="web-icon-tile web-tone-indigo mt-0.5 grid size-5 shrink-0 place-items-center rounded-full">
+                  <span className="web-icon-tile web-tone-teal mt-0.5 grid size-5 shrink-0 place-items-center rounded-full">
                     <Check className="size-3" aria-hidden />
                   </span>
                   <span className={cn(type.body, "text-foreground")}>

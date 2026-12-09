@@ -132,15 +132,15 @@ export const cloudCustomers = {
 }
 
 // Customers: the page's heading, with Deutsche Telekom's story as the featured one (its line from the Customers
-// hero, Arun Joseph's quote from the case study, the figures from the Cloud page's card).
+// hero, the figures from the Cloud page's card; no quote, design lead, 2026-12-03).
 export const featuredStory = {
   kicker: "Customer Case Studies",
   title: "Explore What Leading Teams Build with Qdrant",
   action: { label: "Talk to Sales", href: "/contact-us/" },
   story: {
     company: "Deutsche Telekom",
+    logo: "telekom",
     summary: "Built a multi-agent PaaS powering 2M+ conversations across 10 countries, cutting agent dev time from 15 days to 2.",
-    quote: telekomResult.quote,
     metrics: [
       { value: "7x Faster", label: "Production Time" },
       { value: "2M+", label: "AI conversations served" },

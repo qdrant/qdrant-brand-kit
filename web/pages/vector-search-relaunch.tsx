@@ -4,8 +4,8 @@ import { builders } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
 import { engineTabs, research, runCommands, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
-import { Changelog } from "../sections/changelog"
 import { Cta } from "../sections/cta"
+import { FeatureGrid } from "../sections/feature-grid"
 import { FeatureTabs } from "../sections/feature-tabs"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
@@ -62,7 +62,13 @@ export function VectorSearchRelaunchPage() {
         visual={<CodePanel title="Terminal" code={runCommands} language="shell" className="w-[480px] max-w-full" />}
         visualFrame="none"
       />
-      <Changelog layout="compact" header={{ title: research.title, description: research.description, action: research.action }} items={research.items} />
+      {/* The research timeline as index rows: main removed the changelog's compact layout (design lead, 2026-12-05). */}
+      <FeatureGrid
+        appearance="index"
+        marker="none"
+        header={{ title: research.title, description: research.description, action: research.action }}
+        items={research.items.map((r) => ({ tag: `${r.version} · ${r.date}`, title: r.title ?? r.version, text: r.changes[0]?.text, link: r.links[0] }))}
+      />
       <FeatureTabs
         autoplay={8000}
         header={{ title: engineTabs.title, description: engineTabs.description }}

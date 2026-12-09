@@ -331,6 +331,7 @@ export function PageBuilder() {
             style={{ width: width * scale, height: height * scale }}
           >
             <iframe
+              allow="clipboard-write"
               ref={frame}
               title="Page preview"
               scrolling="no"

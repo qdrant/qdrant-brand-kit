@@ -228,6 +228,7 @@ function AddCollectionCard({
       </CardContent>
       <CardFooter className="justify-end gap-2 border-t">
         <Button
+          size="sm"
           variant="ghost"
           className="text-destructive"
           onClick={onDiscard}
@@ -235,6 +236,7 @@ function AddCollectionCard({
           Discard
         </Button>
         <Button
+          size="sm"
           variant="outline"
           disabled={!collection}
           onClick={() => collection && onAdd({ collection, write })}
@@ -312,10 +314,13 @@ export function CreateApiKeyCard({
               onValueChange={(v) => v[0] && setGlobal(v[0] === "global")}
               className="grid w-full grid-cols-2"
             >
-              <ToggleGroupItem value="global" className={pressed}>
+              <ToggleGroupItem value="global" className={cn("h-8", pressed)}>
                 Global Access
               </ToggleGroupItem>
-              <ToggleGroupItem value="collection" className={pressed}>
+              <ToggleGroupItem
+                value="collection"
+                className={cn("h-8", pressed)}
+              >
                 Collection Access
               </ToggleGroupItem>
             </ToggleGroup>
@@ -396,6 +401,7 @@ export function CreateApiKeyCard({
       </CardContent>
       <CardFooter className="justify-end gap-2 border-t">
         <Button
+          size="sm"
           variant="ghost"
           className="text-destructive"
           onClick={onDiscard}
@@ -403,6 +409,7 @@ export function CreateApiKeyCard({
           Discard
         </Button>
         <Button
+          size="sm"
           disabled={!ready}
           onClick={() =>
             onCreate?.({
@@ -450,7 +457,7 @@ export function ApiKeyCreatedCard({
       <CardHeader>
         <Badge
           variant="outline"
-          className="w-fit border-transparent bg-(--qd-color-blue-500)/16 text-(--qd-color-blue-300) light:bg-(--qd-color-blue-50) light:text-(--qd-color-blue-700)"
+          className="w-fit border-transparent bg-(--qd-color-blue-500)/16 text-(--qd-color-blue-300) dark:bg-(--qd-color-blue-500)/16 light:bg-(--qd-color-blue-50) light:text-(--qd-color-blue-700)"
         >
           <span aria-hidden className="size-1.5 rounded-full bg-current" />
           Step 1 of 2
@@ -517,10 +524,12 @@ export function ApiKeyCreatedCard({
         </p>
       </CardContent>
       <CardFooter className="justify-end gap-2 border-t">
-        <Button variant="outline" onClick={onDone}>
+        <Button size="sm" variant="outline" onClick={onDone}>
           Skip
         </Button>
-        <Button onClick={onDone}>Continue</Button>
+        <Button size="sm" onClick={onDone}>
+          Continue
+        </Button>
       </CardFooter>
     </Card>
   )
@@ -536,7 +545,7 @@ export function ApiKeysTab({ cluster }: { cluster: Cluster }) {
         <p className="text-lg font-semibold">
           Manage API Keys to Access Your Database Cluster
         </p>
-        <Button onClick={() => setStep("create")}>
+        <Button size="sm" onClick={() => setStep("create")}>
           Create
           <Plus aria-hidden />
         </Button>

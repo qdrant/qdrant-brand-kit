@@ -24,6 +24,7 @@ export const contact = defineSection<ContactProps>({
       "The form isn't wired: it goes nowhere until a page connects it.",
       "Card icons sit on tiles in color, never amaranth.",
       "The title is the page's H1.",
+      "The form sits 96px from the content beside it from lg, like the sign-up form's, wider than the website's 64px between blocks side by side (design lead, 2026-12-05).",
     ],
     anatomy: [
       { part: "Intro", note: "Title and the line with the response time." },

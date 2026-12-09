@@ -109,7 +109,14 @@ def check_one(m, rules):
     shapes, cr, logo_h = rules
     res = []
 
+    # Booths (guidelines/print/booths.md section 8, visual designer, 2026-12-09): print.py runs the booth's own size,
+    # logo and layout checks. The social-post ones (grid, title size by length, logo size, icons) don't apply.
+    booth = (m.get("print") or {}).get("format") == "booth"
+    BOOTH_SKIP = {"On the grid", "Title size by length", "Supporting size", "Logo", "Icons"}
+
     def add(name, ok, detail, src):
+        if booth and name in BOOTH_SKIP:
+            ok, detail, src = "n/a", "booths: checked by print.py instead", "guidelines/print/booths.md section 8"
         res.append({"check": name, "result": "pass" if ok is True else ("fail" if ok is False else ok),
                     "detail": detail, "rule": src})
 

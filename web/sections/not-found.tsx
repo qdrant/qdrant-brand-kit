@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
-import { LinkButton } from "../lib/link-button"
+import { ActionGroup, LinkButton } from "../lib/link-button"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
 
@@ -51,7 +51,7 @@ export function NotFound({ code = "404", title, help, primary, secondary, theme,
         )}
       </div>
       {(primary || secondary) && (
-        <div className="flex flex-wrap justify-center gap-3">
+        <ActionGroup className="flex flex-wrap justify-center gap-3">
           {primary && (
             <LinkButton href={primary.href} size="lg">
               {primary.label}
@@ -62,7 +62,7 @@ export function NotFound({ code = "404", title, help, primary, secondary, theme,
               {secondary.label}
             </LinkButton>
           )}
-        </div>
+        </ActionGroup>
       )}
     </Section>
   )

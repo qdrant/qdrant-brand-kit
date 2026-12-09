@@ -27,12 +27,12 @@ export const featureRows = defineSection<FeatureRowsProps>({
     use: ["Two to five features that each need a visual: a diagram, a screenshot, a short demo."],
     rules: [
       "Rows alternate sides; never two media on the same side in a row.",
-      "Each row has a title one step under the section's H2 (heading.row: 20px on phones, 24px from md, 32px from lg), one or two lines and a link, and no number; an icon on a tile only when the row has one (design lead, 2026-12-01).",
+      "Each row has a title one step under the section's H2 (heading.row: 20px on phones, 24px from md, 32px from lg), one or two lines and its link as a secondary button (design lead, 2026-12-04; a text link before), and no number; an icon on a tile only when the row has one (design lead, 2026-12-01).",
       "Media sit on a plate in a tray. A placeholder is for review only.",
     ],
     anatomy: [
       { part: "Heading", note: "Split: title on the left, description on the right." },
-      { part: "Row", note: "Optional icon, title, text and link beside the media." },
+      { part: "Row", note: "Optional icon, title, text and a secondary button beside the media." },
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block. Optional: without it each row's title is an h2, and a single row is the whole section (its tag as the kicker, its title at section size, its link as a button)." },
