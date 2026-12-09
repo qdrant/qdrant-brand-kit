@@ -45,7 +45,7 @@ import {
 // carries. Copy in content/vector-search-relaunch.ts.
 
 const versions = [
-  { id: "research", label: "Research (Dec 4)" },
+  { id: "research", label: "As of Dec 4" },
   { id: "pillars", label: "Pillars" },
   { id: "timeline", label: "Timeline" },
 ] as const
