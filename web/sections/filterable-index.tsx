@@ -10,7 +10,9 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { customerLogos } from "../content/customer-logos"
 import type { DirectoryItem, FacetGroup } from "../content/listings"
+import { ASSETS } from "../lib/assets"
 import { CustomerLogo } from "../lib/customer-logo"
+import { MonoImage } from "../lib/mono-image"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
@@ -68,7 +70,7 @@ export function FilterableIndex({
   const results = React.useMemo(() => {
     const q = query.trim().toLowerCase()
     return items.filter((item) => {
-      if (q && !`${item.name} ${item.title}`.toLowerCase().includes(q)) return false
+      if (q && !`${item.name} ${item.title} ${item.text ?? ""} ${item.tag ?? ""}`.toLowerCase().includes(q)) return false
       return Object.entries(selected).every(
         ([group, values]) => values.length === 0 || values.some((v) => item.facets[group]?.includes(v))
       )
@@ -186,37 +188,7 @@ export function FilterableIndex({
           <ul className={cn(view === "grid" ? "grid gap-4 sm:grid-cols-2 xl:grid-cols-3" : "flex flex-col gap-3")}>
             {shown.map((item) => (
               <li key={item.href} className="flex">
-                <Plate
-                  as="a"
-                  href={item.href}
-                  className={cn(
-                    "group flex flex-1 rounded-xl outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
-                    view === "grid" ? "flex-col gap-4 p-5" : "flex-col gap-2 p-5 md:flex-row md:items-center md:gap-6"
-                  )}
-                >
-                  {/* The company's logo in its colors on light and in white on dark, where most color files lose their
-                      dark parts (design lead, 2026-12-05); its name stands in when the library has no logo for it (Bloop,
-                      whose logo on the site is a PNG). */}
-                  <span className={cn("flex h-8 items-center", view === "list" && "md:w-44 md:shrink-0")}>
-                    {item.logo && customerLogos.some((l) => l.id === item.logo) ? (
-                      <>
-                        <CustomerLogo id={item.logo} version="color" className="hidden w-auto max-w-36 light:block" style={{ height: logoHeight(item.logo) }} />
-                        <CustomerLogo id={item.logo} version="light" className="w-auto max-w-36 light:hidden" style={{ height: logoHeight(item.logo) }} />
-                      </>
-                    ) : (
-                      <span className="font-display text-lg font-normal tracking-tight text-foreground">{item.name}</span>
-                    )}
-                  </span>
-                  {/* The title one weight under the website's headings, regular instead of medium, so the logo above it
-                      leads (design lead, 2026-12-05). */}
-                  <h3 className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
-                    {item.title}
-                  </h3>
-                  <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>
-                    {item.facets.industry?.[0] && <span className="font-mono uppercase">{item.facets.industry[0]}</span>}
-                    {item.meta && <span className="ml-auto">{item.meta}</span>}
-                  </div>
-                </Plate>
+                {item.image ? <DemoCard item={item} view={view} /> : <CustomerCard item={item} view={view} />}
               </li>
             ))}
           </ul>
@@ -224,5 +196,95 @@ export function FilterableIndex({
 
       </div>
     </Section>
+  )
+}
+
+// A link off the site opens in a new tab, as everywhere on the website.
+const external = (href: string) => (/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})
+
+// A customer story's card: the whole card is its link.
+function CustomerCard({ item, view }: { item: DirectoryItem; view: "grid" | "list" }) {
+  const tag = item.tag ?? item.facets.industry?.[0]
+  return (
+    <Plate
+      as="a"
+      href={item.href}
+      {...external(item.href)}
+      className={cn(
+        "group flex flex-1 rounded-xl outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
+        view === "grid" ? "flex-col gap-4 p-5" : "flex-col gap-2 p-5 md:flex-row md:items-center md:gap-6"
+      )}
+    >
+      {/* The company's logo in its colors on light and in white on dark, where most color files lose their
+          dark parts (design lead, 2026-12-05); its name stands in when the library has no logo for it (Bloop,
+          whose logo on the site is a PNG). */}
+      <span className={cn("flex h-8 items-center", view === "list" && "md:w-44 md:shrink-0")}>
+        {item.logo && customerLogos.some((l) => l.id === item.logo) ? (
+          <>
+            <CustomerLogo id={item.logo} version="color" className="hidden w-auto max-w-36 light:block" style={{ height: logoHeight(item.logo) }} />
+            <CustomerLogo id={item.logo} version="light" className="w-auto max-w-36 light:hidden" style={{ height: logoHeight(item.logo) }} />
+          </>
+        ) : (
+          <span className="font-display text-lg font-normal tracking-tight text-foreground">{item.name}</span>
+        )}
+      </span>
+      {/* The title one weight under the website's headings, regular instead of medium, so the logo above it
+          leads (design lead, 2026-12-05). */}
+      <h3 className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
+        {item.title}
+      </h3>
+      <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>
+        {tag && <span className="font-mono uppercase">{tag}</span>}
+        {item.meta && <span className="ml-auto">{item.meta}</span>}
+      </div>
+    </Plate>
+  )
+}
+
+// A demo's card (2026-12-05, the Demo page): the screenshot of the running app on top, its title (the link to the
+// demo, stretched over the card so the whole card opens it), its line, then its category and a link to its code on
+// GitHub in the footer, like qdrant.tech's demo cards. The GitHub link sits above the stretched link, so it stays its
+// own target. In the list, the screenshot is a small cover beside the text from md.
+function DemoCard({ item, view }: { item: DirectoryItem; view: "grid" | "list" }) {
+  const tag = item.tag ?? item.facets.industry?.[0]
+  return (
+    <Plate
+      className={cn(
+        "group relative flex flex-1 rounded-xl p-5 has-[a:focus-visible]:ring-(length:--qd-ui-focus-width) has-[a:focus-visible]:ring-(--qd-ui-focus-color)",
+        view === "grid" ? "flex-col gap-4" : "flex-col gap-4 md:flex-row md:items-center md:gap-6"
+      )}
+    >
+      <img
+        src={item.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width={800}
+        height={296}
+        className={cn("aspect-[200/74] w-full rounded-lg border border-(--web-line) object-cover", view === "list" && "md:w-56 md:shrink-0")}
+      />
+      <div className="flex flex-1 flex-col gap-2 self-stretch">
+        <h3 className={cn(heading.card, "leading-snug group-hover:text-(--web-link)")}>
+          <a href={item.href} {...external(item.href)} className="outline-none after:absolute after:inset-0 after:rounded-xl">
+            {item.title}
+          </a>
+        </h3>
+        {item.text && <p className={type.small}>{item.text}</p>}
+        <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, "mt-auto border-t border-(--web-line) pt-3")}>
+          {tag && <span className="font-mono uppercase">{tag}</span>}
+          {item.github && (
+            <a
+              href={item.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${item.name} on GitHub`}
+              className="relative z-10 ml-auto grid size-8 place-items-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)"
+            >
+              <MonoImage src={`${ASSETS}/social/github.svg`} label="GitHub" className="size-4" />
+            </a>
+          )}
+        </div>
+      </div>
+    </Plate>
   )
 }
