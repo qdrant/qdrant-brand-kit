@@ -10,15 +10,15 @@
   "margin": { "$value": "8% of the short side, at least 1.5 x safe", "$description": "Print margin (README.md section 2); also the logo's clear space" },
   "type": {
     "title": { "$value": 440, "$description": "pt, the largest the heading may be; it shrinks until its longest word fits its column" },
-    "titleMin": { "$value": 360, "$description": "pt, about 90 mm cap height (to confirm: the WCNA26 tagline landed at 382 pt, 96 mm)" },
-    "titleSteps": { "$value": [320, 360, 400, 440], "$description": "pt: the heading takes the largest step whose longest word fits its column (review/booth/booth.js fitHeading)" },
+    "titleMin": { "$value": 360, "$description": "pt, about 90 mm cap height. Never smaller: if the longest word doesn't fit, ask for shorter copy (visual designer, 2026-12-09)" },
+    "titleSteps": { "$value": [360, 400, 440], "$description": "pt: the heading takes the largest step whose longest word fits its column (review/booth/booth.js fitHeading)" },
     "supporting": { "$value": 128, "$description": "pt, about 32 mm cap height: supporting text, stats and labels" },
     "capRatio": { "$value": 0.71, "$description": "Mona Sans cap height / font size, for the size checks" }
   },
   "logo": {
     "file": "brand-assets/logo/qdrant-logo-white.svg",
     "heightShare": { "$value": 0.062, "$description": "Logo height as a share of a wall's height: 5.9 in on the 95 in WCNA26 wall, 20% smaller than the first test (visual designer, 2026-11-27)" },
-    "counterHeightShare": { "$value": 0.12, "$description": "On counters and cabinets (to confirm: the first test's 170 mm on a 36 in cabinet was too big)" }
+    "counterHeightShare": { "$value": 0.12, "$description": "On counters and cabinets, front only; a wrap gets a 👀 and the agent asks where the folds are (visual designer, 2026-12-09)" }
   },
   "eyeLevel": {
     "band": { "$value": [48, 72], "$description": "in from the floor, standing walls" },
@@ -29,6 +29,8 @@
     "fromFloor": { "$value": [1000, 1600], "$description": "mm, where its center sits" }
   },
   "background": {
+    "richBlack": { "$value": "C40 M0 Y0 K100", "$description": "The solid background in the CMYK file, 140% ink, instead of the profile's conversion of the screen color (visual designer, 2026-12-09)" },
+    "sparseLooks": { "$value": ["generative-burst-pattern", "generative-hexagon-pattern"], "$description": "Read as nearly empty from a few meters on a wall: the agent tells the requester, who may keep it (visual designer, 2026-12-09)" },
     "base": { "color": "{color.background.default}", "$description": "One solid color, the dark theme's page color. No gradient, no Motion Streaks (visual designer, 2026-12-09)" },
     "looks": ["generative-rings-pattern", "generative-pulse-pattern", "generative-hexagon-pattern", "generative-burst-pattern", "generative-dash-pattern"],
     "lookAsLayer": { "$description": "No background at all: settings.background null, every colorway backdrop null, engine backdrop 'none'" },
@@ -53,12 +55,17 @@
     "guides": ["safe", "margin", "keepClear", "eyeLevel", "floorClear"]
   },
   "final": {
-    "layoutDpi": { "$value": 20, "$description": "Layout and checks. Text, logo, QR code and the look are vector; the background is painted at background.paintDpi and enlarged" },
+    "layoutDpi": { "$value": 20, "$description": "Layout and checks. Everything in the PDF is vector: the solid background, the look, the text, the logo and the QR code" },
     "maxPageIn": { "$value": 200, "$description": "Largest PDF page Acrobat opens; bigger walls go at the vendor's scale" }
   },
   "color": {
-    "europe": "PSO Coated v3",
-    "us": "GRACoL 2013",
-    "$description": "Only when the spec names no profile (same exception as stickers). The proof says which was used"
-  }
+    "profiles": {
+      "europe": { "profile": "PSO Coated v3", "url": "https://www.color.org/registry/profiles/PSOcoated_v3.icc" },
+      "us": { "profile": "GRACoL2013_CRPC6", "url": "https://www.color.org/registry/profiles/GRACoL2013_CRPC6.icc" }
+    },
+    "$description": "Only when the spec names no profile (same exception and files as stickers): downloaded at run time, never stored in the repo (visual designer, 2026-12-09). The proof says which was used"
+  },
+  "fileName": { "$value": "{event}_{piece}_{w}x{h}mm.pdf", "$description": "When the vendor's spec has no naming rule; the vendor's rule wins (visual designer, 2026-12-09)" },
+  "review": { "firstBooths": { "$value": 5, "$description": "The agent asks the requester to have a designer check the proof for the first five booths, then only for a new vendor or a 👀 (visual designer, 2026-12-09)" } },
+  "safe": { "$value": "ask", "$description": "No default: when the spec gives no safe area, the requester asks the vendor (visual designer, 2026-12-09)" }
 }
