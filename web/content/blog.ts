@@ -1,7 +1,9 @@
 // The blog (/blog/, page 1) and one post (/blog/qdrant-1.20.x/) from qdrant.tech, read 2026-11-26, word for word, for
-// web/pages/blog.tsx and blog-post.tsx. Thumbnails are JPGs in web/assets/blog, cut from the Lightspeed concept
-// (Figma: Qdrant Brand Design, "Concept 2 · Lightspeed", 23789:39119), the only images the blog uses (design lead,
-// 2026-11-26); the Poliscope case study gets the concept's partner card instead (web/visuals/blog.tsx). The post's
+// web/pages/blog.tsx and blog-post.tsx. Thumbnails are JPGs in web/assets/blog (1440×810), cut from the Sci-Fi
+// imagery's style images (brand-assets/imagery-scifi/references/style; Figma: Qdrant Brand Design, 24041:11542 to
+// 11544), the only images the blog uses (design lead, 2026-12-09; the Lightspeed concept's until then). Each keeps its
+// one color, and across the blog they follow the Sci-Fi ratio, 60% indigo, 20% amaranth, 20% teal: five indigo, two
+// amaranth, two teal, the four in the grid's corners so they never sit side by side; the Poliscope case study gets the Lightspeed concept's partner card instead (web/visuals/blog.tsx). The post's
 // decorative section banners are left out, and its figures are redrawn as diagrams (web/visuals/diagrams).
 
 import { ASSETS } from "../lib/assets"
@@ -22,7 +24,7 @@ export const blogPage = {
       "Version 1.20 of Qdrant brings BM25 scoring on full-text indexes, a code tokenizer, faster nested filters, 16-bit and 8-bit TurboQuant, and cluster security hardening.",
     authors: "Andrey Vasnetsov",
     date: "October 22, 2026",
-    image: img("lightspeed-rings"),
+    image: img("scifi-indigo-03"),
   } as Post,
   // Beside the featured post, as on the site: titles only.
   next: [
@@ -57,7 +59,7 @@ export const blogPage = {
         "papr-embed-code-1 in Qdrant: code retrieval against its Qwen3-Embedding base, 1-bit TurboQuant, BM25 with the code tokenizer, and 1M filtered snippets.",
       authors: "Dylan Couzon, Anush",
       date: "November 18, 2026",
-      image: img("lightspeed-data-wall"),
+      image: img("scifi-amaranth-03"),
     },
     {
       title: "How to Run an Embedding Model on Bare Metal",
@@ -66,7 +68,7 @@ export const blogPage = {
         "A guide on how you can run a small static embedding model on an ESP32 chip with 16MB of flash memory using `no_std` Rust",
       authors: "Clelia Bertelli",
       date: "November 11, 2026",
-      image: img("lightspeed-cockpit"),
+      image: img("scifi-indigo-01"),
     },
     {
       title:
@@ -76,7 +78,7 @@ export const blogPage = {
         "Measurements of Qdrant 1.20 performance: turbo8 and turbo16 match float32 recall at a quarter and half of the storage, and per-element indexes make nested filters up to 4 times faster.",
       authors: "Clelia Bertelli",
       date: "November 02, 2026",
-      image: img("lightspeed-station"),
+      image: img("scifi-teal-02"),
     },
     {
       title:
@@ -86,7 +88,7 @@ export const blogPage = {
         "Use Cohere embeddings for visual PDF retrieval in Qdrant. Compare ViDoRe results and combine small vectors in RAM with full vectors on disk.",
       authors: "Evgeniya Sukhodolskaya",
       date: "October 23, 2026",
-      image: img("lightspeed-graph"),
+      image: img("scifi-indigo-02"),
     },
     {
       title:
@@ -104,7 +106,7 @@ export const blogPage = {
         "We applied the Jev generalized classifier to reranking, query understanding, near-duplicate removal, and semantic chunking.",
       authors: "Andrei Cristea & Chadha Sridi",
       date: "October 08, 2026",
-      image: img("lightspeed-astronaut"),
+      image: img("scifi-indigo-03"),
     },
     {
       title: "How Small Can Google's New EmbeddingGemma 2 Get?",
@@ -113,7 +115,7 @@ export const blogPage = {
         "Google's EmbeddingGemma 2 in Qdrant: 99% of retrieval quality in 30x less vector RAM, or 94.5% in 77x less with rescoring.",
       authors: "Qdrant Team",
       date: "October 06, 2026",
-      image: img("lightspeed-rings"),
+      image: img("scifi-teal-04"),
     },
     {
       title: "Constella Preview: Swap Query Models Without Re-Embedding",
@@ -122,7 +124,7 @@ export const blogPage = {
         "Swap query models without re-embedding documents. Explore Constella Zero, Nano, and Stella, with BEIR-15 results and CPU benchmarks.",
       authors: "Dylan Couzon",
       date: "September 29, 2026",
-      image: img("lightspeed-data-wall"),
+      image: img("scifi-indigo-04"),
     },
     {
       title: "Oxidizing Cross-Encoders",
@@ -131,7 +133,7 @@ export const blogPage = {
         "Learnings from writing a cross-encoder inference library in Rust and comparing it with existing Python packages.",
       authors: "Clelia Bertelli",
       date: "September 25, 2026",
-      image: img("lightspeed-cockpit"),
+      image: img("scifi-amaranth-01"),
     },
   ] as Post[],
   // The site's 22 pages of posts, linked as /blog/page/N/.
@@ -150,7 +152,7 @@ export const releasePostFull = {
   title: "Qdrant 1.20 - Full-Text Search Improvements",
   authors: "Andrey Vasnetsov",
   date: "October 22, 2026",
-  hero: img("lightspeed-rings"),
+  hero: img("scifi-indigo-03"),
   tocTitle: "On this page:",
   share: [
     {

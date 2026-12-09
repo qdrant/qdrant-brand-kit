@@ -4,7 +4,7 @@
 // qdrant.tech draws inside a tile, the company's press kit, brand page, site, GitHub, or a public-domain file on Wikimedia
 // Commons (read 2026-12-02; never a logo site), trimmed to the artwork and minified with SVGO, paths and shapes as
 // published. `from` is where each one came from. A company whose logo has no vector file of its own, or exists only
-// inside a tile, an outlined script or a traced raster, or whose mark turns solid in one color (its white knock-outs fill in), keeps its name as text: AutoGen, CrewAI, LangChain4j, Microsoft GraphRAG, Microsoft NLWeb, Semantic-Router, txtai, VoltAgent, Chonkie, CocoIndex, Kotaemon, Pipedream, Vectorize.io, OpenLIT, Antz AI, Genesis Data Culture, Tegara Corporation; the investors IBB Ventures (its three overlapping circles merge into one shape) and 42CAP (its file wraps a raster image); FiftyOne, LlamaIndex, Testcontainers, Power Apps, Mixedbread (a traced raster) and OpenLLMetry (the only file is Traceloop's wordmark) (the review, 2026-12-03); at Vector Space Day, LlamaIndex again (its llama fills its tile in one color, 2026-12-05).
+// inside a tile, an outlined script or a traced raster, or whose mark turns solid in one color (its white knock-outs fill in), keeps its name as text: AutoGen, CrewAI, LangChain4j, Microsoft GraphRAG, Microsoft NLWeb, Semantic-Router, txtai, VoltAgent, Chonkie, CocoIndex, Kotaemon, Pipedream, Vectorize.io, OpenLIT, Antz AI, Genesis Data Culture, Tegara Corporation; the investors IBB Ventures (its three overlapping circles merge into one shape) and 42CAP (its file wraps a raster image); FiftyOne, LlamaIndex, Testcontainers, Power Apps, Mixedbread (a traced raster) and OpenLLMetry (the only file is Traceloop's wordmark) (the review, 2026-12-03); at Vector Space Day, LlamaIndex again (its llama fills its tile in one color, 2026-12-05). Searched again on 2026-12-09 (the companies' own sites, GitHub, brand pages and Commons): the few clean files found weren't good enough, so these companies keep their names on the Integrations and Services listings until better logos come (design lead, 2026-12-09). It's only for them: everywhere else a company is shown by its logo, and customers always by theirs (content/customer-logos.ts).
 
 export type BrandLogoData = {
   id: string
@@ -12,44 +12,47 @@ export type BrandLogoData = {
   width: number
   height: number
   from: { kind: "qdrant.tech" | "Press kit" | "Brand page" | "Company site" | "GitHub" | "Wikimedia Commons"; url: string }
+  // The logo spells the name its card shows, in full, so a card with it doesn't repeat the name (design lead,
+  // 2026-12-09). A mark alone, or a wordmark of another name (Confluent for Confluent Kafka, Aryn for Sycamore), keeps it.
+  wordmark?: true
 }
 
 export const brandLogos: BrandLogoData[] = [
   { id: "integrations/bedrock", name: "Amazon Bedrock", width: 44, height: 26.31, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/bedrock.svg" } },
-  { id: "integrations/cohere", name: "Cohere", width: 1918, height: 320, from: { kind: "Press kit", url: "https://cdn.sanity.io/files/rjtqmwfu/web3-prod/32f7d09e898b78e0b96c6de7969586824ce4bb71.zip" } },
+  { id: "integrations/cohere", wordmark: true, name: "Cohere", width: 1918, height: 320, from: { kind: "Press kit", url: "https://cdn.sanity.io/files/rjtqmwfu/web3-prod/32f7d09e898b78e0b96c6de7969586824ce4bb71.zip" } },
   { id: "integrations/fastembed", name: "FastEmbed", width: 346.42, height: 400, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/fastembed.svg" } },
   { id: "integrations/gemini", name: "Gemini", width: 24, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/gemini.svg" } },
   { id: "integrations/jina-embeddings", name: "Jina AI", width: 234.7, height: 99.8, from: { kind: "Company site", url: "https://jina.ai/Jina%20-%20Light.svg" } },
-  { id: "integrations/mistral", name: "Mistral", width: 753.28, height: 132.75, from: { kind: "Company site", url: "https://mistral.ai/images/logos/logo-mistral.svg" } },
-  { id: "integrations/nomic", name: "Nomic", width: 96, height: 24, from: { kind: "Company site", url: "https://www.nomic.ai/" } },
+  { id: "integrations/mistral", wordmark: true, name: "Mistral", width: 753.28, height: 132.75, from: { kind: "Company site", url: "https://mistral.ai/images/logos/logo-mistral.svg" } },
+  { id: "integrations/nomic", wordmark: true, name: "Nomic", width: 96, height: 24, from: { kind: "Company site", url: "https://www.nomic.ai/" } },
   { id: "integrations/nvidia", name: "NVIDIA", width: 24, height: 15.87, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/nvidia.svg" } },
   { id: "integrations/ollama", name: "Ollama", width: 18.16, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/ollama.svg" } },
   { id: "integrations/openai", name: "OpenAI", width: 23.67, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/openai.svg" } },
   { id: "integrations/qdrant-cloud-inference", name: "Qdrant Cloud Inference", width: 346.42, height: 400, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/qdrant-cloud-inference.svg" } },
-  { id: "integrations/superlinked", name: "Superlinked", width: 160, height: 36.88, from: { kind: "Company site", url: "https://cdn.prod.website-files.com/65dce6831bf9f730421e2915/65dce6831bf9f730421e2929_superlinked_logo.svg" } },
-  { id: "integrations/twelvelabs", name: "TwelveLabs", width: 730, height: 146.6, from: { kind: "Press kit", url: "https://resources.twelvelabs.io/hubfs/Press%20Kit/TwelveLabs_Press_Kit.zip" } },
+  { id: "integrations/superlinked", wordmark: true, name: "Superlinked", width: 160, height: 36.88, from: { kind: "Company site", url: "https://cdn.prod.website-files.com/65dce6831bf9f730421e2915/65dce6831bf9f730421e2929_superlinked_logo.svg" } },
+  { id: "integrations/twelvelabs", wordmark: true, name: "TwelveLabs", width: 730, height: 146.6, from: { kind: "Press kit", url: "https://resources.twelvelabs.io/hubfs/Press%20Kit/TwelveLabs_Press_Kit.zip" } },
   { id: "integrations/upstage", name: "Upstage", width: 55.05, height: 65.03, from: { kind: "Company site", url: "https://www.upstage.ai/" } },
-  { id: "integrations/voyage", name: "Voyage AI", width: 153, height: 38.58, from: { kind: "Company site", url: "https://www.voyageai.com/" } },
-  { id: "integrations/agno", name: "Agno", width: 72.42, height: 27.64, from: { kind: "Company site", url: "https://www.agno.com/" } },
+  { id: "integrations/voyage", wordmark: true, name: "Voyage AI", width: 153, height: 38.58, from: { kind: "Company site", url: "https://www.voyageai.com/" } },
+  { id: "integrations/agno", wordmark: true, name: "Agno", width: 72.42, height: 27.64, from: { kind: "Company site", url: "https://www.agno.com/" } },
   { id: "integrations/lakechain", name: "AWS Lakechain", width: 44, height: 26.31, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/lakechain.svg" } },
-  { id: "integrations/camel", name: "CamelAI", width: 432, height: 68, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/camel-ai/camel_asset/main/logo/camel_logo.svg" } },
+  { id: "integrations/camel", wordmark: true, name: "CamelAI", width: 432, height: 68, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/camel-ai/camel_asset/main/logo/camel_logo.svg" } },
   { id: "integrations/cheshire-cat", name: "Cheshire Cat", width: 373.22, height: 335.95, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/cheshire-cat.svg" } },
-  { id: "integrations/cognee", name: "Cognee", width: 175.97, height: 44.39, from: { kind: "Company site", url: "https://www.cognee.ai/" } },
-  { id: "integrations/dagster", name: "Dagster", width: 940, height: 202.67, from: { kind: "Brand page", url: "https://dagster.io/company-pages/brand/dagster-logo.svg" } },
-  { id: "integrations/deepeval", name: "DeepEval", width: 319.11, height: 69.56, from: { kind: "Company site", url: "https://deepeval.com/" } },
+  { id: "integrations/cognee", wordmark: true, name: "Cognee", width: 175.97, height: 44.39, from: { kind: "Company site", url: "https://www.cognee.ai/" } },
+  { id: "integrations/dagster", wordmark: true, name: "Dagster", width: 940, height: 202.67, from: { kind: "Brand page", url: "https://dagster.io/company-pages/brand/dagster-logo.svg" } },
+  { id: "integrations/deepeval", wordmark: true, name: "DeepEval", width: 319.11, height: 69.56, from: { kind: "Company site", url: "https://deepeval.com/" } },
   { id: "integrations/dynamiq", name: "Dynamiq", width: 27.75, height: 31.15, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/dynamiq.svg" } },
   { id: "integrations/feast", name: "Feast", width: 423.47, height: 488.27, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/feast-dev/feast/master/ui/src/assets/feast-icon-blue.svg" } },
   { id: "integrations/genkit", name: "Firebase Genkit", width: 121.95, height: 24, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/genkit-ai/docsite/main/src/assets/genkit-lightmode.svg" } },
   { id: "integrations/google-adk", name: "Google ADK", width: 21.38, height: 23.88, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/google/adk-python/main/src/google/adk/cli/browser/assets/ADK-512-color.svg" } },
   { id: "integrations/haystack", name: "Haystack", width: 24.39, height: 38.03, from: { kind: "GitHub", url: "https://github.com/deepset-ai/haystack/blob/main/docs-website/static/img/logo.svg" } },
-  { id: "integrations/honeyhive", name: "HoneyHive", width: 100, height: 19, from: { kind: "Company site", url: "https://www.honeyhive.ai/" } },
+  { id: "integrations/honeyhive", wordmark: true, name: "HoneyHive", width: 100, height: 19, from: { kind: "Company site", url: "https://www.honeyhive.ai/" } },
   { id: "integrations/langchain", name: "LangChain", width: 24, height: 12.17, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/langchain.svg" } },
   { id: "integrations/langgraph", name: "LangGraph", width: 52.8, height: 26.4, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/langgraph.svg" } },
-  { id: "integrations/mastra", name: "Mastra", width: 128.3, height: 20.7, from: { kind: "Company site", url: "https://mastra.ai/docs" } },
-  { id: "integrations/mem0", name: "Mem0", width: 96, height: 24, from: { kind: "Company site", url: "https://mem0.ai/" } },
+  { id: "integrations/mastra", wordmark: true, name: "Mastra", width: 128.3, height: 20.7, from: { kind: "Company site", url: "https://mastra.ai/docs" } },
+  { id: "integrations/mem0", wordmark: true, name: "Mem0", width: 96, height: 24, from: { kind: "Company site", url: "https://mem0.ai/" } },
   { id: "integrations/neo4j-graphrag", name: "Neo4j GraphRAG", width: 24, height: 22.54, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/neo4j-graphrag.svg" } },
   { id: "integrations/rig-rs", name: "Rig-rs", width: 465.18, height: 464.2, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/rig-rs.svg" } },
-  { id: "integrations/rocketride", name: "RocketRide", width: 1363.21, height: 192.45, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/rocketride-org/branding/main/logos/rocketride-logo-color.svg" } },
+  { id: "integrations/rocketride", wordmark: true, name: "RocketRide", width: 1363.21, height: 192.45, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/rocketride-org/branding/main/logos/rocketride-logo-color.svg" } },
   { id: "integrations/smolagents", name: "SmolAgents", width: 24, height: 22.02, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/smolagents.svg" } },
   { id: "integrations/spring-ai", name: "Spring AI", width: 24, height: 23.97, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/spring-ai.svg" } },
   { id: "integrations/dspy", name: "Stanford DSPy", width: 1944, height: 1862.15, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/stanfordnlp/dspy/main/docs/docs/static/dspy-logo.svg" } },
@@ -67,13 +70,13 @@ export const brandLogos: BrandLogoData[] = [
   { id: "integrations/redpanda", name: "Redpanda Connect", width: 229.29, height: 40, from: { kind: "Company site", url: "https://cdn.prod.website-files.com/68ed36e99e31581dedf5dc7c/68ed36e99e31581dedf5dce4_a5720d179e00645b59a680ca40cc9200_redpanda-logo-red.svg" } },
   { id: "integrations/unstructured", name: "Unstructured", width: 50.16, height: 48.07, from: { kind: "Company site", url: "https://unstructured.io/" } },
   { id: "integrations/apify", name: "Apify", width: 923.56, height: 923.56, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/apify.svg" } },
-  { id: "integrations/buildship", name: "BuildShip", width: 130.23, height: 32.09, from: { kind: "Company site", url: "https://buildship.com/" } },
-  { id: "integrations/keboola", name: "Keboola", width: 130, height: 33.06, from: { kind: "Company site", url: "https://www.keboola.com/keboola-logo.svg" } },
+  { id: "integrations/buildship", wordmark: true, name: "BuildShip", width: 130.23, height: 32.09, from: { kind: "Company site", url: "https://buildship.com/" } },
+  { id: "integrations/keboola", wordmark: true, name: "Keboola", width: 130, height: 33.06, from: { kind: "Company site", url: "https://www.keboola.com/keboola-logo.svg" } },
   { id: "integrations/make", name: "Make.com", width: 24, height: 17, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/make.svg" } },
   { id: "integrations/n8n", name: "N8N", width: 24, height: 12.63, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/n8n.svg" } },
-  { id: "integrations/privategpt", name: "PrivateGPT", width: 3045.83, height: 347, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/zylon-ai/private-gpt/main/ui/references/logo-privategpt-wordmark-white-transparent.svg" } },
+  { id: "integrations/privategpt", wordmark: true, name: "PrivateGPT", width: 3045.83, height: 347, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/zylon-ai/private-gpt/main/ui/references/logo-privategpt-wordmark-white-transparent.svg" } },
   { id: "integrations/mulesoft", name: "Salesforce Mulesoft", width: 24, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/mulesoft.svg" } },
-  { id: "integrations/tooljet", name: "ToolJet", width: 154.92, height: 24, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/ToolJet/ToolJet/develop/docs/static/img/Logomark.svg" } },
+  { id: "integrations/tooljet", wordmark: true, name: "ToolJet", width: 154.92, height: 24, from: { kind: "GitHub", url: "https://raw.githubusercontent.com/ToolJet/ToolJet/develop/docs/static/img/Logomark.svg" } },
   { id: "integrations/datadog", name: "Datadog", width: 22.42, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/datadog.svg" } },
   { id: "integrations/newrelic", name: "New Relic", width: 20.78, height: 24, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/integration-logos/newrelic.svg" } },
   { id: "investors/avp", name: "AVP", width: 61.52, height: 28, from: { kind: "qdrant.tech", url: "https://qdrant.tech/img/investors/avp.svg" } },

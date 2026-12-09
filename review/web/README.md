@@ -41,9 +41,10 @@ Findings are **fail** (a rule broken) or **warn** (worth a look). The same findi
 
 What the checks leave out, on purpose:
 
-- **Section padding**: the navbar, bars (the announcement bar, the anchor nav) and the footer's bottom; a side with 0 padding whose hairline grid or row of cells sits on the section's line ("Cells sit on a section's lines").
+- **Section padding**: the navbar, bars (the announcement bar, the anchor nav) and the footer's bottom; a side with 0 padding whose hairline grid or row of cells sits on the section's line ("Cells sit on a section's lines"). A side marked `data-padding-top="rails"` or `data-padding-bottom="rails"`, the rails' gap from its line, like the blog's featured post and all posts ("The blog's posts sit as close to their lines as to the rails", 2026-12-09).
 - **Link color**: buttons, the navbar, menus and the footer (they keep their own hover), whole-card links, `.web-link-quiet` titles, and links in product screens.
 - **Headings**: headings inside product screens (`data-context="product"`), which follow the product's scale.
+- **Headings**: a heading marked `data-heading-scale="kept"`, a size the design lead keeps off the scale on purpose (the customer stories' 18px titles, 2026-12-09).
 - **Contrast**: text in `aria-hidden` illustrations and in SVG or canvas. Text in product screens is measured and marked as such.
 
 ## What the checks can't judge

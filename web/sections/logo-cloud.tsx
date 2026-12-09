@@ -88,6 +88,8 @@ function Logo({ name, logo, brand, src, hoverColor }: { name: string; logo?: str
 
 // The grid's columns on phones, tablets (md) and desktops (lg), from its number of cells.
 function gridColumns(cells: number) {
+  // Eight across only from xl: at 1024 an eighth of the row is too narrow for a wide wordmark.
+  if (cells % 8 === 0) return { md: 4, lg: 4, className: "md:grid-cols-4 xl:grid-cols-8" }
   if (cells % 6 === 0) return { md: 3, lg: 6, className: "md:grid-cols-3 lg:grid-cols-6" }
   if (cells % 5 === 0) return { md: 5, lg: 5, className: "md:grid-cols-5" }
   return { md: 4, lg: 7, className: "md:grid-cols-4 lg:grid-cols-7" }
@@ -135,7 +137,7 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, theme, 
         // arrow in its corner and a subtle indigo light from the bottom on hover (design lead, 2026-11-26). The cells
         // hold only logos (2026-12-01): an action shows above the grid, as in the other layouts.
         // Columns follow the number of logos (2026-11-26): 14 in rows of 7, 10 in rows of 5, 12 or 18 in rows of 6
-        // (3 on tablets). Where a row comes up short at some width, the last cell spans the rest.
+        // (3 on tablets), 16 in rows of 8 from xl, 4 below (design lead, 2026-12-09). Where a row comes up short at some width, the last cell spans the rest.
         <ul className={cn("web-grid grid-cols-2", columns.className)}>
           {logos.map((logo, i) => (
             <li key={logo.name} className={cn("group/cell relative grid h-24 place-items-center px-6", i === logos.length - 1 && lastSpan)}>

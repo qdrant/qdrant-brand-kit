@@ -2,6 +2,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
 import { ActionGroup, LinkButton } from "../lib/link-button"
+import { CopySnippet } from "../lib/copy-snippet"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
@@ -16,11 +17,14 @@ export type CtaProps = SectionProps & {
   description?: string
   primary: Link
   secondary?: Link
+  // centered: a command to run (an install line), under the buttons as the site's line to copy, small and in mono,
+  // never as a button's label (design lead, 2026-12-09).
+  command?: string
 }
 
 // A call to action (2026-11-21). Use one centered CTA to close a page, a panel or a band inside it. No glows or
 // patterns for now: the library sets layouts and the baseline first, and effects come in a later style stage.
-export function Cta({ layout = "centered", title, description, primary, secondary, theme, surface, pattern, cardPattern, id, className }: CtaProps) {
+export function Cta({ layout = "centered", title, description, primary, secondary, command, theme, surface, pattern, cardPattern, id, className }: CtaProps) {
   const actions = (
     <ActionGroup className={cn("flex flex-wrap gap-3", layout === "centered" && "justify-center")}>
       <LinkButton href={primary.href} size="lg">
@@ -96,6 +100,7 @@ export function Cta({ layout = "centered", title, description, primary, secondar
       {/* Centered, so it grows wider than the reading measure for balance (design lead, 2026-12-01), in characters (web.css). */}
       {description && <p className={cn(type.lead, "max-w-(--web-measure-centered)")}>{description}</p>}
       {actions}
+      {command && <CopySnippet text={command} language="shell" className="w-full max-w-sm text-left" />}
     </Section>
   )
 }
