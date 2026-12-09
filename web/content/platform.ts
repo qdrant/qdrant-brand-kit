@@ -5,6 +5,7 @@
 // Cloud capabilities tabs (/cloud/) and Vector Space Day San Francisco (/vector-space-day-sf-26/). Where a passage
 // was longer than fits a card, only its first full sentence is used, never a paraphrase.
 
+import type { BrandName } from "@qdrant/diagrams/kit/brands"
 import type { Link } from "./site"
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -115,7 +116,9 @@ export const installCommand = {
 // Client libraries (/documentation/interfaces/, "Client Libraries"), in the docs' order, with the install lines as
 // documented. Java has no install line there, only its Maven Central link.
 
-export type Sdk = { name: string; install?: string; repo: Link; docs?: Link; release: Link; registry?: Link }
+// marks: the language's brandmarks from the diagram system's collection (Simple Icons, exact paths), one tile each
+// (design lead, 2026-12-03); Java's is OpenJDK's.
+export type Sdk = { name: string; marks?: BrandName[]; install?: string; repo: Link; docs?: Link; release: Link; registry?: Link }
 
 export const sdks = {
   header: {
@@ -127,6 +130,7 @@ export const sdks = {
   items: [
     {
       name: "Python",
+      marks: ["python"],
       install: "pip install qdrant-client[fastembed]",
       repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-client" },
       docs: { label: "Docs", href: "https://python-client.qdrant.tech/" },
@@ -134,30 +138,35 @@ export const sdks = {
     },
     {
       name: "JavaScript / Typescript",
+      marks: ["javascript", "typescript"],
       install: "npm install @qdrant/js-client-rest",
       repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-js" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-js/releases" },
     },
     {
       name: "Rust",
+      marks: ["rust"],
       install: "cargo add qdrant-client",
       repo: { label: "GitHub", href: "https://github.com/qdrant/rust-client" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/rust-client/releases" },
     },
     {
       name: "Go",
+      marks: ["go"],
       install: "go get github.com/qdrant/go-client",
       repo: { label: "GitHub", href: "https://github.com/qdrant/go-client" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/go-client/releases" },
     },
     {
       name: ".NET",
+      marks: ["dotnet"],
       install: "dotnet add package Qdrant.Client",
       repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-dotnet" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-dotnet/releases" },
     },
     {
       name: "Java",
+      marks: ["java"],
       repo: { label: "GitHub", href: "https://github.com/qdrant/java-client" },
       registry: { label: "Available on Maven Central", href: "https://central.sonatype.com/artifact/io.qdrant/client" },
       release: { label: "Latest Release", href: "https://github.com/qdrant/java-client/releases" },
@@ -352,7 +361,10 @@ export const cloudCapabilityTabs = {
 // in which track, nor any talk's time, so sessions have neither.
 
 export type EventFact = { icon: string; text: string }
-export type EventSession = { company: string; speakers: string[]; title: string; time?: string; track?: string }
+// `logo`: the company's logo by its id in content/brand-logos.ts; without one its name stands in. A speaker is their
+// line as the page writes it ("Name, Role"), or that line with their photo (a URL) when the event has one.
+export type EventSpeaker = string | { line: string; photo: string }
+export type EventSession = { company: string; logo?: string; speakers: EventSpeaker[]; title: string; time?: string; track?: string }
 
 export const vectorSpaceDay = {
   name: "Vector Space Day",
@@ -379,19 +391,19 @@ export const vectorSpaceDay = {
     description:
       "We've built a handpicked lineup of technical talks across 3 agenda tracks: Search & AI Retrieval, Agents & Memory, and Edge & Robotics AI.",
     sessions: [
-      { company: "Mem0", speakers: ["Taranjeet Singh, CEO, Co-Founder"], title: "Continual Learning Starts with Memory" },
-      { company: "Adobe", speakers: ["Murthy Chandrapaty, Principal Engineer", "Ankush Gumber, Software Engineer"], title: "Using GraphRAG to Improve Enterprise Governance" },
-      { company: "Google DeepMind", speakers: ["Paige Bailey, Developer Relations Lead"], title: "Literal Skill Issue: Are SKILLS.md Holding Your Agents Back?" },
-      { company: "Neo4j", speakers: ["Stephen Chin, VP of Developer Relations"], title: "Free Your Agent's Mind...with Context Graphs" },
-      { company: "Hubspot", speakers: ["Oleg Tereshin, Sr Software Engineer & Xin Liu, Tech Lead"], title: "Building the Infra Behind 20 Billion+ Vectors" },
-      { company: "Slack", speakers: ["Avirek Ghatia, Staff Software Engineer"], title: "Scaling to Billions: Lessons from Slack’s Semantic Search Indexing" },
-      { company: "Vultr", speakers: ["Gabriel Lebow, Sr GPU Solutions Engineer"], title: "Building Distributed, Enterprise-ready Agentic AI" },
+      { company: "Mem0", logo: "integrations/mem0", speakers: ["Taranjeet Singh, CEO, Co-Founder"], title: "Continual Learning Starts with Memory" },
+      { company: "Adobe", logo: "events/adobe", speakers: ["Murthy Chandrapaty, Principal Engineer", "Ankush Gumber, Software Engineer"], title: "Using GraphRAG to Improve Enterprise Governance" },
+      { company: "Google DeepMind", logo: "events/google-deepmind", speakers: ["Paige Bailey, Developer Relations Lead"], title: "Literal Skill Issue: Are SKILLS.md Holding Your Agents Back?" },
+      { company: "Neo4j", logo: "events/neo4j", speakers: ["Stephen Chin, VP of Developer Relations"], title: "Free Your Agent's Mind...with Context Graphs" },
+      { company: "Hubspot", logo: "events/hubspot", speakers: ["Oleg Tereshin, Sr Software Engineer", "Xin Liu, Tech Lead"], title: "Building the Infra Behind 20 Billion+ Vectors" },
+      { company: "Slack", logo: "events/slack", speakers: ["Avirek Ghatia, Staff Software Engineer"], title: "Scaling to Billions: Lessons from Slack’s Semantic Search Indexing" },
+      { company: "Vultr", logo: "events/vultr", speakers: ["Gabriel Lebow, Sr GPU Solutions Engineer"], title: "Building Distributed, Enterprise-ready Agentic AI" },
       { company: "LlamaIndex", speakers: ["Preston Carlson, AI Engineer"], title: "The Document Harness: What Your AI Misses in the 90%" },
-      { company: "Arize", speakers: ["Laurie Voss, Head of Developer Relations"], title: "Stop Vibe Shipping: Evaluate Your Retrieval" },
-      { company: "Twelve Labs", speakers: ["James Le, Head of Dev Experience"], title: "Beyond the Single API Call: Agentic Video Intelligence" },
-      { company: "Cognee", speakers: ["Dave Nielsen, Head of Developer Relations"], title: "The Long and the Short of AI Memory" },
-      { company: "Qualcomm", speakers: ["Alan Zhu, Senior Product Manager"], title: "When Latency Is the Product: Practical Patterns for On-Device GenAI" },
-      { company: "AWS", speakers: ["Sandhya Subramani, Sr. Dev Advocate, GenAI"], title: "Tell the Robot What You Want" },
+      { company: "Arize", logo: "events/arize", speakers: ["Laurie Voss, Head of Developer Relations"], title: "Stop Vibe Shipping: Evaluate Your Retrieval" },
+      { company: "Twelve Labs", logo: "integrations/twelvelabs", speakers: ["James Le, Head of Dev Experience"], title: "Beyond the Single API Call: Agentic Video Intelligence" },
+      { company: "Cognee", logo: "integrations/cognee", speakers: ["Dave Nielsen, Head of Developer Relations"], title: "The Long and the Short of AI Memory" },
+      { company: "Qualcomm", logo: "events/qualcomm", speakers: ["Alan Zhu, Senior Product Manager"], title: "When Latency Is the Product: Practical Patterns for On-Device GenAI" },
+      { company: "AWS", logo: "partners/aws", speakers: ["Sandhya Subramani, Sr. Dev Advocate, GenAI"], title: "Tell the Robot What You Want" },
     ] as EventSession[],
   },
   // "Sponsorship": the tiers as the page groups them (the community sponsor's name is its logo file's), and the
@@ -403,8 +415,8 @@ export const vectorSpaceDay = {
       "Sponsorship packages range from $5,000 to $30,000 and include booth space, brand presence, and direct access to the audience.",
     action: { label: "vectorspaceday@qdrant.com", href: "mailto:vectorspaceday@qdrant.com" } as Link,
     tiers: [
-      { name: "Sponsors", sponsors: ["AWS", "Vultr"] },
-      { name: "Community Sponsor", sponsors: ["Hackersquad"] },
+      { name: "Sponsors", sponsors: [{ name: "AWS", logo: "partners/aws" }, { name: "Vultr", logo: "events/vultr" }] },
+      { name: "Community Sponsor", sponsors: [{ name: "Hackersquad", logo: "events/hackersquad" }] },
     ],
   },
 }

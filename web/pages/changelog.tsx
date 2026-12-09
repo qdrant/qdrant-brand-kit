@@ -25,7 +25,6 @@ export function ChangelogPage() {
       <Navbar menus={menus} {...navActions} />
       <PageHeader {...changelogHeader} />
       <Changelog
-        layout="feed"
         entries={changelogEntries}
         products={updateProducts}
         emptyText={changelogEmpty}

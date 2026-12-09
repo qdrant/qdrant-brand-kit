@@ -30,7 +30,7 @@ export function CodeShowcase({ header, tabs, result, layout = "split", theme, su
   const tab = tabs[active] ?? tabs[0] ?? { label: "", code: "" }
 
   const panel = (
-    <div className={cn("web-tray grid gap-1.5 rounded-[calc(var(--radius-xl)+6px)]", result && layout === "split" && "lg:grid-cols-2")}>
+    <div className={cn("web-tray grid gap-1 rounded-[calc(var(--radius-xl)+4px)]", result && layout === "split" && "lg:grid-cols-2")}>
       <figure className="web-plate flex min-w-0 flex-col overflow-hidden rounded-xl">
         {/* The tabs scroll on their own when they don't fit; the file name and the copy button sit outside them, so
             the button stays in view and the tab group holds only tabs. */}
@@ -79,7 +79,7 @@ export function CodeShowcase({ header, tabs, result, layout = "split", theme, su
 
   if (layout === "aside") {
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-(--qd-layout-column-gap)">
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid items-start gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-x-(--web-split-gap)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={action} />
         {panel}
       </Section>

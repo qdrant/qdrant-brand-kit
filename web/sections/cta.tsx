@@ -1,7 +1,7 @@
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
-import { LinkButton } from "../lib/link-button"
+import { ActionGroup, LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
@@ -9,8 +9,8 @@ import { heading, type } from "../lib/type"
 export type CtaProps = SectionProps & {
   // centered: a closing statement with room around it. panel: a framed card, heading left and actions right.
   // band: one slim line between sections.
-  // Proposal (2026-11-24): command, the title as a command at a prompt in a terminal window, with a blinking caret,
-  // the description as a comment under it and the actions below.
+  // command (proposed 2026-11-24, approved by the design lead 2026-12-04): the title as a command at a prompt in a
+  // terminal window, with a blinking caret, the description under it and the actions below.
   layout?: "centered" | "panel" | "band" | "command"
   title: string
   description?: string
@@ -22,7 +22,7 @@ export type CtaProps = SectionProps & {
 // patterns for now: the library sets layouts and the baseline first, and effects come in a later style stage.
 export function Cta({ layout = "centered", title, description, primary, secondary, theme, surface, pattern, cardPattern, id, className }: CtaProps) {
   const actions = (
-    <div className={cn("flex flex-wrap gap-3", layout === "centered" && "justify-center")}>
+    <ActionGroup className={cn("flex flex-wrap gap-3", layout === "centered" && "justify-center")}>
       <LinkButton href={primary.href} size="lg">
         {primary.label}
       </LinkButton>
@@ -31,7 +31,7 @@ export function Cta({ layout = "centered", title, description, primary, secondar
           {secondary.label}
         </LinkButton>
       )}
-    </div>
+    </ActionGroup>
   )
 
   if (layout === "band") {

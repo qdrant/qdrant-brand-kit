@@ -74,7 +74,7 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
           case "list": {
             const List = block.ordered ? "ol" : "ul"
             return (
-              <List key={i} className={cn(text, "flex flex-col gap-2 pl-5", block.ordered ? "list-decimal" : "list-disc marker:text-(--web-indigo-text)")}>
+              <List key={i} className={cn(text, "flex flex-col gap-2 pl-5", block.ordered ? "list-decimal" : "list-disc")}>
                 {block.items.map((item) => (
                   <li key={item} className="pl-1">
                     <Inline text={item} />
@@ -118,7 +118,7 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
                     <Inline text={block.text} />
                   </p>
                   {block.items && (
-                    <ul className={cn(text, "flex list-disc flex-col gap-2 pl-5 marker:text-muted-foreground")}>
+                    <ul className={cn(text, "flex list-disc flex-col gap-2 pl-5")}>
                       {block.items.map((item) => (
                         <li key={item} className="pl-1">
                           <Inline text={item} />
@@ -132,7 +132,7 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
           case "figure":
             return (
               <figure key={i} className="my-2 flex flex-col gap-3">
-                <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+                <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
                   {block.visual ? (
                     <div className="web-plate overflow-hidden rounded-xl p-4 md:p-6">{block.visual}</div>
                   ) : (
@@ -258,19 +258,21 @@ export function Article({
         )}
       </header>
       {hero ? (
-        <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+        <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
           <div className="web-plate aspect-[21/9] overflow-hidden rounded-xl">
             <img src={hero} alt="" className="size-full object-cover" />
           </div>
         </div>
       ) : (
         heroImage && (
-          <div className="web-tray rounded-[calc(var(--radius-xl)+6px)]">
+          <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
             <MediaFrame label="Hero image" className="web-plate aspect-[21/9]" />
           </div>
         )
       )}
-      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+      {/* The text and the contents together at the center of the page, 96px apart, instead of the text at the left
+          and the contents at the right edge (design lead, 2026-12-05). */}
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,600px)_16rem] lg:justify-center lg:gap-x-(--qd-spacing-96)">
         {/* A post reads at 18px in a 600px column, 66 characters a line on average and 76 at most, under WCAG's 80 (design
             lead, 2026-12-02; 600px since 2026-12-03: 680px ran to 86, 640px to 83), and its prose fills the column like its
             code and figures, instead of stopping at the reading measure. */}

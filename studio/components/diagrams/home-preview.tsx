@@ -50,6 +50,7 @@ function Viewport({ src, view, title }: { src: string; view: View; title: string
       {view === "desktop"
         ? scale > 0 && (
             <iframe
+              allow="clipboard-write"
               key={src}
               title={title}
               src={src}
@@ -64,6 +65,7 @@ function Viewport({ src, view, title }: { src: string; view: View; title: string
                 style={{ width: PHONE.width + 2, height: Math.min(PHONE.height + 2, size.height - 48) }}
               >
                 <iframe
+                  allow="clipboard-write"
                   key={src}
                   title={title}
                   src={src}

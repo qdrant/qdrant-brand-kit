@@ -27,7 +27,7 @@ export type IntegrationsDirectoryProps = SectionProps & {
   items: Integration[]
 }
 
-function Card({ item, showCategory }: { item: Integration; showCategory: boolean }) {
+function Card({ item }: { item: Integration }) {
   return (
     <li className="flex">
       <Plate
@@ -42,14 +42,7 @@ function Card({ item, showCategory }: { item: Integration; showCategory: boolean
             <BrandLogo id={item.logo} decorative optical={{ area: 1000, max: 32 }} className="max-w-36 text-foreground" />
           </span>
         )}
-        <div className="flex items-start justify-between gap-3">
-          <h3 className={cn(heading.card, "group-hover:text-(--web-link)")}>{item.name}</h3>
-          {showCategory && (
-            <span className="shrink-0 rounded-sm border border-(--web-line) px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground uppercase">
-              {item.category}
-            </span>
-          )}
-        </div>
+        <h3 className={cn(heading.card, "group-hover:text-(--web-link)")}>{item.name}</h3>
         {item.text && <p className={cn(type.small, "line-clamp-3")}>{item.text}</p>}
       </Plate>
     </li>
@@ -59,8 +52,9 @@ function Card({ item, showCategory }: { item: Integration; showCategory: boolean
 const grid = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
 
 // A directory of integrations (2026-11-21): category tabs with their counts, a search field, and cards with the
-// name, a line and the category. All shows every category in its own group; a tab or a search shows one flat grid.
-// Filtering runs in the browser over the items given.
+// name and a line. The cards are always grouped under their category's heading and count: All shows every category,
+// a tab its own, a search the categories it matches, so the view keeps one shape (design lead, 2026-12-05; a tab or a
+// search showed one flat grid with a tag on each card until then). Filtering runs in the browser over the items given.
 export function IntegrationsDirectory({
   header,
   allLabel = "All",
@@ -119,7 +113,7 @@ export function IntegrationsDirectory({
               )
             })}
           </div>
-          <InputGroup className="h-10 bg-card lg:max-w-xs">
+          <InputGroup className="bg-card lg:max-w-xs">
             <InputGroupAddon>
               <Search className="size-4" aria-hidden />
             </InputGroupAddon>
@@ -137,10 +131,10 @@ export function IntegrationsDirectory({
           <Plate className="rounded-xl px-6 py-16 text-center">
             <p className={type.body}>{emptyText}</p>
           </Plate>
-        ) : active === "all" && !q ? (
+        ) : (
           <div className="flex flex-col gap-12">
             {categories.map((category) => {
-              const list = items.filter((item) => item.category === category)
+              const list = results.filter((item) => item.category === category)
               if (!list.length) return null
               return (
                 <section key={category} className="flex flex-col gap-5" aria-label={category}>
@@ -150,19 +144,13 @@ export function IntegrationsDirectory({
                   </div>
                   <ul className={grid}>
                     {list.map((item) => (
-                      <Card key={item.href} item={item} showCategory={false} />
+                      <Card key={item.href} item={item} />
                     ))}
                   </ul>
                 </section>
               )
             })}
           </div>
-        ) : (
-          <ul className={grid}>
-            {results.map((item) => (
-              <Card key={item.href} item={item} showCategory={active === "all"} />
-            ))}
-          </ul>
         )}
       </div>
     </Section>

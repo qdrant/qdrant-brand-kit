@@ -1,6 +1,5 @@
 import { resilienceCapabilities, resilienceCaseStudy, resilienceConfiguration, resilienceCta, resilienceDeployment, resilienceFaq, resilienceHero, resilienceHowItWorks } from "../content/resilience"
 import { footer, menus, navActions } from "../content/site"
-import { ASSETS } from "../lib/assets"
 import { AnchorNav } from "../sections/anchor-nav"
 import { CaseStudies } from "../sections/case-studies"
 import { ComparisonTable } from "../sections/comparison-table"
@@ -67,12 +66,7 @@ export function ResiliencePage() {
       <CaseStudies
         layout="featured"
         header={resilienceCaseStudy.header}
-        story={{
-          ...resilienceCaseStudy.story,
-          visual: (
-            <img src={`${ASSETS}/logos/sapu-bioscience.svg`} alt="Sapu Bioscience" width={164} height={40} className="h-10 w-auto" />
-          ),
-        }}
+        story={resilienceCaseStudy.story}
       />
       <Faq layout="split" header={resilienceFaq.header} items={resilienceFaq.items} />
       <Cta layout="panel" {...resilienceCta} />
