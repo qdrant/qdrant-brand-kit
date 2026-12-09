@@ -22,7 +22,7 @@ Brand patterns written as code, ready to live in Design Lab as primitives. No im
 
 The rules are in [`guidelines/`](../../guidelines/) section 2a. In short:
 
-- **Never use anything on hold:** every teal colorway and every light-mode colorway (Neutral 100 → 300, white top layer; 2026-11-26). Check with `isOnHold(preset, colorway)`, or pick from `usableColorways(preset)`. The color ratio (amaranth, indigo, teal, neutral) is set after the council approves the style direction.
+- **Never use anything on hold:** every teal colorway (except booth looks, approved for booths only: [`guidelines/print/booths.md`](../../guidelines/print/booths.md) section 3, visual designer, 2026-12-09) and every light-mode colorway (Neutral 100 → 300, white top layer; 2026-11-26). Check with `isOnHold(preset, colorway)`, or pick from `usableColorways(preset)`. The color ratio (amaranth, indigo, teal, neutral) is set after the council approves the style direction.
 - **The top layer blends in (2026-11-25, letters updated 2026-11-26):** Color-Sliced-B letters in the family's 950, 900, 800, Motion-Streaks-B letters in 900, 800, 700 (`settings.letterSteps`); never lighter than the 600. Generative elements never lighter than the 500 step. The validator checks it.
 - **Color-Sliced (2026-11-26):** colours run from Neutral 975 to the family's 800, and the engine adds an ordered dither so gradients don't band.
 - **Open looks (2026-11-25):** Dash (data bars), Burst (hyperspace), Pulse and Rings (hex pulse) can make new variations on their own, without the Pattern Studio connector: `renderPattern(..., { look: n })` or `{ look: { ... } }`, inside `settings.look.ranges` (see `patterns/look-variations.js`).

@@ -29,7 +29,7 @@ The page is built like any creative (one .qd-canvas, canvas.js, repo CSS). It's 
 Mechanics only: every size comes from the preset or the spec, never from this script.
 Needs Google Chrome and Pillow; the CMYK conversion needs Ghostscript (gs) and pikepdf (PDF/X-4, booths' rich black).
 """
-import argparse, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, html, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -89,11 +89,11 @@ def css_hex(var, css_file):
     return tuple(int(m.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
 
-def rich_black_of(booth, region):
+def rich_black_of(booth, region, vendor=None):
     """The booth background's CMYK in the print file, from booths.tokens.json background.richBlack (never hard-coded
     here): one value ("C40 M0 Y0 K100") or one per region ({"europe": ..., "us": ...}), picked with --profile.
     Returns ((c, m, y, k) 0..1, its text) or (None, why not)."""
-    v = booth["background"]["richBlack"]["$value"]
+    v = vendor or booth["background"]["richBlack"]["$value"]   # the vendor's value always wins
     if isinstance(v, dict):
         if region not in v:
             return None, ("the rich black depends on where it's printed (booths.tokens.json background.richBlack): "
@@ -243,6 +243,8 @@ def main():
                     "(booths.tokens.json color.profiles), never stored in the repo (guidelines/print/booths.md section 7). "
                     "With --icc, the vendor's profile is used and this only picks the region's rich black, if "
                     "background.richBlack has one per region")
+    ap.add_argument("--rich-black", default=None, help="booths only: the vendor's rich black, e.g. 'C60 M40 Y40 K100', "
+                    "when their spec sets one. Always wins over background.richBlack (guidelines/print/booths.md section 6)")
     ap.add_argument("--pdfx", default=None, help="PDF/X version from the vendor's spec: 4 or 1a. No brand default (visual designer, 2026-11-26); falls back to 4 and the checks flag it")
     ap.add_argument("--print-scale", choices=["normal", "small"], default="normal",
                     help="small: the smaller text sizes (titleMin, supportingMin), to keep text in the calm sky")
@@ -383,6 +385,9 @@ def main():
     backdrop_check_png = backdrop_png[:-4] + "-check.png"   # the backdrop at the layout's dpi, for the checks
     Image.open(backdrop_png).resize((W, H)).save(backdrop_check_png)
     dom = render.chrome([f"--window-size={W},{H + render.EXTRA_H}", "--dump-dom", url]).stdout
+    berr = re.search(r'data-qd-booth-error="([^"]*)"', dom)
+    if berr:   # booths.md section 3: a wrong base color or colorway stops the build
+        sys.exit("Blocked: " + html.unescape(berr.group(1)))
     mm = re.search(r'<script type="application/json" id="qd-measure">(.*?)</script>', dom, re.S)
     if not mm:
         sys.exit("No measurements: did the page load? (one .qd-canvas, canvas.js)")
@@ -448,7 +453,7 @@ def main():
         if booth:
             # Rich black (booths.md section 6, visual designer, 2026-12-09): the solid background goes in as the
             # rich black from booths.tokens.json, not the profile's conversion of the screen color (about 300% ink).
-            rb, rb_text = rich_black_of(booth, a.profile)
+            rb, rb_text = rich_black_of(booth, a.profile, a.rich_black)
             rich_black = {"cmyk": rb, "text": rb_text, "marked": 0}
             if rb:
                 gs_in = os.path.join(layer_dir, "rich-black.pdf")
@@ -611,7 +616,14 @@ def main():
         nm = os.path.basename(i.get("src") or "image")
         if is_qbot(i) and "qd-mascot--glow" in (i.get("cls") or ""):
             img_bad.append(f"Qbot has its glow ({nm}): no glow in print")
-        if is_space(i) and large:
+        if booth:
+            # Booths (booths.md section 4, visual designer, 2026-12-09): no photos, screenshots or space imagery,
+            # and no Qbot for now. Only a partner logo may be a raster image.
+            if is_qbot(i):
+                img_bad.append(f"Qbot on a booth ({nm}): not on booths for now")
+            elif not not_imagery(i):
+                img_bad.append(f"a photo or image on a booth ({nm}): booths have none")
+        elif is_space(i) and large:
             img_bad.append(f"space imagery on a large format ({nm}): small prints only")
     pat_dpi = a.pattern_dpi or DPI
     # Booth backgrounds are exempt from the vendor's dpi (booths.md section 6): no warning for them.
@@ -624,7 +636,7 @@ def main():
     for img in pics:
         if not img.get("naturalWidth"):
             continue
-        need = max(min_dpi, 300) if is_space(img) else min_dpi  # space imagery is always 300 dpi
+        need = max(min_dpi, 300) if is_space(img) and not booth else min_dpi  # space imagery is always 300 dpi
         shown = img.get("shown") or img["rect"]
         src_w = img.get("sourceWidth") or img["naturalWidth"]  # the cropped part of the file, not the whole file
         dpi = src_w / (shown["w"] / PX_PER_MM / 25.4) if shown["w"] else 0

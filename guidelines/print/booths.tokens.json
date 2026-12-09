@@ -17,7 +17,10 @@
   },
   "logo": {
     "file": "brand-assets/logo/qdrant-logo-white.svg",
-    "heightShare": { "$value": 0.062, "$description": "Logo height as a share of a wall's height: 5.9 in on the 95 in WCNA26 wall, 20% smaller than the first test (visual designer, 2026-11-27)" },
+    "heightShare": { "$value": 0.062, "$description": "Logo height as a share of the wall's shorter side (2026-12-09; was its height): 5.9 in on the 95 in WCNA26 wall, 20% smaller than the first test (visual designer, 2026-11-27). Never under minCap" },
+    "minCap": { "$value": 100, "$description": "mm, the wordmark's smallest cap height on a wall, readable from about 10 m. Sized from the wall's shorter side, so narrow, tall walls work too. If it doesn't fit outside the keep-clear zones, the largest that fits, with a 👀 (visual designer, 2026-12-09)" },
+    "maxGrow": { "$value": 1.5, "$description": "The logo may grow up to this times its size when there's free space, never into keep-clear zones (visual designer, 2026-12-09)" },
+    "capRatio": { "$value": 0.6, "$description": "About the wordmark's cap height / the logo file's height (300 x 80)" },
     "counterHeightShare": { "$value": 0.12, "$description": "On counters and cabinets, front only; a wrap gets a 👀 and the agent asks where the folds are (visual designer, 2026-12-09)" }
   },
   "eyeLevel": {
@@ -29,7 +32,8 @@
     "fromFloor": { "$value": [1000, 1600], "$description": "mm, where its center sits" }
   },
   "background": {
-    "richBlack": { "$value": "C40 M0 Y0 K100", "$description": "The solid background in the CMYK file, 140% ink, instead of the profile's conversion of the screen color (visual designer, 2026-12-09)" },
+    "richBlack": { "$value": { "europe": "C90 M70 Y45 K90", "us": "C25 M10 Y0 K100" }, "$description": "The solid background in the CMYK file: the brand's regional rich black (README.md section 3), picked with --profile. The vendor's own rich black, when the spec sets one, always wins (print.py --rich-black). Replaces C40 M0 Y0 K100 (visual designer, 2026-12-09)" },
+    "lookColors": { "$value": { "indigo": 0.6, "amaranth": 0.2, "teal": 0.2 }, "$description": "The look's color family and its rough share across all booths. Indigo is the default; amaranth or teal only when the requester says yes. One family per booth, never mixed. Teal is approved for booth looks only (visual designer, 2026-12-09)" },
     "sparseLooks": { "$value": ["generative-burst-pattern", "generative-hexagon-pattern"], "$description": "Read as nearly empty from a few meters on a wall: the agent tells the requester, who may keep it (visual designer, 2026-12-09)" },
     "base": { "color": "{color.background.default}", "$description": "One solid color, the dark theme's page color. No gradient, no Motion Streaks (visual designer, 2026-12-09)" },
     "looks": ["generative-rings-pattern", "generative-pulse-pattern", "generative-hexagon-pattern", "generative-burst-pattern", "generative-dash-pattern"],
@@ -45,13 +49,13 @@
   },
   "dpi": {
     "default": { "$value": 100, "$description": "For raster artwork with detail (a partner logo that only exists as an image) when the spec gives none. The background has its own cap (background.maxDpi)" },
-    "min": { "$value": 75, "$description": "Never below, even for pieces seen from 15 ft or more" },
+    "min": { "$value": 100, "$description": "Never below: the print minimum for booths (README.md section 5) (visual designer, 2026-12-09; was 75)" },
     "max": { "$value": 250, "$description": "Vendors reject heavier files (Freeman's maximum)" }
   },
   "drafts": {
     "count": 3,
     "dpi": { "$value": 10, "$description": "A few seconds each; checks run on them" },
-    "vary": ["look", "variant", "colorway"],
+    "vary": ["look", "variant"],
     "guides": ["safe", "margin", "keepClear", "eyeLevel", "floorClear"]
   },
   "final": {

@@ -11,11 +11,18 @@
 // <script type="application/json" id="qd-booth">: { trim: [w, h], safe, stands, zones: [{ name, x, y, w, h }] }.
 // print.py reads it to draw the guides on the drafts and to check keep-clear zones.
 //
-// The base is one solid color (base.color, default the dark theme's page color), set on the .qd-canvas: no
+// The base is one solid color, the dark theme's page color (any other base.color is an error), set on the .qd-canvas: no
 // gradient and no Motion Streaks (2026-12-09). The look has sharp edges, so it's vector and stays sharp at any
 // size. Nothing here paints a full-size high-resolution image, so a 10 ft wall renders in seconds.
 
 const REPO = "/repo/brand-assets/patterns";
+
+// A rule broken in the page stops the build: the message goes on <html data-qd-booth-error>, where print.py
+// reads it and stops, so a wrong color never ships as an empty or silently changed wall.
+function fail(msg) {
+  document.documentElement.setAttribute("data-qd-booth-error", msg);
+  throw new Error(msg);
+}
 
 // Opacity of each look element from its distance to the nearest content block: 0 inside the clear space,
 // rising linearly to 1 over the fade distance. The look never sits behind text (booths.md section 3).
@@ -48,7 +55,10 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
   const cv = document.querySelector(".qd-canvas");
 
   // 1. Base: one solid color (booths.tokens.json background.base), no gradient, no streaks.
-  cv.style.background = base.color || "var(--qd-color-background-default)";
+  //    Dark only (2026-12-09): any other base color is an error, never drawn.
+  if (base.color && base.color !== "var(--qd-color-background-default)")
+    fail(`booth: the base is the dark page color only (booths.md section 3), not ${base.color}`);
+  cv.style.background = "var(--qd-color-background-default)";
 
   // 2. Look: one approved generative pattern, vector, as a layer with no background. Centred in the open
   //    area (look.center, in inches; default: the middle of the right third) and drawn on a frame big enough
@@ -58,7 +68,13 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
   svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   if (look.preset !== null) {
     const preset = by(look.preset || "Generative-Rings-Pattern");
-    const lcw = Math.max(0, preset.colorways.findIndex((c) => c.name === (look.colorway || "Background → Indigo 900")));
+    // Pattern color (booths.md section 3, 2026-12-09): indigo by default; amaranth or teal only with the requester's
+    // yes; one family per booth. A name the preset doesn't have is an error, never a silent indigo.
+    const want = look.colorway || "Background → Indigo 900";
+    const lcw = preset.colorways.findIndex((c) => c.name === want);
+    if (lcw < 0) fail(`booth: colorway "${want}" is not in ${preset.name}`);
+    if (!/\b(Indigo|Amaranth|Teal)\b/.test(want))
+      fail(`booth: "${want}" isn't a booth color: indigo, amaranth or teal (booths.md section 3)`);
     const cx = B + (look.center ? look.center[0] : booth.trim[0] * 5 / 6) * inch;
     const cy = B + (look.center ? look.center[1] : booth.trim[1] / 2) * inch;
     const fw = 2 * Math.max(cx, W - cx), fh = 2 * Math.max(cy, H - cy);
