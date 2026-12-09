@@ -1,4 +1,5 @@
 import {
+  aboutPhotos,
   aboutStats,
   brandResourcesBand,
   engineeringCulture,
@@ -18,6 +19,7 @@ import { Navbar } from "../sections/navbar"
 import { Stats } from "../sections/stats"
 import { TeamGrid } from "../sections/team-grid"
 import { Testimonials } from "../sections/testimonials"
+import { PhotoStrip } from "../visuals/photo-strip"
 import { TeamPhoto } from "../visuals/team-photo"
 
 // The photos' sizes on qdrant.tech (read 2026-12-05).
@@ -31,8 +33,8 @@ const photoSizes = [
 // as a hero (the site has no H1, so "Our story" is promoted to it) and feature rows, each passage beside its team photo,
 // its closing line after the last; the vision and mission; the figures; the leadership with their photos; the investors;
 // "Join our team"; the engineering culture quotes; and the Brand Resources band. Its copy is in content/about.ts, word
-// for word. The site's photo strip (18 team photos) and its fifth figure, Built in Rust, aren't shown: no section holds a
-// strip of photos, and a fifth cell would sit alone on its row.
+// for word. The site's photo strip (18 team photos) sits between the figures and the leadership (design lead,
+// 2026-12-09); its fifth figure, Built in Rust, isn't shown: a fifth cell would sit alone on its row.
 export function AboutPage() {
   return (
     <main
@@ -57,6 +59,7 @@ export function AboutPage() {
         marker="none"
       />
       <Stats layout="cells" items={aboutStats} />
+      <PhotoStrip photos={aboutPhotos} />
       <TeamGrid header={{ title: leadership.title }} people={leadership.people} layout="grid" />
       <Backers
         header={{ title: investors.title }}

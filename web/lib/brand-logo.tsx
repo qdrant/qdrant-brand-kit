@@ -9,6 +9,9 @@ const byId = new Map(brandLogos.map((logo) => [logo.id, logo]))
 
 export const hasBrandLogo = (id?: string) => Boolean(id && byId.has(id))
 
+// A logo's data, like whether it spells its name (`wordmark`).
+export const brandLogo = (id: string) => byId.get(id)
+
 // A partner's or an integration's logo (content/brand-logos.ts, design lead, 2026-12-02), by its id
 // ("partners/aman", "integrations/n8n"), in one color: the current text color, so it follows the theme (set another
 // with a text-* class). CSS paints the file's shapes through a mask, the way CustomerLogo paints a customer's, so the

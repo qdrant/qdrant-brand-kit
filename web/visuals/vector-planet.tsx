@@ -15,7 +15,8 @@ import { TAU, crosshair, isDark, prefersStill } from "@qdrant/diagrams/lib"
 // sphere (x, y, z), the rest of an embedding's dimensions left out; the score is the cosine similarity between it and
 // the query's direction. Ids are illustrative.
 // At rest (no pointer around the planet), the query stays still on the ring and searches nothing: no lines, no lit
-// points, and the tag reads zero, its id, score and vector all 0 (marketing designer, 2026-12-01). With no hover (a
+// points, and the tag reads zero, its id, score and vector all 0 (marketing designer, 2026-12-01); with reduced motion
+// it shows the point it finds there instead (design lead, 2026-12-09). With no hover (a
 // touch screen) or at a phone's width, there's no query at all, no crosshair and no tag, as a phone would show it:
 // the planet and its ring alone.
 
@@ -359,10 +360,13 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   q.ready = true
 
   // Its nearest points, within reach (0.9 radii), nearest first: only while the pointer is around the planet. At rest
-  // the query searches nothing, so nothing changes on its own as the planet turns under it (2026-12-01).
+  // the query searches nothing, so nothing changes on its own as the planet turns under it (2026-12-01). With reduced
+  // motion the planet holds still, so the query at rest shows a found point, its lines, lit neighbors and tag: a tag
+  // that never leaves its zeros reads as broken (design lead, 2026-12-09).
+  const searching = near || s.still
   const reach = (R * 0.9) ** 2
   const best: [number, number][] = []
-  for (let i = 0; near && i < NS + NR; i++) {
+  for (let i = 0; searching && i < NS + NR; i++) {
     if (!s.ok[i]) continue
     const d2 = (s.xs[i]! - q.x) ** 2 + (s.ys[i]! - q.y) ** 2
     if (d2 > reach) continue
@@ -408,7 +412,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   const tag = s.tag
   const tk = tag.ready ? 1 - Math.exp(-dt * 6) : 1
   const first = best[0]
-  if (near) {
+  if (near || (s.still && first)) {
     const i = first ? first[1] : -1
     tag.x += ((i >= 0 ? s.xs[i]! : q.x) + 58 - tag.x) * tk
     tag.y += ((i >= 0 ? s.ys[i]! : q.y) + 40 - tag.y) * tk

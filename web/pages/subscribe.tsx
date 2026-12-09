@@ -31,7 +31,8 @@ export function SubscribePage() {
         description={subscribe.description}
         form={subscribeForm}
       />
-      <Footer variant="full" {...footer} />
+      {/* The page is the sign-up, so the footer leaves out its own: one sign-up at a time (design lead, 2026-12-09). */}
+      <Footer variant="full" {...footer} newsletter={undefined} />
     </main>
   )
 }

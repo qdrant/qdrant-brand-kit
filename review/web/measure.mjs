@@ -127,6 +127,8 @@ export function measure({ probes }) {
         inProduct: !!h.closest("[data-context='product']"),
         // A heading that holds a button is a disclosure's header (an FAQ's question, Radix's accordion): a control.
         control: !!h.querySelector("[data-slot='accordion-trigger'], button"),
+        // A size the design lead kept off the scale on purpose, marked in the section (data-heading-scale="kept").
+        kept: h.dataset.headingScale === "kept",
       }
     })
 

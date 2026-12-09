@@ -498,6 +498,9 @@ function checks(r) {
   for (const h of own) {
     const H = h.tag.toUpperCase()
     const item = `"${h.text}"`
+    // A heading marked data-heading-scale="kept" keeps its size and weight by the design lead's decision (the
+    // customer stories' 18px titles, 2026-12-09), so neither is checked.
+    if (h.kept) continue
     if (h.tag !== "h1" && !sizes.has(h.size)) {
       // Under the scale's smallest step it's a heading tag on body text (a list item's title): worth a look. Between
       // steps it's off the scale.

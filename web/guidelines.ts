@@ -107,6 +107,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/type.tsx",
       },
       {
+        title: "A customer story's title keeps 18px",
+        text: "On the Customers page, a story card's title is 18px in Regular, one step off the heading scale and one weight under the headings, so the customer's logo above it leads; 16px in the list view. It's the website's one heading off the scale, marked data-heading-scale=\"kept\" so review:web lets it through.",
+        decided: "Design lead, 2026-12-05 (Regular) and 2026-12-09 (kept at 18px)",
+        source: "web/sections/filterable-index.tsx, review/web/review.mjs",
+      },
+      {
         title: "A large quote is one weight under the headings",
         text: "A quote set large (a testimonial's single quote or a quote beside a result) is set one level under the row headings, H6 (20px) up to lg and H5 (24px) from lg (2026-12-03), and one weight lighter: Regular (400) with the trial type's Medium headings, Medium (500) with the current type's SemiBold, so a long quote reads as someone speaking, not as a heading.",
         decided: "Design lead, 2026-12-03",
@@ -137,6 +143,17 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css (--web-measure, --web-measure-centered, --web-measure-title), web/lib/type.tsx",
       },
       {
+        title: "Paragraphs wrap with text-pretty",
+        text: "Running text keeps the browser's text-pretty, which avoids a lone last word. It sometimes leaves a shorter line inside a paragraph; that's accepted.",
+        decided: "Design lead, 2026-12-09",
+      },
+      {
+        title: "A long text's title sits on its left edge",
+        text: "Where a page reads like a document, with its contents beside it (a legal page, Bug Bounty), the H1 starts on the text's left edge, over the reading column, not centered over the page.",
+        decided: "Design lead, 2026-12-09",
+        source: "web/sections/legal.tsx",
+      },
+      {
         title: "A heading with no text beside it takes more width",
         text: "When a section's heading block has no paragraph (only a kicker, or an action on its right), its title isn't held to the paragraph's 52ch box: it wraps at its own measure, about 45 characters (34ch at the title's size, the centered title's measure), so a long title doesn't stack into five lines beside an empty space. With an action, the title takes the row and the action stays pinned to the right on the same line from md. A split header with nothing on its right but an action becomes that same row instead of a half-width column. A page's H1 keeps its hero's layout.",
         decided: "Design lead, 2026-12-05",
@@ -163,8 +180,13 @@ export const guidelines: GuidelineGroup[] = [
         source: "primitives/colors/README.md",
       },
       {
+        title: "A disabled option stays faded",
+        text: "An option that can't be chosen, like a product screen's \"More vCPU + GPU\" or a greyed disk speed tier, keeps its faded look, under 4.5:1: WCAG exempts inactive controls. It's still marked disabled, so screen readers say so.",
+        decided: "Design lead, 2026-12-09",
+      },
+      {
         title: "Links are indigo",
-        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). It follows the link's last word like a letter: a link that wraps takes it to its second line, never leaves it alone at the far edge (2026-12-05). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). A link inside running text is always underlined (underline underline-offset-4): in a paragraph, the hero's note, an FAQ answer, the changelog's highlights, contact's option cards, a comparison table's cell, legal and blog post text, the 404's help line. Indigo is 2.8:1 against the body text on dark and 2.1:1 on light, under the 3:1 WCAG 1.4.1 asks when color alone sets a link apart, so the underline is the cue (2026-11-30, confirmed 2026-12-03). A link that stands alone (the nav, menus, footer columns, card titles, a card's link row, breadcrumbs, ArrowLink) underlines only on hover. Buttons and tabs never underline. Menus and the footer keep their own hover. Calls to action are buttons, never links.",
+        text: "Text links take secondary.text: indigo-400 on dark, indigo-700 on light (800 until 2026-11-24), underlined on hover and one step lighter, so the hover shows: indigo-300 on dark, indigo-600 on light (2026-11-24) (the .web-link class, and ArrowLink for \"Read more >\" links). ArrowLink's chevron is as heavy as the text (a 0.116em stroke, Mona Sans Medium's stem) and 1em in size, and on hover it slides right and gains a shaft, a chevron becoming an arrow, in 200ms (2026-11-24). It follows the link's last word like a letter: a link that wraps takes it to its second line, never leaves it alone at the far edge (2026-12-05). A link that reads as text, like a card's title, keeps the text color and turns indigo on hover (.web-link-quiet). A link inside running text is always underlined (underline underline-offset-4): in a paragraph, the hero's note, an FAQ answer, the changelog's highlights, contact's option cards, a comparison table's cell, legal and blog post text, the 404's help line. Indigo is 2.8:1 against the body text on dark and 2.1:1 on light, under the 3:1 WCAG 1.4.1 asks when color alone sets a link apart, so the underline is the cue (2026-11-30, confirmed 2026-12-03). A link that stands alone (the nav, menus, footer columns, card titles, a card's link row, breadcrumbs, ArrowLink) underlines only on hover. Buttons and tabs never underline. Menus and the footer keep their own hover. Calls to action are buttons, never links. The one exception is Managed Cloud's Spin Up a Qdrant Cluster cards, which end in arrow links (Start Free, Talk to the Team, View on GitHub) as on qdrant.tech (design lead, 2026-12-09).",
         decided: "Design lead, 2026-11-22, 2026-11-24, 2026-11-30 and 2026-12-03",
         source: "web/styles/web.css",
       },
@@ -333,8 +355,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Every tab is the same pill",
-        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill and the text color, the others with no fill and muted text. The fill is neutral-850 on dark, a step quieter than the secondary button, and white on light with the secondary button's raised edge and shadow, as the secondary button is on light (2026-12-01; neutral-800 and neutral-100 before). Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline. A row on its own sits in a tray that hugs it, its corners 12px around the tab's 8px so the two curves run parallel (2026-12-01; 16px around the tray's old 6px until 2026-12-03); a row in a panel's header sits on the header bar. Feature tabs with their tabs on top (kept 2026-12-01) use this row centered above the media, the active tab's line under it, when the media matters more than the list.",
-        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30; the quieter dark fill, the white raised light fill and the tray's corners 2026-12-01",
+        text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill and the text color, the others with no fill and muted text. The fill is neutral-850 on dark, a step quieter than the secondary button, and white on light with the secondary button's raised edge and shadow, as the secondary button is on light (2026-12-01; neutral-800 and neutral-100 before). Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline. A row on its own sits in a tray that hugs it, its corners 12px around the tab's 8px so the two curves run parallel (2026-12-01; 16px around the tray's old 6px until 2026-12-03); a row in a panel's header sits on the header bar. Feature tabs with their tabs on top (kept 2026-12-01) use this row centered above the media, the active tab's line under it, when the media matters more than the list. A long row of tabs, like the filtered search benchmark's 11 datasets, takes the compact size: 12px, the smallest the website sets, still 24px tall, with the same contrast and focus ring (2026-12-09). The anchor nav (an in-page nav, like Managed Cloud's) isn't a row of tabs: it's its own web component, links to the page's sections, and keeps its underline under the current one (2026-12-09).",
+        decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30; the quieter dark fill, the white raised light fill and the tray's corners 2026-12-01; the compact size and the anchor nav kept apart 2026-12-09",
         source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
       },
       {
@@ -342,6 +364,30 @@ export const guidelines: GuidelineGroup[] = [
         text: "Where tabs filter content that has headings (the integrations' categories), the content keeps its heading and count when a tab is selected, as it has under All, so the view keeps one shape whichever tab is on. A search does the same: the groups it matches, each under its heading with its count of matches. The heading names the group, so the cards carry no tag for it.",
         decided: "Design lead, 2026-12-05",
         source: "web/sections/integrations-directory.tsx",
+      },
+      {
+        title: "A filter with one option is hidden",
+        text: "A filter shows only when it offers a choice: the Changelog's year filter appears once there are two years. One option is no choice.",
+        decided: "Design lead, 2026-12-09",
+        source: "web/sections/changelog.tsx",
+      },
+      {
+        title: "A count names what it counts",
+        text: "A result count says what it counts, in the page's word: 50 stories on Customers, demos on Demo, results where nothing better fits. A field keeps its short label (Email), a switch its own (Metric).",
+        decided: "Design lead, 2026-12-09",
+        source: "web/sections/filterable-index.tsx (countLabel)",
+      },
+      {
+        title: "A long feed lists its points in time",
+        text: "Like a blog post's contents, a long feed lists where to jump on its right from lg, sticky: the Changelog lists its months, each a link to its heading. The feed and the list sit at the center together, 96px apart.",
+        decided: "Design lead, 2026-12-09",
+        source: "web/sections/changelog.tsx, web/sections/article.tsx (Contents)",
+      },
+      {
+        title: "A command to run is a line to copy",
+        text: "A command (an install line) is never a button's label: the button gets a label from the page (Edge closes on Get Started and Read Documentation), and the command sits under the buttons as the line to copy, small and in mono, with its copy button.",
+        decided: "Design lead, 2026-12-09",
+        source: "web/sections/cta.tsx (command), web/lib/copy-snippet.tsx",
       },
       {
         title: "In-page links scroll with an ease",
@@ -422,6 +468,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "A case study card and the featured story show the company's logo from the customer logo library, in the mono version and the primary text color, like the card's title, not muted. The name is set as text only while the logo isn't in the library.",
         decided: "Design lead, 2026-12-03",
         source: "web/sections/case-studies.tsx",
+      },
+      {
+        title: "A logo that spells the name stands for it",
+        text: "A card whose logo spells its name in full (an integration's wordmark) doesn't repeat the name: the logo takes twice the area, as the card's title, and the name stays as the heading for screen readers. A mark alone, or a wordmark of another name (Confluent on Confluent Kafka, Aryn on Sycamore), keeps the visible name. The logo library marks which logos are wordmarks.",
+        decided: "Design lead, 2026-12-09",
+        source: "web/content/brand-logos.ts (wordmark), web/sections/integrations-directory.tsx",
       },
       {
         title: "The featured story has no quote",
@@ -545,9 +597,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "One sign-up at a time, its button secondary",
-        text: "Every newsletter sign-up (the Newsletter band, the footer's) has a secondary Subscribe button, never the primary: the primary is kept for the page's main action. Since every footer has a sign-up, a page sets a Newsletter band only when at least two sections stand between it and the footer; closer, the band goes and the footer's sign-up stays (the Events page has none).",
-        decided: "Design lead, 2026-12-05",
-        source: "web/sections/newsletter.tsx, web/sections/footer.tsx, web/pages/",
+        text: "Every newsletter sign-up (the Newsletter band, the footer's) has a secondary Subscribe button, never the primary: the primary is kept for the page's main action. Since every footer has a sign-up, a page sets a Newsletter band only when at least two sections stand between it and the footer; closer, the band goes and the footer's sign-up stays (the Events page has none). The Subscribe page is all sign-up, so its footer drops its own (2026-12-09).",
+        decided: "Design lead, 2026-12-05; confirmed, and the Subscribe page's footer without its sign-up, 2026-12-09",
+        source: "web/sections/newsletter.tsx, web/sections/footer.tsx, web/pages/ (subscribe.tsx)",
       },
     ],
   },
@@ -562,6 +614,18 @@ export const guidelines: GuidelineGroup[] = [
         text: "A pattern is a background behind a section or a surface inside its cards. The design lead adds them one at a time; never add or set one unless he asks. The first is Depth haze (a surface): slow violet haze with sparse stars, at half strength, behind product screens (the Resilience page's capabilities). Patterns are subtle, in the website's variables.",
         decided: "Design lead, 2026-11-22",
         source: "web/patterns/",
+      },
+      {
+        title: "Subscribe sits on the Space pattern",
+        text: "The Subscribe page's sign-up sits on the Space pattern, the heroes' stars and blue horizon, instead of the site's astronaut image.",
+        decided: "Design lead, 2026-12-09",
+        source: "web/pages/subscribe.tsx",
+      },
+      {
+        title: "The home planet searches only for the pointer",
+        text: "At rest the home hero's planet searches nothing: its tag reads 0. The pointer around it searches, lighting the five nearest points and showing the nearest one's id, score and vector. With reduced motion the planet holds still and shows a found point instead (its lines, lit neighbors and tag), since a tag that never leaves its zeros reads as broken.",
+        decided: "Marketing designer, 2026-12-01 (the zeros at rest); design lead, 2026-12-09 (reduced motion)",
+        source: "web/visuals/vector-planet.tsx",
       },
       {
         title: "Brand patterns keep their rules",
@@ -618,6 +682,18 @@ export const guidelines: GuidelineGroup[] = [
         text: "Every supporting visual is made in code (design lead, 2026-12-03): icons (Lucide, through Icon), illustrations and diagrams (below), patterns, shaders and canvas or three.js scenes, logos (SVG) and product screens (the product UI library, below). None of them is a PNG, JPG, WebP, GIF or video file, and a raster found in web/ for one of them is rebuilt in code or removed (the unused rocket illustration went first). Media files are only for what code can't make, people and demos: photos of people, like the Stars' portraits, community members' pictures and the leadership and team on About, loaded from qdrant.tech and round through lib/avatar.tsx (initials until there's one, or if it fails to load), and authors' GitHub avatars (below) (2026-12-02); a hero visual may frame portraits in the website's hexagon instead, like the Qdrant Stars proposal (2026-12-03); and a demo shown as it runs, as a video or a screenshot of the real app, like the Demo page's six screenshots from qdrant.tech's img/demos (2026-12-02). Blog post thumbnails are JPGs too: in web/assets/blog, cut from the Lightspeed concept (Figma: Qdrant Brand Design, Concept 2) and used only on the blog and as a post's hero; a partner post gets the concept's partner card instead, drawn in HTML with both logos (2026-11-26). review:web lets through only those files; any other raster on a page is flagged.",
         decided: "Design lead, 2026-11-26; photos of people and the Demo page's screenshots 2026-12-02; supporting visuals in code, media for people and demos, and hexagon portraits in a hero 2026-12-03",
         source: "web/visuals",
+      },
+      {
+        title: "About shows the team in a strip of photos",
+        text: "Between About's figures and its leadership, the site's 18 team photos drift in one row like the logo marquee, faded at both ends, still on hover and for reduced motion. They're decorative (empty alt text). Built in Rust, the site's fifth figure, stays out.",
+        decided: "Design lead, 2026-12-09",
+        source: "web/visuals/photo-strip.tsx",
+      },
+      {
+        title: "A benchmark is plotted as the site plots it",
+        text: "A benchmark keeps the site's way of reading its numbers: the filtered search benchmark is a scatter of each engine's RPS against its precision, Qdrant's dot in amaranth, every dot named.",
+        decided: "Design lead, 2026-12-09",
+        source: "web/sections/benchmark-chart.tsx (scatter)",
       },
       {
         title: "Authors have an avatar",

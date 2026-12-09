@@ -34,7 +34,7 @@ export const legal = defineSection<LegalProps>({
       "Legal text is never shortened or reworded on a page: a page gives it whole. Only the studio's example is cut, to the policy's opening.",
       "Headings keep their numbers. The contents list them, the one in view in indigo.",
       "No images, no actions. Links appear as written.",
-      "Laid out like a blog post (design lead, 2026-12-05): the title centered, the text at 18px in a 600px column and the contents on its right, the two together at the center of the page, 96px apart.",
+      "Laid out like a blog post (design lead, 2026-12-05): the title on the text's left edge (design lead, 2026-12-09; centered until then), the text at 18px in a 600px column and the contents on its right, the two together at the center of the page, 96px apart.",
     ],
     anatomy: [
       { part: "Title", note: "The H1, and the date it took effect when there is one." },

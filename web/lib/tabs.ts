@@ -4,9 +4,13 @@ import { cn } from "@qdrant/design-system/lib/utils"
 // feature tabs, a code panel's language, a chart's options, FAQ and integration categories, grid or list) uses the
 // same pill: Mona Sans at 14px, the selected one filled with the text color (.web-selected), the others muted, never an
 // underline. A row on its own sits in a tray (`tabListClass`); a row in a panel's header sits on its header bar.
-export function tabClass(on: boolean, className?: string) {
+// compact: a long row of tabs, like the filtered search benchmark's 11 datasets, at 12px, the smallest size the
+// website sets, still 24px tall for the pointer and with the same contrast and focus ring (design lead, 2026-12-09).
+export function tabClass(on: boolean, className?: string, size: "default" | "compact" = "default") {
   return cn(
-    "shrink-0 snap-start rounded-md px-3 py-1.5 text-sm whitespace-nowrap outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
+    "shrink-0 snap-start rounded-md whitespace-nowrap outline-none",
+    size === "compact" ? "min-h-6 px-2.5 py-1 text-xs" : "px-3 py-1.5 text-sm",
+    "focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
     on ? "web-selected" : "text-muted-foreground hover:text-foreground",
     className
   )
