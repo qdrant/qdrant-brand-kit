@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendHero, blendPillars, blendStages, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendBuilders, blendHero, blendSections, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -79,13 +79,12 @@ export function VectorSearchRelaunchPage() {
         visual={<CodePanel title="Terminal" code={runCommands} language="shell" className="w-[480px] max-w-full" />}
         visualFrame="none"
       />
-      {version === "blend" && <Steps layout="row" header={{ title: blendStages.title, description: blendStages.description }} steps={blendStages.steps} />}
       {(version === "pillars" || version === "blend") && (
         <>
-          {(version === "blend" ? blendPillars : [pillars.speed, pillars.accuracy]).map((p) => (
+          {(version === "blend" ? blendSections : [pillars.speed, pillars.accuracy]).map((p) => (
             <FeatureTabs
-              key={p.kicker}
-              header={{ kicker: p.kicker, title: p.title, description: p.description }}
+              key={p.title}
+              header={{ kicker: "kicker" in p ? (p.kicker as string) : undefined, title: p.title, description: p.description }}
               items={p.stages.map((i) => ({ ...engineTabs.items[i]!, visual: tabVisuals[i] }))}
             />
           ))}
@@ -129,7 +128,7 @@ export function VectorSearchRelaunchPage() {
       )}
       <FeatureTabs
         layout="top"
-        header={{ title: vectorBuilders.title, description: vectorBuilders.description }}
+        header={version === "blend" ? blendBuilders : { title: vectorBuilders.title, description: vectorBuilders.description }}
         items={vectorBuilders.items.map((item, i) => ({ ...item, visual: builderVisuals[i], visualFrame: i === 1 ? ("none" as const) : undefined }))}
       />
       <Cta layout="centered" {...vectorCta} />

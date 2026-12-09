@@ -120,29 +120,33 @@ export const eras = {
   ],
 }
 
-// Blended (PMM, 2026-12-09): the three narratives on one page. The stages say who the page is for, the pillars are
-// its body, and the research is dated proof inside each pillar instead of a section of its own (Neil, Dec 4: not a
-// research page). Dates are the releases' own, from `research` above.
-// Reader (Daniel, Dec 9): search practitioners of every level who are checking out the product. So the hero says what
-// the engine is and how to run it, a newcomer gets a plain line and the quickstart, and the stages are named for what
-// the reader is building, with "you" as the person at the keyboard.
+// Blended (PMM, 2026-12-09): the three narratives as one. The thesis is composable vector search (Andre Zayarni,
+// "We Raised $50M to Build Composable Vector Search as Core Infrastructure", March 12, 2026: dense vectors, sparse
+// vectors, metadata filters, multivectors and custom scoring are "primitives you combine at query time", and agents
+// recompose them at each step). Each section is one thing the reader is doing, and carries its stage, its primitives
+// (indexes into engineTabs.items) and its dated releases together: no stage row, no pillar sections, and no research
+// section of its own (Neil, Dec 4: not a research page). Dates are the releases' own, from `research` above.
+// Reader (Daniel, Dec 9): search practitioners of every level who are checking out the product, so the hero says what
+// the engine is, a newcomer gets a plain line and the quickstart, and "you" is the person at the keyboard.
+// Copy after the full pmm-toolkit chain (2026-12-09). Notes: no kickers (each heading names its own stage); the PiPNN
+// figure carries its baseline and dataset size (Clelia Bertelli, "PiPNN: Build Your Qdrant Index Up to 8x Faster",
+// November 27, 2026); the agent's three moves are the Series B post's own (dense to hybrid, tighten filters, re-weight
+// scores); Bayer is named from its published case study.
 export const blendHero = {
   ...vectorHero,
-  title: "Open Source Vector Search for the Search and Agents You Build",
+  title: "Composable Vector Search for the Search and Agents You Build",
   description:
-    "A vector search engine finds the items closest in meaning to a query. Qdrant is an open source one, written in Rust and compiled to a single binary: pull the image, run it, and send your first search. Each release brings a new retrieval method into the engine.",
+    "A vector search engine finds the items closest in meaning to a query. Qdrant makes that search composable: dense vectors, sparse vectors, metadata filters, multivectors, and custom scoring are building blocks you combine in each query. It is open source, written in Rust, and compiled to a single binary.",
   note: { text: "New to vector search?", link: { label: "Start With the Quickstart", href: "/documentation/quickstart/" } },
 }
-export const blendStages = {
-  title: "Find the Retrieval Features Your Project Needs",
-  description: "Start with the project in front of you. Each one asks more of retrieval.",
-  steps: [
-    { ...eras.steps[0]!, label: "Building Search", text: "Keyword search matches words, and vector search matches meaning. Score BM25 on a full-text index, fuse it with dense results by rank or score, and filter during the search." },
-    { ...eras.steps[1]!, label: "Building an Agent", title: "Keep Every Retrieval Hop Fast and On Target for Your Agent" },
-    { ...eras.steps[2]!, label: "Working in a Coding Agent", text: "Claude Code and Codex load skills to learn a tool. Load Qdrant's agent skills, and your agent learns to deploy, tune, and scale the engine." },
-  ],
-}
-export const blendPillars = [
-  { ...pillars.speed, description: `${pillars.speed.description} Recent releases: TurboQuant (May 2026), TurboQuant datatypes (October 2026), and PiPNN index builds (November 2026).` },
-  { ...pillars.accuracy, description: `${pillars.accuracy.description} Recent releases: Maximal Marginal Relevance (July 2025), ACORN (November 2025), and Relevance Feedback Query (February 2026).` },
+export const blendSections = [
+  { title: "Add Meaning to the Keyword Search You Already Run", description: "Keyword search matches words. Vector search matches meaning. Combine sparse and dense vectors with metadata filters and multivectors in the query. Since ACORN (November 2025), keep filtered results accurate when several weak filters combine.", stages: [1, 0, 2] },
+  { title: "Keep Every Retrieval Hop Fast and On Target for Your Agent", description: "An agent searches many times for one task, so the speed of each search counts at every hop. Bayer found its deep agents far hungrier for search than its earlier systems. Recompose the query at each step: switch from dense to hybrid search, tighten a filter, or re-weight the scores. Maximal Marginal Relevance (July 2025) and Relevance Feedback Query (February 2026) each added a way to steer the results.", stages: [3] },
+  { title: "Keep Searches Fast and Index Builds Short as Your Data Grows", description: "Store vectors at the bit depth you pick with TurboQuant (May 2026) and its 8-bit and 16-bit datatypes (October 2026). With PiPNN (preview, November 2026), build the HNSW graph 5 to 8 times faster than the default builder on datasets of about 1 million vectors.", stages: [4, 5] },
 ]
+// The coding agent stage joins the API and tools section: the page has no visual of the agent skills yet.
+export const blendBuilders = {
+  title: "Build With the API, the Tools, and the Coding Agent You Know",
+  description: `${vectorBuilders.description} In Claude Code or Codex, load Qdrant's agent skills so your agent can deploy, tune, and scale the engine.`,
+  action: { label: "Browse the Agent Skills", href: "https://skills.qdrant.tech/" },
+}
