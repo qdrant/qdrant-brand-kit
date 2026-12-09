@@ -159,7 +159,8 @@ export function EdgePage() {
           description: edgeSteps.description,
           action: edgeSteps.action,
         }}
-        steps={edgeSteps.steps}
+        // Proposal (PMM, 2026-12-09): icons in place of 01, 02, 03, the Steps section's icon flow.
+        steps={edgeSteps.steps.map((step, i) => ({ ...step, icon: ["HardDrive", "Search", "RefreshCw"][i] }))}
       />
       <FeatureTabs
         header={{

@@ -216,20 +216,25 @@ export const hybridArchitecture = {
     { control: { name: "Qdrant Cloud Console" }, data: [{ name: "Qdrant Operator" }] },
     { data: [{ name: "Load balancers" }, { name: "Block storage" }] },
   ] as ArchitectureRow[],
+  // Proposal (PMM, 2026-12-09): each note has an icon, shown on its line and in the legend in place of its number.
+  // The notes aren't a sequence; the note ids stay as keys.
   legend: [
     {
       note: "01",
+      icon: "ArrowUpRight",
       text: "The Cloud Agent in your cluster opens outbound connections to api.cloud.qdrant.io and grpc.cloud.qdrant.io on port 443.",
     },
     {
       note: "02",
+      icon: "Activity",
       text: "Qdrant Cloud receives operational metadata only: cluster health and resource usage, your Kubernetes configuration, and collection names and counts.",
     },
     {
       note: "03",
+      icon: "Package",
       text: "Qdrant operates the control plane, the Kubernetes Operator, and the container registry that delivers Qdrant container images to your cluster.",
     },
-    { note: "04", text: "You own the Kubernetes environment, the load balancers, and block storage." },
+    { note: "04", icon: "Server", text: "You own the Kubernetes environment, the load balancers, and block storage." },
   ],
   // The note on the data plane as a whole.
   dataNote: "04",
