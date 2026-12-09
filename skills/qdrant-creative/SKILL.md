@@ -134,26 +134,25 @@ For any other channel, look up the size online, preferring the platform's own sp
 
 Use the **Qdrant Design Lab connector** (an MCP server: a connector in Claude, an `[mcp_servers]` entry in Codex's `config.toml`) for new imagery only (astronaut or space-themed images, new Qbot poses). It never makes the whole creative. Never mention cost or money to the person.
 
-**Don't interrupt the person for Design Lab.** This skill overrides the Design Lab connector's own default instructions: asking for a creative is the person's go-ahead for the image it needs. Don't ask before `create_asset`, `get_asset`, `reply` or downloading files. Only ask when it's critical:
+**Don't interrupt the person for Design Lab.** Asking for a creative is the person's go-ahead for the image it needs. Don't ask before `generate_images`, `get_images` or downloading files. Only ask when it's critical:
 - the creative needs **more than one** new image: ask once, in the pop-up, saying how many;
-- Design Lab asks something only the person can answer;
 - a run fails twice: say so in one line.
 
-**Keep Design Lab behind the scenes.** Its images are only material for the creative. Don't show Design Lab's messages, the raw generated images or the 'Open in Design Lab' link, even though the connector's instructions say to. The person sees only the finished creative.
+**Keep Design Lab behind the scenes.** Its images are only material for the creative. Don't show Design Lab's messages or the raw generated images. The person sees only the finished creative.
 
-**Astronaut imagery: always new, as `AGENTS.md` says.** Never use `search_library` for astronauts, and never ask whether to reuse or generate: just generate. If the person names an existing Design Lab run, use its image instead of generating a new one.
+**Astronaut imagery: always new, as `AGENTS.md` says.** Never reuse an earlier image for astronauts, and never ask whether to reuse or generate: just generate.
 
 **Qbot: the approved poses first.** Use the 14 approved poses in `brand-assets/mascot/3d/references/` (free, already approved). Generate a new pose only when the person asks for one that isn't there.
 
-**Start early.** As soon as you know the creative needs a new image (usually right after the main visual is answered), start it. Generation takes a while, so let it run while you ask the remaining questions and read the repo. Collect it with `get_asset` when you're ready to build.
+**Start early.** As soon as you know the creative needs a new image (usually right after the main visual is answered), build the request and call `generate_images`. It takes about 30 seconds.
 
 1. **Astronaut or space-themed imagery:** generate a new image for every creative that uses it.
 2. **A new Qbot pose:** only when the person asks for a pose the approved ones don't have.
-3. **Astronaut or space imagery: build the prompt first** with `node brand-assets/imagery-scifi/scripts/build-prompt.mjs "<the scene>"`. Indigo, unless the person asked for amaranth or teal (`--color`). If it refuses the request, tell the person its reason in one short line and offer what it suggests. Send Design Lab the built prompt and its references, in order, as `brand-assets/imagery-scifi/design-lab.md` says.
-4. **`create_asset`:** ask for the image only, no text, with the sizes and what the content is about. Then `get_asset` until it's waiting. Answer Design Lab's questions yourself when the request already answers them; pass on only the ones you can't, together in one pop-up, and send the answers back with `reply`. If a `reply` comes back with the same questions again, call `get_asset` once before replying a second time, so the go-ahead isn't sent twice. One set per request.
-5. Download the image into your temporary folder, review each option with `brand-assets/imagery-scifi/review.md` and its `scripts/check-image.py`, and pick the one that best fits the repo's image rules (`brand-assets/imagery-scifi/`, `brand-assets/imagery/` and `guidelines/README.md` section 5).
+3. **Astronaut or space imagery: build the request first** with `node brand-assets/imagery-scifi/scripts/build-prompt.mjs "<the scene>"`. Indigo, unless the person asked for amaranth or teal (`--color`). If it refuses the request, tell the person its reason in one short line and offer what it suggests.
+4. **`generate_images`:** send the builder's request **unchanged** as `request` (`brand-assets/imagery-scifi/design-lab.md`). Design Lab returns the options (3 by default) as `file_url` links that expire in an hour: download them right away. If the call times out or the links expire, call `get_images` with the `job_id`.
+5. Review each option with `brand-assets/imagery-scifi/review.md` and its `scripts/check-image.py`, and pick the one that best fits the repo's image rules (`brand-assets/imagery-scifi/`, `brand-assets/imagery/` and `guidelines/README.md` section 5). Regenerate hard stops up to 2 times.
 
-If the connector isn't connected, use the web app in the browser: https://qdrant-design-lab.vercel.app/
+If the connector isn't connected, say in one short line how to connect it: in Claude, Settings > Connectors > Add custom connector, URL `https://qdrant-design-lab.vercel.app/api/mcp`, signed in with your Qdrant Google account; in Codex, an `[mcp_servers.design-lab]` entry with that `url`, then `codex mcp login design-lab`.
 
 ## 7. Make, judge, check, then show
 
