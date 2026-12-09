@@ -85,7 +85,7 @@ For booths, read [`guidelines/print/booths.md`](../guidelines/print/booths.md) f
     {"name": "TV 49 + frame", "x": 817, "y": 349, "w": 1250, "h": 850}]}</script>
   ```
 
-  Optional, when the spec gives them (mm from the floor): `eyeLevel` `[low, high]`, `floorClear`, `qrFromFloor` `[low, high]`, and `floorAt` (mm from the top of the trim, if the floor isn't the bottom edge). Missing ones use the brand defaults in `booths.tokens.json`, and the check says so. A booth page without `#qd-booth` fails "Booth layout".
+  `"piece"` is the piece type from `booths.tokens.json` (`backwall` by default; `counter` skips the floor line, eye level and heading, and checks the logo at 12% of the front's height). Optional, when the spec gives them (mm from the floor): `eyeLevel` `[low, high]`, `floorClear`, `qrFromFloor` `[low, high]`, and `floorAt` (mm from the top of the trim, if the floor isn't the bottom edge). Missing ones use the brand defaults in `booths.tokens.json`, and the check says so. A booth page without `#qd-booth` fails "Booth layout".
 - **Booth checks** (`booths.md` section 8) (visual designer, 2026-12-09): keep-clear zones and floor line (hard stops), heading the largest text and at least 360 pt with one supporting size and two sizes at most, QR center height, eye level (👀: a long heading may move to where it fits), and the logo's 100 mm cap height (👀 when it can't fit). A wrong base color or colorway stops the build with "Blocked: ...".
 - **Final:** `--dpi 20`: layout and checks at 20 dpi. The look is vector (`review/booth/booth.js`), and the background is one solid color, also vector: the PDF has no images. Nothing is painted at full size, so it takes seconds. The image check skips the background.
 
@@ -97,7 +97,7 @@ python3 review/print.py wall.html --format booth --trim 2976.6x2417.8 --bleed 0 
 - **Rich black:** in the CMYK file, the solid background is `background.richBlack` from `booths.tokens.json` (the regional values: C90 M70 Y45 K90 for `europe`, C25 M10 Y0 K100 for `us`; `--rich-black` with the vendor's value always wins), not the profile's conversion. The token holds one value or one per region (`europe`, `us`); with a pair, `--profile` picks it, also when `--icc` gives the profile. Text, logo, QR code and look keep the profile's conversion. The Color check fails unless the file has exactly one background fill at that value.
 - **Needs** Ghostscript (`brew install ghostscript` on a Mac, `apt install ghostscript` on Linux) and pikepdf (`pip install pikepdf`). The PDF/X-4 output intent, version and trim and bleed boxes are written after Ghostscript.
 
-`check.py`'s grid and title-length checks are for social posts and don't apply to booths.
+`check.py` marks its social-post checks (grid, title and supporting size, logo size, icons) n/a on a booth: `print.py` runs the booth's own.
 
 ## What the checks can't judge
 

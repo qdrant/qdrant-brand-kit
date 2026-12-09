@@ -108,10 +108,11 @@ The vendor's spec gives the profile. When it doesn't, the agent uses the standar
 - **Booth text** (hard stop): the heading is the largest text and at least 360 pt; supporting text at its size; two sizes at most.
 - **Eye level** (👀): the heading's middle in the band on a standing wall. A 👀, not a stop, because a long heading may move to where it fits (section 2).
 - **Logo size** (👀 when under): wordmark cap height at least 100 mm (section 5).
+- **Counters and cabinets** (`"piece": "counter"`) (visual designer, 2026-12-09): about 1 m tall, so no floor line (unless the spec gives one), no eye level and no heading; the logo is `logo.counterHeightShare` (12%) of the front's height (hard stop).
 - Contrast, and text on a calm background (the look never behind text).
 - The QR code's size (with 0.5 mm tolerance) and its center height (hard stop).
 - CMYK only, no RGB; no fonts left; no images, or only ones someone added, each at the vendor's dpi or more at its printed size.
-- `check.py`'s social-post checks (grid, title size by length) don't apply to booths.
+- `check.py`'s social-post checks (grid, title and supporting size, logo size, icons) don't apply to booths: it marks them n/a and leaves them to `print.py` (visual designer, 2026-12-09).
 
 **Guides on the drafts:** safe area, content margin, each keep-clear zone by name (TV, cabinet...), the eye-level band and the floor line, drawn on the preview only.
 

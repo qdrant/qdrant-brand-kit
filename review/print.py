@@ -257,6 +257,14 @@ def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px
     items += [("the logo", to_mm(l["rect"])) for l in meas["logos"]]
     items += [("the QR code", to_mm(q)) for q in pinfo["qr"]]
     g, defaults = booth_geometry(booth, geo, trim)
+    # The piece type (booths.tokens.json pieces): a counter or cabinet front is about 1 m tall, so the wall's floor
+    # line, eye level and heading don't apply. Its logo is a share of its own height (visual designer, 2026-12-09).
+    piece = geo.get("piece", "backwall")
+    if piece not in booth["pieces"]:
+        row("Booth layout", False, f"\"{piece}\" isn't a piece type in booths.tokens.json ({', '.join(booth['pieces'])})")
+        return
+    counter = piece == "counter"
+    layers = booth["pieces"][piece]["layers"]
     note = lambda key: " (brand default: the vendor's spec wins when it gives one)" if key in defaults else " (from the spec)"
 
     # Keep-clear zones: nothing important where the spec puts a TV, cut-out, seam or furniture.
@@ -268,8 +276,8 @@ def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px
     row("Keep-clear zones", not hit, f"nothing in the {len(geo.get('zones', []))} keep-clear zones from the spec"
         if not hit else "Blocked: " + "; ".join(hit[:4]))
 
-    stands = geo.get("stands", True)
-    if stands:
+    stands = geo.get("stands", booth["pieces"][piece]["stands"])
+    if stands and (not counter or geo.get("floorClear") is not None):   # a counter: only the spec's own floor line
         low = [label for label, r in items if r["y"] + r["h"] > g["floorLine"] + 0.5]
         row("Floor line", not low, f"nothing important in the bottom {g['floorClear']:.0f} mm{note('floorClear')}" if not low else
             "Blocked: " + ", ".join(low[:4]) + f" below the floor line ({g['floorClear']:.0f} mm from the floor), "
@@ -281,8 +289,10 @@ def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px
     others = [t for t in texts if t not in heads]
     tmin, sup = booth["type"]["titleMin"]["$value"], booth["type"]["supporting"]["$value"]
     bad = []
-    if not heads:
+    if not heads and "heading" in layers:
         bad.append("no heading (.qd-title)")
+    if heads and "heading" not in layers:
+        bad.append(f"a heading on a {booth['pieces'][piece]['name'].lower()}: it takes the logo and supporting text only")
     for h in heads:
         if pts(h) < tmin - 1:
             bad.append(f"the heading is {pts(h)} pt (at least {tmin} pt)")
@@ -292,11 +302,12 @@ def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px
     if len(sizes) > 2:
         bad.append(f"{len(sizes)} text sizes ({', '.join(map(str, sizes))} pt): two at most")
     bad += [f"\"{t['text'][:20]}\" {pts(t)} pt (supporting text at least {sup} pt)" for t in others if pts(t) < sup - 1]
-    row("Booth text", not bad, f"heading {top} pt, the largest; supporting {sup} pt; two sizes" if not bad else "; ".join(bad[:4]))
+    row("Booth text", not bad, (f"heading {top} pt, the largest; supporting {sup} pt; two sizes" if heads else
+        f"supporting {sup} pt") if not bad else "; ".join(bad[:4]))
 
     # Eye level: the heading's middle in the band on a standing wall. A 👀, not a stop: a long heading may be
     # moved to where it fits (booths.md section 2).
-    if stands and heads:
+    if stands and heads and not counter:
         r = to_mm(heads[0]["box"])
         mid = r["y"] + r["h"] / 2
         ok = g["band"][0] <= mid <= g["band"][1]
@@ -322,6 +333,12 @@ def booth_checks(row, booth, geo, meas, pinfo, trim, bleed, px_per_mm, pt_per_px
         row("Logo size", False, "no logo")
         return
     lg = booth["logo"]
+    if counter:
+        lh, need = to_mm(meas["logos"][0]["rect"])["h"], lg["counterHeightShare"]["$value"] * trim[1]
+        row("Logo size", lh >= need - 1, f"{lh:.0f} mm tall ({lg['counterHeightShare']['$value']:.0%} of the front: "
+            f"{need:.0f} mm)" if lh >= need - 1 else f"{lh:.0f} mm tall, needs {need:.0f} mm "
+            f"({lg['counterHeightShare']['$value']:.0%} of the front's height)")
+        return
     cap = to_mm(meas["logos"][0]["rect"])["h"] * lg["capRatio"]["$value"]
     need = lg["minCap"]["$value"]
     row("Logo size", True if cap >= need - 1 else "look", f"wordmark cap height about {cap:.0f} mm (at least {need} mm)"
@@ -348,8 +365,10 @@ def draw_booth_guides(proof, booth, geo, trim, margin, safe, out):
     font = font or ImageFont.load_default()
     R = lambda x0, y0, x1, y1: [x0 * k, y0 * k, x1 * k, y1 * k]
     g, _ = booth_geometry(booth, geo, trim)
-    stands = geo.get("stands", True)
-    if stands:
+    piece = geo.get("piece", "backwall")
+    counter = piece == "counter"
+    stands = geo.get("stands", booth["pieces"].get(piece, {}).get("stands", True))
+    if stands and not counter:
         d.rectangle(R(0, g["band"][0], trim[0], g["band"][1]), fill=(80, 200, 255, 40))
         d.text((6, g["band"][0] * k + 4), "eye level", font=font, fill=(120, 210, 255, 255))
     d.rectangle(R(safe, safe, trim[0] - safe, trim[1] - safe), outline=(255, 255, 255, 140), width=1)
@@ -359,7 +378,7 @@ def draw_booth_guides(proof, booth, geo, trim, margin, safe, out):
         c = (255, 60, 60)
         d.rectangle(R(z["x"], z["y"], z["x"] + z["w"], z["y"] + z["h"]), outline=c + (255,), fill=c + (45,), width=3)
         d.text((z["x"] * k + 6, z["y"] * k + 4), z.get("name", "keep clear"), font=font, fill=c + (255,))
-    if stands:
+    if stands and (not counter or geo.get("floorClear") is not None):
         y = g["floorLine"] * k
         d.line([(0, y), (W, y)], fill=(255, 230, 0, 255), width=3)
         d.text((6, y + 4), f"floor line: nothing important below ({g['floorClear']:.0f} mm)", font=font, fill=(255, 230, 0, 255))
