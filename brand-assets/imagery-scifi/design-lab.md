@@ -25,18 +25,18 @@ Design Lab is the Sunburst API and nothing else, for the Sci-Fi imagery and for 
     { "n": 3, "id": "IND-01", "role": "style:indigo", "path": "references/style/indigo/IND-01.png" }
   ],
   "color": "indigo",
-  "settings": { "model": "gpt-image-2.5", "variant": "sunburst", "quality": "medium", "resolution": "2k", "aspect_ratio": "16:9", "output_format": "png", "n": 3 }
+  "settings": { "model": "gpt-image-2.5", "variant": "sunburst", "quality": "medium", "resolution": "2k", "aspect_ratio": "16:9", "output_format": "png", "n": 1 }
 }
 ```
 
 - **Prompt:** send it as is. Never rewrite it or add style text.
 - **References:** 1 to 6 images (usually 5 at most), sent to the model **in this order**: the prompt calls them "image 1", "image 2" and so on. The style image is always last. Paths are relative to `brand-assets/imagery-scifi/` in `qdrant/qdrant-brand-kit`.
-- **Settings:** GPT Image 2.5, variant Sunburst, medium quality, 2K, PNG. Aspect ratios: 16:9 (default), 4:3, 1:1, 4:5, 9:16. `n` is the number of options per run.
+- **Settings:** GPT Image 2.5, variant Sunburst, medium quality, 2K, PNG. Aspect ratios: 16:9 (default), 4:3, 1:1, 4:5, 9:16. `n` is 1: Design Lab makes one image per request (2026-12-10), because three options looked too alike to be worth it. For another take, send the request again.
 - **Color:** store it with each image the person keeps (see Color pick).
 
 ## Response
 
-The MCP tool `generate_images` takes `{ "request": <the request above> }`, and optionally `ref` (`main` or a full commit, for the references). It returns a `job_id`, then each option in order with its `asset_id`, size and a `file_url` that expires in an hour. `get_images` with the `job_id` gives fresh links.
+The MCP tool `generate_images` takes `{ "request": <the request above> }`, and optionally `ref` (`main` or a full commit, for the references). It returns a `job_id`, then the image with its `asset_id`, size and a `file_url` that expires in an hour. `get_images` with the `job_id` gives fresh links.
 
 Design Lab refuses a request that doesn't match this contract and says which field is wrong: unknown fields, a reference path outside `references/`, references not numbered 1, 2, 3… in order, or another model. The model is pinned in the app.
 

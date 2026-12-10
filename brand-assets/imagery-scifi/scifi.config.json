@@ -12,7 +12,7 @@
     "quality": "medium",
     "resolution": "2k",
     "output_format": "png",
-    "options_per_run": 3,
+    "options_per_run": 1,
     "aspect_ratios": [
       "16:9",
       "4:3",
