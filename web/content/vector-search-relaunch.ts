@@ -15,6 +15,14 @@ import type { Link } from "./site"
 // type lives here and the page shows the timeline as the feature grid's index rows.
 type Release = { version: string; date: string; title?: string; changes: { kind: string; text: string }[]; links: Link[] }
 
+
+// Dec 10 (Meina): Serverless joins the row after Managed Cloud, in the Jan 4 launch terms Daniel set ("Early Access",
+// "same Query API"), from the Serverless page's own line (content/serverless.ts). Swap in Daniel's copy when it lands.
+const serverlessPoint = {
+  label: "Serverless (Early Access):",
+  text: "Create a collection, load vectors, and search on the same Query API, while Qdrant plans the capacity and scaling.",
+}
+
 export const vectorHero = {
   title: "The Vector Search Engine That Ships Retrieval Research",
   description:
@@ -169,7 +177,7 @@ export const engineCore = {
     // Dec 10 (Meina, Neil): deployment folds into the engine story instead of a block of its own. Daniel's title and
     // the chooser's approved copy, word for word (content/sections.ts, deployChooser); Open Source stays off the page
     // (Neil, Dec 10: no Docker over Cloud).
-    { id: "deploy", tag: "Where It Runs", title: deployChooser.title, text: deployChooser.description, points: deployChooser.items.filter((d) => d.title !== "Open Source Engine").map((d) => ({ label: `${d.title}:`, text: d.text })), link: { label: "Learn More About Deployment Options", href: "/documentation/deploy-intro/" } },
+    { id: "deploy", tag: "Where It Runs", title: deployChooser.title, text: deployChooser.description, points: deployChooser.items.filter((d) => d.title !== "Open Source Engine").flatMap((d) => [{ label: `${d.title}:`, text: d.text }, ...(d.title.includes("Managed") ? [serverlessPoint] : [])]), link: { label: "Learn More About Deployment Options", href: "/documentation/deploy-intro/" } },
   ] as Feature[],
 }
 
