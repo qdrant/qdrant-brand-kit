@@ -219,6 +219,12 @@ def main():
                 else:
                     sp = max(0, round(((H + px) * r - W) / 2))
                     sides = {"top": px, "left": sp, "right": sp}
+                    # A flare on one side (the prompt keeps them on the right): add all the width on the
+                    # plain side instead.
+                    if sp and not edge_is_sky(master, "right") and edge_is_sky(master, "left"):
+                        sides = {"top": px, "left": 2 * sp}
+                    elif sp and not edge_is_sky(master, "left") and edge_is_sky(master, "right"):
+                        sides = {"top": px, "right": 2 * sp}
                 if not all(edge_is_sky(master, e) for e, v in sides.items() if v > 0):
                     why += "; the edge that would get sky isn't plain sky (a flare, planet or the subject reaches it)"
                     break
