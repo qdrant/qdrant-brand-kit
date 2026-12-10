@@ -46,12 +46,12 @@ export const engineTabs = {
   title: "Go Deeper on Each Stage of Retrieval",
   description: "Pick a stage, or let the tabs walk you through them. Flip any visual between the concept and results in action.",
   items: [
-    { title: "One-Stage Filtering Across Any Metadata", text: "Qdrant adds filter-aware edges to the HNSW graph for every indexed payload field, and ACORN keeps results accurate when several weak filters combine.", link: { label: "Read the Filtering Docs", href: "/documentation/search/filtering/" } },
-    { title: "Combine Keyword and Semantic Search", text: "Score BM25 directly on a full-text index, and fuse sparse and dense results by rank or score.", link: { label: "Read the Hybrid Search Docs", href: "/documentation/search/hybrid-queries/" } },
-    { title: "Maximize Recall With Multivectors", text: "Store ColBERT token vectors or image and text embeddings per point, and score each document on its best-matching parts.", link: { label: "Read the Multivector Docs", href: "/documentation/manage-data/vectors/#multivectors" } },
-    { title: "Diversify and Rerank Top Results", text: "Set MMR's diversity from 0.0 to 1.0 to trade relevance for variety, and boost scores with formulas over payload fields.", link: { label: "Read the Relevance Docs", href: "/documentation/search/search-relevance/" } },
-    { title: "Pick the Bit Depth for Each Collection", text: "TurboQuant rotates each vector, then rounds it to the bits you pick, from `bits8` down to `bits1`, with `bits4` by default.", link: { label: "Read the Quantization Docs", href: "/documentation/manage-data/quantization/" } },
-    { title: "Build Indexes 5 to 8 Times Faster", text: "PiPNN builds the same HNSW graph from small overlapping groups of points, at equal or slightly higher recall@10. Try it in 1.20.1 behind a feature flag.", link: { label: "Read the PiPNN Article", href: "/articles/faster-indexing-at-scale-with-pipnn/" } },
+    { title: "One-Stage Filtering Across Any Metadata", text: "Qdrant adds filter-aware edges to the HNSW graph for every indexed payload field, and ACORN keeps results accurate when several weak filters combine.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" } },
+    { title: "Combine Keyword and Semantic Search", text: "Score BM25 directly on a full-text index, and fuse sparse and dense results by rank or score.", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" } },
+    { title: "Maximize Recall With Multivectors", text: "Store ColBERT token vectors or image and text embeddings per point, and score each document on its best-matching parts.", link: { label: "Learn More About Multivectors", href: "/documentation/manage-data/vectors/#multivectors" } },
+    { title: "Diversify and Rerank Top Results", text: "Set MMR's diversity from 0.0 to 1.0 to trade relevance for variety, and boost scores with formulas over payload fields.", link: { label: "Learn More About Relevance", href: "/documentation/search/search-relevance/" } },
+    { title: "Pick the Bit Depth for Each Collection", text: "TurboQuant rotates each vector, then rounds it to the bits you pick, from `bits8` down to `bits1`, with `bits4` by default.", link: { label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" } },
+    { title: "Build Indexes 5 to 8 Times Faster", text: "PiPNN builds the same HNSW graph from small overlapping groups of points, at equal or slightly higher recall@10. Try it in 1.20.1 behind a feature flag.", link: { label: "Learn More About PiPNN", href: "/articles/faster-indexing-at-scale-with-pipnn/" } },
   ] as Feature[],
 }
 
@@ -134,10 +134,10 @@ export const eras = {
 // scores); Bayer is named from its published case study.
 export const blendHero = {
   ...vectorHero,
-  title: "Composable Vector Search for Apps and Agents",  // Meina's pick (2026-12-10): no repeated "search", no "you"
+  title: "The Composable Vector Search Engine",  // Daniel (PR #72, 2026-12-10): "The" stakes the claim
   description:
-    "A vector search engine finds the items closest in meaning to a query. Qdrant makes that search composable: dense vectors, sparse vectors, metadata filters, multivectors, and custom scoring are building blocks you combine in each query. It is open source, written in Rust, and compiled to a single binary.",
-  note: { text: "New to vector search?", link: { label: "Start With the Quickstart", href: "/documentation/quickstart/" } },
+    "Vector search engines find the items closest in meaning to a query. We made ours composable: combine dense vectors, sparse vectors, metadata filters, multivectors, and custom scoring to build the retrieval your app or agent needs. Qdrant is open source, written in Rust, and compiled to a single binary.",
+  note: { text: "New to vector search?", link: { label: "Use Qdrant's Quickstart", href: "/documentation/quickstart/" } },
 }
 // Order (PMM, 2026-12-10) follows the FPO vector-search-engine primers (Nov 3, 2026: 56 accounts on calls, internal):
 // hybrid search for teams on a keyword engine first, then cost at vector scale (the second-largest theme), then
@@ -146,9 +146,9 @@ export const blendHero = {
 // models") and the Elasticsearch migration guide (the tool transfers the dense vectors and document fields). No query
 // performance under load: no benchmark with its conditions exists yet.
 export const blendSections = [
-  { title: "Add Meaning to the Keyword Search You Already Run", description: "Keyword search matches words. Vector search matches meaning. Run both in the same query and narrow the results with metadata filters. ACORN (November 2025) keeps filtered results accurate when several weak filters combine. Bring your vectors and document fields over with the Qdrant migration tool.", action: { label: "Read the Migration Guide", href: "/documentation/migrate-to-qdrant/from-elasticsearch/" } as Link, stages: [1, 0, 2] },
-  { title: "Fit Up to 32 Times More Vectors in the Same Memory", description: "TurboQuant (May 2026) compresses each vector 4 to 32 times and keeps recall strong across most embedding models. Pick the bit depth per collection, and since October 2026 store vectors as 8-bit or 16-bit datatypes. With PiPNN (preview, November 2026), build the HNSW graph 5 to 8 times faster than the default builder on datasets of about 1 million vectors.", stages: [4, 5] },
-  { title: "Keep Every Retrieval Hop Fast and On Target for Your Agent", description: "An agent searches many times for one task, so the time each search takes adds up. Bayer found its deep agents far hungrier for search than its earlier systems. Recompose the query at each step: switch from dense to hybrid search, tighten a filter, or re-weight the scores. Maximal Marginal Relevance (July 2025) and Relevance Feedback Query (February 2026) each added a way to steer the results.", stages: [3] },
+  { title: "Add Meaning to the Keyword Search You Already Run", description: "Keyword search matches words. Vector search matches meaning. Run both in the same query with hybrid search, and narrow the results with metadata filters. ACORN keeps filtered results accurate when several weak filters combine. Bring your vectors and document fields over with the Qdrant migration tool.", action: { label: "Read the Migration Guide", href: "/documentation/migrate-to-qdrant/from-elasticsearch/" } as Link, stages: [1, 0, 2] },
+  { title: "Compress Vectors up to 32x With Quantization", description: "TurboQuant compresses each vector 4 to 32 times, with strong recall across most embedding models. Pick the bit depth per collection, and store vectors as 8-bit or 16-bit datatypes. With PiPNN, build the HNSW graph 5 to 8 times faster than the default builder on datasets of about 1 million vectors.", stages: [4, 5] },
+  { title: "Keep Every Retrieval Hop Fast and On Target for Your Agent", description: "An agent searches many times for one task, so the time each search takes adds up. Bayer found its deep agents far greedier for search than its earlier systems. Recompose the query at each step: switch from dense to hybrid search, tighten a filter, or re-weight the scores. Steer the results with Maximal Marginal Relevance (MMR) and the Relevance Feedback Query.", stages: [3] },
 ]
 // The coding agent stage joins the API and tools section: the page has no visual of the agent skills yet.
 // The Blended version's own tab copy, by engineTabs index (the tabs' links and visuals are shared): each tab is a
@@ -156,11 +156,11 @@ export const blendSections = [
 // Every fact is from the engineTabs line it replaces. "As of Dec 4" keeps the original lines.
 export const blendTabs: Record<number, { title: string; text: string }> = {
   0: { title: "Filter on Any Metadata During the Search", text: "Add a filter on any indexed payload field, and Qdrant applies it inside the vector search through filter-aware edges in the HNSW graph." },
-  1: { title: "Combine Keyword and Semantic Search in the Query", text: "Sparse vectors carry the keyword match, and dense vectors carry the meaning. Score BM25 on a full-text index, then fuse both result sets by rank or score." },
-  2: { title: "Score Documents on Their Best-Matching Parts", text: "A multivector holds several vectors for one point. Store ColBERT token vectors, or image and text embeddings, and score each document on its best-matching parts." },
-  3: { title: "Steer the Top Results With MMR and Score Formulas", text: "Set MMR's diversity from 0.0 to 1.0 to trade relevance for variety, and boost scores with formulas over payload fields. Change either one in the next query." },
-  4: { title: "Pick the Bit Depth for Each Collection", text: "Quantization stores each vector in fewer bits than the original to save memory. TurboQuant rotates each vector, then rounds it to the bits you pick, from `bits8` down to `bits1`, with `bits4` by default." },
-  5: { title: "Build Indexes With PiPNN (Preview)", text: "PiPNN builds the same HNSW graph from small overlapping groups of points, at equal or slightly higher recall@10 than the default builder. Try it in 1.20.1 behind a feature flag." },
+  1: { title: "Combine Keyword and Semantic Search With Hybrid Search", text: "Sparse vectors handle keywords, and dense vectors handle meaning. Score BM25 on a full-text index, then fuse both result sets by rank or score." },
+  2: { title: "Multivectors Score Each Document on Its Best-Matching Parts", text: "A multivector holds several vectors for one point. Store ColBERT token vectors, or image and text embeddings, and score each document on its best-matching parts." },
+  3: { title: "Fine-Tune Results With Maximal Marginal Relevance (MMR) and Score Formulas", text: "Set MMR's diversity from 0.0 to 1.0 to trade relevance for variety, and boost scores with formulas over payload fields. Change either one in the next query." },
+  4: { title: "Compress Vectors With TurboQuant", text: "Quantization stores each vector in fewer bits than the original to save memory. TurboQuant rotates each vector, then rounds it to the bits you pick, from `bits8` down to `bits1`, with `bits4` by default." },
+  5: { title: "Build Indexes Faster With PiPNN", text: "PiPNN builds the HNSW graph 5 to 8 times faster than the default builder, at equal or slightly higher recall@10. Try it in 1.20.1 behind a feature flag." },
 }
 
 // The request behind each Blended tab, first face of its visual (PMM, 2026-12-10): the page shows the Query API, so it

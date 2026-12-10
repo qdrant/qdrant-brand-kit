@@ -235,7 +235,7 @@ let searchResult = await client.query("test_collection", {
 // Cloud page first (2026-12-09), where it replaces the logo row: no Private Cloud customer has a published case study.
 // Serverless joins once its launch date is set.
 export const deployChooser = {
-  title: "Pick the Qdrant Deployment That Fits Your Team",
+  title: "Qdrant Deploys Anywhere",
   description: "Every option runs the same Qdrant engine, so you can move between them as your needs change.",
   items: [
     { icon: "GitBranch", title: "Open Source Engine", text: "Run Qdrant yourself from the Apache 2.0 Docker image or source, and own every part of operations.", link: { label: "Read the Quickstart", href: "/documentation/quickstart/" } },

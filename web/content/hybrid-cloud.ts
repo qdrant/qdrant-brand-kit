@@ -8,9 +8,9 @@ import type { Feature } from "./sections"
 
 export const hybridHero = {
   kicker: "Hybrid Cloud Deployment",
-  title: "Run Qdrant Inside Your Own Infrastructure, Managed by Qdrant Cloud",
+  title: "Managed Qdrant, Running in Your Own Infrastructure",
   description:
-    "Get the managed experience of Qdrant Cloud while your data stays in your infrastructure. The data plane runs in your own Kubernetes cluster on AWS, GCP, Azure, or any conformant distribution, so you can meet your residency and compliance requirements.",
+    "Your data stays in your own Kubernetes cluster, on AWS, GCP, Azure, or your own servers, so you can meet data residency and compliance rules. Qdrant manages the clusters for you.",
   primary: { label: "Talk to Us", href: "/contact-us/" } as Link,
   secondary: {
     label: "Start Free",

@@ -2,6 +2,7 @@ import {
   cloudCapabilities,
   cloudCta,
   cloudLogos,
+  cloudMarketplaces,
   cloudOffload,
   cloudPageHero,
   cloudPricing,
@@ -25,7 +26,7 @@ import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
 import type { Tone } from "../lib/tone"
-import { CloudConsoleTab, CloudHero, InfrastructureDiagram } from "../visuals/cloud"
+import { CloudConsoleTab, InfrastructureDiagram } from "../visuals/cloud"
 
 // The Qdrant Managed Cloud page of qdrant.tech (/cloud/, read 2026-11-26), built from the section library like the
 // home page (design lead, 2026-11-26): its copy from content/cloud.ts and the Cloud content the library already
@@ -60,7 +61,29 @@ export function CloudPage() {
       className="bg-background text-foreground"
     >
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" {...cloudPageHero} visual={<CloudHero />} visualFrame="none" />
+      {/* Daniel (2026-12-10): no product screen above the fold; the marketplaces lead the proof row instead. */}
+      <Hero
+        layout="centered"
+        {...cloudPageHero}
+        trust={[
+          {
+            label: "Marketplaces",
+            icon: "Store",
+            node: (
+              <span>
+                Subscribe on{" "}
+                {cloudMarketplaces.map((m, i) => (
+                  <span key={m.label}>
+                    <a href={m.href} className="web-link">{m.label}</a>
+                    {i < cloudMarketplaces.length - 2 ? ", " : i === cloudMarketplaces.length - 2 ? ", or " : ""}
+                  </span>
+                ))}
+              </span>
+            ),
+          },
+          ...cloudPageHero.trust,
+        ]}
+      />
       <LogoCloud
         layout="grid"
         label={cloudLogos.label}
@@ -68,11 +91,6 @@ export function CloudPage() {
       />
       <FeatureRows
         rows={[{ ...cloudOffload, visual: <InfrastructureDiagram /> }]}
-      />
-      <CaseStudies
-        layout="cards"
-        header={{ kicker: cloudCustomers.kicker, title: cloudCustomers.title }}
-        items={cloudCustomers.items}
       />
       {/* The anchor bar carries the hub's title; each group is its own section under it. Wrapped, so the bar stays
           only while the groups are on screen. */}
@@ -124,6 +142,12 @@ export function CloudPage() {
         appearance="cards"
         marker="icon"
         tones="mixed"
+      />
+      {/* Daniel (2026-12-10): the logo row carries proof up top; the customer stories sit near the end. */}
+      <CaseStudies
+        layout="cards"
+        header={{ kicker: cloudCustomers.kicker, title: cloudCustomers.title }}
+        items={cloudCustomers.items}
       />
       <Faq
         layout="categories"

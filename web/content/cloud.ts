@@ -23,6 +23,13 @@ export const cloudPageHero = {
 }
 
 // "Trusted by Enterprise Teams", the hero's logos, in the site's order.
+// The marketplace listings, at the top like Elastic's Cloud page (Daniel, 2026-12-10, his links).
+export const cloudMarketplaces = [
+  { label: "AWS", href: "https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg" },
+  { label: "Google Cloud", href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant" },
+  { label: "Azure", href: "https://marketplace.microsoft.com/en-us/product/qdrantsolutionsgmbh1698769709989.qdrant-db" },
+]
+
 export const cloudLogos = {
   label: "Trusted by Enterprise Teams",
   // Rule (Meina, 2026-12-09): a logo needs a published case study, a live account, and this page's deployment.
