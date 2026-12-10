@@ -29,6 +29,10 @@ export const styledDiagrams = {
   "agent-memory": lazy(() => import("./agent-memory")),
   recommend: lazy(() => import("./recommend")),
   anomaly: lazy(() => import("./anomaly")),
+  // The paid landing pages' three of their own (PMM, 2026-12-10).
+  fulltext: lazy(() => import("./fulltext")),
+  "rust-client": lazy(() => import("./rust-client")),
+  "deploy-targets": lazy(() => import("./deploy-targets")),
 }
 
 export type StyledId = keyof typeof styledDiagrams
