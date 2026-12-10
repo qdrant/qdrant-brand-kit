@@ -149,8 +149,8 @@ Use the **Qdrant Design Lab connector** (an MCP server: a connector in Claude, a
 1. **Astronaut or space-themed imagery:** generate a new image for every creative that uses it.
 2. **A new Qbot pose:** only when the person asks for a pose the approved ones don't have.
 3. **Astronaut or space imagery: build the request first** with `node brand-assets/imagery-scifi/scripts/build-prompt.mjs "<the scene>"`. Indigo, unless the person asked for amaranth or teal (`--color`). If it refuses the request, tell the person its reason in one short line and offer what it suggests.
-4. **`generate_images`:** send the builder's request **unchanged** as `request` (`brand-assets/imagery-scifi/design-lab.md`). Design Lab returns the options (3 by default) as `file_url` links that expire in an hour: download them right away. If the call times out or the links expire, call `get_images` with the `job_id`.
-5. Review each option with `brand-assets/imagery-scifi/review.md` and its `scripts/check-image.py`, and pick the one that best fits the repo's image rules (`brand-assets/imagery-scifi/`, `brand-assets/imagery/` and `guidelines/README.md` section 5). Regenerate hard stops up to 2 times.
+4. **`generate_images`:** send the builder's request **unchanged** as `request` (`brand-assets/imagery-scifi/design-lab.md`). Design Lab returns one image as a `file_url` link that expires in an hour: download it right away. For another take, call `generate_images` again. If the call times out or the links expire, call `get_images` with the `job_id`.
+5. Review the image with `brand-assets/imagery-scifi/review.md` and its `scripts/check-image.py`, against the repo's image rules (`brand-assets/imagery-scifi/`, `brand-assets/imagery/` and `guidelines/README.md` section 5). Regenerate hard stops up to 2 times.
 
 If the connector isn't connected, say in one short line how to connect it: in Claude, Settings > Connectors > Add custom connector, URL `https://qdrant-design-lab.vercel.app/api/mcp`, signed in with your Qdrant Google account; in Codex, an `[mcp_servers.design-lab]` entry with that `url`, then `codex mcp login design-lab`.
 

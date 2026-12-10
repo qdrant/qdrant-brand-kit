@@ -15,8 +15,8 @@ Source boards: Figma file `2u6KfDsYjibQuf9ji6lFBR`, section "Sci-Fi Imagery Mood
 1. Someone asks for a space image ("the astronaut next to a rocket, for a blog hero").
 2. The color: indigo, unless the person says yes to amaranth or teal. Claude offers amaranth for pieces that need to grab attention, and teal, and never picks either on its own ([`guidelines/README.md`](../../guidelines/README.md) section 3; design lead, 2026-12-09).
 3. Claude runs `scripts/build-prompt.mjs` on the request. It refuses what's off brand (off topic, text, logos, Qbot, another art style, recoloring, a changed character, jester scenes) and says why, with what to ask for instead. Otherwise words in the request (synonyms and concepts included: Kubernetes pods map to vectors) pull references from the boards: astronaut from the character board, spaceship from rockets, and so on. Then exactly 1 style image from that color's board, always last. When a request is busy, Claude trims it to at most three depth layers before building ([`prompt.md`](prompt.md)).
-4. Design Lab sends it to GPT Image 2.5 Sunburst and returns 3 options.
-5. Claude reviews each option ([`review.md`](review.md)): `scripts/check-image.py` for what can be measured, then by eye. Hard stops are regenerated (up to 2 times).
+4. Design Lab sends it to GPT Image 2.5 Sunburst and returns one image.
+5. Claude reviews it ([`review.md`](review.md)): `scripts/check-image.py` for what can be measured, then by eye. Hard stops are regenerated (up to 2 times).
 6. The person picks. A designer approves an image before it is ever added to a board; the review never adds images to boards.
 
 **Creatives with text (2026-12-10):** for a set of creatives with a title, button or copy on them, one square image per set, cropped to every size: [`for-text.md`](for-text.md). Images used on their own, with no text, keep the flow above.
