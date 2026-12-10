@@ -612,7 +612,7 @@
       "group_none": "the main subject",
       "size_character": ", the astronaut whole and fairly small, about a quarter of the image height",
       "size_none": ", fairly small",
-      "phrase": ", {group} together in the bottom right quarter of the frame{size}, nothing touching the edges, the whole top left of the image {empty}, {light} only on the right side, the top and left edges {edge}",
+      "phrase": ", {group} together in the bottom right quarter of the frame{size}, nothing touching the edges, the lowest eighth of the image empty, the whole top left of the image {empty}, {light} only on the right side, the top and left edges {edge}",
       "outdoor": {
         "empty": "empty dark sky",
         "edge": "plain dark sky",

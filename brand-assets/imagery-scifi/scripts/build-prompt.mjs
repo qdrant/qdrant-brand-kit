@@ -231,7 +231,7 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
     .replace(", , ", ", ");
 
   const m = config.model;
-  const notes = [...notes0];
+  const notes = [...notes0, `seed ${seed}: pass --seed ${seed} to build this request again`];
   if (refs.length > limits.max_references) notes.push(`${refs.length} references, above the usual ${limits.max_references}: fine when the request needs it; drop one if a board element is not essential.`);
   if (found.length > p.trim.warn_above) notes.push(`${found.length} board elements: ${p.trim.rule}`);
   return {

@@ -21,7 +21,12 @@ right half and low, open sky on the left and at the top). For each size this scr
 --layout: build the creatives first on plain sky (the same copy), render them with review/render.py,
 and pass that folder: the text area of each size is then where its text really ends, plus a gap.
 
-Writes <name>_<WxH>.png per size and crop-set.json (crop boxes, sky added, pass/fail and why).
+Writes <name>_<WxH>.png per size and <name>.set.json: the Design Lab job and asset, the request, the
+subject box, the text areas, and each crop with the sky added, pass/fail and why.
+
+Reuse (a 6th size, new copy, a refresh): get the master back from Design Lab (get_images with the set
+file's job_id), then run with --from <name>.set.json (no new generation). --lock keeps the earlier
+crops exactly, for a series where only the city or date changes.
 Exit code 1 when a size fails.
 """
 import argparse
@@ -144,19 +149,42 @@ def main():
     ap.add_argument("master")
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="set")
-    ap.add_argument("--subject", required=True, help="x,y,w,h of the whole composition (the astronaut and every element with him) in the master, in pixels")
+    ap.add_argument("--subject", help="x,y,w,h of the whole composition (the astronaut and every element with him) in the master, in pixels")
     ap.add_argument("--sizes", default=",".join(DEFAULT_SIZES), help="comma-separated WxH sizes; default: the five set sizes")
     ap.add_argument("--no-text", action="store_true", help="the images carry no text: only trim to each size around the subject")
+    ap.add_argument("--request", help="the Design Lab request JSON (from build-prompt.mjs) the master was made from: saved in the set file")
+    ap.add_argument("--job", help="the Design Lab job_id of the master (get_images gives it back later)")
+    ap.add_argument("--asset", help="the Design Lab asset_id of the option used as the master")
+    ap.add_argument("--from", dest="from_set", help="an earlier set file (<name>.set.json): reuses its subject box, text areas and request, to add a size or new copy without generating again")
+    ap.add_argument("--lock", action="store_true", help="with --from: keep the earlier crops exactly for the sizes it already has (an event series where only the city or date changes)")
     ap.add_argument("--layout", help="folder of review/render.py JSONs of the creatives, built first on plain sky (every copy variant): each size keeps clear where its text really ends, plus a gap")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     master = Image.open(a.master).convert("RGB")
     W, H = master.size
-    x, y, w, h = map(int, a.subject.split(","))
-    subj = (x, y, x + w, y + h)
+    prev = json.load(open(a.from_set)) if a.from_set else None
+    if a.subject:
+        x, y, w, h = map(int, a.subject.split(","))
+        subj = (x, y, x + w, y + h)
+    elif prev:
+        subj = tuple(prev["subject"])
+    else:
+        raise SystemExit("--subject is required (or --from an earlier set file)")
+    if prev and list(prev.get("master_size", [W, H])) != [W, H]:
+        raise SystemExit(f"This isn't the master of {a.from_set}: it was {prev['master_size']}, this is {[W, H]}. Get the master back from Design Lab (get_images with the set's job_id).")
     sizes = [s.strip() for s in a.sizes.split(",") if s.strip()]
     area, corners = measure(a.layout, sizes) if a.layout and not a.no_text else ({}, {})
-    report = {"master": os.path.basename(a.master), "size": [W, H], "subject": subj, "layout": a.layout, "no_text": a.no_text, "sizes": []}
+    if prev:
+        # New copy measured now wins; otherwise the earlier text areas and corner buttons are reused.
+        for k, v in prev.get("text_areas", {}).items():
+            area.setdefault(k, v)
+        for k, v in prev.get("corner_buttons", {}).items():
+            corners.setdefault(k, [tuple(b) for b in v])
+    locked = {e["size"]: e for e in prev.get("sizes", []) if e.get("pass")} if prev and a.lock else {}
+    report = {"master": os.path.basename(a.master), "master_size": [W, H], "subject": list(subj), "no_text": a.no_text,
+              "design_lab": {"job_id": a.job or (prev or {}).get("design_lab", {}).get("job_id"), "asset_id": a.asset or (prev or {}).get("design_lab", {}).get("asset_id")},
+              "request": json.load(open(a.request)) if a.request else (prev or {}).get("request"),
+              "text_areas": {}, "corner_buttons": {}, "sizes": []}
     failed = False
     for label in sizes:
         tw, th = map(int, label.split("x"))
@@ -164,7 +192,21 @@ def main():
         side = side_for(tw, th, not a.no_text)
         frac = area.get(label, DEFAULT_AREA.get(side, 0))
         cor = corners.get(label, [])
+        report["text_areas"][label] = round(frac, 4)
+        report["corner_buttons"][label] = [list(b) for b in cor]
+        if label in locked:
+            # Locked: the same crop as before, with the same sky added.
+            e = locked[label]
+            img, sky = master, e.get("sky", {})
+            for side_, v in sky.items():
+                img = extend_sky(img, side_, v)
+            x, y, w, h = e["crop"]
+            img.crop((x, y, x + w, y + h)).resize((tw, th), Image.LANCZOS).save(os.path.join(a.out, f"{a.name}_{label}.png"))
+            report["sizes"].append(dict(e, locked=True))
+            print(f"{label:>10}  pass  locked crop {e['crop']}")
+            continue
         img, s, added = master, subj, 0
+        sky_sides = {}
         box = window(W, H, r, s, side)
         why = None if max(r, 1 / r) <= MAX_RATIO else f"{label} is wider than {MAX_RATIO:.0f}:1: a figure would be too small to read, so this size uses a pattern"
         why = why or check(s, box, side, frac, cor)
@@ -190,11 +232,11 @@ def main():
                     why += f"; it would need more than {100 * MAX_SKY:.0f}% added sky, which shrinks the astronaut against the other sizes"
                     break
                 if not check(s2, b2, side, frac, cor):
-                    img, s, box, added, why = img2, s2, b2, px, None
+                    img, s, box, added, why, sky_sides = img2, s2, b2, px, None, {k: v for k, v in sides.items() if v > 0}
                     break
         if not why and box[2] < 0.9 * tw:
             why = f"the crop is {round(box[2])} px wide for a {tw} px size: the master is too small, so it would be upscaled"
-        entry = {"size": label, "text_side": side, "text_area": round(frac, 3), "corner_buttons": len(cor), "crop": [round(v) for v in box], "sky_added_px": added, "pass": why is None}
+        entry = {"size": label, "text_side": side, "text_area": round(frac, 3), "corner_buttons": len(cor), "crop": [round(v) for v in box], "sky_added_px": added, "sky": sky_sides, "pass": why is None}
         if why:
             entry["why"] = why
             failed = True
@@ -204,7 +246,9 @@ def main():
             out.save(os.path.join(a.out, f"{a.name}_{label}.png"))
         report["sizes"].append(entry)
         print(f"{label:>10}  {'pass' if not why else 'FAIL'}  crop {[round(v) for v in box]}" + (f"  sky +{added}px {side}" if added else "") + (f"  ({why})" if why else ""))
-    json.dump(report, open(os.path.join(a.out, "crop-set.json"), "w"), indent=2)
+    # The set file: everything needed to add a size or new copy later from the same image, without
+    # generating again. Keep it with the creatives; the master itself stays in Design Lab (job_id).
+    json.dump(report, open(os.path.join(a.out, f"{a.name}.set.json"), "w"), indent=2)
     sys.exit(1 if failed else 0)
 
 

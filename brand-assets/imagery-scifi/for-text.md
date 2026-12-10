@@ -23,12 +23,20 @@
 ## Steps
 
 0. **Get the copy first.** Ask for the copy (every version, for A/B) before generating: the image is made for the longest one.
-1. **Build the request** with `--for-text`: `node scripts/build-prompt.mjs "<request>" --for-text`. It adds the composition lines above and sets 1:1 (an `--aspect` is refused). Send it to Design Lab as usual ([`design-lab.md`](design-lab.md)), and review the options as usual ([`review.md`](review.md)).
+1. **Build the request** with `--for-text`, and keep the seed it prints in its notes: `node scripts/build-prompt.mjs "<request>" --for-text`. It adds the composition lines above and sets 1:1 (an `--aspect` is refused). Send it to Design Lab as usual ([`design-lab.md`](design-lab.md)), and review the options as usual ([`review.md`](review.md)).
 2. **Mark the subject.** `python3 scripts/suggest-subject.py <image> --preview <png>` proposes the box around the whole composition (the astronaut and every element with him: vectors, rockets, planets; not stars or soft flare light) and draws it. Look at the preview, adjust the box if it misses or adds something, and use it. Text must not cross any of it: x, y, width, height in pixels of the 2048 × 2048 image.
 3. **Measure the text.** Build the creatives first with their real copy on plain sky (no image), and render them with `review/render.py`. That shows where the text really ends on each size.
-4. **Crop the set:** `python3 scripts/crop-set.py <image> --subject x,y,w,h --layout <renders> --out <folder> --name <slug>`. With `--layout`, each size keeps clear the area its text really takes (the text column; a button in a corner is checked on its own against the subject), plus a gap. With several copy versions of one size (A/B), render them all: the largest text area wins, so every version stays clear. Without a render a size uses the default, with a note. It writes one image per size (1200x627, 1600x900, 1080x1080, 1080x1350, 1080x1920) and `crop-set.json` with each crop, the text area, the sky added and why a size failed.
+4. **Crop the set:** `python3 scripts/crop-set.py <image> --subject x,y,w,h --layout <renders> --request <request.json> --job <job_id> --asset <asset_id> --out <folder> --name <slug>`. With `--layout`, each size keeps clear the area its text really takes (the text column; a button in a corner is checked on its own against the subject), plus a gap. With several copy versions of one size (A/B), render them all: the largest text area wins, so every version stays clear. Without a render a size uses the default, with a note. It writes one image per size (1200x627, 1600x900, 1080x1080, 1080x1350, 1080x1920) and the set file (below).
 5. **If any size fails,** use another option for the whole set. Never mix images within one set.
 6. **Build the creatives** with these images (the per-size image layout in [`../../guidelines/README.md`](../../guidelines/README.md) section 5).
+
+## Reuse and refresh
+
+Every set writes `<name>.set.json` next to its images: the Design Lab job and asset of the master, the request it was built from (with its seed), the subject box, each size's text area and corner buttons, and each crop with the sky added. Keep it with the creatives (visual designer, 2026-12-10).
+
+- **A new size or new copy later:** get the master back from Design Lab (`get_images` with the set file's `job_id`), render the new copy on plain sky, and run `crop-set.py <master> --from <name>.set.json --sizes ... --layout <renders>`. Same image, same astronaut, nothing generated.
+- **A series where only small text changes** (a weekly event, a new city or date): add `--lock`, and the sizes the set already has keep exactly the same crops.
+- **A refresh with a new image:** build again with the same seed and style (`--seed`, `--style` from the set file's request), so the new image stays close to the old one. It is still a new image: run the whole flow.
 
 ## Scripts
 
@@ -44,5 +52,4 @@
 - The default text areas (left 50% on wide; top 40% square, 36% portrait, 32% story) are only used without `--layout`.
 - First real test (2026-12-10, before the bottom-right composition): with light copy (title + button) every size passed from one image. With full copy (title, body, button) the text takes about 60% of the tall sizes, so the astronaut at a third of the height didn't fit below it on square, portrait and story: either light copy for these, or ask for a smaller astronaut (about a quarter of the height).
 - Where the subject reaches an edge, a real AI extend would be needed; that would be a new Design Lab action, not part of this draft.
-- Reuse and refresh (the same astronaut for a later size or a campaign refresh): not decided yet.
 - Story: the subject stays out of the bottom safe zone (256 px, under the reply box); `crop-set.py` checks it.
