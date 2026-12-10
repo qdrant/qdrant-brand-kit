@@ -10,6 +10,7 @@ import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
+import { CustomerLogo } from "../lib/customer-logo"
 import { ClusterDiagram } from "../visuals/cluster-diagram"
 import {
   ConsoleBackupSchedule,
@@ -19,9 +20,9 @@ import {
 } from "../visuals/resilience"
 import { ZoneGlobe } from "../visuals/zone-globe"
 
-// The Resilience page of qdrant.tech (Figma: Qdrant Web Design, "Resilience-Subpage", node 19452:25124), built
-// from the section library (design lead, 2026-11-22): its copy from content/resilience.ts, its Console screens and
-// cluster diagrams from web/visuals. One theme for the whole page, the site's (dark or light), and the marketing
+// The Resilience page of qdrant.tech (/resilience/, read 2026-12-10; first built from its Figma, Qdrant Web Design,
+// "Resilience-Subpage", node 19452:25124), from the section library (design lead, 2026-11-22): its copy from
+// content/resilience.ts, its Console screens and cluster diagrams from web/visuals. One theme for the whole page, the site's (dark or light), and the marketing
 // context, so its accent is amaranth.
 export function ResiliencePage() {
   const { rows, cards } = resilienceCapabilities
@@ -66,7 +67,11 @@ export function ResiliencePage() {
       <CaseStudies
         layout="featured"
         header={resilienceCaseStudy.header}
-        story={resilienceCaseStudy.story}
+        story={{
+          ...resilienceCaseStudy.story,
+          // The site's media for the story is Sapu's logo; here in its color version, on the plate.
+          visual: <CustomerLogo id="sapu" version="color" className="h-16 w-auto max-w-full" />,
+        }}
       />
       <Faq layout="split" header={resilienceFaq.header} items={resilienceFaq.items} />
       <Cta layout="panel" {...resilienceCta} />

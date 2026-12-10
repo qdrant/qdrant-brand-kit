@@ -23,14 +23,15 @@ const REPO = path.resolve(HERE, "../..")
 const read = (p) => fs.readFileSync(path.join(REPO, p), "utf8")
 
 // Test pages the review leaves out, with why.
-const SKIP = { resilience: "a test page (the first page built from the library), not part of the site" }
+// None since 2026-12-10, when the Resilience test page became the site's Resilience page.
+const SKIP = {}
 
 const HELP = `Review the website's pages: renders, automatic checks, report and contact sheets.
 
   pnpm review:web [options]
 
   --out DIR        where to write (outside the repo). Default: ~/qdrant-web-review/<date-time>
-  --pages a,b      page slugs (default: every page in studio/lib/web-pages.ts but ${Object.keys(SKIP).join(", ")})
+  --pages a,b      page slugs (default: every page in studio/lib/web-pages.ts${Object.keys(SKIP).length ? ` but ${Object.keys(SKIP).join(", ")}` : ""})
   --widths W,...   default 1440,1024,390
   --themes T,...   default dark,light
   --url URL        use this studio server instead of starting or finding one
@@ -593,7 +594,7 @@ function rule(check) {
 function markdown(ctx, findings, renders) {
   const L = []
   L.push(`# Website review, ${ctx.date}`, "")
-  L.push(`Commit \`${ctx.commit}\` on \`${ctx.branch}\`${ctx.dirty ? " (with uncommitted changes)" : ""}. Studio at ${ctx.base} (${ctx.how}). ${renders.length} renders: ${PAGES.length} pages at ${WIDTHS.join(", ")}px, ${THEMES.join(" and ")}${opt.motion ? "" : ", reduced motion"}. Left out: ${Object.entries(SKIP).map(([k, v]) => `${k} (${v})`).join("; ")}.`, "")
+  L.push(`Commit \`${ctx.commit}\` on \`${ctx.branch}\`${ctx.dirty ? " (with uncommitted changes)" : ""}. Studio at ${ctx.base} (${ctx.how}). ${renders.length} renders: ${PAGES.length} pages at ${WIDTHS.join(", ")}px, ${THEMES.join(" and ")}${opt.motion ? "" : ", reduced motion"}.${Object.keys(SKIP).length ? ` Left out: ${Object.entries(SKIP).map(([k, v]) => `${k} (${v})`).join("; ")}.` : ""}`, "")
   L.push("Automatic checks only. What they can't judge is listed at the end: look at the renders for it.", "")
   if (NO_DEMO_PAGE) L.push(`Note: no page has the slug \`${DEMO_PAGE}\` (studio/app/pages/${DEMO_PAGE}/), so the Demo page's six screenshots are allowed nowhere. If the Demo page has another slug, set DEMO_PAGE in review/web/review.mjs.`, "")
   L.push("| Page | Fail | Warn | " + ORDER.map((c) => NAMES[c]).join(" | ") + " |")

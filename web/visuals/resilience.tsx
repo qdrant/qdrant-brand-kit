@@ -64,7 +64,8 @@ export function ConsoleBackupSchedule() {
         >
           <div
             inert
-            className="rounded-t-2xl bg-foreground/5 p-4 [zoom:0.55] sm:[zoom:0.75]"
+            // The dialog's own 512px and the frame's padding: without a width it shrank to its narrowest word.
+            className="w-136 rounded-t-2xl bg-foreground/5 p-4 [zoom:0.55] sm:[zoom:0.75]"
           >
             <ProductPart>
               <BackupScheduleCard />
