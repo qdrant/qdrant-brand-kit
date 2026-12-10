@@ -74,7 +74,8 @@ export function VectorSearchRelaunchPage() {
     <PipnnInAction key="pipnn" />,
   ]
   const builderVisuals = [
-    <CodePanel key="code" title={builders.tabs[0]?.file} code={builders.tabs[0]?.code ?? ""} language="python" className="w-[552px] max-w-full rounded-none border-0" />,
+    <CodePanel key="code" title={builders.tabs[0]?.file} // Dec 10 (Neil): a Qdrant Cloud connection here, not a local server; the home page keeps the shared snippet.
+      code={(builders.tabs[0]?.code ?? "").replace('QdrantClient(url="http://localhost:6333")', 'QdrantClient(url="https://your-cluster.cloud.qdrant.io:6333", api_key="YOUR_API_KEY")')} language="python" className="w-[552px] max-w-full rounded-none border-0" />,
     <WebUi key="web-ui" />,
     <InferenceDiagram key="inference" />,
   ]
