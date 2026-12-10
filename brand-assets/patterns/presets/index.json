@@ -8,6 +8,10 @@
   "generative-dash-pattern",
   "generative-pulse-pattern",
   "generative-rings-pattern",
-  "generative-cluster-pattern",
-  "generative-outline-pattern"
+  "generative-booth-pattern-a",
+  "generative-booth-pattern-b",
+  "generative-booth-pattern-c",
+  "generative-booth-pattern-d",
+  "generative-booth-pattern-e",
+  "generative-booth-pattern-f"
 ]

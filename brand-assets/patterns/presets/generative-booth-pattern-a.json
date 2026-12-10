@@ -1,0 +1,92 @@
+{
+  "name": "Generative-Booth-Pattern-A",
+  "textMask": "both",
+  "recipe": "generative-pattern",
+  "extends": "generative-pattern.shared",
+  "onlyFor": "booths",
+  "source": "Booth look 1, \"Fine noisy rings, filled\", approved in the booth looks Playground (visual designer, 2026-12-10)",
+  "$description": "Booth look 1: small filled hexagons in fine, noisy rings. A fixed look: its values, colors and placement never change (visual designer, 2026-12-10).",
+  "colorways": [
+    {
+      "name": "Indigo",
+      "colors": [
+        "{color.indigo.700}",
+        "{color.indigo.500}",
+        "{color.indigo.400}"
+      ]
+    },
+    {
+      "name": "Amaranth",
+      "colors": [
+        "{color.amaranth.700}",
+        "{color.amaranth.500}",
+        "{color.amaranth.400}"
+      ]
+    },
+    {
+      "name": "Teal",
+      "colors": [
+        "{color.teal.700}",
+        "{color.teal.500}",
+        "{color.teal.400}"
+      ]
+    }
+  ],
+  "$colors": "Elements in the family's 700 / 500 / 400 (darkest, middle, brightest), picked by the visual designer for print on the dark background (2026-12-10). Booth looks may go lighter than 500; elsewhere the 500 floor stays.",
+  "settings": {
+    "designSize": {
+      "width": 1920,
+      "height": 1080
+    },
+    "engine": {
+      "layout": "hex",
+      "cell": 15.953,
+      "padding": 0,
+      "shape": "hexagon",
+      "size": 0.21,
+      "shaping": "rings",
+      "softness": 0.05,
+      "outlineWidth": 0.02,
+      "ringFrequency": 18.3,
+      "ringSpeed": 3,
+      "ringFade": 0.99,
+      "repeat": 1,
+      "noiseAmount": 1,
+      "blend": "multiply",
+      "noiseScale": 11.55,
+      "octaves": 2,
+      "drift": 0,
+      "warp": 0,
+      "seed": 980,
+      "zoom": 1.1168,
+      "rotation": 0,
+      "fieldTurns": 0,
+      "twist": 0,
+      "threshold": 0,
+      "density": "continuous",
+      "invert": false,
+      "element": "hexagon",
+      "scale": 0.43,
+      "sizeByValue": true,
+      "minSize": 0,
+      "strokeWidth": 0.195,
+      "paint": "fill",
+      "orientation": "fixed",
+      "elementRotation": 30,
+      "elementTurns": 0,
+      "jitter": 0,
+      "colorMap": "value",
+      "alphaByValue": false,
+      "minAlpha": 0.2,
+      "backdrop": "none",
+      "lineWidth": 0.584
+    },
+    "booth": {
+      "center": [
+        82,
+        42
+      ],
+      "$center": "Where the look is centred, in % of the piece across and down. Fixed with the look (visual designer, 2026-12-10)"
+    }
+  }
+}

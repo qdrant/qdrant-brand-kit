@@ -22,7 +22,7 @@ The agent runs only on Claude's cloud servers. Nothing is saved on the requester
    - the copy and partner logos. Never invented; "Write it for me" uses the writing-style and messaging skills;
    - a QR code? Only if the requester wants one, and then its link, from the requester (visual designer, 2026-12-09).
 2. **Read the spec:** every piece's size, bleed, safe area, keep-clear zones (TV, cut-outs, seams, hardware), dpi, color profile, file format and deadline. Look at every page: many vendor sheets are flattened drawings. Anything missing or contradictory goes to the requester in one message, with what was found (for example labels that don't match the size list, or notes left from another show). Two gaps never block (visual designer, 2026-12-09): **no safe area** (many vendors don't give one): the print margin (section 2) keeps content well inside, and the checks mark the safe area 👀; **no color profile:** the region's standard profile (section 7).
-3. **Three draft previews** of each wall, at `drafts.dpi` (10 dpi, a few seconds each), with the guides drawn on them (section 8). Same copy and content positions, all in the booth's one color (section 3). **The three look completely different** (visual designer, 2026-12-09): a different hexagon look, different values and a different placement each, so the requester has a real choice. The requester picks one, so nothing in the final file is a surprise (visual designer, 2026-11-27).
+3. **Three draft previews** of each wall, at `drafts.dpi` (10 dpi, a few seconds each), with the guides drawn on them (section 8). Same copy and content positions, all in the booth's one color (section 3). **Three different booth looks out of the six** (section 3), so the requester has a real choice; each look keeps its own values and placement (visual designer, 2026-12-10; replaces varying values and placement, 2026-12-09). The requester picks one, so nothing in the final file is a surprise (visual designer, 2026-11-27).
 4. **The final render** of the chosen draft only (section 6), then the checks (section 8). Only a file that passes every hard stop is delivered.
 5. **A designer checks the first five booths** (visual designer, 2026-12-09): with each of the first five, the agent asks the requester to share the proof with a designer before it goes to the vendor. After that, only for a new vendor or when the checks show a 👀.
 
@@ -47,22 +47,26 @@ A solid color with a generative pattern on top (visual designer, 2026-12-09). **
 | Layer | What | What may change per event |
 | --- | --- | --- |
 | **Base** | One solid color: the dark theme's page color, `color.background.default` (`background.base`). No gradient, no streaks. Any other color stops the build | Nothing |
-| **Look** | One hexagon look (Cluster, Outline, Rings, Pulse; below), **generated as SVG by the pattern engine** (`renderPatternSvg`, the engine's own `appendSvg`), so it's vector in the PDF with no dpi. **No background at all**, on top of the base | Which hexagon look, its values within the look's ranges (`look`) or an approved `variant`, its placement, and its color (below) ([patterns README](../../brand-assets/patterns/README.md)). Never values outside the ranges |
+| **Look** | One of the six booth looks (below), **generated as SVG by the pattern engine** (`renderPatternSvg`, the engine's own `appendSvg`), so it's vector in the PDF with no dpi. **No background at all**, on top of the base | Which of the six looks, and its color family (below). Nothing else: its values, colors and placement are fixed |
 
-- **Where the look goes:** the content is placed first. The look fills the space without text, so the wall never looks empty, and fades out around every content block: the logo, heading, supporting text, partner logos and the footer row (`look.clear`, `look.fade`). **The fade is each shape's own opacity**, so the look stays vector. It never sits behind text.
-- **Placement is not fixed** (visual designer, 2026-12-09): the look is centered where the wall feels balanced, with no empty area and not too much pattern. It may run behind the TV and other keep-clear zones (they're covered anyway, and not every booth has a TV). The agent tries a few centers and keeps the one where the pattern spreads most evenly over the parts of the wall people see.
+- **Where the look goes:** the content is placed first. The look fills the whole piece, and **every hexagon that touches a content block is deleted**: the logo, heading, supporting text, partner logos, the QR code and its line. No extra clear space and no fade, so text never sits on a busy background and the rest of the look stays at full strength (`look.clear` and `look.fade` locked at 0) (visual designer, 2026-12-10; replaces a 2.5 in clear space and an 8 in fade).
+- **Placement is fixed with each look** (visual designer, 2026-12-10): the look is centred at its preset's `settings.booth.center`, in % of the piece across and down, as approved. It may run behind the TV and other keep-clear zones (they're covered anyway, and not every booth has a TV). It replaces a placement picked per booth (2026-12-09).
 - **It fills the full height of the piece.** Its field is drawn on a canvas wide enough to cover the piece, never moved in a way that leaves a cut edge. Ring fade and softness stay at values that let the pattern run to the edges.
-- **Color** (visual designer, 2026-12-09): the look is indigo, amaranth or teal (`background.lookColors`), one family per booth, never mixed. **Indigo is the default**, about 6 in 10 booths. Amaranth and teal, about 2 in 10 each, only when the requester says yes: the agent may offer them. Teal is approved for every pattern since the Sci-Fi direction (visual designer, 2026-12-08; [patterns README](../../brand-assets/patterns/README.md)). A colorway name the pattern doesn't have stops the build.
-- **Which look: hexagons only, for now** (visual designer, 2026-12-09), `background.looks`. Any other pattern stops the build ([`booth.js`](../../review/booth/booth.js)).
+- **Color** (visual designer, 2026-12-09): the look is indigo, amaranth or teal (`background.lookColors`), one family per booth, never mixed. **Indigo is the default**, about 6 in 10 booths. Amaranth and teal, about 2 in 10 each, only when the requester says yes: the agent may offer them. Teal is approved for every pattern since the Sci-Fi direction (visual designer, 2026-12-08; [patterns README](../../brand-assets/patterns/README.md)). Each look's colorways are named `Indigo`, `Amaranth` and `Teal`; any other name stops the build.
+- **Which look: one of six fixed, pre-approved looks** (visual designer, 2026-12-10), `background.looks`. They replace the four open hexagon looks with value ranges (Cluster, Outline, Rings, Pulse; 2026-12-09), so every booth uses a look the visual designer has already seen at booth size. Any other pattern, and any change to a look's values, colors or placement, stops the build ([`booth.js`](../../review/booth/booth.js)).
 
-  | Look | What it is |
-  | --- | --- |
-  | `Generative-Cluster-Pattern` | Filled hexagons in organic clusters; the boldest from across a hall |
-  | `Generative-Outline-Pattern` | Bold outlined hexagons in a soft field |
-  | `Generative-Rings-Pattern` | Filled hexagons in broken rings |
-  | `Generative-Pulse-Pattern` | Outlined hexagons in clusters |
+  | Look | Preset | What it is | Colors (darkest, middle, brightest) | Centre (across, down) |
+  | --- | --- | --- | --- | --- |
+  | 1 | `Generative-Booth-Pattern-A` | Small filled hexagons in fine, noisy rings | 700, 500, 400 | 82%, 42% |
+  | 2 | `Generative-Booth-Pattern-B` | Outlined hexagons in broad, broken rings | 800, 600, 400 | 72%, 42% |
+  | 3 | `Generative-Booth-Pattern-C` | Small filled hexagons in fine dotted rings | 800, 600, 400 | 50%, 50% |
+  | 4 | `Generative-Booth-Pattern-D` | Small outlined hexagons in soft, wide rings | 700, 400, 200 | 50%, 50% |
+  | 5 | `Generative-Booth-Pattern-E` | Look 4, centred right | 700, 400, 200 | 83%, 47% |
+  | 6 | `Generative-Booth-Pattern-F` | Larger outlined hexagons in a wide, even field of rings, high on the wall | 700, 400, 200 | 64%, 24% |
 
-  **Their values may change** (visual designer, 2026-12-09): each look is open, so the agent varies its values within the look's ranges (`settings.look.ranges`) and booths don't all look the same. A value outside the ranges stops the build. Thin outlines fade at booth distance: filled looks, or outlines at 2.5 px and up, read best.
+  **Colors:** the steps are the family's design-system tokens, picked per look by the visual designer for print on the dark background (2026-12-10). Booth looks may go lighter than 500, so outlines stay visible after print; elsewhere the 500 floor stays ([patterns README](../../brand-assets/patterns/README.md)).
+
+  **Sizes:** each look was approved on a 2880 × 2500 mm test wall. On another size it scales by the piece's area, like every generative pattern.
 - **Mask:** the contrast score decides ([`guidelines/`](../README.md) section 4). Because the look never sits behind text, no mask is the usual result.
 - **No grain:** a solid color can't band.
 - Picking an approved pattern, variant or colorway is not making a pattern. Anything outside the approved ranges goes through the Pattern Library review first.
@@ -73,11 +77,11 @@ Top to bottom on the page; `booths.tokens.json` says which piece types use which
 
 | Layer | Required | Made of | Where |
 | --- | --- | --- | --- |
-| Logo | Yes | The repo's White logo SVG, full logo | Top left, at the margin |
+| Logo | Yes | The repo's **Dark** logo SVG (colored brandmark, white wordmark), full logo: the hexagons under it are deleted, so it sits on the plain dark background. With the amaranth look, the **White** logo: never the red brandmark on a red pattern (visual designer, 2026-12-10; was the White logo) | Top left, at the margin |
 | Heading | Yes on walls | The main message, `.qd-title` | Left column, eye level |
 | Supporting text | Optional | Short lines, stats, labels, `.qd-supporting` | Under the heading, or by the TV |
 | Partner or customer logos | Optional | Official SVGs only, never PNGs: first from the repo's [`web/assets/logos/`](../../web/assets/logos/) when it has one, otherwise from the requester (visual designer, 2026-12-09). In [`partner-lockup`](../../brand-components/partner-lockup/) or logo tiles. Labels such as "Trusted by" are the requester's call (product or field marketing); the agent doesn't check them | In the open area, with their line of text |
-| Footer row | Optional | QR code (replaces the button), handle, one short line. **A QR code only when the requester asks for one**, for the link they give, never invented, made only with [`review/booth/qr.mjs`](../../review/booth/qr.mjs): vector, black on white, quiet zone, error correction Q (visual designer, 2026-12-09) | QR code `qr.fromFloor` above the floor |
+| Footer row | Optional | QR code (replaces the button), handle, one short line. **A QR code only when the requester asks for one**, for the link they give, never invented, made only with [`review/booth/qr.mjs`](../../review/booth/qr.mjs): vector, black on white, quiet zone, error correction Q (visual designer, 2026-12-09). **A GitHub line** ("Star us on GitHub") uses the GitHub mark ([`web/assets/social/github.svg`](../../web/assets/social/github.svg)), never the word: "Star us on" at the supporting size, then the mark, and the line spans the QR code's width exactly on both sides; the mark grows to fill it (`qr.line`) (visual designer, 2026-12-10) | QR code `qr.fromFloor` above the floor, its line right above it |
 | Photos, screenshots, Qbot | Never (visual designer, 2026-12-09) | No photos, screenshots or space imagery on booths. No Qbot for now: its files are too small for a wall. The agent says so and offers the look instead | |
 | Guides | Never printed | Bleed, trim, safe area, keep-clear zones, eye level, floor line | Drafts and checks only |
 
@@ -137,7 +141,7 @@ Restated here so a booth agent never has to read past this page (visual designer
 - **No Qbot on booths for now** (section 4). Qbot's own rules: [`brand-assets/mascot/`](../../brand-assets/mascot/).
 - **Amaranth only with a yes** ([`guidelines/`](../README.md) section 3), and teal the same on booths (section 3). Never amaranth on amaranth.
 - **No red or light background:** the base is always the dark page color (section 3). A request for a red booth gets the amaranth look, with the requester's yes.
-- **Patterns:** approved presets and ranges only ([patterns README](../../brand-assets/patterns/README.md)). Anything new goes through the Pattern Library review.
+- **Patterns:** the six booth looks only, as they are (section 3). Anything new goes through the Pattern Library review.
 - **The logo, patterns and approved parts** are never redrawn or changed ([`brand-assets/logo/`](../../brand-assets/logo/)).
 - **When a requester pushes for something these rules rule out,** the agent says which rule and why, in plain words, offers the closest option, and points to the visual designer for an exception. It never builds the ruled-out version.
 
