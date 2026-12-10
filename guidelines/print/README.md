@@ -110,7 +110,7 @@ Sizes are in pt. Two kinds of printed piece, two type systems (visual designer, 
 ## 5. Qbot, images and QR codes
 
 - **Qbot in print** (visual designer, 2026-11-26). It replaces "Qbot, headshots and images are allowed when they hold the resolution" (visual designer, earlier on 2026-11-26).
-  - **A transparent PNG without its drop shadow:** no `.qd-mascot--glow` on print.
+  - **A transparent PNG without a glow or drop shadow,** as everywhere since 2026-12-10 ([`guidelines/`](../) section 6).
   - **Rendered at high quality**, at the resolution below (the vendor's dpi wins).
   - **Every Qbot rule holds:** where it sits in the frame, how it's trimmed (no cut face), one hero, never with headshots or a generated image, margins ([`guidelines/`](../) section 6). If it doesn't meet all of them, it isn't used.
 - **Headshots in print** (visual designer, 2026-11-26): allowed, when the photo is **very large and high quality**: it holds the resolution below at its printed size, measured on the part that shows in the card or circle. A smaller or soft photo isn't used. It settles the open question raised earlier that day.

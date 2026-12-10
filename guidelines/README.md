@@ -235,13 +235,12 @@ Every crop is editorial, never accidental.
 
 ### Overlaps
 
-- **Must: Qbot never covers text, the logo or the button.** Its glow may sit behind text as long as the contrast check passes.
+- **Must: Qbot never covers text, the logo or the button.**
 - Qbot may overlap the edge of a card.
 
-### Glow
+### No glow
 
-- **Must:** the glow is on or off per mood, as [`mascot/3d/tool/moods.json`](../brand-assets/mascot/3d/tool/moods.json) sets it (the Figma mascot component).
-- Use `.qd-mascot--glow` from [`mascot/3d/mascot.css`](../brand-assets/mascot/3d/mascot.css). It follows Qbot's outline and matches the Figma component. The glow barely shows on violet patterns and reads best on the plain dark background; that's expected.
+- **Never: a glow or drop shadow on Qbot**, in any medium (visual designer, 2026-12-10). Qbot is always the plain transparent PNG with `.qd-mascot` from [`mascot/3d/mascot.css`](../brand-assets/mascot/3d/mascot.css). It replaces the glow per mood (2026-11-04); `.qd-mascot--glow` was removed.
 
 ### Still open (from 2026-11-04, checked 2026-11-11)
 

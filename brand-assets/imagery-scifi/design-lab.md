@@ -1,6 +1,6 @@
 # Design Lab contract
 
-Design Lab is the Sunburst API and nothing else. It holds **no** rules: Claude builds every request from this folder, and Claude reviews every result. The Sci-Fi style **replaces** the Default style (V1), which isn't kept (visual designer, 2026-12-08; V1's style files removed 2026-12-09).
+Design Lab is the Sunburst API and nothing else, for the Sci-Fi imagery and for new Qbot poses (section Qbot). It holds **no** rules: Claude builds every request from this folder, and Claude reviews every result. The Sci-Fi style **replaces** the Default style (V1), which isn't kept (visual designer, 2026-12-08; V1's style files removed 2026-12-09).
 
 ## Flow
 
@@ -52,6 +52,36 @@ The 37 reference PNGs are about 87 MB. Cache them in the app; don't fetch them f
 
 `node scripts/test-builder.mjs` runs [`tests/examples.json`](tests/examples.json): requests the builder must build (with the expected references) or refuse. The built examples are real requests you can send to check that the app returns images in the right order and style.
 
+## Qbot (3D mascot)
+
+The tool also makes new Qbot poses (visual designer, 2026-12-10), the same way: Claude builds the request, the tool sends it to Sunburst unchanged. The rules, references and builder are in [`brand-assets/mascot/3d/`](../mascot/3d/). 3D only for now; the 2D Qbot isn't in the tool.
+
+- **Approved poses** (the 14 in `brand-assets/mascot/3d/references/`) are never generated. Claude takes the PNG from the brand kit; nothing goes to the tool.
+- **New poses:** one of the 12 presets, or a new pose in the person's words. Claude runs `node brand-assets/mascot/3d/scripts/build-prompt.mjs --pose waving` (or `--custom "kneeling on one knee"`) and sends the result:
+
+```json
+{
+  "style": "mascot",
+  "prompt": "The attached images show one character: Qbot, the Qdrant mascot. ...",
+  "references": [
+    { "n": 1, "id": "master", "role": "character", "path": "references/master.png" },
+    { "n": 2, "id": "proud", "role": "pose", "path": "references/proud.png" },
+    { "n": 3, "id": "excited", "role": "pose", "path": "references/excited.png" }
+  ],
+  "settings": { "model": "gpt-image-2.5", "variant": "sunburst", "quality": "medium", "resolution": "2k", "aspect_ratio": "2:3", "background": "transparent", "output_format": "png", "n": 1 }
+}
+```
+
+What differs from Sci-Fi:
+
+- **`style: "mascot"`:** reference paths are relative to `brand-assets/mascot/3d/`, not `brand-assets/imagery-scifi/`. The master is always image 1. Up to 4 references.
+- **`background: "transparent"`:** pass it to the model. The result must be a transparent PNG, never on a background. Sunburst does this natively (tested 2026-12-10 on Higgsfield: clean edges, no fill).
+- **Portrait, one image:** `aspect_ratio` 2:3 and `n` 1 (one generation per pose).
+- **No color:** Qbot has no colorway; there's no color to store.
+- **Never** add a glow, drop shadow or background to the image, or resize it. Claude trims and pads it afterwards with `scripts/finish.mjs`.
+
+Claude reviews each pose with `brand-assets/mascot/3d/scripts/check-image.py` (transparent, no glow or shadow, not cropped) and `prompts/review.txt` by eye. `node brand-assets/mascot/3d/scripts/test-builder.mjs` runs requests you can send to check your side.
+
 ## Not in the app
 
-Prompt rules, reference choice, limits, refusals, the review. Changing any of them is a commit to this folder, not an app release.
+Prompt rules, reference choice, limits, refusals, the review, for Sci-Fi and Qbot. Changing any of them is a commit to the brand kit, not an app release.

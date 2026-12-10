@@ -395,6 +395,14 @@ def check_one(m, rules):
                 ov.append(f"image {os.path.basename(img['src'])} × \"{t['text'][:12]}\"")
     add("No overlaps", not ov, "none" if not ov else "; ".join(ov[:4]), "checks.md, No overlaps")
 
+    # Qbot never has a glow or drop shadow, in any medium (visual designer, 2026-12-10).
+    qbots = [i for i in m["images"] if "qd-mascot" in (i.get("cls") or "") or "brand-assets/mascot/" in (i.get("src") or "")]
+    glowing = [os.path.basename(i["src"]) for i in qbots
+               if (i.get("filter") or "none") != "none" or (i.get("boxShadow") or "none") != "none"]
+    if qbots:
+        add("Qbot without glow", not glowing, "plain PNG" if not glowing else "glow or shadow on " + ", ".join(glowing),
+            "guidelines section 6, No glow")
+
     if m.get("icons"):
         palettes = icon_colors()
         probs = []
@@ -448,7 +456,7 @@ LOOK = ["Hierarchy: one clear title, calm supporting text, nothing competing",
         "Icons are real Lucide icons, not redrawn (no files in the repo to compare against)",
         "Pattern: the right one for the tone and layout (light card: Color-Sliced-Pattern-B only; Color-Sliced-A only with headshots)",
         "Pattern mask: used when the preset's textMask says so, soft and with no visible edge",
-        "Qbot rules (guidelines section 6): placement, crop, glow, never before the text",
+        "Qbot rules (guidelines section 6): placement, crop, no glow or drop shadow, never before the text",
         "Button in a corner: beside the logo only with a full-width text block or on a red pattern, otherwise last in the text block or a bottom corner"]
 
 
