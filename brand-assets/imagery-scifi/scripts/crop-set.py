@@ -15,7 +15,10 @@ right half and low, open sky on the left and at the top). For each size this scr
   4. fails the size if the subject would still sit in the text area or touch the crop edge: then the
      image is wrong for the set. Pick another option or generate again; never cover it with a mask.
 
-  python3 scripts/crop-set.py master.png --subject x,y,w,h --out <folder> [--name slug]
+  python3 scripts/crop-set.py master.png --subject x,y,w,h --out <folder> [--name slug] [--layout <renders>]
+
+--layout: build the creatives first on plain sky (the same copy), render them with review/render.py,
+and pass that folder: the text area of each size is then where its text really ends, plus a gap.
 
 Writes <name>_<WxH>.png per size and crop-set.json (crop boxes, sky added, pass/fail and why).
 Exit code 1 when a size fails.
@@ -81,6 +84,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="set")
     ap.add_argument("--subject", required=True, help="x,y,w,h of the subject (the astronaut, whole) in the master, in pixels")
+    ap.add_argument("--layout", help="folder of review/render.py JSONs of the creatives, built first on plain sky: the text area per size is then measured from where the text really ends, plus a gap")
     ap.add_argument("--max-extend", type=float, default=0.5, help="most sky to add, as a share of the master's side")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -88,9 +92,27 @@ def main():
     W, H = master.size
     x, y, w, h = map(int, a.subject.split(","))
     subj = (x, y, x + w, y + h)
+    measured = {}
+    if a.layout:
+        import glob
+        for f in glob.glob(os.path.join(a.layout, "**", "*.json"), recursive=True):
+            try:
+                d = json.load(open(f))
+                c = d["canvas"]
+            except Exception:
+                continue
+            boxes = [e["rect"] for k in ("texts", "buttons", "logos", "icons") for e in d.get(k, [])]
+            if not boxes:
+                continue
+            gap = 0.04  # about one section gap between the text and the subject
+            if c["w"] > c["h"] * 1.3:  # wide: text on the left
+                measured[f'{c["w"]}x{c["h"]}'] = min(0.9, max(b["x"] + b["w"] for b in boxes) / c["w"] + gap)
+            else:
+                measured[f'{c["w"]}x{c["h"]}'] = min(0.9, max(b["y"] + b["h"] for b in boxes) / c["h"] + gap)
     report = {"master": os.path.basename(a.master), "size": [W, H], "subject": subj, "sizes": []}
     failed = False
     for label, tw, th, side, frac in SIZES:
+        frac = measured.get(label, frac)
         r = tw / th
         img, s, added = master, subj, 0
         box = window(W, H, r, s, side, frac)
@@ -116,7 +138,7 @@ def main():
                     break
         if not why and box[2] < 0.9 * tw:
             why = f"the crop is {round(box[2])} px wide for a {tw} px size: the master is too small, so it would be upscaled"
-        entry = {"size": label, "text_side": side, "crop": [round(v) for v in box], "sky_added_px": added, "pass": why is None}
+        entry = {"size": label, "text_side": side, "text_area": round(frac, 3), "crop": [round(v) for v in box], "sky_added_px": added, "pass": why is None}
         if why:
             entry["why"] = why
             failed = True

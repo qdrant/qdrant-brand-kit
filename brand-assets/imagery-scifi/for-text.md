@@ -13,9 +13,10 @@
 
 1. **Build the request** with `--for-text`: `node scripts/build-prompt.mjs "<request>" --for-text`. It adds the composition lines above and sets 1:1 (an `--aspect` is refused). Send it to Design Lab as usual ([`design-lab.md`](design-lab.md)), and review the options as usual ([`review.md`](review.md)).
 2. **Mark the subject.** Look at the option and measure the astronaut's box, whole (ground and planets at the bottom aren't the subject): x, y, width, height in pixels of the 2048 × 2048 image.
-3. **Crop the set:** `python3 scripts/crop-set.py <image> --subject x,y,w,h --out <folder> --name <slug>`. It writes one image per size (1200x627, 1600x900, 1080x1080, 1080x1350, 1080x1920) and `crop-set.json` with each crop, the sky added and why a size failed.
-4. **If any size fails,** use another option for the whole set. Never mix images within one set.
-5. **Build the creatives** with these images (the per-size image layout in [`../../guidelines/README.md`](../../guidelines/README.md) section 5).
+3. **Measure the text.** Build the creatives first with their real copy on plain sky (no image), and render them with `review/render.py`. That shows where the text really ends on each size.
+4. **Crop the set:** `python3 scripts/crop-set.py <image> --subject x,y,w,h --layout <renders> --out <folder> --name <slug>`. With `--layout`, each size keeps clear the area its text really takes, plus a gap; without it, the defaults below. It writes one image per size (1200x627, 1600x900, 1080x1080, 1080x1350, 1080x1920) and `crop-set.json` with each crop, the text area, the sky added and why a size failed.
+5. **If any size fails,** use another option for the whole set. Never mix images within one set.
+6. **Build the creatives** with these images (the per-size image layout in [`../../guidelines/README.md`](../../guidelines/README.md) section 5).
 
 ## Scripts
 
@@ -27,5 +28,6 @@
 
 ## Open questions
 
-- The text areas (left 50% on wide; top 40% square, 36% portrait, 32% story) are first guesses, to tune on tests.
+- The default text areas (left 50% on wide; top 40% square, 36% portrait, 32% story) are only used without `--layout`.
+- First real test (2026-12-10): with light copy (title + button) every size passed from one image. With full copy (title, body, button) the text takes about 60% of the tall sizes, so the astronaut at a third of the height didn't fit below it on square, portrait and story: either light copy for these, or ask for a smaller astronaut (about a quarter of the height).
 - Where the subject reaches an edge, a real AI extend would be needed; that would be a new Design Lab action, not part of this draft.
