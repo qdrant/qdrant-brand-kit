@@ -8,6 +8,7 @@
 // the TurboQuant article, the MMR docs, and the PiPNN blog post (Nov 27, 2026).
 
 import { deployChooser, type Feature } from "./sections"
+import type { CaseStudy } from "./conversion"
 import type { Link } from "./site"
 
 // A release on the research timeline. main's changelog section is the feed alone (design lead, 2026-12-05), so the
@@ -145,7 +146,7 @@ export const blendHero = {
 }
 
 export const searchShapes = {
-  title: "Run Search in Every Shape and Size Your App Needs",
+  title: "Run Search in Every Shape and Size",
   description:
     "Each app asks its data a different kind of question. Many ask several at once. With Qdrant, your team adds each new kind of search as a change to the query it already runs.",
   items: [
@@ -164,7 +165,7 @@ export const engineCore = {
     "Qdrant is written in Rust and compiled to a single binary that runs on Qdrant Cloud, your own servers, and Qdrant Edge. Qdrant adapted its HNSW index so that filters work inside the search.",
   rows: [
     { id: "hnsw", tag: "How the Index Works", title: "Find the Nearest Neighbors in a Layered Graph", text: "To keep search fast as the data grows, Qdrant indexes vectors with HNSW, a graph in layers, sparse at the top and dense at the bottom. A search starts in the top layer, finds the node closest to the query, and moves down a layer to do the same, until the bottom layer, where the nearest neighbors are.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" } },
-    { id: "filtering", tag: "How Filtering Works", title: "Filter Inside the Graph Walk", text: "Filtering before the search breaks links in the graph. Filtering after it can leave too few results. Qdrant developed filterable HNSW, which adds extra edges between points that share a value in an indexed metadata field (Qdrant calls this metadata payload). A filtered query then keeps a connected graph to walk. For each query, Qdrant estimates how many points match and picks the graph or the payload index.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" } },
+    { id: "filtering", tag: "How Filtering Works", title: "Filter Inside the Graph Walk", text: "Filtering before the search breaks links in the graph, and filtering after it can leave too few results. Qdrant's filterable HNSW adds extra links between points that share a value in a metadata field, such as whether a product is in stock. A filtered search then still has a connected graph to walk to its nearest matches.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" } },
     // Dec 10 (Meina, Neil): deployment folds into the engine story instead of a block of its own. Daniel's title and
     // the chooser's approved copy, word for word (content/sections.ts, deployChooser); Open Source stays off the page
     // (Neil, Dec 10: no Docker over Cloud).
@@ -186,7 +187,19 @@ export const buildingBlocks = {
 }
 
 // Results (Daniel, Dec 10: "why us"): the Hybrid Cloud cards, each with a published case study (content/hybrid-cloud.ts).
-export const blendResultsTitle = "Enterprise Teams Run Search on Qdrant in Production"
+// Results for a generalist VP (PMM, 2026-12-10): one business outcome per card (revenue, productivity, cost), verbatim
+// from each case study. Customer proof gate, 2026-12-10: Tripadvisor (paid, contract, 5 live clusters, queried
+// 2026-12-09; SFDC Customer, green), Bayer (paid, contract, 12 live clusters, Hybrid Cloud so no query time; SFDC
+// Customer, yellow, renewal in Ops Review), Lyzr (paid, 3 live clusters, paid and queried 2026-12-09/10; SFDC Partner).
+// FAZ passed the gate too but its case study has no business outcome, only scale and latency, so it left the cards.
+export const blendResults = {
+  title: "Enterprise Teams Grow Revenue and Productivity on Qdrant",
+  items: [
+    { company: "Tripadvisor", logo: "tripadvisor", metric: "2-3x", metricLabel: "Revenue From Travelers Who Plan With AI", text: "Tripadvisor's AI trip planning runs on Qdrant over billions of reviews and images. Travelers who use it bring 2 to 3 times the revenue of travelers on the classic interface.", category: "Travel Planning", link: { label: "Read the Tripadvisor Case Study", href: "/blog/case-study-tripadvisor/" } },
+    { company: "Bayer", logo: "bayer", metric: "20%", metricLabel: "Efficiency Gain Across 116,000 Employees", text: "Bayer's AI platform grounds its answers in Qdrant hybrid search. Bayer's surveys credit a large part of the gain to those grounded answers.", category: "Employee AI Platform", link: { label: "Read the Bayer Case Study", href: "/blog/case-study-bayer/" } },
+    { company: "Lyzr", logo: "lyzr", metric: "30%", metricLabel: "Lower Infrastructure Cost", text: "Lyzr moved its agent platform to Qdrant and lowered infrastructure costs by about 30%, with queries more than 90% faster for over 100 concurrent agents.", category: "AI Agent Platform", link: { label: "Read the Lyzr Case Study", href: "/blog/case-study-lyzr/" } },
+  ] as CaseStudy[],
+}
 
 // The request behind each Blended tab, first face of its visual (PMM, 2026-12-10): the page shows the Query API, so it
 // stops repeating the home page's concept diagrams. Shapes from the docs (hybrid-queries, vectors, the 1.15 MMR

@@ -5,9 +5,8 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
-import { hybridResults } from "../content/hybrid-cloud"
 import { footer, menus, navActions } from "../content/site"
-import { blendBuilders, blendHero, blendResearch, blendResultsTitle, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendBuilders, blendHero, blendResearch, blendResults, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -18,7 +17,7 @@ import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { ComposableHero } from "../visuals/diagrams/styled/composable"
 import { Navbar } from "../sections/navbar"
-import { Stats } from "../sections/stats"
+import { CaseStudies } from "../sections/case-studies"
 import { Steps } from "../sections/steps"
 import { HnswDiagram, RunAnywhereDiagram } from "../visuals/engine"
 import { FilteringDiagram, InferenceDiagram, WebUi } from "../visuals/home"
@@ -121,7 +120,7 @@ export function VectorSearchRelaunchPage() {
           {/* Each block's visual is its Query API request and results; tabVisuals index 0 is filtering, covered above. */}
           <FeatureRows header={{ title: buildingBlocks.title, description: buildingBlocks.description }} rows={buildingBlocks.rows.map((row, i) => ({ ...row, visual: tabVisuals[i + 1] }))} />
           <FeatureRows header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} rows={blendResearch.rows.map((row, i) => ({ ...row, visual: tabVisuals[i + 4] }))} />
-          <Stats layout="cards" header={{ title: blendResultsTitle }} items={hybridResults.cards} />
+          <CaseStudies header={{ title: blendResults.title }} items={blendResults.items} />
         </>
       )}
       {version === "timeline" && (
