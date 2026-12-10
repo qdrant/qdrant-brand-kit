@@ -12,8 +12,9 @@ The format preset comes from guidelines/print/print.tokens.json. Everything the 
 It writes, in OUT_DIR:
   <name>.pdf          the print file: trim + bleed + crop marks, all text outlined, converted to the printer's
                       CMYK profile (PDF/X as the vendor asks, --pdfx). Only with --icc (booths: or --profile)
-                      and Ghostscript. Booths: the solid background is the rich black in booths.tokens.json
-                      (background.richBlack, per region)
+                      and Ghostscript. Booths: the solid background is the look's family at 800, converted by
+                      the profile (booths.tokens.json background.base); the rich black (background.richBlack)
+                      only for a dark neutral base
   <name>-rgb.pdf      the same before CMYK conversion (screen colors), for review. Not for the printer
   <name>-proof.png    what the printed piece looks like after cutting, folds dashed, for review
   <name>-full.png     the full render with bleed, and <name>-full.json, its measurements for review/check.py
@@ -709,7 +710,9 @@ def main():
         color_note = GS_INSTALL
     else:
         gs_in = rgb_pdf
-        if booth:
+        # A colored base (the look's family at 800, booths.md section 3, 2026-12-10) is converted by the profile like
+        # every other color: no rich black (background.base.richBlack false).
+        if booth and booth["background"].get("base", {}).get("richBlack", True) is not False:
             # Rich black (booths.md section 6, visual designer, 2026-12-09): the solid background goes in as the
             # rich black from booths.tokens.json, not the profile's conversion of the screen color (about 300% ink).
             rb, rb_text = rich_black_of(booth, a.profile, a.rich_black)

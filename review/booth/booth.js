@@ -12,8 +12,8 @@
 // <script type="application/json" id="qd-booth">{ "stands": true, "zones": [{ "name", "x", "y", "w", "h" }] }:
 // print.py reads it to draw the guides and run the booth checks (review/README.md, Booths).
 //
-// The base is one solid color, the dark theme's page color (any other base.color is an error), set on the .qd-canvas: no
-// gradient and no Motion Streaks (2026-12-09). The look has sharp edges, so it's vector and stays sharp at any
+// The base is one solid color, the 800 of the look's own family (booths.tokens.json background.base, 2026-12-10),
+// set on the .qd-canvas: no gradient and no Motion Streaks (2026-12-09). The look has sharp edges, so it's vector and stays sharp at any
 // size. Nothing here paints a full-size high-resolution image, so a 10 ft wall renders in seconds.
 
 const REPO = "/repo/brand-assets/patterns";
@@ -54,11 +54,14 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
   const inch = (P.pxPerMm || W / (booth.trim[0] * 25.4)) * 25.4, B = P.bleedPx || 0;
   const cv = document.querySelector(".qd-canvas");
 
-  // 1. Base: one solid color (booths.tokens.json background.base), no gradient, no streaks.
-  //    Dark only (2026-12-09): any other base color is an error, never drawn.
-  if (base.color && base.color !== "var(--qd-color-background-default)")
-    fail(`booth: the base is the dark page color only (booths.md section 3), not ${base.color}`);
-  cv.style.background = "var(--qd-color-background-default)";
+  // 1. Base: one solid color (booths.tokens.json background.base), no gradient, no streaks: the 800 of the look's
+  //    own family, set by its colorway (visual designer, 2026-12-10; was the dark page color). The page can't pick
+  //    another base: any base.color is an error, never drawn.
+  if (base.color) fail(`booth: the base follows the look's colorway (booths.md section 3); don't pass base.color`);
+  const baseFamily = look.preset === null ? "Indigo" : (look.colorway || "Indigo");
+  const baseToken = (await (await fetch(BOOTH_TOKENS)).json()).background.base.color[baseFamily];
+  if (!baseToken) fail(`booth: no base color for "${baseFamily}" in booths.tokens.json background.base`);
+  cv.style.background = `var(--qd-color-${baseToken.replace(/[{}]/g, "").replace(/^color\./, "").replace(/\./g, "-")})`;
 
   // 2. Look: one of the six fixed booth looks, vector, as a layer with no background. Its values, colors and
   //    placement are fixed in its preset (booths.md section 3, 2026-12-10): it's centred at the preset's

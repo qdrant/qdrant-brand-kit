@@ -10,29 +10,29 @@
     {
       "name": "Indigo",
       "colors": [
-        "{color.indigo.700}",
-        "{color.indigo.500}",
-        "{color.indigo.400}"
+        "{color.indigo.200}",
+        "{color.indigo.200}",
+        "{color.indigo.200}"
       ]
     },
     {
       "name": "Amaranth",
       "colors": [
-        "{color.amaranth.700}",
-        "{color.amaranth.500}",
-        "{color.amaranth.400}"
+        "{color.amaranth.200}",
+        "{color.amaranth.200}",
+        "{color.amaranth.200}"
       ]
     },
     {
       "name": "Teal",
       "colors": [
-        "{color.teal.700}",
-        "{color.teal.500}",
-        "{color.teal.400}"
+        "{color.teal.200}",
+        "{color.teal.200}",
+        "{color.teal.200}"
       ]
     }
   ],
-  "$colors": "Elements in the family's 700 / 500 / 400 (darkest, middle, brightest), picked by the visual designer for print on the dark background (2026-12-10). Booth looks may go lighter than 500; elsewhere the 500 floor stays.",
+  "$colors": "One color, the family's 200, on every element: the look is monochrome, on a background in the same family's 800 (booths.tokens.json background.base) (visual designer, 2026-12-10; was three steps per look on the dark page color). Booth looks may go lighter than 500; elsewhere the 500 floor stays.",
   "settings": {
     "designSize": {
       "width": 1920,

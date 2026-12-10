@@ -30,7 +30,7 @@ Exported as SVG from the Qdrant Brand Design System file (`8y0svqBDPZX6caRNF6ldd
 | Any pattern at full strength: violet, red, generative (except a light pattern with `textColor: "dark"`: **Light**) | **White** |
 | Light card, light background, the masked part of a light creative | **Light**. Never the Black logo in a creative (2026-11-16) |
 
-- **Booths:** the Dark logo, also on the booth looks: every hexagon under it is deleted, so it sits on the plain dark background. With the amaranth look, the White logo ([`guidelines/print/booths.md`](../../guidelines/print/booths.md) section 4; visual designer, 2026-12-10).
+- **Booths:** the White logo (all white), on every booth in every color: the booth backgrounds are the look's family at 800, where the red brandmark loses contrast. Every hexagon under it is deleted ([`guidelines/print/booths.md`](../../guidelines/print/booths.md) section 4; visual designer, 2026-12-10, replacing the Dark logo picked earlier that day).
 - Never the Dark logo on red: the red brandmark disappears.
 - No effects, outlines or shadows. Don't distort, rotate, reposition its parts, change the typeface or use other colors (Brand Guide slide 17).
 
