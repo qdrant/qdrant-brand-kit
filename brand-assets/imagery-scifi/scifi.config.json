@@ -601,14 +601,15 @@
     "for_text": {
       "_rule": "DRAFT (visual designer, 2026-12-10): only for a set of creatives that carry text (title, button, copy). One square image per set, cropped to every size by scripts/crop-set.py, so every size shows the same astronaut, whole, clear of the text. Images without text (social posts that are just the image) keep the normal flow: any ratio, any composition.",
       "aspect_ratio": "1:1",
-      "phrase": ", the astronaut whole and fairly small, about a third of the image height, in the right half and the lower middle of the frame, nothing touching the edges, wide open dark sky on the left and at the top",
-      "phrase_no_character": ", the main subject whole and fairly small, about a third of the image height, in the right half and the lower middle of the frame, nothing touching the edges, wide open dark sky on the left and at the top",
+      "phrase": ", the astronaut and every other element (vectors, planets, rockets, light) together in the bottom right quarter of the frame, the astronaut whole and fairly small, about a quarter of the image height, nothing touching the edges, the whole top left of the image empty dark sky",
+      "phrase_no_character": ", the main subject and every other element together in the bottom right quarter of the frame, fairly small, nothing touching the edges, the whole top left of the image empty dark sky",
       "angles": [
         "wide shot",
         "eye-level shot",
         "low angle perspective shot",
         "side profile shot"
-      ]
+      ],
+      "_composition": "Bottom right composition (visual designer, 2026-12-10, after the first test: nodes in the top left failed full copy): the subject and everything else in the bottom right quarter; the top left always empty dark sky, so the text has room and sky can be added there."
     }
   },
   "boards": {

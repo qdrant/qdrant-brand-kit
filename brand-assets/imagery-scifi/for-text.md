@@ -5,14 +5,14 @@
 ## The rule
 
 - **One image per set.** Never a different image per size: every size shows the same astronaut, whole.
-- **Square, planned for the text.** It's generated once at 1:1, with the subject fairly small (about a third of the height), in the right half and the lower middle, nothing touching the edges, and open dark sky on the left and at the top. That's where the text goes: the left half on wide sizes, the top on square, portrait and story.
+- **Square, composed in the bottom right.** It's generated once at 1:1, with the astronaut and every other element (vectors, planets, rockets, light) together in the bottom right quarter, the astronaut about a quarter of the height, nothing touching the edges, and the whole top left empty dark sky (visual designer, 2026-12-10). The text goes in that sky: the left half on wide sizes, the top on square, portrait and story, and sky can be added there when a size needs more.
 - **Every size is cropped from it**, never moved, trimmed by the creative or covered by a dark mask. Where a crop is short of sky on its text side, plain sky is added there, with no AI; the original pixels never change.
 - **If a size can't be cropped** (the subject would sit in the text area or touch the edge, or the edge to extend isn't plain sky), the image is wrong for the set: pick another of the options or generate again. Never cover the subject with text or a mask.
 
 ## Steps
 
 1. **Build the request** with `--for-text`: `node scripts/build-prompt.mjs "<request>" --for-text`. It adds the composition lines above and sets 1:1 (an `--aspect` is refused). Send it to Design Lab as usual ([`design-lab.md`](design-lab.md)), and review the options as usual ([`review.md`](review.md)).
-2. **Mark the subject.** Look at the option and measure the astronaut's box, whole (ground and planets at the bottom aren't the subject): x, y, width, height in pixels of the 2048 × 2048 image.
+2. **Mark the subject.** Look at the option and measure the box around the whole composition: the astronaut and every element with him (vectors, rockets, planets). Text must not cross any of it: x, y, width, height in pixels of the 2048 × 2048 image.
 3. **Measure the text.** Build the creatives first with their real copy on plain sky (no image), and render them with `review/render.py`. That shows where the text really ends on each size.
 4. **Crop the set:** `python3 scripts/crop-set.py <image> --subject x,y,w,h --layout <renders> --out <folder> --name <slug>`. With `--layout`, each size keeps clear the area its text really takes, plus a gap; without it, the defaults below. It writes one image per size (1200x627, 1600x900, 1080x1080, 1080x1350, 1080x1920) and `crop-set.json` with each crop, the text area, the sky added and why a size failed.
 5. **If any size fails,** use another option for the whole set. Never mix images within one set.
@@ -29,5 +29,5 @@
 ## Open questions
 
 - The default text areas (left 50% on wide; top 40% square, 36% portrait, 32% story) are only used without `--layout`.
-- First real test (2026-12-10): with light copy (title + button) every size passed from one image. With full copy (title, body, button) the text takes about 60% of the tall sizes, so the astronaut at a third of the height didn't fit below it on square, portrait and story: either light copy for these, or ask for a smaller astronaut (about a quarter of the height).
+- First real test (2026-12-10, before the bottom-right composition): with light copy (title + button) every size passed from one image. With full copy (title, body, button) the text takes about 60% of the tall sizes, so the astronaut at a third of the height didn't fit below it on square, portrait and story: either light copy for these, or ask for a smaller astronaut (about a quarter of the height).
 - Where the subject reaches an edge, a real AI extend would be needed; that would be a new Design Lab action, not part of this draft.

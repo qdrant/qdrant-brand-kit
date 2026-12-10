@@ -29,7 +29,8 @@ def edge_is_sky(img, side):
     a = _top(np.asarray(img.convert("RGB")).astype(np.float32), side)
     band = a[: max(48, int(0.06 * a.shape[0]))]
     lum = band.mean(2)
-    return float(lum.mean()) < 45 and float(np.percentile(lum, 97)) < 120
+    # Strict: any flare or glow along the edge would be stretched into streaks.
+    return float(lum.mean()) < 40 and float(np.percentile(lum, 99)) < 90
 
 
 def extend(img, side, px, seed=0):
