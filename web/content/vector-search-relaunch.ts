@@ -70,7 +70,7 @@ export const vectorCta = {
   title: "Run Your First Vector Search",
   description: "Create a free cluster on Qdrant Cloud, or run the open-source engine with Docker.",
   primary: { label: "Start Free", href: "https://cloud.qdrant.io/signup" },
-  secondary: { label: "Read the Quickstart", href: "/documentation/quickstart/" },
+  secondary: { label: "Read the Quickstart", href: "/documentation/cloud-quickstart/" },
 }
 
 // Two more versions for the Dec 9 1:1 with Daniel (PMM, 2026-12-09), for search practitioners. All copy UNREVIEWED.
@@ -120,48 +120,69 @@ export const eras = {
   ],
 }
 
-// Blended (PMM, 2026-12-09): the three narratives as one. The thesis is composable vector search (Andre Zayarni,
-// "We Raised $50M to Build Composable Vector Search as Core Infrastructure", March 12, 2026: dense vectors, sparse
-// vectors, metadata filters, multivectors and custom scoring are "primitives you combine at query time", and agents
-// recompose them at each step). Each section is one thing the reader is doing, and carries its stage, its primitives
-// (indexes into engineTabs.items) and its dated releases together: no stage row, no pillar sections, and no research
-// section of its own (Neil, Dec 4: not a research page). Dates are the releases' own, from `research` above.
-// Reader (Daniel, Dec 9): search practitioners of every level who are checking out the product, so the hero says what
-// the engine is, a newcomer gets a plain line and the quickstart, and "you" is the person at the keyboard.
-// Copy after the full pmm-toolkit chain (2026-12-09). Notes: no kickers (each heading names its own stage); the PiPNN
-// figure carries its baseline and dataset size (Clelia Bertelli, "PiPNN: Build Your Qdrant Index Up to 8x Faster",
-// November 27, 2026); the agent's three moves are the Series B post's own (dense to hybrid, tighten filters, re-weight
-// scores); Bayer is named from its published case study.
+// Blended, v2 (PMM, 2026-12-10, after the review with Neil and Daniel): an explainer of how the engine works, for
+// search practitioners and the generalist leaders above them (a VP of engineering or AI). Order (Daniel, Neil agreed):
+// the composable H1, the problem (search comes in every shape and size, and semantic search strains at scale), why
+// Qdrant is built this way (from the ground up in Rust, filterable HNSW), how the engine works (HNSW, then filtering),
+// each building block one level deeper than the home rows (the second-order question: how it works and what to tune),
+// the research Qdrant brings into the engine (innovation-first: each method names where it comes from, no dates, no
+// "first" or "only"), results, then deployment near the end. The migration link moves to the site nav (Neil).
+// Facts, all from the docs connector (2026-12-10): "developed ground up in Rust" (blog/what-is-vector-similarity);
+// "We developed an adaptation of HNSW, filterable HNSW" (articles/dedicated-vector-search); pre-filtering "breaks too
+// many links in the HNSW graph" and a filter can match "too few for post-filtering to return anything"
+// (documentation/search-patterns/vector-search-filtering, blog/pre-filtering-vs-post-filtering); the query planner
+// estimates filter cardinality; RRF combines lists by rank, DBSF by each list's average score and spread
+// (articles/how-to-tune-hybrid-search); MaxSim sums each query token's best match (articles/late-interaction-models);
+// formulas that boost payload matches, read stored scores, and decay by recency (blog/rethink-reranking); rescoring
+// and oversampling (documentation/manage-data/quantization). Bayer from its published case study. UNREVIEWED.
 export const blendHero = {
   ...vectorHero,
-  title: "The Composable Vector Search Engine",  // Daniel (PR #72, 2026-12-10): "The" stakes the claim
+  title: "The Composable Vector Search Engine",  // Daniel (PR #72, 2026-12-10); Neil: "the message of the whole page"
+  // Neil (Dec 10): general in the hero, since the page explains each block; Rust and the binary move to the engine section.
   description:
-    "Vector search engines find the items closest in meaning to a query. We made ours composable: combine dense vectors, sparse vectors, metadata filters, multivectors, and custom scoring to build the retrieval your app or agent needs. Qdrant is open source, written in Rust, and compiled to a single binary.",
-  note: { text: "New to vector search?", link: { label: "Use Qdrant's Quickstart", href: "/documentation/quickstart/" } },
+    "Vector search engines find the items closest in meaning to a query. We made ours composable: combine the building blocks of a search engine into the retrieval your app or agent needs.",
+  note: { text: "New to vector search?", link: { label: "Use Qdrant's Quickstart", href: "/documentation/cloud-quickstart/" } },
 }
-// Order (PMM, 2026-12-10) follows the FPO vector-search-engine primers (Nov 3, 2026: 56 accounts on calls, internal):
-// hybrid search for teams on a keyword engine first, then cost at vector scale (the second-largest theme), then
-// deployment (the page renders the chooser after the first two sections), then agents (Dec 4 and Dec 9 direction).
-// Facts: the quantization docs ("TurboQuant supports 4x to 32x compression, with strong recall across most embedding
-// models") and the Elasticsearch migration guide (the tool transfers the dense vectors and document fields). No query
-// performance under load: no benchmark with its conditions exists yet.
-export const blendSections = [
-  { title: "Add Meaning to the Keyword Search You Already Run", description: "Keyword search matches words. Vector search matches meaning. Run both in the same query with hybrid search, and narrow the results with metadata filters. ACORN keeps filtered results accurate when several weak filters combine. Bring your vectors and document fields over with the Qdrant migration tool.", action: { label: "Read the Migration Guide", href: "/documentation/migrate-to-qdrant/from-elasticsearch/" } as Link, stages: [1, 0, 2] },
-  { title: "Compress Vectors up to 32x With Quantization", description: "TurboQuant compresses each vector 4 to 32 times, with strong recall across most embedding models. Pick the bit depth per collection, and store vectors as 8-bit or 16-bit datatypes. With PiPNN, build the HNSW graph 5 to 8 times faster than the default builder on datasets of about 1 million vectors.", stages: [4, 5] },
-  { title: "Keep Every Retrieval Hop Fast and On Target for Your Agent", description: "An agent searches many times for one task, so the time each search takes adds up. Bayer found its deep agents far greedier for search than its earlier systems. Recompose the query at each step: switch from dense to hybrid search, tighten a filter, or re-weight the scores. Steer the results with Maximal Marginal Relevance (MMR) and the Relevance Feedback Query.", stages: [3] },
-]
-// The coding agent stage joins the API and tools section: the page has no visual of the agent skills yet.
-// The Blended version's own tab copy, by engineTabs index (the tabs' links and visuals are shared): each tab is a
-// building block the reader combines in the query, with its term defined once for readers new to vector search.
-// Every fact is from the engineTabs line it replaces. "As of Dec 4" keeps the original lines.
-export const blendTabs: Record<number, { title: string; text: string }> = {
-  0: { title: "Filter on Any Metadata During the Search", text: "Add a filter on any indexed payload field, and Qdrant applies it inside the vector search through filter-aware edges in the HNSW graph." },
-  1: { title: "Combine Keyword and Semantic Search With Hybrid Search", text: "Sparse vectors handle keywords, and dense vectors handle meaning. Score BM25 on a full-text index, then fuse both result sets by rank or score." },
-  2: { title: "Multivectors Score Each Document on Its Best-Matching Parts", text: "A multivector holds several vectors for one point. Store ColBERT token vectors, or image and text embeddings, and score each document on its best-matching parts." },
-  3: { title: "Fine-Tune Results With Maximal Marginal Relevance (MMR) and Score Formulas", text: "Set MMR's diversity from 0.0 to 1.0 to trade relevance for variety, and boost scores with formulas over payload fields. Change either one in the next query." },
-  4: { title: "Compress Vectors With TurboQuant", text: "Quantization stores each vector in fewer bits than the original to save memory. TurboQuant rotates each vector, then rounds it to the bits you pick, from `bits8` down to `bits1`, with `bits4` by default." },
-  5: { title: "Build Indexes Faster With PiPNN", text: "PiPNN builds the HNSW graph 5 to 8 times faster than the default builder, at equal or slightly higher recall@10. Try it in 1.20.1 behind a feature flag." },
+
+export const searchShapes = {
+  title: "Run Search in Every Shape and Size Your App Needs",
+  description:
+    "Each app asks its data a different kind of question. Many ask several at once. With Qdrant, your team adds each new kind of search as a change to the query it already runs.",
+  items: [
+    { icon: "Type", title: "Keyword Search", text: "Match exact terms, such as product codes, names, and error messages." },
+    { icon: "Sparkles", title: "Semantic Search", text: "Match meaning, so a search for running shoes also finds trail sneakers." },
+    { icon: "Images", title: "Multimodal Search", text: "Search images and text together, so a text description can find a product photo." },
+    { icon: "Filter", title: "Filtered Search", text: "Narrow results by price, date, location, tenant, or any other metadata." },
+    { icon: "ArrowDownWideNarrow", title: "Reranked Search", text: "Order the top results by business rules, freshness, or variety." },
+    { icon: "Bot", title: "Agentic Search", text: "Run many searches for one task, each shaped by the step before it." },
+  ] as Feature[],
 }
+
+export const engineCore = {
+  title: "Built From the Ground Up in Rust to Keep Search Fast as Data Grows",
+  description:
+    "Qdrant is written in Rust and compiled to a single binary that runs on Qdrant Cloud, your own servers, and Qdrant Edge. Qdrant adapted its HNSW index so that filters work inside the search.",
+  rows: [
+    { id: "hnsw", tag: "How the Index Works", title: "Find the Nearest Neighbors in a Layered Graph", text: "To keep search fast as the data grows, Qdrant indexes vectors with HNSW, a graph in layers, sparse at the top and dense at the bottom. A search starts in the top layer, finds the node closest to the query, and moves down a layer to do the same, until the bottom layer, where the nearest neighbors are.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" } },
+    { id: "filtering", tag: "How Filtering Works", title: "Filter Inside the Graph Walk", text: "Filtering before the search breaks links in the graph. Filtering after it can leave too few results. Qdrant developed filterable HNSW, which adds extra edges between points that share a value in an indexed metadata field (Qdrant calls this metadata payload). A filtered query then keeps a connected graph to walk. For each query, Qdrant estimates how many points match and picks the graph or the payload index. In Qdrant's ACORN benchmark (v1.16), filtered search reached 99.9% recall or higher on all four filters tested.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" } },
+  ] as Feature[],
+}
+
+// Each block one level deeper than its home row. Visuals are the Query API request and its results (the home rows
+// carry the concept diagrams).
+export const buildingBlocks = {
+  title: "Combine the Building Blocks in Each Query",
+  description:
+    "Mix the blocks in the Query API, and change the mix from one query to the next. Bayer found its deep agents far greedier for search than its earlier systems. An agent can recompose the query at every step: switch from dense to hybrid search, tighten a filter, or re-weight the scores.",
+  rows: [
+    { id: "hybrid-search", tag: "Hybrid Search", title: "Add Meaning to the Keyword Search You Already Run", text: "Keyword search matches words. Vector search matches meaning. Hybrid search runs both: a keyword search, with sparse vectors or BM25, beside a dense vector search, and Qdrant fuses the results into one ranking. Reciprocal Rank Fusion combines the lists by rank. Distribution-Based Score Fusion puts both lists on one scale, using each list's average score and spread.", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" } },
+    { id: "multivectors", tag: "Semantic and Multimodal Search", title: "Score Each Document on Its Best-Matching Parts", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings. With MaxSim, each query token keeps its best match among the document's vectors. The document's score is the sum of those matches.", link: { label: "Learn More About Multivectors", href: "/documentation/manage-data/vectors/#multivectors" } },
+    { id: "reranking", tag: "Reranking", title: "Steer the Top Results to Your Goals", text: "Write a formula that boosts payload matches, reads stored scores such as popularity, and decays by recency. Set Maximal Marginal Relevance (MMR) from 0.0 to 1.0 to trade relevance for variety, and feed relevance signals back with the Relevance Feedback Query.", link: { label: "Learn More About Relevance", href: "/documentation/search/search-relevance/" } },
+  ] as Feature[],
+}
+
+// Results (Daniel, Dec 10: "why us"): the Hybrid Cloud cards, each with a published case study (content/hybrid-cloud.ts).
+export const blendResultsTitle = "Enterprise Teams Run Search on Qdrant in Production"
 
 // The request behind each Blended tab, first face of its visual (PMM, 2026-12-10): the page shows the Query API, so it
 // stops repeating the home page's concept diagrams. Shapes from the docs (hybrid-queries, vectors, the 1.15 MMR
@@ -205,15 +226,15 @@ export const queryCode = {
 // by the numbers" links each figure to its engineering post). Each figure is verbatim from the linked Qdrant page,
 // with its conditions; none is rounded.
 export const blendResearch = {
-  title: "Ship New Retrieval Research Into Production",
-  description: "Each method below shipped in a Qdrant release, and its article publishes the benchmark behind the number.",
+  title: "Bring New Retrieval Research Into Production",
+  description: "Qdrant brings methods from research into the engine and publishes the benchmark behind each one.",
   action: { label: "All Releases on GitHub", href: "https://github.com/qdrant/qdrant/releases" },
-  items: [
-    { value: "8x", label: "Compression with 4-bit TurboQuant (v1.18), at recall and speed similar to scalar quantization", href: "/documentation/manage-data/quantization/" },
-    { value: "0.98", label: "Recall at 32x with 1-bit TurboQuant, rescored, against 0.94 for binary quantization (Quora, Cohere)", href: "/articles/vector-quantization-guide/" },
-    { value: "99.9%", label: "Recall or higher with ACORN and the query planner (v1.16) on all four filters tested", href: "/articles/filtered-vector-search-acorn/" },
-    { value: "16.2 s", label: "To build an index segment with PiPNN (preview, v1.20.1), against 84.0 s for HNSW (cohere-wiki-1M)", href: "/blog/pipnn-faster-index-builds/" },
-  ],
+  // Dec 10 (Neil): PiPNN is index building, not compression; both lead the innovation story, so each sits here with
+  // its own benchmark, once. Figures verbatim from the quantization docs, the quantization guide and the PiPNN post.
+  rows: [
+    { id: "quantization", tag: "Compression", title: "Compress Vectors up to 32x With TurboQuant", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to real production embeddings. When you pick the bits for a collection, Qdrant rotates each vector and rounds it to those bits. At 4 bits, TurboQuant compresses vectors 8x at recall and speed similar to scalar quantization. At 1 bit and rescored, it reaches 0.98 recall at 32x, against 0.94 for binary quantization (Quora, Cohere). To recover recall, rescore the top results with the original vectors, and oversample so that step has more candidates to choose from.", link: { label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" } },
+    { id: "index-building", tag: "Index Building", title: "Build Indexes Faster With PiPNN", text: "PiPNN builds the same HNSW graph from small overlapping groups of points. On cohere-wiki-1M, it built an index segment in 16.2 s, against 84.0 s for the default HNSW builder, at equal or slightly higher recall@10. PiPNN is in preview.", link: { label: "Learn More About PiPNN", href: "/blog/pipnn-faster-index-builds/" } },
+  ] as Feature[],
 }
 
 export const blendBuilders = {

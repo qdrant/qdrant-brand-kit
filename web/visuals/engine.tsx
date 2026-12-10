@@ -19,6 +19,15 @@ export function EngineHero() {
   )
 }
 
+// The same HNSW walk at a feature row's size, for the vector search page's engine section (PMM, 2026-12-10).
+export function HnswDiagram() {
+  return (
+    <DiagramFrame aspect="552 / 420">
+      <HnswLayers />
+    </DiagramFrame>
+  )
+}
+
 // Fully Managed: Qdrant Cloud adds a node to a cluster and rebalances its shards (docs: cloud, Managed Cloud).
 export function FullyManagedDiagram() {
   return (

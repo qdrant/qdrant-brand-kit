@@ -5,19 +5,23 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
+import { hybridResults } from "../content/hybrid-cloud"
 import { footer, menus, navActions } from "../content/site"
-import { blendBuilders, blendHero, blendResearch, queryCode, blendSections, blendTabs, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendBuilders, blendHero, blendResearch, blendResultsTitle, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
 import { FeatureGrid } from "../sections/feature-grid"
+import { FeatureRows } from "../sections/feature-rows"
 import { FeatureTabs } from "../sections/feature-tabs"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
+import { ComposableHero, type ComposableVariant } from "../visuals/diagrams/styled/composable"
 import { Navbar } from "../sections/navbar"
 import { Stats } from "../sections/stats"
 import { Steps } from "../sections/steps"
-import { InferenceDiagram, WebUi } from "../visuals/home"
+import { HnswDiagram } from "../visuals/engine"
+import { FilteringDiagram, InferenceDiagram, WebUi } from "../visuals/home"
 import {
   CompressionInAction,
   FilterCode,
@@ -57,6 +61,9 @@ export function VectorSearchRelaunchPage() {
   // Blended is the version on show (PMM, 2026-12-09). The other three stay in the file: set SHOW_VERSIONS to bring the
   // switcher back.
   const [version, setVersion] = React.useState<Version>("blend")
+  // Composable hero options (proposal, 2026-12-10, for the design lead): drawn with @qdrant/diagrams; the tray at the
+  // bottom left switches them, "text" is the hero as it was.
+  const [heroVisual, setHeroVisual] = React.useState<ComposableVariant | "text">("recompose")
   const tabVisuals = [
     // Code first, then the results (PMM, 2026-12-10): the concept diagrams stay on the home page.
     <FlipVisual key="filter" faces={[{ label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
@@ -75,39 +82,48 @@ export function VectorSearchRelaunchPage() {
     <main data-web data-context="marketing" className="bg-background text-foreground">
       <Navbar sticky menus={menus} {...navActions} />
       <Hero
-        layout="split"
         pattern={["space"]}
         {...(version === "blend" ? blendHero : version === "pillars" ? pillarsHero : version === "timeline" ? timelineHero : vectorHero)}
-        visual={<CodePanel title="Terminal" code={runCommands} language="shell" className="w-[480px] max-w-full" />}
+        // Dec 10 (Neil): no Docker terminal on Blended, it drives open source over Cloud; a composable hero visual is
+        // with Juan, so the hero is text only until then.
+        layout={version === "blend" && heroVisual === "text" ? "centered" : "split"}
+        visual={version === "blend" ? (heroVisual === "text" ? undefined : <ComposableHero variant={heroVisual} />) : <CodePanel title="Terminal" code={runCommands} language="shell" className="w-[480px] max-w-full" />}
         visualFrame="none"
       />
-      {(version === "pillars" || version === "blend") && (() => {
-        // Blended renders the chooser after its first two sections (demand order); Pillars keeps it last.
-        const secs = version === "blend" ? blendSections : [pillars.speed, pillars.accuracy]
+      {version === "pillars" && (() => {
+        const secs = [pillars.speed, pillars.accuracy]
         const tabs = (p: (typeof secs)[number]) => (
           <FeatureTabs
             key={p.title}
-            header={{ kicker: "kicker" in p ? (p.kicker as string) : undefined, title: p.title, description: p.description, action: "action" in p ? p.action : undefined }}
-            items={p.stages.map((i) => ({ ...engineTabs.items[i]!, ...(version === "blend" ? blendTabs[i] : {}), visual: tabVisuals[i] }))}
+            header={{ kicker: p.kicker, title: p.title, description: p.description }}
+            items={p.stages.map((i) => ({ ...engineTabs.items[i]!, visual: tabVisuals[i] }))}
           />
         )
-        const split = version === "blend" ? 2 : secs.length
         return (
           <>
-            {secs.slice(0, split).map(tabs)}
+            {secs.map(tabs)}
             <FeatureGrid
-              header={{ kicker: version === "blend" ? undefined : pillars.deployment.kicker, title: deployChooser.title, description: deployChooser.description }}
+              header={{ kicker: pillars.deployment.kicker, title: deployChooser.title, description: deployChooser.description }}
               items={deployChooser.items}
               columns={3}
               appearance="cards"
               marker="icon"
               tones="mixed"
             />
-            {secs.slice(split).map(tabs)}
-            {version === "blend" && <Stats header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} items={blendResearch.items} />}
           </>
         )
       })()}
+      {version === "blend" && (
+        <>
+          <FeatureGrid header={{ title: searchShapes.title, description: searchShapes.description }} items={searchShapes.items} columns={3} appearance="cells" marker="icon" tones="mixed" />
+          <FeatureRows header={{ title: engineCore.title, description: engineCore.description }} rows={engineCore.rows.map((row, i) => ({ ...row, visual: i === 0 ? <HnswDiagram /> : <FilteringDiagram /> }))} />
+          {/* Each block's visual is its Query API request and results; tabVisuals index 0 is filtering, covered above. */}
+          <FeatureRows header={{ title: buildingBlocks.title, description: buildingBlocks.description }} rows={buildingBlocks.rows.map((row, i) => ({ ...row, visual: tabVisuals[i + 1] }))} />
+          <FeatureRows header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} rows={blendResearch.rows.map((row, i) => ({ ...row, visual: tabVisuals[i + 4] }))} />
+          <Stats layout="cards" header={{ title: blendResultsTitle }} items={hybridResults.cards} />
+          <FeatureGrid header={{ title: deployChooser.title, description: deployChooser.description }} items={deployChooser.items} columns={3} appearance="cards" marker="icon" tones="mixed" />
+        </>
+      )}
       {version === "timeline" && (
         <>
           <Steps layout="row" header={{ title: eras.title, description: eras.description }} steps={eras.steps} />
@@ -143,6 +159,16 @@ export function VectorSearchRelaunchPage() {
       />
       <Cta layout="centered" {...vectorCta} />
       <Footer variant="full" {...footer} />
+      {version === "blend" && (
+        <div className="web-tray fixed bottom-4 left-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
+          <span className="px-1 text-muted-foreground">Hero visual (proposal)</span>
+          {(["recompose", "pipeline", "compare", "text"] as const).map((v) => (
+            <button key={v} type="button" aria-pressed={heroVisual === v} onClick={() => setHeroVisual(v)} className={cn(tabClass(heroVisual === v), "px-2 py-1 text-xs capitalize")}>
+              {v === "text" ? "Text only" : v}
+            </button>
+          ))}
+        </div>
+      )}
       {SHOW_VERSIONS && (
         <div className="web-tray fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
         <span className="px-1 text-muted-foreground">Version</span>

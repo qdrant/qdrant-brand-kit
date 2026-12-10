@@ -29,7 +29,7 @@ export const relaunchHero = {
   secondary: { label: "Talk to Our Team", href: "/contact-us/" },
   // The buyer-journey audit: the text link goes one step down, to the engine page, not straight to the docs.
   // UNREVIEWED: the "Still researching?" lead-in.
-  note: { text: "Still researching?", link: { label: "See How the Engine Works", href: "/qdrant-vector-database/" } },
+  // Dec 10 review (Neil): the engine link comes out of the hero; the Filter, Fuse, and Rerank closing line carries it.
   snippet: {
     label: "Give this to your agent",
     text: "set up qdrant with https://qdrant.tech/llms.txt",
@@ -62,11 +62,11 @@ export const relaunchWhy = {
   // row's visual flips between code or concept and results in action (Daniel). UNREVIEWED: the new row text.
   // Dec 4 1:1 (Daniel): the rows follow the stages the H2 names, filtering and fusion first.
   rows: [
-    { title: "One-Stage Filtering Across Any Metadata", text: "Filter on nested fields, full text, numbers, and geo. Qdrant checks each filter while it searches the graph, so results stay accurate as filters narrow.", link: { label: "Filtering on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "Combine Keyword and Semantic Search", text: "Match exact terms and meaning together, with BM25, sparse, and dense results fused by rank or score.", link: { label: "Hybrid Search on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "Maximize Recall With Multivectors", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings, and score each document on its best-matching parts.", link: { label: "Multivectors on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "Rerank Top Results With Score Formulas", text: "Boost scores with formulas over payload fields, and diversify the top results with MMR.", link: { label: "Reranking on the Engine Page", href: "/qdrant-vector-database/" } },
-    { title: "Compress Vectors With Quantization", text: "Compress vectors 4x to 32x with TurboQuant, and rescore top results with the original vectors.", link: { label: "Quantization on the Engine Page", href: "/qdrant-vector-database/" } },
+    { title: "One-Stage Filtering Across Any Metadata", text: "Filter on nested fields, full text, numbers, and geo. Qdrant checks each filter while it searches the graph, so results stay accurate as filters narrow.", link: { label: "Filtering on the Engine Page", href: "/qdrant-vector-database/#filtering" } },
+    { title: "Combine Keyword and Semantic Search", text: "Match exact terms and meaning together, with BM25, sparse, and dense results fused by rank or score.", link: { label: "Hybrid Search on the Engine Page", href: "/qdrant-vector-database/#hybrid-search" } },
+    { title: "Maximize Recall With Multivectors", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings, and score each document on its best-matching parts.", link: { label: "Multivectors on the Engine Page", href: "/qdrant-vector-database/#multivectors" } },
+    { title: "Rerank Top Results With Score Formulas", text: "Boost scores with formulas over payload fields, and diversify the top results with MMR.", link: { label: "Reranking on the Engine Page", href: "/qdrant-vector-database/#reranking" } },
+    { title: "Compress Vectors With Quantization", text: "Compress vectors 4x to 32x with TurboQuant, and rescore top results with the original vectors.", link: { label: "Quantization on the Engine Page", href: "/qdrant-vector-database/#quantization" } },
   ] as Feature[],
 }
 
