@@ -44,7 +44,7 @@
   ps.textContent =
     ".qd-canvas[data-print-type] .qd-title{font-size:var(--qd-print-title)}" +
     ".qd-canvas[data-print-type] .qd-title.qd-title--cover{font-size:var(--qd-print-title-cover, var(--qd-print-title))}" +
-    ".qd-canvas[data-print-type] .qd-supporting{font-size:var(--qd-print-supporting)}" +
+    ".qd-canvas[data-print-type] .qd-supporting{font-size:var(--qd-print-supporting);line-height:var(--qd-type-h4-line-height)}" +
     ".qd-canvas[data-print-type] .qd-icon{width:var(--qd-print-supporting);height:var(--qd-print-supporting)}";
   document.head.appendChild(ps);
 

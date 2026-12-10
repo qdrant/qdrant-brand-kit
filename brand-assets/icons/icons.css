@@ -17,7 +17,8 @@
   fill: none;
   stroke: currentColor;
 }
-/* Inside a canvas: the supporting size, scaled with the canvas (40 on every shape since 2026-11-18). */
+/* Inside a canvas: the supporting size, scaled with the canvas (48 on square, portrait and story, 56 on wide and
+   ultrawide, and the stepped-up size when guidelines/layout/size-up.js steps it up; 2026-12-10, was 40). */
 .qd-canvas .qd-icon {
   width: calc(var(--qd-creative-supporting) * var(--qd-canvas-u));
   height: calc(var(--qd-creative-supporting) * var(--qd-canvas-u));

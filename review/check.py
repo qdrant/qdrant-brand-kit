@@ -218,7 +218,10 @@ def check_one(m, rules):
             # Ultrawide beside Qbot (LinkedIn cover): the title steps down one size (typography README).
             step = {"title-short": "title-medium", "title-medium": "title-long"}.get(want)
             qbot = shape == "ultrawide" and any("/mascot/" in i.get("src", "") for i in m["images"])
-            ok_size = abs(top - exp) <= 1.5 or (qbot and step and abs(top - val(step) * u) <= 1.5)
+            # Size up when there's room: one title step up on square, portrait and story (typography README, 2026-12-10).
+            up = px(ext(want)["up"]) if shape in ("square", "portrait", "story") and ext(want).get("up") else None
+            ok_size = (abs(top - exp) <= 1.5 or (qbot and step and abs(top - val(step) * u) <= 1.5)
+                       or (up and abs(top - up * u) <= 1.5))
             ptype = (m.get("print") or {}).get("type")
             if ptype:  # print: the format's sizes in pt (print.tokens.json), not the social creative scale
                 px_pt = lambda v: v * m["print"]["dpi"] / 72
@@ -235,12 +238,20 @@ def check_one(m, rules):
             else:
                 add("Title size by length", ok_size,
                     f"{words} words → {want} {val(want):g} at reference = {exp:.1f} px; used {top:.1f} px"
-                    + (f" (one step down to {step} {val(step):g} allowed beside Qbot)" if qbot and step else ""),
+                    + (f" (one step down to {step} {val(step):g} allowed beside Qbot)" if qbot and step else "")
+                    + (f" (one step up to {up:g} allowed when there's room)" if up else ""),
                     "typography README, Text in creatives")
-                sup = val("supporting") * u
+                # Supporting steps (2026-12-10): 48 or 56 on wide and ultrawide; 48, 56 or 64 on square, portrait, story.
+                key = "wideSteps" if shape in ("wide", "ultrawide") else "steps"
+                steps = [px(v) * u for v in ext("supporting").get(key, [])] or [val("supporting") * u]
                 others = sorted({round(t["fontSize"], 1) for t in main if abs(t["fontSize"] - top) >= 0.5})
-                add("Supporting size", all(abs(s - sup) <= 1.5 for s in others),
-                    f"wanted {sup:.1f} px; used {others or 'none'}", "typography README, Text in creatives")
+                add("Supporting size", all(any(abs(s - w) <= 1.5 for w in steps) for s in others),
+                    f"allowed {', '.join(f'{w:.1f}' for w in steps)} px; used {others or 'none'}",
+                    "typography README, Text in creatives")
+                if others and max(others) > 48 * u + 1.5:  # only above 48: the step-ups (2026-12-10)
+                    add("Title at least 1.6 x supporting", top / max(others) >= 1.6 - 0.02,
+                        f"title {top:.1f} px / supporting {max(others):.1f} px = {top / max(others):.2f}",
+                        "typography README, Size up when there's room")
             bad_case = []
             for t in titles:
                 condensed = "Condensed" in t.get("family", "") or t["stretch"] not in ("100%", "normal")
