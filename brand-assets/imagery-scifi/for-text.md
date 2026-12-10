@@ -22,7 +22,7 @@
 
 ## Steps
 
-0. **Get the copy first.** Ask for the copy (every version, for A/B) before generating: the image is made for the longest one.
+0. **Get the copy first.** Ask for the copy (every version, for A/B) before generating: the image is made for the longest one. Heavier copy (title, body and button) uses the header button (logo and button at the top) and 1 section gap, and `--copy heavy`: the composition goes smaller and further into the bottom right corner (test 2026-12-10: all five sizes passed).
 1. **Build the request** with `--for-text`, and keep the seed it prints in its notes: `node scripts/build-prompt.mjs "<request>" --for-text`. It adds the composition lines above and sets 1:1 (an `--aspect` is refused). Send it to Design Lab as usual ([`design-lab.md`](design-lab.md)), and review the options as usual ([`review.md`](review.md)).
 2. **Mark the subject.** `python3 scripts/suggest-subject.py <image> --preview <png>` proposes the box around the whole composition (the astronaut and every element with him: vectors, rockets, planets; not stars or soft flare light) and draws it. Look at the preview, adjust the box if it misses or adds something, and use it. Text must not cross any of it: x, y, width, height in pixels of the 2048 × 2048 image.
 3. **Measure the text.** Build the creatives first with their real copy on plain sky (no image), and render them with `review/render.py`. That shows where the text really ends on each size.
@@ -52,4 +52,5 @@ Every set writes `<name>.set.json` next to its images: the Design Lab job and as
 - The default text areas (left 50% on wide; top 40% square, 36% portrait, 32% story) are only used without `--layout`.
 - First real test (2026-12-10, before the bottom-right composition): with light copy (title + button) every size passed from one image. With full copy (title, body, button) the text takes about 60% of the tall sizes, so the astronaut at a third of the height didn't fit below it on square, portrait and story: either light copy for these, or ask for a smaller astronaut (about a quarter of the height).
 - Where the subject reaches an edge, a real AI extend would be needed; that would be a new Design Lab action, not part of this draft.
-- Story: the subject stays out of the bottom safe zone (256 px, under the reply box); `crop-set.py` checks it.
+- Story: the subject stays out of the bottom safe zone (256 px, under the reply box); `crop-set.py` checks it, and adds plain sky below when needed.
+- Added sky is capped at 20% of a crop. Heavy copy on square and 1600x900 needed about 30% in the test, so the astronaut is smaller there; `--max-sky 0.35` allows it. Decide which cap to keep.

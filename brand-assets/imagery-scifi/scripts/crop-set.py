@@ -71,9 +71,11 @@ def window(W, H, r, s, side):
         x = max(0, W - w) if x1 + EDGE * w <= W else min(max(0, x1 + EDGE * w - w), W - w)
         y = min(max(0, (y0 + y1) / 2 - h / 2), H - h)
     elif side == "top":
-        # Subject centered across, as low as the image allows, so the sky above is as tall as possible.
+        # Subject centered across, as low as the image allows, so the sky above is as tall as possible
+        # (on story, above the bottom safe zone).
+        low = STORY_SAFE[1] + EDGE if abs(r - 9 / 16) < 0.01 else EDGE
         x = min(max(0, (x0 + x1) / 2 - w / 2), W - w)
-        y = min(max(0, y1 + EDGE * h - h), H - h)
+        y = min(max(0, y1 + low * h - h), H - h)
     else:
         # No text: the subject centered.
         x = min(max(0, (x0 + x1) / 2 - w / 2), W - w)
@@ -157,6 +159,7 @@ def main():
     ap.add_argument("--asset", help="the Design Lab asset_id of the option used as the master")
     ap.add_argument("--from", dest="from_set", help="an earlier set file (<name>.set.json): reuses its subject box, text areas and request, to add a size or new copy without generating again")
     ap.add_argument("--lock", action="store_true", help="with --from: keep the earlier crops exactly for the sizes it already has (an event series where only the city or date changes)")
+    ap.add_argument("--max-sky", type=float, default=MAX_SKY, help="most added sky as a share of a crop (default 0.20)")
     ap.add_argument("--layout", help="folder of review/render.py JSONs of the creatives, built first on plain sky (every copy variant): each size keeps clear where its text really ends, plus a gap")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -217,14 +220,18 @@ def main():
                 if side == "left":
                     sides = {"left": px}
                 else:
-                    sp = max(0, round(((H + px) * r - W) / 2))
-                    sides = {"top": px, "left": sp, "right": sp}
+                    # Story: room under the subject for the bottom safe zone, as plain sky if needed.
+                    bot = 0
+                    if abs(r - 9 / 16) < 0.01:
+                        bot = max(0, round((s[3] + px) / (1 - STORY_SAFE[1] - EDGE) - H - px))
+                    sp = max(0, round(((H + px + bot) * r - W) / 2))
+                    sides = {"top": px, "left": sp, "right": sp, "bottom": bot}
                     # A flare on one side (the prompt keeps them on the right): add all the width on the
                     # plain side instead.
                     if sp and not edge_is_sky(master, "right") and edge_is_sky(master, "left"):
-                        sides = {"top": px, "left": 2 * sp}
+                        sides = {"top": px, "left": 2 * sp, "bottom": bot}
                     elif sp and not edge_is_sky(master, "left") and edge_is_sky(master, "right"):
-                        sides = {"top": px, "right": 2 * sp}
+                        sides = {"top": px, "right": 2 * sp, "bottom": bot}
                 if not all(edge_is_sky(master, e) for e, v in sides.items() if v > 0):
                     why += "; the edge that would get sky isn't plain sky (a flare, planet or the subject reaches it)"
                     break
@@ -233,9 +240,9 @@ def main():
                     img2 = extend_sky(img2, e, v)
                 s2 = (s[0] + sides.get("left", 0), s[1] + sides.get("top", 0), s[2] + sides.get("left", 0), s[3] + sides.get("top", 0))
                 b2 = window(*img2.size, r, s2, side)
-                share = px / (b2[2] if side == "left" else b2[3])
-                if share > MAX_SKY:
-                    why += f"; it would need more than {100 * MAX_SKY:.0f}% added sky, which shrinks the astronaut against the other sizes"
+                share = (px + sides.get("bottom", 0)) / (b2[2] if side == "left" else b2[3])
+                if share > a.max_sky:
+                    why += f"; it would need more than {100 * a.max_sky:.0f}% added sky, which shrinks the astronaut against the other sizes"
                     break
                 if not check(s2, b2, side, frac, cor):
                     img, s, box, added, why, sky_sides = img2, s2, b2, px, None, {k: v for k, v in sides.items() if v > 0}

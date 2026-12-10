@@ -19,6 +19,8 @@ from scipy import ndimage
 def _top(a, side):
     if side == "right":
         a = a[:, ::-1]
+    if side == "bottom":
+        a = a[::-1]
     if side in ("left", "right"):
         a = a.transpose(1, 0, 2)
     return a
@@ -75,13 +77,15 @@ def extend(img, side, px, seed=0):
         out = out.transpose(1, 0, 2)
     if side == "right":
         out = out[:, ::-1]
+    if side == "bottom":
+        out = out[::-1]
     return Image.fromarray(out.astype(np.uint8))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("image")
-    ap.add_argument("--side", choices=["top", "left", "right"], required=True)
+    ap.add_argument("--side", choices=["top", "left", "right", "bottom"], required=True)
     ap.add_argument("--px", type=int, required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

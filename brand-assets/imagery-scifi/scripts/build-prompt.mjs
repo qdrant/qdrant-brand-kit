@@ -21,6 +21,8 @@
 //   --color   indigo (default) | amaranth | teal. Amaranth or teal only when the person said yes
 //   --style   a style ref of the chosen color (picked if left out)
 //   --aspect  16:9 (default), 4:3, 1:1, 4:5, 9:16
+//   --copy    heavy: with --for-text, for title + body + button: the composition smaller and further
+//             into the bottom right corner (draft, 2026-12-10)
 //   --size    WxH of a single size that isn't one of the ratios above (e.g. 1280x720 for YouTube):
 //             generates at the closest ratio, then crop-set.py --sizes WxH trims it (2026-12-10)
 //   --seed    number, to rotate which board image and angle are used
@@ -67,7 +69,7 @@ export function closestAspect(size) {
   return opts.reduce((best, a) => { const [x, y] = a.split(":").map(Number); return Math.abs(Math.log(x / y / r)) < Math.abs(Math.log(best[1])) ? [a, x / y / r] : best; }, ["16:9", Infinity])[0];
 }
 
-export function buildRequest(request, { color, style, aspect, seed, forText, size } = {}) {
+export function buildRequest(request, { color, style, aspect, seed, forText, size, copy } = {}) {
   if (size && !aspect && !forText) aspect = closestAspect(size);
   // A banner (wider than 2.5:1, up to 5:1): a tiny subject in the right third, trimmed later by crop-set.py.
   let banner = null;
@@ -214,7 +216,8 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
     const group = [hasCharacter ? ft.group_character : null, ...els.map((w) => `the ${w}`)].filter(Boolean);
     const groupText = group.length ? group.join(" and ") : ft.group_none;
     const place = p.indoor_words.some((w) => wordRe(w).test(request)) ? ft.indoor : ft.outdoor;
-    scene += ft.phrase.replace(" together", group.length > 1 ? " together" : "").replace("{group}", groupText).replace("{size}", hasCharacter ? ft.size_character : ft.size_none)
+    const hv = copy === "heavy" ? ft.heavy : null;
+    scene += ft.phrase.replace("{area}", hv ? hv.area : ft.area).replace(" together", group.length > 1 ? " together" : "").replace("{group}", groupText).replace("{size}", hasCharacter ? (hv ? hv.size_character : ft.size_character) : ft.size_none)
       .replace("{empty}", place.empty).replace("{light}", place.light).replace("{edge}", place.edge);
   }
 
@@ -249,7 +252,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const flags = ["--for-text"];
   const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--") && !flags.includes(argv[i - 1]))).join(" ");
   try {
-    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), size: get("size"), forText: argv.includes("--for-text"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
+    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), size: get("size"), copy: get("copy"), forText: argv.includes("--for-text"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
   } catch (e) {
     // A refusal is an answer for the person, not a crash: print the reason only.
     console.error(e.message);

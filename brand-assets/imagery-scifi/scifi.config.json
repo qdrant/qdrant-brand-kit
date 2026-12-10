@@ -612,7 +612,7 @@
       "group_none": "the main subject",
       "size_character": ", the astronaut whole and fairly small, about a quarter of the image height",
       "size_none": ", fairly small",
-      "phrase": ", {group} together in the bottom right quarter of the frame{size}, nothing touching the edges, the lowest eighth of the image empty, the whole top left of the image {empty}, {light} only on the right side, the top and left edges {edge}",
+      "phrase": ", {group} together in {area}{size}, nothing touching the edges, the lowest eighth of the image empty, the whole top left of the image {empty}, {light} only on the right side, the top and left edges {edge}",
       "outdoor": {
         "empty": "empty dark sky",
         "edge": "plain dark sky",
@@ -652,7 +652,13 @@
         "in the middle",
         "foreground"
       ],
-      "_drop_rule": "With --for-text the composition is fixed (bottom right, top left empty), so placement and close-up words in the request are dropped, with a note (visual designer, 2026-12-10)."
+      "_drop_rule": "With --for-text the composition is fixed (bottom right, top left empty), so placement and close-up words in the request are dropped, with a note (visual designer, 2026-12-10).",
+      "area": "the bottom right quarter of the frame",
+      "heavy": {
+        "_rule": "DRAFT (visual designer, 2026-12-10): heavier copy (title, body and button) needs more empty sky: the composition goes further into the corner and smaller. Use with the header button (logo and button at the top) and 1 section gap between groups.",
+        "area": "the bottom right corner of the frame, within its right 40% and its lower 40%",
+        "size_character": ", the astronaut whole and small, about a fifth of the image height"
+      }
     },
     "purpose_words": {
       "_rule": "Words about what the image is for (a post, a banner, an announcement) aren't part of the scene: they're dropped before building, so they don't trigger the no-text refusal (visual designer, 2026-12-10).",
