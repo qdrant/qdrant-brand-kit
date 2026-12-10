@@ -44,7 +44,7 @@ function Shard({ down, children }: { down?: boolean; children: React.ReactNode }
   return (
     <span
       className={cn(
-        "flex h-6 w-full max-w-20 items-center justify-center rounded-sm font-mono text-(length:--qd-font-size-12) leading-(--qd-line-height-150)",
+        "flex h-6 w-full max-w-20 items-center justify-center rounded-sm font-mono whitespace-nowrap text-(length:--qd-font-size-12) leading-(--qd-line-height-150)",
         down
           ? "bg-muted/60 text-muted-foreground"
           : "bg-(--qd-color-indigo-400)/16 text-foreground light:bg-(--qd-color-indigo-600)/10"
@@ -58,7 +58,7 @@ function Shard({ down, children }: { down?: boolean; children: React.ReactNode }
 // A node: a plate in the website's card material; its tag and chips say when it's down.
 function NodePlate({ node, gap }: { node: Node; gap: "gap-2" | "gap-4" }) {
   return (
-    <div className="web-plate relative flex flex-col items-center gap-4 rounded-md px-2 py-4">
+    <div className="web-plate relative flex flex-col items-center gap-4 rounded-md px-1 py-4">
       <Tag down={node.down} className="w-12">
         {node.label}
       </Tag>
@@ -96,11 +96,19 @@ function Connectors({ down }: { down: number }) {
 
 function Diagram({ diagram }: { diagram: ClusterDiagramData }) {
   if (diagram.kind === "replicas") {
+    // The request's row held empty above the nodes from md, where the cards sit in a row, so this diagram is as tall
+    // as one with a request and the text under them lines up (the review, 2026-12-10). Stacked on phones, no gap.
     return (
-      <div className="grid flex-1 grid-cols-3 gap-2">
-        {diagram.nodes.map((node) => (
-          <NodePlate key={node.label} node={node} gap="gap-4" />
-        ))}
+      <div className="flex flex-col items-center">
+        <div className="invisible hidden w-full flex-col items-center md:flex">
+          <Tag className="px-4">&nbsp;</Tag>
+          <div className="h-8" />
+        </div>
+        <div className="grid w-full grid-cols-3 gap-1.5 pt-1.5 sm:gap-2">
+          {diagram.nodes.map((node) => (
+            <NodePlate key={node.label} node={node} gap="gap-2" />
+          ))}
+        </div>
       </div>
     )
   }
@@ -108,7 +116,7 @@ function Diagram({ diagram }: { diagram: ClusterDiagramData }) {
     <div className="flex flex-col items-center">
       <Tag className="relative px-4">{diagram.request}</Tag>
       <Connectors down={diagram.nodes.findIndex((n) => n.down)} />
-      <div className="grid w-full grid-cols-3 gap-2 pt-1.5">
+      <div className="grid w-full grid-cols-3 gap-1.5 pt-1.5 sm:gap-2">
         {diagram.nodes.map((node) => (
           <NodePlate key={node.label} node={node} gap="gap-2" />
         ))}
@@ -121,7 +129,7 @@ function Diagram({ diagram }: { diagram: ClusterDiagramData }) {
 // the same).
 export function ClusterDiagram({ diagram, className }: { diagram: ClusterDiagramData; className?: string }) {
   return (
-    <div aria-hidden className={cn("relative mx-auto flex w-full max-w-xs flex-col p-4", className)}>
+    <div aria-hidden className={cn("relative mx-auto flex w-full max-w-xs flex-col px-1 py-4 xl:px-4", className)}>
       <DiagramGrid />
       <div className="relative flex flex-1 flex-col">
         <Diagram diagram={diagram} />
