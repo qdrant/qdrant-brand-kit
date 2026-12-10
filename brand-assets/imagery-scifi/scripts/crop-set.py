@@ -13,7 +13,7 @@ right half and low, open sky on the left and at the top). For each size this scr
   3. if the text area is short of sky, extends the sky on that side first (extend-sky.py, no AI):
      the original pixels never change, only plain sky is added;
   4. fails the size if the subject would still sit in the text area or touch the crop edge: then the
-     image is wrong for the set. Pick another option or generate again; never cover it with a mask.
+     image is wrong for the set. Generate again; never cover it with a mask.
 
   python3 scripts/crop-set.py master.png --subject x,y,w,h --out <folder> [--name slug] [--layout <renders>] [--sizes WxH,...]
   python3 scripts/crop-set.py image.png --subject x,y,w,h --sizes 1280x720 --no-text --out <folder>   (one image-only size: trim)

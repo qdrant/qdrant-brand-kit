@@ -62,8 +62,10 @@ for (const id of ids) {
 
   // Name and file agree: Color-Sliced-Pattern-A <-> color-sliced-pattern-a.json.
   // Generative patterns have no letter: one pattern per element, looks as variants (visual designer, 2026-11-24).
-  const named = p.recipe === "generative-pattern" ? /^Generative-[A-Z][a-z]+-Pattern$/ : /^(Color|Motion)-[A-Z][a-z]+-Pattern-[A-Z]$/;
-  if (!named.test(p.name ?? "")) errors.push(`${where}: name should look like ${p.recipe === "generative-pattern" ? "Generative-Burst-Pattern" : "Color-Sliced-Pattern-A"}`);
+  // Booth looks ("onlyFor": "booths") are named Look-1 to Look-6 (guidelines/print/booths.md section 3, 2026-12-10).
+  const booth = p.onlyFor === "booths";
+  const named = booth ? /^Look-[1-9]$/ : p.recipe === "generative-pattern" ? /^Generative-[A-Z][a-z]+-Pattern$/ : /^(Color|Motion)-[A-Z][a-z]+-Pattern-[A-Z]$/;
+  if (!named.test(p.name ?? "")) errors.push(`${where}: name should look like ${booth ? "Look-1" : p.recipe === "generative-pattern" ? "Generative-Burst-Pattern" : "Color-Sliced-Pattern-A"}`);
   else if (p.name.toLowerCase() !== id) errors.push(`${where}: file should be presets/${p.name.toLowerCase()}.json`);
 
   if (!recipes.includes(p.recipe)) errors.push(`${where}: recipe "${p.recipe}" isn't registered in patterns/index.js`);
@@ -75,10 +77,13 @@ for (const id of ids) {
     // curve that's in the shared file.
     const looks = p.colorways ?? [];
     if (!looks.length) errors.push(`${where}: no colorways`);
-    for (const look of looks) if (!look.name || !look.colors?.length || !look.backdrop) errors.push(`${where}: every colorway needs a name, colors and a backdrop`);
+    // Booth looks are drawn as a layer with no backdrop, on the booth's solid base (booths.tokens.json lookAsLayer).
+    for (const look of looks) if (!look.name || !look.colors?.length || (!booth && !look.backdrop)) errors.push(`${where}: every colorway needs a name, colors and a backdrop`);
+    for (const look of looks) if (booth && look.backdrop != null) errors.push(`${where} / ${look.name}: a booth look has no backdrop (booths.tokens.json lookAsLayer)`);
     // Elements are never lighter than the 500 step, so they blend with the gradient
-    // (visual designer, 2026-11-25). Colorways on hold (light neutral) are exempt.
-    for (const look of looks) if (!look.onHold) for (const ref of look.colors ?? []) {
+    // (visual designer, 2026-11-25). Colorways on hold (light neutral) are exempt, and so are booth looks,
+    // which may go lighter so they stay visible after print (booths.md section 3, 2026-12-10).
+    for (const look of looks) if (!look.onHold && !booth) for (const ref of look.colors ?? []) {
       const step = Number(String(ref).match(/\.([0-9]+)\}$/)?.[1]);
       if (step < 500) errors.push(`${where} / ${look.name}: element color ${ref} is lighter than the 500 step`);
     }

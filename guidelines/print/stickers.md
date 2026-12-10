@@ -26,13 +26,13 @@ Every request is read as three settings (visual designer, 2026-11-27). Take them
 
 All sticker imagery is the **Sci-Fi** style ([`brand-assets/imagery-scifi/`](../../brand-assets/imagery-scifi/)), which replaced the Default style on 2026-12-08: the same astronaut, the same boards, the same builder, Design Lab and review as every other generated image (visual designer, 2026-12-10). Read its `README.md`, `rules.md`, `prompt.md` and `review.md`.
 
-- **How:** build the request with `node brand-assets/imagery-scifi/scripts/build-prompt.mjs "<scene>" --aspect <ratio>`, send it to Design Lab's `generate_images` unchanged, download the options, then review each with `review.md` and `scripts/check-image.py` before the sticker is built. Regenerate hard stops up to 2 times.
+- **How:** build the request with `node brand-assets/imagery-scifi/scripts/build-prompt.mjs "<scene>" --aspect <ratio>`, send it to Design Lab's `generate_images` unchanged, download the image (one per request), then review it with `review.md` and `scripts/check-image.py` before the sticker is built. Regenerate hard stops up to 2 times.
 - **Color:** indigo. Amaranth or teal only when the request names it (`--color`). Stickers don't ask (section 1).
 - **Never the word "logo" in the request:** the builder refuses it. The approved logo file is placed by [`review/sticker/`](../../review/sticker/), never generated.
 - **Contour:** one element from the boards (the astronaut, a rocket, a planet, a comet, a screen), **whole in the frame and centered, with empty dark sky around it**, at `--aspect 1:1`. Then cut out (the subject's mask, as for shapes).
   - The astronaut always needs a setting, or the builder refuses: write "floating in orbit, alone in the center, the whole body in the frame, empty dark sky all around him".
   - The Sci-Fi base is dark navy with sparse stars and color as flare leaks from the edges. The white and grey suit separates cleanly from it; the flare leaks sit in the background and are cut away, so on a contour sticker the color shows only as the light on the subject.
-  - The builder always asks for an editorial crop. Reject any option where the frame cuts the subject (a hard stop for contour stickers), and generate again.
+  - The builder always asks for an editorial crop. Reject an image where the frame cuts the subject (a hard stop for contour stickers), and generate again.
   - **Qbot:** an approved pose from [`brand-assets/mascot/3d/references/`](../../brand-assets/mascot/3d/references/), never generated and never with the astronaut ([`rules.md`](../../brand-assets/imagery-scifi/rules.md)).
 - **Predefined shape:** a full Sci-Fi image with its background, never split from it (visual designer, 2026-11-27). The ratio follows the shape: `1:1` for a circle, square or rounded square; `4:5` or `9:16` for a tall oval or rectangle; `4:3` or `16:9` for a wide one. Ask for "calm empty sky at the bottom center" (or the top), never naming the logo: that's where the logo goes (section 4).
 - **Resolution: 300 ppi at the printed size, a hard stop** ([`README.md`](README.md) section 5). Design Lab returns 2K images: 2048 px on the long edge, so a `1:1` image holds 300 ppi up to about 170 mm. Never enlarged to pass.
@@ -102,7 +102,7 @@ Hard stops: a sticker that fails one is never shown or delivered.
 - Border width: 2 mm in the prototype; the hand-made reference is closer to 3 mm.
 - Sheets (several stickers on A4 or A5, kiss-cut): written, not built yet.
 - Cutting out a freshly generated Sci-Fi image: not tested yet. The prototype started from an existing cutout of the earlier style.
-- A sticker mode in the Sci-Fi builder for contour stickers (whole subject, no editorial crop, plain dark background), so fewer options are rejected for a cropped subject.
+- A sticker mode in the Sci-Fi builder for contour stickers (whole subject, no editorial crop, plain dark background), so fewer images are rejected for a cropped subject.
 - Whether stickers should offer amaranth or teal (the imagery rules offer them for pieces that need attention), or stay indigo unless the request says.
 - The focal areas (face, hands, light) for the contour logo: the prototype marks them by hand; the agent needs a vision step. Shapes use a segmentation model for the subject.
 - Whether the corner positions on square stickers also use the White logo.

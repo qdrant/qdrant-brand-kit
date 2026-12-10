@@ -48,7 +48,7 @@
   },
   "review": {
     "checklist": "../imagery-scifi/review.md",
-    "note": "Claude reviews every option; a designer approves an image before it goes on a board."
+    "note": "Claude reviews every image; a designer approves an image before it goes on a board."
   },
   "guidance_files": {
     "all_images": "guidance/images.md",

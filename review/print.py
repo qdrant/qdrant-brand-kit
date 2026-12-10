@@ -30,7 +30,7 @@ The page is built like any creative (one .qd-canvas, canvas.js, repo CSS). It's 
 (about 11.8 px per mm), so patterns and images come out at print resolution.
 Mechanics only: every size comes from the preset or the spec, never from this script.
 Needs Google Chrome and Pillow; the CMYK conversion needs Ghostscript (gs);
-pikepdf adds the PDF/X-4 output intent and is required for booths (rich black).
+pikepdf adds the PDF/X-4 output intent and is required for booths (and a dark neutral base's rich black).
 """
 import argparse, html, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -733,10 +733,10 @@ def main():
             color_note = f"Converted to CMYK with {icc_name} (PDF/X-{a.pdfx})."
             if HAVE_PIKEPDF:
                 fills = finish_print_pdf(final_pdf, icc, a.pdfx, name, trim, bleed, rich_black and rich_black["cmyk"])
-                if booth:
+                if rich_black is not None:  # only with a rich black: a colored base has none (2026-12-10)
                     rich_black["fills"] = fills
             elif booth:
-                color_note = "pikepdf is needed for a booth's rich black and PDF/X-4 (pip install pikepdf)."
+                color_note = "pikepdf is needed for a booth's PDF/X-4 (pip install pikepdf)."
             else:
                 # Without pikepdf a flyer or poster still converts, as before 2026-12-09; only the PDF/X-4 output intent
                 # and page boxes aren't added.

@@ -1,17 +1,17 @@
 # Review
 
-Claude runs this on every option right after generation, in the flow, for people outside the design team. It never adds images to a board: only a designer approves an image for a board (visual designer, 2026-12-08).
+Claude runs this on every image right after generation, in the flow, for people outside the design team. It never adds images to a board: only a designer approves an image for a board (visual designer, 2026-12-08).
 
 ## Steps
 
-1. **Run the automatic checks** on each option, with the color the builder chose:
+1. **Run the automatic checks** on the image, with the color the builder chose:
    ```bash
-   python3 scripts/check-image.py <option.png> --color indigo
+   python3 scripts/check-image.py <image.png> --color indigo
    ```
    Exit code 1 means a hard stop. Needs Pillow and numpy; Tesseract adds the OCR hint (`brew install tesseract` on a Mac, `apt install tesseract-ocr` on Linux).
-2. **Look at each option** and go through the visual checks below.
-3. **Hard stop?** Regenerate that option, up to 2 times (`review.regenerate_on_hard_stop`). If it still fails, show the best one with a note saying what's wrong.
-4. **Show the person** the options that pass, with a one-line note each. They pick. Nothing goes on a board without a designer.
+2. **Look at the image** and go through the visual checks below.
+3. **Hard stop?** Generate it again, up to 2 times (`review.regenerate_on_hard_stop`). If it still fails, show the best of the tries with a note saying what's wrong.
+4. **Show the person** the image that passes, with a one-line note. Design Lab makes one image per request (2026-12-10): for another take, send the request again. Nothing goes on a board without a designer.
 
 ## Automatic checks (`scripts/check-image.py`)
 
