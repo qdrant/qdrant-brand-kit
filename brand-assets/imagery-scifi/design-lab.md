@@ -34,7 +34,11 @@ Design Lab is the Sunburst API and nothing else. It holds **no** rules: Claude b
 
 ## Response
 
-The images (URLs or files), the request echoed back, and the asset IDs in the Library.
+The MCP tool `generate_images` takes `{ "request": <the request above> }`, and optionally `ref` (`main` or a full commit, for the references). It returns a `job_id`, then each option in order with its `asset_id`, size and a `file_url` that expires in an hour. `get_images` with the `job_id` gives fresh links.
+
+Design Lab refuses a request that doesn't match this contract and says which field is wrong: unknown fields, a reference path outside `references/`, references not numbered 1, 2, 3… in order, or another model. The model is pinned in the app.
+
+**2K sizes:** 16:9 is 2048×1152, 4:3 is 2048×1536, 1:1 is 2048×2048, 4:5 is 1632×2048, and 9:16 is 1152×2048.
 
 ## Color pick
 
