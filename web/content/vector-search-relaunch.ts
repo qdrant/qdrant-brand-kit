@@ -163,6 +163,59 @@ export const blendTabs: Record<number, { title: string; text: string }> = {
   5: { title: "Build Indexes With PiPNN (Preview)", text: "PiPNN builds the same HNSW graph from small overlapping groups of points, at equal or slightly higher recall@10 than the default builder. Try it in 1.20.1 behind a feature flag." },
 }
 
+// The request behind each Blended tab, first face of its visual (PMM, 2026-12-10): the page shows the Query API, so it
+// stops repeating the home page's concept diagrams. Shapes from the docs (hybrid-queries, vectors, the 1.15 MMR
+// release, quantization), shortened vectors.
+export const queryCode = {
+  hybrid: `{
+  "prefetch": [
+    { "query": { "indices": [1, 42], "values": [0.22, 0.8] },
+      "using": "sparse", "limit": 20 },
+    { "query": [0.01, 0.45, 0.67, 0.12],
+      "using": "dense", "limit": 20 }
+  ],
+  "query": { "fusion": "rrf" },
+  "limit": 10
+}`,
+  multivector: `{
+  "query": [
+    [0.1, 0.2, 0.3],
+    [0.2, 0.1, 0.4],
+    [0.8, 0.9, 0.1]
+  ],
+  "using": "colbert",
+  "limit": 10
+}`,
+  mmr: `{
+  "query": {
+    "nearest": [0.01, 0.45, 0.67, 0.12],
+    "mmr": { "diversity": 0.5, "candidates_limit": 100 }
+  },
+  "limit": 10
+}`,
+  turbo: `{
+  "vectors": { "size": 768, "distance": "Cosine" },
+  "quantization_config": {
+    "turbo": { "bits": "bits4", "memory": "pinned" }
+  }
+}`,
+}
+
+// The research element, back as proof (PMM, 2026-12-10, after a look at competitor engine pages: Elastic's "Results,
+// by the numbers" links each figure to its engineering post). Each figure is verbatim from the linked Qdrant page,
+// with its conditions; none is rounded.
+export const blendResearch = {
+  title: "Ship New Retrieval Research Into Production",
+  description: "Each method below shipped in a Qdrant release, and its article publishes the benchmark behind the number.",
+  action: { label: "All Releases on GitHub", href: "https://github.com/qdrant/qdrant/releases" },
+  items: [
+    { value: "8x", label: "Compression with 4-bit TurboQuant (v1.18), at recall and speed similar to scalar quantization", href: "/documentation/manage-data/quantization/" },
+    { value: "0.98", label: "Recall at 32x with 1-bit TurboQuant, rescored, against 0.94 for binary quantization (Quora, Cohere)", href: "/articles/vector-quantization-guide/" },
+    { value: "99.9%", label: "Recall or higher with ACORN and the query planner (v1.16) on all four filters tested", href: "/articles/filtered-vector-search-acorn/" },
+    { value: "16.2 s", label: "To build an index segment with PiPNN (preview, v1.20.1), against 84.0 s for HNSW (cohere-wiki-1M)", href: "/blog/pipnn-faster-index-builds/" },
+  ],
+}
+
 export const blendBuilders = {
   title: "Build With the API, the Tools, and the Coding Agent You Know",
   description: "In Claude Code or Codex, load Qdrant's agent skills so your agent can deploy, tune, and scale the engine.",

@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendBuilders, blendHero, blendSections, blendTabs, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendBuilders, blendHero, blendResearch, queryCode, blendSections, blendTabs, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -15,16 +15,9 @@ import { FeatureTabs } from "../sections/feature-tabs"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
+import { Stats } from "../sections/stats"
 import { Steps } from "../sections/steps"
-import { TurboQuantRotate } from "../visuals/diagrams/turboquant-rotate"
-import {
-  FilteringDiagram,
-  HybridDiagram,
-  InferenceDiagram,
-  MultivectorDiagram,
-  RerankDiagram,
-  WebUi,
-} from "../visuals/home"
+import { InferenceDiagram, WebUi } from "../visuals/home"
 import {
   CompressionInAction,
   FilterCode,
@@ -36,6 +29,10 @@ import {
   multivectorDemo,
   rerankDemo,
 } from "../visuals/home-relaunch"
+
+function QueryCode({ code, title = "POST /collections/products/points/query" }: { code: string; title?: string }) {
+  return <CodePanel title={title} code={code} language="json" className="w-[552px] max-w-full rounded-none border-0" />
+}
 
 // DRAFT for review (PMM, 2026-12-04): the Vector Search Engine page (/qdrant-vector-database/), remocked after the
 // Dec 4 thread (Neil: "repetitive with the homepage... go deeper on features... and single binary"). In order: the
@@ -61,11 +58,12 @@ export function VectorSearchRelaunchPage() {
   // switcher back.
   const [version, setVersion] = React.useState<Version>("blend")
   const tabVisuals = [
-    <FlipVisual key="filter" faces={[{ label: "Concept", node: <FilteringDiagram /> }, { label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
-    <FlipVisual key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
-    <FlipVisual key="multivector" faces={[{ label: "Concept", node: <MultivectorDiagram /> }, { label: "In action", node: <ResultsDemo {...multivectorDemo} /> }]} />,
-    <FlipVisual key="rerank" faces={[{ label: "Concept", node: <RerankDiagram /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} /> }]} />,
-    <FlipVisual key="compression" faces={[{ label: "Concept", node: <TurboQuantRotate /> }, { label: "In action", node: <CompressionInAction /> }]} />,
+    // Code first, then the results (PMM, 2026-12-10): the concept diagrams stay on the home page.
+    <FlipVisual key="filter" faces={[{ label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
+    <FlipVisual key="hybrid" faces={[{ label: "Code", node: <QueryCode code={queryCode.hybrid} /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
+    <FlipVisual key="multivector" faces={[{ label: "Code", node: <QueryCode code={queryCode.multivector} /> }, { label: "In action", node: <ResultsDemo {...multivectorDemo} /> }]} />,
+    <FlipVisual key="rerank" faces={[{ label: "Code", node: <QueryCode code={queryCode.mmr} /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} /> }]} />,
+    <FlipVisual key="compression" faces={[{ label: "Code", node: <QueryCode code={queryCode.turbo} title="PUT /collections/products" /> }, { label: "In action", node: <CompressionInAction /> }]} />,
     <PipnnInAction key="pipnn" />,
   ]
   const builderVisuals = [
@@ -106,6 +104,7 @@ export function VectorSearchRelaunchPage() {
               tones="mixed"
             />
             {secs.slice(split).map(tabs)}
+            {version === "blend" && <Stats header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} items={blendResearch.items} />}
           </>
         )
       })()}
