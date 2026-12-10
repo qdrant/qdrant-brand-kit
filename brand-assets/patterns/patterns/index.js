@@ -44,7 +44,7 @@ export const isGenerativePattern = (preset) => preset.recipe === "generative-pat
 // off hold on 2026-12-08, when the council picked the Sci-Fi direction. The other
 // patterns that were on hold were removed from the repo on 2026-11-25; they live in the
 // Pattern Library artifact until the visual designer asks to add one back.
-// A pattern marked "onlyFor" (the booth looks, Generative-Booth-Pattern-A to F: "booths", 2026-12-10) counts as on hold anywhere else: pass the
+// A pattern marked "onlyFor" (the booth looks, Look-1 to Look-6: "booths", 2026-12-10) counts as on hold anywhere else: pass the
 // use ("booths") to use it there. review/booth/booth.js picks its looks from booths.tokens.json.
 export const isOnHold = (preset, colorway, use) =>
   Boolean(preset.onHold) || (preset.onlyFor != null && preset.onlyFor !== use) ||

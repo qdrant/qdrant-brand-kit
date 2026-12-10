@@ -3,7 +3,7 @@
 //   <svg class="qd-booth-look"></svg>            first child of the .qd-canvas: the look, vector, drawn as a layer
 //   <script type="module">
 //     import { boothBackground } from "/review/booth/booth.js";
-//     await boothBackground({ booth: BOOTH, look: { preset: "Generative-Booth-Pattern-A", colorway: "Indigo" },
+//     await boothBackground({ booth: BOOTH, look: { preset: "Look-1", colorway: "Indigo" },
 //                             content: ["logo", "heading", ...] });
 //   </script>
 //
@@ -68,7 +68,7 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
   Object.assign(svg.style, { position: "absolute", left: 0, top: 0, zIndex: 0, overflow: "hidden" });
   svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   if (look.preset !== null) {
-    const preset = by(look.preset || "Generative-Booth-Pattern-A");
+    const preset = by(look.preset || "Look-1");
     // The six fixed booth looks only (booths.md section 3, 2026-12-10): any other pattern stops the build, and
     // so does any change to a look's values or placement.
     const allowed = (await (await fetch(BOOTH_TOKENS)).json()).background.looks.$value;

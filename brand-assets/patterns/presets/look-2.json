@@ -1,38 +1,38 @@
 {
-  "name": "Generative-Booth-Pattern-A",
+  "name": "Look-2",
   "textMask": "both",
   "recipe": "generative-pattern",
   "extends": "generative-pattern.shared",
   "onlyFor": "booths",
-  "source": "Booth look 1, \"Fine noisy rings, filled\", approved in the booth looks Playground (visual designer, 2026-12-10)",
-  "$description": "Booth look 1: small filled hexagons in fine, noisy rings. A fixed look: its values, colors and placement never change (visual designer, 2026-12-10).",
+  "source": "Booth look 2, \"Outlined rings\", approved in the booth looks Playground (visual designer, 2026-12-10)",
+  "$description": "Booth look 2: outlined hexagons in broad, broken rings. A fixed look: its values, colors and placement never change (visual designer, 2026-12-10).",
   "colorways": [
     {
       "name": "Indigo",
       "colors": [
-        "{color.indigo.700}",
-        "{color.indigo.500}",
+        "{color.indigo.800}",
+        "{color.indigo.600}",
         "{color.indigo.400}"
       ]
     },
     {
       "name": "Amaranth",
       "colors": [
-        "{color.amaranth.700}",
-        "{color.amaranth.500}",
+        "{color.amaranth.800}",
+        "{color.amaranth.600}",
         "{color.amaranth.400}"
       ]
     },
     {
       "name": "Teal",
       "colors": [
-        "{color.teal.700}",
-        "{color.teal.500}",
+        "{color.teal.800}",
+        "{color.teal.600}",
         "{color.teal.400}"
       ]
     }
   ],
-  "$colors": "Elements in the family's 700 / 500 / 400 (darkest, middle, brightest), picked by the visual designer for print on the dark background (2026-12-10). Booth looks may go lighter than 500; elsewhere the 500 floor stays.",
+  "$colors": "Elements in the family's 800 / 600 / 400 (darkest, middle, brightest), picked by the visual designer for print on the dark background (2026-12-10). Booth looks may go lighter than 500; elsewhere the 500 floor stays.",
   "settings": {
     "designSize": {
       "width": 1920,
@@ -40,50 +40,50 @@
     },
     "engine": {
       "layout": "hex",
-      "cell": 15.953,
+      "cell": 16.609,
       "padding": 0,
       "shape": "hexagon",
       "size": 0.21,
       "shaping": "rings",
       "softness": 0.05,
       "outlineWidth": 0.02,
-      "ringFrequency": 18.3,
+      "ringFrequency": 6.1,
       "ringSpeed": 3,
-      "ringFade": 0.99,
+      "ringFade": 0.77,
       "repeat": 1,
       "noiseAmount": 1,
       "blend": "multiply",
-      "noiseScale": 11.55,
+      "noiseScale": 2.25,
       "octaves": 2,
       "drift": 0,
       "warp": 0,
-      "seed": 980,
-      "zoom": 1.1168,
+      "seed": 300,
+      "zoom": 1.1842,
       "rotation": 0,
       "fieldTurns": 0,
       "twist": 0,
       "threshold": 0,
-      "density": "continuous",
+      "density": "stochastic",
       "invert": false,
       "element": "hexagon",
-      "scale": 0.43,
+      "scale": 0.8,
       "sizeByValue": true,
       "minSize": 0,
-      "strokeWidth": 0.195,
-      "paint": "fill",
+      "strokeWidth": 0.83,
+      "paint": "stroke",
       "orientation": "fixed",
-      "elementRotation": 30,
+      "elementRotation": 90,
       "elementTurns": 0,
       "jitter": 0,
       "colorMap": "value",
       "alphaByValue": false,
       "minAlpha": 0.2,
       "backdrop": "none",
-      "lineWidth": 0.584
+      "lineWidth": 0.623
     },
     "booth": {
       "center": [
-        82,
+        72,
         42
       ],
       "$center": "Where the look is centred, in % of the piece across and down. Fixed with the look (visual designer, 2026-12-10)"

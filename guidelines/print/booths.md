@@ -55,14 +55,14 @@ A solid color with a generative pattern on top (visual designer, 2026-12-09). **
 - **Color** (visual designer, 2026-12-09): the look is indigo, amaranth or teal (`background.lookColors`), one family per booth, never mixed. **Indigo is the default**, about 6 in 10 booths. Amaranth and teal, about 2 in 10 each, only when the requester says yes: the agent may offer them. Teal is approved for every pattern since the Sci-Fi direction (visual designer, 2026-12-08; [patterns README](../../brand-assets/patterns/README.md)). Each look's colorways are named `Indigo`, `Amaranth` and `Teal`; any other name stops the build.
 - **Which look: one of six fixed, pre-approved looks** (visual designer, 2026-12-10), `background.looks`. They replace the four open hexagon looks with value ranges (Cluster, Outline, Rings, Pulse; 2026-12-09), so every booth uses a look the visual designer has already seen at booth size. Any other pattern, and any change to a look's values, colors or placement, stops the build ([`booth.js`](../../review/booth/booth.js)).
 
-  | Look | Preset | What it is | Colors (darkest, middle, brightest) | Centre (across, down) |
-  | --- | --- | --- | --- | --- |
-  | 1 | `Generative-Booth-Pattern-A` | Small filled hexagons in fine, noisy rings | 700, 500, 400 | 82%, 42% |
-  | 2 | `Generative-Booth-Pattern-B` | Outlined hexagons in broad, broken rings | 800, 600, 400 | 72%, 42% |
-  | 3 | `Generative-Booth-Pattern-C` | Small filled hexagons in fine dotted rings | 800, 600, 400 | 50%, 50% |
-  | 4 | `Generative-Booth-Pattern-D` | Small outlined hexagons in soft, wide rings | 700, 400, 200 | 50%, 50% |
-  | 5 | `Generative-Booth-Pattern-E` | Look 4, centred right | 700, 400, 200 | 83%, 47% |
-  | 6 | `Generative-Booth-Pattern-F` | Larger outlined hexagons in a wide, even field of rings, high on the wall | 700, 400, 200 | 64%, 24% |
+  | Look | What it is | Colors (darkest, middle, brightest) | Centre (across, down) |
+  | --- | --- | --- | --- |
+  | `Look-1` | Small filled hexagons in fine, noisy rings | 700, 500, 400 | 82%, 42% |
+  | `Look-2` | Outlined hexagons in broad, broken rings | 800, 600, 400 | 72%, 42% |
+  | `Look-3` | Small filled hexagons in fine dotted rings | 800, 600, 400 | 50%, 50% |
+  | `Look-4` | Small outlined hexagons in soft, wide rings | 700, 400, 200 | 50%, 50% |
+  | `Look-5` | Look 4, centred right | 700, 400, 200 | 83%, 47% |
+  | `Look-6` | Larger outlined hexagons in a wide, even field of rings, high on the wall | 700, 400, 200 | 64%, 24% |
 
   **Colors:** the steps are the family's design-system tokens, picked per look by the visual designer for print on the dark background (2026-12-10). Booth looks may go lighter than 500, so outlines stay visible after print; elsewhere the 500 floor stays ([patterns README](../../brand-assets/patterns/README.md)).
 
