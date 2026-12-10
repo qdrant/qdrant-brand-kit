@@ -61,4 +61,8 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/pages/lp/generative", label: "/lp/generative/", group: "Paid" },
   { href: "/pages/lp/general-vector-database", label: "/lp/general-vector-database/", group: "Paid" },
   { href: "/pages/lp/full-text-search", label: "/lp/full-text-search/", group: "Paid" },
+  // The competitor pages, new (batch 3 battlecard drafts, 2026-11-20).
+  { href: "/pages/lp/elasticsearch", label: "/lp/elasticsearch/", group: "Paid" },
+  { href: "/pages/lp/lancedb", label: "/lp/lancedb/", group: "Paid" },
+  { href: "/pages/lp/turbopuffer", label: "/lp/turbopuffer/", group: "Paid" },
 ]

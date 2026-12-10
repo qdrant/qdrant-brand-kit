@@ -22,6 +22,7 @@ import { LpDiagram } from "../visuals/lp"
 //   benchmarks-comparison: throughput read at the same precision (benchmark)
 //   similarity, indexing, general-vector-database: a search walking the HNSW graph with the filter inside (filtered-route)
 //   open-source, rust, full-text-search: drawn for these pages (deploy-targets, rust-client, fulltext)
+//   elasticsearch, turbopuffer: their filtered hybrid section (hybrid); lancedb: its filter section (filtered-route)
 const lpDiagrams: Record<string, StyledId> = {
   ai: "rag",
   "ai-agents": "agent-memory",
@@ -36,6 +37,9 @@ const lpDiagrams: Record<string, StyledId> = {
   "open-source": "deploy-targets",
   rust: "rust-client",
   "full-text-search": "fulltext",
+  elasticsearch: "hybrid",
+  lancedb: "filtered-route",
+  turbopuffer: "hybrid",
 }
 
 // One template for every paid landing page (/lp/<ad group>/), built from the section library (Dec 10 meeting: PMM
