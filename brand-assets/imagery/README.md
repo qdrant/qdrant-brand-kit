@@ -9,7 +9,7 @@ Generated images for blog heroes, article images, social and event imagery. No t
 1. Someone asks for an image in Claude (`/qdrant-creative`).
 2. Claude builds the prompt and the ordered references with [`../imagery-scifi/scripts/build-prompt.mjs`](../imagery-scifi/scripts/build-prompt.mjs): describe the scene, never the style ([All images](guidance/images.md)).
 3. Design Lab sends it to the model and returns **one image** per request (2026-12-10, [`../imagery-scifi/design-lab.md`](../imagery-scifi/design-lab.md)). For another take, Claude sends the request again.
-4. Claude reviews the image with [`../imagery-scifi/review.md`](../imagery-scifi/review.md) and shows the person the one that passes.
+4. Claude reviews the image with [`../imagery-scifi/review.md`](../imagery-scifi/review.md) and shows it to the person if it passes; after a hard stop, it generates it again (up to 2 times).
 
 ## What's inside
 
@@ -46,5 +46,4 @@ How an image sits in a creative is in [`guidelines/`](../../guidelines/) section
 
 ## Open issues
 
-- **Mascot is "optional"** on the imagery output types in Design Lab, but the routing rules say the mascot and realistic imagery are never combined.
 - **Unusual ratios** (very wide banners, tall stories) still need rules (MKT-491).
