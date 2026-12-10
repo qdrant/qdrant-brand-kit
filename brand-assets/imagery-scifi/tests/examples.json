@@ -125,6 +125,46 @@
         "IND-02"
       ],
       "expect_prompt": "A satellite above a planet like image 1, dark navy sky with sparse stars, 35mm camera, over-the-shoulder shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 2, with indigo flare leaks."
+    },
+    {
+      "request": "an astronaut reaching toward glowing vector points in space",
+      "color": "indigo",
+      "seed": 2,
+      "for_text": true,
+      "_note": "2026-12-10: one square image for a set of creatives with text; crop-set.py crops every size from it.",
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "VEC-01",
+        "IND-03"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, reaching toward glowing vector points like image 3 with no labels or numbers in space, the astronaut and the vector points together in the bottom right quarter of the frame, the astronaut whole and fairly small, about a quarter of the image height, nothing touching the edges, the lowest eighth of the image empty, the whole top left of the image empty dark sky, flare leaks only on the right side, the top and left edges plain dark sky, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 4, with indigo flare leaks."
+    },
+    {
+      "request": "a close-up of an astronaut on the left next to a rocket, for a LinkedIn post announcement",
+      "color": "indigo",
+      "seed": 3,
+      "for_text": true,
+      "_note": "2026-12-10: purpose words and placement words are dropped with --for-text; only the rocket is named with the astronaut.",
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "RKT-01",
+        "IND-04"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, next to a rocket like image 3, the astronaut and the rocket together in the bottom right quarter of the frame, the astronaut whole and fairly small, about a quarter of the image height, nothing touching the edges, the lowest eighth of the image empty, the whole top left of the image empty dark sky, flare leaks only on the right side, the top and left edges plain dark sky, dark navy sky with sparse stars, 35mm camera, side profile shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 4, with indigo flare leaks."
+    },
+    {
+      "request": "an astronaut floating near a satellite for a LinkedIn post",
+      "color": "indigo",
+      "seed": 0,
+      "_note": "Purpose words are dropped (2026-12-10).",
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "IND-01"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, floating near a satellite, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks."
     }
   ],
   "refused": [
@@ -179,6 +219,10 @@
     {
       "request": "an astronaut standing alone",
       "expect_error": "No setting"
+    },
+    {
+      "request": "an astronaut in space for a light mode post",
+      "expect_error": "Space imagery is for dark creatives only"
     }
   ]
 }

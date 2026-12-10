@@ -191,6 +191,7 @@ Never allowed:
 - **Must: one image across the whole campaign.** When a direction uses imagery, every placement in it uses the same image (cropped per size), never a pattern in some sizes and an image in others, or a different image per size (decided 2026-11-11).
 - **Must: choose (or generate) images that leave room for the text.** The subject sits in the lower half or on the side away from the text, with about 40% empty sky on the text side. Images whose subject fills the top of the frame don't work on social sizes; a small subject or one that sits low works best (decided 2026-11-11).
 - **Must: place the image so its subject balances the text.** With text on the left, move the subject into the right part of the canvas, so the empty side isn't left bare. Scale or shift the image to do it (it always covers the canvas), and keep enlarging small: generate the image at the channel's size when you can.
+- **Exception: creatives with text from one image** ([`imagery-scifi/for-text.md`](../brand-assets/imagery-scifi/for-text.md), visual designer, 2026-12-10). For a set of creatives with text, the image is made for the set and cropped to each size: the crop fills the canvas, nothing is shifted or scaled in the creative, and there's no dark mask over it. The rest of this section still applies.
 
 ## 6. Qbot in a creative
 
