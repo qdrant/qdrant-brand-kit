@@ -2,11 +2,12 @@
 // Add a page here with its route in app/pages/. They're grouped as qdrant.tech's main menu groups them (design lead, 2026-12-02): pages
 // outside a menu (Home, Pricing, Contact) first, then Products, Developers and Resources, each in its menu's order. The
 // Resilience page, a test page, isn't listed (design lead, 2026-12-02); its code stays in web/ for what imports it.
-export type WebPageGroup = "Products" | "Developers" | "Resources" | "Company" | "Legal"
+export type WebPageGroup = "Products" | "Developers" | "Resources" | "Company" | "Legal" | "Paid"
 
 // Company and Legal hold the pages outside the main menu that the footer links to (2026-12-05): the footer's Company
 // column and the pages it reaches (Customers, Demo, Brand Resources, the benchmark, Subscribe), then its legal line.
-export const webPageGroups: WebPageGroup[] = ["Products", "Developers", "Resources", "Company", "Legal"]
+// Paid holds the ad landing pages (/lp/), off every menu, reskinned in the new kit (PMM, 2026-12-10).
+export const webPageGroups: WebPageGroup[] = ["Products", "Developers", "Resources", "Company", "Legal", "Paid"]
 
 export const webPages: { href: string; label: string; group?: WebPageGroup }[] = [
   { href: "/pages/home", label: "Home" },
@@ -45,4 +46,17 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/pages/about", label: "About Us", group: "Company" },
   { href: "/pages/brand-resources", label: "Brand Resources", group: "Company" },
   { href: "/pages/filtered-search-benchmark", label: "Filtered Search Benchmark", group: "Company" },
+  { href: "/pages/lp/ai", label: "/lp/ai/", group: "Paid" },
+  { href: "/pages/lp/ai-agents", label: "/lp/ai-agents/", group: "Paid" },
+  { href: "/pages/lp/ai-retrieval", label: "/lp/ai-retrieval/", group: "Paid" },
+  { href: "/pages/lp/general-search", label: "/lp/general-search/", group: "Paid" },
+  { href: "/pages/lp/open-source", label: "/lp/open-source/", group: "Paid" },
+  { href: "/pages/lp/semantic", label: "/lp/semantic/", group: "Paid" },
+  { href: "/pages/lp/benchmarks-comparison", label: "/lp/benchmarks-comparison/", group: "Paid" },
+  { href: "/pages/lp/rust", label: "/lp/rust/", group: "Paid" },
+  { href: "/pages/lp/similarity", label: "/lp/similarity/", group: "Paid" },
+  { href: "/pages/lp/indexing", label: "/lp/indexing/", group: "Paid" },
+  { href: "/pages/lp/generative", label: "/lp/generative/", group: "Paid" },
+  { href: "/pages/lp/general-vector-database", label: "/lp/general-vector-database/", group: "Paid" },
+  { href: "/pages/lp/full-text-search", label: "/lp/full-text-search/", group: "Paid" },
 ]
