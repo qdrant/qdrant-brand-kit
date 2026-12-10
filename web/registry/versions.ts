@@ -148,6 +148,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   cta: [
+    { version: "1.9", date: "2026-12-10", changes: ["Band: its buttons are the medium 36px one, like every button in the page's content; the large button stays for the centered, panel and command layouts, which close a page (design lead, 2026-12-10)."] },
     { version: "1.8", date: "2026-12-09", changes: ["Centered: an optional command, under the buttons as a line to copy, never a button's label (design lead, 2026-12-09)."] },
     { version: "1.7", date: "2026-12-05", changes: ["The primary button always comes first, on the left, and on top on phones (design lead, 2026-12-05)."] },
     { version: "1.6", date: "2026-12-04", changes: ["When its two buttons include one to sign up, contact us or log in, that one is primary and the other secondary, ranked sign up, then contact, then log in; never two primaries side by side (design lead, 2026-12-04): in the panel, Start Free in Qdrant Cloud stays primary and Contact Us secondary.", "The Command layout, proposed on 2026-11-24, approved (design lead, 2026-12-04)."] },

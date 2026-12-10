@@ -130,11 +130,15 @@ export const resilienceCapabilities = {
     { label: "Support", href: "#support" },
     { label: "Multi-AZ Placement", href: "#multi-az-placement" },
   ] as Link[],
+  // Each capability's icon says what it does, from its copy (design lead, 2026-12-10; the Figma's repeated Copy and
+  // the tier icons, DollarSign, Phone and Trophy, until then): Route for traffic routed around unhealthy nodes,
+  // RefreshCw for rolling upgrades (as in How Resilience Works), DatabaseBackup, LifeBuoy for support, Globe for
+  // replicas placed across zones.
   rows: [
     {
       id: "automatic-failover",
       tag: "All replicated clusters",
-      icon: "Copy",
+      icon: "Route",
       tone: "indigo",
       title: "Automatic Failover",
       points: [
@@ -152,7 +156,7 @@ export const resilienceCapabilities = {
     {
       id: "zero-downtime-upgrades",
       tag: "All replicated clusters",
-      icon: "Copy",
+      icon: "RefreshCw",
       tone: "blue",
       title: "Zero-Downtime Upgrades",
       points: [
@@ -170,7 +174,7 @@ export const resilienceCapabilities = {
     {
       id: "backup-recovery",
       tag: "All paid clusters",
-      icon: "DollarSign",
+      icon: "DatabaseBackup",
       tone: "teal",
       title: "Backups and Disaster Recovery",
       points: [
@@ -190,7 +194,7 @@ export const resilienceCapabilities = {
     {
       id: "support",
       tag: "Tier-dependent",
-      icon: "Phone",
+      icon: "LifeBuoy",
       tone: "blue",
       title: "Engineering Support",
       points: [
@@ -208,7 +212,7 @@ export const resilienceCapabilities = {
     {
       id: "multi-az-placement",
       tag: "Premium-tier",
-      icon: "Trophy",
+      icon: "Globe",
       tone: "orange",
       title: "Multi-AZ Placement",
       points: [

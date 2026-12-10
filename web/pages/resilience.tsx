@@ -52,12 +52,16 @@ export function ResiliencePage() {
         marker="none"
       />
       <AnchorNav label="Capabilities" items={resilienceCapabilities.tabs} sticky />
+      {/* The two cards continue the capability rows (the anchor nav holds all five), so the space around them is the
+          compact 80px, the least a section has, on each side of their seam: 160px from the last row instead of 240px
+          (design lead, 2026-12-10). */}
       <FeatureRows
         cardPattern="depth-haze"
         header={resilienceCapabilities.header}
         rows={rows.map((row, i) => ({ ...row, visual: consoles[i] }))}
+        className="lg:pb-(--qd-layout-section-padding-min)"
       />
-      <FeatureGrid items={cards} columns={2} />
+      <FeatureGrid items={cards} columns={2} className="lg:py-(--qd-layout-section-padding-min)" />
       <ComparisonTable
         layout="matrix"
         header={resilienceDeployment.header}
