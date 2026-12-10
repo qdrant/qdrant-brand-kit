@@ -32,7 +32,8 @@ export const resilienceHowItWorks = {
   },
   items: [
     { icon: "Copy", title: "Replication", text: "Equal copies of every shard, kept across your nodes." },
-    { icon: "FileX", title: "Failover", text: "Searches and writes continue when a node goes down." },
+    // Failover takes Route, as Automatic Failover does under Capabilities (design lead, 2026-12-10; FileX until then).
+    { icon: "Route", title: "Failover", text: "Searches and writes continue when a node goes down." },
     { icon: "RefreshCw", title: "Rolling Upgrades", text: "Updates move through one node at a time while the rest serve traffic." },
     // The line under the three, as a wide cell closing the row.
     { title: "You set it, Qdrant runs it.", text: "You choose the replication factor, the platform maintains the replicas.", wide: true },
