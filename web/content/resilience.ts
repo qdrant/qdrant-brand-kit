@@ -222,6 +222,7 @@ export const resilienceCapabilities = {
         },
       ],
       link: { label: "Start Free", href: "https://cloud.qdrant.io/signup" },
+      button: true,
     },
   ] as Feature[],
 }

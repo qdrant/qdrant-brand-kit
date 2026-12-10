@@ -25,6 +25,9 @@ export type Feature = {
   href?: string
   // More than one link, in a row under the text (a demo's Live Demo, GitHub and post, 2026-11-26).
   links?: Link[]
+  // The link as a button instead of an arrow link: for a card that ends in a call to action (sign up, contact), which
+  // then takes the brand's color (2026-12-10, Resilience's Multi-AZ Placement).
+  button?: boolean
   // A drawing on top of a card, edge to edge in a hairline frame (a demo's cover, 2026-11-26); it sets its own size.
   cover?: ReactNode
   // A real image, product screen or diagram for the feature's media (web/visuals), instead of a placeholder. It sits

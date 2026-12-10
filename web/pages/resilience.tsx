@@ -69,8 +69,14 @@ export function ResiliencePage() {
         header={resilienceCaseStudy.header}
         story={{
           ...resilienceCaseStudy.story,
-          // The site's media for the story is Sapu's logo; here in its color version, on the plate.
-          visual: <CustomerLogo id="sapu" version="color" className="h-16 w-auto max-w-full" />,
+          // The site's media for the story is Sapu's logo, on the plate: its color version on light, the light
+          // (white) one on dark, where its navy BIOSCIENCE line would disappear.
+          visual: (
+            <>
+              <CustomerLogo id="sapu" version="light" className="h-16 w-auto max-w-full light:hidden" />
+              <CustomerLogo id="sapu" version="color" className="hidden h-16 w-auto max-w-full light:block" />
+            </>
+          ),
         }}
       />
       <Faq layout="split" header={resilienceFaq.header} items={resilienceFaq.items} />

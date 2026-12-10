@@ -184,11 +184,16 @@ export function FeatureGrid({
               ))}
             </div>
           ) : (
-            item.link && (
+            item.link &&
+            (item.button ? (
+              <LinkButton href={item.link.href} variant="secondary" className="self-start">
+                {item.link.label}
+              </LinkButton>
+            ) : (
               <ArrowLink href={item.link.href} className="text-sm">
                 {item.link.label}
               </ArrowLink>
-            )
+            ))
           )
           const coverEl = item.cover && (
             <div className="-mx-2 -mt-2 mb-2 overflow-hidden rounded-lg border border-(--web-line)">{item.cover}</div>

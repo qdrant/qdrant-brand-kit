@@ -25,12 +25,22 @@ export function DiagramFrame({
       )}
       style={{ width, aspectRatio: aspect }}
     >
-      {/* The default style's field (Plated, 2026-12-01): a quiet grid of 1px squares behind the drawing, every 16px (design lead, 2026-12-01; round 2px dots until then). */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[conic-gradient(at_1px_1px,transparent_75%,var(--web-scene-line)_0)] bg-size-[16px_16px] bg-position-[8px_8px] opacity-60"
-      />
+      <DiagramGrid />
       {children}
     </div>
+  )
+}
+
+// The default style's field (Plated, 2026-12-01): a quiet grid of 1px squares behind the drawing, every 16px (design
+// lead, 2026-12-01; round 2px dots until then). In a positioned box; the HTML diagrams use it too (cluster-diagram.tsx).
+export function DiagramGrid({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "pointer-events-none absolute inset-0 bg-[conic-gradient(at_1px_1px,transparent_75%,var(--web-scene-line)_0)] bg-size-[16px_16px] bg-position-[8px_8px] opacity-60",
+        className
+      )}
+    />
   )
 }
