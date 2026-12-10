@@ -52,10 +52,14 @@ const versions = [
 ] as const
 type Version = (typeof versions)[number]["id"]
 
+const SHOW_VERSIONS: boolean = false
+
 export function VectorSearchRelaunchPage() {
   // Three versions for review (2026-12-09): the Dec 4 remock, the messaging pillars, and the databases-agents-harnesses
   // timeline. The tray at the bottom right switches between them.
-  const [version, setVersion] = React.useState<Version>("research")
+  // Blended is the version on show (PMM, 2026-12-09). The other three stay in the file: set SHOW_VERSIONS to bring the
+  // switcher back.
+  const [version, setVersion] = React.useState<Version>("blend")
   const tabVisuals = [
     <FlipVisual key="filter" faces={[{ label: "Concept", node: <FilteringDiagram /> }, { label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
     <FlipVisual key="hybrid" faces={[{ label: "Concept", node: <HybridDiagram /> }, { label: "In action", node: <ResultsDemo {...hybridDemo} /> }]} />,
@@ -133,7 +137,8 @@ export function VectorSearchRelaunchPage() {
       />
       <Cta layout="centered" {...vectorCta} />
       <Footer variant="full" {...footer} />
-      <div className="web-tray fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
+      {SHOW_VERSIONS && (
+        <div className="web-tray fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
         <span className="px-1 text-muted-foreground">Version</span>
         {versions.map((v) => (
           <button key={v.id} type="button" aria-pressed={version === v.id} onClick={() => setVersion(v.id)} className={cn(tabClass(version === v.id), "px-2 py-1 text-xs")}>
@@ -141,6 +146,7 @@ export function VectorSearchRelaunchPage() {
           </button>
         ))}
       </div>
+      )}
     </main>
   )
 }
