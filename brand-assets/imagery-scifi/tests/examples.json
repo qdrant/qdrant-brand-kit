@@ -131,7 +131,7 @@
       "color": "indigo",
       "seed": 2,
       "for_text": true,
-      "_note": "DRAFT (2026-12-10): one square image for a set of creatives with text; crop-set.py crops every size from it.",
+      "_note": "2026-12-10: one square image for a set of creatives with text; crop-set.py crops every size from it.",
       "expect_refs": [
         "CHR-03",
         "CHR-02",
@@ -145,7 +145,7 @@
       "color": "indigo",
       "seed": 3,
       "for_text": true,
-      "_note": "DRAFT (2026-12-10): purpose words and placement words are dropped with --for-text; only the rocket is named with the astronaut.",
+      "_note": "2026-12-10: purpose words and placement words are dropped with --for-text; only the rocket is named with the astronaut.",
       "expect_refs": [
         "CHR-03",
         "CHR-02",

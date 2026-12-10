@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DRAFT (visual designer, 2026-12-10). Proposes the subject box for crop-set.py.
+"""(visual designer, 2026-12-10) Proposes the subject box for crop-set.py.
 
 The box covers the whole composition: everything clearly brighter than the dark sky (the astronaut,
 vectors, rockets, planets), leaving out stars and the soft flare light. It's a proposal: the agent

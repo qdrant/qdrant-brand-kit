@@ -1,6 +1,6 @@
-# Images for creatives with text (draft)
+# Images for creatives with text
 
-**DRAFT for testing** (visual designer, 2026-12-10). Only for a **set of creatives with text on them**: a title, a button, copy. An image used on its own, with no text (a social post that is just the image), keeps the normal flow in [`README.md`](README.md): any ratio, any composition, no cropping.
+**Visual designer, 2026-12-10.** Only for a **set of creatives with text on them**: a title, a button, copy. An image used on its own, with no text (a social post that is just the image), keeps the normal flow in [`README.md`](README.md): any ratio, any composition, no cropping.
 
 ## The rule
 
@@ -45,7 +45,7 @@ Every set writes `<name>.set.json` next to its images: the Design Lab job and as
 | `scripts/build-prompt.mjs --for-text` | The square request with the composition for text |
 | `scripts/suggest-subject.py` | Proposes the subject box and draws it on a preview, for the agent to confirm |
 | `scripts/crop-set.py` | Crops every size from the one image, adds sky where needed, fails sizes that don't work |
-| `scripts/extend-sky.py` | Adds plain sky on one side (top, left or right), with no AI. `crop-set.py` only uses it on an edge that will get sky and is plain sky (90% of the edge band dark), and never for more than 20% of a crop, so the astronaut keeps the same scale across sizes |
+| `scripts/extend-sky.py` | Adds plain sky on one side (top, left or right), with no AI. `crop-set.py` only uses it on an edge that will get sky and is plain sky (90% of the edge band dark), and never for more than 35% of a crop |
 
 ## Open questions
 
@@ -53,4 +53,4 @@ Every set writes `<name>.set.json` next to its images: the Design Lab job and as
 - First real test (2026-12-10, before the bottom-right composition): with light copy (title + button) every size passed from one image. With full copy (title, body, button) the text takes about 60% of the tall sizes, so the astronaut at a third of the height didn't fit below it on square, portrait and story: either light copy for these, or ask for a smaller astronaut (about a quarter of the height).
 - Where the subject reaches an edge, a real AI extend would be needed; that would be a new Design Lab action, not part of this draft.
 - Story: the subject stays out of the bottom safe zone (256 px, under the reply box); `crop-set.py` checks it, and adds plain sky below when needed.
-- Added sky is capped at 20% of a crop. Heavy copy on square and 1600x900 needed about 30% in the test, so the astronaut is smaller there; `--max-sky 0.35` allows it. Decide which cap to keep.
+- Added sky is capped at 35% of a crop: heavy copy on square and 1600x900 needs about 30%, so the astronaut is smaller there than in the other sizes (approved on the tests, 2026-12-10).

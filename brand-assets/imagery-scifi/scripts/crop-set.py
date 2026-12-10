@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DRAFT (visual designer, 2026-12-10). One image for a set of creatives with text: crop every size from it.
+"""(visual designer, 2026-12-10) One image for a set of creatives with text: crop every size from it.
 
 Only for creatives that carry text (title, button, copy). Images used on their own, with no text,
 keep the normal flow and are never cropped by this script.
@@ -51,7 +51,7 @@ EDGE = 0.02        # the subject keeps at least 2% of the crop away from every e
 MAX_RATIO = 5.0    # wider (or taller) than 5:1: a figure would be too small to read, so a pattern is used
 BANNER = 2.5       # from 2.5:1 the size needs an image made for it (build-prompt.mjs --size WxH)
 STORY_SAFE = (192 / 1920, 256 / 1920)  # story top and bottom safe zones (layout.tokens.json)
-MAX_SKY = 0.20     # added sky is at most 20% of a crop, so the astronaut keeps about the same scale
+MAX_SKY = 0.35     # added sky is at most 35% of a crop (tested 2026-12-10: heavy copy on square and X needs it)
 GAP = 0.04         # about one section gap between the text and the subject
 
 
@@ -159,7 +159,7 @@ def main():
     ap.add_argument("--asset", help="the Design Lab asset_id of the option used as the master")
     ap.add_argument("--from", dest="from_set", help="an earlier set file (<name>.set.json): reuses its subject box, text areas and request, to add a size or new copy without generating again")
     ap.add_argument("--lock", action="store_true", help="with --from: keep the earlier crops exactly for the sizes it already has (an event series where only the city or date changes)")
-    ap.add_argument("--max-sky", type=float, default=MAX_SKY, help="most added sky as a share of a crop (default 0.20)")
+    ap.add_argument("--max-sky", type=float, default=MAX_SKY, help="most added sky as a share of a crop (default 0.35)")
     ap.add_argument("--layout", help="folder of review/render.py JSONs of the creatives, built first on plain sky (every copy variant): each size keeps clear where its text really ends, plus a gap")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)

@@ -599,7 +599,7 @@
       "Real people as the astronaut: left open; may pass for community posts (visual designer, 2026-12-08)."
     ],
     "for_text": {
-      "_rule": "DRAFT (visual designer, 2026-12-10): only for a set of creatives that carry text (title, button, copy). One square image per set, cropped to every size by scripts/crop-set.py, so every size shows the same astronaut, whole, clear of the text. Images without text (social posts that are just the image) keep the normal flow: any ratio, any composition.",
+      "_rule": "Visual designer, 2026-12-10: only for a set of creatives that carry text (title, button, copy). One square image per set, cropped to every size by scripts/crop-set.py, so every size shows the same astronaut, whole, clear of the text. Images without text (social posts that are just the image) keep the normal flow: any ratio, any composition.",
       "aspect_ratio": "1:1",
       "angles": [
         "wide shot",
@@ -655,7 +655,7 @@
       "_drop_rule": "With --for-text the composition is fixed (bottom right, top left empty), so placement and close-up words in the request are dropped, with a note (visual designer, 2026-12-10).",
       "area": "the bottom right quarter of the frame",
       "heavy": {
-        "_rule": "DRAFT (visual designer, 2026-12-10): heavier copy (title, body and button) needs more empty sky: the composition goes further into the corner and smaller. Use with the header button (logo and button at the top) and 1 section gap between groups.",
+        "_rule": "Visual designer, 2026-12-10: heavier copy (title, body and button) needs more empty sky: the composition goes further into the corner and smaller. Use with the header button (logo and button at the top) and 1 section gap between groups.",
         "area": "the bottom right corner of the frame, within its right 40% and its lower 40%",
         "size_character": ", the astronaut whole and small, about a fifth of the image height"
       }
@@ -711,7 +711,7 @@
       "message": "Space imagery is for dark creatives only. For a light creative, use a light pattern or the light card instead."
     },
     "banner": {
-      "_rule": "DRAFT (visual designer, 2026-12-10): a single banner size wider than 2.5:1 and up to 5:1 (1584x396, 970x250) gets an image made for trimming: generated at 16:9 with a tiny subject in the right third, then trimmed to the banner by crop-set.py. Wider than 5:1 (728x90, 320x50) the figure would be too small to read: those use a pattern.",
+      "_rule": "Visual designer, 2026-12-10: a single banner size wider than 2.5:1 and up to 5:1 (1584x396, 970x250) gets an image made for trimming: generated at 16:9 with a tiny subject in the right third, then trimmed to the banner by crop-set.py. Wider than 5:1 (728x90, 320x50) the figure would be too small to read: those use a pattern.",
       "min_ratio": 2.5,
       "max_ratio": 5.0,
       "phrase": ", {group} tiny, about an eighth of the image height, in the right third of the frame at middle height, nothing touching the edges, the rest of the image empty dark sky, flare leaks only on the right side"

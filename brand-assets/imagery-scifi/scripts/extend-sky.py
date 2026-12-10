@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DRAFT (visual designer, 2026-12-10). Adds plain sky to one side of a Sci-Fi image, with no AI.
+"""(visual designer, 2026-12-10) Adds plain sky to one side of a Sci-Fi image, with no AI.
 
 Used by crop-set.py when a size needs more sky on its text side. The original pixels never change:
 the new strip continues the sky along that edge (its color per column or row, its grain and its

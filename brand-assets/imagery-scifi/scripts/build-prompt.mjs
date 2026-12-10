@@ -22,11 +22,11 @@
 //   --style   a style ref of the chosen color (picked if left out)
 //   --aspect  16:9 (default), 4:3, 1:1, 4:5, 9:16
 //   --copy    heavy: with --for-text, for title + body + button: the composition smaller and further
-//             into the bottom right corner (draft, 2026-12-10)
+//             into the bottom right corner (2026-12-10)
 //   --size    WxH of a single size that isn't one of the ratios above (e.g. 1280x720 for YouTube):
 //             generates at the closest ratio, then crop-set.py --sizes WxH trims it (2026-12-10)
 //   --seed    number, to rotate which board image and angle are used
-//   --for-text  DRAFT: the image is for a set of creatives with text on them (title, button). Builds one
+//   --for-text  the image is for a set of creatives with text on them (title, button). Builds one
 //             square image with the subject small, in the right half and low, and open sky on the left
 //             and at the top, so scripts/crop-set.py can crop every size from it (visual designer,
 //             2026-12-10). Not for images used on their own without text: leave it out for those.
