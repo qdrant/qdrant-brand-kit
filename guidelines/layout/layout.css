@@ -88,6 +88,7 @@
 .qd-stack--group { gap: var(--qd-gap-group); }
 .qd-stack--section { gap: var(--qd-gap-section); }
 .qd-stack--push { margin-top: auto; } /* sends a stack to the bottom of its column or canvas */
+.qd-stack--between { gap: calc(var(--qd-between-k, 2) * var(--qd-gap-section)); } /* between groups: 2 x section (guidelines section 11, rules 7 and 9) */
 
 /* Box: padding, fill and border from tokens. Plain by default. The light card and the light theme rules are below. */
 .qd-box {

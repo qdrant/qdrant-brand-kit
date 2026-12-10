@@ -87,14 +87,32 @@ Decided by the visual designer on 2026-11-04, from the Campaigns ads (Figma `EXD
 | Title, up to 6 words | Mona Sans Display SemiBold, Title Case | 104 (Display 2) | 128 (Display 3) | 128 | 104 |
 | Title, 7 to 10 words | same | 80 (Display 1) | 104 (Display 2) | 104 | 80 |
 | Title, 11 words or more | same | 64 (H1) | 80 (Display 1) | 80 | 64 |
-| Supporting (body, date, time, place) | Mona Sans Display Regular (H4 Regular) | 40 | 40 | 40 | 40 |
+| Supporting (body, date, time, place) | Mona Sans Display Regular | 48 (H3 Regular) | 56 (H2 Regular) | 56 (H2 Regular) | 48 (H3 Regular) |
 
 - **Mona Sans titles are always Title Case, never all caps.** Supporting text (date, place, body sentences) stays in normal sentence case (decided 2026-11-11). **Mona Sans Display Condensed is always all caps**, and only for special occasions, when the person asks for it (`display-condensed-*`).
 - **Mona Sans Mono only for very short labels:** one or two words each, like "JUNE 11", "BERLIN" or "SPEAKERS", at the supporting size. Anything longer is Mona Sans, except code in the [code block](../../brand-components/code-block/) (2026-11-25). The creative event label (all caps, guidelines section 11 rule 3) takes **+0.08em**, as the design system's captions (visual designer, 2026-11-19); every other style keeps 0.
+- **Supporting text is bigger since 2026-12-10** (design lead: 40 read at about 14 px on a phone for square, portrait and story, and about 7 px in a 1200×627 LinkedIn post). It was H4 Regular, 40, on every shape. **On wide and ultrawide**, if 56 doesn't fit after the gaps are tightened and the button moved (guidelines section 11, rule 11), it steps down to 48 (H3 Regular); also when the title is an 11+ word title at 80, so the title stays at least 1.6 × the supporting text. Never below 48.
 - **Longer titles step down** to the next size by word count, never in between and never below the 11+ size. If it still doesn't fit, ask the person to shorten it.
 - **Wide** follows the Vector Space Day banner (128 on 1920, decided 2026-11-04).
 - **Ultrawide** uses the wide sizes (decided 2026-11-11 from the LinkedIn profile cover, 1584×396: a 128 title reads at LinkedIn's small display size). **Beside Qbot** on the LinkedIn cover, the title steps down one size (128 → 104), so Qbot stays the bigger shape ([`layout/`](../../guidelines/layout/) "LinkedIn profile cover"). Not yet tried on a full 3000×400 banner.
-- **In code:** `.qd-title` (short), `.qd-title--medium`, `.qd-title--long` and `.qd-supporting` in `typography.css`, inside a `.qd-canvas`. They set Mona Sans Display and each step's line height. Values are in `typography.tokens.json` under `semantic.creative`.
+- **In code:** `.qd-title` (short), `.qd-title--medium`, `.qd-title--long` and `.qd-supporting` in `typography.css`, inside a `.qd-canvas`. They set Mona Sans Display and each step's line height. The canvas's `data-title-step="up"` and `data-supporting="48|56|64"` pick the stepped-up sizes; [`guidelines/layout/size-up.js`](../../guidelines/layout/size-up.js) sets them. Values are in `typography.tokens.json` under `semantic.creative`.
+
+#### Size up when there's room
+
+Decided by the visual designer on 2026-12-10, from the design lead's feedback that the text was too small on phones (Proposal B on the Creative Tests Library's "Text & Components Size" page). **Square, portrait and story, pattern-only creatives** (no Qbot, speakers or image: not yet tested with a visual). Wide and ultrawide never step up.
+
+1. **Lay it out with the base sizes:** the title by word count and the supporting text at 48 (H3 Regular), stacked from the top with 2 × `section` between groups (guidelines section 11, rule 7).
+2. **Try the title one step up:** 104 → 128 (Display 3), 80 → 104 (Display 2), 64 → 80 (Display 1).
+3. **Then try the supporting text at 64 (H1 Regular), then 56 (H2 Regular).** The date / time / place icons grow with it.
+4. **Keep a step only if all of these hold:**
+   - nothing crosses the margins or the story safe zones;
+   - the gaps between groups stay 2 × `section` (no squeezing to make room);
+   - the title gains no line (story may gain one);
+   - no title or paragraph ends with one word on its own line (titles are balanced, supporting text wraps "pretty");
+   - the title stays **at least 1.6 ×** the supporting size, so there are still two clearly different sizes (this applies to every size above 48; a long title at 64 with 48 supporting is fine).
+5. **Never more than one title step, never a size between steps,** and still only two text sizes.
+
+In code: load [`guidelines/layout/size-up.js`](../../guidelines/layout/size-up.js) after the layout and put `data-size-up="on"` on the canvas. It runs these steps after the fonts load and writes the result on the canvas. Typical results: light and standard copy reach 64 supporting on portrait and story and 48 on square; content-heavy copy stays at 48.
 
 The values are guidance: adjust for the medium, scale, screen and production method when needed.
 

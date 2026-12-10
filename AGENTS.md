@@ -13,11 +13,11 @@ This repo is the Qdrant brand system: the rules and materials for **creatives** 
 1. **Ask only for the main visual.** Unless the request says, ask whether the creative has space imagery (astronaut), Qbot, a pattern only, or headshots (speaker announcements), with the recommended one marked ([`guidelines/`](guidelines/) section 1). Don't ask design questions (tone, pattern, layout, mask, other sizes): take them from the rules. Where a rule offers options, make each one and show them together, with the recommended one marked; the person picks (visual designer, 2026-11-20).
 2. **Read, in this order:**
    - [`guidelines/README.md`](guidelines/README.md): all of it. Section 11 (Composition) is how to lay a creative out. There are no fixed post templates.
-   - [`primitives/typography/README.md`](primitives/typography/README.md), "Text in creatives": the title scale and the one supporting size. Classes `.qd-title` (`--medium`, `--long`) and `.qd-supporting`.
+   - [`primitives/typography/README.md`](primitives/typography/README.md), "Text in creatives": the title scale, the one supporting size and "Size up when there's room". Classes `.qd-title` (`--medium`, `--long`) and `.qd-supporting`.
    - [`guidelines/layout/README.md`](guidelines/layout/README.md): shapes, margins, grid, gap roles, Box, and "Steps for an agent".
    - [`guidelines/layout/checks.md`](guidelines/layout/checks.md): what every creative must pass.
    - Then **only** what you use: [`brand-assets/logo/`](brand-assets/logo/), [`icons/`](brand-assets/icons/), [`patterns/`](brand-assets/patterns/), [`imagery/`](brand-assets/imagery/) (incl. `headshots/`) and its style, [`imagery-scifi/`](brand-assets/imagery-scifi/), [`mascot/`](brand-assets/mascot/), and the parts in [`brand-components/`](brand-components/) (button, headshot-card, headshot-circle, partner-lockup, code-block).
-3. **Build** in HTML/CSS with the repo's CSS and classes. Never redraw the logo, a part or a pattern.
+3. **Build** in HTML/CSS with the repo's CSS and classes, the text stacked from the top with equal gaps ([`guidelines/`](guidelines/) section 11, rule 7), and [`guidelines/layout/size-up.js`](guidelines/layout/size-up.js) loaded (2026-12-10). Never redraw the logo, a part or a pattern.
 4. **Review it** with [`review/`](review/): `render.py`, `check.py`, `sheet.py`. Fix every fail, then look at each render yourself (the checker lists what it can't judge).
 5. **Show** the contact sheet and the images, nothing else. Don't say what you'd ask or change: the person decides, and asks for changes if they want any (visual designer, 2026-11-20).
 

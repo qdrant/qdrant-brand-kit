@@ -66,20 +66,34 @@ html, body { font-family: var(--qd-font-family-sans); font-feature-settings: var
 /* Text in creatives (README, "Text in creatives"). Use inside a .qd-canvas: sizes scale with the
    canvas. Pick the title class by word count: short up to 6 words, medium 7-10, long 11+. Every size is a step of
    the type set, with its line height and letter spacing 0 (2026-11-18): square, portrait and story use Display 2,
-   Display 1 and H1; wide and ultrawide Display 3, 2 and 1. Supporting text is H4 Regular on every shape. */
+   Display 1 and H1; wide and ultrawide Display 3, 2 and 1. Supporting text is H3 Regular on square, portrait and
+   story and H2 Regular on wide and ultrawide (2026-12-10; was H4 Regular everywhere).
+   Size up when there's room (README, 2026-12-10): guidelines/layout/size-up.js sets data-title-step="up" and
+   data-supporting="48|56|64" on the canvas; the rules below turn them into sizes. */
 .qd-canvas {
   --qd-creative-title-short: 104; --qd-creative-title-short-leading: var(--qd-type-display-2-line-height);
   --qd-creative-title-medium: 80; --qd-creative-title-medium-leading: var(--qd-type-display-1-line-height);
   --qd-creative-title-long: 64; --qd-creative-title-long-leading: var(--qd-type-h1-line-height);
-  --qd-creative-supporting: 40;
+  --qd-creative-supporting: 48; --qd-creative-supporting-leading: var(--qd-type-h3-line-height);
 }
 .qd-canvas[data-shape="wide"],
 .qd-canvas[data-shape="ultrawide"] {
   --qd-creative-title-short: 128; --qd-creative-title-short-leading: var(--qd-type-display-3-line-height);
   --qd-creative-title-medium: 104; --qd-creative-title-medium-leading: var(--qd-type-display-2-line-height);
   --qd-creative-title-long: 80; --qd-creative-title-long-leading: var(--qd-type-display-1-line-height);
+  --qd-creative-supporting: 56; --qd-creative-supporting-leading: var(--qd-type-h2-line-height);
 }
-/* Titles are Display or heading steps and supporting text is H4 Regular, all in Mona Sans Display. */
+/* Size up when there's room: one title step up, on square, portrait and story only. */
+.qd-canvas[data-title-step="up"]:is([data-shape="square"], [data-shape="portrait"], [data-shape="story"]) {
+  --qd-creative-title-short: 128; --qd-creative-title-short-leading: var(--qd-type-display-3-line-height);
+  --qd-creative-title-medium: 104; --qd-creative-title-medium-leading: var(--qd-type-display-2-line-height);
+  --qd-creative-title-long: 80; --qd-creative-title-long-leading: var(--qd-type-display-1-line-height);
+}
+/* The supporting step: 48 (H3), 56 (H2) or 64 (H1, square, portrait and story only). */
+.qd-canvas[data-supporting="48"] { --qd-creative-supporting: 48; --qd-creative-supporting-leading: var(--qd-type-h3-line-height); }
+.qd-canvas[data-supporting="56"] { --qd-creative-supporting: 56; --qd-creative-supporting-leading: var(--qd-type-h2-line-height); }
+.qd-canvas[data-supporting="64"] { --qd-creative-supporting: 64; --qd-creative-supporting-leading: var(--qd-type-h1-line-height); }
+/* Titles are Display or heading steps and supporting text is H3 or H2 Regular, all in Mona Sans Display. */
 .qd-title, .qd-supporting {
   margin: 0;
   font-family: var(--qd-font-family-display);
@@ -100,5 +114,6 @@ html, body { font-family: var(--qd-font-family-sans); font-feature-settings: var
 .qd-supporting {
   font-size: calc(var(--qd-creative-supporting) * var(--qd-canvas-u));
   font-weight: var(--qd-font-weight-regular);
-  line-height: var(--qd-type-h4-line-height);
+  line-height: var(--qd-creative-supporting-leading, var(--qd-type-h3-line-height));
+  text-wrap: pretty; /* no paragraph ends with one word on its own line */
 }
