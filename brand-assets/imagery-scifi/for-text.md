@@ -7,7 +7,7 @@
 - **One image per set.** Never a different image per size: every size shows the same astronaut, whole.
 - **Square, composed in the bottom right.** It's generated once at 1:1, with the astronaut and every other element (vectors, planets, rockets, light) together in the bottom right quarter, the astronaut about a quarter of the height, nothing touching the edges, and the whole top left empty dark sky (visual designer, 2026-12-10). The text goes in that sky: the left half on wide sizes, the top on square, portrait and story, and sky can be added there when a size needs more.
 - **Every size is cropped from it**, never moved, trimmed by the creative or covered by a dark mask. Where a crop is short of sky on its text side, plain sky is added there, with no AI; the original pixels never change.
-- **If a size can't be cropped** (the subject would sit in the text area or touch the edge, or the edge to extend isn't plain sky), the image is wrong for the set: pick another of the options or generate again. Never cover the subject with text or a mask.
+- **If a size can't be cropped** (the subject would sit in the text area or touch the edge, or the edge to extend isn't plain sky), the image is wrong for the set: generate a new one. Never cover the subject with text or a mask.
 
 ## What it's for, and what not
 
@@ -23,11 +23,11 @@
 ## Steps
 
 0. **Get the copy first.** Ask for the copy (every version, for A/B) before generating: the image is made for the longest one. Heavier copy (title, body and button) uses the header button (logo and button at the top) and 1 section gap, and `--copy heavy`: the composition goes smaller and further into the bottom right corner (test 2026-12-10: all five sizes passed).
-1. **Build the request** with `--for-text`, and keep the seed it prints in its notes: `node scripts/build-prompt.mjs "<request>" --for-text`. It adds the composition lines above and sets 1:1 (an `--aspect` is refused). Send it to Design Lab as usual ([`design-lab.md`](design-lab.md)), and review the options as usual ([`review.md`](review.md)).
+1. **Build the request** with `--for-text`, and keep the seed it prints in its notes: `node scripts/build-prompt.mjs "<request>" --for-text`. It adds the composition lines above and sets 1:1 (an `--aspect` is refused). Send it to Design Lab as usual ([`design-lab.md`](design-lab.md)), and review the image as usual ([`review.md`](review.md)).
 2. **Mark the subject.** `python3 scripts/suggest-subject.py <image> --preview <png>` proposes the box around the whole composition (the astronaut and every element with him: vectors, rockets, planets; not stars or soft flare light) and draws it. Look at the preview, adjust the box if it misses or adds something, and use it. Text must not cross any of it: x, y, width, height in pixels of the 2048 × 2048 image.
 3. **Measure the text.** Build the creatives first with their real copy on plain sky (no image), and render them with `review/render.py`. That shows where the text really ends on each size.
 4. **Crop the set:** `python3 scripts/crop-set.py <image> --subject x,y,w,h --layout <renders> --request <request.json> --job <job_id> --asset <asset_id> --out <folder> --name <slug>`. With `--layout`, each size keeps clear the area its text really takes (the text column; a button in a corner is checked on its own against the subject), plus a gap. With several copy versions of one size (A/B), render them all: the largest text area wins, so every version stays clear. Without a render a size uses the default, with a note. It writes one image per size (1200x627, 1600x900, 1080x1080, 1080x1350, 1080x1920) and the set file (below).
-5. **If any size fails,** use another option for the whole set. Never mix images within one set.
+5. **If any size fails,** generate a new image for the whole set. Never mix images within one set.
 6. **Build the creatives** with these images (the per-size image layout in [`../../guidelines/README.md`](../../guidelines/README.md) section 5).
 
 ## Reuse and refresh
