@@ -134,7 +134,7 @@ export const eras = {
 // scores); Bayer is named from its published case study.
 export const blendHero = {
   ...vectorHero,
-  title: "Composable Vector Search for the Search and Agents You Build",
+  title: "Composable Vector Search for Apps and Agents",  // Meina's pick (2026-12-10): no repeated "search", no "you"
   description:
     "A vector search engine finds the items closest in meaning to a query. Qdrant makes that search composable: dense vectors, sparse vectors, metadata filters, multivectors, and custom scoring are building blocks you combine in each query. It is open source, written in Rust, and compiled to a single binary.",
   note: { text: "New to vector search?", link: { label: "Start With the Quickstart", href: "/documentation/quickstart/" } },
