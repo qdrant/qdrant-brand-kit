@@ -43,7 +43,9 @@ extend_sky, edge_is_sky = _es.extend, _es.edge_is_sky
 DEFAULT_SIZES = ["1200x627", "1600x900", "1080x1080", "1080x1350", "1080x1920"]
 DEFAULT_AREA = {"left": 0.50, "top": 0.38}
 EDGE = 0.02        # the subject keeps at least 2% of the crop away from every edge
-MAX_RATIO = 3.0    # wider (or taller) than 3:1 can't hold the astronaut whole: use a pattern
+MAX_RATIO = 5.0    # wider (or taller) than 5:1: a figure would be too small to read, so a pattern is used
+BANNER = 2.5       # from 2.5:1 the size needs an image made for it (build-prompt.mjs --size WxH)
+STORY_SAFE = (192 / 1920, 256 / 1920)  # story top and bottom safe zones (layout.tokens.json)
 MAX_SKY = 0.20     # added sky is at most 20% of a crop, so the astronaut keeps about the same scale
 GAP = 0.04         # about one section gap between the text and the subject
 
@@ -83,6 +85,9 @@ def check(s, box, side, frac, corners):
         return f"the subject starts at {100 * (x0 - x) / w:.0f}% of the width; the text needs the left {100 * frac:.0f}%"
     if side == "top" and y0 - y < frac * h:
         return f"the subject starts at {100 * (y0 - y) / h:.0f}% of the height; the text needs the top {100 * frac:.0f}%"
+    # Story: the subject stays out of the bottom safe zone (the reply box covers it).
+    if abs(w / h - 9 / 16) < 0.01 and y1 > y + (1 - STORY_SAFE[1]) * h:
+        return "the subject reaches into the story's bottom safe zone (under the reply box)"
     # A button in a corner (section 11, rule 10) is checked on its own: it must not touch the subject.
     for bx0, by0, bx1, by1 in corners:
         cx0, cy0, cx1, cy1 = x + (bx0 - GAP) * w, y + (by0 - GAP) * h, x + (bx1 + GAP) * w, y + (by1 + GAP) * h
@@ -161,7 +166,7 @@ def main():
         cor = corners.get(label, [])
         img, s, added = master, subj, 0
         box = window(W, H, r, s, side)
-        why = None if max(r, 1 / r) <= MAX_RATIO else f"{label} is wider than {MAX_RATIO:.0f}:1: the astronaut can't fit whole, so this size uses a pattern, not the set image"
+        why = None if max(r, 1 / r) <= MAX_RATIO else f"{label} is wider than {MAX_RATIO:.0f}:1: a figure would be too small to read, so this size uses a pattern"
         why = why or check(s, box, side, frac, cor)
         if why and "pattern" not in why and side != "none":
             # Short of room: add plain sky on the text side (and across for tall shapes when the window

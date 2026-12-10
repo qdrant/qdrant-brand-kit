@@ -69,6 +69,14 @@ export function closestAspect(size) {
 
 export function buildRequest(request, { color, style, aspect, seed, forText, size } = {}) {
   if (size && !aspect && !forText) aspect = closestAspect(size);
+  // A banner (wider than 2.5:1, up to 5:1): a tiny subject in the right third, trimmed later by crop-set.py.
+  let banner = null;
+  if (size) {
+    const [bw, bh] = size.split("x").map(Number);
+    const bn = config.prompt.banner;
+    if (bn && bw / bh > bn.max_ratio) throw new Error(`${size} is wider than ${bn.max_ratio}:1: a figure would be too small to read. Use a pattern for this size.`);
+    if (bn && bw / bh > bn.min_ratio) banner = bn;
+  }
   seed ??= Date.now();
   if (!request) throw new Error("request is required");
   const { limits, prompt: p, boards } = config;
@@ -82,6 +90,30 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
   if (!styleBoard.refs[styleId]) throw new Error(`${styleId} is not on the ${chosenColor} board: never mix colors`);
 
   let scene = request.trim().replace(/[.\s]+$/, "");
+  const notes0 = [];
+
+  // Light mode: imagery is for dark creatives only.
+  const lm = p.light_mode;
+  if (lm && lm.words.some((w) => wordRe(w).test(scene))) throw new Error(lm.message);
+
+  // Words about what the image is for (a post, a banner) aren't part of the scene: drop them.
+  const pw = p.purpose_words;
+  if (pw) {
+    const lead = pw.lead_in.map(esc).join("|");
+    for (const w of [...pw.words].sort((a, b) => b.length - a.length)) {
+      const re = new RegExp(`(?:\\b(?:${lead})\\s+)?(?:(?:a|an|the|our)\\s+)?\\b${esc(w)}\\b`, "gi");
+      if (re.test(scene)) { notes0.push(`Dropped "${w}": it says what the image is for, not what's in it.`); scene = scene.replace(re, " "); }
+    }
+    scene = scene.replace(/\s{2,}/g, " ").replace(/\s+,/g, ",").replace(/^[\s,]+|[\s,]+$/g, "");
+  }
+  // For creatives with text the composition is fixed: drop placement and close-up words.
+  if (ft) {
+    for (const w of [...ft.drop_words].sort((a, b) => b.length - a.length)) {
+      const re = new RegExp(`(?:\\b(?:a|an|the)\\s+)?\\b${esc(w)}\\b(?:\\s+(?:shot\\s+)?of\\b)?`, "gi");
+      if (re.test(scene)) { notes0.push(`Dropped "${w}": with --for-text the subject always sits small in the bottom right.`); scene = scene.replace(re, " "); }
+    }
+    scene = scene.replace(/\s{2,}/g, " ").replace(/\s+,/g, ",").replace(/^[\s,]+|[\s,]+$/g, "");
+  }
 
   // On topic only: space, technology, data or vectors. Nothing unrelated, even next to the astronaut.
   const off = p.topic.off_topic.filter((w) => wordRe(w).test(scene));
@@ -169,9 +201,22 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
   // Angle: the request's own, otherwise rotate.
   const hasAngle = p.angle_words.some((w) => wordRe(w).test(request));
   const angles = ft ? ft.angles : p.angles;
-  const angle = hasAngle ? "" : angles[Math.abs(seed) % angles.length];
+  const angle = hasAngle && !ft ? "" : angles[Math.abs(seed) % angles.length];
   // For creatives with text: the subject small, right and low, open sky where the text goes.
-  if (ft) scene += hasCharacter ? ft.phrase : ft.phrase_no_character;
+  if (banner && !ft) {
+    const els = found.map(({ m }) => m.word);
+    const group = [hasCharacter ? "the astronaut" : null, ...els.map((w) => `the ${w}`)].filter(Boolean);
+    scene += banner.phrase.replace("{group}", group.length ? group.join(" and ") : "the main subject");
+  }
+  if (ft) {
+    // Name only what the request has: the astronaut and the board elements it matched.
+    const els = found.map(({ m }) => m.word);
+    const group = [hasCharacter ? ft.group_character : null, ...els.map((w) => `the ${w}`)].filter(Boolean);
+    const groupText = group.length ? group.join(" and ") : ft.group_none;
+    const place = p.indoor_words.some((w) => wordRe(w).test(request)) ? ft.indoor : ft.outdoor;
+    scene += ft.phrase.replace(" together", group.length > 1 ? " together" : "").replace("{group}", groupText).replace("{size}", hasCharacter ? ft.size_character : ft.size_none)
+      .replace("{empty}", place.empty).replace("{light}", place.light).replace("{edge}", place.edge);
+  }
 
   const charText = charNums.length === 2 ? `image ${charNums[0]} and ${charNums[1]}` : `image ${charNums[0]}`;
   let text = p.template
@@ -186,7 +231,7 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
     .replace(", , ", ", ");
 
   const m = config.model;
-  const notes = [];
+  const notes = [...notes0];
   if (refs.length > limits.max_references) notes.push(`${refs.length} references, above the usual ${limits.max_references}: fine when the request needs it; drop one if a board element is not essential.`);
   if (found.length > p.trim.warn_above) notes.push(`${found.length} board elements: ${p.trim.rule}`);
   return {
