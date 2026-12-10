@@ -24,13 +24,12 @@ def _top(a, side):
     return a
 
 
-def edge_is_sky(img, side):
-    """True when the edge on that side is plain dark sky: no flare, planet or subject reaching it."""
+def edge_is_sky(img, side, share=0.9):
+    """True when the edge on that side is plain dark sky: at least 90% of the edge band is dark, so a
+    few stars or a faint glow pass but a flare, planet or the subject reaching the edge doesn't."""
     a = _top(np.asarray(img.convert("RGB")).astype(np.float32), side)
     band = a[: max(48, int(0.06 * a.shape[0]))]
-    lum = band.mean(2)
-    # Strict: any flare or glow along the edge would be stretched into streaks.
-    return float(lum.mean()) < 40 and float(np.percentile(lum, 99)) < 90
+    return float((band.mean(2) < 60).mean()) >= share
 
 
 def extend(img, side, px, seed=0):

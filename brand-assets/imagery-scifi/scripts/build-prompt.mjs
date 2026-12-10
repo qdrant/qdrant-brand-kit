@@ -21,6 +21,8 @@
 //   --color   indigo (default) | amaranth | teal. Amaranth or teal only when the person said yes
 //   --style   a style ref of the chosen color (picked if left out)
 //   --aspect  16:9 (default), 4:3, 1:1, 4:5, 9:16
+//   --size    WxH of a single size that isn't one of the ratios above (e.g. 1280x720 for YouTube):
+//             generates at the closest ratio, then crop-set.py --sizes WxH trims it (2026-12-10)
 //   --seed    number, to rotate which board image and angle are used
 //   --for-text  DRAFT: the image is for a set of creatives with text on them (title, button). Builds one
 //             square image with the subject small, in the right half and low, and open sky on the left
@@ -58,7 +60,15 @@ function match(text, keywords) {
   return best;
 }
 
-export function buildRequest(request, { color, style, aspect, seed, forText } = {}) {
+export function closestAspect(size) {
+  const [w, h] = size.split("x").map(Number);
+  const opts = config.model.aspect_ratios ?? ["16:9", "4:3", "1:1", "4:5", "9:16"];
+  const r = w / h;
+  return opts.reduce((best, a) => { const [x, y] = a.split(":").map(Number); return Math.abs(Math.log(x / y / r)) < Math.abs(Math.log(best[1])) ? [a, x / y / r] : best; }, ["16:9", Infinity])[0];
+}
+
+export function buildRequest(request, { color, style, aspect, seed, forText, size } = {}) {
+  if (size && !aspect && !forText) aspect = closestAspect(size);
   seed ??= Date.now();
   if (!request) throw new Error("request is required");
   const { limits, prompt: p, boards } = config;
@@ -191,9 +201,10 @@ export function buildRequest(request, { color, style, aspect, seed, forText } = 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2);
   const get = (k) => { const i = argv.indexOf(`--${k}`); return i > -1 ? argv[i + 1] : undefined; };
-  const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--"))).join(" ");
+  const flags = ["--for-text"];
+  const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--") && !flags.includes(argv[i - 1]))).join(" ");
   try {
-    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), forText: argv.includes("--for-text"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
+    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), size: get("size"), forText: argv.includes("--for-text"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
   } catch (e) {
     // A refusal is an answer for the person, not a crash: print the reason only.
     console.error(e.message);

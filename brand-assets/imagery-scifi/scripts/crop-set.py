@@ -6,8 +6,8 @@ keep the normal flow and are never cropped by this script.
 
 The master is one square image built with `build-prompt.mjs --for-text` (the subject small, in the
 right half and low, open sky on the left and at the top). For each size this script:
-  1. takes the subject's box (--subject x,y,w,h, the astronaut whole, measured on the master by eye:
-     the agent looks at the master and marks it; ground and planets at the bottom aren't the subject);
+  1. takes the box of the whole composition (--subject x,y,w,h: the astronaut and every element with
+     him, measured on the master by eye and confirmed on a preview);
   2. crops the biggest window of the size's ratio that keeps the subject whole and leaves the text
      area free: the left half on wide shapes, the top on square, portrait and story;
   3. if the text area is short of sky, extends the sky on that side first (extend-sky.py, no AI):
@@ -15,7 +15,8 @@ right half and low, open sky on the left and at the top). For each size this scr
   4. fails the size if the subject would still sit in the text area or touch the crop edge: then the
      image is wrong for the set. Pick another option or generate again; never cover it with a mask.
 
-  python3 scripts/crop-set.py master.png --subject x,y,w,h --out <folder> [--name slug] [--layout <renders>]
+  python3 scripts/crop-set.py master.png --subject x,y,w,h --out <folder> [--name slug] [--layout <renders>] [--sizes WxH,...]
+  python3 scripts/crop-set.py image.png --subject x,y,w,h --sizes 1280x720 --no-text --out <folder>   (one image-only size: trim)
 
 --layout: build the creatives first on plain sky (the same copy), render them with review/render.py,
 and pass that folder: the text area of each size is then where its text really ends, plus a gap.
@@ -37,36 +38,43 @@ from importlib import import_module
 _es = import_module("extend-sky")
 extend_sky, edge_is_sky = _es.extend, _es.edge_is_sky
 
-# Sizes and where the text goes. Text area: the share of the crop that must stay free of the subject,
-# measured from the text side (left on wide shapes, top on tall ones).
-SIZES = [
-    ("1200x627", 1200, 627, "left", 0.50),   # LinkedIn post
-    ("1600x900", 1600, 900, "left", 0.50),   # X / wide
-    ("1080x1080", 1080, 1080, "top", 0.40),  # square
-    ("1080x1350", 1080, 1350, "top", 0.36),  # portrait
-    ("1080x1920", 1080, 1920, "top", 0.32),  # story
-]
-EDGE = 0.02  # the subject keeps at least 2% of the crop away from every edge
+# Default sizes and the share of the crop the text needs on its side (left on wide shapes, top on tall
+# ones) when there's no --layout. Other sizes come from --sizes.
+DEFAULT_SIZES = ["1200x627", "1600x900", "1080x1080", "1080x1350", "1080x1920"]
+DEFAULT_AREA = {"left": 0.50, "top": 0.38}
+EDGE = 0.02        # the subject keeps at least 2% of the crop away from every edge
+MAX_RATIO = 3.0    # wider (or taller) than 3:1 can't hold the astronaut whole: use a pattern
+MAX_SKY = 0.20     # added sky is at most 20% of a crop, so the astronaut keeps about the same scale
+GAP = 0.04         # about one section gap between the text and the subject
 
 
-def window(W, H, r, s, side, frac):
+def side_for(w, h, text):
+    if not text:
+        return "none"
+    return "left" if w > h * 1.3 else "top"
+
+
+def window(W, H, r, s, side):
     """Biggest crop of ratio r inside W x H, placed for the text side. Returns (x, y, w, h)."""
     w = min(W, H * r)
     h = w / r
     x0, y0, x1, y1 = s
     if side == "left":
         # Subject as far right as the image allows, vertically centered on the subject.
-        x = min(max(0, x1 + EDGE * w - w), W - w)
-        x = max(0, W - w) if x1 + EDGE * w <= W else x
+        x = max(0, W - w) if x1 + EDGE * w <= W else min(max(0, x1 + EDGE * w - w), W - w)
         y = min(max(0, (y0 + y1) / 2 - h / 2), H - h)
-    else:
+    elif side == "top":
         # Subject centered across, as low as the image allows, so the sky above is as tall as possible.
         x = min(max(0, (x0 + x1) / 2 - w / 2), W - w)
         y = min(max(0, y1 + EDGE * h - h), H - h)
+    else:
+        # No text: the subject centered.
+        x = min(max(0, (x0 + x1) / 2 - w / 2), W - w)
+        y = min(max(0, (y0 + y1) / 2 - h / 2), H - h)
     return x, y, w, h
 
 
-def check(s, box, side, frac):
+def check(s, box, side, frac, corners):
     x0, y0, x1, y1 = s
     x, y, w, h = box
     if x0 < x + EDGE * w or x1 > x + w - EDGE * w or y0 < y + EDGE * h or y1 > y + h - EDGE * h:
@@ -75,7 +83,55 @@ def check(s, box, side, frac):
         return f"the subject starts at {100 * (x0 - x) / w:.0f}% of the width; the text needs the left {100 * frac:.0f}%"
     if side == "top" and y0 - y < frac * h:
         return f"the subject starts at {100 * (y0 - y) / h:.0f}% of the height; the text needs the top {100 * frac:.0f}%"
+    # A button in a corner (section 11, rule 10) is checked on its own: it must not touch the subject.
+    for bx0, by0, bx1, by1 in corners:
+        cx0, cy0, cx1, cy1 = x + (bx0 - GAP) * w, y + (by0 - GAP) * h, x + (bx1 + GAP) * w, y + (by1 + GAP) * h
+        if cx0 < x1 and cx1 > x0 and cy0 < y1 and cy1 > y0:
+            return "the corner button would sit on the subject"
     return None
+
+
+def measure(layout, sizes):
+    """Text area and corner buttons per size, from the renders. With several renders of one size (copy
+    variants, A/B), the largest text area wins, so every variant stays clear of the subject."""
+    import glob
+    area, corners = {}, {}
+    for f in glob.glob(os.path.join(layout, "**", "*.json"), recursive=True):
+        try:
+            d = json.load(open(f))
+            c = d["canvas"]
+        except Exception:
+            continue
+        label = f'{c["w"]}x{c["h"]}'
+        if label not in sizes:
+            print(f"  note: {os.path.basename(f)} is {label}, not one of the sizes; ignored")
+            continue
+        side = side_for(c["w"], c["h"], True)
+        col = [e["rect"] for k in ("texts", "logos", "icons") for e in d.get(k, [])]
+        # The text column: the title, body, details and logo. A button stacked under it counts as
+        # part of it; a button off on its own (a corner) is checked separately.
+        if not col:
+            continue
+        right = max(b["x"] + b["w"] for b in col)
+        bottom = max(b["y"] + b["h"] for b in col)
+        for b in d.get("buttons", []):
+            r = b["rect"]
+            stacked = r["x"] < right and r["y"] >= bottom - 2 and r["y"] - bottom < 0.15 * c["h"]
+            if side == "left":
+                stacked = r["x"] + r["w"] <= right + 0.1 * c["w"]
+            if stacked:
+                col.append(r)
+            else:
+                corners.setdefault(label, []).append((r["x"] / c["w"], r["y"] / c["h"], (r["x"] + r["w"]) / c["w"], (r["y"] + r["h"]) / c["h"]))
+        if side == "left":
+            v = max(b["x"] + b["w"] for b in col) / c["w"] + GAP
+        else:
+            v = max(b["y"] + b["h"] for b in col) / c["h"] + GAP
+        area[label] = max(area.get(label, 0), min(0.9, v))
+    for label in sizes:
+        if label not in area:
+            print(f"  note: no render for {label}; using the default text area")
+    return area, corners
 
 
 def main():
@@ -83,62 +139,57 @@ def main():
     ap.add_argument("master")
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="set")
-    ap.add_argument("--subject", required=True, help="x,y,w,h of the subject (the astronaut, whole) in the master, in pixels")
-    ap.add_argument("--layout", help="folder of review/render.py JSONs of the creatives, built first on plain sky: the text area per size is then measured from where the text really ends, plus a gap")
-    ap.add_argument("--max-extend", type=float, default=0.5, help="most sky to add, as a share of the master's side")
+    ap.add_argument("--subject", required=True, help="x,y,w,h of the whole composition (the astronaut and every element with him) in the master, in pixels")
+    ap.add_argument("--sizes", default=",".join(DEFAULT_SIZES), help="comma-separated WxH sizes; default: the five set sizes")
+    ap.add_argument("--no-text", action="store_true", help="the images carry no text: only trim to each size around the subject")
+    ap.add_argument("--layout", help="folder of review/render.py JSONs of the creatives, built first on plain sky (every copy variant): each size keeps clear where its text really ends, plus a gap")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     master = Image.open(a.master).convert("RGB")
     W, H = master.size
     x, y, w, h = map(int, a.subject.split(","))
     subj = (x, y, x + w, y + h)
-    measured = {}
-    if a.layout:
-        import glob
-        for f in glob.glob(os.path.join(a.layout, "**", "*.json"), recursive=True):
-            try:
-                d = json.load(open(f))
-                c = d["canvas"]
-            except Exception:
-                continue
-            boxes = [e["rect"] for k in ("texts", "buttons", "logos", "icons") for e in d.get(k, [])]
-            if not boxes:
-                continue
-            gap = 0.04  # about one section gap between the text and the subject
-            if c["w"] > c["h"] * 1.3:  # wide: text on the left
-                measured[f'{c["w"]}x{c["h"]}'] = min(0.9, max(b["x"] + b["w"] for b in boxes) / c["w"] + gap)
-            else:
-                measured[f'{c["w"]}x{c["h"]}'] = min(0.9, max(b["y"] + b["h"] for b in boxes) / c["h"] + gap)
-    report = {"master": os.path.basename(a.master), "size": [W, H], "subject": subj, "sizes": []}
+    sizes = [s.strip() for s in a.sizes.split(",") if s.strip()]
+    area, corners = measure(a.layout, sizes) if a.layout and not a.no_text else ({}, {})
+    report = {"master": os.path.basename(a.master), "size": [W, H], "subject": subj, "layout": a.layout, "no_text": a.no_text, "sizes": []}
     failed = False
-    for label, tw, th, side, frac in SIZES:
-        frac = measured.get(label, frac)
+    for label in sizes:
+        tw, th = map(int, label.split("x"))
         r = tw / th
+        side = side_for(tw, th, not a.no_text)
+        frac = area.get(label, DEFAULT_AREA.get(side, 0))
+        cor = corners.get(label, [])
         img, s, added = master, subj, 0
-        box = window(W, H, r, s, side, frac)
-        why = check(s, box, side, frac)
-        if why:
-            # Short of room: add plain sky on the text side (and on both sides across for tall shapes,
-            # so the window can grow), never touching the original pixels.
-            need = ["left"] if side == "left" else ["top", "left", "right"]
-            if not all(edge_is_sky(master, e) for e in need):
-                why += "; the edge to extend isn't plain sky (a flare, planet or the subject reaches it), so sky can't be added there"
-            limit = 0 if "plain sky" in why else int(a.max_extend * max(W, H))
-            step = max(16, limit // 16)
-            for px in range(step, limit + 1, step):
+        box = window(W, H, r, s, side)
+        why = None if max(r, 1 / r) <= MAX_RATIO else f"{label} is wider than {MAX_RATIO:.0f}:1: the astronaut can't fit whole, so this size uses a pattern, not the set image"
+        why = why or check(s, box, side, frac, cor)
+        if why and "pattern" not in why and side != "none":
+            # Short of room: add plain sky on the text side (and across for tall shapes when the window
+            # needs to grow), never touching the original pixels, and never more than MAX_SKY of a crop.
+            for px in range(16, int(max(W, H) * 0.6) + 1, 16):
                 if side == "left":
-                    img2, s2 = extend_sky(master, "left", px), (s[0] + px, s[1], s[2] + px, s[3])
+                    sides = {"left": px}
                 else:
-                    side_px = max(0, round(((H + px) * r - W) / 2))
-                    img2 = extend_sky(extend_sky(extend_sky(master, "top", px), "left", side_px), "right", side_px)
-                    s2 = (s[0] + side_px, s[1] + px, s[2] + side_px, s[3] + px)
-                b2 = window(*img2.size, r, s2, side, frac)
-                if not check(s2, b2, side, frac):
+                    sp = max(0, round(((H + px) * r - W) / 2))
+                    sides = {"top": px, "left": sp, "right": sp}
+                if not all(edge_is_sky(master, e) for e, v in sides.items() if v > 0):
+                    why += "; the edge that would get sky isn't plain sky (a flare, planet or the subject reaches it)"
+                    break
+                img2 = master
+                for e, v in sides.items():
+                    img2 = extend_sky(img2, e, v)
+                s2 = (s[0] + sides.get("left", 0), s[1] + sides.get("top", 0), s[2] + sides.get("left", 0), s[3] + sides.get("top", 0))
+                b2 = window(*img2.size, r, s2, side)
+                share = px / (b2[2] if side == "left" else b2[3])
+                if share > MAX_SKY:
+                    why += f"; it would need more than {100 * MAX_SKY:.0f}% added sky, which shrinks the astronaut against the other sizes"
+                    break
+                if not check(s2, b2, side, frac, cor):
                     img, s, box, added, why = img2, s2, b2, px, None
                     break
         if not why and box[2] < 0.9 * tw:
             why = f"the crop is {round(box[2])} px wide for a {tw} px size: the master is too small, so it would be upscaled"
-        entry = {"size": label, "text_side": side, "text_area": round(frac, 3), "crop": [round(v) for v in box], "sky_added_px": added, "pass": why is None}
+        entry = {"size": label, "text_side": side, "text_area": round(frac, 3), "corner_buttons": len(cor), "crop": [round(v) for v in box], "sky_added_px": added, "pass": why is None}
         if why:
             entry["why"] = why
             failed = True

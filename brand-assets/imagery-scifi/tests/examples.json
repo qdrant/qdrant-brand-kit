@@ -138,7 +138,7 @@
         "VEC-01",
         "IND-03"
       ],
-      "expect_prompt": "Exactly the character from image 1 and 2, reaching toward glowing vector points like image 3 with no labels or numbers in space, the astronaut and every other element (vectors, planets, rockets, light) together in the bottom right quarter of the frame, the astronaut whole and fairly small, about a quarter of the image height, nothing touching the edges, the whole top left of the image empty dark sky, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 4, with indigo flare leaks."
+      "expect_prompt": "Exactly the character from image 1 and 2, reaching toward glowing vector points like image 3 with no labels or numbers in space, the astronaut and every other element (vectors, planets, rockets, light) together in the bottom right quarter of the frame, the astronaut whole and fairly small, about a quarter of the image height, nothing touching the edges, the whole top left of the image empty dark sky, flare leaks only on the right side, the top and left edges plain dark sky, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 4, with indigo flare leaks."
     }
   ],
   "refused": [

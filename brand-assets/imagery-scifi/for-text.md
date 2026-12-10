@@ -9,12 +9,19 @@
 - **Every size is cropped from it**, never moved, trimmed by the creative or covered by a dark mask. Where a crop is short of sky on its text side, plain sky is added there, with no AI; the original pixels never change.
 - **If a size can't be cropped** (the subject would sit in the text area or touch the edge, or the edge to extend isn't plain sky), the image is wrong for the set: pick another of the options or generate again. Never cover the subject with text or a mask.
 
+## What it's for, and what not
+
+- **Yes:** a set of creatives with text on them (title, button, copy) in the set sizes, or any sizes passed with `--sizes`.
+- **No text, so not this flow:** blog heroes with space imagery never carry text (visual designer, 2026-12-10). Image-only posts keep the normal flow.
+- **One size that isn't a set ratio** (YouTube 1280x720, a blog hero 916x458, a link preview 1200x630): generate at the closest ratio (`build-prompt.mjs --size WxH` picks it), then trim it to the exact size (`crop-set.py --sizes WxH`, with `--no-text` when it carries no text).
+- **Wider or taller than 3:1** (728x90, 320x50, 1584x396): the astronaut can't fit whole, so those sizes use a pattern, never the set image. `crop-set.py` fails them.
+
 ## Steps
 
 1. **Build the request** with `--for-text`: `node scripts/build-prompt.mjs "<request>" --for-text`. It adds the composition lines above and sets 1:1 (an `--aspect` is refused). Send it to Design Lab as usual ([`design-lab.md`](design-lab.md)), and review the options as usual ([`review.md`](review.md)).
 2. **Mark the subject.** Look at the option and measure the box around the whole composition: the astronaut and every element with him (vectors, rockets, planets). Text must not cross any of it: x, y, width, height in pixels of the 2048 × 2048 image.
 3. **Measure the text.** Build the creatives first with their real copy on plain sky (no image), and render them with `review/render.py`. That shows where the text really ends on each size.
-4. **Crop the set:** `python3 scripts/crop-set.py <image> --subject x,y,w,h --layout <renders> --out <folder> --name <slug>`. With `--layout`, each size keeps clear the area its text really takes, plus a gap; without it, the defaults below. It writes one image per size (1200x627, 1600x900, 1080x1080, 1080x1350, 1080x1920) and `crop-set.json` with each crop, the text area, the sky added and why a size failed.
+4. **Crop the set:** `python3 scripts/crop-set.py <image> --subject x,y,w,h --layout <renders> --out <folder> --name <slug>`. With `--layout`, each size keeps clear the area its text really takes (the text column; a button in a corner is checked on its own against the subject), plus a gap. With several copy versions of one size (A/B), render them all: the largest text area wins, so every version stays clear. Without a render a size uses the default, with a note. It writes one image per size (1200x627, 1600x900, 1080x1080, 1080x1350, 1080x1920) and `crop-set.json` with each crop, the text area, the sky added and why a size failed.
 5. **If any size fails,** use another option for the whole set. Never mix images within one set.
 6. **Build the creatives** with these images (the per-size image layout in [`../../guidelines/README.md`](../../guidelines/README.md) section 5).
 
@@ -24,7 +31,7 @@
 | --- | --- |
 | `scripts/build-prompt.mjs --for-text` | The square request with the composition for text |
 | `scripts/crop-set.py` | Crops every size from the one image, adds sky where needed, fails sizes that don't work |
-| `scripts/extend-sky.py` | Adds plain sky on one side (top, left or right), with no AI. Refuses nothing itself: `crop-set.py` only uses it when the edge is plain sky |
+| `scripts/extend-sky.py` | Adds plain sky on one side (top, left or right), with no AI. `crop-set.py` only uses it on an edge that will get sky and is plain sky (90% of the edge band dark), and never for more than 20% of a crop, so the astronaut keeps the same scale across sizes |
 
 ## Open questions
 
