@@ -441,7 +441,7 @@ export const hybridFaq = {
   items: [
     {
       question: "Does Qdrant have access to my data in Hybrid Cloud?",
-      answer: "In Hybrid Cloud, your data plane runs inside your own Kubernetes environment. Qdrant Cloud receives only operational metadata: cluster health and resource usage, your Kubernetes configuration, and collection names and counts. User data stays in your environment.",
+      answer: "In Hybrid Cloud, your data plane runs inside your own Kubernetes environment. Qdrant Cloud receives telemetry, metrics, and status information only. User data stays in your environment.",
     },
     {
       question: "Which Kubernetes distributions does Hybrid Cloud support?",

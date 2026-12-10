@@ -7,6 +7,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import {
   privateAbout,
   privateContact,
+  privateFit,
   privateHero,
   privateIncluded,
   privateUseCases,
@@ -49,6 +50,7 @@ export function PrivateCloudPage() {
       />
       <Bento layout="cards" media={false} header={{ title: privateIncluded.title, description: privateIncluded.description, action: privateIncluded.action }} cards={privateIncluded.cards} />
       <Stats layout="cards" header={{ title: privateUseCases.title }} items={privateUseCases.cards} />
+      <FeatureRows rows={[privateFit]} />
       {chooser && (
         <FeatureGrid header={{ title: deployChooser.title, description: deployChooser.description }} items={deployChooser.items} columns={3} appearance="cards" marker="icon" tones="mixed" />
       )}

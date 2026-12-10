@@ -227,7 +227,7 @@ export const hybridArchitecture = {
     {
       note: "02",
       icon: "Activity",
-      text: "Qdrant Cloud receives only operational metadata: cluster health and resource usage, your Kubernetes configuration, and collection names and counts.",
+      text: "Qdrant Cloud receives telemetry, metrics, and status information only.",
     },
     {
       note: "03",
