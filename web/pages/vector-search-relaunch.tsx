@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendBuilders, blendHero, blendResearch, blendResults, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendBuilders, blendHero, blendResearch, blendResults, blendSecurity, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -120,6 +120,8 @@ export function VectorSearchRelaunchPage() {
           {/* Each block's visual is its Query API request and results; tabVisuals index 0 is filtering, covered above. */}
           <FeatureRows header={{ title: buildingBlocks.title, description: buildingBlocks.description }} rows={buildingBlocks.rows.map((row, i) => ({ ...row, visual: tabVisuals[i + 1] }))} />
           <FeatureRows header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} rows={blendResearch.rows.map((row, i) => ({ ...row, visual: tabVisuals[i + 4] }))} />
+          {/* Proposal (PMM, 2026-12-10): security and governance, from Neil's outline; placement waits on him. */}
+          <FeatureGrid header={{ title: blendSecurity.title, description: blendSecurity.description }} items={blendSecurity.items} columns={2} appearance="cards" marker="icon" tones="mixed" />
           <CaseStudies header={{ title: blendResults.title }} items={blendResults.items} />
         </>
       )}

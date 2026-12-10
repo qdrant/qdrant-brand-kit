@@ -156,7 +156,7 @@ export const blendHero = {
 export const searchShapes = {
   title: "Run Search in Every Shape and Size",
   description:
-    "Each app asks its data a different kind of question. Many ask several at once. With Qdrant, your team adds each new kind of search as a change to the query it already runs.",
+    "Every app needs to retrieve the right data, and each asks its data a different kind of question. Many ask several at once. With Qdrant, your team adds each new kind of search as a change to the query it already runs.",
   items: [
     { icon: "Type", title: "Keyword Search", text: "Match exact terms, such as product codes, names, and error messages." },
     { icon: "Sparkles", title: "Semantic Search", text: "Match meaning, so a search for running shoes also finds trail sneakers." },
@@ -257,8 +257,24 @@ export const blendResearch = {
   // Dec 10 (Neil): PiPNN is index building, not compression; both lead the innovation story, so each sits here with
   // its own benchmark, once. Figures verbatim from the quantization docs, the quantization guide and the PiPNN post.
   rows: [
-    { id: "quantization", tag: "Compression", title: "Compress Vectors up to 32x With TurboQuant", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to real production embeddings. When you pick the bits for a collection, Qdrant rotates each vector and rounds it to those bits. At 4 bits, TurboQuant compresses vectors 8x at recall and speed similar to scalar quantization. At 1 bit and rescored, it reaches 0.98 recall at 32x, against 0.94 for binary quantization. To recover recall, rescore the top results with the original vectors, and oversample so that step has more candidates to choose from.", link: { label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" } },
+    { id: "quantization", tag: "Compression", title: "Compress Vectors up to 32x With TurboQuant", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to real production embeddings. When you pick the bits for a collection, Qdrant rotates each vector and rounds it to those bits. At 4 bits, TurboQuant compresses vectors 8x at recall and speed similar to scalar quantization. Store the same data in a fraction of the RAM. At 1 bit and rescored, it reaches 0.98 recall at 32x, against 0.94 for binary quantization. To recover recall, rescore the top results with the original vectors, and oversample so that step has more candidates to choose from.", link: { label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" } },
     { id: "index-building", tag: "Index Building", title: "Build Indexes Faster With PiPNN", text: "PiPNN builds the same HNSW graph from small overlapping groups of points. On a dataset of about 1 million vectors, it built an index segment in 16.2 s, against 84.0 s for the default HNSW builder, at equal or slightly higher recall@10. PiPNN is in preview.", link: { label: "Learn More About PiPNN", href: "/blog/pipnn-faster-index-builds/" } },
+  ] as Feature[],
+}
+
+// Security and governance (PMM, 2026-12-10, PROPOSAL): Neil's outline lists it under "why choose Qdrant" (vector db
+// page outline, Dec 10). Facts from the docs, checked 2026-12-10: Premium Tier (SSO for Cloud Console sign-in, its
+// identity providers, customer-managed keys in AWS KMS, GCP Cloud KMS or Azure Key Vault), Cloud RBAC and granular
+// API keys (documentation/security, cloud-account-setup/rbac), audit logging (documentation/security). Placement waits
+// on Neil (his S4 and S5).
+export const blendSecurity = {
+  title: "Control Access to Your Data and Keep an Audit Trail",
+  description: "Give your security team the access controls and audit logs its review asks for.",
+  items: [
+    { icon: "KeyRound", title: "Enterprise Single Sign-On", text: "On the Premium tier, sign your team in to the Qdrant Cloud Console through your identity provider, such as Okta or Google Workspace, so access follows the accounts your IT team already manages.", link: { label: "Learn More About Premium", href: "/documentation/cloud-premium/" } },
+    { icon: "LockKeyhole", title: "Customer-Managed Encryption Keys", text: "Encrypt your cluster's storage with a key you own in AWS KMS, GCP Cloud KMS, or Azure Key Vault (Premium tier).", link: { label: "Learn More About Encryption", href: "/documentation/cloud/encryption/" } },
+    { icon: "UserCog", title: "Role-Based Access Control", text: "Give each person in the Cloud Console the permissions their role needs, and scope API keys to read or write access on the collections you choose.", link: { label: "Learn More About Access Control", href: "/documentation/cloud-account-setup/rbac/" } },
+    { icon: "ScrollText", title: "Audit Logging", text: "Record every API operation to a log file for compliance and forensics.", link: { label: "Learn More About Security", href: "/documentation/security/" } },
   ] as Feature[],
 }
 
