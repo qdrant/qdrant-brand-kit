@@ -200,7 +200,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Combine hybrid search and filters in one query.",
             "text": "Hybrid search pairs semantic matching with keyword matching, and re-ranking improves the final order.",
-            "icon": "Filter"
+            "icon": "Funnel"
           },
           {
             "title": "Run late-interaction models such as ColBERT.",
@@ -271,7 +271,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Index on GPUs.",
             "text": "Qdrant Cloud supports GPU indexing, so large agent memories are searchable sooner.",
-            "icon": "Filter"
+            "icon": "Funnel"
           }
         ]
       },
@@ -340,7 +340,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Filter on metadata during the search.",
             "text": "Qdrant applies payload filters while it traverses the HNSW graph, so every result already matches the user, product, or date range you scoped. Create a payload index on each field you filter on to keep filtered search fast.",
-            "icon": "Filter"
+            "icon": "Funnel"
           },
           {
             "title": "Match keywords and meaning in one call.",
@@ -489,7 +489,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Filter inside the search.",
             "text": "Qdrant applies payload filters while it searches, so results stay accurate when filters are strict.",
-            "icon": "Filter"
+            "icon": "Funnel"
           }
         ],
         "imageAlt": "One query produces a keyword ranking and a vector ranking, fused into one ranked list in the same request",
@@ -665,7 +665,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Get complete results under tight filters.",
             "text": "Qdrant applies filters during the graph search and picks a strategy by how selective each filter is, so a narrow tenant or category filter still returns a full result set. Index the fields you filter on.",
-            "icon": "Filter"
+            "icon": "Funnel"
           },
           {
             "title": "Run keyword and vector search in one query.",
@@ -858,7 +858,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Filter inside the graph.",
             "text": "Index a payload field, and Qdrant adds links between points that share its values, so filtered queries keep a connected path to the nearest neighbors.",
-            "icon": "Filter"
+            "icon": "Funnel"
           },
           {
             "title": "Index filter fields early.",
@@ -1007,7 +1007,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "99.9% to 100% recall across four filters.",
             "text": "In Qdrant's published test on one million 96-dimension vectors, the default query planner held 99.9% to 100% recall@10 on every single-keyword filter, down to 0.012% of points.",
-            "icon": "Filter"
+            "icon": "Funnel"
           },
           {
             "title": "Filter during the graph search.",
@@ -1343,7 +1343,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Filter inside the graph.",
             "text": "Index a payload field, and Qdrant adds links between points that share its values, so filtered queries keep a connected path to the nearest neighbors.",
-            "icon": "Filter"
+            "icon": "Funnel"
           },
           {
             "title": "Keep recall under tight filters.",
@@ -1473,7 +1473,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Get filter-aware links.",
             "text": "When Qdrant builds the HNSW graph, it adds extra edges for fields that already have payload indexes, which keeps filtered search accurate and fast.",
-            "icon": "Filter"
+            "icon": "Funnel"
           },
           {
             "title": "Pick an index type per field.",
@@ -1612,7 +1612,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Filter on metadata during the search.",
             "text": "Qdrant applies payload filters while it traverses the HNSW graph, so every passage already matches the user, product, or date range you scoped.",
-            "icon": "Filter"
+            "icon": "Funnel"
           },
           {
             "title": "Rank by your business logic.",
@@ -1766,7 +1766,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Filter inside the search.",
             "text": "Qdrant applies payload filters while it traverses the HNSW graph, so every result already matches the user, product, or date range you scoped.",
-            "icon": "Filter"
+            "icon": "Funnel"
           },
           {
             "title": "Match keywords and meaning in one call.",
@@ -1801,7 +1801,7 @@ export const lpPages: LpPageContent[] = [
           {
             "title": "Index the fields you filter on.",
             "text": "Create a payload index on a field, and Qdrant adds filter-aware links to the HNSW graph.",
-            "icon": "Filter"
+            "icon": "Funnel"
           }
         ]
       },

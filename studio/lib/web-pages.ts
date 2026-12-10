@@ -46,6 +46,8 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/pages/about", label: "About Us", group: "Company" },
   { href: "/pages/brand-resources", label: "Brand Resources", group: "Company" },
   { href: "/pages/filtered-search-benchmark", label: "Filtered Search Benchmark", group: "Company" },
+  // The RAG evaluation guide's download page, an ad landing page too (Dec 10 review).
+  { href: "/pages/rag-evaluation-guide", label: "/rag/rag-evaluation-guide/", group: "Paid" },
   { href: "/pages/lp/ai", label: "/lp/ai/", group: "Paid" },
   { href: "/pages/lp/ai-agents", label: "/lp/ai-agents/", group: "Paid" },
   { href: "/pages/lp/ai-retrieval", label: "/lp/ai-retrieval/", group: "Paid" },
