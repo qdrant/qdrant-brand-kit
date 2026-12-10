@@ -125,6 +125,20 @@
         "IND-02"
       ],
       "expect_prompt": "A satellite above a planet like image 1, dark navy sky with sparse stars, 35mm camera, over-the-shoulder shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 2, with indigo flare leaks."
+    },
+    {
+      "request": "an astronaut reaching toward glowing vector points in space",
+      "color": "indigo",
+      "seed": 2,
+      "for_text": true,
+      "_note": "DRAFT (2026-12-10): one square image for a set of creatives with text; crop-set.py crops every size from it.",
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "VEC-01",
+        "IND-03"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, reaching toward glowing vector points like image 3 with no labels or numbers in space, the astronaut whole and fairly small, about a third of the image height, in the right half and the lower middle of the frame, nothing touching the edges, wide open dark sky on the left and at the top, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 4, with indigo flare leaks."
     }
   ],
   "refused": [

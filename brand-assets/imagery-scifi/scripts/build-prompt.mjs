@@ -22,6 +22,10 @@
 //   --style   a style ref of the chosen color (picked if left out)
 //   --aspect  16:9 (default), 4:3, 1:1, 4:5, 9:16
 //   --seed    number, to rotate which board image and angle are used
+//   --for-text  DRAFT: the image is for a set of creatives with text on them (title, button). Builds one
+//             square image with the subject small, in the right half and low, and open sky on the left
+//             and at the top, so scripts/crop-set.py can crop every size from it (visual designer,
+//             2026-12-10). Not for images used on their own without text: leave it out for those.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -54,10 +58,12 @@ function match(text, keywords) {
   return best;
 }
 
-export function buildRequest(request, { color, style, aspect, seed } = {}) {
+export function buildRequest(request, { color, style, aspect, seed, forText } = {}) {
   seed ??= Date.now();
   if (!request) throw new Error("request is required");
   const { limits, prompt: p, boards } = config;
+  const ft = forText ? p.for_text : null;
+  if (ft && aspect && aspect !== ft.aspect_ratio) throw new Error(`An image for creatives with text is always ${ft.aspect_ratio}: one square image, cropped to every size by scripts/crop-set.py. Leave out --aspect.`);
 
   const chosenColor = color ?? config.color.default;
   if (!config.color.options.includes(chosenColor)) throw new Error(`Unknown color "${chosenColor}". Options: ${config.color.options.join(", ")}`);
@@ -152,7 +158,10 @@ export function buildRequest(request, { color, style, aspect, seed } = {}) {
 
   // Angle: the request's own, otherwise rotate.
   const hasAngle = p.angle_words.some((w) => wordRe(w).test(request));
-  const angle = hasAngle ? "" : p.angles[Math.abs(seed) % p.angles.length];
+  const angles = ft ? ft.angles : p.angles;
+  const angle = hasAngle ? "" : angles[Math.abs(seed) % angles.length];
+  // For creatives with text: the subject small, right and low, open sky where the text goes.
+  if (ft) scene += hasCharacter ? ft.phrase : ft.phrase_no_character;
 
   const charText = charNums.length === 2 ? `image ${charNums[0]} and ${charNums[1]}` : `image ${charNums[0]}`;
   let text = p.template
@@ -175,7 +184,7 @@ export function buildRequest(request, { color, style, aspect, seed } = {}) {
     prompt: text.charAt(0).toUpperCase() + text.slice(1),
     references: refs,
     color: chosenColor,
-    settings: { model: m.image, variant: m.variant, quality: m.quality, resolution: m.resolution, aspect_ratio: aspect ?? m.default_aspect_ratio, output_format: m.output_format, n: m.options_per_run },
+    settings: { model: m.image, variant: m.variant, quality: m.quality, resolution: m.resolution, aspect_ratio: ft ? ft.aspect_ratio : aspect ?? m.default_aspect_ratio, output_format: m.output_format, n: m.options_per_run },
   };
 }
 
@@ -184,7 +193,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const get = (k) => { const i = argv.indexOf(`--${k}`); return i > -1 ? argv[i + 1] : undefined; };
   const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--"))).join(" ");
   try {
-    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
+    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), forText: argv.includes("--for-text"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
   } catch (e) {
     // A refusal is an answer for the person, not a crash: print the reason only.
     console.error(e.message);

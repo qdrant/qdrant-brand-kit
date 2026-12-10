@@ -46,7 +46,7 @@ These rules are written for creatives. [`design-system/AGENTS.md`](design-system
 - Use red as a background without the person's yes.
 - Show, recommend or deliver a creative that fails contrast or puts text, the logo, the button or a headshot outside the margins or story safe zones ([`guidelines/layout/checks.md`](guidelines/layout/checks.md)).
 - Resize the button to make room, use the monochrome Black logo, put the red brandmark on a red pattern, or mask a light-colored pattern ([`guidelines/`](guidelines/) sections 3, 4 and 11).
-- Generate an image the creative doesn't need. Space imagery (astronaut) is generated new for every creative that uses it, without asking. A new Qbot pose only when the person asks for one the approved poses don't have (visual designer, 2026-11-20).
+- Generate an image the creative doesn't need. Space imagery (astronaut) is generated new for every creative that uses it, without asking; for a set of creatives with text, one square image for the whole set, cropped to every size ([`brand-assets/imagery-scifi/for-text.md`](brand-assets/imagery-scifi/for-text.md), draft, 2026-12-10). A new Qbot pose only when the person asks for one the approved poses don't have (visual designer, 2026-11-20).
 - Save working files, renders or photos inside this repo. Work in a folder outside it, with absolute paths.
 
 ## Changing the repo

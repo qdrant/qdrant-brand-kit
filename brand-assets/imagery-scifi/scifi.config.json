@@ -597,7 +597,19 @@
     },
     "open_questions": [
       "Real people as the astronaut: left open; may pass for community posts (visual designer, 2026-12-08)."
-    ]
+    ],
+    "for_text": {
+      "_rule": "DRAFT (visual designer, 2026-12-10): only for a set of creatives that carry text (title, button, copy). One square image per set, cropped to every size by scripts/crop-set.py, so every size shows the same astronaut, whole, clear of the text. Images without text (social posts that are just the image) keep the normal flow: any ratio, any composition.",
+      "aspect_ratio": "1:1",
+      "phrase": ", the astronaut whole and fairly small, about a third of the image height, in the right half and the lower middle of the frame, nothing touching the edges, wide open dark sky on the left and at the top",
+      "phrase_no_character": ", the main subject whole and fairly small, about a third of the image height, in the right half and the lower middle of the frame, nothing touching the edges, wide open dark sky on the left and at the top",
+      "angles": [
+        "wide shot",
+        "eye-level shot",
+        "low angle perspective shot",
+        "side profile shot"
+      ]
+    }
   },
   "boards": {
     "character": {

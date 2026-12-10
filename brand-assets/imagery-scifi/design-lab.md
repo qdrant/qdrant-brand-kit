@@ -11,6 +11,8 @@ Design Lab is the Sunburst API and nothing else. It holds **no** rules: Claude b
 3. Claude sends the request to Design Lab. Design Lab calls Sunburst and returns the images.
 4. Claude reviews each image ([`review.md`](review.md), `scripts/check-image.py`), regenerates hard stops up to 2 times, and shows the person the result.
 
+**Creatives with text (draft, 2026-12-10):** a set of creatives with text gets one square request (`build-prompt.mjs --for-text`); every size is then cropped from that one image on Claude's side ([`for-text.md`](for-text.md)). Nothing changes in Design Lab.
+
 ## Request (Claude to Design Lab)
 
 ```json
