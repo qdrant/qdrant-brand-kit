@@ -297,7 +297,7 @@ export const enterpriseTooling = {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Serverless (/serverless/): "When to Use It" and "When Not to Use It".
+// Serverless (/serverless/): which workloads fit and when a dedicated cluster fits better (relaunch copy, PMM 2026-12-10).
 
 export type FitItem = { title: string; text: string }
 
@@ -305,26 +305,26 @@ export const serverlessFit = {
   header: {
     kicker: "Qdrant Serverless",
     title: "What Is Qdrant Serverless?",
-    description: "Serverless vector search removes the cluster from the equation.",
+    description: "Qdrant Serverless is built for multitenant applications, with no capacity to plan.",
   },
   use: {
-    title: "When to Use It",
-    description: "Serverless is built for workloads where provisioned capacity isn't the best fit.",
+    title: "Workloads That Fit Serverless",
+    description: "Serverless fits many small tenants and traffic that comes and goes.",
     items: [
-      { title: "Multitenant AI Applications", text: "SaaS products where each customer has their own set of vectors that only they can access. Thousands of small, isolated tenants without running a cluster sized for their sum." },
-      { title: "Spiky or Idle Workloads", text: "Applications with bursty, unpredictable, or infrequent traffic. Internal tools, agent memory, and long-tail features that don't justify dedicated compute." },
-      { title: "Fast Starts, Small Footprints", text: "Prototypes and early products that need production-grade vector search from day one without capacity planning. Start small, grow without re-architecting." },
+      { title: "Multitenant AI Applications", text: "Serve thousands of small, isolated tenants, each searching only its own vectors, on capacity that follows their combined traffic." },
+      { title: "Bursty or Occasional Traffic", text: "Run internal tools, agent memory, and long-tail features on query capacity that follows your traffic. Stored data stays an ongoing cost." },
+      { title: "Prototypes That Grow Into Products", text: "Give early products production vector search from the first day, on the same Query API as they grow." },
     ] as FitItem[],
   },
   avoid: {
-    title: "When Not to Use It",
+    title: "When a Dedicated Cluster Fits Better",
     items: [
-      { title: "Sustained, Latency-Critical Traffic", text: "If your workload runs a sustained high query volume with strict latency requirements, a dedicated cluster gives you consistent, predictable performance and is usually more cost-effective at constant utilization." },
-      { title: "Non-Multitenant Use Case", text: "If you have a non-multitenant use case or small set of very large tenants, it may not be a good fit." },
-      { title: "Full Control or Network Isolation", text: "If you need full infrastructure control or network isolation, look at Qdrant Cloud (dedicated), Hybrid Cloud or Private Cloud." },
+      { title: "Sustained, Heavy Traffic", text: "For a sustained high volume of queries or writes with strict latency targets, a dedicated Qdrant Cloud cluster gives consistent performance and usually costs less at steady utilization." },
+      { title: "Large Tenants That Are Always Active", text: "When one large tenant is busy all the time, a cluster sized for it gives steadier latency." },
+      { title: "Full Control or Network Isolation", text: "If you need full control of the infrastructure or network isolation, choose a dedicated Qdrant Cloud cluster, Hybrid Cloud, or Private Cloud." },
     ] as FitItem[],
   },
-  note: "The right tool depends on your workload, which is what the waitlist form asks about.",
+  note: "Tell us about your workload, and we'll suggest the deployment that fits.",
   action: { label: "Join the Waitlist", href: "https://qdrant.tech/serverless/#form" } as Link,
 }
 

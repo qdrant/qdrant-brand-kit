@@ -757,24 +757,24 @@ export const serverless = {
   kicker: "Qdrant Serverless",
   title: "Join the Waitlist",
   description:
-    "We're bringing serverless to Qdrant Cloud. No clusters, no capacity planning, no scaling to manage: create a collection, load vectors, and search. Same Qdrant API. Tell us about your workload and we'll reach out.",
-  benefitsTitle: "When to Use It",
-  benefitsDescription: "Serverless is built for workloads where provisioned capacity isn't the best fit.",
+    "Give every tenant its own collection, and Qdrant manages the capacity. Create collections, load vectors, and search with the same Query API you use on Qdrant Cloud. Tell us about your workload to join early access.",
+  benefitsTitle: "Workloads That Fit Serverless",
+  benefitsDescription: "Serverless fits many small tenants and traffic that comes and goes.",
   benefits: [
     {
       title: "Multitenant AI Applications",
-      text: "SaaS products where each customer has their own set of vectors that only they can access. Thousands of small, isolated tenants without running a cluster sized for their sum.",
+      text: "Serve thousands of small, isolated tenants, each searching only its own vectors, on capacity that follows their combined traffic.",
     },
     {
-      title: "Spiky or Idle Workloads",
-      text: "Applications with bursty, unpredictable, or infrequent traffic. Internal tools, agent memory, and long-tail features that don't justify dedicated compute.",
+      title: "Bursty or Occasional Traffic",
+      text: "Run internal tools, agent memory, and long-tail features on query capacity that follows your traffic. Stored data stays an ongoing cost.",
     },
     {
-      title: "Fast Starts, Small Footprints",
-      text: "Prototypes and early products that need production-grade vector search from day one without capacity planning. Start small, grow without re-architecting.",
+      title: "Prototypes That Grow Into Products",
+      text: "Give early products production vector search from the first day, on the same Query API as they grow.",
     },
   ],
-  aside: "The right tool depends on your workload, which is what the waitlist form asks about.",
+  aside: "Tell us about your workload, and we'll suggest the deployment that fits.",
   form: {
     fields: [
       { name: "email", label: "Email", type: "email", required: true },
@@ -788,7 +788,7 @@ export const serverless = {
         required: true,
         placeholder: "For example: a research assistant where each customer uploads their own documents and searches only their own data.",
       },
-      { name: "is_your_workload_multitenant", label: "Is your workload multi-tenant?", type: "select", options: ["Yes", "No"] },
+      { name: "is_your_workload_multitenant", label: "Is your workload multitenant?", type: "select", options: ["Yes", "No"] },
       {
         name: "vectors_in_your_largest_collection",
         label: "Vectors in your largest collection",
