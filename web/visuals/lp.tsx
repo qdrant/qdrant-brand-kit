@@ -14,6 +14,9 @@ const frames: Partial<Record<StyledId, { width?: number; aspect: string }>> = {
   hybrid: { aspect: "552 / 320" },
   "filtered-route": { aspect: "552 / 420" },
   benchmark: { aspect: "1 / 1" },
+  fulltext: { aspect: "552 / 420" },
+  "rust-client": { aspect: "552 / 420" },
+  "deploy-targets": { aspect: "552 / 420" },
 }
 
 // The paid landing pages' diagrams (PMM, 2026-12-10): the kit's diagrams from the home page's set, in the default

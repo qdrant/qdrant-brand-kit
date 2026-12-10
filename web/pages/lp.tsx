@@ -21,8 +21,7 @@ import { LpDiagram } from "../visuals/lp"
 //   semantic: two phrasings land next to each other as embeddings (projector)
 //   benchmarks-comparison: throughput read at the same precision (benchmark)
 //   similarity, indexing, general-vector-database: a search walking the HNSW graph with the filter inside (filtered-route)
-// ponytail: open-source (deploy targets), rust (crate over gRPC) and full-text-search (BM25 prefetch) have no match
-// yet; their sections stay a grid until those three are drawn.
+//   open-source, rust, full-text-search: drawn for these pages (deploy-targets, rust-client, fulltext)
 const lpDiagrams: Record<string, StyledId> = {
   ai: "rag",
   "ai-agents": "agent-memory",
@@ -34,6 +33,9 @@ const lpDiagrams: Record<string, StyledId> = {
   indexing: "filtered-route",
   generative: "rag",
   "general-vector-database": "filtered-route",
+  "open-source": "deploy-targets",
+  rust: "rust-client",
+  "full-text-search": "fulltext",
 }
 
 // One template for every paid landing page (/lp/<ad group>/), built from the section library (Dec 10 meeting: PMM
