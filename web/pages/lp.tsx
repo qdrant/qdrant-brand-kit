@@ -1,12 +1,40 @@
 import { lpStart, type LpPageContent } from "../content/lp"
 import { footer, navActions } from "../content/site"
 import { Cta } from "../sections/cta"
+import * as React from "react"
+
 import { Faq } from "../sections/faq"
 import { FeatureGrid } from "../sections/feature-grid"
+import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
 import { Steps } from "../sections/steps"
+import type { StyledId } from "../visuals/diagrams/styled"
+import { LpDiagram } from "../visuals/lp"
+
+// Each live diagram (a PNG on qdrant.tech) as the kit's diagram that shows the same mechanism, reused from the home
+// page's set (visuals/diagrams/styled, each checked against the docs there). The live figure, by its alt text:
+//   ai, ai-retrieval, generative: a filtered retrieval step hands ranked chunks to the LLM (rag)
+//   ai-agents: an agent stores and finds memories in Qdrant (agent-memory)
+//   general-search: keyword and vector rankings fused in one request (hybrid)
+//   semantic: two phrasings land next to each other as embeddings (projector)
+//   benchmarks-comparison: throughput read at the same precision (benchmark)
+//   similarity, indexing, general-vector-database: a search walking the HNSW graph with the filter inside (filtered-route)
+// ponytail: open-source (deploy targets), rust (crate over gRPC) and full-text-search (BM25 prefetch) have no match
+// yet; their sections stay a grid until those three are drawn.
+const lpDiagrams: Record<string, StyledId> = {
+  ai: "rag",
+  "ai-agents": "agent-memory",
+  "ai-retrieval": "rag",
+  "general-search": "hybrid",
+  semantic: "projector",
+  "benchmarks-comparison": "benchmark",
+  similarity: "filtered-route",
+  indexing: "filtered-route",
+  generative: "rag",
+  "general-vector-database": "filtered-route",
+}
 
 // One template for every paid landing page (/lp/<ad group>/), built from the section library (Dec 10 meeting: PMM
 // reskins the ad landing pages in the new kit). The paid header is the navbar with no menus: logo, Log in, Start Free.
@@ -29,6 +57,32 @@ export function LpPage({ page }: { page: LpPageContent }) {
               appearance="cards"
               marker="none"
             />
+          )
+        const diagram = s.imageAlt ? lpDiagrams[page.slug] : undefined
+        // A section with a diagram is a row: its text and cards beside the diagram, the case study under it.
+        if (diagram)
+          return (
+            <React.Fragment key={s.id}>
+              <FeatureRows
+                rows={[
+                  {
+                    tag: s.kicker,
+                    title: s.title,
+                    text: s.description,
+                    points: s.items.map((i) => ({ label: i.title, text: i.text, icon: i.icon })),
+                    visual: <LpDiagram id={diagram} />,
+                  },
+                ]}
+              />
+              {s.callout && (
+                <FeatureGrid
+                  items={[{ title: s.callout.company, text: s.callout.text, link: s.callout.link, wide: true }]}
+                  columns={2}
+                  appearance="cards"
+                  marker="none"
+                />
+              )}
+            </React.Fragment>
           )
         // A case study callout closes its section as a wide card under the others.
         const items = [
