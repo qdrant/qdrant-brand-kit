@@ -876,7 +876,7 @@ def main():
             if side < qr_min - 0.5: bad.append(f"{side:.1f} mm (needs {qr_min:g} mm)")
             if not dark_on_light: bad.append("not dark on light")
         row("QR codes", not bad, f"{qr_min:g} mm or more, dark on light. Test-scan it from the proof" if not bad else "; ".join(bad))
-    # Images (visual designer, 2026-11-26): Qbot without its glow; headshots when large and sharp; space imagery
+    # Images (visual designer, 2026-11-26): Qbot without a glow (never, since 2026-12-10); headshots when large and sharp; space imagery
     # (any other photo or generated image) only on small prints, and always at 300 dpi. Patterns are painted at
     # the printed size.
     is_qbot = lambda i: "qd-mascot" in (i.get("cls") or "") or "brand-assets/mascot/" in (i.get("src") or "")
@@ -888,7 +888,7 @@ def main():
     for i in pics:
         nm = os.path.basename(i.get("src") or "image")
         if is_qbot(i) and "qd-mascot--glow" in (i.get("cls") or ""):
-            img_bad.append(f"Qbot has its glow ({nm}): no glow in print")
+            img_bad.append(f"Qbot has a glow ({nm}): Qbot never has a glow or drop shadow")
         if booth:
             # Booths (booths.md section 4, visual designer, 2026-12-09): no photos, screenshots or space imagery,
             # and no Qbot for now. Only a partner logo may be a raster image.

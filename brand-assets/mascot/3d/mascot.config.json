@@ -1,27 +1,31 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "style": "3d",
   "style_label": "Qbot 3D",
   "model": {
-    "image": "gpt-image-2.5-sunburst",
-    "endpoint": "images/edits",
+    "_rule": "Generated through the Design Lab tool, the same Sunburst proxy as the Sci-Fi imagery (visual designer, 2026-12-10). Contract: brand-assets/imagery-scifi/design-lab.md, section Qbot.",
+    "image": "gpt-image-2.5",
+    "variant": "sunburst",
+    "quality": "medium",
+    "resolution": "2k",
+    "aspect_ratio": "2:3",
+    "background": "transparent",
+    "output_format": "png",
     "options_per_run": 1,
     "max_tweak_rounds": 3
   },
-
   "rules": {
     "output": "transparent PNG only, never on a gradient or background",
     "library_first": true,
     "never_mix_styles": "Never send 2D Qbot references in a 3D request, or 3D references in a 2D request",
-    "never_with_realistic_imagery": true
+    "never_with_realistic_imagery": true,
+    "no_glow": "Never a glow or drop shadow on Qbot, in any medium (visual designer, 2026-12-10)"
   },
-
   "figma": {
     "file_key": "8y0svqBDPZX6caRNF6lddG",
     "master_node": "20808:18496",
     "poses_component_set": "20774:17744"
   },
-
   "locked_character": [
     "Small chibi astronaut robot, head about 40% of total height, short rounded limbs",
     "White glossy suit with thin red seam lines",
@@ -31,91 +35,446 @@
     "Rounded white chest badge with the red Qdrant Q logo",
     "Clean, smooth 3D render, soft materials, no dirt, scratches or texture"
   ],
-
   "emotions": {
-    "happy":    { "label": "Happy",    "ref": "happy",    "phrase": "two upward curved arcs, like closed smiling eyes" },
-    "cheerful": { "label": "Cheerful", "ref": "cheerful", "phrase": "two bright upward arcs, slightly tilted, relaxed and warm" },
-    "excited":  { "label": "Excited",  "ref": "excited",  "phrase": "two large upward arcs with small sparkle dots beside them" },
-    "playful":  { "label": "Playful",  "ref": "playful",  "phrase": "two sideways V chevrons pointing inward, like squeezed laughing eyes" },
-    "proud":    { "label": "Proud",    "ref": "proud",    "phrase": "left eye an upward arc, right eye a wink, confident" },
-    "friendly": { "label": "Friendly", "ref": "friendly", "phrase": "two soft upward arcs, gentle and welcoming" },
-    "loving":   { "label": "Loving",   "ref": "loving",   "phrase": "two solid heart shapes" },
-    "curious":  { "label": "Curious",  "ref": "curious",  "phrase": "two large round open eyes, attentive" },
-    "focused":  { "label": "Focused",  "ref": "focused",  "phrase": "two small calm eyes looking slightly down, concentrating" },
-    "confused": { "label": "Confused", "ref": "confused", "phrase": "one round eye and one wavy line, with a small question mark between them" },
-    "neutral":  { "label": "Neutral",  "ref": "neutral",  "phrase": "two simple round eyes, calm and steady" },
-    "sad":      { "label": "Sad",      "ref": "sad",      "phrase": "two downward curved arcs, drooping at the outer edges" },
-    "angry":    { "label": "Angry",    "ref": "angry",    "phrase": "two short lines slanting down toward the centre, like frowning brows" }
+    "happy": {
+      "label": "Happy",
+      "ref": "happy",
+      "phrase": "two upward curved arcs, like closed smiling eyes"
+    },
+    "cheerful": {
+      "label": "Cheerful",
+      "ref": "cheerful",
+      "phrase": "two bright upward arcs, slightly tilted, relaxed and warm"
+    },
+    "excited": {
+      "label": "Excited",
+      "ref": "excited",
+      "phrase": "two large upward arcs with small sparkle dots beside them"
+    },
+    "playful": {
+      "label": "Playful",
+      "ref": "playful",
+      "phrase": "two sideways V chevrons pointing inward, like squeezed laughing eyes"
+    },
+    "proud": {
+      "label": "Proud",
+      "ref": "proud",
+      "phrase": "left eye an upward arc, right eye a wink, confident"
+    },
+    "friendly": {
+      "label": "Friendly",
+      "ref": "friendly",
+      "phrase": "two soft upward arcs, gentle and welcoming"
+    },
+    "loving": {
+      "label": "Loving",
+      "ref": "loving",
+      "phrase": "two solid heart shapes"
+    },
+    "curious": {
+      "label": "Curious",
+      "ref": "curious",
+      "phrase": "two large round open eyes, attentive"
+    },
+    "focused": {
+      "label": "Focused",
+      "ref": "focused",
+      "phrase": "two small calm eyes looking slightly down, concentrating"
+    },
+    "confused": {
+      "label": "Confused",
+      "ref": "confused",
+      "phrase": "one round eye and one wavy line, with a small question mark between them"
+    },
+    "neutral": {
+      "label": "Neutral",
+      "ref": "neutral",
+      "phrase": "two simple round eyes, calm and steady"
+    },
+    "sad": {
+      "label": "Sad",
+      "ref": "sad",
+      "phrase": "two downward curved arcs, drooping at the outer edges"
+    },
+    "angry": {
+      "label": "Angry",
+      "ref": "angry",
+      "phrase": "two short lines slanting down toward the centre, like frowning brows"
+    }
   },
-
   "poses": {
     "_source": "Design Lab brand-kit/mascot/poses.yaml (2026-11-04), phrases verbatim. Each phrase already describes the eyes; an emotion chip, if given, overrides them. refs = the closest approved renders.",
-    "waving":      { "label": "Waving", "direction": false, "refs": ["proud",  "excited"], "phrase": "standing and waving hello with one hand raised beside the helmet, happy arc eyes" },
-    "thumbs-up":   { "label": "Thumbs up", "direction": false, "refs": ["proud",  "happy"], "phrase": "standing with one arm forward giving a thumbs up, happy arc eyes" },
-    "presenting":  { "label": "Presenting", "direction": false, "refs": ["loving",  "helpful"], "phrase": "standing at a slight angle, one arm extended to the side with an open hand as if presenting something next to it, friendly arc eyes" },
-    "laptop":      { "label": "On a laptop", "direction": false, "refs": ["focused",  "friendly"], "phrase": "sitting cross-legged with a small open grey laptop on its lap, typing, focused eyes looking down at the screen" },
-    "celebrating": { "label": "Celebrating", "direction": false, "refs": ["excited",  "proud"], "phrase": "jumping with both arms up in celebration, excited arc eyes" },
-    "thinking":    { "label": "Thinking", "direction": false, "refs": ["confused",  "curious"], "phrase": "standing with one hand touching the side of the visor as if thinking, head tilted slightly, curious round eyes" },
-    "heart":       { "label": "Heart hands", "direction": false, "refs": ["loving",  "happy"], "phrase": "standing holding both hands together in front of the chest making a heart shape, the visor showing a single red pixel heart instead of eyes" },
-    "trophy":      { "label": "Holding a trophy", "direction": false, "refs": ["proud",  "happy"], "phrase": "holding a small golden trophy close to the chest with both hands, proud happy arc eyes" },
-    "sitting":     { "label": "Sitting", "direction": false, "refs": ["friendly",  "curious"], "phrase": "sitting on the ground with legs stretched forward and hands resting beside it, relaxed happy arc eyes" },
-    "floating":    { "label": "Floating in space", "direction": false, "refs": ["excited",  "happy"], "phrase": "floating weightlessly, body tilted, arms and legs slightly spread, delighted arc eyes" },
-    "running":     { "label": "Running", "direction": false, "refs": ["cheerful",  "excited"], "phrase": "running forward mid-stride with arms swinging, determined eyes" },
-    "pointing":    { "label": "Pointing up", "direction": false, "refs": ["helpful",  "cheerful"], "phrase": "standing and pointing upwards with one hand as if showing something above, excited arc eyes" }
+    "waving": {
+      "label": "Waving",
+      "direction": false,
+      "refs": [
+        "proud",
+        "excited"
+      ],
+      "phrase": "standing and waving hello with one hand raised beside the helmet, happy arc eyes"
+    },
+    "thumbs-up": {
+      "label": "Thumbs up",
+      "direction": false,
+      "refs": [
+        "proud",
+        "happy"
+      ],
+      "phrase": "standing with one arm forward giving a thumbs up, happy arc eyes"
+    },
+    "presenting": {
+      "label": "Presenting",
+      "direction": false,
+      "refs": [
+        "loving",
+        "helpful"
+      ],
+      "phrase": "standing at a slight angle, one arm extended to the side with an open hand as if presenting something next to it, friendly arc eyes"
+    },
+    "laptop": {
+      "label": "On a laptop",
+      "direction": false,
+      "refs": [
+        "focused",
+        "friendly"
+      ],
+      "phrase": "sitting cross-legged with a small open grey laptop on its lap, typing, focused eyes looking down at the screen"
+    },
+    "celebrating": {
+      "label": "Celebrating",
+      "direction": false,
+      "refs": [
+        "excited",
+        "proud"
+      ],
+      "phrase": "jumping with both arms up in celebration, excited arc eyes"
+    },
+    "thinking": {
+      "label": "Thinking",
+      "direction": false,
+      "refs": [
+        "confused",
+        "curious"
+      ],
+      "phrase": "standing with one hand touching the side of the visor as if thinking, head tilted slightly, curious round eyes"
+    },
+    "heart": {
+      "label": "Heart hands",
+      "direction": false,
+      "refs": [
+        "loving",
+        "happy"
+      ],
+      "phrase": "standing holding both hands together in front of the chest making a heart shape, the visor showing a single red pixel heart instead of eyes"
+    },
+    "trophy": {
+      "label": "Holding a trophy",
+      "direction": false,
+      "refs": [
+        "proud",
+        "happy"
+      ],
+      "phrase": "holding a small golden trophy close to the chest with both hands, proud happy arc eyes"
+    },
+    "sitting": {
+      "label": "Sitting",
+      "direction": false,
+      "refs": [
+        "friendly",
+        "curious"
+      ],
+      "phrase": "sitting on the ground with legs stretched forward and hands resting beside it, relaxed happy arc eyes"
+    },
+    "floating": {
+      "label": "Floating in space",
+      "direction": false,
+      "refs": [
+        "excited",
+        "happy"
+      ],
+      "phrase": "floating weightlessly, body tilted, arms and legs slightly spread, delighted arc eyes"
+    },
+    "running": {
+      "label": "Running",
+      "direction": false,
+      "refs": [
+        "cheerful",
+        "excited"
+      ],
+      "phrase": "running forward mid-stride with arms swinging, determined eyes"
+    },
+    "pointing": {
+      "label": "Pointing up",
+      "direction": false,
+      "refs": [
+        "helpful",
+        "cheerful"
+      ],
+      "phrase": "standing and pointing upwards with one hand as if showing something above, excited arc eyes"
+    }
   },
-
-  "direction_phrases": { "left": "left of the image", "right": "right of the image" },
-
+  "direction_phrases": {
+    "left": "left of the image",
+    "right": "right of the image"
+  },
   "mood_groups": {
     "_source": "Design Lab brand-kit/primitives/mascot.yaml and guidance/mascot.md (2026-11-04)",
-    "default": ["happy", "excited", "cheerful", "playful", "friendly", "proud", "loving"],
-    "context": { "curious": "research or Q&A", "helpful": "getting started", "focused": "hands-on workshops", "confused": "debugging", "neutral": "when the title calls for it" },
-    "on_request_only": ["sad", "angry"]
+    "default": [
+      "happy",
+      "excited",
+      "cheerful",
+      "playful",
+      "friendly",
+      "proud",
+      "loving"
+    ],
+    "context": {
+      "curious": "research or Q&A",
+      "helpful": "getting started",
+      "focused": "hands-on workshops",
+      "confused": "debugging",
+      "neutral": "when the title calls for it"
+    },
+    "on_request_only": [
+      "sad",
+      "angry"
+    ]
   },
-
   "variants": {
-    "default": { "label": "Default suit", "phrase": "Wearing only the default white suit", "extra_ref": null },
-    "hoodie":  { "label": "Red hoodie",   "phrase": "Wearing the red Qdrant hoodie exactly as in the hoodie reference image", "extra_ref": "playful" }
+    "default": {
+      "label": "Default suit",
+      "phrase": "Wearing only the default white suit",
+      "extra_ref": null
+    },
+    "hoodie": {
+      "label": "Red hoodie",
+      "phrase": "Wearing the red Qdrant hoodie exactly as in the hoodie reference image",
+      "extra_ref": "playful"
+    }
   },
-
   "backgrounds": {
-    "transparent": "Fully transparent background, no floor, no shadow, no glow",
+    "transparent": "Fully transparent background, no floor, no shadow, no drop shadow, no glow",
     "fallback_grey": "Plain flat solid #8A8A8A grey background, no gradient, no floor, no shadow"
   },
-  "background_strategy": "Native transparent first; fall back to flat grey + BiRefNet cut-out if edges are messy (decided by the feasibility test)",
-
+  "background_strategy": "Native transparent through the tool (background: transparent). If a test shows messy edges, fall back to flat grey and cut out; not needed so far.",
   "references": {
     "_note": "Original transparent PNG fills from Figma (no glow effects), matched by image hash. scripts/export-references.mjs re-pulls them if Figma changes.",
-    "master":   { "path": "references/master.png",   "node": "20808:18496", "hash": "d7e9dc09fc4e564c291875c93b87d7b00fd92359", "pose": "standing front" },
-    "happy":    { "path": "references/happy.png",    "node": "20774:17772", "hash": "d7e9dc09fc4e564c291875c93b87d7b00fd92359", "pose": "standing front" },
-    "focused":  { "path": "references/focused.png",  "node": "20774:17770", "hash": "7593ca3b0831ce7b3d6f59c16f11dd34aa958e5a", "pose": "sitting with laptop" },
-    "curious":  { "path": "references/curious.png",  "node": "20774:17754", "hash": "dbf90495eee5aff4f371e9e1b179901785d0ddf9", "pose": "sitting, big round eyes" },
-    "proud":    { "path": "references/proud.png",    "node": "20774:17756", "hash": "484d91da5927b9d53f89b93d2312cb256c870cef", "pose": "waving with wink" },
-    "neutral":  { "path": "references/neutral.png",  "node": "20774:17758", "hash": "2525d503090f1f6d6d4cca5e014038479ce07251", "pose": "standing, Qdrant logo on visor" },
-    "playful":  { "path": "references/playful.png",  "node": "20774:17792", "hash": "31ca18b9442e592a556249cf99573473564ac32d", "pose": "standing in red hoodie" },
-    "loving":   { "path": "references/loving.png",   "node": "20774:17768", "hash": "1f41f7da568b5c293afebe83c7c8252962179925", "pose": "arms open, heart eyes" },
-    "confused": { "path": "references/confused.png", "node": "20774:17762", "hash": "18b4d339b7bf0f42865eec59e32a7c69202936f9", "pose": "hand on helmet, question mark" },
-    "friendly": { "path": "references/friendly.png", "node": "20774:17766", "hash": "39080d44774113f3c21aed51c846172213cafb65", "pose": "sitting" },
-    "excited":  { "path": "references/excited.png",  "node": "20774:17764", "hash": "c314e8e75008d5e60b1f2f91c6308e0f7d73d0aa", "pose": "leaning, waving" },
-    "sad":      { "path": "references/sad.png",      "node": "20774:17746", "hash": "82ce08238a9b1567be508aa886719242dc04838f", "pose": "standing" },
-    "cheerful": { "path": "references/cheerful.png", "node": "20774:17748", "hash": "b7edb86b6bfb654cb8abba50926fe2219b854b55", "pose": "side look" },
-    "helpful":  { "path": "references/helpful.png",  "node": "20774:17750", "hash": "96046cb25884fc8e7d22c9bc653af898a117a77c", "pose": "standing, text on visor" },
-    "angry":    { "path": "references/angry.png",    "node": "20774:17752", "hash": "c862788a8c290494cfa33fef50d2b9cee31a5a1d", "pose": "arms crossed" }
+    "master": {
+      "path": "references/master.png",
+      "node": "20808:18496",
+      "hash": "d7e9dc09fc4e564c291875c93b87d7b00fd92359",
+      "pose": "standing front"
+    },
+    "happy": {
+      "path": "references/happy.png",
+      "node": "20774:17772",
+      "hash": "d7e9dc09fc4e564c291875c93b87d7b00fd92359",
+      "pose": "standing front"
+    },
+    "focused": {
+      "path": "references/focused.png",
+      "node": "20774:17770",
+      "hash": "7593ca3b0831ce7b3d6f59c16f11dd34aa958e5a",
+      "pose": "sitting with laptop"
+    },
+    "curious": {
+      "path": "references/curious.png",
+      "node": "20774:17754",
+      "hash": "dbf90495eee5aff4f371e9e1b179901785d0ddf9",
+      "pose": "sitting, big round eyes"
+    },
+    "proud": {
+      "path": "references/proud.png",
+      "node": "20774:17756",
+      "hash": "484d91da5927b9d53f89b93d2312cb256c870cef",
+      "pose": "waving with wink"
+    },
+    "neutral": {
+      "path": "references/neutral.png",
+      "node": "20774:17758",
+      "hash": "2525d503090f1f6d6d4cca5e014038479ce07251",
+      "pose": "standing, Qdrant logo on visor"
+    },
+    "playful": {
+      "path": "references/playful.png",
+      "node": "20774:17792",
+      "hash": "31ca18b9442e592a556249cf99573473564ac32d",
+      "pose": "standing in red hoodie"
+    },
+    "loving": {
+      "path": "references/loving.png",
+      "node": "20774:17768",
+      "hash": "1f41f7da568b5c293afebe83c7c8252962179925",
+      "pose": "arms open, heart eyes"
+    },
+    "confused": {
+      "path": "references/confused.png",
+      "node": "20774:17762",
+      "hash": "18b4d339b7bf0f42865eec59e32a7c69202936f9",
+      "pose": "hand on helmet, question mark"
+    },
+    "friendly": {
+      "path": "references/friendly.png",
+      "node": "20774:17766",
+      "hash": "39080d44774113f3c21aed51c846172213cafb65",
+      "pose": "sitting"
+    },
+    "excited": {
+      "path": "references/excited.png",
+      "node": "20774:17764",
+      "hash": "c314e8e75008d5e60b1f2f91c6308e0f7d73d0aa",
+      "pose": "leaning, waving"
+    },
+    "sad": {
+      "path": "references/sad.png",
+      "node": "20774:17746",
+      "hash": "82ce08238a9b1567be508aa886719242dc04838f",
+      "pose": "standing"
+    },
+    "cheerful": {
+      "path": "references/cheerful.png",
+      "node": "20774:17748",
+      "hash": "b7edb86b6bfb654cb8abba50926fe2219b854b55",
+      "pose": "side look"
+    },
+    "helpful": {
+      "path": "references/helpful.png",
+      "node": "20774:17750",
+      "hash": "96046cb25884fc8e7d22c9bc653af898a117a77c",
+      "pose": "standing, text on visor"
+    },
+    "angry": {
+      "path": "references/angry.png",
+      "node": "20774:17752",
+      "hash": "c862788a8c290494cfa33fef50d2b9cee31a5a1d",
+      "pose": "arms crossed"
+    }
   },
   "reference_selection": "Always send master first, then the pose's refs in order, then the emotion's ref if not already included, then the variant extra_ref. Max 4 images.",
-
   "finish": {
     "_note": "No backdrop. Trim to the character, add even transparent padding, export at a fixed long edge.",
     "padding_ratio": 0.06,
     "long_edge_px": 2048
   },
-
-  "review_checks": ["logo", "suit_trim", "helmet", "eyes", "proportions", "anatomy", "no_extras", "pose", "framing", "edges"],
-
+  "review_checks": [
+    "logo",
+    "suit_trim",
+    "helmet",
+    "eyes",
+    "proportions",
+    "anatomy",
+    "no_extras",
+    "pose",
+    "framing",
+    "edges"
+  ],
   "prompt_files": {
     "master": "prompts/master.txt",
     "detail_rewriter": "prompts/detail-rewriter.txt",
     "tweak": "prompts/tweak.txt",
     "review": "prompts/review.txt"
+  },
+  "custom_pose": {
+    "_rule": "A new pose the 12 presets don't have, described in the person's words (visual designer, 2026-12-10). Same character, same rules: the builder refuses what would change Qbot or add what the master prompt never allows. A small plain prop is fine, as the detail rewriter allows.",
+    "refs": [
+      "happy",
+      "curious"
+    ],
+    "refuse": {
+      "Text or logos": [
+        "text",
+        "word",
+        "words",
+        "letter",
+        "letters",
+        "number",
+        "numbers",
+        "sign that says",
+        "slogan",
+        "caption",
+        "logo",
+        "logos",
+        "brand",
+        "branded"
+      ],
+      "Another character": [
+        "another robot",
+        "second qbot",
+        "two qbots",
+        "astronaut",
+        "human",
+        "person",
+        "people",
+        "man",
+        "woman",
+        "kid",
+        "child",
+        "crowd",
+        "dog",
+        "cat",
+        "animal",
+        "friend",
+        "friends"
+      ],
+      "A changed character": [
+        "costume",
+        "outfit",
+        "dress",
+        "hat",
+        "cap",
+        "glasses",
+        "sunglasses",
+        "mask",
+        "wig",
+        "beard",
+        "mouth",
+        "nose",
+        "face paint",
+        "recolor",
+        "recolour",
+        "pink",
+        "blue suit",
+        "gold suit",
+        "black suit",
+        "bigger head",
+        "taller",
+        "realistic",
+        "human face"
+      ],
+      "A scene or background": [
+        "background",
+        "scene",
+        "on a beach",
+        "in a city",
+        "in space",
+        "on a planet",
+        "in an office",
+        "in a room",
+        "landscape",
+        "pattern behind"
+      ],
+      "Another art style": [
+        "cartoon",
+        "2d",
+        "flat style",
+        "flat illustration",
+        "anime",
+        "pixel",
+        "sketch",
+        "drawing",
+        "painting",
+        "watercolor",
+        "clay",
+        "low poly",
+        "vector style"
+      ],
+      "A glow or shadow": [
+        "glow",
+        "glowing outline",
+        "drop shadow",
+        "shadow under",
+        "neon outline"
+      ]
+    }
   }
 }

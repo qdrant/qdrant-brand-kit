@@ -208,7 +208,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Glows are indigo.",
-        text: "A website glow or light is indigo, behind the content and softer on light. The Space pattern's light keeps its blues. Never a glow or colored shadow in a design-system component, and Qbot keeps its own (design lead, 2026-11-16 and 11-30).",
+        text: "A website glow or light is indigo, behind the content and softer on light. The Space pattern's light keeps its blues. Never a glow or colored shadow in a design-system component, and Qbot never has one (design lead, 2026-11-16 and 11-30; Qbot, visual designer, 2026-12-10).",
       },
     ],
   },
