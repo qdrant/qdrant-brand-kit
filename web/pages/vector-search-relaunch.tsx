@@ -83,25 +83,32 @@ export function VectorSearchRelaunchPage() {
         visual={<CodePanel title="Terminal" code={runCommands} language="shell" className="w-[480px] max-w-full" />}
         visualFrame="none"
       />
-      {(version === "pillars" || version === "blend") && (
-        <>
-          {(version === "blend" ? blendSections : [pillars.speed, pillars.accuracy]).map((p) => (
-            <FeatureTabs
-              key={p.title}
-              header={{ kicker: "kicker" in p ? (p.kicker as string) : undefined, title: p.title, description: p.description }}
-              items={p.stages.map((i) => ({ ...engineTabs.items[i]!, ...(version === "blend" ? blendTabs[i] : {}), visual: tabVisuals[i] }))}
-            />
-          ))}
-          <FeatureGrid
-            header={{ kicker: version === "blend" ? undefined : pillars.deployment.kicker, title: deployChooser.title, description: deployChooser.description }}
-            items={deployChooser.items}
-            columns={3}
-            appearance="cards"
-            marker="icon"
-            tones="mixed"
+      {(version === "pillars" || version === "blend") && (() => {
+        // Blended renders the chooser after its first two sections (demand order); Pillars keeps it last.
+        const secs = version === "blend" ? blendSections : [pillars.speed, pillars.accuracy]
+        const tabs = (p: (typeof secs)[number]) => (
+          <FeatureTabs
+            key={p.title}
+            header={{ kicker: "kicker" in p ? (p.kicker as string) : undefined, title: p.title, description: p.description, action: "action" in p ? p.action : undefined }}
+            items={p.stages.map((i) => ({ ...engineTabs.items[i]!, ...(version === "blend" ? blendTabs[i] : {}), visual: tabVisuals[i] }))}
           />
-        </>
-      )}
+        )
+        const split = version === "blend" ? 2 : secs.length
+        return (
+          <>
+            {secs.slice(0, split).map(tabs)}
+            <FeatureGrid
+              header={{ kicker: version === "blend" ? undefined : pillars.deployment.kicker, title: deployChooser.title, description: deployChooser.description }}
+              items={deployChooser.items}
+              columns={3}
+              appearance="cards"
+              marker="icon"
+              tones="mixed"
+            />
+            {secs.slice(split).map(tabs)}
+          </>
+        )
+      })()}
       {version === "timeline" && (
         <>
           <Steps layout="row" header={{ title: eras.title, description: eras.description }} steps={eras.steps} />

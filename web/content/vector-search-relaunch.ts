@@ -139,10 +139,16 @@ export const blendHero = {
     "A vector search engine finds the items closest in meaning to a query. Qdrant makes that search composable: dense vectors, sparse vectors, metadata filters, multivectors, and custom scoring are building blocks you combine in each query. It is open source, written in Rust, and compiled to a single binary.",
   note: { text: "New to vector search?", link: { label: "Start With the Quickstart", href: "/documentation/quickstart/" } },
 }
+// Order (PMM, 2026-12-10) follows the FPO vector-search-engine primers (Nov 3, 2026: 56 accounts on calls, internal):
+// hybrid search for teams on a keyword engine first, then cost at vector scale (the second-largest theme), then
+// deployment (the page renders the chooser after the first two sections), then agents (Dec 4 and Dec 9 direction).
+// Facts: the quantization docs ("TurboQuant supports 4x to 32x compression, with strong recall across most embedding
+// models") and the Elasticsearch migration guide (the tool transfers the dense vectors and document fields). No query
+// performance under load: no benchmark with its conditions exists yet.
 export const blendSections = [
-  { title: "Add Meaning to the Keyword Search You Already Run", description: "Keyword search matches words. Vector search matches meaning. Run both in the same query and narrow the results with metadata filters. ACORN (November 2025) keeps filtered results accurate when several weak filters combine.", stages: [1, 0, 2] },
+  { title: "Add Meaning to the Keyword Search You Already Run", description: "Keyword search matches words. Vector search matches meaning. Run both in the same query and narrow the results with metadata filters. ACORN (November 2025) keeps filtered results accurate when several weak filters combine. Bring your vectors and document fields over with the Qdrant migration tool.", action: { label: "Read the Migration Guide", href: "/documentation/migrate-to-qdrant/from-elasticsearch/" } as Link, stages: [1, 0, 2] },
+  { title: "Fit Up to 32 Times More Vectors in the Same Memory", description: "TurboQuant (May 2026) compresses each vector 4 to 32 times and keeps recall strong across most embedding models. Pick the bit depth per collection, and since October 2026 store vectors as 8-bit or 16-bit datatypes. With PiPNN (preview, November 2026), build the HNSW graph 5 to 8 times faster than the default builder on datasets of about 1 million vectors.", stages: [4, 5] },
   { title: "Keep Every Retrieval Hop Fast and On Target for Your Agent", description: "An agent searches many times for one task, so the time each search takes adds up. Bayer found its deep agents far hungrier for search than its earlier systems. Recompose the query at each step: switch from dense to hybrid search, tighten a filter, or re-weight the scores. Maximal Marginal Relevance (July 2025) and Relevance Feedback Query (February 2026) each added a way to steer the results.", stages: [3] },
-  { title: "Control Memory and Index Build Time as Your Data Grows", description: "Store vectors at the bit depth you pick with TurboQuant (May 2026) and its 8-bit and 16-bit datatypes (October 2026). With PiPNN (preview, November 2026), build the HNSW graph 5 to 8 times faster than the default builder on datasets of about 1 million vectors.", stages: [4, 5] },
 ]
 // The coding agent stage joins the API and tools section: the page has no visual of the agent skills yet.
 // The Blended version's own tab copy, by engineTabs index (the tabs' links and visuals are shared): each tab is a
