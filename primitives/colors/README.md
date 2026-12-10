@@ -26,7 +26,6 @@ The Qdrant palette as tokens. The primitives come from the Figma file **Qdrant D
 
 - **Brand names:** `brand.amaranth` and `brand.indigo`, aliases of the two 600s (`--qd-color-brand-amaranth`, `--qd-color-brand-indigo`).
 - **Legacy accent steps** (`a100`, `a200`, `a400`, `a700`) in eight families are Material Design accents, kept in the JSON only for Qdrant Cloud while it runs on MUI. They're marked `$deprecated` and aren't in `colors.css`. Never use them in creatives or web work.
-- **`asset.mascotGlow`** `#976BFF`: Qbot's glow only ([`mascot/`](../../brand-assets/mascot/)), not part of the palette.
 
 Before 2026-11-12 the families were `primary` (red, main at 500) and `secondary` (violet, main at 500), plus Material colors for charts. The brand red and violet didn't change; they now sit at 600. The patterns keep the old names in their own token file (see [`patterns/`](../../brand-assets/patterns/)).
 

@@ -18,7 +18,7 @@
     1,
     0.9625
    ],
-   "glow": true
+   "glow": false
   },
   "cheerful": {
    "rect": [
@@ -63,7 +63,7 @@
     1,
     0.9625
    ],
-   "glow": true
+   "glow": false
   },
   "curious": {
    "rect": [
@@ -78,7 +78,7 @@
     1,
     0.9625
    ],
-   "glow": true
+   "glow": false
   },
   "proud": {
    "rect": [
@@ -93,7 +93,7 @@
     1,
     0.9625
    ],
-   "glow": true
+   "glow": false
   },
   "neutral": {
    "rect": [
@@ -108,7 +108,7 @@
     1,
     0.9625
    ],
-   "glow": true
+   "glow": false
   },
   "playful": {
    "rect": [
@@ -123,7 +123,7 @@
     1,
     0.9625
    ],
-   "glow": true
+   "glow": false
   },
   "confused": {
    "rect": [
@@ -153,7 +153,7 @@
     1,
     0.9625
    ],
-   "glow": true
+   "glow": false
   },
   "friendly": {
    "rect": [
@@ -168,7 +168,7 @@
     1,
     0.9625
    ],
-   "glow": true
+   "glow": false
   },
   "loving": {
    "rect": [
@@ -183,7 +183,7 @@
     1,
     0.9625
    ],
-   "glow": true
+   "glow": false
   },
   "focused": {
    "rect": [
@@ -198,7 +198,7 @@
     1,
     0.963
    ],
-   "glow": true
+   "glow": false
   },
   "happy": {
    "rect": [
@@ -213,7 +213,8 @@
     0.6464,
     0.9298
    ],
-   "glow": true
+   "glow": false
   }
- }
+ },
+ "_glow": "No glow on any mood since 2026-12-10 (visual designer): every glow flag is false."
 }

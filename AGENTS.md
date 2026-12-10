@@ -41,12 +41,12 @@ These rules are written for creatives. [`design-system/AGENTS.md`](design-system
 - Change an approved pattern, the logo or an approved part. Never redraw them.
 - Use Bold for titles, right-align text, mix alignments, or use more than two text sizes outside the headshot parts.
 - Put Qbot with headshots or with a generated image, or use two heroes.
-- Put Qbot between text blocks or over text, the logo or the button, or cut its face ([`guidelines/`](guidelines/) section 6). Use `.qd-mascot--glow` from `brand-assets/mascot/3d/mascot.css`, never your own glow; in print, no glow at all ([`guidelines/print/`](guidelines/print/) section 5).
+- Put Qbot between text blocks or over text, the logo or the button, or cut its face ([`guidelines/`](guidelines/) section 6). Never give Qbot a glow or drop shadow, in any medium (visual designer, 2026-12-10): use the plain PNG with `.qd-mascot` from `brand-assets/mascot/3d/mascot.css`.
 - Use an icon that isn't from Lucide, or put an icon in a button ([`brand-assets/icons/`](brand-assets/icons/)).
 - Use red as a background without the person's yes.
 - Show, recommend or deliver a creative that fails contrast or puts text, the logo, the button or a headshot outside the margins or story safe zones ([`guidelines/layout/checks.md`](guidelines/layout/checks.md)).
 - Resize the button to make room, use the monochrome Black logo, put the red brandmark on a red pattern, or mask a light-colored pattern ([`guidelines/`](guidelines/) sections 3, 4 and 11).
-- Generate an image the creative doesn't need. Space imagery (astronaut) is generated new for every creative that uses it, without asking. A new Qbot pose only when the person asks for one the approved poses don't have (visual designer, 2026-11-20).
+- Generate an image the creative doesn't need. Space imagery (astronaut) is generated new for every creative that uses it, without asking. A new Qbot pose only when the person asks for one the approved poses don't have (visual designer, 2026-11-20), 3D only, built with `brand-assets/mascot/3d/scripts/build-prompt.mjs` and sent to the Design Lab tool (2026-12-10).
 - Save working files, renders or photos inside this repo. Work in a folder outside it, with absolute paths.
 
 ## Changing the repo

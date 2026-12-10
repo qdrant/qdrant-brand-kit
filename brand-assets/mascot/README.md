@@ -1,6 +1,6 @@
 # Mascot
 
-Qbot, the Qdrant mascot, as a Design Lab primitive. Two styles, each a handoff package with its own README.
+Qbot, the Qdrant mascot. Two styles, each a handoff package with its own README.
 
 | Style | Folder | What it is |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Qbot, the Qdrant mascot, as a Design Lab primitive. Two styles, each a handoff p
 
 ## Notes
 
-- Design Lab has only the 3D mascot today. The 2D style isn't in its brand kit yet.
-- `3d/tool/` mirrors Design Lab's mascot files. See `3d/README.md` for where the two differ.
+- The Design Lab tool makes new 3D poses only (visual designer, 2026-12-10); the 2D style isn't in it. See `3d/README.md`.
+- **No glow or drop shadow on Qbot, ever** (visual designer, 2026-12-10).
+- `3d/tool/` keeps the old Design Lab app's mascot files for reference.
 - Unlike the other primitives, the mascot needs images: `references/` are model inputs. `previews/` and `samples/` are only for checking the look.
