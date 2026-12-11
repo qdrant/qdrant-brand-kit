@@ -584,7 +584,8 @@ def main():
                    "scale": a.print_scale,
                    "titleUsed": fmt.get("titleMin", fmt["title"]) if small else fmt["title"],
                    "supportingUsed": fmt.get("supportingMin", fmt["supporting"]) if small else fmt["supporting"],
-                   "titleCover": fmt.get("titleCover", round(1.45 * fmt["title"]))}
+                   "titleCover": fmt.get("titleCover", round(1.45 * fmt["title"])),
+                   "cardBodyUsed": (fmt.get("cardBodyMin") if small else fmt.get("cardBody"))}
     m_px = {"x": (bleed + margin) * PX_PER_MM, "top": (bleed + margin) * PX_PER_MM,
             "bottom": (bleed + margin + hidden) * PX_PER_MM}
     folds_px = []
@@ -602,7 +603,8 @@ def main():
     }
     if type_pt:
         params["type"] = {"titlePx": type_pt["titleUsed"] / PT_PER_PX, "supportingPx": type_pt["supportingUsed"] / PT_PER_PX,
-                          "titleCoverPx": type_pt["titleCover"] / PT_PER_PX}
+                          "titleCoverPx": type_pt["titleCover"] / PT_PER_PX,
+                          "cardBodyPx": (type_pt["cardBodyUsed"] or type_pt["supportingUsed"]) / PT_PER_PX}
 
     page = os.path.abspath(a.page)
     root = os.path.abspath(a.root) if a.root else os.path.dirname(page)

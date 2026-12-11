@@ -96,6 +96,7 @@ Sizes are in pt. Two kinds of printed piece, two type systems (visual designer, 
 | Poster A1 | Title 160 pt, supporting 64 pt | the same |
 | Roll-up 850 × 2000 | Title 160 pt, supporting 64 pt | the same |
 
+- **Cards** (visual designer, 2026-12-11): the card heading takes the supporting size and the card body the format's `cardBody`, one step down (A4 and Letter 16 pt, A5 12 pt, A6 10 pt; never under 10 pt, the reversed-text minimum). `review/print.py` applies it to `.qd-card-body`.
 - **Front covers** (visual designer, 2026-11-20): when a front holds only the logo, the title and the image (a two-sided piece, see section 3), the title is about **1.45 × the title size** (`titleCover`, snapped to the nearest step; A6: 32 pt, H5) and takes the calm sky's width. Use `.qd-title--cover`.
 - **Solid pieces** use the solid sizes. From testing: A4 at 12 pt looked empty and 22 pt slightly big in cards; A5 worked anywhere from 10.5 to 15.5 pt.
 - **Space-imagery pieces** use the same sizes, or smaller down to the smallest ones when that's what keeps all text in the calm sky (section 3). `review/print.py --print-scale small` uses them.

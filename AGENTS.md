@@ -41,7 +41,7 @@ They're the brand's defaults, not a wall (visual designer, 2026-12-11): a person
 
 - Invent content (copy, dates, speakers, links). Write copy only when asked.
 - Change an approved pattern, the logo or an approved part. Never redraw them.
-- Use Bold for titles, right-align text, mix alignments, or use more than two text sizes outside the headshot parts.
+- Use Bold for titles, right-align text, mix alignments, or use more than two text sizes outside the headshot parts and the card body in cards ([`primitives/typography/`](primitives/typography/), 2026-12-11).
 - Put Qbot with headshots or with a generated image, or use two heroes.
 - Put Qbot between text blocks or over text, the logo or the button, or cut its face ([`guidelines/`](guidelines/) section 6). Never give Qbot a glow or drop shadow, in any medium (visual designer, 2026-12-10): use the plain PNG with `.qd-mascot` from `brand-assets/mascot/3d/mascot.css`.
 - Use an icon that isn't from Lucide, or put an icon in a button ([`brand-assets/icons/`](brand-assets/icons/)).

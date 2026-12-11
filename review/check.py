@@ -207,7 +207,7 @@ def check_one(m, rules):
         ext = lambda k: cr[k].get("$extensions", {}).get("qdrant", {})
         val = lambda k: px(ext(k).get(shape, cr[k]["$value"]))
         sizes = sorted({round(t["fontSize"], 1) for t in main}, reverse=True)
-        add("Two text sizes", len(sizes) <= 2, f"sizes used: {sizes} px (button and speaker parts not counted)",
+        add("Two text sizes", len(sizes) <= 2, f"sizes used: {sizes} px (button, speaker parts and card body not counted)",
             "guidelines §11 rule 6")
         if main:
             top = max(t["fontSize"] for t in main)
@@ -252,6 +252,21 @@ def check_one(m, rules):
                     add("Title at least 1.6 x supporting", top / max(others) >= 1.6 - 0.02,
                         f"title {top:.1f} px / supporting {max(others):.1f} px = {top / max(others):.2f}",
                         "typography README, Size up when there's room")
+            # Cards in marketing materials (visual designer, 2026-12-11): the card body is one step below the
+            # supporting size (40 under 48, 48 under 56, 56 under 64; print: the format's cardBody in pt).
+            card_body = sorted({round(t["fontSize"], 1) for t in texts if t["role"] == "card-body"})
+            if card_body:
+                if ptype and ptype.get("cardBodyUsed"):
+                    want_cb = [ptype["cardBodyUsed"] * m["print"]["dpi"] / 72]
+                elif ptype:
+                    want_cb = [ptype["supportingUsed"] * m["print"]["dpi"] / 72]
+                else:
+                    down = {48: 40, 56: 48, 64: 56}
+                    sup = [round(x / u) for x in others] or [round(val("supporting"))]
+                    want_cb = [down.get(min(down, key=lambda k: abs(k - x)), 40) * u for x in sup]
+                add("Card body one step down", len(card_body) == 1 and any(abs(card_body[0] - w) <= 1.5 for w in want_cb),
+                    f"card body {card_body} px; wanted {', '.join(f'{w:.1f}' for w in want_cb)} px",
+                    "typography README, Cards in marketing materials")
             bad_case = []
             for t in titles:
                 condensed = "Condensed" in t.get("family", "") or t["stretch"] not in ("100%", "normal")

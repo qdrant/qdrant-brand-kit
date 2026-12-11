@@ -143,7 +143,7 @@ Padding, fill and border, all from tokens. Pick the style by intent. The design 
 | Class | What it is | When |
 | --- | --- | --- |
 | `.qd-box` | Plain: padding only, no fill or border | Default. Most text sits straight on the canvas |
-| `.qd-box--card` | Fill one elevation step lighter (`background.raised`) with a thin `border.on-dark` | A stat, a quote, a speaker: something that should read as one unit |
+| `.qd-box--card` | Fill one elevation step lighter (`background.raised`) with a thin `border.on-dark` | A stat, a quote, a speaker: something that should read as one unit. A feature card in marketing materials stacks icon, heading and body (`qd-stack qd-stack--tight` on the card; sizes in [`primitives/typography/`](../../primitives/typography/), "Cards in marketing materials", visual designer, 2026-12-11) |
 | `.qd-box--outline` | Border only, no fill | Cells of a bento grid. Inside `.qd-grid--joined` they share their lines |
 | `.qd-box--light-card` | Light fill (`background.light-surface`), dark text (`text.on-light`, body `text.body-on-light`), divider `border.on-light` | Text over a full-bleed pattern, like the Get-the-Guide ads (Figma 18921:37171). Only on a pattern, never nested |
 
