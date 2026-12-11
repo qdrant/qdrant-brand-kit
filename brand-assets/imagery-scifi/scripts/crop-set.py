@@ -175,7 +175,7 @@ def measure(layout, sizes, side_mode=False):
         if side == "left":
             v = max(b["x"] + b["w"] for b in col) / c["w"] + GAP
         elif side_mode and 0.85 <= c["w"] / c["h"] < 1.4:
-            # The heading in the left columns, the image on the right (visual designer, 2026-12-11).
+            # A single square (--single-square): keep the render, checked letter by letter against the subject (visual designer, 2026-12-11).
             png = os.path.splitext(f)[0] + ".png"
             if os.path.exists(png):
                 side_heading.setdefault(label, []).append(png)
