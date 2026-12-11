@@ -738,7 +738,7 @@ def main():
             color_note = f"Converted to CMYK with {icc_name} (PDF/X-{a.pdfx})."
             if HAVE_PIKEPDF:
                 fills = finish_print_pdf(final_pdf, icc, a.pdfx, name, trim, bleed, rich_black and rich_black["cmyk"])
-                if booth:
+                if rich_black is not None:  # only when the rich black is on: a colored base has none (crash fix, 2026-12-10)
                     rich_black["fills"] = fills
             elif booth:
                 color_note = "pikepdf is needed for a booth's rich black and PDF/X-4 (pip install pikepdf)."

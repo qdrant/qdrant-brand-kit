@@ -13,7 +13,7 @@ right half and low, open sky on the left and at the top). For each size this scr
   3. if the text area is short of sky, extends the sky on that side first (extend-sky.py, no AI):
      the original pixels never change, only plain sky is added;
   4. fails the size if the subject would still sit in the text area or touch the crop edge: then the
-     image is wrong for the set. Pick another option or generate again; never cover it with a mask.
+     image is wrong for the set. Generate again; never cover it with a mask.
   5. --single-square, for one square on its own (a Luma cover, one square post) built with the logo
      top-left and the heading at the bottom-left in 5 of the 6 columns (visual designer, 2026-12-11): it
      zooms into the image around the subject (its center across, its top), so the astronaut grows and may run off the
@@ -227,7 +227,7 @@ def main():
     ap.add_argument("--no-text", action="store_true", help="the images carry no text: only trim to each size around the subject")
     ap.add_argument("--request", help="the Design Lab request JSON (from build-prompt.mjs) the master was made from: saved in the set file")
     ap.add_argument("--job", help="the Design Lab job_id of the master (get_images gives it back later)")
-    ap.add_argument("--asset", help="the Design Lab asset_id of the option used as the master")
+    ap.add_argument("--asset", help="the Design Lab asset_id of the image used as the master")
     ap.add_argument("--from", dest="from_set", help="an earlier set file (<name>.set.json): reuses its subject box, text areas and request, to add a size or new copy without generating again")
     ap.add_argument("--lock", action="store_true", help="with --from: keep the earlier crops exactly for the sizes it already has (an event series where only the city or date changes)")
     ap.add_argument("--single-square", dest="side_heading", action="store_true", help="one square size only, its --layout renders built with the logo top-left and the heading at the bottom-left in 5 of 6 columns: zooms in so the astronaut is as big as the text allows, and every letter must keep the section gap from the subject (visual designer, 2026-12-11)")
