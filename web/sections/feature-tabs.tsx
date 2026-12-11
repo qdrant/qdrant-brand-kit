@@ -187,8 +187,9 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
             {items.map((item, i) => {
               const on = i === active
               return (
-                <button key={item.title} type="button" role="tab" aria-selected={on} aria-controls={panelId} tabIndex={on ? 0 : -1} onClick={() => setActive(i)} className={tabClass(on)}>
+                <button key={item.title} type="button" role="tab" aria-selected={on} aria-controls={panelId} tabIndex={on ? 0 : -1} onClick={() => setActive(i)} className={cn(tabClass(on), "relative overflow-hidden")}>
                   {item.tag ?? item.title}
+                  {on && playing && <span key={active} aria-hidden className="web-tab-progress absolute inset-x-0 bottom-0 mt-0" style={{ animationDuration: `${autoplay}ms` }} />}
                 </button>
               )
             })}

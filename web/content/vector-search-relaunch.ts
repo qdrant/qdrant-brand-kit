@@ -535,14 +535,18 @@ export const blendCta = { ...vectorCta, title: "See Why Engineers Love Qdrant", 
 // each half stands alone; phrases the next sentence repeats said once (hybrid tab's "keyword search", Rust Core's "memory",
 // the shapes intro's "retrieval need"). Builders reframed as the start step before Start Free: heading and description as
 // the reader's choice of starting point, tags as gains and titles as feature plus gain (line-edits 4).
+// (Meina, Dec 11, the "Page that teaches and sells" recipe on this section): heading from Meina's "check out our developer toolkit",
+// noun-led (Neil, Dec 10: no leading verb) and third person, the category's "get started" without its "you" and no unbaselined "Quick" (sense-of-style 3); clients as the docs list
+// them (documentation/interfaces); Cloud Inference text from the course ("you send raw text or images, and Qdrant creates the
+// vectors and stores them"); skills "think like a solutions architect" (agentic-tools/skills); each title says its point once.
 export const blendBuilders = {
-  title: "A Quick Path to a First Search",  // no leading verb (Neil, Dec 10); the start step before Start Free (Meina, Dec 11: sellucation 12, linear-flow 1)
-  description: "Pick the starting point that fits how the team works: code, the Web UI, embeddings inside the cluster, or a coding agent.",
+  title: "The Qdrant Developer Toolkit",  // no leading verb (Neil, Dec 10); the start step before Start Free (Meina, Dec 11: sellucation 12, linear-flow 1)
+  description: "Pick your entry point: code, the Web UI, embeddings inside the cluster, or a coding agent.",
   items: [
-    { tag: "Code in Any Language", title: "Official Clients Put the API in Your Language", text: "Call Qdrant over REST or gRPC, or with an official client such as Python or TypeScript.", link: { label: "Learn More About the Qdrant API", href: "https://api.qdrant.tech/api-reference" } },
-    { tag: "Data at a Glance", title: "The Web UI Shows Your Data Point by Point", text: "On a local or a Cloud deployment, browse collections, run vector and filter queries, and inspect each point's payload and vector.", link: { label: "Learn More About the Web UI", href: "/documentation/web-ui/" } },
-    { tag: "Embeddings in the Cluster", title: "Cloud Inference Creates Embeddings Inside Qdrant Cloud", text: "Create text and image embeddings inside your Qdrant Cloud cluster. Qdrant-hosted models are free on every Managed Cloud cluster. Free-tier clusters get a subset of those models.", link: { label: "Learn More About Cloud Inference", href: "/documentation/inference/cloud-inference/" } },
-    { tag: "Help From Your Agent", title: "Agent Skills Bring Qdrant Know-How to Your Coding Agent", text: "Load Qdrant's agent skills in Claude Code, Codex, Cursor, or OpenCode. Your agent can then diagnose and tune search speed, memory use, and relevance the way a solutions architect would. Connect the Qdrant Model Context Protocol (MCP) servers so it can also search the docs and manage Qdrant Cloud clusters.", link: { label: "Learn More About Agent Skills", href: "/documentation/agentic-tools/skills/" }, links: [{ label: "Learn More About the Qdrant MCP Servers", href: "/documentation/qdrant-mcp/" }] },
+    { tag: "Code in Any Language", title: "Qdrant in Your Language of Choice", text: "Call Qdrant over REST or gRPC, or use an official client for Python, TypeScript, Rust, Go, .NET, or Java.", link: { label: "Learn More About the Qdrant API", href: "https://api.qdrant.tech/api-reference" } },
+    { tag: "Data at a Glance", title: "The Web UI Shows the Data Point by Point", text: "On a local or a Cloud deployment, browse collections, run vector and filter queries, and inspect each point's payload and vector.", link: { label: "Learn More About the Web UI", href: "/documentation/web-ui/" } },
+    { tag: "Embeddings Next to the Data", title: "Cloud Inference Creates Embeddings Inside Qdrant Cloud", text: "Send raw text or images, and Qdrant creates and stores the vectors. Qdrant-hosted models are free on every Managed Cloud cluster. Free-tier clusters get a subset of those models.", link: { label: "Learn More About Cloud Inference", href: "/documentation/inference/cloud-inference/" } },
+    { tag: "Help From an Agent", title: "Agent Skills Teach a Coding Agent to Tune Qdrant", text: "Load Qdrant's agent skills in Claude Code, Codex, Cursor, or OpenCode. Your agent then works like a solutions architect: it diagnoses and tunes search speed, memory use, and relevance. Connect the Qdrant Model Context Protocol (MCP) servers so it can also search the docs and manage Qdrant Cloud clusters.", link: { label: "Learn More About Agent Skills", href: "/documentation/agentic-tools/skills/" }, links: [{ label: "Learn More About the Qdrant MCP Servers", href: "/documentation/qdrant-mcp/" }] },
   ] as Feature[],
 }
 

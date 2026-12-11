@@ -65,6 +65,10 @@ export function VectorSearchRelaunchPage() {
   // Blended is the version on show (PMM, 2026-12-09). The other three stay in the file: set SHOW_VERSIONS to bring the
   // switcher back.
   const [version, setVersion] = React.useState<Version>("blend")
+  // (Neil, Dec 10; Meina, Dec 11): the tabs across the top can advance on their own. Off by default, behind the review
+  // tray's switch, for the reviewers to pick (proposal).
+  const [tabAutoplay, setTabAutoplay] = React.useState(false)
+  const topAutoplay = tabAutoplay ? 8000 : undefined
   const tabVisuals = [
     // Code first, then the results (PMM, 2026-12-10): the concept diagrams stay on the home page.
     <FlipVisual key="filter" faces={[{ label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
@@ -145,6 +149,7 @@ export function VectorSearchRelaunchPage() {
             layout="top"
             header={{ title: buildingBlocks.title, description: buildingBlocks.description, layout: "split-top" }}
             items={buildingBlocks.items}
+            autoplay={topAutoplay}
             stage={(active) => <SearchStage active={active} />}
           />
           {/* (Neil, Dec 10): deployment in one viewport for the platform team. (Meina, Dec 10): its points as vertical
@@ -163,7 +168,7 @@ export function VectorSearchRelaunchPage() {
               the active item's text on the left, its visual on the right. No autoplay. */}
           {(() => {
             const items = blendResearch.rows.map((row, i) => ({ ...row, visual: researchVisuals[row.id!] ?? tabVisuals[i + 4] }))
-            return <FeatureTabs layout="top" visual={items[0]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
+            return <FeatureTabs layout="top" autoplay={topAutoplay} visual={items[0]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
           })()}
           <CaseStudies header={{ title: blendResults.title }} items={blendResults.items} />
         </>
@@ -207,7 +212,7 @@ export function VectorSearchRelaunchPage() {
             <CodePanel key="skills" title="Terminal" code={agentSkillsCode} language="shell" className="w-[552px] max-w-full rounded-none border-0" />,
           ]
           const items = blendBuilders.items.map((item, i) => ({ ...item, visual: visuals[i], visualFrame: i === 1 ? ("none" as const) : undefined }))
-          return <FeatureTabs layout="top" visual={items[0]?.visual} header={{ title: blendBuilders.title, description: blendBuilders.description, layout: "split" }} items={items} />
+          return <FeatureTabs layout="top" autoplay={topAutoplay} visual={items[0]?.visual} header={{ title: blendBuilders.title, description: blendBuilders.description, layout: "split" }} items={items} />
         })()
       ) : (
         <FeatureTabs
@@ -218,6 +223,16 @@ export function VectorSearchRelaunchPage() {
       )}
       <Cta layout="centered" {...(version === "blend" ? blendCta : vectorCta)} />
       <Footer variant="full" {...footer} />
+      {version === "blend" && (
+        <div className="web-tray fixed bottom-4 left-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
+          <span className="px-1 text-muted-foreground">Tab autoplay</span>
+          {([false, true] as const).map((on) => (
+            <button key={String(on)} type="button" aria-pressed={tabAutoplay === on} onClick={() => setTabAutoplay(on)} className={cn(tabClass(tabAutoplay === on), "px-2 py-1 text-xs")}>
+              {on ? "On" : "Off"}
+            </button>
+          ))}
+        </div>
+      )}
       {SHOW_VERSIONS && (
         <div className="web-tray fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
         <span className="px-1 text-muted-foreground">Version</span>
