@@ -14,10 +14,12 @@ right half and low, open sky on the left and at the top). For each size this scr
      the original pixels never change, only plain sky is added;
   4. fails the size if the subject would still sit in the text area or touch the crop edge: then the
      image is wrong for the set. Pick another option or generate again; never cover it with a mask.
-  5. --side-heading, for a single square (a Luma cover, one square post) built with the heading in the
-     left 4 columns (visual designer, 2026-12-11): the image is used whole, as composed, and the check is on the real
-     shapes, not boxes: every letter and the logo keep at least the section gap (48 px at 1080) from the
-     subject's pixels. Only when the run has that one square size; in a set the heading stays on top.
+  5. --single-square, for one square on its own (a Luma cover, one square post) built with the logo
+     top-left and the heading at the bottom-left in 5 of the 6 columns (visual designer, 2026-12-11): it
+     zooms into the image around the subject (its center across, its top), so the astronaut grows and may run off the
+     bottom and right edges (at most CUT_MAX of the subject cut on each side), as far as the text allows. The check is on the real shapes, not boxes: every letter and the logo keep at
+     least the section gap (48 px at 1080) from the subject's pixels. Look at the render: the helmet and
+     the reaching hand must stay whole. Only for one square size; in a set the heading stays on top.
   6. a size wider than 5:1 (728x90, 320x50) can't show the figure, so it gets a full-width band of the
      same image, clear of the figure: calm sky on its left 75% for the row of logo, title and button, and
      the image's light, planet or ground on the right (visual designer, 2026-12-11). Same image, no pattern.
@@ -60,7 +62,9 @@ BANNER = 2.5       # from 2.5:1 the size needs an image made for it (build-promp
 STORY_SAFE = (192 / 1920, 256 / 1920)  # story top and bottom safe zones (layout.tokens.json)
 MAX_SKY = 0.35     # added sky is at most 35% of a crop (tested 2026-12-10: heavy copy on square and X needs it)
 GAP = 0.04         # about one section gap between the text and the subject
-SIDE_GAP = 48 / 1080  # side heading: the square's section gap between any letter and the subject (visual designer, 2026-12-11)
+SIDE_GAP = 48 / 1080  # single square: the square's section gap between any letter and the subject (visual designer, 2026-12-11)
+CUT_MAX = 0.15     # single square: the most of the subject's box the bottom or right edge may cut
+ZOOMS = [1.0 + 0.1 * i for i in range(11)]  # single square: zooms tried, 1.0 to 2.0
 
 
 def side_for(w, h, text):
@@ -226,7 +230,7 @@ def main():
     ap.add_argument("--asset", help="the Design Lab asset_id of the option used as the master")
     ap.add_argument("--from", dest="from_set", help="an earlier set file (<name>.set.json): reuses its subject box, text areas and request, to add a size or new copy without generating again")
     ap.add_argument("--lock", action="store_true", help="with --from: keep the earlier crops exactly for the sizes it already has (an event series where only the city or date changes)")
-    ap.add_argument("--side-heading", action="store_true", help="one square size only, its --layout renders built with the heading in the left 4 of 6 columns: the image is used whole and every letter must keep the section gap from the subject (visual designer, 2026-12-11)")
+    ap.add_argument("--single-square", dest="side_heading", action="store_true", help="one square size only, its --layout renders built with the logo top-left and the heading at the bottom-left in 5 of 6 columns: zooms in so the astronaut is as big as the text allows, and every letter must keep the section gap from the subject (visual designer, 2026-12-11)")
     ap.add_argument("--max-sky", type=float, default=MAX_SKY, help="most added sky as a share of a crop (default 0.35)")
     ap.add_argument("--layout", help="folder of review/render.py JSONs of the creatives, built first on plain sky (every copy variant): each size keeps clear where its text really ends, plus a gap")
     a = ap.parse_args()
@@ -246,10 +250,10 @@ def main():
     sizes = [s.strip() for s in a.sizes.split(",") if s.strip()]
     if a.side_heading and (len(sizes) != 1 or not a.layout):
         # A set crops every size from one image: the heading stays on top there.
-        raise SystemExit("--side-heading is only for one square size, with --layout renders of it: in a set the heading goes on top")
+        raise SystemExit("--single-square is only for one square size, with --layout renders of it: in a set the heading goes on top")
     area, corners, side_heading = measure(a.layout, sizes, a.side_heading) if a.layout and not a.no_text else ({}, {}, {})
     if a.side_heading and not side_heading:
-        raise SystemExit("--side-heading needs a square size and its render (.png next to the .json) in --layout")
+        raise SystemExit("--single-square needs a square size and its render (.png next to the .json) in --layout")
     if prev:
         # New copy measured now wins; otherwise the earlier text areas and corner buttons are reused.
         for k, v in prev.get("text_areas", {}).items():
@@ -284,11 +288,48 @@ def main():
         img, s, added = master, subj, 0
         sky_sides = {}
         if label in side_heading:
-            # One square, the heading in the left columns: the image whole, checked on the real shapes.
-            box = window(W, H, r, s, "none")
-            why, closest = side_check(master.crop(tuple(round(v) for v in (box[0], box[1], box[0] + box[2], box[1] + box[3]))),
-                                      (s[0] - box[0], s[1] - box[1], s[2] - box[0], s[3] - box[1]), side_heading[label], (tw, th))
-            entry = {"size": label, "text_side": "side-heading", "closest_px": round(closest) if closest is not None else None,
+            # One square on its own (visual designer, 2026-12-11): zoom in around the subject's top-left so
+            # the astronaut grows, letting the bottom and right edges cut at most CUT_MAX of it, as far as
+            # the text allows (checked on the real shapes), then one step back for room.
+            full = window(W, H, r, s, "none")
+            # Anchored on the subject's top; across, the frame slides from the subject centered toward the
+            # left until the heading is clear (the framing picked on the test, 2026-12-11).
+            ax, ay = ((s[0] + s[2]) / 2 - full[0]) / full[2], (s[1] - full[1]) / full[3]
+            sw, sh = s[2] - s[0], s[3] - s[1]
+            tries = []
+            for k in ZOOMS:
+                w = full[2] / k
+                h = w / r
+                if w < tw:
+                    break  # would be upscaled
+                y = min(max(0, s[1] - ay * h), H - h)
+                if s[1] < y + EDGE * h:
+                    tries.append((k, (0, y, w, h), "the subject touches the top edge, where nothing may be cut", None, 0))
+                    break
+                # Slide the frame from the subject centered toward the left (the right edge cutting more),
+                # and keep the first position that clears the heading: the least cut that works.
+                x0 = min(max(0, (s[0] + s[2]) / 2 - ax * w), W - w)
+                best = None
+                for x in sorted({min(max(0, x0 - d * w), W - w) for d in (0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.15)}, reverse=True):
+                    cut = max((s[2] - (x + w)) / sw, (s[3] - (y + h)) / sh, 0)
+                    if cut > CUT_MAX or s[0] < x + EDGE * w:
+                        continue
+                    c = master.crop((round(x), round(y), round(x + w), round(y + h)))
+                    cs = (s[0] - x, s[1] - y, min(s[2], x + w) - x, min(s[3], y + h) - y)
+                    why_k, closest_k = side_check(c, cs, side_heading[label], (tw, th))
+                    best = (k, (x, y, w, h), why_k, closest_k, cut)
+                    if not why_k:
+                        break
+                if best is None:
+                    break  # every position cuts too much: bigger zooms will too
+                tries.append(best)
+            # Zooming in moves the astronaut out from under the heading, so the gap grows: keep every
+            # zoom that passes and take the biggest (chosen on the test, 2026-12-11).
+            ok = [t for t in tries if not t[2]]
+            pick = ok[-1] if ok else ( (tries[-1] if tries else (1.0, full, "no zoom keeps the subject within the cut limit", None, 0)))
+            k, box, why, closest, cut = pick
+            entry = {"size": label, "text_side": "single-square", "zoom": round(k, 2), "subject_cut": round(cut, 3),
+                     "closest_px": round(closest) if closest is not None else None,
                      "crop": [round(v) for v in box], "sky_added_px": 0, "sky": {}, "pass": why is None}
             if why:
                 entry["why"] = why
@@ -297,7 +338,7 @@ def main():
                 x, y, w, h = box
                 master.crop((round(x), round(y), round(x + w), round(y + h))).resize((tw, th), Image.LANCZOS).save(os.path.join(a.out, f"{a.name}_{label}.png"))
             report["sizes"].append(entry)
-            print(f"{label:>10}  {'pass' if not why else 'FAIL'}  side heading, crop {entry['crop']}" + (f", {closest:.0f} px from the subject" if closest is not None else "") + (f"  ({why})" if why else ""))
+            print(f"{label:>10}  {'pass' if not why else 'FAIL'}  single square, zoom {k:.1f}, subject cut {100 * cut:.0f}%, crop {entry['crop']}" + (f", {closest:.0f} px from the subject" if closest is not None else "") + (f"  ({why})" if why else ""))
             continue
         if r > MAX_RATIO and side != "none":
             # Too wide for the figure: a band of the same image without it (visual designer, 2026-12-11).
