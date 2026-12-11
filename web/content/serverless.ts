@@ -7,7 +7,7 @@ import type { Link } from "./site"
 
 export const serverlessHero = {
   kicker: "Early Access",
-  title: "Qdrant Serverless: Vector Search for Multitenant Apps With No Capacity Planning",
+  title: "Serverless Vector Search for Multitenant Apps",
   description:
     "Give every tenant its own collection, and Qdrant manages the capacity. Create collections, load vectors, and search with the same Query API you use on Qdrant Cloud. Tell us about your workload to join early access.",
   primary: { label: "Join the Waitlist", href: "#form" } as Link,
@@ -17,7 +17,7 @@ export const serverlessHero = {
 export const serverlessWhat = {
   title: "What Is Qdrant Serverless?",
   description:
-    "Qdrant Serverless is built for multitenant applications, with no node sizes, shard counts, or capacity to plan. It runs the Qdrant engine, with filterable HNSW, hybrid search, and multivectors through the same Query API. When a tenant outgrows Serverless, you can move it to a dedicated cluster and keep your query code.",
+    "Qdrant Serverless is built for multitenant applications, with no node sizes, shard counts, or capacity to plan. It runs the Qdrant engine, with filterable HNSW, hybrid search, and multivectors through the same Query API.",
 }
 
 export const serverlessFaq = {
