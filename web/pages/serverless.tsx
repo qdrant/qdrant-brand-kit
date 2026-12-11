@@ -36,7 +36,6 @@ export function ServerlessPage() {
         header={serverlessWhat}
         use={serverlessFit.use}
         avoid={serverlessFit.avoid}
-        note={serverlessFit.note}
       />
       <SignupForm
         id="form"
