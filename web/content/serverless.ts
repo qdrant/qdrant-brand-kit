@@ -7,7 +7,7 @@ import type { Link } from "./site"
 
 export const serverlessHero = {
   kicker: "Early Access",
-  title: "Qdrant Serverless: Vector Search for Multitenant Apps With No Capacity Planning",
+  title: "Serverless Vector Search for Multitenant Apps",
   description:
     "Give every tenant its own collection, and Qdrant manages the capacity. Create collections, load vectors, and search with the same Query API you use on Qdrant Cloud. Tell us about your workload to join early access.",
   primary: { label: "Join the Waitlist", href: "#form" } as Link,
