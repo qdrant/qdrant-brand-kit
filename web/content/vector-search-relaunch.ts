@@ -160,7 +160,9 @@ export const searchShapes = {
   tag: "Search Workloads",
   title: "Search Comes in Every Shape and Size",
   description:
-    "Users and agents ask their data different kinds of questions, and each kind of question has a different retrieval need. Many apps ask several at once.",
+    "Users and agents ask their data different kinds of questions, and each kind has a different retrieval need. Qdrant is vector-first because vectors can carry all of them: sparse vectors for keywords, dense vectors for meaning, and multimodal vectors for images and text.",
+  // The "why vectors" beat (Neil and Daniel, Dec 10, 3pm: why vector-first, without explaining embedding models).
+  link: { label: "Read What a Vector Database Is", href: "/articles/what-is-a-vector-database/" },
   items: [
     { icon: "Type", title: "Keyword Search", text: "Match exact terms, such as product codes, names, and error messages." },
     { icon: "Sparkles", title: "Semantic Search", text: "Match meaning, so a search for running shoes also finds trail sneakers." },
@@ -196,11 +198,11 @@ export const buildingBlocks = {
   description:
     "Each feature works on the same index, and the Query API mixes them from one query to the next, so an agent can recompose its search at every step.",
   items: [
-    { id: "hybrid-search", tag: "Hybrid Search", title: "Meaning Added to Keyword Search", text: "Keyword search matches words. Vector search matches meaning. Hybrid search runs both: a keyword search, with sparse vectors or BM25, beside a dense vector search, and Qdrant fuses the results into one ranking.", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" } },
-    { id: "filtering", tag: "Filtered Search", title: "Filters Inside the Graph Walk", text: "Filtering before the search breaks links in the graph, and filtering after it can leave too few results. Qdrant's filterable HNSW adds extra links between points that share a value in a metadata field, so a filtered search still has a connected graph to walk to its nearest matches.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" } },
-    { id: "score-boosting", tag: "Score Boosting", title: "Business Rules in the Score", text: "Write a formula into the query that boosts payload matches, reads stored scores such as ratings, and decays by recency.", link: { label: "Learn More About Score Boosting", href: "/documentation/search/search-relevance/" } },
-    { id: "mmr", tag: "MMR", title: "Variety in the Top Results", text: "Maximal Marginal Relevance trades some relevance for variety, so the top results show more than one kind of match.", link: { label: "Learn More About MMR", href: "/documentation/search/search-relevance/" } },
-    { id: "multivectors", tag: "Multivectors", title: "Documents Scored on Their Best-Matching Parts", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings. Qdrant then scores each document on the parts that match the query best.", link: { label: "Learn More About Multivectors", href: "/documentation/manage-data/vectors/#multivectors" } },
+    { id: "hybrid-search", tag: "Hybrid Search", title: "Meaning Added to Keyword Search", text: "Keyword search matches words. Vector search matches meaning. Hybrid search runs both: a keyword search, with sparse vectors or BM25, beside a dense vector search, and Qdrant fuses the results into one ranking.", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Hybrid Search Article", href: "/articles/hybrid-search/" }] },
+    { id: "filtering", tag: "Filtered Search", title: "Filters Inside the Graph Walk", text: "Qdrant's filterable HNSW adds links between points that share a metadata value, so a filtered search still has a connected graph to walk to its nearest matches.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" }, links: [{ label: "Read the Filtering Article", href: "/articles/vector-search-filtering/" }] },
+    { id: "score-boosting", tag: "Score Boosting", title: "Business Rules in the Score", text: "Write a formula into the query that boosts payload matches, reads stored scores such as ratings, and decays by recency.", link: { label: "Learn More About Score Boosting", href: "/documentation/search/search-relevance/" }, links: [{ label: "Read Rethink Reranking", href: "/blog/rethink-reranking/" }] },
+    { id: "mmr", tag: "MMR", title: "Variety in the Top Results", text: "Maximal Marginal Relevance trades some relevance for variety, so the top results show more than one kind of match.", link: { label: "Learn More About MMR", href: "/documentation/search/search-relevance/" }, links: [{ label: "Read the MMR Release Notes", href: "/blog/qdrant-1.15.x/" }] },
+    { id: "multivectors", tag: "Multivectors", title: "Documents Scored on Their Best-Matching Parts", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings. Qdrant then scores each document on the parts that match the query best.", link: { label: "Learn More About Multivectors", href: "/documentation/manage-data/vectors/#multivectors" }, links: [{ label: "Read the Late Interaction Article", href: "/articles/late-interaction-models/" }] },
   ] as Feature[],
 }
 
@@ -212,9 +214,9 @@ export const buildingBlocks = {
 export const blendDeploy = {
   title: "Built for Platform Engineers",
   description:
-    "Qdrant splits each collection into shards across nodes and replicates them, and Qdrant Cloud rebalances shards as you add nodes. Many tenants can share one collection, partitioned by payload, and on the Premium tier a multi-AZ cluster stays available if a zone goes down.",
+    "Qdrant shards and replicates each collection across nodes, and many tenants can share one collection, partitioned by payload. On the Premium tier, a multi-AZ cluster stays available if a zone goes down.",
   rows: [
-    { id: "deploy", tag: "Where It Runs", title: deployChooser.title, text: deployChooser.description, points: deployChooser.items.filter((d) => d.title !== "Open Source Engine").flatMap((d) => [{ label: `${d.title}:`, text: d.text }, ...(d.title.includes("Managed") ? [serverlessPoint] : [])]), link: { label: "Learn More About Deployment Options", href: "/documentation/deploy-intro/" } },
+    { id: "deploy", tag: "Where It Runs", title: deployChooser.title, text: deployChooser.description, points: deployChooser.items.filter((d) => d.title !== "Open Source Engine").flatMap((d) => [{ label: `${d.title}:`, text: d.text }, ...(d.title.includes("Managed") ? [serverlessPoint] : [])]), link: { label: "Learn More About Deployment Options", href: "/documentation/deploy-intro/" }, links: [{ label: "Read the Multitenancy Article", href: "/articles/multitenancy/" }] },
   ] as Feature[],
 }
 
@@ -238,7 +240,7 @@ export const boostCode = `{
 // Customer, yellow, renewal in Ops Review), Lyzr (paid, 3 live clusters, paid and queried 2026-12-09/10; SFDC Partner).
 // FAZ passed the gate too but its case study has no business outcome, only scale and latency, so it left the cards.
 export const blendResults = {
-  title: "Enterprise Teams Grow Revenue and Productivity on Qdrant",
+  title: "Results From Teams Running Qdrant",  // evidence, not a pitch (Neil, Dec 10: "marketed to")
   items: [
     { company: "Tripadvisor", logo: "tripadvisor", metric: "2-3x", metricLabel: "Revenue From Travelers Who Plan With AI", text: "Tripadvisor's AI trip planning runs on Qdrant over billions of reviews and images. Travelers who use it bring 2 to 3 times the revenue of travelers on the classic interface.", category: "Travel Planning", link: { label: "Read the Tripadvisor Case Study", href: "/blog/case-study-tripadvisor/" } },
     { company: "Bayer", logo: "bayer", metric: "20%", metricLabel: "Efficiency Gain Across 116,000 Employees", text: "Bayer's AI platform grounds its answers in Qdrant hybrid search. Bayer's surveys credit a large part of the gain to those grounded answers.", category: "Employee AI Platform", link: { label: "Read the Bayer Case Study", href: "/blog/case-study-bayer/" } },
@@ -292,7 +294,7 @@ export const blendResearch = {
   description: "Qdrant brings methods from research into the engine and publishes the benchmark or article behind each one.",
   action: { label: "All Releases on GitHub", href: "https://github.com/qdrant/qdrant/releases" },
   rows: [
-    { id: "quantization", tag: "Compression", title: "TurboQuant Compression up to 32x", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to real production embeddings. When you pick the bits for a collection, Qdrant rotates each vector and rounds it to those bits. At 4 bits, TurboQuant compresses vectors 8x at recall and speed similar to scalar quantization. Store the same data in a fraction of the RAM. At 1 bit and rescored, it reaches 0.98 recall at 32x, against 0.94 for binary quantization. To recover recall, rescore the top results with the original vectors, and oversample so that step has more candidates to choose from.", link: { label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" } },
+    { id: "quantization", tag: "Compression", title: "TurboQuant Compression up to 32x", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to production embeddings: it rotates each vector, then rounds it to the bits you pick. At 4 bits it compresses vectors 8x at recall and speed similar to scalar quantization, and at 1 bit, rescored, it reaches 0.98 recall at 32x, against 0.94 for binary quantization.", link: { label: "Read the TurboQuant Article", href: "/articles/turboquant-quantization/" }, links: [{ label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" }] },
     { id: "index-building", tag: "Index Building", title: "Faster Index Builds With PiPNN", text: "PiPNN builds the same HNSW graph from small overlapping groups of points. On a dataset of about 1 million vectors, it built an index segment in 16.2 s, against 84.0 s for the default HNSW builder, at equal or slightly higher recall@10. PiPNN is in preview.", link: { label: "Learn More About PiPNN", href: "/blog/pipnn-faster-index-builds/" } },
   ] as Feature[],
   // More research, each a line and a link (Neil, Dec 10: point to the technical articles). Facts: the 1.17 release
@@ -305,6 +307,10 @@ export const blendResearch = {
 }
 
 // Security and governance came off this page (Neil, Dec 10, 3pm: "maybe don't need security and governance on here").
+
+// Headings without a leading verb on the blended version (Neil, Dec 10, 3pm); the other versions keep theirs.
+export const blendBuilderTitles = ["The API in Your Language", "Your Data in the Web UI", "Embeddings Created in Qdrant Cloud"]
+export const blendCta = { ...vectorCta, title: "A Free Cluster for Your First Vector Search" }
 
 export const blendBuilders = {
   title: "Qdrant Works With the API, the Tools, and the Coding Agent You Know",  // no leading verb (Neil, Dec 10)

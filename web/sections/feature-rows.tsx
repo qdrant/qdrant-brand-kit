@@ -1,3 +1,4 @@
+import { ArrowLink } from "../lib/arrow-link"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Feature } from "../content/sections"
@@ -95,6 +96,12 @@ export function FeatureRows({ header, rows, start = "media-right", closing, them
                     {row.link.label}
                   </LinkButton>
                 )}
+                {/* A row's extra links (Feature.links) as text links under its button (proposal, PMM, 2026-12-10). */}
+                {row.links?.map((l) => (
+                  <ArrowLink key={l.href} href={l.href} className="text-sm">
+                    {l.label}
+                  </ArrowLink>
+                ))}
               </div>
               )}
               {row.visual && row.visualFrame === "none" ? (

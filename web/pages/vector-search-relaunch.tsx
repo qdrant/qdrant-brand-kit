@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendBuilders, blendDeploy, blendHero, blendResearch, blendResults, boostCode, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendBuilderTitles, blendBuilders, blendCta, blendDeploy, blendHero, blendResearch, blendResults, boostCode, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -127,7 +127,7 @@ export function VectorSearchRelaunchPage() {
         <>
           {/* Dec 10, 3pm review (Neil): viewport by viewport. The shapes, the engine, the features on its index, where it
               runs, research, then customers and a start. */}
-          <FeatureRows rows={[{ tag: searchShapes.tag, title: searchShapes.title, text: searchShapes.description, visual: <ShapesRadial items={searchShapes.items} /> }]} />
+          <FeatureRows rows={[{ tag: searchShapes.tag, title: searchShapes.title, text: searchShapes.description, link: searchShapes.link, visual: <ShapesRadial items={searchShapes.items} /> }]} />
           <FeatureRows header={{ title: engineCore.title, description: engineCore.description }} rows={engineCore.rows.map((row) => ({ ...row, visual: row.id === "hnsw" ? <HnswDiagram /> : <EngineLayers /> }))} />
           <FeatureTabs
             header={{ title: buildingBlocks.title, description: buildingBlocks.description }}
@@ -170,9 +170,9 @@ export function VectorSearchRelaunchPage() {
       <FeatureTabs
         layout="top"
         header={version === "blend" ? blendBuilders : { title: vectorBuilders.title, description: vectorBuilders.description }}
-        items={vectorBuilders.items.map((item, i) => ({ ...item, visual: builderVisuals[i], visualFrame: i === 1 ? ("none" as const) : undefined }))}
+        items={vectorBuilders.items.map((item, i) => ({ ...item, ...(version === "blend" ? { title: blendBuilderTitles[i] } : {}), visual: builderVisuals[i], visualFrame: i === 1 ? ("none" as const) : undefined }))}
       />
-      <Cta layout="centered" {...vectorCta} />
+      <Cta layout="centered" {...(version === "blend" ? blendCta : vectorCta)} />
       <Footer variant="full" {...footer} />
       {version === "blend" && (
         <div className="web-tray fixed bottom-4 left-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">

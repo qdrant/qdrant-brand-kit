@@ -111,6 +111,11 @@ export function FeatureTabs({ header, items, layout = "vertical", autoplay, them
                   {current.link.label}
                 </ArrowLink>
               )}
+              {current.links?.map((l) => (
+                <ArrowLink key={l.href} href={l.href} className="text-sm">
+                  {l.label}
+                </ArrowLink>
+              ))}
             </div>
           )}
           <TabMedia item={current} />
@@ -147,6 +152,14 @@ export function FeatureTabs({ header, items, layout = "vertical", autoplay, them
                     {item.link.label}
                   </ArrowLink>
                 )}
+                {/* A tab's extra links (Feature.links), under its main link (proposal, PMM, 2026-12-10: more cross-links
+                    to the technical articles). */}
+                {on &&
+                  item.links?.map((l) => (
+                    <ArrowLink key={l.href} href={l.href} className="mb-3.5 ml-6 text-sm">
+                      {l.label}
+                    </ArrowLink>
+                  ))}
               </li>
             )
           })}
