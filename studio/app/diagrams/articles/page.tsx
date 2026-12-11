@@ -8,12 +8,11 @@ export const metadata = { title: "Articles · Diagrams · Qdrant Studio" }
 export default async function DiagramsArticles({
   searchParams,
 }: {
-  searchParams: Promise<{ style?: string; tone?: string }>
+  searchParams: Promise<{ tone?: string }>
 }) {
-  const { style, tone } = await searchParams
+  const { tone } = await searchParams
   return (
     <ArticlesView
-      styleId={style}
       tone={tones.includes(tone as Tone) ? (tone as Tone) : undefined}
     />
   )

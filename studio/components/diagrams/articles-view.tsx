@@ -6,7 +6,6 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { articleFigures } from "@qdrant/diagrams/examples/articles"
 import {
   defaultStyle,
-  diagramStyles,
   tones,
   type Tone,
 } from "@qdrant/diagrams/kit"
@@ -20,20 +19,13 @@ const pill = (on: boolean) =>
   )
 
 // The Articles tab: seven of qdrant.tech's article and docs figures, one per family, rebuilt with the kit as models
-// for the team (diagrams/examples/articles.tsx). In any style and family, in the studio's theme.
-export function ArticlesView({
-  styleId,
-  tone,
-}: {
-  styleId?: string
-  tone?: Tone
-}) {
-  const style = diagramStyles.find((s) => s.id === styleId) ?? defaultStyle
+// for the team (diagrams/examples/articles.tsx). In Plated, the default style
+// (no style switch since 2026-12-11, design lead), in any family, in the studio's theme.
+export function ArticlesView({ tone }: { tone?: Tone }) {
+  const style = defaultStyle
   const family = tone ?? style.tone
-  const href = (next: { style?: string; tone?: Tone | null }) => {
+  const href = (next: { tone?: Tone | null }) => {
     const q = new URLSearchParams()
-    const st = next.style ?? style.id
-    if (st !== defaultStyle.id) q.set("style", st)
     const t = next.tone === null ? undefined : (next.tone ?? tone)
     if (t) q.set("tone", t)
     const out = q.toString()
@@ -50,20 +42,6 @@ export function ArticlesView({
         qdrant/landing_page.
       </p>
       <div className="flex flex-col gap-3">
-        <nav aria-label="Style" className="flex flex-wrap items-center gap-1">
-          <span className="mr-2 font-mono text-xs text-muted-foreground uppercase">
-            Style
-          </span>
-          {diagramStyles.map((s) => (
-            <Link
-              key={s.id}
-              href={href({ style: s.id })}
-              className={pill(s.id === style.id)}
-            >
-              {s.name}
-            </Link>
-          ))}
-        </nav>
         <nav aria-label="Family" className="flex flex-wrap items-center gap-1">
           <span className="mr-2 font-mono text-xs text-muted-foreground uppercase">
             Family
