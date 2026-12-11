@@ -21,7 +21,7 @@ The process should feel seamless: they ask, they get visuals.
   4. The color: indigo, or amaranth or teal only if the person picks them (section 3), unless the request names it.
   5. Copy is missing (section 4).
   6. A speaker photo, name or role is missing (section 4).
-  7. A partner's or event's logo file is missing, for a partner launch or co-branded piece (section 4).
+  7. A partner's or event's logo that no trusted source has (section 4).
   8. Printed pieces only, not stickers or booths: the printer's spec and the look (section 3), and Europe or US when there's no spec and the request doesn't say.
   9. Stickers only: where they're printed (Europe or US), when neither the request nor the vendor says (section 9).
   10. Booths only: the questions in `guidelines/print/booths.md` section 1 (section 10).
@@ -44,7 +44,7 @@ The process should feel seamless: they ask, they get visuals.
 - Work out everything you need first. Usually that's:
   - **Pop-up 1:** channel, main visual, copy, color (each only if missing).
   - **Pop-up 2, only if needed:** speakers (if they picked headshots), and a missing date, time or place (if they picked 'Write it for me').
-  - **A partner named in the request** (a launch, integration, joint event): ask in pop-up 1 whether to use the partner lockup (plus or divider), and ask in one short chat line for the partner's logo file (SVG or high-res PNG, with its one-color version if there is one), as photos are. If they ask you to find it, take the official one from the web: the partner's own brand or press page first, then a logo library such as Brandfetch, SVG first, and say the source in one line (visual designer, 2026-12-11). Never redraw it, trace it or use a placeholder in a delivered creative (`brand-components/partner-lockup/`).
+  - **A partner named in the request** (a launch, integration, joint event): ask in pop-up 1 whether to use the partner lockup (plus or divider). Get the partner's official logo yourself from a trusted source: the partner's own brand or press page first, then a logo library such as Brandfetch; SVG first, else a high-res PNG, with its one-color version if there is one. Say the source in one line. A file the person attaches wins. Ask for the file only when no trusted source has it (visual designer, 2026-12-11). Never redraw it, trace it or use a placeholder in a delivered creative (`brand-components/partner-lockup/`).
 - Skip any question the request already answers.
 - **Fast path** (visual designer, 2026-12-11). When the person says not to ask ('just do it', 'don't ask me anything', 'you decide', 'skip'), in the request or as the answer to a pop-up, skip the design questions and use the defaults:
   - **Main visual:** the recommended one for the content (`guidelines/README.md` section 1); pattern only when nothing in that table fits (company news, for example).
@@ -52,17 +52,17 @@ The process should feel seamless: they ask, they get visuals.
   - **Copy:** write it, as for 'Write it for me' (section 4): wording only. Facts that weren't given (an amount, a date, a link, a name) are left out, never invented, with one short line saying what was left out.
   - **Channel:** the likeliest one for the request (section 5).
   - **One version:** build and show one option, not two, and no options where the repo offers them: the recommended one.
-  - **Still asked, because nothing can stand in for them:** a speaker's photo, a partner's logo file (unless they ask you to find it), and for print the printer's spec (and Ghostscript). Ask only for those, in one short line.
+  - **Still asked, because nothing can stand in for them:** a speaker's photo, a partner's logo no trusted source has, and for print the printer's spec (and Ghostscript). Ask only for those, in one short line.
   - After the result, one short line saying what was picked, like: 'Made with Qbot in indigo; say if you want another visual or color.'
 - Give 2 to 4 useful options when you can (for example the channels in section 5, or 'Write it for me' for copy). The pop-up always lets them type their own answer.
-- **Photos can't be sent through the pop-up.** For a speaker photo or a partner's logo, ask in one short chat line to attach it, and wait.
+- **Photos can't be sent through the pop-up.** For a speaker photo, or a partner's logo no trusted source has, ask in one short chat line to attach it, and wait.
 - If the pop-up isn't available, ask the same questions in one short chat message.
 
 **When the request breaks a rule** (visual designer, 2026-12-11). The tool is here to help people go faster, not to block them. People will ask for things the brand rules don't allow: a Bold or right-aligned title, a glow on Qbot, Qbot with headshots, a red background, an image style the repo doesn't use. The person can always override, but never without knowing:
 - **Flag it, then suggest.** Say in one short line that this doesn't follow the brand guidelines and can make Qdrant's creatives look inconsistent, and offer the on-brand way. If there's a real choice (two heroes that can't go together), put it in the first pop-up, the on-brand option first and marked '(Recommended)'. No rule names, file paths or lectures, and no apologies.
 - **If they still want it, make it,** next to the on-brand version, so they can compare. Mark theirs as off-brand: its contact-sheet label ends in '(off-brand: <what>)' and its file name ends in `_off-brand`. Everything else in it still follows the rules and passes the checks.
 - **If they didn't ask to override** (they just asked for it in passing), build it the brand's way and add one short line when you show it, like: 'Title in SemiBold and left-aligned, and Qbot without a glow: that's how Qdrant creatives look. Want your version too?'
-- **Never overridden,** even when asked, because they aren't style choices: made-up facts (dates, times, links, speakers, quotes), the Qdrant logo changed or redrawn, a partner's logo redrawn, generated or unofficial (finding the official one online is fine when asked), a placeholder in place of a real photo or logo, and text that fails the contrast check (it can't be read). Say why in one line and offer what works.
+- **Never overridden,** even when asked, because they aren't style choices: made-up facts (dates, times, links, speakers, quotes), the Qdrant logo changed or redrawn, a partner's logo redrawn, generated or unofficial (the official one from a trusted source is fine), a placeholder in place of a real photo or logo, and text that fails the contrast check (it can't be read). Say why in one line and offer what works.
 
 **References give content, not design.** If someone shares a reference creative, take only its content (copy, facts, what it promotes). The design always follows the repo, never the reference.
 
@@ -148,7 +148,7 @@ Of the questions in `guidelines/README.md` section 1, answer everything you can 
 - **When copy doesn't fit**, follow the fit order in `guidelines/README.md` section 11. If you wrote the copy, shorten it yourself; never cut the person's copy without asking.
 - **When the person keeps long copy** (they said no to shortening): that answer stands, don't ask again. Use the fit order's steps for kept copy (`guidelines/README.md` section 11, rule 11: a wider text block beside Qbot; in print, the QR code beside the body). Only if nothing passes, ask once, with the options that don't cut copy: another size or shape, two sides in print, or the piece without Qbot (visual designer, 2026-12-11).
 - **Speakers:** name and role for each speaker in the pop-up, together; the photos as attachments in chat. Never use a placeholder. If there's no photo yet, ask for it first. Only if they can't get one, let them choose: 'Send it when you have it' or 'Make a Qbot (or pattern) version now, naming the speaker without a photo' (visual designer, 2026-12-11).
-- **Partner or event logos** (a joint webinar 'with Acme', a conference, a sponsor): ask the person to attach the file, with its one-color version if there is one (`brand-components/partner-lockup/README.md`). Never draw, type or download a third-party logo yourself, even when asked to 'grab it from their site'. Without the file, no lockup: the Qdrant logo alone, the partner's name only in the copy, and one line saying so. A full-color partner logo never goes on a pattern (visual designer, 2026-12-11).
+- **Partner or event logos** (a joint webinar 'with Acme', a conference, a sponsor): get the official file yourself from a trusted source (the partner's own brand or press page first, then a logo library such as Brandfetch), with its one-color version if there is one, and say the source in one line; ask the person only when no trusted source has it (`brand-components/partner-lockup/README.md`, visual designer, 2026-12-11). Never draw, type or trace a third-party logo, or take it from an image search or a screenshot. Without the file, no lockup: the Qdrant logo alone, the partner's name only in the copy, and one line saying so. A full-color partner logo never goes on a pattern (visual designer, 2026-12-11).
 
 ## 5. Sizes by channel
 
