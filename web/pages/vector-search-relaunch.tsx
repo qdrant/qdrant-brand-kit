@@ -159,7 +159,6 @@ export function VectorSearchRelaunchPage() {
             layout="top"
             header={{ title: buildingBlocks.title, description: buildingBlocks.description, layout: "split-top" }}
             items={buildingBlocks.items}
-            next
             // (Neil, Dec 11 Slack, last round): autoplay again now that HNSW is its own section, "with a very slow
             // timer" and a shrinking bar. 14 s a tab; it pauses on hover and stops once the reader picks a tab.
             autoplay={14000}
@@ -183,7 +182,7 @@ export function VectorSearchRelaunchPage() {
               the active item's text on the left, its visual on the right. No autoplay. */}
           {(() => {
             const items = blendResearch.rows.map((row) => ({ ...row, visual: researchVisuals[row.id!] }))
-            return <FeatureTabs layout="top" next autoplay={14000} countdown visual={items[1]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
+            return <FeatureTabs layout="top" autoplay={14000} countdown visual={items[1]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
           })()}
           {/* (Neil, Dec 11 Slack): "maybe point to 'Read all case studies' at the bottom": the link right of the title. */}
           <CaseStudies header={{ title: blendResults.title, action: blendResults.action, layout: blendResults.layout }} items={blendResults.items} />

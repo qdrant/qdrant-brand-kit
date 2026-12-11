@@ -161,14 +161,14 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
                 <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
-          {/* axis (proposal, Neil, Dec 11): an indigo arrow up the stack's side with its label, bottom row to top row. */}
+          {/* axis (proposal, Neil, Dec 11): an arrow up the stack's side with its label, in the foreground color (Neil, Dec 11 polish: "could be white"), bottom row to top row. */}
           <div className={cn(axis && "flex items-stretch gap-3")}>
           {axis && (
-            <div className="flex shrink-0 flex-col items-center gap-1.5 font-mono text-xs uppercase text-(--web-indigo-text)">
-              <Icon name="ArrowUp" className="size-4 shrink-0 text-(--web-indigo)" />
-              <span aria-hidden className="w-px flex-1 bg-(--web-indigo)" />
+            <div className="flex shrink-0 flex-col items-center gap-1.5 font-mono text-xs uppercase text-foreground">
+              <Icon name="ArrowUp" className="size-4 shrink-0 text-foreground" />
+              <span aria-hidden className="w-px flex-1 bg-foreground" />
               <span className="rotate-180 whitespace-nowrap [writing-mode:vertical-rl]">{axis}</span>
-              <span aria-hidden className="w-px flex-1 bg-(--web-indigo)" />
+              <span aria-hidden className="w-px flex-1 bg-foreground" />
             </div>
           )}
           <div role="tablist" aria-orientation="vertical" aria-label={header.title} onKeyDown={onArrows} className="flex min-w-0 flex-1 flex-col gap-1.5 font-mono text-xs">
