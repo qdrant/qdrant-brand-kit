@@ -1,10 +1,10 @@
-import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { Button } from "@qdrant/design-system/components/ui/button"
 import { cn } from "@qdrant/design-system/lib/utils"
 import { type } from "@qdrant/web/lib/type"
 
+import { SubNav } from "@/components/sub-nav"
 import { spaceScenes } from "@/components/space"
 import { SAMPLE, SpaceSections } from "@/components/space/sections"
 import { spaceOptions, spaceTabs, type SpaceOption } from "@/lib/space"
@@ -30,34 +30,12 @@ export default async function SpaceTab({ params }: { params: Promise<{ tab: stri
   const options = spaceOptions.filter((o) => o.tab === current.id)
 
   return (
-    <div className="flex flex-col gap-8 p-8">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Space</h1>
-        <p className="max-w-3xl text-sm text-muted-foreground">{current.intro}</p>
-      </header>
-
-      <nav aria-label="Space" className="flex flex-wrap items-center gap-1">
-        {spaceTabs.map(({ id, label }) => (
-          <Link
-            key={id}
-            href={`/space/${id}`}
-            aria-current={id === current.id ? "page" : undefined}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm hover:bg-muted",
-              id === "sections" && "ml-3",
-              id === current.id ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"
-            )}
-          >
-            {label}{" "}
-            {id !== "sections" && (
-              <span className="font-mono text-xs text-muted-foreground">
-                {spaceOptions.filter((o) => o.tab === id).length}
-              </span>
-            )}
-          </Link>
-        ))}
-      </nav>
-
+    <>
+      <SubNav
+        label="Space"
+        items={spaceTabs.map(({ id, label }) => ({ href: `/space/${id}`, label, active: id === current.id }))}
+      />
+      <div className="flex flex-col gap-8 p-8">
       {current.id === "sections" ? (
         <SpaceSections />
       ) : (
@@ -67,7 +45,8 @@ export default async function SpaceTab({ params }: { params: Promise<{ tab: stri
           ))}
         </div>
       )}
-    </div>
+      </div>
+    </>
   )
 }
 

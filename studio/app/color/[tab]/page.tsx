@@ -1,8 +1,6 @@
-import Link from "next/link"
 import { notFound } from "next/navigation"
 
-import { cn } from "@qdrant/design-system/lib/utils"
-
+import { SubNav } from "@/components/sub-nav"
 import { ColorAssets } from "@/components/color/assets"
 import { GroupTab } from "@/components/color/group-tab"
 import { ColorGuidelines } from "@/components/color/guidelines"
@@ -28,28 +26,12 @@ export default async function ColorTab({ params }: { params: Promise<{ tab: stri
   const group = semanticGroups.find(({ id }) => id === current.id)
 
   return (
-    <div className="flex flex-col gap-8 p-8">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Color</h1>
-        <p className="max-w-3xl text-sm text-muted-foreground">{current.intro}</p>
-      </header>
-
-      <nav aria-label="Color" className="flex flex-wrap items-center gap-1">
-        {colorTabs.map(({ id, label }) => (
-          <Link
-            key={id}
-            href={`/color/${id}`}
-            aria-current={id === current.id ? "page" : undefined}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm hover:bg-muted",
-              id === current.id ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"
-            )}
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
-
+    <>
+      <SubNav
+        label="Color"
+        items={colorTabs.map(({ id, label }) => ({ href: `/color/${id}`, label, active: id === current.id }))}
+      />
+      <div className="flex flex-col gap-8 p-8">
       {current.id === "guidelines" && <ColorGuidelines primitives={primitives} />}
       {current.id === "palette" && <PaletteTab primitives={primitives} />}
       {group && <GroupTab group={group.id} primitives={primitives} roles={readRoles()} />}
@@ -58,6 +40,7 @@ export default async function ColorTab({ params }: { params: Promise<{ tab: stri
           <ColorAssets />
         </SemanticWorkbench>
       )}
-    </div>
+      </div>
+    </>
   )
 }

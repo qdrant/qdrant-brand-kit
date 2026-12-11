@@ -384,17 +384,6 @@ export function PatternExplorationsView() {
   return (
     <div className="flex flex-col gap-10 p-8">
       <header className="flex flex-col gap-4">
-        <div className="flex max-w-3xl flex-col gap-2">
-          <h1 className="text-2xl font-semibold">Component Explorations</h1>
-          <p className="text-sm text-muted-foreground">
-            The patterns on real sections, with their real copy, to see how they could work on the website. No pairing
-            puts the pattern under any letters, at any size. These are trials, not decisions: the sections keep their
-            own patterns until the design lead says yes to one.
-          </p>
-          <p className="font-mono text-xs text-muted-foreground">
-            {all.length} explorations · {explorationGroups.length} components
-          </p>
-        </div>
         <div className="flex flex-wrap items-center gap-2">
           <Choice
             label="Themes"

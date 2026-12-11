@@ -53,7 +53,6 @@ export function OverviewCanvas() {
   return (
     <div className="flex flex-col">
       <header className="flex flex-wrap items-center gap-4 px-4 py-3">
-        <h1 className="text-sm font-semibold">Overview</h1>
         {/* Space-theme prototypes to compare on the real components (lib/prototypes.ts). */}
         <PrototypeToggles />
         <div className="ml-auto">

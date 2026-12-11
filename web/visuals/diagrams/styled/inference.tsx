@@ -27,7 +27,7 @@ import type { StyledProps } from "./index"
 
 // Native Cloud Inference in the kit (2026-12-01): the same round trip as ../inference.tsx (raw text or an image in,
 // embedded in the cluster by a hosted model, then searched, in one request; text and an image take turns), drawn in
-// the page's style. Qdrant Cloud is a container in the style's material, lit while it works; the input, the steps
+// its style. Qdrant Cloud is a container in the style's material, lit while it works; the input, the steps
 // inside and the results are joined by the style's connectors, with ports on the container's edge; the text is a
 // chip, the image a heatmap of its pixels, the vector the kit's bars, the search the style's points and rings, and
 // the round trip a brace. The top result is the key mark.

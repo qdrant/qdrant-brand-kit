@@ -271,16 +271,8 @@ export const diagramGallery: { page: string; entries: Entry[] }[] = [
 
 // The gallery: every diagram in its page's frame, on the website's card surface, in one theme.
 export function DiagramGallery({ theme }: { theme?: "dark" | "light" }) {
-  const count = diagramGallery.reduce((n, g) => n + g.entries.length, 0)
   return (
     <section className="flex flex-col gap-12">
-      <div className="flex max-w-3xl flex-col gap-1">
-        <p className="text-sm text-muted-foreground">
-          The {count} diagrams on the website today, by page, as the page shows
-          them, in the studio&apos;s theme (the moon and sun switch it). They
-          don&apos;t use the kit yet.
-        </p>
-      </div>
       {diagramGallery.map((group) => (
         <section key={group.page} className="flex flex-col gap-4">
           <h3 className="font-mono text-xs text-muted-foreground uppercase">

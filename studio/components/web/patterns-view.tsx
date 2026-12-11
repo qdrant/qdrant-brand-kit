@@ -262,7 +262,6 @@ function PatternCard({ p, favorite, onFavorite }: { p: PatternDefinition; favori
 
 export function PatternsView() {
   const all = allPatterns()
-  const approved = all.filter((p) => (p.status ?? "approved") === "approved").length
   const favorites = useFavorites("qd-studio-favorite-patterns")
   const starred = all.filter((p) => favorites.has(p.id))
   // A group of patterns that opens and closes, like the kinds below.
@@ -306,19 +305,6 @@ export function PatternsView() {
 
   return (
     <div className="flex flex-col gap-10 p-8">
-      <header className="flex max-w-3xl flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Patterns</h1>
-        <p className="text-sm text-muted-foreground">
-          Layers for the website&apos;s space, data and vector themes: backgrounds behind a section&apos;s content, and
-          surfaces inside its cards. Approved patterns are listed in{" "}
-          <code className="font-mono">web/patterns/index.tsx</code> and reach the Builder. Patterns being explored live
-          in <code className="font-mono">web/patterns/explorations</code> and show only here, until the design lead says
-          yes.
-        </p>
-        <p className="font-mono text-xs text-muted-foreground">
-          {all.length} patterns · {approved} approved · {all.length - approved} exploring
-        </p>
-      </header>
       {starred.length > 0 &&
         group("favorites", "Favorites", "The patterns you starred, first. Kept in this browser.", starred)}
       {KINDS.map(({ kind, title, hint }) =>

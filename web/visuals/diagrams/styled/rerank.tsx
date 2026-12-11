@@ -11,7 +11,7 @@ import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 
 // Reranking in the kit (2026-12-01): the same funnel as ../rerank.tsx (a prefetch of 100 candidates by cosine, then
-// ColBERT, a formula or MMR into the top 5, one method a cycle), drawn in the page's style. The prefetch and the
+// ColBERT, a formula or MMR into the top 5, one method a cycle), drawn in its style. The prefetch and the
 // rerank are containers in the style's material, their names in the title row with the limit and the method on its
 // right; each result's connector runs from its prefetch rank (a port on the list's edge, or the "+ more" row) to its
 // new rank; the top result is the key mark, its path the one that matters. Candidates that miss the top 5 dim.

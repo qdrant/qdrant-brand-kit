@@ -11,26 +11,11 @@ const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`
 // web/assets/logos/customers: each in its three versions, on the background it's for. The tiles keep their own
 // backgrounds in both studio themes.
 export default function CustomerLogos() {
-  const withColor = customerLogos.filter((logo) => logo.color).length
   return (
     <div className="flex min-h-0 flex-1">
       <DocsSidebar current="customer-logos" />
 
       <div className="flex min-w-0 flex-1 flex-col gap-10 p-8">
-        <header className="flex max-w-3xl flex-col gap-3">
-          <p className="font-mono text-xs text-muted-foreground uppercase">Website</p>
-          <h1 className="text-3xl font-semibold">Customer logos</h1>
-          <p className="text-muted-foreground">
-            {customerLogos.length} customers, as SVG in <code className="font-mono text-sm">web/assets/logos/customers</code>
-            . Each has a one-color file that the website paints in any color, so the light and dark versions (or a
-            neutral, to blend in) come from one file; {withColor} also have a color file, and the rest show the dark
-            version until one is found. Color files come from the Figma, qdrant.tech, or the company itself (its press
-            kit, brand page, GitHub or site, or a public-domain file on Wikimedia Commons); each says where. Use them with{" "}
-            <code className="font-mono text-sm">{'<CustomerLogo id="hubspot" version="mono" />'}</code> from{" "}
-            <code className="font-mono text-sm">web/lib/customer-logo.tsx</code>.
-          </p>
-        </header>
-
         <div className="overflow-x-auto rounded-lg border">
           <table className="w-full min-w-[56rem] text-sm">
             <thead className="border-b text-left font-mono text-[11px] tracking-wider text-muted-foreground uppercase">

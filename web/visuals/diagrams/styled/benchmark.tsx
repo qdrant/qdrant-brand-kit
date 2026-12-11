@@ -11,7 +11,7 @@ import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 
 // The single node benchmark in the kit (2026-12-01): the same published figures and motion as ../benchmark.tsx
-// (qdrant.tech/benchmarks, June 2024, dbpedia-openai-1M, 100 threads), drawn in the page's style. The source above, the
+// (qdrant.tech/benchmarks, June 2024, dbpedia-openai-1M, 100 threads), drawn in its style. The source above, the
 // chart in a container in the style's material: the precision stops along its top, the current one marked by a span
 // that slides between them, then one bar per engine (the kit's bars), the fastest first, sliding to their new rank.
 // Qdrant's bar is the highlighted one, its rank marked with the key point. Reduced motion shows the 0.99 stop, still.

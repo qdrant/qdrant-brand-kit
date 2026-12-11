@@ -28,7 +28,7 @@ import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 
 // Real-time indexing in the kit (2026-12-01): the same writes, query and optimizer run as ../indexing.tsx
-// (ops-optimization/optimizer, manage-data/storage), drawn in the page's style. The write-ahead log is a run of cells,
+// (ops-optimization/optimizer, manage-data/storage), drawn in its style. The write-ahead log is a run of cells,
 // the latest entry lit; the appendable segment and the two indexed segments are containers in the style's material,
 // the segment being built lit while the optimizer works; points are the style's points, the full scan's match and
 // the HNSW search's hits ringed; the graphs are the kit's graph, the search route its path; the fill against

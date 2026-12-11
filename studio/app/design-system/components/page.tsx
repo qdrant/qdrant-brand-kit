@@ -18,13 +18,6 @@ export default function DesignSystem() {
   const missing = unlisted()
   return (
     <div className="flex flex-col gap-8 p-8">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Components</h1>
-        <p className="text-muted-foreground max-w-2xl text-sm">
-          Every component in <code className="font-mono">@qdrant/design-system</code>, with shadcn&apos;s own examples
-          for its states. {allComponents.length} components.
-        </p>
-      </header>
       {missing.length > 0 && (
         <p className="text-destructive text-sm">
           Not in the studio&apos;s catalog yet: {missing.join(", ")}. Add them to studio/lib/catalog.ts.
