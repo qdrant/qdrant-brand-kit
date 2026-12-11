@@ -31,7 +31,7 @@ Read the [root `AGENTS.md`](../AGENTS.md) first. This file adds the rules for UI
 | Never change or redraw the logo, a pattern or an approved part | Applies |
 | Never use Bold for titles | Applies (SemiBold headings) |
 | Never right-align text, mix alignments, or use more than two text sizes | Creatives only. Web pages need more sizes, and tables can right-align numbers |
-| Qbot rules (no Qbot with headshots, over text, cut at the face; only its own glow) | Applies wherever Qbot appears |
+| Qbot rules (no Qbot with headshots, over text, cut at the face; no glow or drop shadow) | Applies wherever Qbot appears |
 | Lucide icons only | Applies |
 | Never put an icon in a button | Creatives only (design lead, 2026-11-18). Web and product buttons may have one Lucide icon before or after their text, or be icon-only (close, copy, more). The creative button stays text only |
 | Never use red as a background without a yes | Applies: amaranth is an accent, never a flat fill behind text. In product UI the accent is indigo |

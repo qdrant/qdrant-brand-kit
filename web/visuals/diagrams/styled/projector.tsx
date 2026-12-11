@@ -11,7 +11,7 @@ import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 
 // The embedding projector in the kit (2026-12-01): the same cloud, turn and searches as ../projector.tsx (280 points
-// in five clusters, a query every 6.5s and its 6 nearest neighbors computed in 3D), drawn in the page's style. The
+// in five clusters, a query every 6.5s and its 6 nearest neighbors computed in 3D), drawn in its style. The
 // points are the style's points, the query its query mark, the neighbors ringed; the nearest one is the key mark,
 // its line the path that matters. The floor grid and the axes are drawn here in the style's neutrals (the kit has no
 // 3D part); the lines to the neighbors and the axes are the style's connectors, kept straight: they are distances.

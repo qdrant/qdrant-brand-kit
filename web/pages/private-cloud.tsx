@@ -28,8 +28,8 @@ import { DataPrivacyDiagram, PrivateCloudHero } from "../visuals/private-cloud"
 
 // The Qdrant Private Cloud page of qdrant.tech (/private-cloud/, read 2026-11-26), built from the section library like
 // the home page (design lead, 2026-11-26): its copy from content/private-cloud.ts, word for word, and its image redrawn
-// (web/visuals/private-cloud.tsx). The logo grid ends in the home page's "See more customers" cell, so its rows are
-// full.
+// (web/visuals/private-cloud.tsx). The logo grid is two full rows of eight, under the wall's short heading with See more
+// customers on its right (design lead, 2026-12-09).
 export function PrivateCloudPage() {
   // Two mocks for review (2026-12-09): the anonymized use cases alone, or with the how-to-choose block under them.
   const [chooser, setChooser] = React.useState(true)

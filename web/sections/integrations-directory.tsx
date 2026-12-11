@@ -7,7 +7,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@qdrant/design-sys
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Integration } from "../content/listings"
-import { BrandLogo, hasBrandLogo } from "../lib/brand-logo"
+import { BrandLogo, brandLogo, hasBrandLogo } from "../lib/brand-logo"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -28,6 +28,7 @@ export type IntegrationsDirectoryProps = SectionProps & {
 }
 
 function Card({ item }: { item: Integration }) {
+  const logo = item.logo && hasBrandLogo(item.logo) ? brandLogo(item.logo) : undefined
   return (
     <li className="flex">
       <Plate
@@ -36,13 +37,14 @@ function Card({ item }: { item: Integration }) {
         className="group flex flex-1 flex-col gap-3 rounded-xl p-5 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)"
       >
         {/* Its logo in one color, at an even optical size in a 32px row (design lead, 2026-12-02), above the name, so
-            silent to screen readers. */}
-        {item.logo && hasBrandLogo(item.logo) && (
+            silent to screen readers. A logo that spells the name in full stands for it: the name stays for screen readers
+            only, and the logo takes twice the area, as the card's title (design lead, 2026-12-09). */}
+        {logo && (
           <span className="flex h-8 items-center">
-            <BrandLogo id={item.logo} decorative optical={{ area: 1000, max: 32 }} className="max-w-36 text-foreground" />
+            <BrandLogo id={logo.id} decorative optical={{ area: logo.wordmark ? 2000 : 1000, max: 32 }} className="max-w-40 text-foreground" />
           </span>
         )}
-        <h3 className={cn(heading.card, "group-hover:text-(--web-link)")}>{item.name}</h3>
+        <h3 className={cn(heading.card, "group-hover:text-(--web-link)", logo?.wordmark && "sr-only")}>{item.name}</h3>
         {item.text && <p className={cn(type.small, "line-clamp-3")}>{item.text}</p>}
       </Plate>
     </li>
@@ -133,7 +135,9 @@ export function IntegrationsDirectory({
           </Plate>
         ) : (
           <div className="flex flex-col gap-12">
-            {categories.map((category) => {
+            {/* The listed categories in their order, then any category an item has that isn't listed, so no item
+                disappears (the review, 2026-12-09). */}
+            {[...categories, ...new Set(results.map((item) => item.category).filter((c) => !categories.includes(c)))].map((category) => {
               const list = results.filter((item) => item.category === category)
               if (!list.length) return null
               return (

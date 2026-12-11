@@ -31,6 +31,7 @@
         c.style.setProperty("--qd-print-title", p.type.titlePx + "px");
         c.style.setProperty("--qd-print-supporting", p.type.supportingPx + "px");
         if (p.type.titleCoverPx) c.style.setProperty("--qd-print-title-cover", p.type.titleCoverPx + "px");
+        if (p.type.cardBodyPx) c.style.setProperty("--qd-print-card-body", p.type.cardBodyPx + "px");
         c.setAttribute("data-print-type", "");
       }
     });
@@ -44,8 +45,9 @@
   ps.textContent =
     ".qd-canvas[data-print-type] .qd-title{font-size:var(--qd-print-title)}" +
     ".qd-canvas[data-print-type] .qd-title.qd-title--cover{font-size:var(--qd-print-title-cover, var(--qd-print-title))}" +
-    ".qd-canvas[data-print-type] .qd-supporting{font-size:var(--qd-print-supporting)}" +
-    ".qd-canvas[data-print-type] .qd-icon{width:var(--qd-print-supporting);height:var(--qd-print-supporting)}";
+    ".qd-canvas[data-print-type] .qd-supporting{font-size:var(--qd-print-supporting);line-height:var(--qd-type-h4-line-height)}" +
+    ".qd-canvas[data-print-type] .qd-icon{width:var(--qd-print-supporting);height:var(--qd-print-supporting)}" +
+    ".qd-canvas[data-print-type] .qd-supporting.qd-card-body{font-size:var(--qd-print-card-body, var(--qd-print-supporting));line-height:var(--qd-type-h4-line-height)}";
   document.head.appendChild(ps);
 
   // What the print checks need. Patterns: any pattern mask, any canvas in the creative, or anything

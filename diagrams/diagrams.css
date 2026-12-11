@@ -3,10 +3,12 @@
    holds a diagram: give it data-diagram (or data-diagram-tone), and data-theme="light" for a light surface (or a light
    page around it). Values come from the primitives (primitives/colors/colors.css, load it first) and follow the color
    guidelines (primitives/colors/README.md, "Using color", section 7):
-   - neutrals for the quiet parts (text, labels, lines, the field);
+   - neutrals for the quiet parts (text, labels, chips, plain connections, the field);
+   - color carries information (design lead, 2026-12-11): a line takes the color of the object its data comes from,
+     neutral when that object is neutral or nothing flows along it; a group or category takes a series color;
    - one family for depth, lines and lit marks: indigo by default, or a supporting color with
      data-diagram-tone="teal | blue | purple | green | orange | pink", 950 to 600 on dark and 50 to 200 on light;
-   - series colors for groups (tenants, clusters, documents), in the charts' order: teal, blue, orange, purple, green
+   - series colors for groups and categories (tenants, clusters, documents, stages), in the charts' order: teal, blue, orange, purple, green
      (cyan was the sixth until it left the palette, 2026-12-03), 400 on dark and 600 on light (the order waits on the visual designer's yes);
    - amaranth only for the one key mark.
    The surface is the design system's --card when the page has one, else neutral-950 (dark) or white (light).

@@ -9,6 +9,7 @@ Covers image canvases only. Web page layout stays in [`spacing/`](../../primitiv
 | `layout.tokens.json` | W3C tokens: shapes, margins, safe zones, columns, gap roles, Box styles |
 | `layout.css` | The same as `--qd-canvas-*` variables, plus the `.qd-canvas`, `.qd-grid`, `.qd-stack` and `.qd-box` classes |
 | `canvas.js` | Optional. Sets the shape and size from the window, for one file rendered at many sizes |
+| `size-up.js` | Sizes the text to the room: the supporting text on wide, and on pattern-only creatives the title and supporting steps on square, portrait and story ([`typography/`](../../primitives/typography/), "Size up when there's room", 2026-12-10) |
 | `checks.md` | What to check before a creative is done |
 
 ## Steps for an agent
@@ -17,7 +18,8 @@ Covers image canvases only. Web page layout stays in [`spacing/`](../../primitiv
 2. **Pick the shape** from width ÷ height (table below). It sets the reference canvas, margins, columns and gaps.
 3. **Compose it** from the content you're given, following [`guidelines/`](../) section 11 (Composition) and using only the approved parts in [`brand-components/`](../../brand-components/). There are no fixed post templates.
 4. **Build it** with the four pieces below. Load `primitives/colors/colors.css`, `primitives/typography/typography.css` and `guidelines/layout/layout.css`. Colors come from [`colors/`](../../primitives/colors/), type from [`typography/`](../../primitives/typography/), images from [`imagery/`](../../brand-assets/imagery/) in the Sci-Fi style ([`imagery-scifi/`](../../brand-assets/imagery-scifi/)), backgrounds from [`patterns/`](../../brand-assets/patterns/), the mascot from [`mascot/`](../../brand-assets/mascot/).
-5. **Run the checks** in [`checks.md`](checks.md), with [`review/check.py`](../../review/) for the measurable ones. Fix and check again before showing it.
+5. **Size the text to the room:** load `guidelines/layout/size-up.js` after `canvas.js` (every creative). On a pattern-only creative, add `data-size-up="on"` to the canvas so the title and supporting text step up on square, portrait and story when there's room ([`typography/`](../../primitives/typography/), "Size up when there's room", 2026-12-10).
+6. **Run the checks** in [`checks.md`](checks.md), with [`review/check.py`](../../review/) for the measurable ones. Fix and check again before showing it.
 
 ## Shapes
 
@@ -31,7 +33,8 @@ Sizes in px at the reference canvas.
 | `portrait` | 0.65 up to 0.85 | 1080×1350 | 64 / 64 / 64 | 6 × 132, gutter 32 | 16 / 24 / 48 |
 | `story` | below 0.65 | 1080×1920 | 64 / 192 / 256 | 4 × 214, gutter 32 | 24 / 32 / 64 |
 
-- **Blog post hero, 916×458:** the size on qdrant.tech (decided by the visual designer on 2026-11-12, replaces 2002×1122). Ratio 2, so it's `wide`, at 0.424× (margin 34, logo 34). Pattern or generated image, decided per post (guidelines section 1). With a partner lockup as the only content, see [`partner-lockup`](../../brand-components/partner-lockup/).
+- **Blog post hero, 916×458:** the size on qdrant.tech (decided by the visual designer on 2026-11-12, replaces 2002×1122). Ratio 2, so it's `wide`, at 0.424× (margin 34, logo 34). Pattern or generated image, decided per post (guidelines section 1). **No text by default** (visual designer, 2026-12-11): the post's heading is on the website's page above the image, so a blog hero carries text only when the person writes it in. With a generated image, the image alone, no text ([`for-text.md`](../../brand-assets/imagery-scifi/for-text.md), 2026-12-10). With a `qdrant.tech/blog/` link, a "hero" is this size (visual designer, 2026-12-11). With a partner lockup as the only content, see [`partner-lockup`](../../brand-components/partner-lockup/).
+- **Technical article hero, 898×300:** the size on qdrant.tech. The image alone: no text, logo, pattern or Qbot, so no grid, margins or checks apply (guidelines section 1, visual designer, 2026-12-11).
 - **LinkedIn profile cover, 1584×396:** ratio 4, so it's `ultrawide`, at 0.528× (decided by the visual designer on 2026-11-11). LinkedIn's profile photo covers the bottom-left, so:
   - The **logo** stays top-left. Keep the **bottom-left** clear: pattern only, no text, no visual.
   - **Dark only.** No light creatives on the cover: the light version was tried and not preferred (visual designer, 2026-11-11).
@@ -40,8 +43,11 @@ Sizes in px at the reference canvas.
   - **No visual:** heading on columns 9 to 12, title-short (128).
   - **With Qbot:** Qbot sits after the heading, never before it ([`guidelines/`](../) section 6), and the title steps down one size (104). Two placements: Qbot full height at the right margin, cut at the waist with the chest logo whole, heading on columns 7 to 9; or a bigger Qbot cut at the upper chest (the Peek crop), heading on columns 6 to 8. Beside Qbot the heading may be narrower than half the grid ([`guidelines/`](../) section 11 rule 8).
   - If the pattern needs a mask, the heading is on the right, so use `.qd-pattern-mask--from-right` (below).
+- **Other profile headers (visual designer, 2026-12-11): X header 1500×500 (ratio 3, `wide`) and LinkedIn company page cover 1512×256 (ratio 5.9, `ultrawide`).** The platform's avatar or page logo covers the bottom-left, so they follow the LinkedIn profile cover: logo top-left, bottom-left clear, the heading on the right from column 7, centered top to bottom, the mask `--from-right`. **X header:** X may crop 60 px at the top and the bottom, so nothing but the pattern goes there: the logo sits 60 px lower, under the crop.
+- **Any other size** (visual designer, 2026-12-11): the tool makes any size or format the person asks for. Take the size from the platform's own spec page, place it by its shape (above), and keep text and the logo off anything the platform covers or crops (a profile photo, a page logo, a play button, a timestamp).
 - **Display ads (ultrawide: 3000×400, 728×90, 320×100)** (visual designer, 2026-11-16):
   - **Side by side:** logo, then title, then button in one row, left to right, with Qbot zoomed in at the right, cut by the bottom edge, face and chest logo whole.
+  - **In a space-imagery set** (728x90, 320x50): the person picks the band or a pattern (visual designer, 2026-12-11). No Qbot with the band (never with a generated image). The band is the strip of the set's image that `crop-set.py` writes for the size, the row on its calm left, the Dark logo ([`imagery-scifi/for-text.md`](../../brand-assets/imagery-scifi/for-text.md), visual designer, 2026-12-11). The supporting line doesn't fit the row: ask before dropping it (guidelines section 11, rule 11).
   - Date and place go on **one line** if they fit; if not, they're dropped (ask first, guidelines section 11 rule 11).
   - The button stays at its own size, the logo's height. Never one title line tall.
   - **320×100: the Qdrant logo only**, never a partner lockup (two logos don't fit). Title on up to three lines, sized so its letters match the 24 px logo, the button under it at the logo's height, Qbot zoomed in at the right.
@@ -126,7 +132,9 @@ The gap is a role, never a px value:
 | `.qd-stack--group` (default) | Items in the same block: title + supporting line, a row of speakers |
 | `.qd-stack--section` | Separate blocks: header vs speakers, text vs logo lockup |
 
-`.qd-stack--row` makes it a row. `.qd-stack--push` sends it to the bottom of its column or the canvas.
+| `.qd-stack--between` | The groups of a creative: header, heading, body, button. 2 × `section` (guidelines section 11, rules 7 and 9) |
+
+`.qd-stack--row` makes it a row. `.qd-stack--push` sends it to the bottom of its column or the canvas: for the visual or speakers below the text, never to split the text groups (guidelines section 11, rule 7, 2026-12-10).
 
 ## Box
 
@@ -135,7 +143,7 @@ Padding, fill and border, all from tokens. Pick the style by intent. The design 
 | Class | What it is | When |
 | --- | --- | --- |
 | `.qd-box` | Plain: padding only, no fill or border | Default. Most text sits straight on the canvas |
-| `.qd-box--card` | Fill one elevation step lighter (`background.raised`) with a thin `border.on-dark` | A stat, a quote, a speaker: something that should read as one unit |
+| `.qd-box--card` | Fill one elevation step lighter (`background.raised`) with a thin `border.on-dark` | A stat, a quote, a speaker: something that should read as one unit. A feature card in marketing materials stacks icon, heading and body (`qd-stack qd-stack--tight` on the card; sizes in [`primitives/typography/`](../../primitives/typography/), "Cards in marketing materials", visual designer, 2026-12-11) |
 | `.qd-box--outline` | Border only, no fill | Cells of a bento grid. Inside `.qd-grid--joined` they share their lines |
 | `.qd-box--light-card` | Light fill (`background.light-surface`), dark text (`text.on-light`, body `text.body-on-light`), divider `border.on-light` | Text over a full-bleed pattern, like the Get-the-Guide ads (Figma 18921:37171). Only on a pattern, never nested |
 

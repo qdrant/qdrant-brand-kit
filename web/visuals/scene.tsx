@@ -45,13 +45,23 @@ export function label(
   text: string,
   x: number,
   y: number,
-  options: { color?: string; align?: CanvasTextAlign; opacity?: number } = {}
+  // backing: a solid rounded box in the surface's color behind the text, so dots and lines drawn under it never run
+  // through the letters (every label on a solid background, diagrams/AGENTS.md; 2026-12-10).
+  options: { color?: string; align?: CanvasTextAlign; opacity?: number; backing?: boolean } = {}
 ) {
   ctx.save()
   ctx.font = `500 12px ${p.mono}`
   ctx.textBaseline = "middle"
   ctx.textAlign = options.align ?? "left"
   ctx.globalAlpha = options.opacity ?? 1
+  if (options.backing) {
+    const w = ctx.measureText(text).width
+    const left = ctx.textAlign === "right" ? x - w : ctx.textAlign === "center" ? x - w / 2 : x
+    ctx.beginPath()
+    ctx.roundRect(Math.round(left - 6), Math.round(y - 10), Math.ceil(w + 12), 20, 4)
+    ctx.fillStyle = p.surface
+    ctx.fill()
+  }
   ctx.fillStyle = options.color ?? p.label
   ctx.fillText(text, x, y)
   ctx.restore()

@@ -46,6 +46,7 @@ export const featureGrid = defineSection<FeatureGridProps>({
     use: [
       "Three to eight features of equal weight. For one feature with a visual, use Feature rows; for mixed sizes, Bento.",
       "The index for a long list of capabilities (six to eight): the heading held on the left, one row per feature on the right.",
+      "With no items, the section is its heading alone: a heading and a passage of text, like Brand Resources' Trademarks. The description may hold several paragraphs, a blank line between them.",
     ],
     rules: [
       "Cards when each feature links somewhere; cells for a dense list without links.",

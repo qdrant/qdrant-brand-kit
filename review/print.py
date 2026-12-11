@@ -12,8 +12,9 @@ The format preset comes from guidelines/print/print.tokens.json. Everything the 
 It writes, in OUT_DIR:
   <name>.pdf          the print file: trim + bleed + crop marks, all text outlined, converted to the printer's
                       CMYK profile (PDF/X as the vendor asks, --pdfx). Only with --icc (booths: or --profile)
-                      and Ghostscript. Booths: the solid background is the rich black in booths.tokens.json
-                      (background.richBlack, per region)
+                      and Ghostscript. Booths: the solid background is the look's family at 800, converted by
+                      the profile (booths.tokens.json background.base); the rich black (background.richBlack)
+                      only for a dark neutral base
   <name>-rgb.pdf      the same before CMYK conversion (screen colors), for review. Not for the printer
   <name>-proof.png    what the printed piece looks like after cutting, folds dashed, for review
   <name>-full.png     the full render with bleed, and <name>-full.json, its measurements for review/check.py
@@ -80,7 +81,9 @@ def download_profile(region, booth):
     folder = tempfile.mkdtemp(prefix="qd-icc-")
     path = os.path.join(folder, os.path.basename(p["url"]))
     try:
-        with urllib.request.urlopen(p["url"], timeout=60) as r, open(path, "wb") as f:
+        # color.org refuses Python's default User-Agent (HTTP 403, seen 2026-12-11): send a plain client name.
+        req = urllib.request.Request(p["url"], headers={"User-Agent": "qdrant-brand-kit-print"})
+        with urllib.request.urlopen(req, timeout=60) as r, open(path, "wb") as f:
             f.write(r.read())
         if open(path, "rb").read(40)[36:40] != b"acsp":  # every ICC profile has this signature at byte 36
             raise ValueError("the file isn't an ICC profile")
@@ -488,7 +491,8 @@ def main():
                     "spec: overrides the format's minDpi, the vendor wins (visual designer, 2026-11-26)")
     ap.add_argument("--hidden-bottom", type=float, help="mm at the bottom that won't be seen (roll-up base)")
     ap.add_argument("--icc", help="the printer's CMYK profile (.icc), from the spec. Always wins over --profile")
-    ap.add_argument("--profile", choices=["europe", "us"], help="booths only: where it's printed. When the spec names no "
+    ap.add_argument("--profile", choices=["europe", "us"], help="where it's printed (every print format since "
+                    "guidelines/print/ section 1, 2026-12-11; was booths only). When the spec names no "
                     "profile, downloads PSO Coated v3 (europe) or GRACoL 2013 (us) from color.org at run time "
                     "(booths.tokens.json color.profiles), never stored in the repo (guidelines/print/booths.md section 7). "
                     "With --icc, the vendor's profile is used and this only picks the region's rich black, if "
@@ -526,9 +530,9 @@ def main():
         bg = booth["background"]
         a.pattern_dpi = min(a.pattern_dpi or bg["maxDpi"]["$value"], bg["maxDpi"]["$value"])
         a.paint_dpi = a.paint_dpi or bg["paintDpi"]["$value"]
-    if a.profile and not booth:
-        sys.exit("--profile is for booths only (guidelines/print/booths.md section 7): for anything else, use the "
-                 "printer's profile with --icc.")
+    # Every print format may use the region's standard profile when the printer's spec names none
+    # (guidelines/print/ section 1, visual designer, 2026-12-11). The profiles live in booths.tokens.json.
+    profiles = booth or json.load(open(os.path.join(REPO, "guidelines", "print", "booths.tokens.json")))
     from_spec = []
     trim = mm_pair(a.trim) if a.trim else fmt.get("trim")
     if a.trim: from_spec.append("finished size")
@@ -580,7 +584,8 @@ def main():
                    "scale": a.print_scale,
                    "titleUsed": fmt.get("titleMin", fmt["title"]) if small else fmt["title"],
                    "supportingUsed": fmt.get("supportingMin", fmt["supporting"]) if small else fmt["supporting"],
-                   "titleCover": fmt.get("titleCover", round(1.45 * fmt["title"]))}
+                   "titleCover": fmt.get("titleCover", round(1.45 * fmt["title"])),
+                   "cardBodyUsed": (fmt.get("cardBodyMin") if small else fmt.get("cardBody"))}
     m_px = {"x": (bleed + margin) * PX_PER_MM, "top": (bleed + margin) * PX_PER_MM,
             "bottom": (bleed + margin + hidden) * PX_PER_MM}
     folds_px = []
@@ -598,7 +603,8 @@ def main():
     }
     if type_pt:
         params["type"] = {"titlePx": type_pt["titleUsed"] / PT_PER_PX, "supportingPx": type_pt["supportingUsed"] / PT_PER_PX,
-                          "titleCoverPx": type_pt["titleCover"] / PT_PER_PX}
+                          "titleCoverPx": type_pt["titleCover"] / PT_PER_PX,
+                          "cardBodyPx": (type_pt["cardBodyUsed"] or type_pt["supportingUsed"]) / PT_PER_PX}
 
     page = os.path.abspath(a.page)
     root = os.path.abspath(a.root) if a.root else os.path.dirname(page)
@@ -689,7 +695,7 @@ def main():
     # The profile: the vendor's (--icc) always wins; for a booth whose spec names none, the region's from color.org.
     icc, icc_name, icc_tmp = a.icc, os.path.basename(a.icc) if a.icc else "", None
     if not rgb_only and not a.icc and a.profile:
-        icc, icc_name, dl_note = download_profile(a.profile, booth)
+        icc, icc_name, dl_note = download_profile(a.profile, profiles)
         if icc:
             icc_tmp = os.path.dirname(icc)
             icc_name += f" ({'Europe' if a.profile == 'europe' else 'US'}, downloaded from color.org)"
@@ -709,7 +715,9 @@ def main():
         color_note = GS_INSTALL
     else:
         gs_in = rgb_pdf
-        if booth:
+        # A colored base (the look's family at 800, booths.md section 3, 2026-12-10) is converted by the profile like
+        # every other color: no rich black (background.base.richBlack false).
+        if booth and booth["background"].get("base", {}).get("richBlack", True) is not False:
             # Rich black (booths.md section 6, visual designer, 2026-12-09): the solid background goes in as the
             # rich black from booths.tokens.json, not the profile's conversion of the screen color (about 300% ink).
             rb, rb_text = rich_black_of(booth, a.profile, a.rich_black)
@@ -730,7 +738,7 @@ def main():
             color_note = f"Converted to CMYK with {icc_name} (PDF/X-{a.pdfx})."
             if HAVE_PIKEPDF:
                 fills = finish_print_pdf(final_pdf, icc, a.pdfx, name, trim, bleed, rich_black and rich_black["cmyk"])
-                if booth:
+                if rich_black is not None:  # only when the rich black is on: a colored base has none (crash fix, 2026-12-10)
                     rich_black["fills"] = fills
             elif booth:
                 color_note = "pikepdf is needed for a booth's rich black and PDF/X-4 (pip install pikepdf)."
@@ -876,7 +884,7 @@ def main():
             if side < qr_min - 0.5: bad.append(f"{side:.1f} mm (needs {qr_min:g} mm)")
             if not dark_on_light: bad.append("not dark on light")
         row("QR codes", not bad, f"{qr_min:g} mm or more, dark on light. Test-scan it from the proof" if not bad else "; ".join(bad))
-    # Images (visual designer, 2026-11-26): Qbot without its glow; headshots when large and sharp; space imagery
+    # Images (visual designer, 2026-11-26): Qbot without a glow (never, since 2026-12-10); headshots when large and sharp; space imagery
     # (any other photo or generated image) only on small prints, and always at 300 dpi. Patterns are painted at
     # the printed size.
     is_qbot = lambda i: "qd-mascot" in (i.get("cls") or "") or "brand-assets/mascot/" in (i.get("src") or "")
@@ -888,7 +896,7 @@ def main():
     for i in pics:
         nm = os.path.basename(i.get("src") or "image")
         if is_qbot(i) and "qd-mascot--glow" in (i.get("cls") or ""):
-            img_bad.append(f"Qbot has its glow ({nm}): no glow in print")
+            img_bad.append(f"Qbot has a glow ({nm}): Qbot never has a glow or drop shadow")
         if booth:
             # Booths (booths.md section 4, visual designer, 2026-12-09): no photos, screenshots or space imagery,
             # and no Qbot for now. Only a partner logo may be a raster image.

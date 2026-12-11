@@ -85,8 +85,8 @@ export function EventAgenda({
               className={cn(
                 "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-(--qd-layout-column-gap) gap-y-4 border-t border-(--web-line) py-6",
                 timed
-                  ? "md:grid-cols-[7rem_5rem_minmax(0,1fr)_10rem]"
-                  : "md:grid-cols-[5rem_minmax(0,1fr)_10rem]"
+                  ? "md:grid-cols-[7rem_5.25rem_minmax(0,1fr)_10rem]"
+                  : "md:grid-cols-[5.25rem_minmax(0,1fr)_10rem]"
               )}
             >
               {timed && <span className="col-span-2 font-mono text-sm text-foreground tabular-nums md:col-span-1">{s.time}</span>}
@@ -102,10 +102,10 @@ export function EventAgenda({
               <div className="col-span-2 flex flex-col gap-2 md:col-span-1">
                 <h3 className={cn(heading.card, "text-lg")}>{s.title}</h3>
                 <p className={type.small}>
-                  {s.speakers.map(lineOf).map((p, i) => (
+                  {(s.byline ? [s.byline] : s.speakers.map(lineOf)).map((p, i, lines) => (
                     <span key={p} className="block">
                       {p}
-                      {i < s.speakers.length - 1 && <span className="sr-only">; </span>}
+                      {i < lines.length - 1 && <span className="sr-only">; </span>}
                     </span>
                   ))}
                 </p>

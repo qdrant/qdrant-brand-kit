@@ -18,7 +18,7 @@ import { mulberry } from "./engine"
 //   inside the shader), since the shared one (visuals/scene.tsx) has none of those.
 // - The LED panel: Qbot's visor and the panel in the references, as a dot-matrix that lights where the pointer
 //   touches it, shows a vector search as light, and scrolls the visor's own line ("Don't get lost in vector space").
-// - Qbot: an approved 3D pose (brand-assets/mascot/3d/references), as it is, with mascot.css's glow, placed by the
+// - Qbot: an approved 3D pose (brand-assets/mascot/3d/references), as it is, with no glow (2026-12-10), placed by the
 //   mascot rules (beside the lower part of the text, cut by the bottom edge), leaning toward the pointer.
 // - The noise: the approved Mesh-Dithered and Motion-Streaks patterns, rendered by the brand's own pattern engine
 //   (brand-assets/patterns, served by the studio at /repo), unchanged, with a slow drift and a live grain on top.
@@ -44,7 +44,7 @@ const LED: PatternNote = {
 const QBOT: PatternNote = {
   rule: "Qbot in a creative",
   source: "guidelines/README.md section 6; brand-assets/mascot/3d/mascot.css",
-  text: "An approved pose (curious) as it is, with .qd-mascot--glow. Placed by the creative rules, as the web has none yet: beside the lower part of the text, never beside the heading, cut by the bottom edge, face whole. It's one hero: never with another visual.",
+  text: "An approved pose (curious) as it is, with no glow or drop shadow. Placed by the creative rules, as the web has none yet: beside the lower part of the text, never beside the heading, cut by the bottom edge, face whole. It's one hero: never with another visual.",
 }
 const ENGINE: PatternNote = {
   rule: "Animating an approved pattern needs the visual designer's yes",
@@ -518,7 +518,6 @@ function QbotSky() {
       const height = Math.max(160, (base.height - top) / 0.76)
       fig.style.top = `${top}px`
       fig.style.height = `${height}px`
-      fig.style.setProperty("--qd-mascot-glow-scale", String(height / 800))
     }
     const ro = new ResizeObserver(place)
     ro.observe(scope)
@@ -562,7 +561,7 @@ function QbotSky() {
         <img
           alt=""
           src={`${REPO}/brand-assets/mascot/3d/references/${POSE.name}.png`}
-          className="qd-mascot qd-mascot--glow size-full"
+          className="qd-mascot size-full"
           style={
             {
               objectViewBox: `inset(${POSE.top}px ${1024 - POSE.right}px ${1024 - POSE.bottom}px ${POSE.left}px)`,

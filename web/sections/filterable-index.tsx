@@ -35,8 +35,9 @@ export type FilterableIndexProps = SectionProps & {
   groups: FacetGroup[]
   searchPlaceholder?: string
   clearLabel?: string
-  // What the count says after its number ("results"), and what shows when nothing matches.
-  countLabel?: string
+  // What the count says after its number: the items' name, [one, many], like ["story", "stories"] (design lead,
+  // 2026-12-09: a count names what it counts; "results" until then), and what shows when nothing matches.
+  countLabel?: [string, string]
   emptyText?: string
   items: DirectoryItem[]
 }
@@ -52,7 +53,7 @@ export function FilterableIndex({
   groups,
   searchPlaceholder = "Search",
   clearLabel = "Clear",
-  countLabel = "results",
+  countLabel = ["result", "results"],
   emptyText = "No results",
   items,
   theme,
@@ -155,7 +156,7 @@ export function FilterableIndex({
           </InputGroup>
           <div className="flex items-center justify-between gap-4 sm:ml-auto">
             <p className={type.small} aria-live="polite">
-              <span className="font-mono text-foreground tabular-nums">{results.length}</span> {countLabel}
+              <span className="font-mono text-foreground tabular-nums">{results.length}</span> {countLabel[results.length === 1 ? 0 : 1]}
             </p>
             <div role="group" aria-label="View" ref={tabRow} className={tabListClass}>
               {(["grid", "list"] as const).map((v) => {
@@ -229,8 +230,9 @@ function CustomerCard({ item, view }: { item: DirectoryItem; view: "grid" | "lis
         )}
       </span>
       {/* The title one weight under the website's headings, regular instead of medium, so the logo above it
-          leads (design lead, 2026-12-05). */}
-      <h3 className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
+          leads (design lead, 2026-12-05), at 18px, a size off the heading scale the design lead keeps (2026-12-09);
+          data-heading-scale tells review:web. */}
+      <h3 data-heading-scale="kept" className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
         {item.title}
       </h3>
       <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>
@@ -244,13 +246,13 @@ function CustomerCard({ item, view }: { item: DirectoryItem; view: "grid" | "lis
 // A demo's card (2026-12-05, the Demo page): the screenshot of the running app on top, its title (the link to the
 // demo, stretched over the card so the whole card opens it), its line, then its category and a link to its code on
 // GitHub in the footer, like qdrant.tech's demo cards. The GitHub link sits above the stretched link, so it stays its
-// own target. In the list, the screenshot is a small cover beside the text from md.
+// own target, with its own focus ring: the card's ring shows only for the title's link (the review, 2026-12-09). In the list, the screenshot is a small cover beside the text from md.
 function DemoCard({ item, view }: { item: DirectoryItem; view: "grid" | "list" }) {
   const tag = item.tag ?? item.facets.industry?.[0]
   return (
     <Plate
       className={cn(
-        "group relative flex flex-1 rounded-xl p-5 has-[a:focus-visible]:ring-(length:--qd-ui-focus-width) has-[a:focus-visible]:ring-(--qd-ui-focus-color)",
+        "group relative flex flex-1 rounded-xl p-5 has-[h3>a:focus-visible]:ring-(length:--qd-ui-focus-width) has-[h3>a:focus-visible]:ring-(--qd-ui-focus-color)",
         view === "grid" ? "flex-col gap-4" : "flex-col gap-4 md:flex-row md:items-center md:gap-6"
       )}
     >

@@ -3,6 +3,7 @@
 // filter-result-2023-02-03.json, with the fields the chart and its table use; the raw file stays the download.
 
 import type { ProseBlock } from "./listings"
+import { benchmark, type BenchmarkData, type BenchmarkEngine } from "./platform"
 import type { Link } from "./site"
 
 export const filteredSearchHeader = {
@@ -146,3 +147,49 @@ export const filteredSearchProse: ProseBlock[] = [
   { type: "p", text: "Qdrant avoids all these problems and also benefits from the speed boost, as it implements an advanced [query planning strategy](/documentation/search/#query-planning)." },
   { type: "note", text: "The Filtering Benchmark is all about changes in performance between filter and un-filtered queries. Please refer to the search benchmark for absolute speed comparison." },
 ]
+
+// ---------------------------------------------------------------------------------------------------------------
+// The chart, as the site draws it: one scatter per dataset and plot value, each engine's RPS against its precision
+// (the site's benchmarks_filtered_search.js, read 2026-12-09), on the raw data above.
+
+// The raw file's engine names, as the chart's.
+const engines: Record<string, BenchmarkEngine> = {
+  elastic: "elasticsearch",
+  milvus: "milvus",
+  qdrant: "qdrant",
+  redis: "redis",
+  weaviate: "weaviate",
+}
+
+const [regular, filtered] = filteredSearchControls.plots
+const runs = { "no-filters": regular!.id, filters: filtered!.id }
+const rps = benchmark.data.metrics.find((m) => m.id === "rps")!
+
+const data: BenchmarkData = {
+  updated: filteredSearchHeader.date,
+  engines: benchmark.data.engines,
+  // The site's axis titles: Precision and RPS.
+  metrics: [
+    { ...rps, threads: undefined },
+    { id: "precision", label: "Precision", unit: "", lowerIsBetter: false },
+  ],
+  precisions: [regular!.id, filtered!.id],
+  datasets: filteredSearchDatasets.map((id) => ({ id })),
+  results: {},
+}
+for (const r of filteredSearchResults) {
+  const run = r.dataset.endsWith("-no-filters") ? "no-filters" : "filters"
+  const dataset = r.dataset.slice(0, -`-${run}`.length)
+  const engine = engines[r.engine]!
+  const at = ((data.results[dataset] ??= {})[runs[run]] ??= {})
+  ;(at.rps ??= {})[engine] = r.rps
+  ;(at.precision ??= {})[engine] = r.precision
+}
+
+// The chart's props: its data, the Plot values switch with the site's labels, and the raw data link.
+export const filteredSearchChart = {
+  data,
+  switchLabels: { precision: filteredSearchControls.plotLabel.replace(/:$/, "") },
+  stopLabels: { [regular!.id]: regular!.label, [filtered!.id]: filtered!.label },
+  rawData: { label: filteredSearchControls.download.text.replace(/:$/, ""), href: filteredSearchControls.download.link.href } as Link,
+}

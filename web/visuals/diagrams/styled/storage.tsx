@@ -10,7 +10,7 @@ import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 
 // Memory-efficient storage in the kit (2026-12-01): the same tiers and timing as ../storage.tsx
-// (manage-data/storage), drawn in the page's style. RAM and disk are containers in the style's material, lit while
+// (manage-data/storage), drawn in its style. RAM and disk are containers in the style's material, lit while
 // they're read; the query and its two steps down (rescore, then the results) are connectors leaving through ports; the
 // structures are chips; the two vector bars stay to scale (binary is 1/32 of float32), the originals read on disk as
 // spans; the top result carries the key mark.

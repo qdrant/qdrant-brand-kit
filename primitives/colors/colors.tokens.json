@@ -3845,12 +3845,7 @@
     }
   },
   "asset": {
-    "$description": "Colors that belong to one brand asset, not to the palette.",
-    "mascotGlow": {
-      "$type": "color",
-      "$value": "#976BFF",
-      "$description": "Qbot's glow only (brand-assets/mascot). Same value as Design Lab."
-    }
+    "$description": "Colors that belong to one brand asset, not to the palette."
   },
   "gradient": {
     "brand": {

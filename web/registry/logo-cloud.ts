@@ -42,7 +42,7 @@ export const logoCloud = defineSection<LogoCloudProps>({
     rules: [
       "Logos come from the customer logo library (content/customer-logos.ts), shown in one muted color; never redraw one.",
       "A company without a logo in the library stands in as its name, set as text. Replace it before a page ships.",
-      "Eight logos at most in a row. The grid never shows an empty cell: pick a count that fills its rows (14 in rows of 7, 10 in rows of 5, 12 or 18 in rows of 6); its cells hold only logos, never a link, and where a row still comes up short at some width, the last cell spans the rest (design lead, 2026-12-01).",
+      "Eight logos at most in a row. The grid never shows an empty cell: pick a count that fills its rows (14 in rows of 7, 10 in rows of 5, 12 or 18 in rows of 6, 16 in rows of 8 from xl, 2026-12-09); its cells hold only logos, never a link, and where a row still comes up short at some width, the last cell spans the rest (design lead, 2026-12-01).",
     ],
     anatomy: [
       { part: "Label", note: "Optional, mono capitals, quiet." },
@@ -52,7 +52,7 @@ export const logoCloud = defineSection<LogoCloudProps>({
     ],
     props: [
       { name: "layout", type: '"row" | "grid" | "wall" | "marquee"', note: "Row, cell grid, wall or marquee." },
-      { name: "logos", type: "{ name, logo?, brand?, src?, href? }[]", note: "Company names, with their id in the customer logo library (logo), or a partner's or integration's id in content/brand-logos.ts (brand). In the grid, its columns follow the number of logos: 10 in rows of 5, 12 or 18 in rows of 6, 14 in rows of 7; a short row's last cell spans the rest." },
+      { name: "logos", type: "{ name, logo?, brand?, src?, href? }[]", note: "Company names, with their id in the customer logo library (logo), or a partner's or integration's id in content/brand-logos.ts (brand). In the grid, its columns follow the number of logos: 10 in rows of 5, 12 or 18 in rows of 6, 14 in rows of 7, 16 in rows of 8 from xl (4 below); a short row's last cell spans the rest." },
       { name: "label, intro, action", type: "string, string, { label, href }", note: "Optional. The label and intro on the left, the action on the right, above the logos." },
     ],
   },

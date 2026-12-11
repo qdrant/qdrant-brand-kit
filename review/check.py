@@ -153,9 +153,9 @@ def check_one(m, rules):
         "all inside" if not out else "; ".join(out[:4]) + f" (margins {round(L)}/{round(T)}/{round(W-R)}/{round(H-B)})",
         "checks.md, Inside margins")
 
-    col = S["col"] * u
-    if pr:  # the columns share the width inside the print margins
-        col = (R - L - (S["cols"] - 1) * S["gut"] * u) / S["cols"]
+    # The columns share the width inside the margins, as layout.css's 1fr grid does. S["col"] * u only holds at
+    # the shape's reference ratio: at 1200x627 it left the right margin off the grid (visual designer, 2026-12-11).
+    col = (R - L - (S["cols"] - 1) * S["gut"] * u) / S["cols"]
     starts = [L + k * (col + S["gut"] * u) for k in range(S["cols"])]
     ends = [L + k * (col + S["gut"] * u) + col for k in range(S["cols"])]
     off = []
@@ -207,7 +207,7 @@ def check_one(m, rules):
         ext = lambda k: cr[k].get("$extensions", {}).get("qdrant", {})
         val = lambda k: px(ext(k).get(shape, cr[k]["$value"]))
         sizes = sorted({round(t["fontSize"], 1) for t in main}, reverse=True)
-        add("Two text sizes", len(sizes) <= 2, f"sizes used: {sizes} px (button and speaker parts not counted)",
+        add("Two text sizes", len(sizes) <= 2, f"sizes used: {sizes} px (button, speaker parts and card body not counted)",
             "guidelines §11 rule 6")
         if main:
             top = max(t["fontSize"] for t in main)
@@ -218,7 +218,10 @@ def check_one(m, rules):
             # Ultrawide beside Qbot (LinkedIn cover): the title steps down one size (typography README).
             step = {"title-short": "title-medium", "title-medium": "title-long"}.get(want)
             qbot = shape == "ultrawide" and any("/mascot/" in i.get("src", "") for i in m["images"])
-            ok_size = abs(top - exp) <= 1.5 or (qbot and step and abs(top - val(step) * u) <= 1.5)
+            # Size up when there's room: one title step up on square, portrait and story (typography README, 2026-12-10).
+            up = px(ext(want)["up"]) if shape in ("square", "portrait", "story") and ext(want).get("up") else None
+            ok_size = (abs(top - exp) <= 1.5 or (qbot and step and abs(top - val(step) * u) <= 1.5)
+                       or (up and abs(top - up * u) <= 1.5))
             ptype = (m.get("print") or {}).get("type")
             if ptype:  # print: the format's sizes in pt (print.tokens.json), not the social creative scale
                 px_pt = lambda v: v * m["print"]["dpi"] / 72
@@ -235,12 +238,35 @@ def check_one(m, rules):
             else:
                 add("Title size by length", ok_size,
                     f"{words} words → {want} {val(want):g} at reference = {exp:.1f} px; used {top:.1f} px"
-                    + (f" (one step down to {step} {val(step):g} allowed beside Qbot)" if qbot and step else ""),
+                    + (f" (one step down to {step} {val(step):g} allowed beside Qbot)" if qbot and step else "")
+                    + (f" (one step up to {up:g} allowed when there's room)" if up else ""),
                     "typography README, Text in creatives")
-                sup = val("supporting") * u
+                # Supporting steps (2026-12-10): 48 or 56 on wide and ultrawide; 48, 56 or 64 on square, portrait, story.
+                key = "wideSteps" if shape in ("wide", "ultrawide") else "steps"
+                steps = [px(v) * u for v in ext("supporting").get(key, [])] or [val("supporting") * u]
                 others = sorted({round(t["fontSize"], 1) for t in main if abs(t["fontSize"] - top) >= 0.5})
-                add("Supporting size", all(abs(s - sup) <= 1.5 for s in others),
-                    f"wanted {sup:.1f} px; used {others or 'none'}", "typography README, Text in creatives")
+                add("Supporting size", all(any(abs(s - w) <= 1.5 for w in steps) for s in others),
+                    f"allowed {', '.join(f'{w:.1f}' for w in steps)} px; used {others or 'none'}",
+                    "typography README, Text in creatives")
+                if others and max(others) > 48 * u + 1.5:  # only above 48: the step-ups (2026-12-10)
+                    add("Title at least 1.6 x supporting", top / max(others) >= 1.6 - 0.02,
+                        f"title {top:.1f} px / supporting {max(others):.1f} px = {top / max(others):.2f}",
+                        "typography README, Size up when there's room")
+            # Cards in marketing materials (visual designer, 2026-12-11): the card body is one step below the
+            # supporting size (40 under 48, 48 under 56, 56 under 64; print: the format's cardBody in pt).
+            card_body = sorted({round(t["fontSize"], 1) for t in texts if t["role"] == "card-body"})
+            if card_body:
+                if ptype and ptype.get("cardBodyUsed"):
+                    want_cb = [ptype["cardBodyUsed"] * m["print"]["dpi"] / 72]
+                elif ptype:
+                    want_cb = [ptype["supportingUsed"] * m["print"]["dpi"] / 72]
+                else:
+                    down = {48: 40, 56: 48, 64: 56}
+                    sup = [round(x / u) for x in others] or [round(val("supporting"))]
+                    want_cb = [down.get(min(down, key=lambda k: abs(k - x)), 40) * u for x in sup]
+                add("Card body one step down", len(card_body) == 1 and any(abs(card_body[0] - w) <= 1.5 for w in want_cb),
+                    f"card body {card_body} px; wanted {', '.join(f'{w:.1f}' for w in want_cb)} px",
+                    "typography README, Cards in marketing materials")
             bad_case = []
             for t in titles:
                 condensed = "Condensed" in t.get("family", "") or t["stretch"] not in ("100%", "normal")
@@ -395,6 +421,14 @@ def check_one(m, rules):
                 ov.append(f"image {os.path.basename(img['src'])} × \"{t['text'][:12]}\"")
     add("No overlaps", not ov, "none" if not ov else "; ".join(ov[:4]), "checks.md, No overlaps")
 
+    # Qbot never has a glow or drop shadow, in any medium (visual designer, 2026-12-10).
+    qbots = [i for i in m["images"] if "qd-mascot" in (i.get("cls") or "") or "brand-assets/mascot/" in (i.get("src") or "")]
+    glowing = [os.path.basename(i["src"]) for i in qbots
+               if (i.get("filter") or "none") != "none" or (i.get("boxShadow") or "none") != "none"]
+    if qbots:
+        add("Qbot without glow", not glowing, "plain PNG" if not glowing else "glow or shadow on " + ", ".join(glowing),
+            "guidelines section 6, No glow")
+
     if m.get("icons"):
         palettes = icon_colors()
         probs = []
@@ -440,15 +474,15 @@ def check_one(m, rules):
 
 
 LOOK = ["Hierarchy: one clear title, calm supporting text, nothing competing",
-        "Spread: top block and bottom block, nothing crowded at the top with emptiness below",
+        "Stack: text groups stacked from the top, 2 x section apart, spare space at the bottom (guidelines section 11 rule 7, 2026-12-10)",
         "Crops: heads and shoulders as in the headshot rules, nothing cut badly",
         "Text sits on a calm area of any pattern",
         "Right logo version for the background (Dark / White / Light)",
         "One hero; no eyebrow or series (until the badge); no made-up content",
         "Icons are real Lucide icons, not redrawn (no files in the repo to compare against)",
-        "Pattern: the right one for the tone and layout (light card: Color-Sliced-Pattern-B only; Color-Sliced-A only with headshots)",
+        "Pattern: the right one for the tone and layout (any approved pattern behind the light card since 2026-11-25; Color-Sliced-A only with headshots)",
         "Pattern mask: used when the preset's textMask says so, soft and with no visible edge",
-        "Qbot rules (guidelines section 6): placement, crop, glow, never before the text",
+        "Qbot rules (guidelines section 6): placement, crop, no glow or drop shadow, never before the text",
         "Button in a corner: beside the logo only with a full-width text block or on a red pattern, otherwise last in the text block or a bottom corner"]
 
 

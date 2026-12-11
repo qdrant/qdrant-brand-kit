@@ -49,11 +49,13 @@ export const cta = defineSection<CtaProps>({
       { part: "Heading", note: "A statement: 56px from lg in the centered layout, a section title in the panel, a card title in the band." },
       { part: "Description", note: "Optional, one line." },
       { part: "Actions", note: "Primary, then an optional secondary button." },
+      { part: "Command", note: "Optional, centered: a line to copy under the buttons, like Edge's install command." },
     ],
     props: [
       { name: "layout", type: '"centered" | "panel" | "band" | "command"', note: "Closing, framed, slim, or a command in a terminal." },
       { name: "title, description", type: "string", note: "title is required." },
       { name: "primary, secondary", type: "{ label, href }", note: "primary is required." },
+      { name: "command", type: "string", note: "Centered: a command to run, under the buttons as a line to copy, never a button's label (design lead, 2026-12-09)." },
     ],
   },
   fields: [

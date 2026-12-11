@@ -36,6 +36,7 @@
     if (el.closest(".qd-book__card")) return "book";
     if (el.closest(".qd-headshot-card__name, .qd-headshot-circle__name")) return "speaker-name";
     if (el.closest(".qd-headshot-card__role, .qd-headshot-circle__role")) return "speaker-role";
+    if (el.closest(".qd-card-body")) return "card-body"; // one step below supporting, in cards (visual designer, 2026-12-11)
     return "text";
   }
   function src(img) {
@@ -73,7 +74,8 @@
           var info = { src: src(el), rect: rect(holder || el), loaded: el.complete && el.naturalWidth > 0,
                        naturalWidth: el.naturalWidth, naturalHeight: el.naturalHeight, shown: rect(el),
                        cls: holder ? "headshot" : (el.className || ""), inBook: !!el.closest(".qd-book"),
-                       inQr: !!el.closest(".qd-qr"), inLockup: !!el.closest(".qd-partner-lockup") };
+                       inQr: !!el.closest(".qd-qr"), inLockup: !!el.closest(".qd-partner-lockup"),
+                       filter: getComputedStyle(el).filter, boxShadow: getComputedStyle(el).boxShadow };
           // Source pixels across the shown width, for the print resolution check: an object-view-box crop
           // (Qbot) or object-fit: cover shows only part of the file (visual designer, 2026-11-20).
           var st = getComputedStyle(el), srcW = el.naturalWidth, srcH = el.naturalHeight;

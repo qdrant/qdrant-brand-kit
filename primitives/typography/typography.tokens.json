@@ -826,55 +826,80 @@
       }
     },
     "creative": {
-      "$description": "Text in creatives (social posts, ads, banners). Two sizes only: one title, one supporting size. px at the shape's reference canvas, scaled with the canvas. $value is square and portrait; $extensions.qdrant.story, .wide and .ultrawide are those shapes. Every size is a step of the type set (semantic.type), with that step's line height and letter spacing 0 (design lead, 2026-11-18). Decided by visual designer 2026-11-04; ultrawide like wide since 2026-11-11.",
+      "$description": "Text in creatives (social posts, ads, banners). Two sizes only: one title, one supporting size. px at the shape's reference canvas, scaled with the canvas. $value is square and portrait; $extensions.qdrant.story, .wide and .ultrawide are those shapes. Every size is a step of the type set (semantic.type), with that step's line height and letter spacing 0 (design lead, 2026-11-18). Decided by visual designer 2026-11-04; ultrawide like wide since 2026-11-11. Size up when there's room (square, portrait, story; visual designer, 2026-12-10): titles may take the 'up' step and supporting text the larger 'steps', README.",
       "title-short": {
         "$type": "dimension",
         "$value": "104px",
-        "$description": "Title up to 6 words. Mona Sans Display SemiBold, Title Case. Display 2 (104px, line height 1.06); Display 3 (128px, 1.05) on wide and ultrawide",
+        "$description": "Title up to 6 words. Mona Sans Display SemiBold, Title Case. Display 2 (104px, line height 1.06); Display 3 (128px, 1.05) on wide and ultrawide. One step up to 128px on square, portrait and story when there's room (README, \"Size up when there's room\", 2026-12-10)",
         "$extensions": {
           "qdrant": {
             "story": "104px",
             "maxWords": 6,
             "wide": "128px",
-            "ultrawide": "128px"
+            "ultrawide": "128px",
+            "up": "128px"
           }
         }
       },
       "title-medium": {
         "$type": "dimension",
         "$value": "80px",
-        "$description": "Title of 7 to 10 words. Display 1 (80px, line height 1.08); Display 2 (104px, 1.06) on wide and ultrawide",
+        "$description": "Title of 7 to 10 words. Display 1 (80px, line height 1.08); Display 2 (104px, 1.06) on wide and ultrawide. One step up to 104px on square, portrait and story when there's room (README, \"Size up when there's room\", 2026-12-10)",
         "$extensions": {
           "qdrant": {
             "story": "80px",
             "maxWords": 10,
             "wide": "104px",
-            "ultrawide": "104px"
+            "ultrawide": "104px",
+            "up": "104px"
           }
         }
       },
       "title-long": {
         "$type": "dimension",
         "$value": "64px",
-        "$description": "Title of 11 words or more. H1 (64px, line height 1.1); Display 1 (80px, 1.08) on wide and ultrawide",
+        "$description": "Title of 11 words or more. H1 (64px, line height 1.1); Display 1 (80px, 1.08) on wide and ultrawide. One step up to 80px on square, portrait and story when there's room (README, \"Size up when there's room\", 2026-12-10)",
         "$extensions": {
           "qdrant": {
             "story": "64px",
             "maxWords": null,
             "wide": "80px",
-            "ultrawide": "80px"
+            "ultrawide": "80px",
+            "up": "80px"
           }
         }
       },
       "supporting": {
         "$type": "dimension",
-        "$value": "40px",
-        "$description": "Everything else: body, date, time, place. H4 Regular: Mona Sans Display Regular, 40px on every shape, line height 1.17",
+        "$value": "48px",
+        "$description": "Everything else: body, date, time, place. H3 Regular (Mona Sans Display Regular, 48px, line height of H3) on square, portrait and story; H2 Regular (56px) on wide and ultrawide, H3 Regular when 56 doesn't fit. On pattern-only creatives the size steps up to 56 (H2) or 64 (H1) on square, portrait and story when there is room (README, \"Size up when there's room\"). Was H4 Regular, 40px, on every shape until 2026-12-10 (design lead: too small on phones).",
         "$extensions": {
           "qdrant": {
-            "story": "40px",
-            "wide": "40px",
-            "ultrawide": "40px"
+            "story": "48px",
+            "wide": "56px",
+            "ultrawide": "56px",
+            "steps": [
+              "48px",
+              "56px",
+              "64px"
+            ],
+            "wideSteps": [
+              "48px",
+              "56px"
+            ],
+            "decided": "2026-12-10"
+          }
+        }
+      },
+      "card-body": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "Body text inside a card (.qd-box--card) in marketing materials (visual designer, 2026-12-11): one step below the supporting size (40 under 48, 48 under 56, 56 under 64), Mona Sans Display Regular. The card heading takes the supporting size in SemiBold, and the Lucide icon sits on top at the heading's height.",
+        "$extensions": {
+          "qdrant": {
+            "wide": "48px",
+            "ultrawide": "48px",
+            "story": "40px"
           }
         }
       }

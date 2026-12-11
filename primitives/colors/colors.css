@@ -130,7 +130,6 @@
   /* Brand names (aliases) */
   --qd-color-brand-amaranth: #DC244C; /* amaranth-600 */
   --qd-color-brand-indigo: #544DFF; /* indigo-600 */
-  --qd-color-mascotGlow: #976BFF;
 
   --qd-gradient-brand: linear-gradient(135deg, #DC244C, #544DFF); /* amaranth-600 → indigo-600 */
   --qd-gradient-headshot: linear-gradient(204deg, rgb(47 45 132 / 0.7) 7.6%, rgb(123 136 255 / 0.7) 80.1%); /* indigo-900 → indigo-400 */

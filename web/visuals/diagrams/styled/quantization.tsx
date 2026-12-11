@@ -11,7 +11,7 @@ import type { StyledProps } from "./index"
 
 // Quantization in the kit (2026-12-01): the same vector and steps as ../quantization.tsx (32 float32 values, scalar
 // quantization to int8, round(v / max * 127), then binary quantization, the sign packed into four bytes), drawn in
-// the page's style. Float32 values are hairline bars capped with the style's point, int8 values stacks of matched
+// its style. Float32 values are hairline bars capped with the style's point, int8 values stacks of matched
 // points, binary values the kit's cells over an axis with a tick between bytes. Each step's size is a chip and a
 // meter; connectors run from one step to the next. The value followed through all three carries the key mark.
 

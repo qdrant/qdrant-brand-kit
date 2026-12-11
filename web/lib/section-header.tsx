@@ -72,12 +72,22 @@ export function SectionHeader({
       {kicker}
     </p>
   ) : null
-  const descriptionEl = description ? (
-    <p className={cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)", typeof description === "string" && description.includes("\n") && "whitespace-pre-line")}>
-      {/* A string can mark `code`, **bold** and [links](href) (2026-12-02), and "\n" starts a new line (2026-12-11). */}
-      {typeof description === "string" ? <Inline text={description} /> : description}
-    </p>
-  ) : null
+  // "\n" inside a paragraph starts a new line (2026-12-11).
+  const leadClass = cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)", typeof description === "string" && description.includes("\n") && "whitespace-pre-line")
+  // A string can mark `code`, **bold** and [links](href) (2026-12-02), and hold more than one paragraph, a blank line
+  // between them, each its own paragraph 16px apart (the review, 2026-12-09: until then they ran together).
+  const paragraphs = typeof description === "string" ? description.split("\n\n") : null
+  const descriptionEl = !description ? null : paragraphs && paragraphs.length > 1 ? (
+    <div className="flex flex-col gap-4">
+      {paragraphs.map((para) => (
+        <p key={para} className={leadClass}>
+          <Inline text={para} />
+        </p>
+      ))}
+    </div>
+  ) : (
+    <p className={leadClass}>{typeof description === "string" ? <Inline text={description} /> : description}</p>
+  )
 
   if (shape === "split" || shape === "split-top") {
     return (

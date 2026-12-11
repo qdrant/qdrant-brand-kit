@@ -17,6 +17,7 @@
   },
   "logo": {
     "file": "brand-assets/logo/qdrant-logo-white.svg",
+    "$file": "The White logo (all white) on every booth, in every color: the red brandmark loses contrast on the colored backgrounds (visual designer, 2026-12-10; was the Dark logo, and the White logo with amaranth)",
     "heightShare": { "$value": 0.062, "$description": "Logo height as a share of the wall's shorter side (2026-12-09; was its height): 5.9 in on the 95 in WCNA26 wall, 20% smaller than the first test (visual designer, 2026-11-27). Never under minCap" },
     "minCap": { "$value": 100, "$description": "mm, the wordmark's smallest cap height on a wall, readable from about 10 m. Sized from the wall's shorter side, so narrow, tall walls work too. If it doesn't fit outside the keep-clear zones, the largest that fits, with a 👀 (visual designer, 2026-12-09)" },
     "maxGrow": { "$value": 1.5, "$description": "The logo may grow up to this times its size when there's free space, never into keep-clear zones (visual designer, 2026-12-09)" },
@@ -29,14 +30,15 @@
   },
   "qr": {
     "min": { "$value": 300, "$description": "mm side, booth walls (README.md section 4)" },
-    "fromFloor": { "$value": [1000, 1600], "$description": "mm, where its center sits" }
+    "fromFloor": { "$value": [1000, 1600], "$description": "mm, where its center sits" },
+    "line": { "$description": "The QR code's line of text, when it points to GitHub: 'Star us on' and the GitHub mark (web/assets/social/github.svg), never the word GitHub. The line spans the QR code's width exactly, on both sides: the text at the supporting size, and the mark grows to fill the rest (visual designer, 2026-12-10)" }
   },
   "background": {
-    "richBlack": { "$value": { "europe": "C90 M70 Y45 K90", "us": "C25 M10 Y0 K100" }, "$description": "The solid background in the CMYK file: the brand's regional rich black (README.md section 3), picked with --profile. The vendor's own rich black, when the spec sets one, always wins (print.py --rich-black). Replaces C40 M0 Y0 K100 (visual designer, 2026-12-09)" },
-    "lookColors": { "$value": { "indigo": 0.6, "amaranth": 0.2, "teal": 0.2 }, "$description": "The look's color family and its rough share across all booths. Indigo is the default; amaranth or teal only when the requester says yes. One family per booth, never mixed. Teal is approved for booth looks only (visual designer, 2026-12-09)" },
-    "base": { "color": "{color.background.default}", "$description": "One solid color, the dark theme's page color. No gradient, no Motion Streaks (visual designer, 2026-12-09)" },
-    "looks": { "$value": ["generative-cluster-pattern", "generative-outline-pattern", "generative-rings-pattern", "generative-pulse-pattern"], "$description": "Hexagon looks only, for now (visual designer, 2026-12-09). Any other pattern stops the build (booth.js). Each look's values may change within its look.ranges, so booths don't all look the same" },
-    "placement": { "$description": "Not fixed: the look is centered where the wall feels balanced, with no empty area and not too much pattern. It may run behind the TV and other keep-clear zones (visual designer, 2026-12-09)" },
+    "richBlack": { "$value": { "europe": "C90 M70 Y45 K90", "us": "C25 M10 Y0 K100" }, "$description": "Not used while the base is the look's family at 800 (base.richBlack false, 2026-12-10): kept for a dark neutral base. Then the solid background in the CMYK file is the brand's regional rich black (README.md section 3), picked with --profile; the vendor's own rich black, when the spec sets one, always wins (print.py --rich-black) (visual designer, 2026-12-09)" },
+    "lookColors": { "$value": { "indigo": 0.6, "amaranth": 0.2, "teal": 0.2 }, "$description": "The look's color family and its rough share across all booths. Indigo is the default; amaranth or teal only when the requester says yes. One family per booth, never mixed: the look in the family's 200, the background in its 800. Each look's colorways are named Indigo, Amaranth and Teal (visual designer, 2026-12-09 and 2026-12-10)" },
+    "base": { "color": { "Indigo": "{color.indigo.800}", "Amaranth": "{color.amaranth.800}", "Teal": "{color.teal.800}" }, "richBlack": false, "$description": "One solid color: the 800 of the look's own family, indigo, amaranth or teal (indigo look on indigo 800, amaranth on amaranth 800, teal on teal 800), set by the look's colorway. Never black or the dark page color. No gradient, no Motion Streaks. In the CMYK file it's the profile's conversion, like every other color, never a rich black (richBlack false; background.richBlack is kept as the fallback for a dark base) (visual designer, 2026-12-10 and 2026-12-11; was the dark page color with a rich black, 2026-12-09)" },
+    "looks": { "$value": ["look-1", "look-2", "look-3", "look-4", "look-5", "look-6"], "$description": "The six fixed, pre-approved booth looks, Look 1 to 6 (visual designer, 2026-12-10; replaces the four open hexagon looks with value ranges). Any other pattern, and any change to a look's values, colors or placement, stops the build (booth.js)" },
+    "placement": { "$description": "Fixed with each look: its preset's settings.booth.center, in % of the piece across and down. It may run behind the TV and other keep-clear zones (visual designer, 2026-12-10; replaces a placement picked per booth)" },
     "lookAsLayer": { "$description": "No background at all: settings.background null, every colorway backdrop null, engine backdrop 'none'" },
     "maxDpi": { "$value": 100, "$description": "Only if a background ever has a raster (canvas) layer: never over 100 dpi. The solid color is vector, so a booth PDF has no image" },
     "paintDpi": { "$value": 25, "$description": "Only for a raster (canvas) background layer: painted this small, then enlarged" },
@@ -44,8 +46,8 @@
   },
   "look": {
     "output": { "$value": "svg", "$description": "Vector, from the pattern engine's own SVG output (renderPatternSvg): no dpi, no background; the fade is each shape's opacity (visual designer, 2026-11-27)" },
-    "clear": { "$value": 2.5, "$description": "in of empty space around each content block" },
-    "fade": { "$value": 8, "$description": "in over which the look fades back in, linear" }
+    "clear": { "$value": 0, "$description": "in of extra empty space around each content block. Locked at 0: every hexagon that touches the logo, text, partner logos, the QR code or its line is deleted instead (visual designer, 2026-12-10; was 2.5)" },
+    "fade": { "$value": 0, "$description": "in over which the look fades back in. Locked at 0: the rest of the look stays at full strength (visual designer, 2026-12-10; was 8)" }
   },
   "dpi": {
     "default": { "$value": 100, "$description": "For raster artwork with detail (a partner logo that only exists as an image) when the spec gives none. The background has its own cap (background.maxDpi)" },
@@ -55,7 +57,7 @@
   "drafts": {
     "count": 3,
     "dpi": { "$value": 10, "$description": "A few seconds each; checks run on them" },
-    "vary": { "$value": ["look", "values", "placement"], "$description": "The three drafts look completely different: a different hexagon look, different values and a different placement each, so the requester has a real choice (visual designer, 2026-12-09)" },
+    "vary": { "$value": ["look"], "$description": "The three drafts use three different booth looks out of the six, so the requester has a real choice; each look keeps its own values and placement (visual designer, 2026-12-10; replaces varying values and placement)" },
     "guides": ["safe", "margin", "keepClear", "eyeLevel", "floorClear"]
   },
   "final": {
@@ -64,8 +66,8 @@
   },
   "color": {
     "profiles": {
-      "europe": { "profile": "PSO Coated v3", "url": "https://www.color.org/registry/profiles/PSOcoated_v3.icc" },
-      "us": { "profile": "GRACoL2013_CRPC6", "url": "https://www.color.org/registry/profiles/GRACoL2013_CRPC6.icc" }
+      "europe": { "profile": "PSO Coated v3", "url": "https://registry.color.org/profile-registry/profiles/PSOcoated_v3.icc" },
+      "us": { "profile": "GRACoL2013_CRPC6", "url": "https://registry.color.org/profile-registry/profiles/GRACoL2013_CRPC6.icc" }
     },
     "$description": "Only when the spec names no profile (same exception and files as stickers): downloaded at run time, never stored in the repo (visual designer, 2026-12-09). The proof says which was used"
   },

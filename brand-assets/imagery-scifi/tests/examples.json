@@ -10,7 +10,7 @@
         "CHR-02",
         "IND-01"
       ],
-      "expect_prompt": "Exactly the character from image 1 and 2, floating near a satellite, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks."
+      "expect_prompt": "Exactly the character from image 1 and 2, floating near a satellite, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks."
     },
     {
       "request": "an astronaut walking toward a spaceship on a planet",
@@ -23,7 +23,7 @@
         "PLN-02",
         "IND-02"
       ],
-      "expect_prompt": "Exactly the character from image 1 and 2, walking toward a spaceship like image 3 on a planet like image 4, dark navy sky with sparse stars, 35mm camera, eye-level shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks."
+      "expect_prompt": "Exactly the character from image 1 and 2, walking toward a spaceship like image 3 on a planet like image 4, dark navy sky with sparse stars, 35mm camera, eye-level shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks."
     },
     {
       "request": "a rocket on a launch pad at night with a large planet rising behind it, wide shot",
@@ -34,7 +34,7 @@
         "PLN-03",
         "TEA-03"
       ],
-      "expect_prompt": "A rocket like image 1 on a launch pad at night with a large planet like image 2 rising behind it, wide shot, dark navy sky with sparse stars, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 3, with teal flare leaks."
+      "expect_prompt": "A rocket like image 1 on a launch pad at night with a large planet like image 2 rising behind it, wide shot, dark navy sky with sparse stars, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere. The whole image should be in the style of image 3, with teal flare leaks."
     },
     {
       "request": "an astronaut standing in front of a tall server rack inside a dark orbital data center, low angle shot",
@@ -45,7 +45,7 @@
         "CHR-02",
         "AMR-04"
       ],
-      "expect_prompt": "Exactly the character from image 1 and 2, standing in front of a tall server rack inside a dark orbital data center, low angle shot, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with amaranth flare leaks."
+      "expect_prompt": "Exactly the character from image 1 and 2, standing in front of a tall server rack inside a dark orbital data center, low angle shot, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 3, with amaranth flare leaks."
     },
     {
       "request": "an astronaut seen from behind looking at a burst of energy on the horizon, a few data points connected by thin lines floating in the sky above it",
@@ -58,7 +58,7 @@
         "VEC-01",
         "IND-01"
       ],
-      "expect_prompt": "Exactly the character from image 1 and 2, seen from behind looking at a burst of energy on the horizon like image 3, a few data points like image 4 with no labels or numbers connected by thin lines floating in the sky above it, dark navy sky with sparse stars, 35mm camera, side profile shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks."
+      "expect_prompt": "Exactly the character from image 1 and 2, seen from behind looking at a burst of energy on the horizon like image 3, a few data points like image 4 with no labels or numbers connected by thin lines floating in the sky above it, dark navy sky with sparse stars, 35mm camera, side profile shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks."
     },
     {
       "request": "an astronaut in orbit in a strong wide stance with one leg forward, reaching out with one open hand, pulling three connected data point clusters toward him, a wider network behind him, low angle shot",
@@ -70,7 +70,7 @@
         "VEC-02",
         "AMR-02"
       ],
-      "expect_prompt": "Exactly the character from image 1 and 2, in orbit in a strong wide stance with one leg forward, reaching out with one open hand, pulling three connected data point clusters like image 3 with no labels or numbers toward him, a wider network behind him, low angle shot, dark navy sky with sparse stars, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 4, with amaranth flare leaks."
+      "expect_prompt": "Exactly the character from image 1 and 2, in orbit in a strong wide stance with one leg forward, reaching out with one open hand, pulling three connected data point clusters like image 3 with no labels or numbers toward him, a wider network behind him, low angle shot, dark navy sky with sparse stars, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 4, with amaranth flare leaks."
     },
     {
       "request": "vector embeddings as a galaxy",
@@ -81,7 +81,7 @@
         "SKY-01",
         "TEA-03"
       ],
-      "expect_prompt": "Vector embeddings like image 1 with no labels or numbers as a galaxy like image 2, dark navy sky with sparse stars, 35mm camera, close-up shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 3, with teal flare leaks."
+      "expect_prompt": "Vector embeddings like image 1 with no labels or numbers as a galaxy like image 2, dark navy sky with sparse stars, 35mm camera, close-up shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere. The whole image should be in the style of image 3, with teal flare leaks."
     },
     {
       "request": "an astronaut kneeling on a crater edge, looking back over his shoulder",
@@ -92,7 +92,7 @@
         "CHR-02",
         "IND-04"
       ],
-      "expect_prompt": "Exactly the character from image 1 and 2, kneeling on a crater edge, looking back over his shoulder, dark navy sky with sparse stars, 35mm camera, top-down shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks."
+      "expect_prompt": "Exactly the character from image 1 and 2, kneeling on a crater edge, looking back over his shoulder, dark navy sky with sparse stars, 35mm camera, top-down shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks."
     },
     {
       "request": "an astronaut's helmet reflecting a planet",
@@ -104,7 +104,7 @@
         "PLN-04",
         "IND-04"
       ],
-      "expect_prompt": "Exactly the character from image 1 and 2, his helmet reflecting a planet like image 3, dark navy sky with sparse stars, 35mm camera, wide shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 4, with indigo flare leaks."
+      "expect_prompt": "Exactly the character from image 1 and 2, his helmet reflecting a planet like image 3, dark navy sky with sparse stars, 35mm camera, wide shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 4, with indigo flare leaks."
     },
     {
       "request": "a data explorer dashboard on screens",
@@ -114,7 +114,7 @@
         "SCR-02",
         "IND-01"
       ],
-      "expect_prompt": "A data explorer dashboard like image 1 on screens with no text, letters or numbers on them, dark navy sky with sparse stars, 35mm camera, side profile shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 2, with indigo flare leaks."
+      "expect_prompt": "A data explorer dashboard like image 1 on screens with no text, letters or numbers on them, dark navy sky with sparse stars, 35mm camera, side profile shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere. The whole image should be in the style of image 2, with indigo flare leaks."
     },
     {
       "request": "a satellite above a planet",
@@ -124,7 +124,61 @@
         "PLN-01",
         "IND-02"
       ],
-      "expect_prompt": "A satellite above a planet like image 1, dark navy sky with sparse stars, 35mm camera, over-the-shoulder shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 2, with indigo flare leaks."
+      "expect_prompt": "A satellite above a planet like image 1, dark navy sky with sparse stars, 35mm camera, over-the-shoulder shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere. The whole image should be in the style of image 2, with indigo flare leaks."
+    },
+    {
+      "request": "an astronaut reaching toward glowing vector points in space",
+      "color": "indigo",
+      "seed": 2,
+      "for_text": true,
+      "_note": "2026-12-10: one square image for a set of creatives with text; crop-set.py crops every size from it.",
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "VEC-01",
+        "IND-03"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, reaching toward glowing vector points like image 3 with no labels or numbers in space, the astronaut and the vector points together in the bottom right quarter of the frame, the astronaut whole and fairly small, about a quarter of the image height, nothing touching the edges, the lowest eighth of the image empty, the whole top left of the image empty dark sky, flare leaks only on the right side, the top and left edges plain dark sky, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 4, with indigo flare leaks."
+    },
+    {
+      "request": "a close-up of an astronaut on the left next to a rocket, for a LinkedIn post announcement",
+      "color": "indigo",
+      "seed": 3,
+      "for_text": true,
+      "_note": "2026-12-10: purpose words and placement words are dropped with --for-text; only the rocket is named with the astronaut.",
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "RKT-01",
+        "IND-04"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, next to a rocket like image 3, the astronaut and the rocket together in the bottom right quarter of the frame, the astronaut whole and fairly small, about a quarter of the image height, nothing touching the edges, the lowest eighth of the image empty, the whole top left of the image empty dark sky, flare leaks only on the right side, the top and left edges plain dark sky, dark navy sky with sparse stars, 35mm camera, side profile shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 4, with indigo flare leaks."
+    },
+    {
+      "request": "an astronaut floating near a satellite for a LinkedIn post",
+      "color": "indigo",
+      "seed": 0,
+      "_note": "Purpose words are dropped (2026-12-10).",
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "IND-01"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, floating near a satellite, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks."
+    },
+    {
+      "request": "an astronaut walking toward a spaceship on a planet",
+      "color": "indigo",
+      "seed": 5,
+      "article_hero": true,
+      "expect_refs": [
+        "CHR-03",
+        "CHR-02",
+        "RKT-03",
+        "PLN-01",
+        "IND-02"
+      ],
+      "expect_prompt": "Exactly the character from image 1 and 2, walking toward a spaceship like image 3 on a planet like image 4, a low, wide composition: the astronaut and the spaceship and the planet small, under a third of the image height, together in a horizontal band across the middle of the frame, with empty dark sky above and calm ground below, any planet or moon small and whole, the subject and every element well inside the frame with clear dark space at the left and right ends, nothing touching any edge, dark navy sky with sparse stars, 35mm camera, low wide shot from a distance, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks."
     }
   ],
   "refused": [
@@ -179,6 +233,34 @@
     {
       "request": "an astronaut standing alone",
       "expect_error": "No setting"
+    },
+    {
+      "request": "an astronaut in space for a light mode post",
+      "expect_error": "Space imagery is for dark creatives only"
+    },
+    {
+      "request": "our astronaut in front of a big Snowflake + Qdrant logo billboard with the text Better Together",
+      "expect_error": "Refused: \"text\""
+    },
+    {
+      "request": "the astronaut in front of a Snowflake data cloud in orbit",
+      "expect_error": "Refused: \"Snowflake\""
+    },
+    {
+      "request": "the astronaut shaking hands with a snowflake mascot in orbit",
+      "expect_error": "Refused: \"mascot\""
+    },
+    {
+      "request": "the astronaut shaking hands with a snowflake character in space",
+      "expect_error": "Refused: \"shaking hands with a\""
+    },
+    {
+      "request": "the astronaut shaking hands with another astronaut on a space station",
+      "expect_error": "Refused: \"another astronaut\""
+    },
+    {
+      "request": "the astronaut and a polar bear in space",
+      "expect_error": "Refused: \"bear\""
     }
   ]
 }

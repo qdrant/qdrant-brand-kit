@@ -44,6 +44,9 @@ export function FeatureGrid({
   id,
   className,
 }: FeatureGridProps) {
+  // An item's title is one step under the section's heading: an H3 under the header, an H2 when the section has
+  // none, so the page's headings never skip a level (About's vision and mission, the review, 2026-12-09).
+  const ItemHeading = header ? "h3" : "h2"
   if (appearance === "index") {
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
@@ -81,7 +84,7 @@ export function FeatureGrid({
                   ) : (
                     <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                   )}
-                  <h3 className={heading.card}>
+                  <ItemHeading className={heading.card}>
                     {item.href ? (
                       <a href={item.href} className="web-link-quiet">
                         {item.title}
@@ -89,7 +92,7 @@ export function FeatureGrid({
                     ) : (
                       item.title
                     )}
-                  </h3>
+                  </ItemHeading>
                 </div>
                 <div className="flex flex-col items-start gap-3">
                   {item.text && (
@@ -128,12 +131,13 @@ export function FeatureGrid({
           }
         />
       )}
-      {/* With no items the section is its heading alone (2026-12-05, Brand Resources' Trademarks). */}
+      {/* With no items the section is its heading alone, and renders no list (2026-12-05, Brand Resources'
+          Trademarks; an empty list hidden by a class until 2026-12-09). */}
+      {items.length > 0 && (
       <ul
         className={cn(
           appearance === "cells" ? "web-grid grid-cols-1" : "grid grid-cols-1 gap-(--web-card-gap)",
-          cols[columns],
-          items.length === 0 && "hidden"
+          cols[columns]
         )}
       >
         {items.map((item, i) => {
@@ -152,10 +156,13 @@ export function FeatureGrid({
               )}
             </>
           )
+          // The text grows to push the link to the card's bottom, so links line up in a row; with points, the points
+          // grow instead, so the text and points start under the title and only the link sits at the bottom (the
+          // review, 2026-12-10: a short card's text sat low, out of line with its neighbor's).
           const textEl = (
-            <div className="flex flex-1 flex-col items-start gap-2">
+            <div className={cn("flex flex-col items-start gap-2", !item.points?.length && "flex-1")}>
               <FeatureTag tag={item.tag} className="mb-2" />
-              <h3 className={heading.card}>
+              <ItemHeading className={heading.card}>
                 {item.href ? (
                   <a href={item.href} className="web-link-quiet">
                     {item.title}
@@ -163,7 +170,7 @@ export function FeatureGrid({
                 ) : (
                   item.title
                 )}
-              </h3>
+              </ItemHeading>
               {item.text && (
                     <p className={type.small}>
                       <Inline text={item.text} />
@@ -180,22 +187,29 @@ export function FeatureGrid({
               ))}
             </div>
           ) : (
-            item.link && (
+            item.link &&
+            (item.button ? (
+              <LinkButton href={item.link.href} variant="secondary" className="self-start">
+                {item.link.label}
+              </LinkButton>
+            ) : (
               <ArrowLink href={item.link.href} className="text-sm">
                 {item.link.label}
               </ArrowLink>
-            )
+            ))
           )
           const coverEl = item.cover && (
             <div className="-mx-2 -mt-2 mb-2 overflow-hidden rounded-lg border border-(--web-line)">{item.cover}</div>
           )
           const points = item.points ?? []
           const half = Math.ceil(points.length / 2)
-          // From lg, each side sits close to the visual and mirrors the other: the left one aligned toward it.
+          // From xl, each side sits close to the visual and mirrors the other: the left one aligned toward it. Under
+          // xl the points sit under the visual in two columns: beside it at 1024 they had about 150px and wrapped to
+          // four lines (the review, 2026-12-10; from lg until then).
           const side = (list: typeof points, className?: string, toward?: boolean) => (
-            <div className={cn("flex flex-col gap-10 lg:max-w-64 lg:gap-16", className)}>
+            <div className={cn("flex flex-col gap-10 xl:max-w-64 xl:gap-16", className)}>
               {list.map((p) => (
-                <FeaturePoint key={p.text} point={p} tone={tone} className={cn(toward && "lg:items-end lg:text-right")} />
+                <FeaturePoint key={p.text} point={p} tone={tone} className={cn(toward && "xl:items-end xl:text-right")} />
               ))}
             </div>
           )
@@ -208,17 +222,17 @@ export function FeatureGrid({
                 <div className="flex flex-col items-center gap-4 text-center">
                   {markerEl}
                   <FeatureTag tag={item.tag} />
-                  <h3 className={heading.card}>{item.title}</h3>
+                  <ItemHeading className={heading.card}>{item.title}</ItemHeading>
                   {item.text && (
                     <p className={type.small}>
                       <Inline text={item.text} />
                     </p>
                   )}
                 </div>
-                <div className="grid w-full grid-cols-1 items-center gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-x-(--web-split-gap)">
-                  <div className="w-fit max-w-full justify-self-center sm:col-span-2 lg:order-2 lg:col-span-1">{item.visual}</div>
-                  {side(points.slice(0, half), "lg:order-1 lg:justify-self-end", true)}
-                  {side(points.slice(half), "lg:order-3 lg:justify-self-start")}
+                <div className="grid w-full grid-cols-1 items-center gap-10 sm:grid-cols-2 xl:grid-cols-[1fr_auto_1fr] xl:gap-x-(--web-split-gap)">
+                  <div className="w-fit max-w-full justify-self-center sm:col-span-2 xl:order-2 xl:col-span-1">{item.visual}</div>
+                  {side(points.slice(0, half), "xl:order-1 xl:justify-self-end", true)}
+                  {side(points.slice(half), "xl:order-3 xl:justify-self-start")}
                 </div>
                 {linkEl}
               </div>
@@ -238,7 +252,7 @@ export function FeatureGrid({
                 {markerEl}
                 {textEl}
                 {item.visual && <div className="py-4">{item.visual}</div>}
-                <FeaturePoints points={item.points} />
+                <FeaturePoints points={item.points} className="flex-1" />
                 {linkEl}
               </>
             )
@@ -253,6 +267,7 @@ export function FeatureGrid({
           )
         })}
       </ul>
+      )}
     </Section>
   )
 }

@@ -24,6 +24,7 @@ export function DemoPage() {
         groups={[{ id: "category", label: demos.categoryLabel, options: demos.categories }]}
         searchPlaceholder={demos.searchPlaceholder}
         clearLabel={demos.clearLabel}
+        countLabel={["demo", "demos"]}
         items={demoItems}
       />
       <Cta layout="centered" {...demoGetStarted} />

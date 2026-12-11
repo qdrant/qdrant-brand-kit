@@ -1,9 +1,8 @@
 "use client"
 
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { cn } from "@qdrant/design-system/lib/utils"
+import { SubNav } from "@/components/sub-nav"
 
 // The Design System's three tabs (design lead, 2026-11-21; Overview added as the first on 2026-12-01): Overview, almost
 // every component at once; Components, the list of components and each one's page; and Variations, whole alternative
@@ -24,25 +23,10 @@ function tabOf(pathname: string) {
 export function DesignSystemTabs() {
   const pathname = usePathname()
   const current = tabOf(pathname)
-
   return (
-    <nav aria-label="Design System" className="flex items-center gap-1 border-b px-6 py-2">
-      {tabs.map((tab) => {
-        const active = tab.label === current
-        return (
-          <Link
-            key={tab.href}
-            href={tab.href}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm hover:bg-muted",
-              active ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"
-            )}
-          >
-            {tab.label}
-          </Link>
-        )
-      })}
-    </nav>
+    <SubNav
+      label="Design System"
+      items={tabs.map((tab) => ({ ...tab, active: tab.label === current }))}
+    />
   )
 }

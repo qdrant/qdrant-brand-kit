@@ -271,6 +271,20 @@
   background: var(--web-line-strong);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8' fill='none' stroke='black' stroke-width='2' stroke-dasharray='4 8'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
+/* The same dashed edge on anything that isn't a plate, like a sponsor's open slot: 4px dashes 8px apart in the
+   stronger line, instead of the browser's dashed border (the review, 2026-12-09). */
+.web-dashed {
+  position: relative;
+  border-color: transparent;
+}
+.web-dashed::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: var(--web-line-strong);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8' fill='none' stroke='black' stroke-width='2' stroke-dasharray='4 8'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
 /* A tray: a framed holder for media, tabs and panels, 4px inside its line (design lead, 2026-12-03; 6px until then).
    What it holds is rounded 4px less than the tray: a tray around an 8px card is var(--radius-xl) + 4px. */
 .web-tray {

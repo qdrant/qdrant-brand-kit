@@ -1,0 +1,26 @@
+{
+  "_doc": "Requests the Qbot builder must build or refuse. Run: node scripts/test-builder.mjs",
+  "approved": [
+    { "name": "happy", "expect_path": "references/happy.png" },
+    { "name": "focused", "expect_path": "references/focused.png" }
+  ],
+  "built": [
+    { "args": { "pose": "waving" }, "expect_refs": ["master", "proud", "excited"], "expect_prompt": ["standing and waving hello", "Fully transparent background", "no drop shadow, no glow"] },
+    { "args": { "pose": "laptop", "emotion": "focused" }, "expect_refs": ["master", "focused", "friendly"], "expect_prompt": ["sitting cross-legged", "LED eyes: "] },
+    { "args": { "pose": "celebrating", "variant": "hoodie" }, "expect_refs": ["master", "excited", "proud", "playful"], "expect_prompt": ["red Qdrant hoodie"] },
+    { "args": { "custom": "kneeling and pointing at a laptop on the floor" }, "expect_refs": ["master", "happy", "curious"], "expect_prompt": ["kneeling and pointing at a laptop on the floor, proportional to the character, with anatomically correct movement"] },
+    { "args": { "custom": "lying flat on its back looking up", "emotion": "curious" }, "expect_refs": ["master", "happy", "curious"], "expect_prompt": ["lying flat on its back"] },
+    { "args": { "pose": "thumbs-up", "detail": "holding a plain white coffee mug in one hand" }, "expect_refs": ["master", "proud", "happy"], "expect_prompt": ["holding a plain white coffee mug"] }
+  ],
+  "refused": [
+    { "args": { "custom": "wearing a cowboy hat" }, "expect_error": "Refused (a changed character)" },
+    { "args": { "custom": "holding a sign with the word hello" }, "expect_error": "Refused (text or logos)" },
+    { "args": { "custom": "high-fiving an astronaut" }, "expect_error": "Refused (another character)" },
+    { "args": { "custom": "standing on a planet with stars in the background" }, "expect_error": "Refused (a scene or background)" },
+    { "args": { "custom": "waving, in pixel art" }, "expect_error": "Refused (another art style)" },
+    { "args": { "custom": "floating with a purple glow around it" }, "expect_error": "Refused (a glow or shadow)" },
+    { "args": { "pose": "waving", "detail": "holding the AWS logo" }, "expect_error": "Refused (text or logos)" },
+    { "args": { "pose": "dancing" }, "expect_error": "Unknown pose" },
+    { "args": { "pose": "waving", "custom": "waving" }, "expect_error": "Give either" }
+  ]
+}

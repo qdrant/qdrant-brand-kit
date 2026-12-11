@@ -10,6 +10,7 @@ import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
+import { CustomerLogo } from "../lib/customer-logo"
 import { ClusterDiagram } from "../visuals/cluster-diagram"
 import {
   ConsoleBackupSchedule,
@@ -19,9 +20,9 @@ import {
 } from "../visuals/resilience"
 import { ZoneGlobe } from "../visuals/zone-globe"
 
-// The Resilience page of qdrant.tech (Figma: Qdrant Web Design, "Resilience-Subpage", node 19452:25124), built
-// from the section library (design lead, 2026-11-22): its copy from content/resilience.ts, its Console screens and
-// cluster diagrams from web/visuals. One theme for the whole page, the site's (dark or light), and the marketing
+// The Resilience page of qdrant.tech (/resilience/, read 2026-12-10; first built from its Figma, Qdrant Web Design,
+// "Resilience-Subpage", node 19452:25124), from the section library (design lead, 2026-11-22): its copy from
+// content/resilience.ts, its Console screens and cluster diagrams from web/visuals. One theme for the whole page, the site's (dark or light), and the marketing
 // context, so its accent is amaranth.
 export function ResiliencePage() {
   const { rows, cards } = resilienceCapabilities
@@ -51,12 +52,16 @@ export function ResiliencePage() {
         marker="none"
       />
       <AnchorNav label="Capabilities" items={resilienceCapabilities.tabs} sticky />
+      {/* The two cards continue the capability rows (the anchor nav holds all five), so the space around them is the
+          compact 80px, the least a section has, on each side of their seam: 160px from the last row instead of 240px
+          (design lead, 2026-12-10). */}
       <FeatureRows
         cardPattern="depth-haze"
         header={resilienceCapabilities.header}
         rows={rows.map((row, i) => ({ ...row, visual: consoles[i] }))}
+        className="lg:pb-(--qd-layout-section-padding-min)"
       />
-      <FeatureGrid items={cards} columns={2} />
+      <FeatureGrid items={cards} columns={2} className="lg:py-(--qd-layout-section-padding-min)" />
       <ComparisonTable
         layout="matrix"
         header={resilienceDeployment.header}
@@ -66,7 +71,17 @@ export function ResiliencePage() {
       <CaseStudies
         layout="featured"
         header={resilienceCaseStudy.header}
-        story={resilienceCaseStudy.story}
+        story={{
+          ...resilienceCaseStudy.story,
+          // The site's media for the story is Sapu's logo, on the plate: its color version on light, the light
+          // (white) one on dark, where its navy BIOSCIENCE line would disappear.
+          visual: (
+            <>
+              <CustomerLogo id="sapu" version="light" className="h-16 w-auto max-w-full light:hidden" />
+              <CustomerLogo id="sapu" version="color" className="hidden h-16 w-auto max-w-full light:block" />
+            </>
+          ),
+        }}
       />
       <Faq layout="split" header={resilienceFaq.header} items={resilienceFaq.items} />
       <Cta layout="panel" {...resilienceCta} />

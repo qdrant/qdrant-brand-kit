@@ -13,17 +13,6 @@ export default function Guidelines() {
 
       <div className="flex min-w-0 flex-1 gap-12 p-8">
         <div className="flex max-w-3xl min-w-0 flex-1 flex-col gap-12">
-          <header className="flex flex-col gap-3">
-            <p className="font-mono text-xs text-muted-foreground uppercase">Website</p>
-            <h1 className="text-3xl font-semibold">Guidelines</h1>
-            <p className="text-muted-foreground">
-              The rules for building qdrant.tech from this library, for the team and for agents, here and in the Hugo
-              build. Each section&apos;s page adds its own rules. They come from{" "}
-              <code className="font-mono text-sm">web/guidelines.ts</code>; when a rule is decided, it&apos;s added
-              there with who decided it and when.
-            </p>
-          </header>
-
           {guidelines.map((g) => (
             <section key={g.id} id={g.id} className="flex scroll-mt-20 flex-col gap-4">
               <div className="flex flex-col gap-1">

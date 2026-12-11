@@ -2,6 +2,11 @@ import { Legal, type LegalProps } from "../sections/legal"
 import { privacyPolicy } from "../content/legal"
 import { defineSection } from "./types"
 
+// Where the studio's excerpt stops: the block with this id. It fails loudly if the id is renamed, instead of quietly
+// cutting the text somewhere else (the review, 2026-12-09).
+const excerptEnd = privacyPolicy.blocks.findIndex((b) => "id" in b && b.id === "13-data-processing-outside-the-eea")
+if (excerptEnd < 0) throw new Error("registry/legal: the privacy policy has no block 13-data-processing-outside-the-eea")
+
 export const legal = defineSection<LegalProps>({
   id: "legal",
   name: "Legal",
@@ -19,17 +24,17 @@ export const legal = defineSection<LegalProps>({
       props: {
         title: privacyPolicy.title,
         contentsTitle: privacyPolicy.contentsTitle,
-        blocks: privacyPolicy.blocks.slice(0, privacyPolicy.blocks.findIndex((b) => "id" in b && b.id === "13-data-processing-outside-the-eea")),
+        blocks: privacyPolicy.blocks.slice(0, excerptEnd),
       },
     },
   ],
   docs: {
     use: ["Privacy policy, terms, impressum, a DPA: text people read to the letter. For a post, use Article."],
     rules: [
-      "Legal text is never shortened or reworded here; a page gives it whole.",
+      "Legal text is never shortened or reworded on a page: a page gives it whole. Only the studio's example is cut, to the policy's opening.",
       "Headings keep their numbers. The contents list them, the one in view in indigo.",
       "No images, no actions. Links appear as written.",
-      "Laid out like a blog post (design lead, 2026-12-05): the title centered, the text at 18px in a 600px column and the contents on its right, the two together at the center of the page, 96px apart.",
+      "Laid out like a blog post (design lead, 2026-12-05): the title on the text's left edge (design lead, 2026-12-09; centered until then), the text at 18px in a 600px column and the contents on its right, the two together at the center of the page, 96px apart.",
     ],
     anatomy: [
       { part: "Title", note: "The H1, and the date it took effect when there is one." },

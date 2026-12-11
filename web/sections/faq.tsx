@@ -39,11 +39,12 @@ function Questions({ items }: { items: FaqItem[] }) {
             {item.question}
           </AccordionTrigger>
           <AccordionContent className={cn(type.body, "flex flex-col gap-3 pb-6")}>
-            {item.answer && (
-              <p>
-                <Inline text={item.answer} />
+            {/* An answer with a blank line in it shows as separate paragraphs (2026-12-10). */}
+            {item.answer?.split("\n\n").map((para) => (
+              <p key={para}>
+                <Inline text={para} />
               </p>
-            )}
+            ))}
             {item.list && (
               <ul className="flex list-disc flex-col gap-2 pl-5">
                 {item.list.map((li) => (

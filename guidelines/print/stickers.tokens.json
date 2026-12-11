@@ -40,8 +40,8 @@
     "toward": "rich black in print (Europe C90 M70 Y45 K90, US C25 M10 Y0 K100), neutral 950 on screen"
   },
   "color": {
-    "EU": { "profile": "PSO Coated v3", "url": "https://www.color.org/registry/profiles/PSOcoated_v3.icc" },
-    "US": { "profile": "GRACoL2013_CRPC6", "url": "https://www.color.org/registry/profiles/GRACoL2013_CRPC6.icc" },
+    "EU": { "profile": "PSO Coated v3", "url": "https://registry.color.org/profile-registry/profiles/PSOcoated_v3.icc" },
+    "US": { "profile": "GRACoL2013_CRPC6", "url": "https://registry.color.org/profile-registry/profiles/GRACoL2013_CRPC6.icc" },
     "darkText": "K100 only",
     "richBlack": { "europe": "C90 M70 Y45 K90", "us": "C25 M10 Y0 K100" }
   },

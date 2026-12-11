@@ -12,7 +12,7 @@ import type { StyledProps } from "./index"
 
 // One-stage filtering in the kit (2026-12-01): the same graph and search as ../filtered-route.tsx (a greedy search on
 // a proximity graph that checks the payload filter as it goes, with extra edges between matching points, the way
-// Qdrant's filterable HNSW index works), drawn in the page's style. The graph is the kit's graph, its hops the path;
+// Qdrant's filterable HNSW index works), drawn in its style. The graph is the kit's graph, its hops the path;
 // each step's checks are dashed connectors, family for a neighbor that matches and quiet for one skipped (crossed out
 // with the kit's reject); matching points are the style's points, the rest hollow outlines of the same shape. The
 // query is the kit's query, the result ringed with its readout chip.

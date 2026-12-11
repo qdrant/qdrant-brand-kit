@@ -12,7 +12,7 @@ import type { StyledProps } from "./index"
 
 // Recommendations in the kit (2026-12-01): the same recommend query as ../recommend.tsx (the average_vector strategy:
 // target = avg(positive) + (avg(positive) - avg(negative)), then a nearest-neighbor search from it that leaves out the
-// examples, computed for real), drawn in the page's style. The examples are plus and minus icons (Lucide), the averages
+// examples, computed for real), drawn in its style. The examples are plus and minus icons (Lucide), the averages
 // outlined marks, the push a connector to the query at the target, the top 5 matched points in rings; the list is a
 // container, its top result the key mark.
 

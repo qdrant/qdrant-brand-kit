@@ -13,7 +13,7 @@ const ok = (good, label, why = "") => { console.log(`${good ? "pass" : "FAIL"}  
 
 for (const b of ex.built) {
   try {
-    const o = buildRequest(b.request, { color: b.color, seed: b.seed });
+    const o = buildRequest(b.request, { color: b.color, seed: b.seed, forText: b.for_text, articleHero: b.article_hero });
     const refs = o.references.map((r) => r.id).join(" ");
     ok(refs === b.expect_refs.join(" ") && o.color === (b.color ?? "indigo") && o.prompt === b.expect_prompt, `built    ${b.request}`, `refs ${refs}, color ${o.color}`);
   } catch (e) { ok(false, `built    ${b.request}`, e.message); }

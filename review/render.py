@@ -85,11 +85,11 @@ def serve(page_root):
     return srv
 
 
-def chrome(args):
+def chrome(args, budget=6000):
     # Chrome refuses to start as root without --no-sandbox (cloud containers run as root).
     sandbox = ["--no-sandbox"] if hasattr(os, "geteuid") and os.geteuid() == 0 else []
     return subprocess.run([CHROME, "--headless=new", *sandbox, "--hide-scrollbars", "--disable-gpu",
-                           "--virtual-time-budget=6000", *args],
+                           f"--virtual-time-budget={budget}", *args],
                           capture_output=True, text=True, timeout=120)
 
 
@@ -117,6 +117,16 @@ def main():
     root = os.path.abspath(a.root) if a.root else os.path.dirname(page)
     if not page.startswith(root + os.sep):
         sys.exit("--root must contain the page")
+    # Files are named by shape, so two sizes of one shape (1200x1200 and 300x250 are both square) would
+    # overwrite each other: refuse, and say to render them with separate --name (visual designer, 2026-12-11).
+    seen = {}
+    for size in a.sizes.split(","):
+        w, h = (int(x) for x in size.lower().split("x"))
+        sh = shape_for(w, h)
+        if sh in seen:
+            sys.exit(f"{seen[sh]} and {size} are both {sh}: their files would overwrite each other. "
+                     f"Render {size} in its own run with its own --name (e.g. --name {name}-{size}).")
+        seen[sh] = size
     srv = serve(root)
     rel = os.path.relpath(page, root).replace(os.sep, "/")
     port = srv.server_address[1]
@@ -138,7 +148,9 @@ def main():
             # Second shot with all text made transparent: what sits behind the text, for the contrast check.
             chrome([f"--window-size={w},{h + EXTRA_H}", f"--screenshot={raw}", url + "&qd-bg=1"])
             Image.open(raw).crop((0, 0, w, h)).save(png[:-4] + ".bg.png")
-        dom = chrome([f"--window-size={w},{h + EXTRA_H}", "--dump-dom", url]).stdout
+        # A page with a large image and size-up.js can still be "pending" after 6 s of virtual time, and the
+        # measurements would be missing: give the DOM dump more time (visual designer, 2026-12-11).
+        dom = chrome([f"--window-size={w},{h + EXTRA_H}", "--dump-dom", url], budget=15000).stdout
         m = re.search(r'<script type="application/json" id="qd-measure">(.*?)</script>', dom, re.S)
         if not m:
             print(f"{size}: no measurements (did the page load measure.js?)", file=sys.stderr); ok = False; continue

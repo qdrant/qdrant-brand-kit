@@ -34,7 +34,7 @@
       "to": "color.neutral.300",
       "textColor": "dark",
       "textMask": "none",
-      "onHold": "Light mode: on hold (visual designer, 2026-11-26). Don't use it in creatives yet."
+      "$use": "Light mode: off hold (visual designer, 2026-12-11; was on hold 2026-11-26). Only when the person asks for a light creative; never picked by the agent or recommended over the dark colorways, and indigo stays the default for marketing (guidelines section 2a)."
     }
   ],
   "settings": {

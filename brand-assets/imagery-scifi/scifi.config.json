@@ -12,7 +12,7 @@
     "quality": "medium",
     "resolution": "2k",
     "output_format": "png",
-    "options_per_run": 3,
+    "options_per_run": 1,
     "aspect_ratios": [
       "16:9",
       "4:3",
@@ -109,7 +109,7 @@
       "More than two elements is fine if Claude composes them editorially in at most three depth layers (visual designer, 2026-12-08).",
       "New poses of the same character are allowed: same suit, helmet and colors, proportional to the character, anatomically correct movement (visual designer, 2026-12-08)."
     ],
-    "composition": "clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details",
+    "composition": "clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere",
     "topic": {
       "rule": "Every subject is about space, technology, data or vectors. Nothing unrelated (instruments, plants, animals, food, furniture, everyday scenes), even next to the astronaut (visual designer, 2026-12-08).",
       "keywords": [
@@ -394,7 +394,8 @@
         "astronauts",
         "crew",
         "team of"
-      ]
+      ],
+      "suggest": "The image stays photoreal and cinematic in the brand's style; for a lighter, playful post, use an approved Qbot pose with a pattern instead of a generated image (visual designer, 2026-12-11)."
     },
     "tone": {
       "rule": "This is out of style and out of the brand archetype: the astronaut is an explorer, never a jester, and Qdrant does not stand for jester mode. Calm, focused, purposeful, always in space or a space and technology setting (visual designer, 2026-12-08).",
@@ -552,7 +553,8 @@
         "\"",
         "“",
         "”"
-      ]
+      ],
+      "suggest": "Try instead: the scene without the words (\"the astronaut in orbit beside a glowing data cloud\"), and put the words in the creative's title or supporting text (visual designer, 2026-12-11)."
     },
     "no_brands": {
       "rule": "No logos or brands in generated imagery (blog heroes, social, events): no Qdrant logo, customer or partner logos, or branded products. The Qdrant logo is placed in design afterwards, for example white on a red flag. Stickers too place the approved logo file, never a generated one (guidelines/print/stickers.md) (visual designer, 2026-12-08).",
@@ -581,13 +583,35 @@
         "coca-cola",
         "starbucks",
         "mcdonalds"
-      ]
+      ],
+      "partner_words": [
+        "Snowflake",
+        "Databricks",
+        "LangChain",
+        "LlamaIndex",
+        "Hugging Face",
+        "Azure",
+        "Vercel",
+        "Cohere",
+        "Mistral",
+        "Anthropic",
+        "Confluent",
+        "Airbyte",
+        "Haystack",
+        "Elastic",
+        "MongoDB",
+        "Postgres",
+        "Kubernetes"
+      ],
+      "partner_rule": "A partner's name in the scene reads as its brand (a capitalized partner name, like \"Snowflake\"), so the model may draw its logo or product. A lowercase word for the thing itself (\"a snowflake crystal\") is fine (visual designer, 2026-12-11).",
+      "suggest": "For a partner launch or co-branding, the image shows only the scene; the partner lockup (brand-components/partner-lockup/) takes the Qdrant logo's place in the creative, with the partner's logo file from the person (visual designer, 2026-12-11)."
     },
     "no_qbot": {
-      "rule": "Never Qbot with the astronaut or in a generated image (AGENTS.md, visual designer 2026-12-08). For playful content, use an approved Qbot pose in a creative, without a generated image.",
+      "rule": "Never Qbot, and never another mascot, in a generated image: the astronaut is the only character (AGENTS.md, visual designer 2026-12-08). For playful content, use an approved Qbot pose in a creative, without a generated image. A partner's mascot is the partner's brand: leave it out (visual designer, 2026-12-11).",
       "words": [
         "qbot",
         "mascot",
+        "mascots",
         "robot mascot"
       ]
     },
@@ -597,7 +621,160 @@
     },
     "open_questions": [
       "Real people as the astronaut: left open; may pass for community posts (visual designer, 2026-12-08)."
-    ]
+    ],
+    "for_text": {
+      "_rule": "Visual designer, 2026-12-10: only for a set of creatives that carry text (title, button, copy). One square image per set, cropped to every size by scripts/crop-set.py, so every size shows the same astronaut, whole, clear of the text. Images without text (social posts that are just the image) keep the normal flow: any ratio, any composition.",
+      "aspect_ratio": "1:1",
+      "angles": [
+        "wide shot",
+        "eye-level shot",
+        "low angle perspective shot",
+        "side profile shot"
+      ],
+      "_composition": "Bottom right composition (visual designer, 2026-12-10, after the first test: nodes in the top left failed full copy): the subject and everything else in the bottom right quarter; the top left always empty dark sky, so the text has room and sky can be added there.",
+      "group_character": "the astronaut",
+      "group_none": "the main subject",
+      "size_character": ", the astronaut whole and fairly small, about a quarter of the image height",
+      "size_none": ", fairly small",
+      "phrase": ", {group} together in {area}{size}, nothing touching the edges, the lowest eighth of the image empty, the whole top left of the image {empty}, {light} only on the right side, the top and left edges {edge}",
+      "outdoor": {
+        "empty": "empty dark sky",
+        "edge": "plain dark sky",
+        "light": "flare leaks"
+      },
+      "indoor": {
+        "empty": "plain and dark (a dark wall or ceiling, no lights)",
+        "edge": "plain and dark",
+        "light": "light"
+      },
+      "drop_words": [
+        "close-up",
+        "closeup",
+        "close up",
+        "top-down",
+        "top down",
+        "overhead",
+        "bird's eye",
+        "birds eye",
+        "macro",
+        "on the left",
+        "on the right",
+        "to the left",
+        "to the right",
+        "at the top",
+        "at the bottom",
+        "in the center",
+        "in the centre",
+        "centered",
+        "centred",
+        "left side",
+        "right side",
+        "top left",
+        "top right",
+        "bottom left",
+        "bottom right",
+        "in the middle",
+        "foreground"
+      ],
+      "_drop_rule": "With --for-text the composition is fixed (bottom right, top left empty), so placement and close-up words in the request are dropped, with a note (visual designer, 2026-12-10).",
+      "area": "the bottom right quarter of the frame",
+      "heavy": {
+        "_rule": "Visual designer, 2026-12-10: heavier copy (title, body and button) needs more empty sky: the composition goes further into the corner and smaller. Use with the header button (logo and button at the top) and 1 section gap between groups.",
+        "area": "the bottom right corner of the frame, within its right 40% and its lower 40%",
+        "size_character": ", the astronaut whole and small, about a fifth of the image height"
+      }
+    },
+    "purpose_words": {
+      "_rule": "Words about what the image is for (a post, a banner, an announcement) aren't part of the scene: they're dropped before building, so they don't trigger the no-text refusal (visual designer, 2026-12-10).",
+      "words": [
+        "announcement",
+        "announcements",
+        "banner",
+        "banners",
+        "headline",
+        "headlines",
+        "post",
+        "posts",
+        "social post",
+        "linkedin post",
+        "ad",
+        "ads",
+        "advert",
+        "thumbnail",
+        "flyer",
+        "poster",
+        "campaign",
+        "creative",
+        "creatives",
+        "hero image",
+        "cover image",
+        "event promo",
+        "promo"
+      ],
+      "lead_in": [
+        "for a",
+        "for an",
+        "for the",
+        "for our",
+        "for",
+        "as a",
+        "as an"
+      ]
+    },
+    "light_mode": {
+      "_rule": "Space imagery is for dark creatives only (guidelines section 5): light mode is refused, with the pattern or the light card offered instead (visual designer, 2026-12-10).",
+      "words": [
+        "light mode",
+        "light theme",
+        "light background",
+        "white background",
+        "bright background",
+        "on white",
+        "light version"
+      ],
+      "message": "Space imagery is for dark creatives only. For a light creative, use a light pattern or the light card instead."
+    },
+    "banner": {
+      "_rule": "Visual designer, 2026-12-10: a single banner size wider than 2.5:1 and up to 5:1 (1584x396, 970x250) gets an image made for trimming: generated at 16:9 with a tiny subject in the right third, then trimmed to the banner by crop-set.py. Wider than 5:1 (728x90, 320x50) the figure would be too small to read: those use a pattern.",
+      "min_ratio": 2.5,
+      "max_ratio": 5.0,
+      "phrase": ", {group} tiny, about an eighth of the image height, in the right third of the frame at middle height, nothing touching the edges, the rest of the image empty dark sky, flare leaks only on the right side"
+    },
+    "article_hero": {
+      "_rule": "Visual designer, 2026-12-11: a technical article hero (898x300) is the image alone, with no text, logo, pattern or Qbot. Generated at 16:9 with a low, wide composition in a band across the middle, then trimmed to 3:1 by crop-set.py --no-text. Replaces the banner composition (a tiny subject beside empty sky for text) for this size.",
+      "size": "898x300",
+      "aspect_ratio": "16:9",
+      "angles": ["wide shot", "eye-level wide shot from a distance", "low wide shot from a distance"],
+      "phrase": ", a low, wide composition: {group} small, under a third of the image height, together in a horizontal band across the middle of the frame, with empty dark sky above and calm ground below, any planet or moon small and whole, the subject and every element well inside the frame with clear dark space at the left and right ends, nothing touching any edge",
+      "_phrase_note": "Visual designer, 2026-12-11: in the first two tests the planet reference came back large and reached the right edge, and a row of elements ran off the left edge, so the 3:1 trim (always the full width) failed. The phrase now keeps planets small and the left and right ends clear."
+    },
+    "no_other_characters": {
+      "rule": "The astronaut is the only character in a generated image: no second astronaut, person, creature or personified object (visual designer, 2026-12-08: one astronaut, exactly as on the board; visual designer, 2026-12-11: other characters too).",
+      "words": [
+        "another astronaut",
+        "second astronaut",
+        "another person",
+        "person",
+        "people",
+        "human",
+        "humans",
+        "man",
+        "men",
+        "snowman",
+        "creature",
+        "creatures",
+        "monster",
+        "alien creature",
+        "aliens",
+        "bear",
+        "polar bear",
+        "penguin",
+        "shaking hands with a",
+        "shakes hands with a",
+        "handshake with a"
+      ],
+      "suggest": "Try instead: the astronaut alone in the setting, reaching toward or working with an object (a glowing data cloud, a satellite, a server rack in an orbital data center)."
+    }
   },
   "boards": {
     "character": {

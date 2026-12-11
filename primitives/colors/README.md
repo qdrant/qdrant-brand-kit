@@ -26,7 +26,6 @@ The Qdrant palette as tokens. The primitives come from the Figma file **Qdrant D
 
 - **Brand names:** `brand.amaranth` and `brand.indigo`, aliases of the two 600s (`--qd-color-brand-amaranth`, `--qd-color-brand-indigo`).
 - **Legacy accent steps** (`a100`, `a200`, `a400`, `a700`) in eight families are Material Design accents, kept in the JSON only for Qdrant Cloud while it runs on MUI. They're marked `$deprecated` and aren't in `colors.css`. Never use them in creatives or web work.
-- **`asset.mascotGlow`** `#976BFF`: Qbot's glow only ([`mascot/`](../../brand-assets/mascot/)), not part of the palette.
 
 Before 2026-11-12 the families were `primary` (red, main at 500) and `secondary` (violet, main at 500), plus Material colors for charts. The brand red and violet didn't change; they now sit at 600. The patterns keep the old names in their own token file (see [`patterns/`](../../brand-assets/patterns/)).
 
@@ -63,7 +62,7 @@ Dark is space, depth and technical confidence: where the brand starts. Light is 
 
 - **Website:** dark by default, and the reader can switch to light. A page is always all one theme.
 - **Product (Qdrant Cloud):** follows the operating system's setting.
-- **Creatives:** dark. Light only as a white card on a dark pattern, or a plain light background for documents and print; light patterns stay on hold **(visual designer's yes)**.
+- **Creatives:** dark. Light only as a white card on a dark pattern, or a plain light background for documents and print; light neutral patterns only when the person asks for a light creative (visual designer, 2026-12-11; was on hold).
 - **Documents and print:** light where it suits; print can be either theme (visual designer, 2026-11-26).
 
 ### 4. Approved pairings
@@ -113,7 +112,7 @@ A gradient stays inside one family, from near-black to the family's color, like 
 Illustration, icons and data viz use indigo or any supporting color, with neutrals (design lead, 2026-11-30). Amaranth only where it means something: whatever stands for Qdrant itself (the product, the database), and a diagram's one key mark (design lead, 2026-12-01).
 
 - **Icons** sit on a tile tinted with a family, the icon in its solid: 400 on dark, 600 on light. Indigo by default; one family for a set, or cycle them for features of equal weight. In creatives, icons are one color with no tile ([`brand-assets/icons/`](../../brand-assets/icons/)).
-- **Diagrams** take their depth from indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only for Qdrant itself and the one thing that matters: the top result, the anomaly. Every label sits on a solid background. The diagram system is [`diagrams/`](../../diagrams/) (design lead, 2026-12-01).
+- **Diagrams** take their depth from indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), labels in neutrals, and amaranth only for Qdrant itself and the one thing that matters: the top result, the anomaly. Color carries information: a line takes the color of the object its data comes from, so the reader sees where the data comes from and where it goes: a line from a teal object is teal. A line is neutral when its object is neutral or when nothing flows along it (a plain connection). A group or a category (stages, structures, tenants) takes a series color, for its objects, its chips and the lines that leave it; chips and labels are otherwise neutral unless lit (design lead, 2026-12-11). Every label sits on a solid background. The diagram system is [`diagrams/`](../../diagrams/) (design lead, 2026-12-01).
 - **Charts** take one order in creatives and product **(visual designer's yes)**: teal, blue, orange, purple, green, as product charts use them. No amaranth: charts aren't the brand's voice. Until the yes, `dataviz.1` to `dataviz.7` below hold.
 - **In a comparison, Qdrant is amaranth**, the brand's color, and the others neutral, so the eye goes to it (design lead, 2026-12-01; it was indigo).
 - **Code** is colored by role: keywords purple, functions blue, types teal, strings orange, numbers green, constants indigo, comments muted; names and properties keep the text color. Never amaranth or red (design lead, 2026-11-24; properties were cyan until 2026-12-03).

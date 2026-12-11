@@ -13,68 +13,46 @@ export const colorTabs = [
   {
     id: "guidelines",
     label: "Guidelines",
-    intro:
-      "How to use Qdrant's colors, for the brand, the website and the product: nine sections, each with its rules and a visual.",
   },
   {
     id: "palette",
     label: "Palette",
-    intro:
-      "The brand's colors as a rich palette that works in light and dark: every color in 10 steps that keep their job in both themes, like Geist's colors. Step 2 is a soft background in light and in dark: very light in one, very dark in the other. Use the step for the job, and the asset switches theme by itself.",
   },
   {
     id: "text",
     label: "Text",
-    intro:
-      "The text colors, by job: primary for titles and body, secondary for supporting text, disabled for placeholders and inactive text, and on-accent for text on the primary color. They switch with the theme, so the same token reads right in light and in dark.",
   },
   {
     id: "primary",
     label: "Primary",
-    intro:
-      "Amaranth, the brand's accent. It marks the one action or highlight that matters most. Its solid is amaranth-600 in both themes, so the brand color never changes; its hover, soft fill and text step to fit the theme.",
   },
   {
     id: "secondary",
     label: "Secondary",
-    intro:
-      "Indigo, the second brand color: secondary marks in brand and marketing work, and the accent in product UI. Its solid is indigo-600 in both themes, with a soft fill and a text color that fit the theme.",
   },
   {
     id: "status",
     label: "Status",
-    intro:
-      "Four states, each with a text color and a soft fill: success in teal, error in red, warning in orange and info in blue. Use them to say how something went or what needs attention, and nothing else.",
   },
   {
     id: "background",
     label: "Background",
-    intro:
-      "Four background surfaces for brand and marketing work, named by their job, instead of the 24 numbered paper-elevation levels from MUI. Paper elevation stays in the product, where interfaces stack many layers.",
   },
   {
     id: "border",
     label: "Border",
-    intro:
-      "Three edges, from quiet to strong: subtle for dividers and card outlines, default for lines people read along, and strong for fields and outline buttons.",
   },
   {
     id: "dataviz",
     label: "Data viz",
-    intro:
-      "Seven chart colors, used in order: amaranth, indigo, teal, blue, orange, purple and green. Each one is its family's solid, the 600, and the same in both themes.",
   },
   {
     id: "static",
     label: "Static",
-    intro:
-      "White and black that never change with the theme, for text and marks on images and art, which look the same in light and in dark.",
   },
   {
     id: "assets",
     label: "Assets",
-    intro:
-      "Example assets built only from the semantic tokens, shown in light and dark at once. Change what a token points to in the panel and every asset follows, in both themes.",
   },
 ] as const
 
