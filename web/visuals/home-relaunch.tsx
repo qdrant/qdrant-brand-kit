@@ -179,15 +179,22 @@ export function EngineLayers({ lit = "Storage" }: { lit?: string }) {
   )
 }
 
-// The search shapes on the home page's hexagon (proposal, Dec 10, 3pm review: Neil and Meina): one shape per corner,
-// lit in turn with its one line below, like a carousel; a click holds it. Shapes and lines from content/vector-search-relaunch.ts.
-export function ShapesRadial({ items }: { items: { icon?: string; title: string; text?: string }[] }) {
+// The search shapes on the home page's hexagon (proposal, Dec 10, 3pm review: Neil and Meina), merged with the hero's
+// concept (Meina, Dec 10): the same instrument as ShapeHero, so the filled shape reshapes toward the search shape that
+// is lit, the corner's name sits on the rim, and the Query API lines that run that kind of search sit below, the way
+// the hero shows its config. A click holds a shape. Shapes and lines from content/vector-search-relaunch.ts; each
+// `query` line from the docs (search/search-relevance MMR, embeddings/qdrant-cloud-inference, text-search/sparse,
+// filtering, the batch query API).
+// ponytail: the shape is focus, not a measurement; it marks the lit corner, nothing more.
+export function ShapesRadial({ items }: { items: { icon?: string; title: string; text?: string; query?: string[] }[] }) {
   const n = items.length
   const { index, pick } = useCycle(n, 3200)
   const active = items[index]!
+  const values = useTween(items.map((_, i) => (i === index ? 0.96 : Math.min(Math.abs(i - index), n - Math.abs(i - index)) === 1 ? 0.52 : 0.34)))
+  const points = values.map((v, i) => corner(i, n, R * v).join(",")).join(" ")
   return (
     <div className="w-[480px] max-w-full text-sm">
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="mx-auto block w-full max-w-[360px]" role="img" aria-label={`A hexagon of ${n} search shapes, showing ${active.title}`}>
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="mx-auto block w-full max-w-[360px]" role="img" aria-label={`A hexagon of ${n} search shapes, reshaped toward ${active.title}`}>
         {[1, 0.66, 0.33].map((k) => (
           <polygon key={k} points={ring(n, R * k)} fill="none" stroke="var(--web-scene-line)" strokeWidth={1} />
         ))}
@@ -195,24 +202,35 @@ export function ShapesRadial({ items }: { items: { icon?: string; title: string;
           const [x, y] = corner(i, n, R)
           return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke={i === index ? "var(--web-indigo)" : "var(--web-scene-line)"} strokeWidth={i === index ? 1.5 : 1} />
         })}
+        <polygon points={points} fill="color-mix(in oklab, var(--web-indigo) 22%, transparent)" stroke="var(--web-indigo)" strokeWidth={1.5} strokeLinejoin="round" />
         <foreignObject x={C - 14} y={C - 14} width={28} height={28}>
           <BrandMark name="qdrant" size={28} className="text-(--web-scene-star)" title="Qdrant" />
         </foreignObject>
         {items.map((s, i) => {
           const [x, y] = corner(i, n, R)
+          const [lx, ly] = corner(i, n, R + 30)
           return (
-            <foreignObject key={s.title} x={x - 18} y={y - 18} width={36} height={36}>
-              <button type="button" aria-label={s.title} aria-pressed={i === index} onClick={() => pick(i)}
-                className={cn("grid size-9 place-items-center rounded-full border bg-background transition-colors", i === index ? "border-(--web-indigo) text-(--web-indigo-text)" : "border-(--web-line) text-muted-foreground")}>
-                {s.icon && <Icon name={s.icon} className="size-4" />}
-              </button>
-            </foreignObject>
+            <g key={s.title}>
+              <foreignObject x={x - 18} y={y - 18} width={36} height={36}>
+                <button type="button" aria-label={s.title} aria-pressed={i === index} onClick={() => pick(i)}
+                  className={cn("grid size-9 place-items-center rounded-full border bg-background transition-colors", i === index ? "border-(--web-indigo) text-(--web-indigo-text)" : "border-(--web-line) text-muted-foreground")}>
+                  {s.icon && <Icon name={s.icon} className="size-4" />}
+                </button>
+              </foreignObject>
+              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize={10} className="font-mono uppercase"
+                fill={i === index ? "var(--web-indigo-text)" : "var(--web-scene-label)"} aria-hidden>
+                {s.title.split(" ")[0]}
+              </text>
+            </g>
           )
         })}
       </svg>
-      <div className="flex min-h-20 flex-col items-center gap-1 px-3 py-2 text-center" aria-live="polite">
+      <div className="flex min-h-28 flex-col items-center gap-1 px-3 py-2 text-center" aria-live="polite">
         <span className="font-medium text-foreground">{active.title}</span>
         <span className="text-muted-foreground">{active.text}</span>
+        {active.query?.map((line) => (
+          <span key={line} className="max-w-full truncate font-mono text-xs text-foreground">{line}</span>
+        ))}
       </div>
     </div>
   )

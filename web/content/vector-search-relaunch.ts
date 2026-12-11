@@ -164,13 +164,13 @@ export const searchShapes = {
   // The "why vectors" beat (Neil and Daniel, Dec 10, 3pm: why vector-first, without explaining embedding models).
   link: { label: "Read What a Vector Database Is", href: "/articles/what-is-a-vector-database/" },
   items: [
-    { icon: "Type", title: "Keyword Search", text: "Match exact terms, such as product codes, names, and error messages." },
-    { icon: "Sparkles", title: "Semantic Search", text: "Match meaning, so a search for running shoes also finds trail sneakers." },
-    { icon: "Images", title: "Multimodal Search", text: "Search images and text together, so a text description can find a product photo." },
-    { icon: "Filter", title: "Filtered Search", text: "Narrow results by price, date, location, tenant, or any other metadata." },
-    { icon: "ArrowDownWideNarrow", title: "Reranked Search", text: "Order the top results by business rules, freshness, or variety." },
-    { icon: "Bot", title: "Agentic Search", text: "Run many searches for one task, each shaped by the step before it." },
-  ] as Feature[],
+    { icon: "Type", title: "Keyword Search", text: "Match exact terms, such as product codes, names, and error messages.", query: ['"using": "title-bm25"', '"query": { "text": "ERR-4417", "model": "Qdrant/bm25" }'] },
+    { icon: "Sparkles", title: "Semantic Search", text: "Match meaning, so a search for running shoes also finds trail sneakers.", query: ['"query": { "text": "running shoes", "model": "mixedbread-ai/mxbai-embed-large-v1" }'] },
+    { icon: "Images", title: "Multimodal Search", text: "Search images and text together, so a text description can find a product photo.", query: ['"using": "image"', '"query": { "text": "red leather boots", "model": "qdrant/clip-vit-b-32-text" }'] },
+    { icon: "Filter", title: "Filtered Search", text: "Narrow results by price, date, location, tenant, or any other metadata.", query: ['"filter": { "must": [{ "key": "price", "range": { "lte": 100 } }] }'] },
+    { icon: "ArrowDownWideNarrow", title: "Reranked Search", text: "Order the top results by business rules, freshness, or variety.", query: ['"mmr": { "diversity": 0.5, "candidates_limit": 100 }'] },
+    { icon: "Bot", title: "Agentic Search", text: "Run many searches for one task, each shaped by the step before it.", query: ['POST /collections/{name}/points/query/batch'] },
+  ] as (Feature & { query: string[] })[],
 }
 
 // Dec 10, 3pm review (Neil): "from scratch at every layer", "we built Qdrant the hard way because it matters", its own
