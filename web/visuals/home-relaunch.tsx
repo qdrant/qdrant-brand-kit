@@ -160,8 +160,8 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
 const LAYERS = [
   { icon: "Braces", name: "Query", detail: "Query API: prefetch, fusion, formulas, MMR" },
   { icon: "Workflow", name: "Execution", detail: "Planner picks the search path by filter cardinality" },
-  { icon: "Network", name: "Indexes", detail: "Filterable HNSW, sparse vectors, multivectors" },
-  { icon: "HardDrive", name: "Storage", detail: "Gridstore, quantization, memory tiers" },
+  { icon: "Network", name: "Indexes", detail: "Filterable HNSW, GPU indexing, sparse vectors, multivectors" },
+  { icon: "HardDrive", name: "Storage", detail: "Gridstore, TurboQuant, memory tiers" },
   { icon: "Cpu", name: "Rust Core", detail: "The engine, written in Rust" },
 ]
 

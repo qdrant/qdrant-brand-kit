@@ -177,15 +177,18 @@ export const searchShapes = {
 // storage layer (RocksDB, then Gridstore); HNSW as "a graph index", the visual carries how it works. Facts: the Vector
 // Space Day 2026 recap (Rust core, in-house storage layer), the Gridstore article and the 1.13 release (RocksDB first,
 // Gridstore for payloads and sparse vectors since 1.13), manage-data/indexing. The storage row's visual is the layer stack
-// from the Vector Space Day keynote (proposal). Headings lead with a noun, not an action verb (Neil, Dec 10; overrides
+// from the Vector Space Day keynote (proposal). Dec 10 docs recheck (GTM toolsuite, ask_docs_facts): filterable HNSW is
+// Qdrant's own adaptation of HNSW (articles/dedicated-vector-search); GPU indexing is "built entirely in-house" and runs on
+// any modern GPU with Vulkan support (1.13 release; ops-configuration/running-with-gpu); TurboQuant (1.18, datatypes in
+// 1.20) and PiPNN (1.20.1) are named here and shown in the research section below. Headings lead with a noun, not an action verb (Neil, Dec 10; overrides
 // the house imperative rule on this page).
 export const engineCore = {
   title: "Qdrant Is Built From Scratch at Every Layer",
   description:
-    "Qdrant is built the hard way, from a Rust core and its own storage engine up to the query engine, because retrieval at scale depends on every layer.",
+    "Qdrant is built the hard way, layer by layer: a Rust core, its own storage engine, a graph index adapted for filters and built on GPUs, and its own compression, TurboQuant, up to the query engine. Retrieval at scale depends on every one of them.",
   rows: [
     { id: "storage", tag: "Storage", title: "Gridstore, Qdrant's Own Storage Engine", text: "Qdrant first stored payloads and sparse vectors in RocksDB. To fit storage to how a vector search engine reads and writes, Qdrant built its own key-value store, Gridstore, which has held payloads and sparse vectors since Qdrant 1.13.", link: { label: "Learn More About Gridstore", href: "/articles/gridstore-key-value-storage/" } },
-    { id: "hnsw", tag: "Index", title: "HNSW, a Graph Index at the Core", text: "Qdrant uses HNSW, a graph index in layers, so search stays fast as the data grows. Every search feature below runs on this graph.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" } },
+    { id: "hnsw", tag: "Index", title: "HNSW, a Graph Index at the Core", text: "Qdrant uses HNSW, a graph index in layers, so search stays fast as the data grows, and adapts it with filterable HNSW. Qdrant builds the graph on CPUs or, with its own GPU indexing, on any modern GPU that supports Vulkan. Every search feature below runs on this graph.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" }, links: [{ label: "Learn More About GPU Indexing", href: "/documentation/ops-configuration/running-with-gpu/" }] },
   ] as Feature[],
 }
 
