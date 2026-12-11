@@ -68,7 +68,7 @@ Every part takes the style and the palette, so one diagram can be drawn in any s
 
 ## Styles
 
-**Plated is the default** (`defaultStyle`, design lead, 2026-12-01): machined plates on a grid of 1px squares every 16px (round dots until 2026-12-01, design lead), lit from above with a soft shadow, 4px corners, filled chips. Thirteen looks to compare, from sci-fi, space and modern references: Signature (the website's diagrams until 2026-12-01), Blueprint, HUD, Deep Field, Constellation, Orbital, Hex Lattice, Plated, Glass, Isometric, Terminal, Schematic and Ink. A style changes the material, the field, the marks' shapes, the connectors and the motion; never what a mark means or the color roles. Studio, Diagrams, Styles.
+**Plated is the default** (`defaultStyle`, design lead, 2026-12-01): machined plates on a grid of 1px squares every 16px (round dots until 2026-12-01, design lead), lit from above with a soft shadow, 4px corners, filled chips. Thirteen looks to compare, from sci-fi, space and modern references: Signature (the website's diagrams until 2026-12-01), Blueprint, HUD, Deep Field, Constellation, Orbital, Hex Lattice, Plated, Glass, Isometric, Terminal, Schematic and Ink. A style changes the material, the field, the marks' shapes, the connectors and the motion; never what a mark means or the color roles. Compare them with the style switch in the studio's Diagrams, Kit and Articles (the Styles tab was removed for now, design lead, 2026-12-11).
 
 ## Rules
 

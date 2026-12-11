@@ -6,7 +6,7 @@
 // data-diagram-tone), neutrals for the quiet parts and amaranth for the one key mark.
 //
 // Plated is the default for now (design lead, 2026-12-01; `defaultStyle`); the others are options to compare in the studio
-// (Diagrams, Styles).
+// (Diagrams, Kit and Articles' style switch; the Styles tab was removed for now, design lead, 2026-12-11).
 
 export type Tone =
   "indigo" | "teal" | "blue" | "purple" | "green" | "orange" | "pink"

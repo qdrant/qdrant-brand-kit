@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
-// The Diagrams page's tabs (design lead, 2026-11-30): the kit's parts, the styles being explored, qdrant.tech's article
-// figures rebuilt with the kit, and every diagram on the website today.
+// The Diagrams page's tabs (design lead, 2026-11-30): the kit's parts, qdrant.tech's article figures rebuilt with the kit,
+// and every diagram on the website today. Styles, the styles being explored, was removed for now (design lead,
+// 2026-12-11): Plated is the default, and Kit and Articles still switch style.
 export const diagramsTabs = [
   { href: "/diagrams/kit", label: "Kit" },
-  { href: "/diagrams/styles", label: "Styles" },
   { href: "/diagrams/articles", label: "Articles" },
   { href: "/diagrams/gallery", label: "Gallery" },
 ]

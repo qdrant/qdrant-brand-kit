@@ -17,7 +17,7 @@ import { BrandCollection } from "./brand-collection"
 import { HomePreview } from "./home-preview"
 import { InteractiveExample } from "./interactive-example"
 import { PartsCatalog } from "./parts-catalog"
-import { SpecimenPlate } from "./styles-view"
+import { SpecimenPlate } from "./specimens"
 
 const pill = (on: boolean) =>
   cn(

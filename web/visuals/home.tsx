@@ -27,7 +27,7 @@ import { VectorPlanet } from "./vector-planet"
 // The home page's visuals (design lead, 2026-11-26): diagrams drawn in the Space signatures' style instead of the
 // site's PNG and JPG illustrations, each checked against the current documentation, and code from the docs.
 // Each graphic also has a version built with the diagram kit (diagrams/styled/), shown instead when a page sets a
-// diagram style: the studio's Diagrams, Styles opens the home in one style (2026-12-01, exploring). The website sets
+// diagram style: the studio's Diagrams (Kit, Articles) opens the home in one style (2026-12-01, exploring). The website sets
 // none, so it shows these.
 
 // The hero: a planet of vectors in its ring, a query connected to its nearest points (instead of the site's astronaut

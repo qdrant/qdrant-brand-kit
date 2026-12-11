@@ -257,8 +257,8 @@ function FrameContent() {
         className="bg-background text-foreground"
         style={{ "--web-sticky-top": "0px" } as React.CSSProperties}
       >
-        {/* diagram-style (and diagram-tone): every graphic in one diagram style, for Diagrams, Styles' home preview
-            (2026-12-01); without it, the page's own graphics. */}
+        {/* diagram-style (and diagram-tone): every graphic in one diagram style, for the home preview in Diagrams'
+            Kit and Articles (2026-12-01); without it, the page's own graphics. */}
         <DiagramStyleProvider id={params.get("diagram-style")} tone={params.get("diagram-tone")}>
           <React.Suspense fallback={null}>
             <WebPageView />

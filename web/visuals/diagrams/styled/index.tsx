@@ -7,7 +7,7 @@ import { usePageDiagramStyle } from "./context"
 
 // The home page's graphics rebuilt with the diagram kit (marketing designer, 2026-12-01, exploring), one file each,
 // the same content and behavior as the originals in ../ (each checked against the docs), drawn with the kit's parts in
-// any style. Shown only when a page sets a style (context.tsx, the studio's Diagrams, Styles); otherwise the original.
+// any style. Shown only when a page sets a style (context.tsx, the studio's Diagrams, Kit and Articles); otherwise the original.
 // Each loads only when it's shown.
 
 export type StyledProps = { style: DiagramStyle; tone: Tone }

@@ -19,6 +19,7 @@ import {
   vectorBars,
   zone,
   type DiagramStyle,
+  type Tone,
 } from "@qdrant/diagrams/kit"
 import {
   gauss,
@@ -36,7 +37,7 @@ import {
   type Palette,
 } from "@qdrant/diagrams/canvas"
 
-// The specimens every diagram style is shown on (studio, Web, Docs, Diagrams, Styles; 2026-11-30): the same four
+// The specimens every diagram style is shown on (studio, Diagrams, Kit; 2026-11-30): the same four
 // diagrams, drawn only with the kit (diagrams/kit), so a style changes all of them at once.
 // - Search: a query and its 5 nearest points in a collection, computed for real, the top one the key mark.
 // - Pipeline: a document embedded by a model into a vector, stored as a point (id, vector, payload) in a collection
@@ -558,6 +559,38 @@ export function Specimen({
   return (
     <div className="relative aspect-[552/400] w-[552px] max-w-full">
       <SceneCanvas scene={scene} />
+    </div>
+  )
+}
+
+// A specimen on the website's card surface, in one theme, in the style's family (or the one picked).
+export function SpecimenPlate({
+  style,
+  specimen,
+  theme,
+  tone,
+  still,
+}: {
+  style: DiagramStyle
+  specimen: (typeof specimens)[number]["id"]
+  theme?: "dark" | "light"
+  tone?: Tone
+  still?: boolean
+}) {
+  return (
+    <div
+      data-web
+      data-context="marketing"
+      data-theme={theme}
+      className="w-fit max-w-full overflow-hidden rounded-lg border bg-(--card) text-foreground"
+    >
+      <div
+        data-theme={theme}
+        data-diagram-tone={tone ?? style.tone}
+        className="bg-(--card)"
+      >
+        <Specimen style={style} specimen={specimen} still={still} />
+      </div>
     </div>
   )
 }
