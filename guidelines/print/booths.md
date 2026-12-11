@@ -107,7 +107,7 @@ From common exhibit guidance (1 in of capital height per 10 ft of viewing distan
 - **Not chosen:** gradients and Motion Streaks (visual designer, 2026-12-09, after a print-quality review): see section 3.
 - **Export:** `print.py --format booth --dpi 20`: layout and checks at `final.layoutDpi`.
 - **Walls over 5.08 m** (the largest PDF page Acrobat opens): at the scale the vendor asks for.
-- **Color:** CMYK with the vendor's profile. **The solid background is the look's family at 800, converted by the profile like every other color: no rich black** (visual designer, 2026-12-10). It replaces the regional rich black on the dark page color (visual designer, 2026-12-09).
+- **Color:** CMYK with the vendor's profile. **The solid background is the look's family at 800, converted by the profile like every other color: no rich black** (`background.base.richBlack` false; visual designer, 2026-12-10). The rich black below applies only if the base goes back to the dark page color. Then the solid background is the brand's regional rich black ([`README.md`](README.md) section 3): **C90 M70 Y45 K90 in Europe, C25 M10 Y0 K100 in the US** (`background.richBlack`, picked with `--profile`), set after the conversion, not the profile's conversion of the screen color. **When the vendor's spec sets its own rich black, the vendor's value wins** (`print.py --rich-black`) (visual designer, 2026-12-09). It replaces C40 M0 Y0 K100 (2026-12-09, earlier that day).
 - **File name:** the vendor's naming rule when the spec has one (for example "1COPY - 2880x2500mm - WALL - SCALE 1"). Otherwise event, piece and size: `kubecon-eu-26_backwall_2880x2500mm.pdf` (`fileName`) (visual designer, 2026-12-09).
 
 ## 7. Color profile
