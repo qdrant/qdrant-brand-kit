@@ -7,12 +7,8 @@ description: "Make on-brand Qdrant marketing creatives (social posts, ads, banne
 
 This skill is a loader. The full instructions live in the brand kit repo, so they're always current in Claude and Codex alike.
 
-1. Before anything else, clone the repo fresh into a temporary folder in your workspace:
+1. Before anything else, clone the repo fresh from GitHub into a temporary folder in your workspace, every chat, so it's always the latest `main`. The repo is public: no GitHub account or connector is needed, and connecting GitHub is optional (visual designer, 2026-12-11).
    `git clone --depth 1 --filter=blob:none --no-checkout --branch main https://github.com/qdrant/qdrant-brand-kit.git <tmp>`, then `git -C <tmp> sparse-checkout set --no-cone '/skills/' '/AGENTS.md'` and `git -C <tmp> checkout main`.
    If that fails, use a plain `git clone --depth 1 --branch main https://github.com/qdrant/qdrant-brand-kit.git <tmp>`.
-2. **If the clone fails, stop** and tell the person in one short line:
-   - In Claude: 'To make this, connect GitHub first: Claude settings > Connectors > GitHub, signed in with your Qdrant account.'
-   - In Codex: 'To make this, sign in to GitHub first: run `gh auth login` with your Qdrant account.'
-   - If GitHub is connected but access is refused: 'Your GitHub account can't open qdrant/qdrant-brand-kit. Ask a Qdrant GitHub admin for read access.'
-   Don't continue from memory or any other source.
+2. **If both fail, stop.** Never continue from memory, an earlier download or any other copy: only GitHub's `main` is current. The cause is almost always that code here can't reach github.com, which the workspace admin controls. Ask in the pop-up, in one short line: 'I can't reach the Qdrant brand kit on GitHub from here. Ask your Claude admin to allow internet access for code (Codex: network access for this environment).' Options: 'Try again' and 'I need help'. On 'Try again', clone again.
 3. Read `<tmp>/skills/qdrant-creative/SKILL.md` in full and follow it exactly, starting at its section 1, reusing this clone (widen the sparse checkout as it says). It replaces this file.

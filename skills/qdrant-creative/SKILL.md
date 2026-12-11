@@ -14,7 +14,7 @@ The process should feel seamless: they ask, they get visuals.
 - **Very short messages, in plain, simple language.** Technical terms are fine when they're the clearest word.
 - **No narration.** Don't describe what you're doing or explain your steps, unless the person asks.
 - **Stop only for these:**
-  1. GitHub isn't connected or can't open the repo (section 0).
+  1. The repo can't be downloaded from GitHub (section 0).
   2. The channel or size can't be worked out from the request (section 4).
   3. The main visual: space imagery, Qbot, pattern only, or headshots (section 3). Always asked, unless the request names it. Never for a technical article hero (section 3).
   4. The color: indigo, or amaranth or teal only if the person picks them (section 3), unless the request names it.
@@ -57,15 +57,13 @@ The process should feel seamless: they ask, they get visuals.
 
 **References give content, not design.** If someone shares a reference creative, take only its content (copy, facts, what it promotes). The design always follows the repo, never the reference.
 
-## 0. GitHub first, before anything else
+## 0. The repo first, before anything else
 
 Do this before anything else: no questions about the creative, no image search, no building.
 
-1. Check that you can read `qdrant/qdrant-brand-kit` by cloning it (section 1). In Claude this goes through the GitHub connector; in Codex, through the git or `gh` sign-in on the machine (or the GitHub account linked to Codex cloud).
-2. **If it fails, stop** and ask in the pop-up:
-   - Not connected: in Claude, 'To make this, connect GitHub first: Claude settings > Connectors > GitHub, signed in with your Qdrant account.' In Codex, 'To make this, sign in to GitHub first: run `gh auth login` with your Qdrant account (or connect GitHub in Codex cloud settings).' Options: 'Done, it's connected' and 'I need help'.
-   - Connected but access refused: 'Your GitHub account can't open qdrant/qdrant-brand-kit. Ask a Qdrant GitHub admin for read access.' Options: 'Done, I have access' and 'I need help'.
-3. Don't do anything else until it works: no workaround, no other source, nothing from memory. When they answer 'Done', check again.
+1. Clone `qdrant/qdrant-brand-kit` fresh from GitHub (section 1). The repo is public: no GitHub account, sign-in or connector is needed, and connecting GitHub is optional (visual designer, 2026-12-11). The clone is how the copy stays current: always GitHub's `main`, downloaded in this chat.
+2. **If it fails, stop.** It almost always means code here can't reach github.com, which the workspace admin controls. Ask in the pop-up: 'I can't reach the Qdrant brand kit on GitHub from here. Ask your Claude admin to allow internet access for code (Codex: network access for this environment).' Options: 'Try again' and 'I need help'.
+3. Don't do anything else until it works: no workaround, no other source, no earlier download, nothing from memory. On 'Try again', clone again.
 
 ## 1. Get the repo
 
