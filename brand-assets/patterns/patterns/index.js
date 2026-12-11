@@ -56,6 +56,14 @@ export const isOnHold = (preset, colorway, use) =>
 export const usableColorways = (preset, use) =>
   isOnHold(preset, null, use) ? [] : (preset.colorways ?? []).map((_, i) => i).filter((i) => !isOnHold(preset, i, use));
 
+// A colorway's index by its exact name (-1 if there's none). Never match part of a name: "Neutral 100" is also the
+// start of "Neutral 1000", the dark neutral, which comes first in the list (seen 2026-12-11).
+export const colorwayIndex = (preset, name) => (preset.colorways ?? []).findIndex((c) => c.name === name);
+
+// The light colorway (Neutral 100 -> 300, textColor "dark"), only when the person asks for a light creative
+// (visual designer, 2026-12-11). -1 if the pattern has none.
+export const lightColorway = (preset) => (preset.colorways ?? []).findIndex((c) => c.textColor === "dark");
+
 // The choices a person can make for a pattern. Color patterns: colorways, and for a
 // colorway with {family}, the families that have its steps.
 export function choicesFor(preset, tokens) {

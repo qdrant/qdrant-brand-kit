@@ -13,6 +13,7 @@ The process should feel seamless: they ask, they get visuals.
 
 - **Very short messages, in plain, simple language.** Technical terms are fine when they're the clearest word.
 - **No narration.** Don't describe what you're doing or explain your steps, unless the person asks.
+- **Say it takes a few minutes, once.** Right after the last question is answered (or right away when there's nothing to ask), one short line, like: 'On it. This takes a few minutes.' Every creative is rendered and checked before it's shown, so people shouldn't think it's stuck (visual designer, 2026-12-11).
 - **Stop only for these:**
   1. The repo can't be downloaded from GitHub (section 0).
   2. The channel or size can't be worked out from the request (section 4).
