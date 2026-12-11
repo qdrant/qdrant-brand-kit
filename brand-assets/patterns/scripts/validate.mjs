@@ -62,8 +62,11 @@ for (const id of ids) {
 
   // Name and file agree: Color-Sliced-Pattern-A <-> color-sliced-pattern-a.json.
   // Generative patterns have no letter: one pattern per element, looks as variants (visual designer, 2026-11-24).
-  const named = p.recipe === "generative-pattern" ? /^Generative-[A-Z][a-z]+-Pattern$/ : /^(Color|Motion)-[A-Z][a-z]+-Pattern-[A-Z]$/;
-  if (!named.test(p.name ?? "")) errors.push(`${where}: name should look like ${p.recipe === "generative-pattern" ? "Generative-Burst-Pattern" : "Color-Sliced-Pattern-A"}`);
+  // Booth looks (onlyFor "booths", visual designer, 2026-12-10) are fixed looks named Look-1 to Look-6, in their family's
+  // 200 on its 800, with the background from guidelines/print/booths.tokens.json: they're checked as such, not as patterns.
+  const booth = p.onlyFor === "booths";
+  const named = booth ? /^Look-[0-9]+$/ : p.recipe === "generative-pattern" ? /^Generative-[A-Z][a-z]+-Pattern$/ : /^(Color|Motion)-[A-Z][a-z]+-Pattern-[A-Z]$/;
+  if (!named.test(p.name ?? "")) errors.push(`${where}: name should look like ${booth ? "Look-1" : p.recipe === "generative-pattern" ? "Generative-Burst-Pattern" : "Color-Sliced-Pattern-A"}`);
   else if (p.name.toLowerCase() !== id) errors.push(`${where}: file should be presets/${p.name.toLowerCase()}.json`);
 
   if (!recipes.includes(p.recipe)) errors.push(`${where}: recipe "${p.recipe}" isn't registered in patterns/index.js`);
@@ -75,10 +78,10 @@ for (const id of ids) {
     // curve that's in the shared file.
     const looks = p.colorways ?? [];
     if (!looks.length) errors.push(`${where}: no colorways`);
-    for (const look of looks) if (!look.name || !look.colors?.length || !look.backdrop) errors.push(`${where}: every colorway needs a name, colors and a backdrop`);
+    for (const look of looks) if (!look.name || !look.colors?.length || (!look.backdrop && !booth)) errors.push(`${where}: every colorway needs a name, colors and a backdrop`);
     // Elements are never lighter than the 500 step, so they blend with the gradient
     // (visual designer, 2026-11-25). Light colorways (textColor "dark", white top layer) are exempt.
-    for (const look of looks) if (!look.onHold && look.textColor !== "dark") for (const ref of look.colors ?? []) {
+    for (const look of looks) if (!look.onHold && look.textColor !== "dark" && !booth) for (const ref of look.colors ?? []) {
       const step = Number(String(ref).match(/\.([0-9]+)\}$/)?.[1]);
       if (step < 500) errors.push(`${where} / ${look.name}: element color ${ref} is lighter than the 500 step`);
     }
