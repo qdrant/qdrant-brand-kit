@@ -7,7 +7,7 @@ Design Lab is the Sunburst API and nothing else, for the Sci-Fi imagery and for 
 1. A person asks Claude for an image (`/qdrant-creative`).
 2. Claude refines the request (one hero, at most three depth layers) and runs `scripts/build-prompt.mjs`.
    - **Refused:** the builder throws an error with the reason and, for off-brand requests, what to make instead. Claude shows that message to the person. Nothing is sent to Design Lab.
-   - **Built:** the builder returns the request below. Its `notes` are for Claude (for example, "6 references, above the usual 5"), not for the app.
+   - **Built:** the builder prints the request below, ready to send unchanged. Its notes (the seed, warnings like "6 references, above the usual 5") are for Claude and print apart, on stderr, never in the request (2026-12-11).
 3. Claude sends the request to Design Lab. Design Lab calls Sunburst and returns the images.
 4. Claude reviews each image ([`review.md`](review.md), `scripts/check-image.py`), regenerates hard stops up to 2 times, and shows the person the result.
 

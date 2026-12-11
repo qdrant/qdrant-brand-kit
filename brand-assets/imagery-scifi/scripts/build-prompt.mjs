@@ -249,13 +249,17 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
   const notes = [...notes0, `seed ${seed}: pass --seed ${seed} to build this request again`];
   if (refs.length > limits.max_references) notes.push(`${refs.length} references, above the usual ${limits.max_references}: fine when the request needs it; drop one if a board element is not essential.`);
   if (found.length > p.trim.warn_above) notes.push(`${found.length} board elements: ${p.trim.rule}`);
-  return {
-    notes,
+  // The request is exactly what design-lab.md defines, so it's sent unchanged. The notes are for Claude
+  // only: kept on the object but left out of its JSON, and printed apart by the CLI (2026-12-11).
+  const out = {
+    style: "scifi",
     prompt: text.charAt(0).toUpperCase() + text.slice(1),
     references: refs,
     color: chosenColor,
     settings: { model: m.image, variant: m.variant, quality: m.quality, resolution: m.resolution, aspect_ratio: ft ? ft.aspect_ratio : aspect ?? m.default_aspect_ratio, output_format: m.output_format, n: m.options_per_run },
   };
+  Object.defineProperty(out, "notes", { value: notes, enumerable: false });
+  return out;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -264,7 +268,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const flags = ["--for-text", "--article-hero"];
   const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--") && !flags.includes(argv[i - 1]))).join(" ");
   try {
-    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), size: get("size"), copy: get("copy"), forText: argv.includes("--for-text"), articleHero: argv.includes("--article-hero"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
+    const out = buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), size: get("size"), copy: get("copy"), forText: argv.includes("--for-text"), articleHero: argv.includes("--article-hero"), seed: get("seed") === undefined ? undefined : Number(get("seed")) });
+    // stdout: the request, to send to Design Lab unchanged. stderr: notes for Claude (the seed and warnings).
+    console.log(JSON.stringify(out, null, 2));
+    for (const n of out.notes) console.error(`note: ${n}`);
   } catch (e) {
     // A refusal is an answer for the person, not a crash: print the reason only.
     console.error(e.message);
