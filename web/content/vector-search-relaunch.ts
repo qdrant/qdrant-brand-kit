@@ -559,7 +559,9 @@ export const blendResearch = {
     // blog/qdrant-1.18.x ("Version 1.18 introduces support for TurboQuant") is dated May 11, 2026: 48 days, under seven
     // weeks. Measured from Google's announcement, not the arXiv paper (2504.19874, April 2025). No Qdrant page states the
     // gap itself. Last sentence cut "the Quora dataset" → "Quora"; its conditions stay (sellucation 4).
-    { id: "quantization", tag: "4x to 32x Compression", title: "TurboQuant Compresses float32 Vectors up to 32x", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to production embeddings: it rotates each vector, then rounds it to the bits you pick. At 4 bits it compresses vectors 8x, at recall and speed similar to scalar quantization. At 32x, on Quora with Cohere embeddings, rescored 1-bit TurboQuant reaches 0.98 recall, against 0.94 for binary quantization.", link: { label: "Read the TurboQuant Article", href: "/articles/turboquant-quantization/" } },
+    // (Neil, Dec 11 Slack, last change): the pace line is back on the card (he looked for it here), in place of the
+    // Quora recall sentence; the subline keeps the general "within weeks".
+    { id: "quantization", tag: "4x to 32x Compression", title: "TurboQuant Compresses float32 Vectors up to 32x", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to production embeddings: it rotates each vector, then rounds it to the bits you pick. At 4 bits it compresses vectors 8x, at recall and speed similar to scalar quantization. Qdrant shipped TurboQuant within seven weeks of Google Research's announcement.", link: { label: "Read the TurboQuant Article", href: "/articles/turboquant-quantization/" } },
     // (Neil, Dec 11 Slack): "PiPNN will be non-experimental in 1.21 to be released next week. Let's just go out assuming
     // that's released." Cut "PiPNN is experimental, behind a feature flag in Qdrant 1.20.1." No version or date in copy (evergreen).
     // (Neil, Dec 11 Slack): comparing to the "Default Builder" is meaningless; heading cut (Meina picked).
