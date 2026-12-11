@@ -14,6 +14,7 @@
 - **Yes:** a set of creatives with text on them (title, button, copy) in the set sizes, or any sizes passed with `--sizes`.
 - **No text, so not this flow:** blog heroes with space imagery never carry text (visual designer, 2026-12-10). Image-only posts keep the normal flow.
 - **One size that isn't a set ratio** (YouTube 1280x720, a blog hero 916x458, a link preview 1200x630): generate at the closest ratio (`build-prompt.mjs --size WxH` picks it), then trim it to the exact size (`crop-set.py --sizes WxH`, with `--no-text` when it carries no text).
+- **Technical article hero, 898x300** (visual designer, 2026-12-11): the image alone, no text. `build-prompt.mjs "<scene>" --article-hero` asks for a low, wide composition (the subject under a third of the height, in a band across the middle, sky above and ground below) at 16:9, so a 3:1 trim keeps it whole. Then `crop-set.py --sizes 898x300 --no-text`. Not the banner composition below: there's no text to leave room for.
 - **Banners from 2.5:1 to 5:1** (1584x396, 970x250): their own image, made for trimming. `build-prompt.mjs --size WxH` asks for a tiny subject (about an eighth of the height) in the right third, with the rest empty sky, at 16:9; `crop-set.py --sizes WxH` trims it.
 - **Wider than 5:1** (728x90, 320x50): a figure would be too small to read, so those sizes use a pattern. Both scripts refuse them.
 - **Not for headshots, code windows, product screens or partner lockups on the image.** Nothing else goes on a generated image (guidelines section 5): those creatives use a pattern.

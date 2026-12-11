@@ -68,7 +68,7 @@ Nobody keeps a copy. Clone it fresh, once per chat, into a temporary folder in y
 - **While working:** everything (pages, images, drafts, contact sheets) stays in a temporary folder in your workspace. Use absolute paths. Keep earlier rounds as `_v2`, `_v3`; never overwrite one.
 - **Delivering:** give the finished images in the chat, ready to download. Save them to the person's computer only if they ask, into the folder they name (suggest `~/qdrant-creatives/`, no subfolders). Ask for folder access only then.
 - Final file names: `<slug>_<channel>-<WxH>.png`, like `hybrid-search-webinar_linkedin-post-1200x627.png`. `<slug>` is 2 to 5 lowercase words from the title, joined by hyphens. Later rounds add `_v2`, `_v3`.
-- Channel names: `linkedin-post`, `linkedin-ad`, `linkedin-banner`, `google-responsive`, `google-banner`, `square`, `story`, `blog-hero`, `link-preview`, `deck`. For any other channel, a short lowercase name.
+- Channel names: `linkedin-post`, `linkedin-ad`, `linkedin-banner`, `google-responsive`, `google-banner`, `square`, `story`, `blog-hero`, `article-hero`, `link-preview`, `deck`. For any other channel, a short lowercase name.
 - Changes in a later chat: earlier drafts are gone, so rebuild from the final image and the repo.
 
 ## 2. Read the repo first
@@ -100,6 +100,8 @@ Unless the request already says, ask in the pop-up: 'Which main visual?' with th
 
 Put the recommended option first, marked '(Recommended)', as `guidelines/README.md` section 1 says. If they pick headshots, ask for the speakers (section 4). If they pick astronaut imagery, generate a new image (section 6).
 
+**Technical article hero: no question.** For a technical article hero (898×300), don't ask the main visual or for copy. It's a new space image alone, no text, logo, pattern or Qbot (`guidelines/README.md` section 1). Read the article only to choose the scene, then follow section 6, "Technical article hero". Something else only when the person asks for it.
+
 **Printed pieces: a different question.** Don't ask the four-option question above. Ask the look question from `guidelines/print/README.md` section 3, with its options and recommendation, in the first pop-up, together with the printer's spec.
 
 ## 4. Ask only what you can't decide
@@ -125,6 +127,7 @@ Platform sizes, not brand rules. If the repo names a size for a channel (`guidel
 | Square post | 1080×1080 |
 | Story | 1080×1920 |
 | Blog hero | 916×458 |
+| Technical article hero | 898×300 (image only, section 6) |
 | Link preview | 1200×630 (qdrant.tech's og:image size) |
 | Slide deck | 1920×1080 |
 
@@ -151,6 +154,8 @@ Use the **Qdrant Design Lab connector** (an MCP server: a connector in Claude, a
 3. **Astronaut or space imagery: build the request first** with `node brand-assets/imagery-scifi/scripts/build-prompt.mjs "<the scene>"`. Indigo, unless the person asked for amaranth or teal (`--color`). If it refuses the request, tell the person its reason in one short line and offer what it suggests.
 4. **`generate_images`:** send the builder's request **unchanged** as `request` (`brand-assets/imagery-scifi/design-lab.md`). Design Lab returns one image as a `file_url` link that expires in an hour: download it right away. For another take, call `generate_images` again. If the call times out or the links expire, call `get_images` with the `job_id`.
 5. Review the image with `brand-assets/imagery-scifi/review.md` and its `scripts/check-image.py`, against the repo's image rules (`brand-assets/imagery-scifi/`, `brand-assets/imagery/` and `guidelines/README.md` section 5). Regenerate hard stops up to 2 times.
+
+**Technical article hero (898×300).** Build with `node brand-assets/imagery-scifi/scripts/build-prompt.mjs "<the scene>" --article-hero`, generate, and review as above. Mark the whole composition with `scripts/suggest-subject.py`, then trim with `python3 scripts/crop-set.py <image> --subject x,y,w,h --sizes 898x300 --no-text --out <folder> --name <slug>`. If the trim fails (the subject touches the edge), generate again. Show the trimmed image only: no contact sheet, no render or `check.py`, since there's no layout.
 
 If the connector isn't connected, say in one short line how to connect it: in Claude, Settings > Connectors > Add custom connector, URL `https://qdrant-design-lab.vercel.app/api/mcp`, signed in with your Qdrant Google account; in Codex, an `[mcp_servers.design-lab]` entry with that `url`, then `codex mcp login design-lab`.
 

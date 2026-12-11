@@ -25,6 +25,8 @@ Decided by the visual designer on 2026-11-04.
 | **Pattern only** | Sales, and guide or docs downloads (with the light card) |
 | **Headshots** | Speaker announcements (webinar, talk, panel) |
 
+**Technical article hero (898×300): no question, the image alone** (visual designer, 2026-12-11). A technical article hero is a new space image from Design Lab, with **no text, no logo, no pattern and no Qbot**. Read the article only to choose the scene: one concrete idea from its content ([`brand-assets/imagery/guidance/images.md`](../brand-assets/imagery/guidance/images.md)), never its title on the image. Make something else (a pattern, a partner lockup) only when the person asks. The image is built with `build-prompt.mjs --article-hero` and trimmed to 898×300 ([`brand-assets/imagery-scifi/for-text.md`](../brand-assets/imagery-scifi/for-text.md)). Blog heroes (916×458) are not covered by this rule.
+
 **Print** asks different questions (the vendor's spec, and for large formats where the piece hangs or stands and what covers it): see [`print/`](print/) section 1.
 
 **Don't ask design questions.** Take these from the rules (visual designer, 2026-11-20):

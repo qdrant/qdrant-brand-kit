@@ -26,6 +26,9 @@
 //   --size    WxH of a single size that isn't one of the ratios above (e.g. 1280x720 for YouTube):
 //             generates at the closest ratio, then crop-set.py --sizes WxH trims it (2026-12-10)
 //   --seed    number, to rotate which board image and angle are used
+//   --article-hero  a technical article hero (898x300): the image alone, no text. A low, wide
+//             composition in a band across the middle at 16:9, trimmed to 3:1 by crop-set.py --no-text
+//             (visual designer, 2026-12-11). Not with --for-text.
 //   --for-text  the image is for a set of creatives with text on them (title, button). Builds one
 //             square image with the subject small, in the right half and low, and open sky on the left
 //             and at the top, so scripts/crop-set.py can crop every size from it (visual designer,
@@ -69,7 +72,11 @@ export function closestAspect(size) {
   return opts.reduce((best, a) => { const [x, y] = a.split(":").map(Number); return Math.abs(Math.log(x / y / r)) < Math.abs(Math.log(best[1])) ? [a, x / y / r] : best; }, ["16:9", Infinity])[0];
 }
 
-export function buildRequest(request, { color, style, aspect, seed, forText, size, copy } = {}) {
+export function buildRequest(request, { color, style, aspect, seed, forText, size, copy, articleHero } = {}) {
+  // A technical article hero: the image alone, a low, wide composition trimmed to 3:1 (2026-12-11).
+  const ah = articleHero ? config.prompt.article_hero : null;
+  if (ah && forText) throw new Error("An article hero carries no text: leave out --for-text.");
+  if (ah) { aspect = ah.aspect_ratio; size = undefined; }
   if (size && !aspect && !forText) aspect = closestAspect(size);
   // A banner (wider than 2.5:1, up to 5:1): a tiny subject in the right third, trimmed later by crop-set.py.
   let banner = null;
@@ -205,6 +212,11 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
   const angles = ft ? ft.angles : p.angles;
   const angle = hasAngle && !ft ? "" : angles[Math.abs(seed) % angles.length];
   // For creatives with text: the subject small, right and low, open sky where the text goes.
+  if (ah) {
+    const els = found.map(({ m }) => m.word);
+    const group = [hasCharacter ? "the astronaut" : null, ...els.map((w) => `the ${w}`)].filter(Boolean);
+    scene += ah.phrase.replace("{group}", group.length ? group.join(" and ") : "the main subject");
+  }
   if (banner && !ft) {
     const els = found.map(({ m }) => m.word);
     const group = [hasCharacter ? "the astronaut" : null, ...els.map((w) => `the ${w}`)].filter(Boolean);
@@ -249,10 +261,10 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2);
   const get = (k) => { const i = argv.indexOf(`--${k}`); return i > -1 ? argv[i + 1] : undefined; };
-  const flags = ["--for-text"];
+  const flags = ["--for-text", "--article-hero"];
   const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--") && !flags.includes(argv[i - 1]))).join(" ");
   try {
-    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), size: get("size"), copy: get("copy"), forText: argv.includes("--for-text"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
+    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), size: get("size"), copy: get("copy"), forText: argv.includes("--for-text"), articleHero: argv.includes("--article-hero"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
   } catch (e) {
     // A refusal is an answer for the person, not a crash: print the reason only.
     console.error(e.message);

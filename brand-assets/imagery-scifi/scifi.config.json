@@ -715,6 +715,12 @@
       "min_ratio": 2.5,
       "max_ratio": 5.0,
       "phrase": ", {group} tiny, about an eighth of the image height, in the right third of the frame at middle height, nothing touching the edges, the rest of the image empty dark sky, flare leaks only on the right side"
+    },
+    "article_hero": {
+      "_rule": "Visual designer, 2026-12-11: a technical article hero (898x300) is the image alone, with no text, logo, pattern or Qbot. Generated at 16:9 with a low, wide composition in a band across the middle, then trimmed to 3:1 by crop-set.py --no-text. Replaces the banner composition (a tiny subject beside empty sky for text) for this size.",
+      "size": "898x300",
+      "aspect_ratio": "16:9",
+      "phrase": ", a low, wide composition: {group} small, under a third of the image height, together in a horizontal band across the middle of the frame, with empty dark sky above and calm ground below, nothing touching any edge"
     }
   },
   "boards": {

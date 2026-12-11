@@ -34,6 +34,7 @@ Sizes in px at the reference canvas.
 | `story` | below 0.65 | 1080×1920 | 64 / 192 / 256 | 4 × 214, gutter 32 | 24 / 32 / 64 |
 
 - **Blog post hero, 916×458:** the size on qdrant.tech (decided by the visual designer on 2026-11-12, replaces 2002×1122). Ratio 2, so it's `wide`, at 0.424× (margin 34, logo 34). Pattern or generated image, decided per post (guidelines section 1). With a partner lockup as the only content, see [`partner-lockup`](../../brand-components/partner-lockup/).
+- **Technical article hero, 898×300:** the size on qdrant.tech. The image alone: no text, logo, pattern or Qbot, so no grid, margins or checks apply (guidelines section 1, visual designer, 2026-12-11).
 - **LinkedIn profile cover, 1584×396:** ratio 4, so it's `ultrawide`, at 0.528× (decided by the visual designer on 2026-11-11). LinkedIn's profile photo covers the bottom-left, so:
   - The **logo** stays top-left. Keep the **bottom-left** clear: pattern only, no text, no visual.
   - **Dark only.** No light creatives on the cover: the light version was tried and not preferred (visual designer, 2026-11-11).
