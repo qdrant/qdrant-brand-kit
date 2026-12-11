@@ -152,6 +152,72 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
   )
 }
 
+// The engine built from scratch, layer by layer (proposal, Dec 10, 3pm review: Neil asked for a diagram like the
+// Vector Space Day keynote's "What a Retrieval Engine Looks Like When You Build It for This"). Same five layers; each
+// line from the docs, not the slide: the Query API (prefetch, fusion, formulas, MMR), the query planner's cardinality
+// estimate, filterable HNSW with sparse and multivectors, Gridstore since 1.13 with quantization and memory tiers, and
+// the Rust core (blog/vector-space-day-2026-recap). Storage is lit: it is the row this visual sits beside.
+const LAYERS = [
+  { icon: "Braces", name: "Query", detail: "Query API: prefetch, fusion, formulas, MMR" },
+  { icon: "Workflow", name: "Execution", detail: "Planner picks the search path by filter cardinality" },
+  { icon: "Network", name: "Indexes", detail: "Filterable HNSW, sparse vectors, multivectors" },
+  { icon: "HardDrive", name: "Storage", detail: "Gridstore, quantization, memory tiers" },
+  { icon: "Cpu", name: "Rust Core", detail: "The engine, written in Rust" },
+]
+
+export function EngineLayers({ lit = "Storage" }: { lit?: string }) {
+  return (
+    <ol className="flex w-[480px] max-w-full flex-col gap-1.5 p-4 font-mono text-xs" aria-label="Qdrant's layers, from the query down to the Rust core">
+      {LAYERS.map((l) => (
+        <li key={l.name} className={cn("flex items-center gap-3 rounded-md border px-3 py-2.5", l.name === lit ? "border-(--web-indigo) bg-[color-mix(in_oklab,var(--web-indigo)_12%,transparent)]" : "border-(--web-line)")}>
+          <Icon name={l.icon} className={cn("size-4 shrink-0", l.name === lit ? "text-(--web-indigo-text)" : "text-muted-foreground")} />
+          <span className="w-20 shrink-0 uppercase text-foreground">{l.name}</span>
+          <span className="text-muted-foreground">{l.detail}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+// The search shapes on the home page's hexagon (proposal, Dec 10, 3pm review: Neil and Meina): one shape per corner,
+// lit in turn with its one line below, like a carousel; a click holds it. Shapes and lines from content/vector-search-relaunch.ts.
+export function ShapesRadial({ items }: { items: { icon?: string; title: string; text?: string }[] }) {
+  const n = items.length
+  const { index, pick } = useCycle(n, 3200)
+  const active = items[index]!
+  return (
+    <div className="w-[480px] max-w-full text-sm">
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="mx-auto block w-full max-w-[360px]" role="img" aria-label={`A hexagon of ${n} search shapes, showing ${active.title}`}>
+        {[1, 0.66, 0.33].map((k) => (
+          <polygon key={k} points={ring(n, R * k)} fill="none" stroke="var(--web-scene-line)" strokeWidth={1} />
+        ))}
+        {items.map((_, i) => {
+          const [x, y] = corner(i, n, R)
+          return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke={i === index ? "var(--web-indigo)" : "var(--web-scene-line)"} strokeWidth={i === index ? 1.5 : 1} />
+        })}
+        <foreignObject x={C - 14} y={C - 14} width={28} height={28}>
+          <BrandMark name="qdrant" size={28} className="text-(--web-scene-star)" title="Qdrant" />
+        </foreignObject>
+        {items.map((s, i) => {
+          const [x, y] = corner(i, n, R)
+          return (
+            <foreignObject key={s.title} x={x - 18} y={y - 18} width={36} height={36}>
+              <button type="button" aria-label={s.title} aria-pressed={i === index} onClick={() => pick(i)}
+                className={cn("grid size-9 place-items-center rounded-full border bg-background transition-colors", i === index ? "border-(--web-indigo) text-(--web-indigo-text)" : "border-(--web-line) text-muted-foreground")}>
+                {s.icon && <Icon name={s.icon} className="size-4" />}
+              </button>
+            </foreignObject>
+          )
+        })}
+      </svg>
+      <div className="flex min-h-20 flex-col items-center gap-1 px-3 py-2 text-center" aria-live="polite">
+        <span className="font-medium text-foreground">{active.title}</span>
+        <span className="text-muted-foreground">{active.text}</span>
+      </div>
+    </div>
+  )
+}
+
 // A tile that flips between faces on its own every `ms`, and on click (which stops the flipping).
 // `auto={false}` flips on click only (Neil, Dec 4: the flipping was too much; the calmer option).
 // 7.5 s a face in Auto (Dec 4 review: 6 s too fast, 9 s too slow).

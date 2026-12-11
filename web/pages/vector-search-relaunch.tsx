@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendBuilders, blendHero, blendResearch, blendResults, blendSecurity, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendBuilders, blendDeploy, blendHero, blendResearch, blendResults, boostCode, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -27,6 +27,8 @@ import {
   FlipVisual,
   PipnnInAction,
   ResultsDemo,
+  EngineLayers,
+  ShapesRadial,
   filterDemo,
   hybridDemo,
   multivectorDemo,
@@ -62,7 +64,7 @@ export function VectorSearchRelaunchPage() {
   const [version, setVersion] = React.useState<Version>("blend")
   // Composable hero (proposal, 2026-12-10, for the design lead): the Query API as a node graph the reader wires, drawn
   // with @qdrant/diagrams; the tray at the bottom left switches it off to compare with the text-only hero.
-  const [heroVisual, setHeroVisual] = React.useState<"graph" | "text">("graph")
+  const [heroVisual, setHeroVisual] = React.useState<"graph" | "text">("text")  // text only by default (Neil, Dec 10, 3pm: "might work")
   const tabVisuals = [
     // Code first, then the results (PMM, 2026-12-10): the concept diagrams stay on the home page.
     <FlipVisual key="filter" faces={[{ label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
@@ -72,6 +74,14 @@ export function VectorSearchRelaunchPage() {
     <FlipVisual key="compression" faces={[{ label: "Code", node: <QueryCode code={queryCode.turbo} title="PUT /collections/products" /> }, { label: "In action", node: <CompressionInAction /> }]} />,
     <PipnnInAction key="pipnn" />,
   ]
+  // The Blended tabs (Dec 10, 3pm): concept first where one exists, then the request, then results.
+  const blendTabVisuals: Record<string, React.ReactNode> = {
+    "hybrid-search": tabVisuals[1],
+    filtering: <FlipVisual faces={[{ label: "Concept", node: <FilteringDiagram /> }, { label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
+    "score-boosting": <FlipVisual faces={[{ label: "Code", node: <QueryCode code={boostCode} /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} start={1} /> }]} />,
+    mmr: tabVisuals[3],
+    multivectors: tabVisuals[2],
+  }
   const builderVisuals = [
     <CodePanel key="code" title={builders.tabs[0]?.file} // Dec 10 (Neil): a Qdrant Cloud connection here, not a local server; the home page keeps the shared snippet.
       code={(builders.tabs[0]?.code ?? "").replace('QdrantClient(url="http://localhost:6333")', 'QdrantClient(url="https://your-cluster.cloud.qdrant.io:6333", api_key="YOUR_API_KEY")')} language="python" className="w-[552px] max-w-full rounded-none border-0" />,
@@ -115,13 +125,17 @@ export function VectorSearchRelaunchPage() {
       })()}
       {version === "blend" && (
         <>
-          <FeatureGrid header={{ title: searchShapes.title, description: searchShapes.description }} items={searchShapes.items} columns={3} appearance="cells" marker="icon" tones="mixed" />
-          <FeatureRows header={{ title: engineCore.title, description: engineCore.description }} rows={engineCore.rows.map((row, i) => ({ ...row, visual: [<HnswDiagram key="hnsw" />, <FilteringDiagram key="filtering" />, <RunAnywhereDiagram key="deploy" />][i] }))} />
-          {/* Each block's visual is its Query API request and results; tabVisuals index 0 is filtering, covered above. */}
-          <FeatureRows header={{ title: buildingBlocks.title, description: buildingBlocks.description }} rows={buildingBlocks.rows.map((row, i) => ({ ...row, visual: tabVisuals[i + 1] }))} />
+          {/* Dec 10, 3pm review (Neil): viewport by viewport. The shapes, the engine, the features on its index, where it
+              runs, research, then customers and a start. */}
+          <FeatureRows rows={[{ tag: searchShapes.tag, title: searchShapes.title, text: searchShapes.description, visual: <ShapesRadial items={searchShapes.items} /> }]} />
+          <FeatureRows header={{ title: engineCore.title, description: engineCore.description }} rows={engineCore.rows.map((row) => ({ ...row, visual: row.id === "hnsw" ? <HnswDiagram /> : <EngineLayers /> }))} />
+          <FeatureTabs
+            header={{ title: buildingBlocks.title, description: buildingBlocks.description }}
+            items={buildingBlocks.items.map((item) => ({ ...item, visual: blendTabVisuals[item.id!] }))}
+          />
+          <FeatureRows header={{ title: blendDeploy.title, description: blendDeploy.description }} rows={blendDeploy.rows.map((row) => ({ ...row, visual: <RunAnywhereDiagram /> }))} />
           <FeatureRows header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} rows={blendResearch.rows.map((row, i) => ({ ...row, visual: tabVisuals[i + 4] }))} />
-          {/* Proposal (PMM, 2026-12-10): security and governance, from Neil's outline; placement waits on him. */}
-          <FeatureGrid header={{ title: blendSecurity.title, description: blendSecurity.description }} items={blendSecurity.items} columns={2} appearance="cards" marker="icon" tones="mixed" />
+          <FeatureGrid appearance="index" marker="none" items={blendResearch.more} />
           <CaseStudies header={{ title: blendResults.title }} items={blendResults.items} />
         </>
       )}
