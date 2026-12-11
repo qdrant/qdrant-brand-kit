@@ -533,4 +533,7 @@ export const researchCode = {
 // the closing CTA as its secondary button (Meina, Dec 11; off the results header, sellucation 9: proof stays
 // business outcomes). This restores a second button here, against Daniel's one-CTA check (review-lens 2), by her call. The Web UI tab is cut
 // (docs-delta: nothing past its docs page).
-export const blendCta = { ...vectorCta, title: "See Why Engineers Love Qdrant", description: "Start free on Qdrant Cloud. Send raw text, and Cloud Inference creates the vectors with a free Qdrant-hosted model.", secondary: { label: "Try Qdrant With Agent Skills and MCP", href: "/documentation/agentic-tools/" } }
+// (Meina, Dec 11, later): subline leads with the Cloud start and the first search on the reader's own data (sellucation 12);
+// Cloud Inference implied as "Qdrant-hosted embedding models", one sentence, no second "free" (line-edits 6)
+// (cloud/inference: "Several embedding models are free to use with Qdrant Cloud Inference, including on free-tier clusters").
+export const blendCta = { ...vectorCta, title: "See Why Engineers Love Qdrant", description: "Start free on Qdrant Cloud and run your first vector search on your own data, with Qdrant-hosted embedding models.", secondary: { label: "Agent Skills and MCP", href: "/documentation/agentic-tools/" } }
