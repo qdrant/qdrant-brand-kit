@@ -7,7 +7,7 @@ Design Lab is the Sunburst API and nothing else, for the Sci-Fi imagery and for 
 1. A person asks Claude for an image (`/qdrant-creative`).
 2. Claude refines the request (one hero, at most three depth layers) and runs `scripts/build-prompt.mjs`.
    - **Refused:** the builder throws an error with the reason and, for off-brand requests, what to make instead. Claude shows that message to the person. Nothing is sent to Design Lab.
-   - **Built:** the builder returns the request below. Its `notes` are for Claude (for example, "6 references, above the usual 5"), not for the app.
+   - **Built:** the builder prints the request below, ready to send unchanged. Its notes (the seed, warnings like "6 references, above the usual 5") are for Claude and print apart, on stderr, never in the request (2026-12-11).
 3. Claude sends the request to Design Lab. Design Lab calls Sunburst and returns the images.
 4. Claude reviews each image ([`review.md`](review.md), `scripts/check-image.py`), regenerates hard stops up to 2 times, and shows the person the result.
 
@@ -18,7 +18,7 @@ Design Lab is the Sunburst API and nothing else, for the Sci-Fi imagery and for 
 ```json
 {
   "style": "scifi",
-  "prompt": "Exactly the character from image 1 and 2, floating near a satellite, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks.",
+  "prompt": "Exactly the character from image 1 and 2, floating near a satellite, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks.",
   "references": [
     { "n": 1, "id": "CHR-03", "role": "character", "path": "references/character/CHR-03.png" },
     { "n": 2, "id": "CHR-02", "role": "character", "path": "references/character/CHR-02.png" },

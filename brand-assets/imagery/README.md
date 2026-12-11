@@ -34,7 +34,7 @@ When a creative uses a generated image as its background ([`guidelines/`](../../
 | Channel | Size |
 | --- | --- |
 | Blog post hero | 916×458 (the size on qdrant.tech, 2026-11-12; was 2002×1122) |
-| Technical article | 898×300 |
+| Technical article hero | 898×300. The image alone, no text (guidelines section 1, 2026-12-11) |
 | Event | 1080×1080 |
 | Social, square | 1080×1080 |
 | Social, portrait | 1080×1350 |

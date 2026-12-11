@@ -65,8 +65,8 @@
   },
   "color": {
     "profiles": {
-      "europe": { "profile": "PSO Coated v3", "url": "https://www.color.org/registry/profiles/PSOcoated_v3.icc" },
-      "us": { "profile": "GRACoL2013_CRPC6", "url": "https://www.color.org/registry/profiles/GRACoL2013_CRPC6.icc" }
+      "europe": { "profile": "PSO Coated v3", "url": "https://registry.color.org/profile-registry/profiles/PSOcoated_v3.icc" },
+      "us": { "profile": "GRACoL2013_CRPC6", "url": "https://registry.color.org/profile-registry/profiles/GRACoL2013_CRPC6.icc" }
     },
     "$description": "Only when the spec names no profile (same exception and files as stickers): downloaded at run time, never stored in the repo (visual designer, 2026-12-09). The proof says which was used"
   },

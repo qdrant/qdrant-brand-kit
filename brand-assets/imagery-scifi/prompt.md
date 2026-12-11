@@ -32,24 +32,24 @@ Abstract tech concepts map to the closest board; only truly new objects go witho
 
 ## Template
 
-> Exactly the character from image {1 and 2}, {the request, with "like image N" after each board word}, dark navy sky with sparse stars, 35mm camera, {angle}, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image {last}, with {color} flare leaks.
+> Exactly the character from image {1 and 2}, {the request, with "like image N" after each board word}, dark navy sky with sparse stars, 35mm camera, {angle}, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image {last}, with {color} flare leaks.
 
 - "dark navy sky with sparse stars" only for outdoor scenes. Indoors (inside, data center, cockpit, hangar, corridor) it's left out.
 - No extra color wording for subjects: the color comes only from the style image and "with {color} flare leaks".
 - The astronaut's words leave the scene ("an astronaut walking" becomes "walking"): image 1 and 2 describe him. His gear stays, and a possessive becomes "his" ("an astronaut's helmet" becomes "his helmet").
-- Screens add "with no text, letters or numbers on them"; data points add "with no labels or numbers". The phrase follows the board's last word in the same clause ("a dashboard like image 1 on screens with no text...").
+- **Every prompt asks for no text** (visual designer, 2026-12-11): the composition ends "no text, letters or numbers anywhere". Without it the model labeled a screen it invented ("DATA DOCKING", "78%") from the scene's words. Screens add "with no text, letters or numbers on them"; data points add "with no labels or numbers". The phrase follows the board's last word in the same clause ("a dashboard like image 1 on screens with no text...").
 - The last sentence is always the style image, from one color board, then that color's flare leaks.
 
 ### Examples from the builder
 
 `an astronaut walking toward a spaceship on a planet`
-> Exactly the character from image 1 and 2, walking toward a spaceship like image 3 on a planet like image 4, dark navy sky with sparse stars, 35mm camera, high angle shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks.
+> Exactly the character from image 1 and 2, walking toward a spaceship like image 3 on a planet like image 4, dark navy sky with sparse stars, 35mm camera, high angle shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 5, with indigo flare leaks.
 
 `a rocket launching at night with a comet overhead, wide shot` (no astronaut, 3 images)
-> A rocket like image 1 launching at night with a comet like image 2 overhead, wide shot, dark navy sky with sparse stars, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details. The whole image should be in the style of image 3, with indigo flare leaks.
+> A rocket like image 1 launching at night with a comet like image 2 overhead, wide shot, dark navy sky with sparse stars, 35mm camera, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere. The whole image should be in the style of image 3, with indigo flare leaks.
 
 `an astronaut in front of a server rack in an orbital data center` (character plus a subject not on a board)
-> Exactly the character from image 1 and 2, standing in front of a tall server rack inside a dark orbital data center, low angle shot, …, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with amaranth flare leaks.
+> Exactly the character from image 1 and 2, standing in front of a tall server rack inside a dark orbital data center, low angle shot, …, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 3, with amaranth flare leaks.
 
 Refused: `an astronaut playing a piano in a greenhouse`, `a rocket beside a dome city` (off topic, crowded), `a rocket in the style of Pixar`, `pixel art astronaut`, `a satellite in vector style` (restyling), `an astronaut in a pink and gold suit` (recoloring), `a female astronaut`, `two astronauts`, `astronaut with his helmet off` (character change), `an astronaut having a beer at a bar on the space station`, `dancing at a party in orbit`, `giving a thumbs up` (off brand), `an astronaut standing alone` (no setting).
 

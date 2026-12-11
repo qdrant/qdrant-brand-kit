@@ -33,15 +33,16 @@ export const recipes = {
 };
 
 // Every preset listed in presets/index.json, with its shared settings merged in.
-export const loadPatterns = (base = "presets") => loadAllPresets(base);
+// The default base is the presets folder next to this file, so pages outside this folder load it too.
+export const loadPatterns = (base = new URL("../presets", import.meta.url).href) => loadAllPresets(base);
 
 // Color patterns take a colorway. Generative patterns (from Pattern Studio) have one
 // or more colorways to pick from.
 export const isGenerativePattern = (preset) => preset.recipe === "generative-pattern";
 
 // On hold (visual designer, 2026-11-24): a pattern or colorway marked "onHold" is never used to
-// make a new asset (guidelines/ section 2a). Every light-mode colorway is on hold now; teal came
-// off hold on 2026-12-08, when the council picked the Sci-Fi direction. The other
+// make a new asset (guidelines/ section 2a). Nothing is on hold now: the light-mode colorways came off hold on
+// 2026-12-11 (used only when the person asks for light), teal on 2026-12-08, when the council picked the Sci-Fi direction. The other
 // patterns that were on hold were removed from the repo on 2026-11-25; they live in the
 // Pattern Library artifact until the visual designer asks to add one back.
 // A pattern marked "onlyFor" (the booth looks, Look-1 to Look-6: "booths", 2026-12-10) counts as on hold anywhere else: pass the
@@ -54,6 +55,14 @@ export const isOnHold = (preset, colorway, use) =>
 // another use.
 export const usableColorways = (preset, use) =>
   isOnHold(preset, null, use) ? [] : (preset.colorways ?? []).map((_, i) => i).filter((i) => !isOnHold(preset, i, use));
+
+// A colorway's index by its exact name (-1 if there's none). Never match part of a name: "Neutral 100" is also the
+// start of "Neutral 1000", the dark neutral, which comes first in the list (seen 2026-12-11).
+export const colorwayIndex = (preset, name) => (preset.colorways ?? []).findIndex((c) => c.name === name);
+
+// The light colorway (Neutral 100 -> 300, textColor "dark"), only when the person asks for a light creative
+// (visual designer, 2026-12-11). -1 if the pattern has none.
+export const lightColorway = (preset) => (preset.colorways ?? []).findIndex((c) => c.textColor === "dark");
 
 // The choices a person can make for a pattern. Color patterns: colorways, and for a
 // colorway with {family}, the families that have its steps.

@@ -26,6 +26,9 @@
 //   --size    WxH of a single size that isn't one of the ratios above (e.g. 1280x720 for YouTube):
 //             generates at the closest ratio, then crop-set.py --sizes WxH trims it (2026-12-10)
 //   --seed    number, to rotate which board image and angle are used
+//   --article-hero  a technical article hero (898x300): the image alone, no text. A low, wide
+//             composition in a band across the middle at 16:9, trimmed to 3:1 by crop-set.py --no-text
+//             (visual designer, 2026-12-11). Not with --for-text.
 //   --for-text  the image is for a set of creatives with text on them (title, button). Builds one
 //             square image with the subject small, in the right half and low, and open sky on the left
 //             and at the top, so scripts/crop-set.py can crop every size from it (visual designer,
@@ -69,14 +72,18 @@ export function closestAspect(size) {
   return opts.reduce((best, a) => { const [x, y] = a.split(":").map(Number); return Math.abs(Math.log(x / y / r)) < Math.abs(Math.log(best[1])) ? [a, x / y / r] : best; }, ["16:9", Infinity])[0];
 }
 
-export function buildRequest(request, { color, style, aspect, seed, forText, size, copy } = {}) {
+export function buildRequest(request, { color, style, aspect, seed, forText, size, copy, articleHero } = {}) {
+  // A technical article hero: the image alone, a low, wide composition trimmed to 3:1 (2026-12-11).
+  const ah = articleHero ? config.prompt.article_hero : null;
+  if (ah && forText) throw new Error("An article hero carries no text: leave out --for-text.");
+  if (ah) { aspect = ah.aspect_ratio; size = undefined; }
   if (size && !aspect && !forText) aspect = closestAspect(size);
   // A banner (wider than 2.5:1, up to 5:1): a tiny subject in the right third, trimmed later by crop-set.py.
   let banner = null;
   if (size) {
     const [bw, bh] = size.split("x").map(Number);
     const bn = config.prompt.banner;
-    if (bn && bw / bh > bn.max_ratio) throw new Error(`${size} is wider than ${bn.max_ratio}:1: a figure would be too small to read. Use a pattern for this size.`);
+    if (bn && bw / bh > bn.max_ratio) throw new Error(`${size} is wider than ${bn.max_ratio}:1: a figure would be too small to read. In a set with text, leave it out here: crop-set.py gives it a band of the set's image without the figure (visual designer, 2026-12-11). On its own, use a pattern.`);
     if (bn && bw / bh > bn.min_ratio) banner = bn;
   }
   seed ??= Date.now();
@@ -118,34 +125,44 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
   }
 
   // On topic only: space, technology, data or vectors. Nothing unrelated, even next to the astronaut.
+  // Every refusal is collected and given at once, off-topic and jester words included, so a rephrase never
+  // hits a second refusal it wasn't told about (visual designer, 2026-12-11).
+  const refusals = [];
+  const offBrand = [];
   const off = p.topic.off_topic.filter((w) => wordRe(w).test(scene));
-  if (off.length) throw new Error(`Off brand: "${off.join('", "')}". ${p.tone.rule} ${p.tone.suggest}`);
+  offBrand.push(...off);
   const boardWords = [boards.character, ...Object.values(boards.elements)].flatMap((b) => b?.keywords ?? []);
-  if (![...p.topic.keywords, ...boardWords].some((w) => wordRe(w).test(scene))) throw new Error(`Not clearly about space, technology, data or vectors. ${p.topic.rule}`);
+  if (!off.length && ![...p.topic.keywords, ...boardWords].some((w) => wordRe(w).test(scene))) throw new Error(`Not clearly about space, technology, data or vectors. ${p.topic.rule}`);
 
-  // No text, no logos or brands, never Qbot.
-  for (const g of [p.no_text, p.no_brands, p.no_qbot]) {
+  // No text, no logos or brands, never Qbot or another character, no other style, no recoloring.
+  // Every refusal is collected and given at once, each with what to try instead, so the person
+  // can fix the request in one go (visual designer, 2026-12-11).
+  const say = (msg, g) => refusals.push(g?.suggest ? `${msg} ${g.suggest}` : msg);
+  for (const g of [p.no_text, p.no_brands, p.no_qbot, p.no_other_characters]) {
+    if (!g) continue;
     const hit = g.words.filter((w) => (/^\W$/.test(w) ? scene.includes(w) : wordRe(w).test(scene)));
-    if (hit.length) throw new Error(`Refused: "${hit.join('", "')}". ${g.rule}`);
+    // Partner names count as brands only when capitalized, not at the very start: "Snowflake", not "a snowflake".
+    const partners = (g.partner_words ?? []).filter((w) => new RegExp(`(?<!^)\\b${esc(w)}\\b`).test(scene));
+    if (hit.length) say(`Refused: "${hit.join('", "')}". ${g.rule}`, g);
+    if (partners.length) say(`Refused: "${partners.join('", "')}". ${g.partner_rule}`, g);
   }
 
-  // Styling is fixed: no other art style, no recoloring, the astronaut exactly as on the board.
   const st = p.styling;
   const restyle = st.restyle_words.filter((w) => wordRe(w).test(scene));
-  if (restyle.length) throw new Error(`Restyling: "${restyle.join('", "')}". ${st.rule}`);
+  if (restyle.length) say(`Restyling: "${restyle.join('", "')}". ${st.rule}`, st);
   let colorCheck = scene;
   for (const a of st.allowed_phrases) colorCheck = colorCheck.replace(new RegExp(esc(a), "gi"), "");
   const colors = st.color_words.filter((w) => wordRe(w).test(colorCheck));
-  if (colors.length) throw new Error(`Recoloring: "${colors.join('", "')}". Colors come only from the indigo, amaranth or teal style (pick one with --color). ${st.rule}`);
+  if (colors.length) say(`Recoloring: "${colors.join('", "')}". Colors come only from the indigo, amaranth or teal style (pick one with --color). ${st.rule}`);
   if (match(scene, boards.character.keywords) || /\bastronauts\b/i.test(scene)) {
     const changes = st.character_changes.filter((w) => wordRe(w).test(scene));
-    if (changes.length) throw new Error(`Character change: "${changes.join('", "')}". The astronaut is used exactly as on the character board: one, masculine, same suit and helmet. ${st.rule}`);
+    if (changes.length) say(`Character change: "${changes.join('", "')}". The astronaut is used exactly as on the character board: one, masculine, same suit and helmet. ${st.rule}`);
   }
-
   // Tone: an explorer, never a jester. With the astronaut, also a space or technology setting.
   const tn = p.tone;
-  const jester = tn.jester_words.filter((w) => wordRe(w).test(scene));
-  if (jester.length) throw new Error(`Off brand: "${jester.join('", "')}". ${tn.rule} ${tn.suggest}`);
+  offBrand.push(...tn.jester_words.filter((w) => wordRe(w).test(scene) && !offBrand.includes(w)));
+  if (offBrand.length) refusals.unshift(`Off brand: "${offBrand.join('", "')}". ${tn.rule} ${tn.suggest}`);
+  if (refusals.length) throw new Error(refusals.join("\n"));
   if (match(scene, boards.character.keywords)) {
     const settingWords = [...p.topic.keywords, ...Object.values(boards.elements).flatMap((b) => b?.keywords ?? [])];
     let rest = scene;
@@ -202,9 +219,14 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
 
   // Angle: the request's own, otherwise rotate.
   const hasAngle = p.angle_words.some((w) => wordRe(w).test(request));
-  const angles = ft ? ft.angles : p.angles;
-  const angle = hasAngle && !ft ? "" : angles[Math.abs(seed) % angles.length];
+  const angles = ft ? ft.angles : ah ? ah.angles : p.angles;
+  const angle = hasAngle && !ft && !ah ? "" : angles[Math.abs(seed) % angles.length];
   // For creatives with text: the subject small, right and low, open sky where the text goes.
+  if (ah) {
+    const els = found.map(({ m }) => m.word);
+    const group = [hasCharacter ? "the astronaut" : null, ...els.map((w) => `the ${w}`)].filter(Boolean);
+    scene += ah.phrase.replace("{group}", group.length ? group.join(" and ") : "the main subject");
+  }
   if (banner && !ft) {
     const els = found.map(({ m }) => m.word);
     const group = [hasCharacter ? "the astronaut" : null, ...els.map((w) => `the ${w}`)].filter(Boolean);
@@ -237,22 +259,29 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
   const notes = [...notes0, `seed ${seed}: pass --seed ${seed} to build this request again`];
   if (refs.length > limits.max_references) notes.push(`${refs.length} references, above the usual ${limits.max_references}: fine when the request needs it; drop one if a board element is not essential.`);
   if (found.length > p.trim.warn_above) notes.push(`${found.length} board elements: ${p.trim.rule}`);
-  return {
-    notes,
+  // The request is exactly what design-lab.md defines, so it's sent unchanged. The notes are for Claude
+  // only: kept on the object but left out of its JSON, and printed apart by the CLI (2026-12-11).
+  const out = {
+    style: "scifi",
     prompt: text.charAt(0).toUpperCase() + text.slice(1),
     references: refs,
     color: chosenColor,
     settings: { model: m.image, variant: m.variant, quality: m.quality, resolution: m.resolution, aspect_ratio: ft ? ft.aspect_ratio : aspect ?? m.default_aspect_ratio, output_format: m.output_format, n: m.options_per_run },
   };
+  Object.defineProperty(out, "notes", { value: notes, enumerable: false });
+  return out;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2);
   const get = (k) => { const i = argv.indexOf(`--${k}`); return i > -1 ? argv[i + 1] : undefined; };
-  const flags = ["--for-text"];
+  const flags = ["--for-text", "--article-hero"];
   const request = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--") && !flags.includes(argv[i - 1]))).join(" ");
   try {
-    console.log(JSON.stringify(buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), size: get("size"), copy: get("copy"), forText: argv.includes("--for-text"), seed: get("seed") === undefined ? undefined : Number(get("seed")) }), null, 2));
+    const out = buildRequest(request, { color: get("color"), style: get("style"), aspect: get("aspect"), size: get("size"), copy: get("copy"), forText: argv.includes("--for-text"), articleHero: argv.includes("--article-hero"), seed: get("seed") === undefined ? undefined : Number(get("seed")) });
+    // stdout: the request, to send to Design Lab unchanged. stderr: notes for Claude (the seed and warnings).
+    console.log(JSON.stringify(out, null, 2));
+    for (const n of out.notes) console.error(`note: ${n}`);
   } catch (e) {
     // A refusal is an answer for the person, not a crash: print the reason only.
     console.error(e.message);
