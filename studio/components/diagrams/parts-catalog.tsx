@@ -119,6 +119,8 @@ const demos: Record<PartId, Draw> = {
         status: ["on", "ACTIVE"],
         metrics: [["RAM", "62%"]],
         ports: ["r"],
+        // A node in a color (its group's): the shard it sends carries it (design lead, 2026-12-11).
+        tint: series(p, 0),
         t,
       }
     )
@@ -139,8 +141,8 @@ const demos: Record<PartId, Draw> = {
         t,
       }
     )
-    const pts = connector(ctx, p, s, a.r, b.l, { t, head: true })
-    edgeLabel(ctx, p, s, pts, "SHARD 3")
+    const pts = connector(ctx, p, s, a.r, b.l, { t, head: true, tint: series(p, 0) })
+    edgeLabel(ctx, p, s, pts, "SHARD 3", { tint: series(p, 0) })
   },
   "table-card": (ctx, p, s, w) => {
     const { rows } = tableCard(
@@ -304,8 +306,10 @@ const demos: Record<PartId, Draw> = {
     ]
     ls.forEach((l, i) =>
       items[i]!.forEach((it, j) =>
+        // Each lane's steps in its series color: they're categories (design lead, 2026-12-11).
         chip(ctx, p, s, [it], l.x + l.w / 2, l.y + 64 + j * 40, {
           align: "center",
+          tint: series(p, i),
         })
       )
     )
@@ -369,7 +373,8 @@ const demos: Record<PartId, Draw> = {
         { y: 50 + i * 30, label, labelX: 16, depth },
         at(a),
         at(b),
-        { duration: dur, lit, progress: k * 1.2 - i * 0.1 }
+        // The stages under the query, each in its series color (design lead, 2026-12-11).
+        { duration: dur, lit, progress: k * 1.2 - i * 0.1, tint: depth ? series(p, i - 1) : undefined }
       )
     )
   },

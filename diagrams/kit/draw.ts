@@ -8,6 +8,10 @@ import { DASH, RADIUS, SIZE } from "./tokens"
 // The diagram kit's marks, drawn in a style (styles.ts) with the scene's palette (visuals/scene.tsx). Colors by role:
 // the family (p.glow, p.bright, p.haze, p.violet, ramp), set by data-diagram-tone; neutrals (p.star, p.label, p.line,
 // p.dim, p.grid) for the quiet parts; p.accent, amaranth, only for the one key mark.
+// Color carries information (design lead, 2026-12-11): an object can take a color (`tint`, a series color, for a
+// group or a category), and a line takes the color of the object its data comes from, so the reader sees where it
+// comes from and where it goes. A line is neutral when its object is neutral or when nothing flows along it (a plain
+// connection: emphasis "quiet"). Chips are neutral unless they're lit or take a color.
 
 type Ctx = CanvasRenderingContext2D
 
@@ -53,6 +57,14 @@ export function solid(p: Palette) {
 // label; a part with no label takes `qdrant: true`.
 export const isQdrant = (label?: string) =>
   !!label && /^qdrant\b/i.test(label.trim())
+
+// ---- Series ------------------------------------------------------------------------------------------------------
+
+// The categorical color for group i (tenants, clusters, documents, actors), in the charts' order: teal, blue,
+// orange, purple, green (cyan, the sixth, left the palette on 2026-12-03). Never amaranth: the key mark keeps it. Replaces the figures' hard-coded palettes.
+// A group or a category takes one: its objects, its chips and the lines that leave it (design lead, 2026-12-11).
+export const series = (p: Palette, i: number) =>
+  p[`series-${(((i % 5) + 5) % 5) + 1}` as "series-1"]
 
 // The size of a brandmark before a label.
 const BRAND = 12
@@ -125,8 +137,14 @@ export function chip(
     opacity?: number
     // The brandmark before the text: by default the one its first part names (brands.ts), or none with false.
     brand?: BrandName | false
+    // The color of what the chip belongs to (a series color for a group, a stage), or lit, the family's light;
+    // otherwise the chip is neutral (design lead, 2026-12-11).
+    tint?: string
+    lit?: boolean
   } = {}
 ) {
+  // The chip's color: its tint, the family's when lit, else none (a neutral chip).
+  const tone = o.tint ?? (o.lit ? p.glow : undefined)
   ctx.save()
   ctx.font = font(p)
   track(ctx, s)
@@ -176,16 +194,22 @@ export function chip(
       ctx.roundRect(left, top, w, h, RADIUS.chip)
       ctx.fillStyle = base
       ctx.fill()
-      ctx.fillStyle = alpha(p.violet, isDark(p) ? 0.55 : 0.7)
+      ctx.fillStyle = o.tint
+        ? alpha(o.tint, isDark(p) ? 0.22 : 0.16)
+        : o.lit
+          ? alpha(p.violet, isDark(p) ? 0.55 : 0.7)
+          : alpha(p.line, isDark(p) ? 0.55 : 0.45)
       ctx.fill()
       break
     case "pill":
       ctx.roundRect(left + 0.5, top + 0.5, w, h, h / 2)
       ctx.fillStyle = base
       ctx.fill()
-      ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.8 : 0.9)
+      ctx.fillStyle = tone
+        ? alpha(tone, isDark(p) ? 0.18 : 0.12)
+        : alpha(p.line, isDark(p) ? 0.35 : 0.3)
       ctx.fill()
-      ctx.strokeStyle = alpha(p.glow, 0.4)
+      ctx.strokeStyle = tone ? alpha(tone, 0.5) : p.line
       ctx.stroke()
       break
     case "tab":
@@ -194,7 +218,7 @@ export function chip(
       ctx.fill()
       ctx.strokeStyle = p.line
       ctx.stroke()
-      ctx.fillStyle = p.glow
+      ctx.fillStyle = tone ?? p.dim
       ctx.fillRect(left, top, 2, h + 1)
       break
     case "bracket": {
@@ -211,7 +235,7 @@ export function chip(
       ctx.lineTo(left + w - 0.5, top + 0.5)
       ctx.lineTo(left + w - 0.5, top + h - 0.5)
       ctx.lineTo(left + w - b - 0.5, top + h - 0.5)
-      ctx.strokeStyle = p.glow
+      ctx.strokeStyle = tone ?? p.dim
       ctx.stroke()
       break
     }
@@ -222,7 +246,7 @@ export function chip(
       ctx.beginPath()
       ctx.moveTo(left, top + h - 4.5)
       ctx.lineTo(left + w, top + h - 4.5)
-      ctx.strokeStyle = alpha(p.glow, 0.8)
+      ctx.strokeStyle = tone ? alpha(tone, 0.8) : p.dim
       ctx.stroke()
       break
     case "ink":
@@ -338,6 +362,9 @@ export function container(
     qdrant?: boolean
     // The brandmark before the title: by default the one the title names, or Qdrant's for Qdrant's parts.
     brand?: BrandName | false
+    // The container's color, when it stands for a group or a category (a series color): its outline, and the color
+    // of the lines that leave it (design lead, 2026-12-11).
+    tint?: string
   } = {}
 ) {
   const dark = isDark(p)
@@ -516,6 +543,15 @@ export function container(
       ctx.stroke()
       break
   }
+  // A tinted container's outline, in its color, over the material's.
+  if (o.tint && !qdrant) {
+    shape()
+    ctx.setLineDash([])
+    ctx.shadowBlur = 0
+    ctx.strokeStyle = alpha(o.tint, lit > 0 ? 1 : 0.75)
+    ctx.lineWidth = 1
+    ctx.stroke()
+  }
   // Qdrant's own outline, in amaranth, over the material's.
   if (qdrant) {
     shape()
@@ -590,19 +626,21 @@ export function zone(
   if (title) text(ctx, p, s, title, x + 12, y + 14, { opacity })
 }
 
-// A port on a container's edge, where a connector leaves or arrives.
+// A port on a container's edge, where a connector leaves or arrives: in the color of its container (tint), else the
+// family's.
 export function port(
   ctx: Ctx,
   p: Palette,
   s: DiagramStyle,
   x: number,
   y: number,
-  lit = 0
+  lit = 0,
+  tint?: string
 ) {
   if (s.port === "none") return
   ctx.save()
-  const fill = lit > 0 ? p.bright : p.surface
-  const stroke = lit > 0 ? p.bright : alpha(p.glow, 0.85)
+  const fill = lit > 0 ? (tint ?? p.bright) : p.surface
+  const stroke = lit > 0 ? (tint ?? p.bright) : alpha(tint ?? p.glow, 0.85)
   ctx.lineWidth = 1
   ctx.beginPath()
   switch (s.port) {
@@ -1031,6 +1069,9 @@ export function connector(
     opacity?: number
     t?: number
     head?: boolean
+    // The color of the object the data comes from (its tint), so the line says where it comes from (design lead,
+    // 2026-12-11). Without one, the family's; neutral when emphasis is "quiet" (nothing flows along it).
+    tint?: string
   } = {}
 ) {
   const pts = route(s, a, b, o.bend, o.axis)
@@ -1039,10 +1080,10 @@ export function connector(
   const emphasis = o.emphasis ?? "line"
   const color =
     emphasis === "path"
-      ? p.bright
+      ? (o.tint ?? p.bright)
       : emphasis === "quiet" || s.connector.neutral
         ? alpha(p.dim, 0.9)
-        : alpha(p.glow, 0.7)
+        : alpha(o.tint ?? p.glow, 0.7)
   ctx.save()
   ctx.globalAlpha = o.opacity ?? 1
   ctx.strokeStyle = color
@@ -1076,18 +1117,20 @@ export function connector(
     ctx.restore()
   }
   if (k >= 1 && s.flow !== "none" && o.t !== undefined && emphasis !== "quiet")
-    flow(ctx, p, s, pts, o.t, o.opacity ?? 1)
+    flow(ctx, p, s, pts, o.t, o.opacity ?? 1, o.tint)
   return pts
 }
 
-// What moves along a finished connector: a dot of light, marching dashes or a pulse.
+// What moves along a finished connector: a dot of light, marching dashes or a pulse, in the color of where the data
+// comes from (the connector's tint), else the family's bright.
 export function flow(
   ctx: Ctx,
   p: Palette,
   s: DiagramStyle,
   pts: Pt[],
   t: number,
-  opacity = 1
+  opacity = 1,
+  color = p.bright
 ) {
   const total = lengths(pts).at(-1) ?? 1
   const u = ((t * 60) / Math.max(80, total)) % 1
@@ -1097,8 +1140,8 @@ export function flow(
     case "dots": {
       const at = along(pts, u)
       ctx.globalAlpha = opacity * Math.sin(u * Math.PI) ** 0.5
-      ctx.fillStyle = p.bright
-      setGlow(ctx, p, s, p.bright, 1)
+      ctx.fillStyle = color
+      setGlow(ctx, p, s, color, 1)
       ctx.beginPath()
       ctx.arc(at.x, at.y, 2.2, 0, TAU)
       ctx.fill()
@@ -1107,16 +1150,16 @@ export function flow(
     case "dash":
       ctx.setLineDash([3, 9])
       ctx.lineDashOffset = -t * 24
-      ctx.strokeStyle = alpha(p.bright, 0.75)
+      ctx.strokeStyle = alpha(color, 0.75)
       ctx.lineWidth = Math.max(1, s.connector.width)
       partial(ctx, pts, 0, 1)
       ctx.stroke()
       break
     case "pulse":
-      ctx.strokeStyle = p.bright
+      ctx.strokeStyle = color
       ctx.lineWidth = s.connector.width + 1
       ctx.lineCap = "round"
-      setGlow(ctx, p, s, p.bright, 1.2)
+      setGlow(ctx, p, s, color, 1.2)
       partial(ctx, pts, u - 0.12, u)
       ctx.stroke()
       break

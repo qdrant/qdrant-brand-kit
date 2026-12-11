@@ -229,7 +229,7 @@ export const guideSections: GuideSection[] = [
       },
       {
         lead: "Diagrams: amaranth for Qdrant and the one key mark.",
-        text: "Depth in indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), lines and labels in neutrals, and amaranth only for Qdrant itself and the one thing that matters: the top result, the anomaly. Every label sits on a solid background (design lead, 2026-12-01).",
+        text: "Depth in indigo or a supporting family (950 to 600 on dark, 50 to 200 on light), labels in neutrals, and amaranth only for Qdrant itself and the one thing that matters: the top result, the anomaly. Every label sits on a solid background (design lead, 2026-12-01). Color carries information: a line takes the color of the object its data comes from, so the reader sees where the data comes from and where it goes: a line from a teal object is teal. A line is neutral when its object is neutral or when nothing flows along it (a plain connection). A group or a category (stages, structures, tenants) takes a series color, for its objects, its chips and the lines that leave it; chips and labels are otherwise neutral unless lit (design lead, 2026-12-11).",
       },
       {
         lead: "One chart order for creatives and product.",

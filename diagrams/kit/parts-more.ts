@@ -1,7 +1,7 @@
 import { alpha, type Palette } from "../runtime"
 import { TAU, poly, type Box, type Pt } from "../lib"
 import { clamp } from "../rand"
-import { chip, isDark, isQdrant, measure, setGlow, solid, text } from "./draw"
+import { chip, isDark, isQdrant, measure, series, setGlow, solid, text } from "./draw"
 import { brandFor, brandmark, brandWidth } from "./brands"
 import { icon } from "./icons"
 import { badge } from "./parts"
@@ -11,16 +11,9 @@ import { DASH, RADIUS, SIZE } from "./tokens"
 // More of the kit's parts (proposal, 2026-11-30), from the 180 figures in qdrant.tech's articles and docs (the
 // "island" figures in qdrant/landing_page): the ones that recur there and that the first set didn't cover. Sequence
 // diagrams, ranked result rows, vectors as number cells, segments and shards holding points, plots, venns,
-// hyperplanes, number lines, ring buffers, piles, ghosts and series colors.
+// hyperplanes, number lines, ring buffers, piles and ghosts.
 
 type Ctx = CanvasRenderingContext2D
-
-// ---- Series ------------------------------------------------------------------------------------------------------
-
-// The categorical color for group i (tenants, clusters, documents, actors), in the charts' order: teal, blue,
-// orange, purple, green (cyan, the sixth, left the palette on 2026-12-03). Never amaranth: the key mark keeps it. Replaces the figures' hard-coded palettes.
-export const series = (p: Palette, i: number) =>
-  p[`series-${(((i % 5) + 5) % 5) + 1}` as "series-1"]
 
 // ---- Sequence ----------------------------------------------------------------------------------------------------
 
@@ -128,6 +121,7 @@ export function sequence(
     badge(ctx, p, s, i + 1, Math.min(a.x, z.x) + 14, y, {
       lit: current ? 1 : 0,
       opacity: op,
+      tint: color(m.from),
     })
     text(ctx, p, s, m.label, mid + 6, y - 9, {
       size: SIZE.small,
