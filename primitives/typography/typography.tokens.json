@@ -890,6 +890,18 @@
             "decided": "2026-12-10"
           }
         }
+      },
+      "card-body": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "Body text inside a card (.qd-box--card) in marketing materials (visual designer, 2026-12-11): one step below the supporting size (40 under 48, 48 under 56, 56 under 64), Mona Sans Display Regular. The card heading takes the supporting size in SemiBold, and the Lucide icon sits on top at the heading's height.",
+        "$extensions": {
+          "qdrant": {
+            "wide": "48px",
+            "ultrawide": "48px",
+            "story": "40px"
+          }
+        }
       }
     }
   }

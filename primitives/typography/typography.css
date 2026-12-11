@@ -75,6 +75,7 @@ html, body { font-family: var(--qd-font-family-sans); font-feature-settings: var
   --qd-creative-title-medium: 80; --qd-creative-title-medium-leading: var(--qd-type-display-1-line-height);
   --qd-creative-title-long: 64; --qd-creative-title-long-leading: var(--qd-type-h1-line-height);
   --qd-creative-supporting: 48; --qd-creative-supporting-leading: var(--qd-type-h3-line-height);
+  --qd-creative-card-body: 40; --qd-creative-card-body-leading: var(--qd-type-h4-line-height);
 }
 .qd-canvas[data-shape="wide"],
 .qd-canvas[data-shape="ultrawide"] {
@@ -82,6 +83,7 @@ html, body { font-family: var(--qd-font-family-sans); font-feature-settings: var
   --qd-creative-title-medium: 104; --qd-creative-title-medium-leading: var(--qd-type-display-2-line-height);
   --qd-creative-title-long: 80; --qd-creative-title-long-leading: var(--qd-type-display-1-line-height);
   --qd-creative-supporting: 56; --qd-creative-supporting-leading: var(--qd-type-h2-line-height);
+  --qd-creative-card-body: 48; --qd-creative-card-body-leading: var(--qd-type-h3-line-height);
 }
 /* Size up when there's room: one title step up, on square, portrait and story only. */
 .qd-canvas[data-title-step="up"]:is([data-shape="square"], [data-shape="portrait"], [data-shape="story"]) {
@@ -90,9 +92,9 @@ html, body { font-family: var(--qd-font-family-sans); font-feature-settings: var
   --qd-creative-title-long: 80; --qd-creative-title-long-leading: var(--qd-type-display-1-line-height);
 }
 /* The supporting step: 48 (H3), 56 (H2) or 64 (H1, square, portrait and story only). */
-.qd-canvas[data-supporting="48"] { --qd-creative-supporting: 48; --qd-creative-supporting-leading: var(--qd-type-h3-line-height); }
-.qd-canvas[data-supporting="56"] { --qd-creative-supporting: 56; --qd-creative-supporting-leading: var(--qd-type-h2-line-height); }
-.qd-canvas[data-supporting="64"] { --qd-creative-supporting: 64; --qd-creative-supporting-leading: var(--qd-type-h1-line-height); }
+.qd-canvas[data-supporting="48"] { --qd-creative-supporting: 48; --qd-creative-supporting-leading: var(--qd-type-h3-line-height); --qd-creative-card-body: 40; --qd-creative-card-body-leading: var(--qd-type-h4-line-height); }
+.qd-canvas[data-supporting="56"] { --qd-creative-supporting: 56; --qd-creative-supporting-leading: var(--qd-type-h2-line-height); --qd-creative-card-body: 48; --qd-creative-card-body-leading: var(--qd-type-h3-line-height); }
+.qd-canvas[data-supporting="64"] { --qd-creative-supporting: 64; --qd-creative-supporting-leading: var(--qd-type-h1-line-height); --qd-creative-card-body: 56; --qd-creative-card-body-leading: var(--qd-type-h2-line-height); }
 /* Titles are Display or heading steps and supporting text is H3 or H2 Regular, all in Mona Sans Display. */
 .qd-title, .qd-supporting {
   margin: 0;
@@ -116,4 +118,13 @@ html, body { font-family: var(--qd-font-family-sans); font-feature-settings: var
   font-weight: var(--qd-font-weight-regular);
   line-height: var(--qd-creative-supporting-leading, var(--qd-type-h3-line-height));
   text-wrap: pretty; /* no paragraph ends with one word on its own line */
+}
+/* Cards in marketing materials (visual designer, 2026-12-11): in a .qd-box--card, the Lucide icon on top at the card heading's
+   height, the card heading at the supporting size in SemiBold (.qd-supporting.qd-card-heading), and the card
+   body one step down (.qd-supporting.qd-card-body): 40 under 48, 48 under 56, 56 under 64. The only third
+   text size outside the headshot parts and the code block. */
+.qd-card-heading { font-weight: var(--qd-font-weight-semibold); }
+.qd-card-body {
+  font-size: calc(var(--qd-creative-card-body) * var(--qd-canvas-u));
+  line-height: var(--qd-creative-card-body-leading);
 }
