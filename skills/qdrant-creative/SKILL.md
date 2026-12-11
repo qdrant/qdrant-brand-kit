@@ -44,7 +44,7 @@ The process should feel seamless: they ask, they get visuals.
 - Work out everything you need first. Usually that's:
   - **Pop-up 1:** channel, main visual, copy, color (each only if missing).
   - **Pop-up 2, only if needed:** speakers (if they picked headshots), and a missing date, time or place (if they picked 'Write it for me').
-  - **A partner named in the request** (a launch, integration, joint event): ask in pop-up 1 whether to use the partner lockup (plus or divider), and ask in one short chat line for the partner's logo file (SVG or high-res PNG, with its one-color version if there is one), as photos are. Never fetch it from the web, redraw it or use a placeholder in a delivered creative (`brand-components/partner-lockup/`, visual designer, 2026-12-11).
+  - **A partner named in the request** (a launch, integration, joint event): ask in pop-up 1 whether to use the partner lockup (plus or divider), and ask in one short chat line for the partner's logo file (SVG or high-res PNG, with its one-color version if there is one), as photos are. If they ask you to find it, take the official one from the web: the partner's own brand or press page first, then a logo library such as Brandfetch, SVG first, and say the source in one line (visual designer, 2026-12-11). Never redraw it, trace it or use a placeholder in a delivered creative (`brand-components/partner-lockup/`).
 - Skip any question the request already answers.
 - **Fast path** (visual designer, 2026-12-11). When the person says not to ask ('just do it', 'don't ask me anything', 'you decide', 'skip'), in the request or as the answer to a pop-up, skip the design questions and use the defaults:
   - **Main visual:** the recommended one for the content (`guidelines/README.md` section 1); pattern only when nothing in that table fits (company news, for example).
@@ -52,7 +52,7 @@ The process should feel seamless: they ask, they get visuals.
   - **Copy:** write it, as for 'Write it for me' (section 4): wording only. Facts that weren't given (an amount, a date, a link, a name) are left out, never invented, with one short line saying what was left out.
   - **Channel:** the likeliest one for the request (section 5).
   - **One version:** build and show one option, not two, and no options where the repo offers them: the recommended one.
-  - **Still asked, because nothing can stand in for them:** a speaker's photo, a partner's logo file, and for print the printer's spec (and Ghostscript). Ask only for those, in one short line.
+  - **Still asked, because nothing can stand in for them:** a speaker's photo, a partner's logo file (unless they ask you to find it), and for print the printer's spec (and Ghostscript). Ask only for those, in one short line.
   - After the result, one short line saying what was picked, like: 'Made with Qbot in indigo; say if you want another visual or color.'
 - Give 2 to 4 useful options when you can (for example the channels in section 5, or 'Write it for me' for copy). The pop-up always lets them type their own answer.
 - **Photos can't be sent through the pop-up.** For a speaker photo or a partner's logo, ask in one short chat line to attach it, and wait.
@@ -62,7 +62,7 @@ The process should feel seamless: they ask, they get visuals.
 - **Flag it, then suggest.** Say in one short line that this doesn't follow the brand guidelines and can make Qdrant's creatives look inconsistent, and offer the on-brand way. If there's a real choice (two heroes that can't go together), put it in the first pop-up, the on-brand option first and marked '(Recommended)'. No rule names, file paths or lectures, and no apologies.
 - **If they still want it, make it,** next to the on-brand version, so they can compare. Mark theirs as off-brand: its contact-sheet label ends in '(off-brand: <what>)' and its file name ends in `_off-brand`. Everything else in it still follows the rules and passes the checks.
 - **If they didn't ask to override** (they just asked for it in passing), build it the brand's way and add one short line when you show it, like: 'Title in SemiBold and left-aligned, and Qbot without a glow: that's how Qdrant creatives look. Want your version too?'
-- **Never overridden,** even when asked, because they aren't style choices: made-up facts (dates, times, links, speakers, quotes), the Qdrant logo changed or redrawn, a partner's logo downloaded, redrawn or generated, a placeholder in place of a real photo or logo, and text that fails the contrast check (it can't be read). Say why in one line and offer what works.
+- **Never overridden,** even when asked, because they aren't style choices: made-up facts (dates, times, links, speakers, quotes), the Qdrant logo changed or redrawn, a partner's logo redrawn, generated or unofficial (finding the official one online is fine when asked), a placeholder in place of a real photo or logo, and text that fails the contrast check (it can't be read). Say why in one line and offer what works.
 
 **References give content, not design.** If someone shares a reference creative, take only its content (copy, facts, what it promotes). The design always follows the repo, never the reference.
 
