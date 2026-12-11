@@ -43,7 +43,7 @@ Every print job starts from the **spec sheet the printer sends**. It decides the
    - the printer may reject the file.
 3. Suggest checking with a designer.
 
-**No printer's profile** (visual designer, 2026-11-20): if the person goes on without the printer's spec, the job ends at the **proof and an RGB PDF for review**, clearly marked "not for the printer". Never guess a CMYK profile. **Color is always checked:** without the CMYK conversion to the printer's profile, the color check fails and nothing is delivered for print.
+**No printer's profile** (visual designer, 2026-12-11; replaces "proof and RGB PDF only", 2026-11-20): if the person goes on without the printer's spec, use the **standard profile for where it's printed**, as booths do ([`booths.md`](booths.md) section 7): Europe PSO Coated v3, US GRACoL 2013, `print.py --profile europe` or `--profile us`. Take the region from the request or the event's city; ask in one short question only if neither says. The proof says which profile was used, and one short line tells the person to send the printer's own profile if they get one: it always wins. **Color is always checked:** without the CMYK conversion to the printer's profile, the color check fails and nothing is delivered for print.
 
 **Pantone** (visual designer, 2026-11-27): the brand Pantones are set, Solid Coated (C), in [`primitives/colors/`](../../primitives/colors/), "Print: CMYK and Pantone" (for example amaranth 192 C, indigo 2725 C). On uncoated paper, use the same number (U). It replaces "the brand has no fixed Pantone match; ask the person to choose" (2026-11-20). A Pantone spot color is closer than CMYK for the colors outside the CMYK gamut (indigo, purple).
 
@@ -69,7 +69,7 @@ The layout rules here hold at every size, from a business card to a booth backdr
 - **Must: never "pattern only" in print** (visual designer, 2026-11-26). A pattern may be a background, but a printed piece is never pattern only, so "Pattern only" is never offered in the look question below. It settles the open question raised earlier that day.
 - **To decide (visual designer, raised 2026-11-26):** whether the pattern mask (`.qd-pattern-mask`) is allowed in print. Until then, ask the person before using it.
 - **No default look: the person chooses** (visual designer, 2026-11-20). For print, this question replaces the "main visual" question in [`AGENTS.md`](../../AGENTS.md) step 1. Ask, with the recommendation:
-  - **Dark with space imagery:** small prints only, at 300 dpi (visual designer, 2026-11-26). A generated astronaut or space image on `neutral-950`, following [`brand-assets/imagery/`](../../brand-assets/imagery/) and its Sci-Fi style, [`brand-assets/imagery-scifi/`](../../brand-assets/imagery-scifi/). Recommended for commercial pieces handed out at events (visual designer, 2026-11-20).
+  - **Dark with space imagery:** small prints only, at 300 dpi (visual designer, 2026-11-26). A generated astronaut or space image on `neutral-950`, following [`brand-assets/imagery/`](../../brand-assets/imagery/) and its Sci-Fi style, [`brand-assets/imagery-scifi/`](../../brand-assets/imagery-scifi/). Recommended for commercial pieces handed out at events (visual designer, 2026-11-20), **but only where it's doable** (section 5: for now up to about 87 mm wide, business cards). On A5 and bigger it isn't offered, and Plain and serious, dark, without a pattern, is the recommended look (visual designer, 2026-12-11).
   - **Plain and serious:** brand colors, light (paper white or `neutral-25`) or dark (`neutral-950`), the theme the person picks, with or without a pattern background (visual designer, 2026-11-26; recommendation above). Recommended light for documents (white papers, brochure inside pages).
   - Qbot may be added in some cases, following [`guidelines/`](../) section 6 and section 5 here: one hero, never with a generated image.
 - **Must: space imagery is always dark** (visual designer, 2026-11-20). Image fades are dark-only ([`guidelines/`](../) section 5), so a space-imagery print piece is dark.
@@ -130,14 +130,14 @@ Sizes are in pt. Two kinds of printed piece, two type systems (visual designer, 
 
   - **Color:** dark modules on a light square, with a quiet zone of 4 modules on every side, even on a dark piece.
   - **URL:** a short URL written under it at the supporting size, left-aligned with the code.
-  - **Where:** where the button would sit, inside the margins. On large formats it sits **1.0 to 1.6 m from the floor**, so phones can reach it.
+  - **Where:** where the button would sit, inside the margins. When the content doesn't fit, the code moves to the bottom-right corner beside the body (guidelines section 11, rule 11, step 2a; visual designer, 2026-12-11). The call to action's words (e.g. "Book a Demo") go under the code at the supporting size, with the short URL when there's one. On large formats it sits **1.0 to 1.6 m from the floor**, so phones can reach it.
 
 ## 6. Export
 
 - **One PDF** (with the printer's profile) at trim size plus bleed, with crop marks outside the bleed, all text outlined (section 6, Fonts), converted to the printer's CMYK profile, never RGB (visual designer, 2026-11-26).
 - **File format: each vendor's** (visual designer, 2026-11-26). The PDF/X version and crop marks follow the vendor's spec; fonts are always outlined (Fonts, below). There's no brand default (it replaces "PDF/X-4 by default"). `review/print.py --pdfx` takes the vendor's version; without it, the print checks list the file format as not from the spec.
 - **One proof image** (PNG) of every page, to review before printing.
-- **Without the printer's profile:** only the proof and an RGB PDF for review (`<name>-rgb.pdf`), not for the printer (section 1).
+- **Without the printer's profile:** the region's standard profile (section 1), with the proof saying which was used.
 - **Needs Ghostscript** on the computer of whoever makes print creatives, for the CMYK conversion. The export says how to install it if it's missing.
 - **How:** [`review/print.py`](../../review/README.md#print) makes the PDF, the proof and the print checks from the page, this file's format presets and the printer's spec.
 - **Fonts: outlined before print** (visual designer, 2026-11-26). The fonts are exactly the design system's (Mona Sans from [`primitives/typography/`](../../primitives/typography/)), pulled from there and never swapped or changed. Before the file goes to the printer, all text is outlined (turned into shapes), so the printer needs no fonts and nothing can be substituted. `review/print.py` does it in the CMYK conversion. It settles the 2026-11-20 question (static Mona Sans Display files or outlines), which came from Chrome exporting Mona Sans as Type 3 fonts that some printers reject.

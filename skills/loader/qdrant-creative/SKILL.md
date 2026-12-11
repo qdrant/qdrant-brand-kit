@@ -1,6 +1,6 @@
 ---
 name: "qdrant-creative"
-description: "Make on-brand Qdrant marketing creatives (social posts, ads, banners, event and speaker announcements, blog heroes, link previews, deck covers) from the Qdrant brand kit repo (qdrant/qdrant-brand-kit). Also printed pieces (flyers, brochures, posters, roll-ups, business cards, booths, print PDFs, stickers) with print-ready PDFs. Use whenever someone asks for a Qdrant creative, post, ad, banner, cover, event or speaker promo, stickers, or something to print."
+description: "Make on-brand Qdrant marketing creatives (social posts, ads, banners, event and speaker announcements, blog heroes, technical article heroes, link previews, deck covers) from the Qdrant brand kit repo (qdrant/qdrant-brand-kit). Also printed pieces (flyers, brochures, posters, roll-ups, business cards, booths, print PDFs, stickers) with print-ready PDFs. Use whenever someone asks for a Qdrant creative, post, ad, banner, cover, event or speaker promo, stickers, or something to print."
 ---
 
 # Qdrant Creative

@@ -25,7 +25,7 @@ Decided by the visual designer on 2026-11-04.
 | **Pattern only** | Sales, and guide or docs downloads (with the light card) |
 | **Headshots** | Speaker announcements (webinar, talk, panel) |
 
-**Technical article hero (898×300): no question, the image alone** (visual designer, 2026-12-11). A technical article hero is a new space image from Design Lab, with **no text, no logo, no pattern and no Qbot**. Read the article only to choose the scene: one concrete idea from its content ([`brand-assets/imagery/guidance/images.md`](../brand-assets/imagery/guidance/images.md)), never its title on the image. Make something else (a pattern, a partner lockup) only when the person asks. The image is built with `build-prompt.mjs --article-hero` and trimmed to 898×300 ([`brand-assets/imagery-scifi/for-text.md`](../brand-assets/imagery-scifi/for-text.md)). Blog heroes (916×458) are not covered by this rule.
+**Technical article hero (898×300): no question, the image alone** (visual designer, 2026-12-11). A technical article hero is a new space image from Design Lab, with **no text, no logo, no pattern and no Qbot**. Read the article only to choose the scene: one concrete idea from its content ([`brand-assets/imagery/guidance/images.md`](../brand-assets/imagery/guidance/images.md)), never its title on the image. Make something else (a pattern, a partner lockup) only when the person asks; the title is never on the image, even when asked, since the page shows it above (offer a link preview with the title instead). A "hero" request with a `qdrant.tech/articles/` link is a technical article hero; a `qdrant.tech/blog/` link is a blog hero (visual designer, 2026-12-11). The image is built with `build-prompt.mjs --article-hero` and trimmed to 898×300 ([`brand-assets/imagery-scifi/for-text.md`](../brand-assets/imagery-scifi/for-text.md)). Blog heroes (916×458) are not covered by this rule.
 
 **Print** asks different questions (the vendor's spec, and for large formats where the piece hangs or stands and what covers it): see [`print/`](print/) section 1.
 
@@ -175,7 +175,7 @@ Rules:
 | Background | Hero allowed |
 | --- | --- |
 | A pattern | Qbot **or** a product screen **or** a code block, or nothing |
-| A generated image | Nothing extra. Images are never combined with Qbot ([`brand-assets/imagery/`](../brand-assets/imagery/), [`imagery-scifi/`](../brand-assets/imagery-scifi/)) |
+| A generated image | Nothing extra. Images are never combined with Qbot ([`brand-assets/imagery/`](../brand-assets/imagery/), [`imagery-scifi/`](../brand-assets/imagery-scifi/)). A partner lockup in the logo's place, only when the person asks for it: it's the logo, not a hero. Recommend a pattern for lockups (section 8; visual designer, 2026-12-11) |
 
 Never allowed:
 
@@ -193,7 +193,7 @@ Never allowed:
 - **Must: one image across the whole campaign.** When a direction uses imagery, every placement in it uses the same image (cropped per size), never a pattern in some sizes and an image in others, or a different image per size (decided 2026-11-11).
 - **Must: choose (or generate) images that leave room for the text.** The subject sits in the lower half or on the side away from the text, with about 40% empty sky on the text side. Images whose subject fills the top of the frame don't work on social sizes; a small subject or one that sits low works best (decided 2026-11-11).
 - **Must: place the image so its subject balances the text.** With text on the left, move the subject into the right part of the canvas, so the empty side isn't left bare. Scale or shift the image to do it (it always covers the canvas), and keep enlarging small: generate the image at the channel's size when you can.
-- **Exception: creatives with text from one image** ([`imagery-scifi/for-text.md`](../brand-assets/imagery-scifi/for-text.md), visual designer, 2026-12-10). For a set of creatives with text, the image is made for the set and cropped to each size: the crop fills the canvas, nothing is shifted or scaled in the creative, and there's no dark mask over it. The rest of this section still applies.
+- **Exception: creatives with text from one image** ([`imagery-scifi/for-text.md`](../brand-assets/imagery-scifi/for-text.md), visual designer, 2026-12-10). For a set of creatives with text, the image is made for the set and cropped to each size: the crop fills the canvas, nothing is shifted or scaled in the creative, and there's no dark mask over it. Sizes wider than 5:1 (728x90, 320x50): the person picks a band of the same image without the figure, or a pattern (visual designer, 2026-12-11). The rest of this section still applies.
 
 ## 6. Qbot in a creative
 
@@ -205,7 +205,7 @@ Qbot is one hero (section 5). It works on **any** pattern, in any family or colo
 - **Must: Qbot never comes before the heading or copy** (decided 2026-11-11). On tall shapes it sits below the text; on wide and ultra-wide shapes it sits to the right of the text, never to its left.
 - **Suggest:** bottom center, or toward the bottom-right corner.
 - **Must: no large empty band above Qbot.** If Qbot sits at the bottom with a lot of room over its head, make it bigger or show more of the body.
-- **Wide and ultra-wide:** the text block takes half the grid on the left (6 of 12 columns, or 7 to 8 when detail lines run across, section 11 rule 12); Qbot fills the rest on the right, anchored to the bottom. The button goes last in the text block, after the supporting text, not beside the logo (section 11, rule 10), except on a red pattern, where it goes top-right beside the logo and Qbot sits below it (section 3).
+- **Wide and ultra-wide:** the text block takes half the grid on the left (6 of 12 columns, or 7 to 8 when detail lines run across, section 11 rule 12; up to 9 when the person keeps long copy, section 11 rule 11, visual designer, 2026-12-11); Qbot fills the rest on the right, anchored to the bottom. The button goes last in the text block, after the supporting text, not beside the logo (section 11, rule 10), except on a red pattern, where it goes top-right beside the logo and Qbot sits below it (section 3).
 - **Pattern mask:** the mask is one gradient, so Qbot stands on the lower, stronger part of the pattern, away from the text. It touches no text, logo or button.
 
 ### How big
@@ -307,9 +307,10 @@ There are no fixed post templates. An agent lays out each creative itself, from 
 11. **Must: nothing outside the margins or safe zones** (visual designer, 2026-11-16). Any text, logo, button or headshot across a margin or a story safe zone is a hard stop, never shown. **When the content doesn't fit, in this order:**
     1. tighten the gaps between groups, on the 8 px grid, down to 1 × `section` (never closer than the largest gap inside a group). **Exception, story with headshot cards:** make the cards smaller first and keep the bigger gaps (visual designer, 2026-11-16);
     2. move the button top-right, beside the logo (rule 10), when the groups would still sit closer than 1 × `section` (visual designer, 2026-12-10);
+    2a. **when the person keeps long copy** (section 9): on wide with Qbot, widen the text block up to 9 of 12 columns, and Qbot moves under the heading, beside the body, as big as that space allows with the face whole (a Peek or Close-up, section 6). In print, the QR code moves to the bottom-right corner beside the body (rule 10's third place), the body on 4 of 6 columns (visual designer, 2026-12-11);
     3. make the headshot cards smaller (they stay 5:7);
     4. switch to [`headshot-circle`](../brand-components/headshot-circle/);
-    5. **Ask** the person to cut copy, or drop the date line on a display ad (see [`guidelines/layout/`](layout/), "Display ads").
+    5. **Ask** the person to cut copy, or drop the date line on a display ad (see [`guidelines/layout/`](layout/), "Display ads"). If they already said they keep it (section 9), don't ask again: offer once what doesn't cut copy (another size or shape, two sides in print, the piece without Qbot), and never show a piece that fails (visual designer, 2026-12-11).
 
     **The button never changes size to make room.** Never shrink text below the type scale.
 12. **Must: icons follow [`brand-assets/icons/`](../brand-assets/icons/).** Lucide only, outline, one color: a 400 on dark, a 600 on light, white on a pattern (masked or not), 3:1 or more (white on the standard mask: visual designer, 2026-11-16). **Suggest: several detail lines on wide** (a roadshow's city and date lines): run them **across, in one row**, when they fit in the text block; otherwise in **two rows**. Widen the text block to 7 or 8 columns if it needs room (Qbot gets smaller), instead of stacking every line (visual designer, 2026-11-16). **Suggest: put one before each date, time and place line by default** (calendar, clock, map pin; decided 2026-11-11). Next to supporting text (mostly the date / time / place row), the same height as that text, a `tight` gap away. Never in buttons, under any circumstance. Icons don't count as a text size (decided 2026-11-11).

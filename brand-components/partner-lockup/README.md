@@ -47,7 +47,8 @@ The plus and divider take the text color: white on dark and on patterns, dark on
 - **No added colors**, no random spacing, no very different sizes.
 - **Not over a busy image.** Pick a calm area, or move it.
 - **Clear space** around the whole lockup is the Qdrant logo's: 0.375 `h`.
-- **Partner logo file:** the person supplies it (SVG, or a high-res PNG), with its one-color version if there is one. The agent asks for it.
+- **Partner logo file:** the person supplies it (SVG, or a high-res PNG), with its one-color version if there is one. The agent asks for it. The repo has no partner logos: never fetch one from the web, redraw it or generate it (the image builder refuses partner names), and never deliver a creative with a placeholder (visual designer, 2026-12-11).
+- **On a generated image:** only when the person asks for it (a pattern is recommended for lockups). The lockup takes the logo's place, top-left on the calm sky, never on the subject. The lockup on its own as the hero is for patterns only (visual designer, 2026-12-11).
 - **Approval:** co-branded creatives are approved by both brand teams.
 
 ## Use

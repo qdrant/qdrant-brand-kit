@@ -153,9 +153,9 @@ def check_one(m, rules):
         "all inside" if not out else "; ".join(out[:4]) + f" (margins {round(L)}/{round(T)}/{round(W-R)}/{round(H-B)})",
         "checks.md, Inside margins")
 
-    col = S["col"] * u
-    if pr:  # the columns share the width inside the print margins
-        col = (R - L - (S["cols"] - 1) * S["gut"] * u) / S["cols"]
+    # The columns share the width inside the margins, as layout.css's 1fr grid does. S["col"] * u only holds at
+    # the shape's reference ratio: at 1200x627 it left the right margin off the grid (visual designer, 2026-12-11).
+    col = (R - L - (S["cols"] - 1) * S["gut"] * u) / S["cols"]
     starts = [L + k * (col + S["gut"] * u) for k in range(S["cols"])]
     ends = [L + k * (col + S["gut"] * u) + col for k in range(S["cols"])]
     off = []
@@ -459,13 +459,13 @@ def check_one(m, rules):
 
 
 LOOK = ["Hierarchy: one clear title, calm supporting text, nothing competing",
-        "Spread: top block and bottom block, nothing crowded at the top with emptiness below",
+        "Stack: text groups stacked from the top, 2 x section apart, spare space at the bottom (guidelines section 11 rule 7, 2026-12-10)",
         "Crops: heads and shoulders as in the headshot rules, nothing cut badly",
         "Text sits on a calm area of any pattern",
         "Right logo version for the background (Dark / White / Light)",
         "One hero; no eyebrow or series (until the badge); no made-up content",
         "Icons are real Lucide icons, not redrawn (no files in the repo to compare against)",
-        "Pattern: the right one for the tone and layout (light card: Color-Sliced-Pattern-B only; Color-Sliced-A only with headshots)",
+        "Pattern: the right one for the tone and layout (any approved pattern behind the light card since 2026-11-25; Color-Sliced-A only with headshots)",
         "Pattern mask: used when the preset's textMask says so, soft and with no visible edge",
         "Qbot rules (guidelines section 6): placement, crop, no glow or drop shadow, never before the text",
         "Button in a corner: beside the logo only with a full-width text block or on a red pattern, otherwise last in the text block or a bottom corner"]

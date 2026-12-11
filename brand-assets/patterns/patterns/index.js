@@ -33,7 +33,8 @@ export const recipes = {
 };
 
 // Every preset listed in presets/index.json, with its shared settings merged in.
-export const loadPatterns = (base = "presets") => loadAllPresets(base);
+// The default base is the presets folder next to this file, so pages outside this folder load it too.
+export const loadPatterns = (base = new URL("../presets", import.meta.url).href) => loadAllPresets(base);
 
 // Color patterns take a colorway. Generative patterns (from Pattern Studio) have one
 // or more colorways to pick from.

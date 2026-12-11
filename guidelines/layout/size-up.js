@@ -117,7 +117,13 @@
     document.documentElement.dataset.qdLayout = "done";
   }
   window.qdSizeUp = run;
+  // A frame may never come in a headless print render (review/print.py lays out at 300 dpi, an A5 is about
+  // 1800 x 2550 px), which left data-qd-layout "pending" and print.py with no measurements (5 of 6 runs). So run on
+  // the next frame or after 50 ms, whichever comes first, once (visual designer, 2026-12-11).
+  var ran = false;
+  function once() { if (!ran) { ran = true; run(); } }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-    requestAnimationFrame(run);
+    requestAnimationFrame(once);
+    setTimeout(once, 50);
   });
 })();

@@ -14,6 +14,9 @@ right half and low, open sky on the left and at the top). For each size this scr
      the original pixels never change, only plain sky is added;
   4. fails the size if the subject would still sit in the text area or touch the crop edge: then the
      image is wrong for the set. Pick another option or generate again; never cover it with a mask.
+  5. a size wider than 5:1 (728x90, 320x50) can't show the figure, so it gets a full-width band of the
+     same image, clear of the figure: calm sky on its left 75% for the row of logo, title and button, and
+     the image's light, planet or ground on the right (visual designer, 2026-12-11). Same image, no pattern.
 
   python3 scripts/crop-set.py master.png --subject x,y,w,h --out <folder> [--name slug] [--layout <renders>] [--sizes WxH,...]
   python3 scripts/crop-set.py image.png --subject x,y,w,h --sizes 1280x720 --no-text --out <folder>   (one image-only size: trim)
@@ -48,7 +51,7 @@ extend_sky, edge_is_sky = _es.extend, _es.edge_is_sky
 DEFAULT_SIZES = ["1200x627", "1600x900", "1080x1080", "1080x1350", "1080x1920"]
 DEFAULT_AREA = {"left": 0.50, "top": 0.38}
 EDGE = 0.02        # the subject keeps at least 2% of the crop away from every edge
-MAX_RATIO = 5.0    # wider (or taller) than 5:1: a figure would be too small to read, so a pattern is used
+MAX_RATIO = 5.0    # wider than 5:1: a figure would be too small to read, so the size gets a band of the image without it (visual designer, 2026-12-11)
 BANNER = 2.5       # from 2.5:1 the size needs an image made for it (build-prompt.mjs --size WxH)
 STORY_SAFE = (192 / 1920, 256 / 1920)  # story top and bottom safe zones (layout.tokens.json)
 MAX_SKY = 0.35     # added sky is at most 35% of a crop (tested 2026-12-10: heavy copy on square and X needs it)
@@ -81,6 +84,31 @@ def window(W, H, r, s, side):
         x = min(max(0, (x0 + x1) / 2 - w / 2), W - w)
         y = min(max(0, (y0 + y1) / 2 - h / 2), H - h)
     return x, y, w, h
+
+
+def band(img, r, s):
+    """Wider than 5:1 in a set with text (visual designer, 2026-12-11): a full-width band of the same image, clear of
+    the figure. The left 75% (logo, title, button in one row) must be plain sky: 90% of it dark, like
+    extend-sky.py's edge test. Among those, the band with the most of the image's light on its right wins
+    (a planet's rim, a flare), so it still reads as the set's image. Returns ((x, y, w, h), None) or (None, why)."""
+    a = np.asarray(img.convert("L")).astype(np.float32)
+    H, W = a.shape
+    h = W / r
+    y0, y1 = s[1], s[3]
+    best = None
+    for y in range(0, int(H - h) + 1, 8):
+        if y < y1 and y + h > y0:
+            continue  # the band would cut through the figure
+        strip = a[y:int(y + h)]
+        calm = float((strip[:, : int(0.75 * W)] < 60).mean())
+        if calm < 0.9:
+            continue
+        light = float(strip[:, int(0.75 * W):].mean())
+        if not best or light > best[0]:
+            best = (light, y)
+    if not best:
+        return None, "no full-width band clear of the figure has plain sky on its left 75%"
+    return (0, best[1], W, h), None
 
 
 def check(s, box, side, frac, corners):
@@ -210,10 +238,23 @@ def main():
             continue
         img, s, added = master, subj, 0
         sky_sides = {}
+        if r > MAX_RATIO and side != "none":
+            # Too wide for the figure: a band of the same image without it (visual designer, 2026-12-11).
+            box, why = band(master, r, s)
+            entry = {"size": label, "text_side": "row", "band": True, "crop": [round(v) for v in box] if box else None, "sky_added_px": 0, "sky": {}, "pass": why is None}
+            if why:
+                entry["why"] = why
+                failed = True
+            else:
+                x, y, w, h = box
+                master.crop((round(x), round(y), round(x + w), round(y + h))).resize((tw, th), Image.LANCZOS).save(os.path.join(a.out, f"{a.name}_{label}.png"))
+            report["sizes"].append(entry)
+            print(f"{label:>10}  {'pass' if not why else 'FAIL'}  band {entry['crop']} (no figure: wider than {MAX_RATIO:.0f}:1)" + (f"  ({why})" if why else ""))
+            continue
         box = window(W, H, r, s, side)
-        why = None if max(r, 1 / r) <= MAX_RATIO else f"{label} is wider than {MAX_RATIO:.0f}:1: a figure would be too small to read, so this size uses a pattern"
+        why = None if max(r, 1 / r) <= MAX_RATIO else f"{label} is wider or taller than {MAX_RATIO:.0f}:1: a figure would be too small to read"
         why = why or check(s, box, side, frac, cor)
-        if why and "pattern" not in why and side != "none":
+        if why and "than 5" not in why and side != "none":
             # Short of room: add plain sky on the text side (and across for tall shapes when the window
             # needs to grow), never touching the original pixels, and never more than MAX_SKY of a crop.
             for px in range(16, int(max(W, H) * 0.6) + 1, 16):

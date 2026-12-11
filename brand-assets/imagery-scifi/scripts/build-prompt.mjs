@@ -83,7 +83,7 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
   if (size) {
     const [bw, bh] = size.split("x").map(Number);
     const bn = config.prompt.banner;
-    if (bn && bw / bh > bn.max_ratio) throw new Error(`${size} is wider than ${bn.max_ratio}:1: a figure would be too small to read. Use a pattern for this size.`);
+    if (bn && bw / bh > bn.max_ratio) throw new Error(`${size} is wider than ${bn.max_ratio}:1: a figure would be too small to read. In a set with text, leave it out here: crop-set.py gives it a band of the set's image without the figure (visual designer, 2026-12-11). On its own, use a pattern.`);
     if (bn && bw / bh > bn.min_ratio) banner = bn;
   }
   seed ??= Date.now();
@@ -130,24 +130,32 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
   const boardWords = [boards.character, ...Object.values(boards.elements)].flatMap((b) => b?.keywords ?? []);
   if (![...p.topic.keywords, ...boardWords].some((w) => wordRe(w).test(scene))) throw new Error(`Not clearly about space, technology, data or vectors. ${p.topic.rule}`);
 
-  // No text, no logos or brands, never Qbot.
-  for (const g of [p.no_text, p.no_brands, p.no_qbot]) {
+  // No text, no logos or brands, never Qbot or another character, no other style, no recoloring.
+  // Every refusal is collected and given at once, each with what to try instead, so the person
+  // can fix the request in one go (visual designer, 2026-12-11).
+  const refusals = [];
+  const say = (msg, g) => refusals.push(g?.suggest ? `${msg} ${g.suggest}` : msg);
+  for (const g of [p.no_text, p.no_brands, p.no_qbot, p.no_other_characters]) {
+    if (!g) continue;
     const hit = g.words.filter((w) => (/^\W$/.test(w) ? scene.includes(w) : wordRe(w).test(scene)));
-    if (hit.length) throw new Error(`Refused: "${hit.join('", "')}". ${g.rule}`);
+    // Partner names count as brands only when capitalized, not at the very start: "Snowflake", not "a snowflake".
+    const partners = (g.partner_words ?? []).filter((w) => new RegExp(`(?<!^)\\b${esc(w)}\\b`).test(scene));
+    if (hit.length) say(`Refused: "${hit.join('", "')}". ${g.rule}`, g);
+    if (partners.length) say(`Refused: "${partners.join('", "')}". ${g.partner_rule}`, g);
   }
 
-  // Styling is fixed: no other art style, no recoloring, the astronaut exactly as on the board.
   const st = p.styling;
   const restyle = st.restyle_words.filter((w) => wordRe(w).test(scene));
-  if (restyle.length) throw new Error(`Restyling: "${restyle.join('", "')}". ${st.rule}`);
+  if (restyle.length) say(`Restyling: "${restyle.join('", "')}". ${st.rule}`, st);
   let colorCheck = scene;
   for (const a of st.allowed_phrases) colorCheck = colorCheck.replace(new RegExp(esc(a), "gi"), "");
   const colors = st.color_words.filter((w) => wordRe(w).test(colorCheck));
-  if (colors.length) throw new Error(`Recoloring: "${colors.join('", "')}". Colors come only from the indigo, amaranth or teal style (pick one with --color). ${st.rule}`);
+  if (colors.length) say(`Recoloring: "${colors.join('", "')}". Colors come only from the indigo, amaranth or teal style (pick one with --color). ${st.rule}`);
   if (match(scene, boards.character.keywords) || /\bastronauts\b/i.test(scene)) {
     const changes = st.character_changes.filter((w) => wordRe(w).test(scene));
-    if (changes.length) throw new Error(`Character change: "${changes.join('", "')}". The astronaut is used exactly as on the character board: one, masculine, same suit and helmet. ${st.rule}`);
+    if (changes.length) say(`Character change: "${changes.join('", "')}". The astronaut is used exactly as on the character board: one, masculine, same suit and helmet. ${st.rule}`);
   }
+  if (refusals.length) throw new Error(refusals.join("\n"));
 
   // Tone: an explorer, never a jester. With the astronaut, also a space or technology setting.
   const tn = p.tone;

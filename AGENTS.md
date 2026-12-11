@@ -10,7 +10,7 @@ This repo is the Qdrant brand system: the rules and materials for **creatives** 
 
 **Printed?** If the person asks for something printed (flyer, brochure, poster, roll-up, business card, booth, print PDF), also read [`guidelines/print/`](guidelines/print/) first: it's the only place for the print rules and adds them on top of everything below. In short: the vendor's spec first; Qbot without its glow; space imagery only on small prints, at 300 dpi; instead of the main-visual question, ask for space imagery (small prints) or plain (light or dark; booths dark only, on the look's family at 800, with the White logo), with or without a pattern, never pattern only; a QR code replaces the button; CMYK, never RGB; large format is in progress, so treat it as a test (visual designer, 2026-11-20 and 2026-11-26).
 
-1. **Ask only for the main visual.** Unless the request names it (tone words like "fun" don't count, 2026-12-11), ask whether the creative has space imagery (astronaut), Qbot, a pattern only, or headshots (speaker announcements), with the recommended one marked ([`guidelines/`](guidelines/) section 1). Don't ask design questions (tone, pattern, layout, mask, other sizes): take them from the rules. A **technical article hero** (898×300) asks nothing: it's a new space image alone, with no text (visual designer, 2026-12-11). Where a rule offers options, make each one and show them together, with the recommended one marked; the person picks (visual designer, 2026-11-20).
+1. **Ask only for the main visual.** Unless the request names it (tone words like "fun" don't count, 2026-12-11), ask whether the creative has space imagery (astronaut), Qbot, a pattern only, or headshots (speaker announcements), with the recommended one marked ([`guidelines/`](guidelines/) section 1). Don't ask design questions (tone, pattern, layout, mask, other sizes): take them from the rules. A **technical article hero** (898×300) asks nothing: it's a new space image alone, with no text (visual designer, 2026-12-11), never the title even when asked; a "hero" with a `qdrant.tech/articles/` link is one (visual designer, 2026-12-11). Where a rule offers options, make each one and show them together, with the recommended one marked; the person picks (visual designer, 2026-11-20).
 2. **Read, in this order:**
    - [`guidelines/README.md`](guidelines/README.md): all of it. Section 11 (Composition) is how to lay a creative out. There are no fixed post templates.
    - [`primitives/typography/README.md`](primitives/typography/README.md), "Text in creatives": the title scale, the one supporting size and "Size up when there's room". Classes `.qd-title` (`--medium`, `--long`) and `.qd-supporting`.
@@ -19,7 +19,7 @@ This repo is the Qdrant brand system: the rules and materials for **creatives** 
    - Then **only** what you use: [`brand-assets/logo/`](brand-assets/logo/), [`icons/`](brand-assets/icons/), [`patterns/`](brand-assets/patterns/), [`imagery/`](brand-assets/imagery/) (incl. `headshots/`) and its style, [`imagery-scifi/`](brand-assets/imagery-scifi/), [`mascot/`](brand-assets/mascot/), and the parts in [`brand-components/`](brand-components/) (button, headshot-card, headshot-circle, partner-lockup, code-block).
 3. **Build** in HTML/CSS with the repo's CSS and classes, the text stacked from the top with equal gaps ([`guidelines/`](guidelines/) section 11, rule 7), and [`guidelines/layout/size-up.js`](guidelines/layout/size-up.js) loaded (2026-12-10). Never redraw the logo, a part or a pattern.
 4. **Review it** with [`review/`](review/): `render.py`, `check.py`, `sheet.py`. Fix every fail, then look at each render yourself (the checker lists what it can't judge).
-5. **Show** the contact sheet and the images, nothing else. Don't say what you'd ask or change: the person decides, and asks for changes if they want any (visual designer, 2026-11-20).
+5. **Show** the contact sheet and the images, nothing else. Don't say what you'd ask or change: the person decides, and asks for changes if they want any (visual designer, 2026-11-20). If the request asked for something the rules don't allow (a Bold title, a glow, Qbot with headshots), say so in one short line and offer their version too, marked off-brand, never a lecture ("Never" below; visual designer, 2026-12-11).
 
 ## Making a diagram
 
@@ -36,6 +36,8 @@ A diagram anywhere (the website, a deck, a social post, a docs figure, the produ
 ## Never
 
 These rules are written for creatives. [`design-system/AGENTS.md`](design-system/AGENTS.md) says which ones also apply to web UI.
+
+They're the brand's defaults, not a wall (visual designer, 2026-12-11): a person can override one for their creative. The agent says it doesn't follow the guidelines, offers the on-brand way, and if they still want it makes theirs next to the on-brand one, marked off-brand ([`skills/qdrant-creative/SKILL.md`](skills/qdrant-creative/SKILL.md), "When the request breaks a rule"). Never overridden: made-up content, changing or redrawing a logo, a downloaded or placeholder logo or photo, and text that fails contrast.
 
 - Invent content (copy, dates, speakers, links). Write copy only when asked.
 - Change an approved pattern, the logo or an approved part. Never redraw them.
