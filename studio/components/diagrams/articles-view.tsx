@@ -1,73 +1,16 @@
 "use client"
 
-import Link from "next/link"
-
-import { cn } from "@qdrant/design-system/lib/utils"
 import { articleFigures } from "@qdrant/diagrams/examples/articles"
-import {
-  defaultStyle,
-  tones,
-  type Tone,
-} from "@qdrant/diagrams/kit"
+import { defaultStyle } from "@qdrant/diagrams/kit"
 
-import { HomePreview } from "./home-preview"
-
-const pill = (on: boolean) =>
-  cn(
-    "rounded-md px-3 py-1.5 text-sm hover:bg-muted",
-    on ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"
-  )
-
-// The Articles tab: seven of qdrant.tech's article and docs figures, one per family, rebuilt with the kit as models
-// for the team (diagrams/examples/articles.tsx). In Plated, the default style
-// (no style switch since 2026-12-11, design lead), in any family, in the studio's theme.
-export function ArticlesView({ tone }: { tone?: Tone }) {
+// The Articles tab: seven of qdrant.tech's article and docs figures rebuilt with the kit as models for the team
+// (diagrams/examples/articles.tsx), in Plated, the default style, in its own family, in the studio's theme. No intro,
+// style or family switch and no home preview since 2026-12-11 (design lead).
+export function ArticlesView() {
   const style = defaultStyle
-  const family = tone ?? style.tone
-  const href = (next: { tone?: Tone | null }) => {
-    const q = new URLSearchParams()
-    const t = next.tone === null ? undefined : (next.tone ?? tone)
-    if (t) q.set("tone", t)
-    const out = q.toString()
-    return `/diagrams/articles${out ? `?${out}` : ""}`
-  }
+  const family = style.tone
   return (
     <div className="flex flex-col gap-10">
-      <p className="max-w-3xl text-sm text-muted-foreground">
-        Seven of the 180 figures in qdrant.tech&apos;s articles and docs, one
-        per family, rebuilt with the kit: same content and behavior as the
-        originals, in the system&apos;s look. They&apos;re models for the team,
-        who will move the site&apos;s figures onto the system later; nothing on
-        the website changes here. Each says where it comes from in
-        qdrant/landing_page.
-      </p>
-      <div className="flex flex-col gap-3">
-        <nav aria-label="Family" className="flex flex-wrap items-center gap-1">
-          <span className="mr-2 font-mono text-xs text-muted-foreground uppercase">
-            Family
-          </span>
-          {tones.map((t) => (
-            <Link
-              key={t}
-              href={href({ tone: t === style.tone ? null : t })}
-              className={cn(
-                pill(t === family),
-                "flex items-center gap-2 capitalize"
-              )}
-            >
-              <span
-                className="size-2.5 rounded-sm"
-                style={{ background: `var(--qd-color-${t}-500)` }}
-              />
-              {t}
-            </Link>
-          ))}
-        </nav>
-        {/* The home page with every graphic in the style and family picked here (home-preview.tsx, 2026-12-01). */}
-        <div>
-          <HomePreview style={style} tone={family} />
-        </div>
-      </div>
       <ul className="flex flex-col gap-12">
         {articleFigures.map(({ id, name, family: kind, source, Figure }) => (
           <li key={id} className="flex flex-col gap-3">

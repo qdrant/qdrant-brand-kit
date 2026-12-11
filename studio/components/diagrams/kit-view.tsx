@@ -1,71 +1,25 @@
 "use client"
 
-import Link from "next/link"
-
-import { cn } from "@qdrant/design-system/lib/utils"
 import {
   brands,
   defaultStyle,
   kitParts,
   kitPartsMore,
-  tones,
-  type Tone,
 } from "@qdrant/diagrams/kit"
 
 import { BrandCollection } from "./brand-collection"
-import { HomePreview } from "./home-preview"
 import { InteractiveExample } from "./interactive-example"
 import { PartsCatalog } from "./parts-catalog"
 import { SpecimenPlate } from "./specimens"
 
-const pill = (on: boolean) =>
-  cn(
-    "rounded-md px-3 py-1.5 text-sm hover:bg-muted",
-    on ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"
-  )
-
-// The Kit tab: the marks on one sheet, then every composite part on its own example, in Plated, the default style (no
-// style switch since 2026-12-11, design lead), in any family (Plated's own unless one is picked).
-export function KitView({ tone }: { tone?: Tone }) {
+// The Kit tab: the marks on one sheet, then every composite part on its own example, in Plated, the default style, in
+// its own family. No style or family switch and no home preview since 2026-12-11 (design lead): diagrams use every
+// color by what it means, not one family.
+export function KitView() {
   const style = defaultStyle
-  const family = tone ?? style.tone
-  const href = (next: { tone?: Tone | null }) => {
-    const q = new URLSearchParams()
-    const t = next.tone === null ? undefined : (next.tone ?? tone)
-    if (t) q.set("tone", t)
-    const out = q.toString()
-    return `/diagrams/kit${out ? `?${out}` : ""}`
-  }
+  const family = style.tone
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-3">
-        <nav aria-label="Family" className="flex flex-wrap items-center gap-1">
-          <span className="mr-2 font-mono text-xs text-muted-foreground uppercase">
-            Family
-          </span>
-          {tones.map((t) => (
-            <Link
-              key={t}
-              href={href({ tone: t === style.tone ? null : t })}
-              className={cn(
-                pill(t === family),
-                "flex items-center gap-2 capitalize"
-              )}
-            >
-              <span
-                className="size-2.5 rounded-sm"
-                style={{ background: `var(--qd-color-${t}-500)` }}
-              />
-              {t}
-            </Link>
-          ))}
-        </nav>
-        {/* The home page with every graphic in the style and family picked here (home-preview.tsx, 2026-12-01). */}
-        <div>
-          <HomePreview style={style} tone={family} />
-        </div>
-      </div>
-
       <section className="flex flex-col gap-4">
         <div className="flex max-w-3xl flex-col gap-1">
           <h2 className="text-xl font-semibold">Marks</h2>

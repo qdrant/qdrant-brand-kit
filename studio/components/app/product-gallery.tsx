@@ -329,13 +329,6 @@ const containers: {
 function ContainersView({ themes, width }: { themes: Themes; width: Width }) {
   return (
     <div className="flex flex-col gap-10 overflow-auto p-6">
-      <p className="max-w-3xl text-sm text-muted-foreground">
-        Where a product screen sits on a website page: options to compare, not
-        decisions (design lead, 2026-11-30). Shown on the website&apos;s
-        surface, in data-web and the marketing context; the screens inside are
-        product UI, indigo. The containers live in
-        web/visuals/browser-window.tsx and product-frame.tsx.
-      </p>
       {containers.map((c) => (
         <section key={c.name} className="flex flex-col gap-3">
           <div className="flex flex-col gap-1">
@@ -374,14 +367,6 @@ function ContainersView({ themes, width }: { themes: Themes; width: Width }) {
 function WindowsView({ themes, width }: { themes: Themes; width: Width }) {
   return (
     <div className="flex flex-col gap-10 overflow-auto p-6">
-      <p className="max-w-3xl text-sm text-muted-foreground">
-        Looks for the browser window that holds a product screen on the website:
-        its frame and what sits around it, each after a site on Mobbin, in the
-        brand&apos;s palette and the website&apos;s lines. Options to compare,
-        not decisions (design lead, 2026-11-30). The glass frame, W-02&apos;s
-        without its backdrop, is the website&apos;s since 2026-12-01. The looks
-        live in web/visuals/window-looks.tsx, the frames in browser-window.tsx.
-      </p>
       {windowLooks.map((look) => (
         <section key={look.code} className="flex flex-col gap-3">
           <div className="flex flex-col gap-1">

@@ -576,29 +576,16 @@ function WorldView({ world }: { world: PageWorld }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-10 p-8">
       <header className="flex flex-col gap-4">
-        <div className="flex max-w-3xl flex-col gap-2">
-          <p className="font-mono text-xs text-muted-foreground uppercase">{world.group}</p>
-          <h1 className="text-2xl font-semibold">{world.name}</h1>
-          <p className="text-sm text-muted-foreground">
-            Rebuilt from the section library, with the live page&apos;s copy, and a few patterns placed far apart so the
-            page breathes. These are trials, not decisions.
-          </p>
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
-            <span>
-              {versions.length} {versions.length === 1 ? "version" : "versions"} · {saved.length}{" "}
-              {saved.length === 1 ? "favorite" : "favorites"} · {sectionKeys(world).length} sections
-            </span>
-            <a
-              href={world.source}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 underline-offset-2 hover:text-foreground hover:underline"
-            >
-              {world.source.replace(/^https:\/\//, "")}
-              <ExternalLinkIcon className="size-3" strokeWidth={1.5} />
-            </a>
-          </p>
-        </div>
+        {/* No heading or intro (design lead, 2026-12-11): the sidebar names the page; the live page it rebuilds. */}
+        <a
+          href={world.source}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex w-fit items-center gap-1 font-mono text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+        >
+          {world.source.replace(/^https:\/\//, "")}
+          <ExternalLinkIcon className="size-3" strokeWidth={1.5} />
+        </a>
         <Choice label="Themes" value={themes} onChange={setThemes} options={THEMES} />
         {world.gaps && world.gaps.length > 0 && (
           <details className="max-w-3xl rounded-lg border border-border px-4 py-3 text-sm">
