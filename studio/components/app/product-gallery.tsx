@@ -18,6 +18,8 @@ import {
 } from "@qdrant/web/visuals/product-frame"
 import { windowLooks } from "@qdrant/web/visuals/window-looks"
 
+import { subNavBar, subNavPill } from "@/components/sub-nav"
+
 // The App page (design lead, 2026-11-30): the product UI library (@qdrant/product). Screens: each screen as the
 // whole app, interactive, in dark and light (or one), at desktop or phone width; the side menu, tabs and rows move
 // between screens as in the product. Parts: each section of the UI that a card can show on its own. Containers: the
@@ -446,7 +448,7 @@ export function ProductGallery() {
   const [width, setWidth] = useParam<Width>("width", "desktop")
   return (
     <div className="flex h-[calc(100svh-3rem)] flex-col">
-      <header className="flex flex-wrap items-center gap-3 border-b px-4 py-2">
+      <header className={subNavBar}>
         <nav aria-label="App views" className="flex items-center gap-1">
           {views.map((v) => (
             <button
@@ -454,12 +456,7 @@ export function ProductGallery() {
               type="button"
               aria-current={view === v.value ? "page" : undefined}
               onClick={() => setView(v.value)}
-              className={cn(
-                "rounded-md px-3 py-1.5 text-sm hover:bg-muted",
-                view === v.value
-                  ? "bg-muted font-semibold text-foreground"
-                  : "text-muted-foreground"
-              )}
+              className={subNavPill(view === v.value)}
             >
               {v.label}
             </button>

@@ -1,19 +1,17 @@
 import type { CSSProperties, ReactNode } from "react"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { SubNav } from "@/components/sub-nav"
 import { TypeSpecimen } from "@/components/type-specimen"
 import {
-  creativeCount,
   creativeStyles,
   groups,
   styleOf,
   tabs,
   textStyles,
   weightNames,
-  type TabId,
 } from "@/lib/typography"
 
 import "../brand-components.css"
@@ -25,13 +23,6 @@ const SAMPLE = "High-Performance Vector Search at Scale"
 
 // A creative's canvas at its reference size: 1 canvas unit is 1px, so sizes read as the CSS writes them.
 const referenceCanvas = { "--qd-canvas-u": "1px" } as CSSProperties
-
-const intros: Record<"typeface" | "creatives", string> = {
-  typeface:
-    "Every text style in primitives/typography/typography.css that renders in this family, in each weight it comes in. The details are measured from each sample as it renders.",
-  creatives:
-    "The text in creatives and brand components, at each canvas shape's reference size. Shapes that share a size show once.",
-}
 
 export function generateStaticParams() {
   return tabs.map(({ id }) => ({ tab: id }))
@@ -49,48 +40,15 @@ export default async function TypographyTab({
   const current = tabs.find(({ id }) => id === tab)
   if (!current) notFound()
   const all = textStyles()
-  const countOf = (id: TabId) =>
-    id === "creatives"
-      ? creativeCount
-      : all
-          .filter((s) => s.typeface === id)
-          .reduce((n, s) => n + s.weights.length, 0)
   const kind = current.id === "creatives" ? "creatives" : "typeface"
 
   return (
-    <div className="flex flex-col gap-8 p-8">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Typography</h1>
-        <p className="max-w-2xl text-sm text-muted-foreground">
-          {intros[kind]}
-        </p>
-      </header>
-
-      <nav
-        aria-label="Typography"
-        className="flex flex-wrap items-center gap-1"
-      >
-        {tabs.map(({ id, label }) => (
-          <Link
-            key={id}
-            href={`/typography/${id}`}
-            aria-current={id === current.id ? "page" : undefined}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm hover:bg-muted",
-              id === "creatives" && "ml-3",
-              id === current.id
-                ? "bg-muted font-semibold text-foreground"
-                : "text-muted-foreground"
-            )}
-          >
-            {label}{" "}
-            <span className="font-mono text-xs text-muted-foreground">
-              {countOf(id)}
-            </span>
-          </Link>
-        ))}
-      </nav>
-
+    <>
+      <SubNav
+        label="Typography"
+        items={tabs.map(({ id, label }) => ({ href: `/typography/${id}`, label, active: id === current.id }))}
+      />
+      <div className="flex flex-col gap-8 p-8">
       {kind === "typeface" &&
         groups.map((group) => {
           const inGroup = all.filter(
@@ -158,7 +116,8 @@ export default async function TypographyTab({
         </Group>
       )}
 
-    </div>
+      </div>
+    </>
   )
 }
 

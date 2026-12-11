@@ -164,7 +164,4 @@ export const creativeStyles: CreativeStyle[] = [
   },
 ]
 
-export const creativeCount = creativeStyles.reduce(
-  (n, s) => n + s.shapes.length,
-  0
-)
+

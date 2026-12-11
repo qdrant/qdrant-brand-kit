@@ -6,12 +6,13 @@ import { usePathname } from "next/navigation"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { subNavPill } from "@/components/sub-nav"
 import { PageViewSwitch } from "@/components/web/page-view"
 import { webPageGroups, webPages, type WebPageGroup } from "@/lib/web-pages"
 
 // The Pages bar (design lead, 2026-12-02): Pages is its own item in the studio's top menu, out of Web, so its pages get
 // the bar under it. Group tabs (design lead, 2026-12-11; until then every group on the bar at once, five rows deep), in
-// the pills of the studio's other sub-menus (Design System, Diagrams). The first row has the pages outside a menu (Home,
+// the studio's sub-menu pills (components/sub-nav.tsx). The first row has the pages outside a menu (Home,
 // Pricing, Contact Us) as pages of their own and a tab for each group of lib/web-pages.ts, with no divider, in
 // `rowOrder` (design lead, 2026-12-11). The second row has the pages of the chosen tab, in 12px links, wrapping rather than
 // scrolling; with no tab chosen (on Home, Pricing or Contact Us) there's no second row. The tab of the open page is
@@ -49,12 +50,6 @@ const rowItems: RowItem[] = [
   return at(a) - at(b)
 })
 
-const pill = (on: boolean) =>
-  cn(
-    "block rounded-md px-3 py-1.5 text-sm whitespace-nowrap hover:bg-muted",
-    on ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"
-  )
-
 function PageLinks({ pages, pathname }: { pages: typeof webPages; pathname: string }) {
   return (
     <ul className="flex flex-wrap items-center gap-0.5">
@@ -87,7 +82,7 @@ export function PagesNav() {
   const current = groups.find(({ name }) => name === group)
 
   return (
-    <div className="flex flex-col gap-1 border-b px-4 py-1.5">
+    <div className="flex flex-col gap-1 border-b px-4 py-2">
       <div className="flex items-center gap-3">
         <nav aria-label="Pages and page groups" className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
           {rowItems.map((item) => {
@@ -98,7 +93,7 @@ export function PagesNav() {
                   key={item.page.href}
                   href={item.page.href}
                   aria-current={active ? "page" : undefined}
-                  className={pill(active)}
+                  className={subNavPill(active)}
                 >
                   {item.page.label}
                 </Link>
@@ -110,7 +105,7 @@ export function PagesNav() {
                 type="button"
                 aria-pressed={item.name === group}
                 onClick={() => setPicked({ pathname, group: item.name })}
-                className={pill(item.name === group)}
+                className={subNavPill(item.name === group)}
               >
                 {item.name}
               </button>

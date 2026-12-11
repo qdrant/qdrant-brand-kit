@@ -17,32 +17,22 @@ export const spaceTabs = [
   {
     id: "backgrounds",
     label: "Backgrounds",
-    intro:
-      "Full-bleed backgrounds for a section, behind the copy. Each frame shows where a heading and a button would sit, so you can judge them with content.",
   },
   {
     id: "signatures",
     label: "Signatures",
-    intro:
-      "One signature visual per page, the brand moment beside or under the copy. They explain vector search with the space metaphor: stars are vectors, routes are searches.",
   },
   {
     id: "surfaces",
     label: "Surfaces",
-    intro:
-      "Card surfaces for web sections. The effect lives in the surface around the content, never in the design system's components, which stay quiet.",
   },
   {
     id: "shaders",
     label: "Shaders",
-    intro:
-      "WebGL shaders for section backgrounds and surfaces: noise, dither, fields of dots and hexagons, in the palette and lit from above. Each frame shows where a heading and a button would sit. A shader holds its GPU context only while it's on screen.",
   },
   {
     id: "sections",
     label: "In a section",
-    intro:
-      "A few of the options put together on real sections, with the web layout, the type set and the design system's buttons. The copy is the studio's sample sentence and placeholders.",
   },
 ] as const
 
