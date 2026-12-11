@@ -371,19 +371,6 @@ export const blendDeploy = {
   ] as Feature[],
 }
 
-// The request and its scoring formula for the score-boosting tab: the shape from documentation/search/search-relevance.
-export const boostCode = `{
-  "prefetch": { "query": [0.2, 0.8, 0.1, 0.4], "limit": 50 },
-  "query": {
-    "formula": {
-      "sum": [
-        "$score",
-        { "max": [0.0, { "min": [1.0, "rating"] }] }
-      ]
-    }
-  }
-}`
-
 // Results (Daniel, Dec 10: "why us"): the Hybrid Cloud cards, each with a published case study (content/hybrid-cloud.ts).
 // Results for a generalist VP (PMM, 2026-12-10): one business outcome per card (revenue, productivity, cost), verbatim
 // from each case study. Customer proof gate, 2026-12-10: Tripadvisor (paid, contract, 5 live clusters, queried

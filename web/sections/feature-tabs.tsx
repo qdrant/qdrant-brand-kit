@@ -176,7 +176,9 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
   // tabs across the top"): the visual is the stage every tab builds on. The header, then the tags as a row of tabs, then
   // the active item's title, text and links beside the stage, which shows the item's own visual (the stage in that
   // item's state) or the section's. One viewport at 1440x900.
-  if (layout === "top" && visual) {
+  // With `stage` (proposal, PMM 2026-12-10, Meina: the search features as one story): the stage stays mounted beside the
+  // text and takes the active tab, in place of any item's own visual.
+  if (layout === "top" && (visual || stage)) {
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-8">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={header.layout} />
@@ -206,7 +208,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                 </ArrowLink>
               ))}
             </div>
-            <TabMedia item={current?.visual ? current : { title: header.title, visual }} end />
+            <TabMedia item={stage ? { title: header.title, visual: stage(active) } : current?.visual ? current : { title: header.title, visual }} end />
           </div>
         </div>
       </Section>

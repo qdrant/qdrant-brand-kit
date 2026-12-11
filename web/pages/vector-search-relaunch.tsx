@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { agentSkillsCode, blendBuilders, blendCta, blendDeploy, blendHero, blendResearch, blendResults, boostCode, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, researchCode, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { agentSkillsCode, blendBuilders, blendCta, blendDeploy, blendHero, blendResearch, blendResults, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, researchCode, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -18,9 +18,9 @@ import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
 import { CaseStudies } from "../sections/case-studies"
 import { Steps } from "../sections/steps"
-import { HnswStage } from "../visuals/engine"
 import { DeployStage } from "../visuals/diagrams/deploy-stage"
-import { FilteringDiagram, InferenceDiagram, WebUi } from "../visuals/home"
+import { SearchStage } from "../visuals/diagrams/search-stage"
+import { InferenceDiagram, WebUi } from "../visuals/home"
 import {
   CompressionInAction,
   FilterCode,
@@ -74,21 +74,6 @@ export function VectorSearchRelaunchPage() {
     <FlipVisual key="compression" faces={[{ label: "Code", node: <QueryCode code={queryCode.turbo} title="PUT /collections/products" /> }, { label: "In action", node: <CompressionInAction /> }]} />,
     <PipnnInAction key="pipnn" />,
   ]
-  // The Blended tabs (Dec 10, 3pm, Neil: the features built on HNSW, in one viewport): one HNSW stage, showing what the
-  // selected feature does on the walk, with its request one click away (Meina, Dec 10: "doesn't make sense
-  // organizationally"). Each feature's own views follow the walk (Meina, Dec 10): its results demo as "In Action"
-  // (filtering's concept diagram too, at the stage's height), then its request as "Code". HNSW, the home tab, is the
-  // plain walk.
-  const stageCode = (code: string) => ({ label: "Code", node: <CodePanel title="POST /collections/products/points/query" code={code} language="json" className="w-full rounded-none border-0" /> })
-  const inAction = (node: React.ReactNode) => ({ label: "In Action", node: <div className="w-full">{node}</div> })
-  const blendTabVisuals: Record<string, React.ReactNode> = {
-    hnsw: <HnswStage mode="walk" />,
-    "hybrid-search": <HnswStage mode="hybrid" faces={[inAction(<ResultsDemo {...hybridDemo} />), stageCode(queryCode.hybrid)]} />,
-    filtering: <HnswStage mode="filter" faces={[{ label: "Concept", node: <div className="w-[500px] max-w-full"><FilteringDiagram /></div> }, inAction(<ResultsDemo {...filterDemo} />), { label: "Code", node: <FilterCode /> }]} />,
-    "score-boosting": <HnswStage mode="boost" faces={[inAction(<ResultsDemo {...rerankDemo} start={1} />), stageCode(boostCode)]} />,
-    mmr: <HnswStage mode="mmr" faces={[inAction(<ResultsDemo {...rerankDemo} />), stageCode(queryCode.mmr)]} />,
-    multivectors: <HnswStage mode="walk" faces={[inAction(<ResultsDemo {...multivectorDemo} />), stageCode(queryCode.multivector)]} />,
-  }
   // The research rows added Dec 10 (PMM): code from the docs (content: researchCode), then the published results.
   const researchVisuals: Record<string, React.ReactNode> = {
     "relevance-feedback": <FlipVisual faces={[{ label: "Code", node: <QueryCode code={researchCode.relevanceFeedback} /> }, { label: "In action", node: <RelevanceFeedbackInAction /> }]} />,
@@ -153,12 +138,14 @@ export function VectorSearchRelaunchPage() {
             })}
           />
           {/* (Neil, Dec 10 3pm): HNSW at the core, the search features built on it, as tabs across the top in one
-              viewport, the cloud page's pattern; the HNSW walk is the stage each tab changes (Meina, Dec 10). */}
+              viewport, the cloud page's pattern; the HNSW walk is the stage each tab changes (Meina, Dec 10).
+              (Meina, Dec 10, approved): one story that zooms inward from the index to one result (search-stage.tsx), with
+              no view toggle and no Code view; the Filtered frame plays the pre- and post-filtering concept, then the walk. */}
           <FeatureTabs
             layout="top"
-            visual={<HnswStage mode="walk" />}
             header={{ title: buildingBlocks.title, description: buildingBlocks.description, layout: "split" }}
-            items={buildingBlocks.items.map((item) => ({ ...item, visual: blendTabVisuals[item.id!] }))}
+            items={buildingBlocks.items}
+            stage={(active) => <SearchStage active={active} />}
           />
           {/* (Neil, Dec 10): deployment in one viewport for the platform team. (Meina, Dec 10): its points as vertical
               tabs that rotate beside one deploy stage, a layer per tab (proposal for the design lead).
@@ -167,7 +154,7 @@ export function VectorSearchRelaunchPage() {
           <FeatureTabs
             layout="vertical"
             autoplay={7500}
-            autoplayDelay={4000}
+            autoplayDelay={3000}
             header={blendDeploy.header}
             items={blendDeploy.items}
             stage={(active) => <DeployStage active={active} />}
@@ -176,7 +163,7 @@ export function VectorSearchRelaunchPage() {
               the active item's text on the left, its visual on the right. No autoplay. */}
           {(() => {
             const items = blendResearch.rows.map((row, i) => ({ ...row, visual: researchVisuals[row.id!] ?? tabVisuals[i + 4] }))
-            return <FeatureTabs layout="top" visual={items[0]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} items={items} />
+            return <FeatureTabs layout="top" visual={items[0]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
           })()}
           <CaseStudies header={{ title: blendResults.title }} items={blendResults.items} />
         </>

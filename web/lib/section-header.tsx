@@ -42,7 +42,8 @@ export function SectionHeader({
   description?: React.ReactNode
   actions?: React.ReactNode
   align?: "left" | "center"
-  layout?: "stacked" | "split" | "action"
+  // "action-top" (proposal, PMM, Meina, 2026-12-10): the action layout with the action level with the title, not the text's last line
+  layout?: "stacked" | "split" | "action" | "action-top"
   as?: "h1" | "h2" | "h3"
   className?: string
 }) {
@@ -93,9 +94,9 @@ export function SectionHeader({
     )
   }
 
-  if (shape === "action") {
+  if (shape === "action" || shape === "action-top") {
     return (
-      <div className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
+      <div className={cn("flex flex-col gap-6 md:flex-row md:justify-between", shape === "action-top" ? "md:items-start" : "md:items-end", className)}>
         <div className={cn("flex flex-col gap-4", box ?? "max-w-2xl", wide && "md:flex-1")}>
           {kickerEl}
           <Heading className={cn(titleClass, titleWidth)}>{whole(title)}</Heading>

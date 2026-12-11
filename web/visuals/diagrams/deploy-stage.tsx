@@ -56,7 +56,7 @@ const W = 760
 const H = 380
 // (Meina, Dec 10, approved): the rest frame holds about 4 s on load; FeatureTabs' autoplayDelay on the page matches it,
 // so the first tab lights up as its layer builds.
-const REST = 4 // the rest frame's hold on first load, before the first tab's layer
+const REST = 3 // (Meina, Dec 10: a touch faster than 4 s) the rest frame's hold on first load, before the first tab's layer
 const DIM = 0.4
 
 type Box = { x: number; y: number; w: number; h: number }
