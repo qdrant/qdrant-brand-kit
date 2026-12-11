@@ -109,7 +109,7 @@
       "More than two elements is fine if Claude composes them editorially in at most three depth layers (visual designer, 2026-12-08).",
       "New poses of the same character are allowed: same suit, helmet and colors, proportional to the character, anatomically correct movement (visual designer, 2026-12-08)."
     ],
-    "composition": "clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details",
+    "composition": "clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere",
     "topic": {
       "rule": "Every subject is about space, technology, data or vectors. Nothing unrelated (instruments, plants, animals, food, furniture, everyday scenes), even next to the astronaut (visual designer, 2026-12-08).",
       "keywords": [

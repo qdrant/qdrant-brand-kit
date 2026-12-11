@@ -18,7 +18,7 @@ Design Lab is the Sunburst API and nothing else, for the Sci-Fi imagery and for 
 ```json
 {
   "style": "scifi",
-  "prompt": "Exactly the character from image 1 and 2, floating near a satellite, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks.",
+  "prompt": "Exactly the character from image 1 and 2, floating near a satellite, dark navy sky with sparse stars, 35mm camera, low angle perspective shot, editorial crop, clean minimal composition with realistic proportions and scale, no more than three depth layers, few elements with clean details, no text, letters or numbers anywhere, masculine energy. The whole image should be in the style of image 3, with indigo flare leaks.",
   "references": [
     { "n": 1, "id": "CHR-03", "role": "character", "path": "references/character/CHR-03.png" },
     { "n": 2, "id": "CHR-02", "role": "character", "path": "references/character/CHR-02.png" },
