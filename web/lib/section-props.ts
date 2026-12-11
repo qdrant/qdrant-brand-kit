@@ -6,4 +6,6 @@ export type HeaderProps = {
   title: string
   description?: string
   action?: Link
+  // proposal (PMM, Meina, 2026-12-10): "split" puts the text beside the title from lg. Read by FeatureTabs' top layout.
+  layout?: "stacked" | "split"
 }

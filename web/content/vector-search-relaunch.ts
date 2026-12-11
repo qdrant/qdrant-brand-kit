@@ -7,7 +7,7 @@
 // source binary from managed cloud to Qdrant Edge), release notes 1.15 to 1.20.1 with dates from GitHub releases,
 // the TurboQuant article, the MMR docs, and the PiPNN blog post (Nov 27, 2026).
 
-import { deployChooser, type Feature } from "./sections"
+import type { Feature } from "./sections"
 import type { CaseStudy } from "./conversion"
 import type { Link } from "./site"
 
@@ -15,13 +15,6 @@ import type { Link } from "./site"
 // type lives here and the page shows the timeline as the feature grid's index rows.
 type Release = { version: string; date: string; title?: string; changes: { kind: string; text: string }[]; links: Link[] }
 
-
-// Dec 10 (Meina): Serverless joins the row after Managed Cloud, in the Jan 4 launch terms Daniel set ("Early Access",
-// "same Query API"), from the Serverless page's own line (content/serverless.ts). Swap in Daniel's copy when it lands.
-const serverlessPoint = {
-  label: "Serverless (Early Access):",
-  text: "Create a collection, load vectors, and search on the same Query API, while Qdrant plans the capacity and scaling.",
-}
 
 export const vectorHero = {
   title: "The Vector Search Engine That Ships Retrieval Research",
@@ -153,18 +146,23 @@ export const blendHero = {
   // Neil and Daniel: vector-first, for any kind of information. The second sentence stays short ("leave it for now").
   description:
     "Every app and agent has to retrieve the right data for each question it asks. Qdrant is vector-first and composable: combine its building blocks into the retrieval each question needs.",
-  note: { text: "New to vector search?", link: { label: "Use Qdrant's Quickstart", href: "/documentation/cloud-quickstart/" } },
+  // (copy pass, Dec 10): Talk to Our Team dropped, one CTA in the hero (sellucation rule 2, Neil's "one quiet CTA");
+  // note label to the standard quickstart shape (sellucation rule 11, Daniel: standard labels).
+  secondary: undefined,
+  note: { text: "New to vector search?", link: { label: "Try Qdrant Cloud in the Quickstart", href: "/documentation/cloud-quickstart/" } },
 }
 
 // Dec 10, 3pm review: Neil's title, word for word. "Each data question has a different need" (users and agents ask
-// different questions); less pitch. One viewport: the six shapes on the home page's hexagon, one line each, in turn.
+// different questions); less pitch. One viewport: the workload radial (searchShapeUseCases below). The items' text and
+// query lines aren't shown on this page.
 export const searchShapes = {
   tag: "Search Workloads",
   title: "Search Comes in Every Shape and Size",
   description:
     "Users and agents ask their data different kinds of questions, and each kind has a different retrieval need. Qdrant is vector-first because vectors can carry all of them: sparse vectors for keywords, dense vectors for meaning, and multimodal vectors for images and text.",
   // The "why vectors" beat (Neil and Daniel, Dec 10, 3pm: why vector-first, without explaining embedding models).
-  link: { label: "Read What a Vector Database Is", href: "/articles/what-is-a-vector-database/" },
+  // (copy pass, Dec 10): label to the Article shape (gaps review; sellucation rule 11).
+  link: { label: "Read the Vector Database Article", href: "/articles/what-is-a-vector-database/" },
   items: [
     // (lint, Dec 10): model id casing "Qdrant/bm25" → "qdrant/bm25", as in the docs' Query API requests → /documentation/inference/inference-bm25/
     { icon: "Type", title: "Keyword Search", text: "Match exact terms, such as product codes, names, and error messages.", query: ['"using": "title-bm25"', '"query": { "text": "ERR-4417", "model": "qdrant/bm25" }'] },
@@ -173,23 +171,35 @@ export const searchShapes = {
     { icon: "Filter", title: "Filtered Search", text: "Narrow results by price, date, location, tenant, or any other metadata.", query: ['"filter": { "must": [{ "key": "price", "range": { "lte": 100 } }] }'] },
     // (lint, Dec 10): "mmr" alone is not a valid query; it sits beside "nearest" → /documentation/search/search-relevance/
     { icon: "ArrowDownWideNarrow", title: "Reranked Search", text: "Order the top results by business rules, freshness, or variety.", query: ['"query": { "nearest": [0.2, 0.1, 0.9],', '"mmr": { "diversity": 0.5, "candidates_limit": 100 } }'] },
-    { icon: "Bot", title: "Agentic Search", text: "Run many searches for one task, each shaped by the step before it.", query: ['POST /collections/{name}/points/query/batch'] },
+    // (Meina, Dec 10): batch query swapped for relevance feedback, the one request feature Qdrant ties to agent retrieval
+    // (blog/2025-recap, "Advanced Agent Retrieval"): "Use any feedback model to assign a relevance score to the top X search
+    // results" and it "distills signals from current search results into the next retrieval iteration" → /documentation/search/search-relevance/
+    { icon: "Bot", title: "Agentic Search", text: "Score the top results with any model, and feed those scores into the next search.", query: ['"query": { "relevance_feedback": { "target": [0.1, …],', '"feedback": [{ "example": 111, "score": 0.68 }, …] } }'] },
   ] as (Feature & { query: string[] })[],
 }
 
-// (proposal, Meina, Dec 10): the home hero's hexagon, axes = search types, presets = Vector Space Day keynote use cases
-// (the "same primitive, pushed further" slide; its fourth, retrieval at the edge, is where it runs, not a search mix).
-// Each value is how much the use case leans on that search type, in the order of searchShapes.items.
-// ponytail: values are illustrative emphasis, not measured; the config lines are real Query API lines from the docs:
-// agentic memory, a tenant filter (manage-data/multitenancy) and the batch query API (search/search); retrieval that
-// learns, the relevance feedback query (search/search-relevance); truly multimodal, a text query against the image
-// vector through Cloud Inference (embeddings/qdrant-cloud-inference).
+// (Meina, Dec 10): the home hero's hexagon, on its axes (Accuracy, Latency, Throughput, Cost, Footprint, Freshness, as in
+// the Vector Space Day 2026 keynote's "Every Workload Wants Something Different"), with the keynote's six workloads as the
+// "Tune for" presets, names verbatim and in the slide's reading order. Values: read off the slide's radar charts,
+// rounded to .35 / .75 / 1 and put in the home axis order. Illustrative, not measured; no caption (Meina, Dec 10). A measured
+// version is parked for Neil and Daniel. Config: the features each workload's Query API request uses, from the docs
+// (checked Dec 10): bm25 prefetch → /documentation/inference/inference-bm25/; rrf, multi-stage and full-vector rescoring
+// → /documentation/search/hybrid-queries/; filter → /documentation/search/filtering/; recommend →
+// /documentation/search/explore/; relevance_feedback → /documentation/search/search-relevance/#relevance-feedback (tied
+// to agents by blog/2025-recap, "Advanced Agent Retrieval"); CLIP text into the image vector →
+// /documentation/embeddings/qdrant-cloud-inference/.
 export const searchShapeUseCases = {
-  axes: searchShapes.items.map((s) => s.title.split(" ")[0]!),
+  axes: ["Accuracy", "Latency", "Throughput", "Cost", "Footprint", "Freshness"],
   presets: [
-    { name: "Agentic Memory", values: [0.5, 0.9, 0.3, 0.92, 0.4, 0.96], config: ['"filter": { "must": [{ "key": "group_id", "match": { "value": "user_1" } }] }', "POST /collections/{name}/points/query/batch"] },
-    { name: "Retrieval That Learns", values: [0.4, 0.86, 0.32, 0.45, 0.96, 0.6], config: ['"relevance_feedback": { "target": [0.1, 0.9, 0.23, ...] }', '"feedback": [{ "example": 111, "score": 0.68 }]'] },
-    { name: "Truly Multimodal", values: [0.3, 0.8, 0.96, 0.5, 0.55, 0.4], config: ['"using": "image"', '"query": { "text": "red leather boots",', '"model": "qdrant/clip-vit-b-32-text" }'] },
+    { name: "RAG & Assistants", values: [1, 0.75, 0.35, 0.35, 0.35, 0.75], config: ['"prefetch": [{ "using": "bm25", … }, { "using": "text", … }]', '"query": [[0.1, 0.2, …], [0.2, 0.1, …]],', '"using": "colbert"'] },
+    { name: "Product Search", values: [0.75, 1, 1, 0.75, 0.35, 0.75], config: ['"prefetch": [{ "using": "bm25", … }, { "using": "text", … }]', '"query": { "rrf": {} },', '"filter": { "must": { "key": "brand", "match": … } }'] },
+    { name: "Recommendations", values: [0.75, 0.75, 1, 0.75, 0.75, 1], config: ['"query": { "recommend": {', '"positive": [100, 231], "negative": [718] } },', '"filter": { "must": { "key": "city", "match": … } }'] },
+    // (copy pass, Dec 10, gaps review): Agent Memory swapped from relevance feedback to the docs' memory pattern:
+    // articles/agentic-rag ("apply a recency boost at query time with decay functions"; store a tenant field, index it,
+    // filter on it), formula shape from search/search-relevance (exp_decay on a datetime_key). Values unchanged.
+    { name: "Agent Memory", values: [0.75, 1, 0.75, 0.35, 0.35, 1], config: ['"query": { "formula": { "sum": ["$score", { "exp_decay": {', '"x": { "datetime_key": "update_time" }, … } }] } },', '"filter": { "must": { "key": "user_id", "match": … } }'] },
+    { name: "Multimodal Similarity", values: [1, 0.75, 0.75, 0.75, 1, 0.35], config: ['"query": { "text": "red leather boots",', '"model": "qdrant/clip-vit-b-32-text" },', '"using": "image"'] },
+    { name: "Large-scale Archive", values: [0.75, 0.35, 1, 1, 1, 0.35], config: ['"prefetch": { "using": "mrl_byte", "limit": 1000, … },', '"query": [0.01, 0.299, 0.45, …],', '"using": "full"'] },
   ],
 }
 
@@ -203,14 +213,15 @@ export const searchShapeUseCases = {
 // ops-configuration/running-with-gpu; cloud/create-cluster). TurboQuant (1.18, datatypes in 1.20) is a Google Research
 // algorithm Qdrant ships with its own extensions (articles/turboquant-quantization); PiPNN (1.20.1) is shown in the research
 // section below. Headings lead with a noun, not an action verb (Neil, Dec 10; overrides the house imperative rule on this page).
+// (full copy pass, Dec 10, pmm-toolkit "Page that teaches and sells"): description's "Pick a layer…" sentence cut (review-lens 1).
 export const engineCore = {
   title: "Qdrant Is Built From Scratch at Every Layer",
   description:
-    "Qdrant builds each layer of its engine itself, from the Query API at the top to the Rust core at the bottom. Pick a layer to see what it does and where to read more.",
+    "Qdrant builds each layer of its engine itself, from the Query API at the top to the Rust core at the bottom.",
 }
 
 // (Meina, Dec 10): one viewport per layer like the cloud page's stack; Neil Dec 10 3pm: from scratch at every layer.
-// Tabs follow LAYERS in visuals/home-relaunch.tsx, top to bottom; `title` must match a layer's name (it lights the stack).
+// Rows of FeatureTabs' "stack" layout, top to bottom as LAYERS in visuals/home-relaunch.tsx; `title` must match a layer's name (its icon and detail line).
 // Facts: search/hybrid-queries (prefetch, RRF and DBSF fusion, formulas), search/search-relevance (MMR); search/search
 // "Query Planning" and search-design/vector-search-filtering (cardinality from payload indexes, per segment);
 // manage-data/indexing, articles/dedicated-vector-search, ops-configuration/running-with-gpu, cloud/create-cluster
@@ -218,47 +229,139 @@ export const engineCore = {
 // 1.13), articles/turboquant-quantization, ops-configuration/memory-tiers; installation ("written in Rust and can be
 // compiled into a binary executable"), articles/why-rust (now blog/why-rust: no garbage collector), the Qdrant Edge launch
 // post (the same engine as an embedded, in-process library), blog/vector-space-day-2026-recap.
+// (copy pass, Dec 10): Query layer was too dense for Neil's newcomer reader; prefetch defined in a clause ("a prefetch
+// runs a search and passes its candidates to the main query", search-tuning/hybrid-search) and fusion said as what it
+// does, by rank or by normalized score (DBSF "normalizes scores based on their statistical distribution",
+// faq/qdrant-fundamentals); the RRF and DBSF names live in the Hybrid tab. Execution's second link relabeled, since the
+// Filtered Search tab carries "Read the Filtering Guide" (sellucation rule 11). Layer headings to Title Case, no
+// periods (house rule). Indexes: active voice, and the HNSW explanation left to the HNSW tab (one home per idea); the
+// layer now says what Qdrant adds, filterable HNSW's extra links (articles/dedicated-vector-search, blog/filtered-vector-search-acorn).
+// Rust Core: "without a garbage collector" → "full control over memory, which keeps Qdrant's memory use low"
+// (additive-framing; articles/why-rust: "complete control over stack and heap", "keep memory profile low").
+// Storage first sentence split, Execution verb and object brought together, Oxford comma (CLARITY chain).
+// (full copy pass, Dec 10): Query, Execution, Indexes, Storage, Rust Core to imperative or Qdrant as subject (imperative-voice);
+// Execution "skips points that fail" → "keeps only the points that pass" (additive-framing), payload defined once (write-clearly);
+// Storage heading "Gridstore, TurboQuant, and Memory Tiers" → noun-led gain (headings-and-tables 1, 8; tag and detail line keep the names);
+// Indexes' extra-links mechanism left to the Filtered Search tab (linear-flow 4); "pinned/cold" said plainly (write-clearly).
 export const engineLayers = [
-  { title: "Query", heading: "Queries built in stages.", text: "A Query API call nests prefetches, each with its own vector and filter, then fuses their results with RRF or DBSF, rescores them with a formula, or diversifies them with MMR. The search features further down all run through it.", link: { label: "Learn More About the Query API", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Universal Query Release Notes", href: "/blog/qdrant-1.10.x/" }] },
-  { title: "Execution", heading: "A search plan for every segment.", text: "For a filtered query, the query planner estimates from the payload indexes how many points match, segment by segment. When few match, it scores them straight from the payload index; when many match, it walks the filterable HNSW graph and skips points that fail the filter.", link: { label: "Learn More About Query Planning", href: "/documentation/search/search/#query-planning" }, links: [{ label: "Read the Filtering Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
-  { title: "Indexes", heading: "Filterable HNSW, built on CPUs or GPUs.", text: "Dense vectors are indexed with HNSW, a graph in layers that keeps search fast as the data grows, which Qdrant adapts to filters; sparse vectors get an exact index of their own, similar to an inverted index. Qdrant's own GPU indexing builds the HNSW graph through Vulkan on NVIDIA, AMD or Intel GPUs when you self-host; on Qdrant Cloud, GPU indexing runs on AWS.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" }, links: [{ label: "Learn More About GPU Indexing", href: "/documentation/ops-configuration/running-with-gpu/" }, { label: "Read the Filterable HNSW Article", href: "/articles/filtrable-hnsw/" }] },
-  { title: "Storage", heading: "Gridstore, TurboQuant and memory tiers.", text: "Since 1.13, payloads and sparse vectors live in Gridstore, Qdrant's own key-value store, in place of RocksDB, whose compaction caused random latency spikes. TurboQuant compresses vectors, and memory tiers set what stays in RAM, such as quantized vectors pinned in RAM with the originals cold on disk.", link: { label: "Learn More About Memory Tiers", href: "/documentation/ops-configuration/memory-tiers/" }, links: [{ label: "Read the Gridstore Article", href: "/articles/gridstore-key-value-storage/" }, { label: "Read the TurboQuant Article", href: "/articles/turboquant-quantization/" }] },
-  { title: "Rust Core", heading: "An engine written in Rust.", text: "Rust gives memory safety and control without a garbage collector. The same Qdrant engine compiles into a server binary and, as Qdrant Edge, into a library that runs inside your application.", link: { label: "Learn More About Qdrant Edge", href: "/documentation/edge/" }, links: [{ label: "Read Why Qdrant Chose Rust", href: "/blog/why-rust/" }, { label: "Read the Vector Space Day 2026 Recap", href: "/blog/vector-space-day-2026-recap/" }] },
+  { title: "Query", heading: "Queries Built in Stages", text: "Start a Query API call with several searches, called prefetches, each with its own vector and filter. Then fuse their results by rank or by normalized score, rescore them with a formula, or diversify them with MMR. Every search feature further down this page runs through the Query API.", link: { label: "Learn More About the Query API", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Universal Query Release Notes", href: "/blog/qdrant-1.10.x/" }] },
+  { title: "Execution", heading: "A Search Plan for Every Segment", text: "For a filtered query, Qdrant plans the search segment by segment: it uses the indexes on the payload, the metadata stored with each vector, to estimate how many points match. When few match, it scores them straight from the payload index; when many match, it walks the filterable HNSW graph and keeps only the points that pass the filter.", link: { label: "Learn More About Query Planning", href: "/documentation/search/search/#query-planning" }, links: [{ label: "Read the Filtered Search Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
+  { title: "Indexes", heading: "Filterable HNSW Built on CPUs or GPUs", text: "Qdrant indexes dense vectors with filterable HNSW, its own adaptation of HNSW for filtered search. Qdrant gives sparse vectors an exact index of their own, similar to an inverted index. It also builds the HNSW graph on GPUs with its own GPU indexing: through Vulkan on NVIDIA, AMD, or Intel GPUs when you self-host, and on AWS in Qdrant Cloud.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" }, links: [{ label: "Learn More About GPU Indexing", href: "/documentation/ops-configuration/running-with-gpu/" }, { label: "Read the Filterable HNSW Article", href: "/articles/filtrable-hnsw/" }] },
+  { title: "Storage", heading: "Storage Sized to Your Memory Budget", text: "Since 1.13, Qdrant keeps payloads and sparse vectors in Gridstore, its own key-value store. Gridstore replaced RocksDB, whose compaction caused random latency spikes. Compress vectors with TurboQuant, and use memory tiers to set what stays in RAM, such as compressed vectors kept in RAM and the originals on disk.", link: { label: "Learn More About Memory Tiers", href: "/documentation/ops-configuration/memory-tiers/" }, links: [{ label: "Read the Gridstore Article", href: "/articles/gridstore-key-value-storage/" }, { label: "Read the TurboQuant Compression Article", href: "/articles/turboquant-quantization/" }] },
+  { title: "Rust Core", heading: "An Engine Written in Rust", text: "Qdrant uses Rust for memory safety and full control over memory, which keeps its footprint low. The same Qdrant engine compiles into a server binary and, as Qdrant Edge, into a library that runs inside your application.", link: { label: "Learn More About Qdrant Edge", href: "/documentation/edge/" }, links: [{ label: "Read Why Qdrant Chose Rust", href: "/blog/why-rust/" }, { label: "Read the Vector Space Day 2026 Recap", href: "/blog/vector-space-day-2026-recap/" }] },
 ]
 
 // Dec 10, 3pm review (Neil): hybrid, filtered search, score boosting and MMR are built on the HNSW core; the longest
 // section, as tabs in one viewport (the cloud page's tab pattern). Multivectors stay as the last tab. The customer
 // line left this section: proof sits toward the bottom (Neil, Dec 10). Facts as in the header note above, plus
 // documentation/search/search-relevance (formulas, decay) and the 1.15 release (MMR).
+// (copy pass, Dec 10, gaps review): HNSW tab "On that walk" → "On that graph": when few points match, the planner
+// scores them from the payload index and skips the walk (search-design/vector-search-filtering). Hybrid tab names its
+// fusion options, RRF and DBSF (search/hybrid-queries). Filtered tab names nested, geo and facet filtering (Neil's
+// outline) as the docs state them: nested object filters check conditions per array element
+// (search-design/vector-search-filtering); geo radius, bounding box and polygon (search/filtering); facets count the
+// points per payload value (the 1.12 and 1.19 releases). Hybrid's long sentence split, "beside" → "alongside"
+// (CLARITY chain); "Read Rethink Reranking" → "Read the Rethink Reranking Post" (review-lens 5, standard labels).
+// (full copy pass, Dec 10): description and MMR to the imperative (imperative-voice); Hybrid opens on a picturable
+// example, "such as a product code" (meina-voice move 3). Filtered tab untouched (Neil 00:19:01).
 export const buildingBlocks = {
   title: "Search Features Built on the Graph Index",
   description:
-    "The Query API mixes these features from one query to the next, so an agent can recompose its search at every step.",
+    "Mix these features in the Query API from one query to the next, so an agent can recompose its search at every step.",
   // (lint, Dec 10): "each feature works on the same index" was wrong for hybrid: sparse vectors and BM25 use their own index → /documentation/manage-data/indexing/
   items: [
-    { id: "hybrid-search", tag: "Hybrid Search", title: "Meaning Added to Keyword Search", text: "Keyword search matches words. Dense vector search matches meaning. Hybrid search runs both: a keyword search, with sparse vectors or BM25, beside a dense vector search, and Qdrant fuses the results into one ranking.", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Hybrid Search Guide", href: "/documentation/search-tuning/hybrid-search/" }] },
+    // The home tab (Meina, Dec 10): the plain HNSW walk every tab after it builds on. From the engine row (engineLayers,
+    // Indexes: "Dense vectors are indexed with HNSW, a graph in layers") and documentation/manage-data/indexing#vector-index
+    // ("Qdrant currently only uses HNSW as a dense vector index"; upper layers sparse, search starts at the top).
+    { id: "hnsw", tag: "HNSW", title: "A Graph Index That Keeps Search Fast as Data Grows", text: "Qdrant indexes dense vectors with HNSW, a graph in layers. It walks the graph from the sparse top layer down to the dense bottom layer, where the nearest neighbors are. On that graph, Qdrant builds filtered search, score boosting, MMR, and the dense half of hybrid search.", link: { label: "Learn More About the HNSW Index", href: "/documentation/manage-data/indexing/#vector-index" } },
+    { id: "hybrid-search", tag: "Hybrid Search", title: "Meaning Added to Keyword Search", text: "Keyword search matches exact words, such as a product code. Dense vector search matches meaning. Hybrid search runs a keyword search, with sparse vectors or BM25, alongside a dense vector search. Qdrant then fuses the results into one ranking with Reciprocal Rank Fusion (RRF) or Distribution-Based Score Fusion (DBSF).", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Hybrid Search Guide", href: "/documentation/search-tuning/hybrid-search/" }] },
     // (lint, Dec 10): hybrid tab, "Vector search" → "Dense vector search" (keyword search runs on sparse vectors too); /articles/hybrid-search/ redirects → /documentation/search-tuning/hybrid-search/
-    { id: "filtering", tag: "Filtered Search", title: "Filters Inside the Graph Walk", text: "Qdrant's filterable HNSW adds links between points that share a metadata value, so a filtered search still has a connected graph to walk to its nearest matches.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" }, links: [{ label: "Read the Filtering Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
+    { id: "filtering", tag: "Filtered Search", title: "Filters Inside the Graph Walk", text: "Post-filtering drops results after the search, so you can get fewer than you asked for. Pre-filtering scores every match, which takes time when many points match. Qdrant filters during the graph walk and adds links between points that share a metadata value, so a filtered search still reaches its nearest matches. Filter on nested objects or on a geo radius, bounding box, or polygon, and count the points per payload value with facets.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" }, links: [{ label: "Read the Filtering Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
+    // (page review, Dec 10, Neil 11:00 00:19:01): why pre- and post-filtering fail, from
+    // documentation/search-design/vector-search-filtering, "Filter During the Search, Not Before or After".
     // (lint, Dec 10): /articles/vector-search-filtering/ redirects → /documentation/search-design/vector-search-filtering/
-    { id: "score-boosting", tag: "Score Boosting", title: "Business Rules in the Score", text: "Write a formula into the query that boosts payload matches, reads stored scores such as ratings, and decays by recency.", link: { label: "Learn More About Score Boosting", href: "/documentation/search/search-relevance/" }, links: [{ label: "Read Rethink Reranking", href: "/blog/rethink-reranking/" }] },
-    { id: "mmr", tag: "MMR", title: "Variety in the Top Results", text: "Maximal Marginal Relevance trades some relevance for variety, so the top results show more than one kind of match.", link: { label: "Learn More About MMR", href: "/documentation/search/search-relevance/" }, links: [{ label: "Read the MMR Release Notes", href: "/blog/qdrant-1.15.x/" }] },
+    { id: "score-boosting", tag: "Score Boosting", title: "Business Rules in the Score", text: "Write a formula into the query that boosts payload matches, reads stored scores such as ratings, and decays by recency.", link: { label: "Learn More About Score Boosting", href: "/documentation/search/search-relevance/" }, links: [{ label: "Read the Rethink Reranking Post", href: "/blog/rethink-reranking/" }] },
+    { id: "mmr", tag: "MMR", title: "Variety in the Top Results", text: "Trade some relevance for variety with Maximal Marginal Relevance, so the top results show more than one kind of match.", link: { label: "Learn More About MMR", href: "/documentation/search/search-relevance/" }, links: [{ label: "Read the MMR Release Notes", href: "/blog/qdrant-1.15.x/" }] },
     { id: "multivectors", tag: "Multivectors", title: "Documents Scored on Their Best-Matching Parts", text: "Store several same-shaped vectors per point, such as the token vectors a ColBERT model outputs for one text. Qdrant then scores each document on the parts that match the query best.", link: { label: "Learn More About Multivectors", href: "/documentation/manage-data/vectors/#multivectors" }, links: [{ label: "Read the Late Interaction Article", href: "/articles/late-interaction-models/" }] },
     // (lint, Dec 10): multivectors tab, image and text embeddings are named vectors; multivectors are same-shaped (late interaction) → /documentation/manage-data/vectors/#multivectors
   ] as Feature[],
 }
 
-// Dec 10, 3pm review (Neil): deployment back as its own section, for platform engineers (sharding, multi-AZ,
-// multitenancy; Serverless as early access). Reverses the 11am fold into the engine section. Daniel's title and the
-// chooser's approved copy, word for word (content/sections.ts, deployChooser); Open Source stays off the page (Neil,
-// Dec 10). Facts: scaling/distributed_deployment (shards, replicas, Cloud rebalancing), cloud-premium (multi-AZ),
-// deploy-and-scale/multitenant-search (payload partitioning in one collection).
+// Deployment, one viewport for the platform team (rebuilt Dec 10, evening, from the transcripts):
+// Asked:
+// - Neil, Dec 10 3pm (00:21:54): deployment back as its own section, "the platform engineer side": deployment
+//   flexibility, sharding, multi-AZ, multitenancy. Reverses the 11am call (Meina: "still feels kind of separate", wanted it
+//   folded in) and Dec 9 (search practitioners over infra engineers; a summary-only 1:1).
+// - Neil's outline doc (Dec 10), section 4 "How do I deploy it": same binary (here Cloud-first: all three models use the same
+//   Qdrant Operator), scalable clusters with sharding and replication,
+//   multi-AZ and multitenancy. Meina's comment: tier caveats stay named (multi-AZ is Premium).
+// - Neil, Dec 10 11am (00:16:40): "we're trying to get people on cloud": Qdrant Cloud leads; Open Source stays off.
+// - Neil, Dec 10 3pm: viewport by viewport; no action verb leading a heading; no security and governance here.
+// - Meina, Dec 10 evening: a second-order version of the Resilience and Observability pages: a short summary one level
+//   up that points down to them (/resilience/, /observability/), with no new claims. Points from content/resilience.ts,
+//   the live qdrant.tech/observability/ page and cloud.ts's Monitoring and Observability Toolkit; the docs win where they differ.
+// Layout: one FeatureRows row with no header, so the row is the section (tag as kicker, title as h2), beside
+// RunAnywhereDiagram (control plane and data plane per model), the platform team's decision. Each point ends on its own
+// link down (FeaturePoints with Inline, proposal). About 660px of content at 1440.
+// Parked: Serverless (Neil asked to "find a way to talk about it"; Daniel, same call 00:28:30, "we're delaying
+// serverless", and no docs page yet; its line lives in content/serverless.ts). Edge (not in the Dec 10 notes; the engine's
+// Rust Core layer names it). Backups and audit logs (on both source pages; cut for the viewport, one click down on
+// /resilience/ and /observability/). Terraform (/documentation/cloud-automation/terraform/; cut for the viewport).
+// Not ours: the Kubernetes best-practices guide (Daniel, Dec 3; paused Dec 9).
+// Sources: /documentation/shared-responsibility/ (data plane and control plane per model; AWS, GCP, Azure; "In all three
+// models, the Qdrant Kubernetes Operator applies your cluster changes"), /documentation/private-cloud/ ("the same Qdrant
+// Operator that powers Qdrant Managed Cloud and Qdrant Hybrid Cloud"), /documentation/hybrid-cloud/ (databases in your
+// Kubernetes). Replication: /documentation/scaling/distributed_deployment/ ("You choose the number of nodes, and Qdrant
+// Cloud rebalances shards across them and replicates shards to match your replication factor"), /documentation/cloud-premium/
+// ("run at least 3 nodes with a replication factor of 2 or more" to stay available through node restarts, upgrades, and
+// failures), /documentation/cloud/cluster-upgrades/ (rolling, zero-downtime at a factor of 2 or more). Multi-AZ:
+// /documentation/cloud-premium/#multi-az-clusters (Premium; replicas in different zones; 99.95% for multi-AZ clusters).
+// Multitenancy: /documentation/manage-data/multitenancy/ (partition by payload; tiered multitenancy promotes a tenant to a
+// dedicated shard). Metrics and alerts: /documentation/cloud/cluster-monitoring-prometheus/ (OpenMetrics endpoints),
+// /documentation/ops-monitoring/hybrid-cloud-datadog/, /documentation/cloud/cluster-alerts/ (email to the account owner when
+// memory or disk stays above 80%), /documentation/shared-responsibility/ (the same alerts on Managed and Hybrid Cloud).
+// Heading noun-led (Neil, Dec 10; overrides imperative-voice for headings on this page).
+// As vertical tabs that rotate (Meina, Dec 10 follow-up) beside one deploy stage that adds a layer per tab
+// (visuals/diagrams/deploy-stage.tsx, its docs sources in its header). Each tab is marked by a concept icon.
+// (full copy pass, Dec 10): "Multi-AZ on Premium" → "Multi-AZ Clusters", Premium named in the body (sellucation 6; Meina's tier caveat
+// kept), "each shard has a replica in another availability zone" (cloud/create-cluster); sharding split and imperative;
+// metrics: "Scrape the OpenMetrics endpoints with…" (garner-usage 2), alert recipient named (cluster-alerts).
 export const blendDeploy = {
-  title: "Built for Platform Engineers",
-  description:
-    "Qdrant shards and replicates each collection across nodes, and many tenants can share one collection, partitioned by payload. On the Premium tier, a multi-AZ cluster stays available if a zone goes down.",
-  rows: [
-    { id: "deploy", tag: "Where It Runs", title: deployChooser.title, text: deployChooser.description, points: deployChooser.items.filter((d) => d.title !== "Open Source Engine").flatMap((d) => [{ label: `${d.title}:`, text: d.text }, ...(d.title.includes("Managed") ? [serverlessPoint] : [])]), link: { label: "Learn More About Deployment Options", href: "/documentation/deploy-intro/" }, links: [{ label: "Read the Multitenancy Guide", href: "/documentation/deploy-and-scale/multitenant-search/" }, { label: "Learn More About Multi-AZ Clusters", href: "/documentation/cloud-premium/#multi-az-clusters" }] },
-    // (lint, Dec 10): /articles/multitenancy/ redirects → /documentation/deploy-and-scale/multitenant-search/; the Premium multi-AZ line had no source on the linked pages → /documentation/cloud-premium/#multi-az-clusters
+  header: {
+    kicker: "Platform Engineering",
+    title: "Qdrant Cloud Runs on Qdrant's Infrastructure or Yours",
+    description: "Platform teams choose where the data plane runs and who operates it. On Managed Cloud, Qdrant operates it on AWS, GCP, or Azure; on Hybrid Cloud and Private Cloud, it runs in your own Kubernetes. All three use the same Qdrant Operator.",
+    action: { label: "Learn More About Deployment Models", href: "/documentation/shared-responsibility/" },
+  },
+  items: [
+    {
+      id: "sharding",
+      icon: "Split",
+      title: "Sharding and Replication",
+      text: "Add nodes and Qdrant Cloud rebalances the shards. Run at least 3 nodes with a replication factor of 2, and the cluster stays available through node failures and rolling upgrades.",
+      link: { label: "Explore Qdrant Cloud Resilience", href: "/resilience/" },
+    },
+    {
+      id: "multi-az",
+      icon: "Earth",
+      title: "Multi-AZ Clusters",
+      text: "On the Premium tier, Qdrant Cloud places each shard's replicas in different availability zones of one region. If one zone goes down, the replicas in the other zones keep serving.",
+      link: { label: "Learn More About Multi-AZ Clusters", href: "/documentation/cloud-premium/#multi-az-clusters" },
+    },
+    {
+      id: "multitenancy",
+      icon: "Users",
+      title: "Multitenancy",
+      text: "Partition tenants by a payload field, and promote a growing tenant to its own shard.",
+      link: { label: "Read the Multitenancy Guide", href: "/documentation/deploy-and-scale/multitenant-search/" },
+    },
+    {
+      id: "metrics",
+      icon: "ChartLine",
+      title: "Metrics and Alerts",
+      text: "Scrape the OpenMetrics endpoints with Prometheus or Datadog. On Managed and Hybrid Cloud, the account owner also gets email alerts.",
+      link: { label: "Explore Qdrant Cloud Observability", href: "/observability/" },
+    },
   ] as Feature[],
 }
 
@@ -281,12 +384,15 @@ export const boostCode = `{
 // 2026-12-09; SFDC Customer, green), Bayer (paid, contract, 12 live clusters, Hybrid Cloud so no query time; SFDC
 // Customer, yellow, renewal in Ops Review), Lyzr (paid, 3 live clusters, paid and queried 2026-12-09/10; SFDC Partner).
 // FAZ passed the gate too but its case study has no business outcome, only scale and latency, so it left the cards.
+// (copy pass, Dec 10): Lyzr's "Lower Infrastructure Cost" had no baseline (sellucation rule 5). The heading renders
+// metric + label, so the case study's "approximately 30%" qualifier moves into the metric ("About 30%"), the baseline
+// is the move to Qdrant, and the latency line gets "than before" (case study: a >90% improvement over its earlier stack).
 export const blendResults = {
   title: "Results From Teams Running Qdrant",  // evidence, not a pitch (Neil, Dec 10: "marketed to")
   items: [
     { company: "Tripadvisor", logo: "tripadvisor", metric: "2-3x", metricLabel: "Revenue From Travelers Who Plan With AI", text: "Tripadvisor's AI trip planning runs on Qdrant over billions of reviews and images. Travelers who use it bring 2 to 3 times the revenue of travelers on the classic interface.", category: "Travel Planning", link: { label: "Read the Tripadvisor Case Study", href: "/blog/case-study-tripadvisor/" } },
     { company: "Bayer", logo: "bayer", metric: "20%", metricLabel: "Efficiency Gain Across 116,000 Employees", text: "Bayer's AI platform grounds its answers in Qdrant hybrid search. Bayer's surveys credit a large part of the gain to those grounded answers.", category: "Employee AI Platform", link: { label: "Read the Bayer Case Study", href: "/blog/case-study-bayer/" } },
-    { company: "Lyzr", logo: "lyzr", metric: "30%", metricLabel: "Lower Infrastructure Cost", text: "Lyzr moved its agent platform to Qdrant and lowered infrastructure costs by about 30%, with queries more than 90% faster for over 100 concurrent agents.", category: "AI Agent Platform", link: { label: "Read the Lyzr Case Study", href: "/blog/case-study-lyzr/" } },
+    { company: "Lyzr", logo: "lyzr", metric: "About 30%", metricLabel: "Cut in Infrastructure Cost After Moving to Qdrant", text: "Lyzr moved its agent platform to Qdrant and lowered infrastructure costs by about 30%, with queries more than 90% faster than before for over 100 concurrent agents.", category: "AI Agent Platform", link: { label: "Read the Lyzr Case Study", href: "/blog/case-study-lyzr/" } },
   ] as CaseStudy[],
 }
 
@@ -331,21 +437,26 @@ export const queryCode = {
 // Research forward, then customers, then get started (Neil, Dec 10, 3pm). Each figure is verbatim from the linked
 // Qdrant page, with its conditions; none is rounded. Neil's list also named Gridstore (in the engine section above)
 // and "query cutting" (not yet identified). ACORN is a published method Qdrant ships, not Qdrant's own research.
+// (full copy pass, Dec 10): tags "4x to 32x Compression" (manage-data/quantization: "TurboQuant supports 4x to 32x
+// compression") and "5x the Default Build Speed" (blog/pipnn-faster-index-builds: 5.0x to 5.6x on the Ryzen 5 9600X) for a
+// baseline (sellucation 5), kept short for the tab row (review-lens 4); TurboQuant sentence split; ACORN leads with the gain
+// (additive-framing, sellucation 3); Relevance Feedback title unstacked (sense-of-style 4, 5), version moved forward (williams-style).
 export const blendResearch = {
-  title: "Research Shipped Into the Engine",
-  description: "Qdrant brings methods from research into the engine and publishes the benchmark or article behind each one.",
-  action: { label: "All Releases on GitHub", href: "https://github.com/qdrant/qdrant/releases" },
+  title: "Research-Forward Innovation",
+  description: "Each method here started as research. Qdrant built it into the engine and published the benchmark or article behind it.",
+  // (Dec 10, Neil's outline: this section points to the Technical Articles under Learn) → /articles/; labels name each article (sellucation rule 11). PiPNN baseline from the article: 16.2 s against 84.0 s for the default HNSW builder (cohere-wiki-1M, Ryzen 5 9600X).
+  action: { label: "Read the Technical Articles", href: "/articles/" },
   rows: [
-    { id: "quantization", tag: "Compression", title: "TurboQuant Compression up to 32x", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to production embeddings: it rotates each vector, then rounds it to the bits you pick. At 4 bits it compresses vectors 8x at recall and speed similar to scalar quantization, and at 32x on the Quora dataset with Cohere embeddings, rescored 1-bit TurboQuant reaches 0.98 recall, against 0.94 for binary quantization.", link: { label: "Read the TurboQuant Article", href: "/articles/turboquant-quantization/" }, links: [{ label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" }, { label: "Read the Vector Quantization Article", href: "/articles/vector-quantization-guide/" }] },
+    { id: "quantization", tag: "4x to 32x Compression", title: "TurboQuant Compresses float32 Vectors up to 32x", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to production embeddings: it rotates each vector, then rounds it to the bits you pick. At 4 bits it compresses vectors 8x, at recall and speed similar to scalar quantization. At 32x, on the Quora dataset with Cohere embeddings, rescored 1-bit TurboQuant reaches 0.98 recall, against 0.94 for binary quantization.", link: { label: "Read the TurboQuant Article", href: "/articles/turboquant-quantization/" }, links: [{ label: "Learn More About Quantization Methods", href: "/documentation/manage-data/quantization/" }, { label: "Read the Vector Quantization Article", href: "/articles/vector-quantization-guide/" }] },
     // (lint, Dec 10): 0.98 vs 0.94 had no conditions and no link; it is the guide's Quora/Cohere rescored run (Recall@10, v1.20.0) → /articles/vector-quantization-guide/
-    { id: "index-building", tag: "Index Building", title: "Faster Index Builds With PiPNN", text: "PiPNN builds the same HNSW graph from small overlapping groups of points. On a Ryzen 5 9600X, it built an index segment of about 1 million vectors in 16.2 s, against 84.0 s for the default HNSW builder, at equal or slightly higher recall@10. PiPNN is experimental, behind a feature flag in Qdrant 1.20.1.", link: { label: "Read the PiPNN Article", href: "/articles/faster-indexing-at-scale-with-pipnn/" } },
+    { id: "index-building", tag: "5x the Default Build Speed", title: "PiPNN Builds HNSW Indexes Faster Than the Default Builder", text: "PiPNN builds the same HNSW graph from small overlapping groups of points. On a Ryzen 5 9600X, it built an index segment of about 1 million vectors in 16.2 s, against 84.0 s for the default HNSW builder, at equal or slightly higher recall@10. PiPNN is experimental, behind a feature flag in Qdrant 1.20.1.", link: { label: "Read the PiPNN Article", href: "/articles/faster-indexing-at-scale-with-pipnn/" } },
     // (lint, Dec 10): "in preview" → experimental, behind a feature flag; machine added; link was the blog post → /articles/faster-indexing-at-scale-with-pipnn/
     // More research (Neil, Dec 10: point to the technical articles). Facts: the 1.17 release and relevance feedback
     // tutorial, the miniCOIL docs, documentation/search-patterns/vector-search-filtering (ACORN).
     // (PMM, Dec 10): research items as rows like Compression and PiPNN, each with its own visual; code in researchCode.
-    { id: "relevance-feedback", tag: "Relevance Feedback", title: "Relevance Feedback Query", text: "A vector index-native way to fold feedback on the first results back into retrieval, so the next results come back more relevant (Qdrant 1.17).", link: { label: "Read the Article", href: "/articles/relevance-feedback/" } },
-    { id: "minicoil", tag: "Sparse Retrieval", title: "miniCOIL", text: "An open-source sparse neural retrieval model that ranks keyword matches by what the keywords mean in context.", link: { label: "Read the Article", href: "/articles/minicoil/" } },
-    { id: "acorn", tag: "Filtering", title: "ACORN", text: "When a filter removes a node's neighbors, the search also checks the neighbors' neighbors, which lifts quality when two or more strict filters combine (Qdrant 1.16).", link: { label: "Read the Article", href: "/articles/filtered-vector-search-acorn/" } },
+    { id: "relevance-feedback", tag: "Results Tuned by Feedback", title: "Relevance Feedback Carries Your Ratings Into the Next Search", text: "Since Qdrant 1.17, rate the first results, by hand or with a model, and Qdrant folds those ratings into the next retrieval to surface more of the relevant documents.", link: { label: "Read the Relevance Feedback Article", href: "/articles/relevance-feedback/" } },
+    { id: "minicoil", tag: "Keyword Search by Meaning", title: "miniCOIL Ranks Keyword Matches by Their Meaning in Context", text: "miniCOIL is an open-source sparse neural model for the keyword half of hybrid search. It scores \"bat\" differently in \"fruit bat\" and \"baseball bat\".", link: { label: "Read the miniCOIL Article", href: "/articles/minicoil/" } },
+    { id: "acorn", tag: "Matches Under Strict Filters", title: "ACORN Finds Nearest Matches Under Combined Strict Filters", text: "Turn on ACORN, a search option since Qdrant 1.16, to raise recall when two or more strict filters combine. Under a strict filter, most of the graph's links lead to points the filter removes, so ACORN also checks the neighbors of those points and the search keeps reaching matches.", link: { label: "Read the ACORN Article", href: "/articles/filtered-vector-search-acorn/" } },
     // (lint, Dec 10): "weak filters" → the docs' word, strict → /documentation/search-design/vector-search-filtering/
   ] as Feature[],
 }
@@ -399,7 +510,9 @@ export const researchCode = {
 
 // Headings without a leading verb on the blended version (Neil, Dec 10, 3pm); the other versions keep theirs.
 export const blendBuilderTitles = ["The API in Your Language", "Your Data in the Web UI", "Embeddings Created in Qdrant Cloud"]
-export const blendCta = { ...vectorCta, title: "A Free Cluster for Your First Vector Search" }
+// (Meina, Dec 10): title in her wording, overriding Neil's noun-lead rule for headlines (flagged to him). Text follows from
+// it; "in minutes" left out, no source. One ask on Blended (Daniel's one-CTA check): the Quickstart button is dropped here.
+export const blendCta = { ...vectorCta, title: "See Why Engineers Love Qdrant", description: "Start free on Qdrant Cloud and run your first vector search.", secondary: undefined }
 
 export const blendBuilders = {
   title: "Qdrant Works With the API, the Tools, and the Coding Agent You Know",  // no leading verb (Neil, Dec 10)

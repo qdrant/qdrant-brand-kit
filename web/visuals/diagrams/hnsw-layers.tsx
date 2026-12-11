@@ -44,15 +44,31 @@ const LAYERS = [
   { n: 110, k: 3 },
 ] as const
 
+// What the walk shows (proposal, PMM 2026-12-10, Neil: hybrid, filtered search, score boosting and MMR are built on
+// HNSW). Each mode is checked against the docs:
+// - filter (search-design/vector-search-filtering): the walk skips points that fail the filter, and filterable HNSW's
+//   extra edges between points that share an indexed payload value keep the matches connected.
+// - hybrid (search/hybrid-queries, manage-data/indexing): the dense prefetch walks the graph; the sparse prefetch runs on
+//   the sparse vectors' own index, drawn beside the graph, never on it; RRF fuses the two lists.
+// - boost (search/search-relevance, Score Boosting): the walk's candidates are the prefetch; a formula ($score plus a
+//   payload rating) reorders them.
+// - mmr (search/search-relevance, MMR): the walk's nearest candidates, then picks one at a time, trading relevance for
+//   distance from the picks already made (diversity 0.5).
+export type HnswMode = "walk" | "filter" | "hybrid" | "boost" | "mmr"
+
 type Layer = { edges: [number, number][]; adjacency: number[][] }
 type Move = { layer: number; from: number; to: number; drop: boolean }
-type Run = { q: Point; moves: Move[]; hits: { i: number; d: number }[] }
+// A result row: the point, the value shown, and whether it came from the sparse index or moved up.
+type Row = { i: number; v: string; sparse?: boolean; up?: boolean }
+type Run = { q: Point; moves: Move[]; rows: Row[]; rings: number[]; title: string }
 type State = {
   w: number
   h: number
   p: Palette
   nodes: Point[]
   layers: Layer[]
+  pass: boolean[]
+  extra: [number, number][]
   names: string[]
   cycle: number
   run: Run
@@ -60,9 +76,11 @@ type State = {
 }
 
 const d2 = (a: Point, b: Point) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2
+const score = (d: number) => 1 - d * 0.6
 
 // The greedy search: in each layer, move to the neighbor closest to the query until none is closer, then go down.
-function search(nodes: Point[], layers: Layer[], q: Point): Move[] {
+// Points that fail the filter are never stepped on.
+function search(nodes: Point[], layers: Layer[], pass: boolean[], q: Point): Move[] {
   const moves: Move[] = []
   let at = 0
   layers.forEach((layer, l) => {
@@ -70,7 +88,7 @@ function search(nodes: Point[], layers: Layer[], q: Point): Move[] {
     for (;;) {
       let best = at
       for (const j of layer.adjacency[at] ?? [])
-        if (d2(nodes[j]!, q) < d2(nodes[best]!, q)) best = j
+        if (pass[j] && d2(nodes[j]!, q) < d2(nodes[best]!, q)) best = j
       if (best === at) break
       moves.push({ layer: l, from: at, to: best, drop: false })
       at = best
@@ -79,7 +97,7 @@ function search(nodes: Point[], layers: Layer[], q: Point): Move[] {
   return moves
 }
 
-function make(cycle: number, nodes: Point[], layers: Layer[]): Run {
+function make(mode: HnswMode, cycle: number, nodes: Point[], layers: Layer[], pass: boolean[]): Run {
   const rand = rng(401 + cycle * 7)
   // A query far enough from the entry point (node 0) that the path crosses the planes.
   let q: Point = { x: 0.5, y: 0.5 }
@@ -87,14 +105,55 @@ function make(cycle: number, nodes: Point[], layers: Layer[]): Run {
     q = { x: 0.12 + rand() * 0.76, y: 0.3 + rand() * 0.4 }
     if (Math.sqrt(d2(q, nodes[0]!)) > 0.45) break
   }
-  const hits = nodes
+  const near = nodes
     .map((pt, i) => ({ i, d: Math.sqrt(d2(pt, q)) }))
+    .filter(({ i }) => pass[i])
     .sort((a, b) => a.d - b.d)
-    .slice(0, K)
-  return { q, moves: search(nodes, layers, q), hits }
+  const moves = search(nodes, layers, pass, q)
+  const top = near.slice(0, K)
+  const plain = top.map(({ i, d }) => ({ i, v: score(d).toFixed(3) }))
+  if (mode === "boost") {
+    // The prefetch's 6 candidates, rescored with "$score" plus each point's rating (0 to 1) from its payload.
+    const boosted = near
+      .slice(0, 6)
+      .map(({ i, d }, rank) => ({ i, rank, s: score(d) + rng(i * 13 + 5)() }))
+      .sort((a, b) => b.s - a.s)
+      .slice(0, K)
+    return { q, moves, rings: near.slice(0, 6).map((n) => n.i), title: "BOOSTED", rows: boosted.map(({ i, rank, s }, r) => ({ i, v: s.toFixed(3), up: rank > r })) }
+  }
+  if (mode === "mmr") {
+    // Maximal Marginal Relevance over the 10 nearest candidates, lambda = 1 - diversity.
+    const cand = near.slice(0, 10)
+    const picks: typeof cand = []
+    while (picks.length < K) {
+      let best = cand[0]!
+      let bestV = -Infinity
+      for (const c of cand) {
+        if (picks.includes(c)) continue
+        const sep = picks.length ? Math.max(...picks.map((s) => 1 - Math.sqrt(d2(nodes[c.i]!, nodes[s.i]!)))) : 0
+        const v = 0.5 * (1 - c.d) - 0.5 * sep
+        if (v > bestV) [best, bestV] = [c, v]
+      }
+      picks.push(best)
+    }
+    return { q, moves, rings: cand.map((c) => c.i), title: "MMR", rows: picks.map(({ i, d }) => ({ i, v: score(d).toFixed(3) })) }
+  }
+  if (mode === "hybrid") {
+    // Reciprocal Rank Fusion (k = 60) of the dense top 3 and a sparse top 3: the sparse list shares the dense list's
+    // second point and finds two the walk ranked lower.
+    const dense = top.map((n) => n.i)
+    const sparse = [near[6]!.i, dense[1]!, near[9]!.i]
+    const rrf = new Map<number, number>()
+    dense.forEach((i, r) => rrf.set(i, (rrf.get(i) ?? 0) + 1 / (60 + r + 1)))
+    sparse.forEach((i, r) => rrf.set(i, (rrf.get(i) ?? 0) + 1 / (60 + r + 1)))
+    const fused = [...rrf].sort((a, b) => b[1] - a[1]).slice(0, K)
+    return { q, moves, rings: dense, title: "RRF", rows: fused.map(([i, s]) => ({ i, v: s.toFixed(4), sparse: !dense.includes(i) })) }
+  }
+  return { q, moves, rings: top.map((n) => n.i), title: mode === "filter" ? "FILTERED" : "", rows: plain }
 }
 
-const scene: CanvasScene<State> = {
+function makeScene(mode: HnswMode): CanvasScene<State> {
+  return {
   setup({ width: w, height: h }, p) {
     const rand = rng(1717)
     // The bottom layer's nodes, spread evenly; each upper layer is the first n of them.
@@ -107,28 +166,44 @@ const scene: CanvasScene<State> = {
       while (adjacency.length < nodes.length) adjacency.push([])
       return { edges, adjacency }
     })
+    // Filter mode: about half the points fail the filter (the entry point passes). Filterable HNSW's extra edges link
+    // the points that pass, in the bottom layer, and the walk can take them.
+    const fr = rng(2626)
+    const pass = nodes.map((_, i) => mode !== "filter" || i === 0 || fr() < 0.5)
+    const extra: [number, number][] = []
+    if (mode === "filter") {
+      const kept = nodes.flatMap((_, i) => (pass[i] ? [i] : []))
+      for (const [a, b] of neighborGraph(kept.map((i) => nodes[i]!), 2).edges) {
+        const [ia, ib] = [kept[a]!, kept[b]!]
+        extra.push([ia, ib])
+        layers[2]!.adjacency[ia]!.push(ib)
+        layers[2]!.adjacency[ib]!.push(ia)
+      }
+    }
     return {
       w,
       h,
       p,
       nodes,
       layers,
+      pass,
+      extra,
       names: ids(nodes.length, rand),
       cycle: 0,
-      run: make(0, nodes, layers),
+      run: make(mode, 0, nodes, layers, pass),
       still: prefersStill(),
     }
   },
   draw(ctx, s, t) {
-    const { p, w, h, nodes, layers } = s
+    const { p, w, h, nodes, layers, pass } = s
     const cycle = s.still ? 0 : Math.floor(t / CYCLE)
     if (cycle !== s.cycle) {
       s.cycle = cycle
-      s.run = make(cycle, nodes, layers)
+      s.run = make(mode, cycle, nodes, layers, pass)
     }
     const e = s.still ? CYCLE - 2 : t % CYCLE
     const fade = clamp(e / 0.5) * (1 - clamp((e - (CYCLE - 1.2)) / 1))
-    const { q, moves, hits } = s.run
+    const { q, moves, rows, rings, title } = s.run
 
     // Wide, the layer names sit on the left and the results on the right; narrow, the planes take the width.
     const wide = w >= 720
@@ -188,15 +263,42 @@ const scene: CanvasScene<State> = {
       }
       ctx.stroke()
 
+      // Filterable HNSW's extra edges between points that pass the filter.
+      if (l === 2 && s.extra.length) {
+        ctx.save()
+        ctx.setLineDash([2, 2])
+        ctx.strokeStyle = alpha(p.glow, 0.6 * fade)
+        ctx.beginPath()
+        for (const [a, b] of s.extra) {
+          const pa = at(l, nodes[a]!)
+          const pb = at(l, nodes[b]!)
+          ctx.moveTo(pa.x, pa.y)
+          ctx.lineTo(pb.x, pb.y)
+        }
+        ctx.stroke()
+        ctx.restore()
+      }
+
       ctx.fillStyle = alpha(p.star, (l === 2 ? 0.55 : 0.75) * fade)
       ctx.beginPath()
       const r = l === 2 ? 1.3 : l === 1 ? 1.8 : 2.2
       for (let i = 0; i < n; i++) {
+        if (!pass[i]) continue
         const pt = at(l, nodes[i]!)
         ctx.moveTo(pt.x + r, pt.y)
         ctx.arc(pt.x, pt.y, r, 0, TAU)
       }
       ctx.fill()
+      // Points that fail the filter: hollow, skipped by the walk.
+      ctx.strokeStyle = alpha(p.dim, 0.6 * fade)
+      ctx.beginPath()
+      for (let i = 0; i < n; i++) {
+        if (pass[i]) continue
+        const pt = at(l, nodes[i]!)
+        ctx.moveTo(pt.x + r + 0.5, pt.y)
+        ctx.arc(pt.x, pt.y, r + 0.5, 0, TAU)
+      }
+      ctx.stroke()
 
       labelRow(
         ctx,
@@ -254,16 +356,19 @@ const scene: CanvasScene<State> = {
       crosshair(ctx, p, pt.x, pt.y, (l === active ? 1 : 0.3) * fade)
     })
 
-    // The nearest neighbors in the bottom layer, then the results.
+    // The candidates the walk reached in the bottom layer (faint), then the results (strong, the first in amaranth).
+    // A row the sparse index found is never ringed on the graph.
     const found = clamp((e - done - 0.1) / 0.4) * fade
-    hits.forEach(({ i }, rank) => {
-      const on = clamp((e - done - 0.1 - rank * 0.15) / 0.3) * fade
+    const picked = rows.filter((r) => !r.sparse).map((r) => r.i)
+    rings.forEach((i, k) => {
+      const on = clamp((e - done - 0.1 - k * 0.08) / 0.3) * fade
       if (on <= 0) return
       const pt = at(2, nodes[i]!)
-      ctx.strokeStyle = alpha(rank === 0 ? p.accent : p.bright, on)
+      const rank = picked.indexOf(i)
+      ctx.strokeStyle = alpha(rank === 0 ? p.accent : p.bright, rank < 0 ? 0.35 * on : on)
       ctx.lineWidth = rank === 0 ? 1.5 : 1
       ctx.beginPath()
-      ctx.arc(pt.x, pt.y, 6, 0, TAU)
+      ctx.arc(pt.x, pt.y, rank < 0 ? 4.5 : 6, 0, TAU)
       ctx.stroke()
       ctx.lineWidth = 1
     })
@@ -278,33 +383,53 @@ const scene: CanvasScene<State> = {
         top(0) + PD / 2,
         { opacity: clamp((e - START) / 0.4) * fade }
       )
+      // Hybrid: the sparse prefetch on its own index, beside the graph.
+      const sy = top(1) + PD / 2
+      if (mode === "hybrid")
+        readout(ctx, p, ["SPARSE", ["INDEX", p.label]], rx, sy, {
+          opacity: clamp((e - START) / 0.4) * fade,
+        })
       const ry = top(2) + PD / 2
-      hits.forEach(({ i, d }, rank) => {
+      rows.forEach(({ i, v, sparse, up }, rank) => {
         const on = clamp((e - done - 0.4 - rank * 0.15) / 0.3) * fade
         if (on <= 0) return
         const y = ry + (rank - 1) * 30
-        const pt = at(2, nodes[i]!)
+        ctx.save()
         ctx.strokeStyle = alpha(p.glow, 0.45 * on)
         ctx.beginPath()
-        ctx.moveTo(pt.x + 7, pt.y)
-        ctx.lineTo(rx - 6, y)
+        if (sparse) {
+          ctx.setLineDash([3, 3])
+          ctx.moveTo(rx - 10, sy + 10)
+          ctx.lineTo(rx - 10, y)
+          ctx.lineTo(rx - 6, y)
+        } else {
+          const pt = at(2, nodes[i]!)
+          ctx.moveTo(pt.x + 7, pt.y)
+          ctx.lineTo(rx - 6, y)
+        }
         ctx.stroke()
+        ctx.restore()
         readout(
           ctx,
           p,
-          [s.names[i]!, [(1 - d * 0.6).toFixed(3), p.label]],
+          [s.names[i]!, [up ? `${v} \u2191` : v, p.label]],
           rx,
           y,
           { opacity: on, mark: rank === 0 ? p.accent : undefined }
         )
       })
-      labelRow(ctx, p, [[`TOP ${K}`, p.label]], rx, ry - 30 - 26, {
+      labelRow(ctx, p, [[title ? `${title} TOP ${K}` : `TOP ${K}`, p.label]], rx, ry - 30 - 26, {
         opacity: found,
       })
     }
   },
+  }
 }
 
-export function HnswLayers() {
-  return <SceneCanvas scene={scene} />
+// One scene per mode, made once, so a page re-rendering keeps its scene.
+const scenes = new Map<HnswMode, CanvasScene<State>>()
+
+export function HnswLayers({ mode = "walk" }: { mode?: HnswMode }) {
+  if (!scenes.has(mode)) scenes.set(mode, makeScene(mode))
+  return <SceneCanvas scene={scenes.get(mode)!} />
 }

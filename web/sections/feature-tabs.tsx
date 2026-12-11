@@ -30,12 +30,16 @@ export type FeatureTabsProps = SectionProps & {
   // on the right.
   layout?: "vertical" | "top" | "stack"
   // visual (proposal, PMM 2026-12-10, Neil: HNSW at the core, the features built on it): the section's own visual,
-  // centered under the header, above the tabs.
+  // beside the header from lg, under it on phones. With tabs on top it's the stage: the tags as tabs, then the active
+  // item's text beside the stage, the item's own visual in place of it when it has one.
   visual?: React.ReactNode
   // autoplay (proposal, PMM 2026-12-04, from Meina and Daniel's 1:1): milliseconds per tab. The tabs advance on their
   // own, with a progress line on the active one, pause while the pointer is over the section, and stop for good once
   // the reader picks one. Still for reduced motion.
   autoplay?: number
+  // stage (proposal, PMM 2026-12-10, Meina: the deploy story): one visual for the whole vertical list that stays
+  // mounted and takes the active tab's index, in place of each item's own visual, at its own width beside the list.
+  stage?: (active: number) => React.ReactNode
 }
 
 // The active item's media: its visual (a product screen or diagram from web/visuals) on a plate in a tray that hugs
@@ -62,7 +66,7 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // Features as a list on the left that switches the media on the right (2026-11-21). The active item shows its
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
-export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, stage, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
   const tabRow = useTabRow()
   const panelId = React.useId()
   const [active, setTab] = React.useState(0)
@@ -88,7 +92,16 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
       {header.action.label}
     </LinkButton>
   ) : undefined
-  const sectionVisual = visual ? <TabMedia item={{ title: header.title, visual }} /> : null
+  // The section's own visual sits beside its header from lg (PMM, Meina, 2026-12-10), stacked under it on phones.
+  const withVisual = (h: React.ReactNode) =>
+    visual ? (
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
+        {h}
+        <TabMedia item={{ title: header.title, visual }} end />
+      </div>
+    ) : (
+      h
+    )
   // Arrow keys move along a tablist and select, like the tabs they are.
   const onArrows = (e: React.KeyboardEvent<HTMLElement>) => {
     const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0
@@ -102,9 +115,8 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
   if (layout === "stack") {
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
-        <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />
-        {sectionVisual}
-        <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
+        {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
+                <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
           <div role="tablist" aria-orientation="vertical" aria-label={header.title} onKeyDown={onArrows} className="flex flex-col gap-1.5 font-mono text-xs">
             {items.map((item, i) => {
               const on = i === active
@@ -149,12 +161,52 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
     )
   }
 
+  // Tabs on top with the section's own visual (proposal, PMM 2026-12-10, Neil: "HNSW as core... tabs in one viewport...
+  // tabs across the top"): the visual is the stage every tab builds on. The header, then the tags as a row of tabs, then
+  // the active item's title, text and links beside the stage, which shows the item's own visual (the stage in that
+  // item's state) or the section's. One viewport at 1440x900.
+  if (layout === "top" && visual) {
+    return (
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-8">
+        <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={header.layout} />
+        <div className="flex flex-col gap-8" onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
+          <div role="tablist" ref={tabRow} aria-label={header.title} onKeyDown={onArrows} className={cn(tabListClass, "self-start")}>
+            {items.map((item, i) => {
+              const on = i === active
+              return (
+                <button key={item.title} type="button" role="tab" aria-selected={on} aria-controls={panelId} tabIndex={on ? 0 : -1} onClick={() => setActive(i)} className={tabClass(on)}>
+                  {item.tag ?? item.title}
+                </button>
+              )
+            })}
+          </div>
+          <div id={panelId} role="tabpanel" className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-(--web-split-gap)">
+            <div className="flex flex-col items-start gap-3">
+              <h3 className={heading.card}>{current?.title}</h3>
+              {current?.text && <p className={type.body}>{current.text}</p>}
+              {current?.link && (
+                <ArrowLink href={current.link.href} className="text-sm">
+                  {current.link.label}
+                </ArrowLink>
+              )}
+              {current?.links?.map((l) => (
+                <ArrowLink key={l.href} href={l.href} className="text-sm">
+                  {l.label}
+                </ArrowLink>
+              ))}
+            </div>
+            <TabMedia item={current?.visual ? current : { title: header.title, visual }} end />
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
   if (layout === "top") {
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} align="center" className="mx-auto" />
-        {sectionVisual}
-        <div className="flex flex-col gap-8" onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
+                <div className="flex flex-col gap-8" onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
           <div role="tablist" ref={tabRow} className={cn(tabListClass, "self-center")}>
             {items.map((item, i) => {
               const on = i === active
@@ -195,9 +247,8 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
 
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
-      <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />
-      {sectionVisual}
-      <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
+      {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
+              <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className={cn("grid grid-cols-1 items-start gap-10 lg:gap-x-(--web-split-gap)", stage ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")}>
         <ul role="tablist" aria-orientation="vertical" className="flex flex-col border-l border-(--web-line)">
           {items.map((item, i) => {
             const on = i === active
@@ -211,7 +262,9 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                   onClick={() => setActive(i)}
                   className="flex w-full flex-col gap-2 py-3.5 pl-6 text-left outline-none focus-visible:underline"
                 >
-                  <span className={cn(heading.card, "text-lg transition-colors", !on && "text-muted-foreground hover:text-foreground")}>
+                  <span className={cn(heading.card, "flex items-center gap-2.5 text-lg transition-colors", !on && "text-muted-foreground hover:text-foreground")}>
+                    {/* A tab's concept icon before its title, when it has one (proposal, PMM 2026-12-10). */}
+                    {item.icon && <Icon name={item.icon} className={cn("size-4 shrink-0", on && "text-(--web-indigo-text)")} />}
                     {item.title}
                   </span>
                   {on && item.text && <span className={type.small}>{item.text}</span>}
@@ -234,7 +287,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
             )
           })}
         </ul>
-        <TabMedia item={items[active]} end />
+        <TabMedia item={stage ? { title: header.title, visual: stage(active) } : items[active]} end />
       </div>
     </Section>
   )

@@ -62,9 +62,11 @@ function useTween(target: number[], ms = 700) {
   return value
 }
 
-type Preset = { name: string; values: number[]; config: string[] }
-// The instrument's axes and its "Tune for" presets; a page can pass its own (the vector search page's search shapes).
-export type ShapeDef = { axes: string[]; presets: Preset[] }
+// `text`: an optional one-line description over the config lines. `config` is optional: a page's presets may have none.
+type Preset = { name: string; text?: string; values: number[]; config?: string[] }
+// The instrument's axes and its "Tune for" presets; a page can pass its own (the vector search page's workloads),
+// with an optional `caption` line under the radial.
+export type ShapeDef = { axes: string[]; presets: Preset[]; caption?: string }
 
 const TRIANGLE = {
   axes: ["Accuracy", "Speed", "Cost"],
@@ -102,7 +104,7 @@ function corner(i: number, n: number, r: number) {
 const ring = (n: number, r: number) => Array.from({ length: n }, (_, i) => corner(i, n, r).join(",")).join(" ")
 
 export function ShapeHero({ shape = "hexagon", def: given }: { shape?: "triangle" | "hexagon"; def?: ShapeDef }) {
-  const def = given ?? (shape === "triangle" ? TRIANGLE : HEXAGON)
+  const def: ShapeDef = given ?? (shape === "triangle" ? TRIANGLE : HEXAGON)
   const n = def.axes.length
   const { index, pick } = useCycle(def.presets.length, 3200)
   const preset = def.presets[index]!
@@ -146,11 +148,15 @@ export function ShapeHero({ shape = "hexagon", def: given }: { shape?: "triangle
           )
         })}
       </svg>
-      <div className="flex min-h-16 flex-col items-center gap-1 px-3 py-2.5 text-foreground" aria-live="polite">
-        {preset.config.map((line) => (
-          <span key={line} className="truncate">{line}</span>
-        ))}
-      </div>
+      {(preset.text || preset.config) && (
+        <div className="flex min-h-16 flex-col items-center gap-1 px-3 py-2.5 text-foreground" aria-live="polite">
+          {preset.text && <p className="mb-1 text-center font-sans text-sm text-muted-foreground">{preset.text}</p>}
+          {preset.config?.map((line) => (
+            <span key={line} className="truncate">{line}</span>
+          ))}
+        </div>
+      )}
+      {def.caption && <p className="px-3 pt-2 text-center font-sans text-xs text-muted-foreground">{def.caption}</p>}
     </div>
   )
 }

@@ -18,7 +18,8 @@ import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
 import { CaseStudies } from "../sections/case-studies"
 import { Steps } from "../sections/steps"
-import { HnswDiagram, RunAnywhereDiagram } from "../visuals/engine"
+import { HnswStage } from "../visuals/engine"
+import { DeployStage } from "../visuals/diagrams/deploy-stage"
 import { FilteringDiagram, InferenceDiagram, WebUi } from "../visuals/home"
 import {
   CompressionInAction,
@@ -73,13 +74,20 @@ export function VectorSearchRelaunchPage() {
     <FlipVisual key="compression" faces={[{ label: "Code", node: <QueryCode code={queryCode.turbo} title="PUT /collections/products" /> }, { label: "In action", node: <CompressionInAction /> }]} />,
     <PipnnInAction key="pipnn" />,
   ]
-  // The Blended tabs (Dec 10, 3pm): concept first where one exists, then the request, then results.
+  // The Blended tabs (Dec 10, 3pm, Neil: the features built on HNSW, in one viewport): one HNSW stage, showing what the
+  // selected feature does on the walk, with its request one click away (Meina, Dec 10: "doesn't make sense
+  // organizationally"). Each feature's own views follow the walk (Meina, Dec 10): its results demo as "In Action"
+  // (filtering's concept diagram too, at the stage's height), then its request as "Code". HNSW, the home tab, is the
+  // plain walk.
+  const stageCode = (code: string) => ({ label: "Code", node: <CodePanel title="POST /collections/products/points/query" code={code} language="json" className="w-full rounded-none border-0" /> })
+  const inAction = (node: React.ReactNode) => ({ label: "In Action", node: <div className="w-full">{node}</div> })
   const blendTabVisuals: Record<string, React.ReactNode> = {
-    "hybrid-search": tabVisuals[1],
-    filtering: <FlipVisual faces={[{ label: "Concept", node: <FilteringDiagram /> }, { label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
-    "score-boosting": <FlipVisual faces={[{ label: "Code", node: <QueryCode code={boostCode} /> }, { label: "In action", node: <ResultsDemo {...rerankDemo} start={1} /> }]} />,
-    mmr: tabVisuals[3],
-    multivectors: tabVisuals[2],
+    hnsw: <HnswStage mode="walk" />,
+    "hybrid-search": <HnswStage mode="hybrid" faces={[inAction(<ResultsDemo {...hybridDemo} />), stageCode(queryCode.hybrid)]} />,
+    filtering: <HnswStage mode="filter" faces={[{ label: "Concept", node: <div className="w-[500px] max-w-full"><FilteringDiagram /></div> }, inAction(<ResultsDemo {...filterDemo} />), { label: "Code", node: <FilterCode /> }]} />,
+    "score-boosting": <HnswStage mode="boost" faces={[inAction(<ResultsDemo {...rerankDemo} start={1} />), stageCode(boostCode)]} />,
+    mmr: <HnswStage mode="mmr" faces={[inAction(<ResultsDemo {...rerankDemo} />), stageCode(queryCode.mmr)]} />,
+    multivectors: <HnswStage mode="walk" faces={[inAction(<ResultsDemo {...multivectorDemo} />), stageCode(queryCode.multivector)]} />,
   }
   // The research rows added Dec 10 (PMM): code from the docs (content: researchCode), then the published results.
   const researchVisuals: Record<string, React.ReactNode> = {
@@ -144,15 +152,29 @@ export function VectorSearchRelaunchPage() {
               return { tag: layer.title, icon: row?.icon, detail: row?.detail, title: layer.heading, text: layer.text, link: layer.link, links: layer.links }
             })}
           />
-          {/* (Neil, Dec 10): HNSW at the centre, the search features built on it. */}
+          {/* (Neil, Dec 10 3pm): HNSW at the core, the search features built on it, as tabs across the top in one
+              viewport, the cloud page's pattern; the HNSW walk is the stage each tab changes (Meina, Dec 10). */}
           <FeatureTabs
-            visual={<HnswDiagram />}
-            header={{ title: buildingBlocks.title, description: buildingBlocks.description }}
+            layout="top"
+            visual={<HnswStage mode="walk" />}
+            header={{ title: buildingBlocks.title, description: buildingBlocks.description, layout: "split" }}
             items={buildingBlocks.items.map((item) => ({ ...item, visual: blendTabVisuals[item.id!] }))}
           />
-          <FeatureRows header={{ title: blendDeploy.title, description: blendDeploy.description }} rows={blendDeploy.rows.map((row) => ({ ...row, visual: <RunAnywhereDiagram /> }))} />
-          {/* (PMM, Dec 10): research items as rows like Compression and PiPNN, so the index grid is gone. */}
-          <FeatureRows header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} rows={blendResearch.rows.map((row, i) => ({ ...row, visual: researchVisuals[row.id!] ?? tabVisuals[i + 4] }))} />
+          {/* (Neil, Dec 10): deployment in one viewport for the platform team. (Meina, Dec 10): its points as vertical
+              tabs that rotate beside one deploy stage, a layer per tab (proposal for the design lead). */}
+          <FeatureTabs
+            layout="vertical"
+            autoplay={7500}
+            header={blendDeploy.header}
+            items={blendDeploy.items}
+            stage={(active) => <DeployStage active={active} />}
+          />
+          {/* (Meina, Dec 10): the research items as named tabs in one viewport, each tag a tab, the HNSW section's pattern:
+              the active item's text on the left, its visual on the right. No autoplay. */}
+          {(() => {
+            const items = blendResearch.rows.map((row, i) => ({ ...row, visual: researchVisuals[row.id!] ?? tabVisuals[i + 4] }))
+            return <FeatureTabs layout="top" visual={items[0]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} items={items} />
+          })()}
           <CaseStudies header={{ title: blendResults.title }} items={blendResults.items} />
         </>
       )}
