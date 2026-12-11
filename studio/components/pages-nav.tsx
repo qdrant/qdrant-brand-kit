@@ -4,15 +4,14 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@qdrant/design-system/components/ui/tabs"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { PageViewSwitch } from "@/components/web/page-view"
 import { webPageGroups, webPages, type WebPageGroup } from "@/lib/web-pages"
 
 // The Pages bar (design lead, 2026-12-02): Pages is its own item in the studio's top menu, out of Web, so its pages get
-// the bar under it. Group tabs (design lead, 2026-12-11; until then every group on the bar at once, five rows deep):
-// the first row has a tab for each group of lib/web-pages.ts, Main for the pages outside a menu, then the groups in
+// the bar under it. Group tabs (design lead, 2026-12-11; until then every group on the bar at once, five rows deep),
+// in the pills of the studio's other sub-menus (Design System, Diagrams): the first row has a tab for each group of lib/web-pages.ts, Main for the pages outside a menu, then the groups in
 // qdrant.tech's menu order; the second row has the pages of the chosen tab, in 12px links, wrapping rather than
 // scrolling. The tab of the open page is chosen until another is picked, and again after each page change. The
 // Desktop / Mobile switch sits at the first row's right end (2026-12-01, web/page-view.tsx).
@@ -66,31 +65,36 @@ export function PagesNav() {
   const [picked, setPicked] = React.useState<{ pathname: string; group: Group } | null>(null)
   const group = picked?.pathname === pathname ? picked.group : groupOf(pathname)
 
+  const current = groups.find(({ name }) => name === group) ?? groups[0]
+
   return (
-    <Tabs
-      value={group}
-      onValueChange={(value) => setPicked({ pathname, group: value as Group })}
-      className="gap-1 border-b px-4 pt-1.5 pb-1.5"
-    >
+    <div className="flex flex-col gap-1 border-b px-4 py-1.5">
       <div className="flex items-center gap-3">
-        <TabsList variant="line" aria-label="Page groups" className="min-w-0 flex-1 justify-start px-0">
+        <div role="group" aria-label="Page groups" className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
           {groups.map(({ name }) => (
-            <TabsTrigger key={name} value={name} className="flex-none px-2 text-sm">
+            <button
+              key={name}
+              type="button"
+              aria-pressed={name === group}
+              onClick={() => setPicked({ pathname, group: name })}
+              className={cn(
+                "rounded-md px-3 py-1.5 text-sm whitespace-nowrap hover:bg-muted",
+                name === group ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"
+              )}
+            >
               {name}
-            </TabsTrigger>
+            </button>
           ))}
-        </TabsList>
+        </div>
         {pathname !== "/pages" && (
           <div className="shrink-0">
             <PageViewSwitch />
           </div>
         )}
       </div>
-      {groups.map(({ name, pages }) => (
-        <TabsContent key={name} value={name} render={<nav aria-label={`${name} pages`} />}>
-          <PageLinks pages={pages} pathname={pathname} />
-        </TabsContent>
-      ))}
-    </Tabs>
+      <nav aria-label={`${current.name} pages`} className="pl-1">
+        <PageLinks pages={current.pages} pathname={pathname} />
+      </nav>
+    </div>
   )
 }
