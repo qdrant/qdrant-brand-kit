@@ -46,6 +46,14 @@ The process should feel seamless: they ask, they get visuals.
   - **Pop-up 2, only if needed:** speakers (if they picked headshots), and a missing date, time or place (if they picked 'Write it for me').
   - **A partner named in the request** (a launch, integration, joint event): ask in pop-up 1 whether to use the partner lockup (plus or divider), and ask in one short chat line for the partner's logo file (SVG or high-res PNG, with its one-color version if there is one), as photos are. Never fetch it from the web, redraw it or use a placeholder in a delivered creative (`brand-components/partner-lockup/`, visual designer, 2026-12-11).
 - Skip any question the request already answers.
+- **Fast path** (visual designer, 2026-12-11). When the person says not to ask ('just do it', 'don't ask me anything', 'you decide', 'skip'), in the request or as the answer to a pop-up, skip the design questions and use the defaults:
+  - **Main visual:** the recommended one for the content (`guidelines/README.md` section 1); pattern only when nothing in that table fits (company news, for example).
+  - **Color:** indigo.
+  - **Copy:** write it, as for 'Write it for me' (section 4): wording only. Facts that weren't given (an amount, a date, a link, a name) are left out, never invented, with one short line saying what was left out.
+  - **Channel:** the likeliest one for the request (section 5).
+  - **One version:** build and show one option, not two, and no options where the repo offers them: the recommended one.
+  - **Still asked, because nothing can stand in for them:** a speaker's photo, a partner's logo file, and for print the printer's spec (and Ghostscript). Ask only for those, in one short line.
+  - After the result, one short line saying what was picked, like: 'Made with Qbot in indigo; say if you want another visual or color.'
 - Give 2 to 4 useful options when you can (for example the channels in section 5, or 'Write it for me' for copy). The pop-up always lets them type their own answer.
 - **Photos can't be sent through the pop-up.** For a speaker photo or a partner's logo, ask in one short chat line to attach it, and wait.
 - If the pop-up isn't available, ask the same questions in one short chat message.
@@ -205,7 +213,7 @@ If the connector isn't connected, stop and ask them to get access to Design Lab 
 
 Work through this on your own. The person sees only the result.
 
-1. **Explore at the main size.** Build at least two different options at the main size. Where the repo leaves a choice open (a pattern whose preset allows both, a layout the guidelines say can go both ways), use it.
+1. **Explore at the main size.** Build at least two different options at the main size (on the fast path, show only the best one, section 4's fast path). Where the repo leaves a choice open (a pattern whose preset allows both, a layout the guidelines say can go both ways), use it.
 2. **Debate them yourself.** Judge each option against the request, the repo's rules and the checks: hierarchy, readability at the smallest size, how well the main visual fits the content. Argue for and against each one, improve the strongest, and pick the best. Don't show the losers, except where the repo says to offer options (a `both` or unset `textMask`, the small display units): then show every option on the contact sheet, with the recommended one marked '(Recommended)' in its label (`sheet.py --label`).
 3. **Roll out.** Build every other size from the winner.
 4. Build with the repo's CSS and classes, and load `guidelines/layout/size-up.js` at the end of every page: it fits the content inside the margins and sizes the text up when there's room (`primitives/typography/README.md`, "Size up when there's room"; 2026-12-10). Never hard-code a value the repo's tokens or CSS already set, and never size text by hand.
