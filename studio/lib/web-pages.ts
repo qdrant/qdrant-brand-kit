@@ -6,6 +6,7 @@ export type WebPageGroup = "Products" | "Developers" | "Resources" | "Company" |
 // Company and Legal hold the pages outside the main menu that the footer links to (2026-12-05): the footer's Company
 // column and the pages it reaches (Customers, Demo, Brand Resources, the benchmark, Subscribe), then its legal line.
 // Paid holds the ad landing pages (/lp/), off every menu, reskinned in the new kit (PMM, 2026-12-10).
+// In the Pages bar they go by their name, from their path without /lp/ (design lead, 2026-12-11; their paths until then).
 export const webPageGroups: WebPageGroup[] = ["Products", "Developers", "Resources", "Company", "Legal", "Paid"]
 
 export const webPages: { href: string; label: string; group?: WebPageGroup }[] = [
@@ -50,22 +51,22 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/pages/brand-resources", label: "Brand Resources", group: "Company" },
   { href: "/pages/filtered-search-benchmark", label: "Filtered Search Benchmark", group: "Company" },
   // The RAG evaluation guide's download page, an ad landing page too (Dec 10 review).
-  { href: "/pages/rag-evaluation-guide", label: "/rag/rag-evaluation-guide/", group: "Paid" },
-  { href: "/pages/lp/ai", label: "/lp/ai/", group: "Paid" },
-  { href: "/pages/lp/ai-agents", label: "/lp/ai-agents/", group: "Paid" },
-  { href: "/pages/lp/ai-retrieval", label: "/lp/ai-retrieval/", group: "Paid" },
-  { href: "/pages/lp/general-search", label: "/lp/general-search/", group: "Paid" },
-  { href: "/pages/lp/open-source", label: "/lp/open-source/", group: "Paid" },
-  { href: "/pages/lp/semantic", label: "/lp/semantic/", group: "Paid" },
-  { href: "/pages/lp/benchmarks-comparison", label: "/lp/benchmarks-comparison/", group: "Paid" },
-  { href: "/pages/lp/rust", label: "/lp/rust/", group: "Paid" },
-  { href: "/pages/lp/similarity", label: "/lp/similarity/", group: "Paid" },
-  { href: "/pages/lp/indexing", label: "/lp/indexing/", group: "Paid" },
-  { href: "/pages/lp/generative", label: "/lp/generative/", group: "Paid" },
-  { href: "/pages/lp/general-vector-database", label: "/lp/general-vector-database/", group: "Paid" },
-  { href: "/pages/lp/full-text-search", label: "/lp/full-text-search/", group: "Paid" },
+  { href: "/pages/rag-evaluation-guide", label: "RAG Evaluation Guide", group: "Paid" },
+  { href: "/pages/lp/ai", label: "AI", group: "Paid" },
+  { href: "/pages/lp/ai-agents", label: "AI Agents", group: "Paid" },
+  { href: "/pages/lp/ai-retrieval", label: "AI Retrieval", group: "Paid" },
+  { href: "/pages/lp/general-search", label: "General Search", group: "Paid" },
+  { href: "/pages/lp/open-source", label: "Open Source", group: "Paid" },
+  { href: "/pages/lp/semantic", label: "Semantic", group: "Paid" },
+  { href: "/pages/lp/benchmarks-comparison", label: "Benchmarks Comparison", group: "Paid" },
+  { href: "/pages/lp/rust", label: "Rust", group: "Paid" },
+  { href: "/pages/lp/similarity", label: "Similarity", group: "Paid" },
+  { href: "/pages/lp/indexing", label: "Indexing", group: "Paid" },
+  { href: "/pages/lp/generative", label: "Generative", group: "Paid" },
+  { href: "/pages/lp/general-vector-database", label: "General Vector Database", group: "Paid" },
+  { href: "/pages/lp/full-text-search", label: "Full-Text Search", group: "Paid" },
   // The competitor pages, new (batch 3 battlecard drafts, 2026-11-20).
-  { href: "/pages/lp/elasticsearch", label: "/lp/elasticsearch/", group: "Paid" },
-  { href: "/pages/lp/lancedb", label: "/lp/lancedb/", group: "Paid" },
-  { href: "/pages/lp/turbopuffer", label: "/lp/turbopuffer/", group: "Paid" },
+  { href: "/pages/lp/elasticsearch", label: "Elasticsearch", group: "Paid" },
+  { href: "/pages/lp/lancedb", label: "LanceDB", group: "Paid" },
+  { href: "/pages/lp/turbopuffer", label: "turbopuffer", group: "Paid" },
 ]
