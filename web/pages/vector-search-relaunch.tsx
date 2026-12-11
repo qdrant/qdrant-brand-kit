@@ -26,7 +26,7 @@ import {
   FlipVisual,
   PipnnInAction,
   ResultsDemo,
-  EngineLayers,
+  LAYERS,
   ShapeHero,
   filterDemo,
   hybridDemo,
@@ -133,20 +133,20 @@ export function VectorSearchRelaunchPage() {
           {/* Dec 10, 3pm review (Neil): viewport by viewport. The shapes, the engine, the features on its index, where it
               runs, research, then customers and a start. */}
           <FeatureRows rows={[{ tag: searchShapes.tag, title: searchShapes.title, text: searchShapes.description, link: searchShapes.link, visual: <ShapeHero def={searchShapeUseCases} /> }]} />
-          {/* (Meina, Dec 10): the engine's layers as tabs in one viewport, like the cloud page's stack. The stack stays put
-              and the tab's layer lights up; Indexes flips to the HNSW walk on click. */}
+          {/* (Meina, Dec 10): the engine's layer stack on the left is the navigation, lit on the current layer and
+              advancing on its own until clicked; the layer's heading, text and links on the right. */}
           <FeatureTabs
-            layout="top"
+            layout="stack"
+            autoplay={7500}
             header={{ title: engineCore.title, description: engineCore.description }}
-            items={engineLayers.map((layer) => ({
-              title: layer.title,
-              text: `${layer.heading} ${layer.text}`,
-              link: layer.link,
-              links: layer.links,
-              visual: layer.title === "Indexes" ? <FlipVisual auto={false} faces={[{ label: "Layers", node: <EngineLayers lit="Indexes" /> }, { label: "Graph", node: <HnswDiagram /> }]} /> : <EngineLayers lit={layer.title} />,
-            }))}
+            items={engineLayers.map((layer) => {
+              const row = LAYERS.find((l) => l.name === layer.title)
+              return { tag: layer.title, icon: row?.icon, detail: row?.detail, title: layer.heading, text: layer.text, link: layer.link, links: layer.links }
+            })}
           />
+          {/* (Neil, Dec 10): HNSW at the centre, the search features built on it. */}
           <FeatureTabs
+            visual={<HnswDiagram />}
             header={{ title: buildingBlocks.title, description: buildingBlocks.description }}
             items={buildingBlocks.items.map((item) => ({ ...item, visual: blendTabVisuals[item.id!] }))}
           />

@@ -55,9 +55,11 @@ export const engineTabs = {
   title: "Go Deeper on Each Stage of Retrieval",
   description: "Pick a stage, or let the tabs walk you through them. Flip any visual between the concept and results in action.",
   items: [
-    { title: "One-Stage Filtering Across Any Metadata", text: "Qdrant adds filter-aware edges to the HNSW graph for every indexed payload field, and ACORN keeps results accurate when several weak filters combine.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" } },
+    // (lint, Dec 10): "weak filters" → the docs' word, strict → /documentation/search-design/vector-search-filtering/
+    { title: "One-Stage Filtering Across Any Metadata", text: "Qdrant adds filter-aware edges to the HNSW graph for every indexed payload field, and ACORN keeps results accurate when several strict filters combine.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" } },
     { title: "Combine Keyword and Semantic Search", text: "Score BM25 directly on a full-text index, and fuse sparse and dense results by rank or score.", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" } },
-    { title: "Maximize Recall With Multivectors", text: "Store ColBERT token vectors or image and text embeddings per point, and score each document on its best-matching parts.", link: { label: "Learn More About Multivectors", href: "/documentation/manage-data/vectors/#multivectors" } },
+    // (lint, Dec 10): image and text embeddings are named vectors, not multivectors → /documentation/manage-data/vectors/#multivectors
+    { title: "Maximize Recall With Multivectors", text: "Store ColBERT token vectors per point, and score each document on its best-matching parts.", link: { label: "Learn More About Multivectors", href: "/documentation/manage-data/vectors/#multivectors" } },
     { title: "Diversify and Rerank Top Results", text: "Set MMR's diversity from 0.0 to 1.0 to trade relevance for variety, and boost scores with formulas over payload fields.", link: { label: "Learn More About Relevance", href: "/documentation/search/search-relevance/" } },
     { title: "Pick the Bit Depth for Each Collection", text: "TurboQuant rotates each vector, then rounds it to the bits you pick, from `bits8` down to `bits1`, with `bits4` by default.", link: { label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" } },
     { title: "Build Indexes 5 to 8 Times Faster", text: "PiPNN builds the same HNSW graph from small overlapping groups of points, at equal or slightly higher recall@10. Try it in 1.20.1 behind a feature flag.", link: { label: "Learn More About PiPNN", href: "/articles/faster-indexing-at-scale-with-pipnn/" } },
@@ -164,11 +166,13 @@ export const searchShapes = {
   // The "why vectors" beat (Neil and Daniel, Dec 10, 3pm: why vector-first, without explaining embedding models).
   link: { label: "Read What a Vector Database Is", href: "/articles/what-is-a-vector-database/" },
   items: [
-    { icon: "Type", title: "Keyword Search", text: "Match exact terms, such as product codes, names, and error messages.", query: ['"using": "title-bm25"', '"query": { "text": "ERR-4417", "model": "Qdrant/bm25" }'] },
+    // (lint, Dec 10): model id casing "Qdrant/bm25" → "qdrant/bm25", as in the docs' Query API requests → /documentation/inference/inference-bm25/
+    { icon: "Type", title: "Keyword Search", text: "Match exact terms, such as product codes, names, and error messages.", query: ['"using": "title-bm25"', '"query": { "text": "ERR-4417", "model": "qdrant/bm25" }'] },
     { icon: "Sparkles", title: "Semantic Search", text: "Match meaning, so a search for running shoes also finds trail sneakers.", query: ['"query": { "text": "running shoes", "model": "mixedbread-ai/mxbai-embed-large-v1" }'] },
     { icon: "Images", title: "Multimodal Search", text: "Search images and text together, so a text description can find a product photo.", query: ['"using": "image"', '"query": { "text": "red leather boots", "model": "qdrant/clip-vit-b-32-text" }'] },
     { icon: "Filter", title: "Filtered Search", text: "Narrow results by price, date, location, tenant, or any other metadata.", query: ['"filter": { "must": [{ "key": "price", "range": { "lte": 100 } }] }'] },
-    { icon: "ArrowDownWideNarrow", title: "Reranked Search", text: "Order the top results by business rules, freshness, or variety.", query: ['"mmr": { "diversity": 0.5, "candidates_limit": 100 }'] },
+    // (lint, Dec 10): "mmr" alone is not a valid query; it sits beside "nearest" → /documentation/search/search-relevance/
+    { icon: "ArrowDownWideNarrow", title: "Reranked Search", text: "Order the top results by business rules, freshness, or variety.", query: ['"query": { "nearest": [0.2, 0.1, 0.9],', '"mmr": { "diversity": 0.5, "candidates_limit": 100 } }'] },
     { icon: "Bot", title: "Agentic Search", text: "Run many searches for one task, each shaped by the step before it.", query: ['POST /collections/{name}/points/query/batch'] },
   ] as (Feature & { query: string[] })[],
 }
@@ -229,13 +233,17 @@ export const engineLayers = [
 export const buildingBlocks = {
   title: "Search Features Built on the Graph Index",
   description:
-    "Each feature works on the same index, and the Query API mixes them from one query to the next, so an agent can recompose its search at every step.",
+    "The Query API mixes these features from one query to the next, so an agent can recompose its search at every step.",
+  // (lint, Dec 10): "each feature works on the same index" was wrong for hybrid: sparse vectors and BM25 use their own index → /documentation/manage-data/indexing/
   items: [
-    { id: "hybrid-search", tag: "Hybrid Search", title: "Meaning Added to Keyword Search", text: "Keyword search matches words. Vector search matches meaning. Hybrid search runs both: a keyword search, with sparse vectors or BM25, beside a dense vector search, and Qdrant fuses the results into one ranking.", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Hybrid Search Article", href: "/articles/hybrid-search/" }] },
-    { id: "filtering", tag: "Filtered Search", title: "Filters Inside the Graph Walk", text: "Qdrant's filterable HNSW adds links between points that share a metadata value, so a filtered search still has a connected graph to walk to its nearest matches.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" }, links: [{ label: "Read the Filtering Article", href: "/articles/vector-search-filtering/" }] },
+    { id: "hybrid-search", tag: "Hybrid Search", title: "Meaning Added to Keyword Search", text: "Keyword search matches words. Dense vector search matches meaning. Hybrid search runs both: a keyword search, with sparse vectors or BM25, beside a dense vector search, and Qdrant fuses the results into one ranking.", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Hybrid Search Guide", href: "/documentation/search-tuning/hybrid-search/" }] },
+    // (lint, Dec 10): hybrid tab, "Vector search" → "Dense vector search" (keyword search runs on sparse vectors too); /articles/hybrid-search/ redirects → /documentation/search-tuning/hybrid-search/
+    { id: "filtering", tag: "Filtered Search", title: "Filters Inside the Graph Walk", text: "Qdrant's filterable HNSW adds links between points that share a metadata value, so a filtered search still has a connected graph to walk to its nearest matches.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" }, links: [{ label: "Read the Filtering Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
+    // (lint, Dec 10): /articles/vector-search-filtering/ redirects → /documentation/search-design/vector-search-filtering/
     { id: "score-boosting", tag: "Score Boosting", title: "Business Rules in the Score", text: "Write a formula into the query that boosts payload matches, reads stored scores such as ratings, and decays by recency.", link: { label: "Learn More About Score Boosting", href: "/documentation/search/search-relevance/" }, links: [{ label: "Read Rethink Reranking", href: "/blog/rethink-reranking/" }] },
     { id: "mmr", tag: "MMR", title: "Variety in the Top Results", text: "Maximal Marginal Relevance trades some relevance for variety, so the top results show more than one kind of match.", link: { label: "Learn More About MMR", href: "/documentation/search/search-relevance/" }, links: [{ label: "Read the MMR Release Notes", href: "/blog/qdrant-1.15.x/" }] },
-    { id: "multivectors", tag: "Multivectors", title: "Documents Scored on Their Best-Matching Parts", text: "Store several vectors per point, such as ColBERT token vectors or image and text embeddings. Qdrant then scores each document on the parts that match the query best.", link: { label: "Learn More About Multivectors", href: "/documentation/manage-data/vectors/#multivectors" }, links: [{ label: "Read the Late Interaction Article", href: "/articles/late-interaction-models/" }] },
+    { id: "multivectors", tag: "Multivectors", title: "Documents Scored on Their Best-Matching Parts", text: "Store several same-shaped vectors per point, such as the token vectors a ColBERT model outputs for one text. Qdrant then scores each document on the parts that match the query best.", link: { label: "Learn More About Multivectors", href: "/documentation/manage-data/vectors/#multivectors" }, links: [{ label: "Read the Late Interaction Article", href: "/articles/late-interaction-models/" }] },
+    // (lint, Dec 10): multivectors tab, image and text embeddings are named vectors; multivectors are same-shaped (late interaction) → /documentation/manage-data/vectors/#multivectors
   ] as Feature[],
 }
 
@@ -249,7 +257,8 @@ export const blendDeploy = {
   description:
     "Qdrant shards and replicates each collection across nodes, and many tenants can share one collection, partitioned by payload. On the Premium tier, a multi-AZ cluster stays available if a zone goes down.",
   rows: [
-    { id: "deploy", tag: "Where It Runs", title: deployChooser.title, text: deployChooser.description, points: deployChooser.items.filter((d) => d.title !== "Open Source Engine").flatMap((d) => [{ label: `${d.title}:`, text: d.text }, ...(d.title.includes("Managed") ? [serverlessPoint] : [])]), link: { label: "Learn More About Deployment Options", href: "/documentation/deploy-intro/" }, links: [{ label: "Read the Multitenancy Article", href: "/articles/multitenancy/" }] },
+    { id: "deploy", tag: "Where It Runs", title: deployChooser.title, text: deployChooser.description, points: deployChooser.items.filter((d) => d.title !== "Open Source Engine").flatMap((d) => [{ label: `${d.title}:`, text: d.text }, ...(d.title.includes("Managed") ? [serverlessPoint] : [])]), link: { label: "Learn More About Deployment Options", href: "/documentation/deploy-intro/" }, links: [{ label: "Read the Multitenancy Guide", href: "/documentation/deploy-and-scale/multitenant-search/" }, { label: "Learn More About Multi-AZ Clusters", href: "/documentation/cloud-premium/#multi-az-clusters" }] },
+    // (lint, Dec 10): /articles/multitenancy/ redirects → /documentation/deploy-and-scale/multitenant-search/; the Premium multi-AZ line had no source on the linked pages → /documentation/cloud-premium/#multi-az-clusters
   ] as Feature[],
 }
 
@@ -327,14 +336,17 @@ export const blendResearch = {
   description: "Qdrant brings methods from research into the engine and publishes the benchmark or article behind each one.",
   action: { label: "All Releases on GitHub", href: "https://github.com/qdrant/qdrant/releases" },
   rows: [
-    { id: "quantization", tag: "Compression", title: "TurboQuant Compression up to 32x", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to production embeddings: it rotates each vector, then rounds it to the bits you pick. At 4 bits it compresses vectors 8x at recall and speed similar to scalar quantization, and at 1 bit, rescored, it reaches 0.98 recall at 32x, against 0.94 for binary quantization.", link: { label: "Read the TurboQuant Article", href: "/articles/turboquant-quantization/" }, links: [{ label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" }] },
-    { id: "index-building", tag: "Index Building", title: "Faster Index Builds With PiPNN", text: "PiPNN builds the same HNSW graph from small overlapping groups of points. On a dataset of about 1 million vectors, it built an index segment in 16.2 s, against 84.0 s for the default HNSW builder, at equal or slightly higher recall@10. PiPNN is in preview.", link: { label: "Learn More About PiPNN", href: "/blog/pipnn-faster-index-builds/" } },
+    { id: "quantization", tag: "Compression", title: "TurboQuant Compression up to 32x", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to production embeddings: it rotates each vector, then rounds it to the bits you pick. At 4 bits it compresses vectors 8x at recall and speed similar to scalar quantization, and at 32x on the Quora dataset with Cohere embeddings, rescored 1-bit TurboQuant reaches 0.98 recall, against 0.94 for binary quantization.", link: { label: "Read the TurboQuant Article", href: "/articles/turboquant-quantization/" }, links: [{ label: "Learn More About Quantization", href: "/documentation/manage-data/quantization/" }, { label: "Read the Vector Quantization Article", href: "/articles/vector-quantization-guide/" }] },
+    // (lint, Dec 10): 0.98 vs 0.94 had no conditions and no link; it is the guide's Quora/Cohere rescored run (Recall@10, v1.20.0) → /articles/vector-quantization-guide/
+    { id: "index-building", tag: "Index Building", title: "Faster Index Builds With PiPNN", text: "PiPNN builds the same HNSW graph from small overlapping groups of points. On a Ryzen 5 9600X, it built an index segment of about 1 million vectors in 16.2 s, against 84.0 s for the default HNSW builder, at equal or slightly higher recall@10. PiPNN is experimental, behind a feature flag in Qdrant 1.20.1.", link: { label: "Read the PiPNN Article", href: "/articles/faster-indexing-at-scale-with-pipnn/" } },
+    // (lint, Dec 10): "in preview" → experimental, behind a feature flag; machine added; link was the blog post → /articles/faster-indexing-at-scale-with-pipnn/
     // More research (Neil, Dec 10: point to the technical articles). Facts: the 1.17 release and relevance feedback
     // tutorial, the miniCOIL docs, documentation/search-patterns/vector-search-filtering (ACORN).
     // (PMM, Dec 10): research items as rows like Compression and PiPNN, each with its own visual; code in researchCode.
     { id: "relevance-feedback", tag: "Relevance Feedback", title: "Relevance Feedback Query", text: "A vector index-native way to fold feedback on the first results back into retrieval, so the next results come back more relevant (Qdrant 1.17).", link: { label: "Read the Article", href: "/articles/relevance-feedback/" } },
     { id: "minicoil", tag: "Sparse Retrieval", title: "miniCOIL", text: "An open-source sparse neural retrieval model that ranks keyword matches by what the keywords mean in context.", link: { label: "Read the Article", href: "/articles/minicoil/" } },
-    { id: "acorn", tag: "Filtering", title: "ACORN", text: "When a filter removes a node's neighbors, the search also checks the neighbors' neighbors, which lifts quality with several weak filters (Qdrant 1.16).", link: { label: "Read the Article", href: "/articles/filtered-vector-search-acorn/" } },
+    { id: "acorn", tag: "Filtering", title: "ACORN", text: "When a filter removes a node's neighbors, the search also checks the neighbors' neighbors, which lifts quality when two or more strict filters combine (Qdrant 1.16).", link: { label: "Read the Article", href: "/articles/filtered-vector-search-acorn/" } },
+    // (lint, Dec 10): "weak filters" → the docs' word, strict → /documentation/search-design/vector-search-filtering/
   ] as Feature[],
 }
 

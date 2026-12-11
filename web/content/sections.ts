@@ -16,6 +16,8 @@ export type Feature = {
   id?: string
   // A short label above the title, like who it applies to ("All replicated clusters").
   tag?: string
+  // A one-line description beside the tag on a feature-tabs stack row (proposal, PMM 2026-12-10).
+  detail?: string
   // Lines after the text, each on its own row, with an optional bold label ("Mechanics", "Guarantees") and an
   // optional Lucide icon (shown when the visual is in the center).
   points?: { label?: string; text: string; icon?: string }[]

@@ -12,6 +12,7 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
+import { Icon } from "../lib/icon"
 import { heading, type } from "../lib/type"
 import { Node } from "../lib/node"
 import { tabClass, tabListClass } from "../lib/tabs"
@@ -24,7 +25,13 @@ export type FeatureTabsProps = SectionProps & {
   // vertical: the list on the left, the media on the right.
   // top (kept 2026-12-01): the titles as a row of tabs on a tray above the media, the active one's text
   // beside them. The app window layout was dropped (design lead, 2026-11-30).
-  layout?: "vertical" | "top"
+  // stack (proposal, PMM 2026-12-10, Meina: the engine's layers): the items as a stack of rows on the left (icon, tag in
+  // mono capitals, detail line), the stack itself the tabs; the active row lit in indigo, and its title, text and links
+  // on the right.
+  layout?: "vertical" | "top" | "stack"
+  // visual (proposal, PMM 2026-12-10, Neil: HNSW at the core, the features built on it): the section's own visual,
+  // centered under the header, above the tabs.
+  visual?: React.ReactNode
   // autoplay (proposal, PMM 2026-12-04, from Meina and Daniel's 1:1): milliseconds per tab. The tabs advance on their
   // own, with a progress line on the active one, pause while the pointer is over the section, and stop for good once
   // the reader picks one. Still for reduced motion.
@@ -55,8 +62,9 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // Features as a list on the left that switches the media on the right (2026-11-21). The active item shows its
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
-export function FeatureTabs({ header, items, layout = "vertical", autoplay, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
   const tabRow = useTabRow()
+  const panelId = React.useId()
   const [active, setTab] = React.useState(0)
   const [held, setHeld] = React.useState(false)
   const [hover, setHover] = React.useState(false)
@@ -80,11 +88,72 @@ export function FeatureTabs({ header, items, layout = "vertical", autoplay, them
       {header.action.label}
     </LinkButton>
   ) : undefined
+  const sectionVisual = visual ? <TabMedia item={{ title: header.title, visual }} /> : null
+  // Arrow keys move along a tablist and select, like the tabs they are.
+  const onArrows = (e: React.KeyboardEvent<HTMLElement>) => {
+    const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0
+    if (!step) return
+    e.preventDefault()
+    const next = (active + step + items.length) % items.length
+    setActive(next)
+    e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus()
+  }
+
+  if (layout === "stack") {
+    return (
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
+        <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />
+        {sectionVisual}
+        <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
+          <div role="tablist" aria-orientation="vertical" aria-label={header.title} onKeyDown={onArrows} className="flex flex-col gap-1.5 font-mono text-xs">
+            {items.map((item, i) => {
+              const on = i === active
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  aria-controls={panelId}
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => setActive(i)}
+                  className={cn(
+                    "relative flex w-full items-center gap-3 overflow-hidden rounded-md border px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--web-indigo)",
+                    on ? "border-(--web-indigo) bg-[color-mix(in_oklab,var(--web-indigo)_12%,transparent)]" : "border-(--web-line) hover:border-(--web-indigo)"
+                  )}
+                >
+                  {item.icon && <Icon name={item.icon} className={cn("size-4 shrink-0", on ? "text-(--web-indigo-text)" : "text-muted-foreground")} />}
+                  <span className="w-20 shrink-0 text-foreground uppercase">{item.tag ?? item.title}</span>
+                  {item.detail && <span className="text-muted-foreground">{item.detail}</span>}
+                  {on && playing && <span key={active} aria-hidden className="web-tab-progress absolute inset-x-0 bottom-0 mt-0" style={{ animationDuration: `${autoplay}ms` }} />}
+                </button>
+              )
+            })}
+          </div>
+          <div id={panelId} role="tabpanel" className="flex flex-col items-start gap-3">
+            <h3 className={heading.card}>{current?.title}</h3>
+            {current?.text && <p className={type.body}>{current.text}</p>}
+            {current?.link && (
+              <ArrowLink href={current.link.href} className="text-sm">
+                {current.link.label}
+              </ArrowLink>
+            )}
+            {current?.links?.map((l) => (
+              <ArrowLink key={l.href} href={l.href} className="text-sm">
+                {l.label}
+              </ArrowLink>
+            ))}
+          </div>
+        </div>
+      </Section>
+    )
+  }
 
   if (layout === "top") {
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} align="center" className="mx-auto" />
+        {sectionVisual}
         <div className="flex flex-col gap-8" onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
           <div role="tablist" ref={tabRow} className={cn(tabListClass, "self-center")}>
             {items.map((item, i) => {
@@ -127,6 +196,7 @@ export function FeatureTabs({ header, items, layout = "vertical", autoplay, them
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />
+      {sectionVisual}
       <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">
         <ul role="tablist" aria-orientation="vertical" className="flex flex-col border-l border-(--web-line)">
           {items.map((item, i) => {

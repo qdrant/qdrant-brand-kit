@@ -160,7 +160,8 @@ export function ShapeHero({ shape = "hexagon", def: given }: { shape?: "triangle
 // line from the docs, not the slide: the Query API (prefetch, fusion, formulas, MMR), the query planner's cardinality
 // estimate, filterable HNSW with sparse and multivectors, Gridstore since 1.13 with quantization and memory tiers, and
 // the Rust core (blog/vector-space-day-2026-recap). Storage is lit: it is the row this visual sits beside.
-const LAYERS = [
+// Exported for the vector search page's stack tabs (feature-tabs layout "stack", Dec 10).
+export const LAYERS = [
   { icon: "Braces", name: "Query", detail: "Query API: prefetch, fusion, formulas, MMR" },
   { icon: "Workflow", name: "Execution", detail: "Planner picks the search path by filter cardinality" },
   { icon: "Network", name: "Indexes", detail: "Filterable HNSW, GPU indexing, sparse vectors, multivectors" },
