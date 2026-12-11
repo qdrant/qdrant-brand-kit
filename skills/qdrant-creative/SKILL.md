@@ -16,7 +16,7 @@ The process should feel seamless: they ask, they get visuals.
 - **Stop only for these:**
   1. GitHub isn't connected or can't open the repo (section 0).
   2. The channel or size can't be worked out from the request (section 4).
-  3. The main visual: space imagery, Qbot, pattern only, or headshots (section 3).
+  3. The main visual: space imagery, Qbot, pattern only, or headshots (section 3). Always asked, unless the request names it.
   4. Copy is missing (section 4).
   5. A speaker photo, name or role is missing (section 4).
   6. Printed pieces only, not stickers: the printer's spec and the look (section 3).
@@ -92,7 +92,7 @@ Read each file in full. Settings that live in files, not prose (a pattern's `tex
 
 ## 3. Ask for the main visual
 
-Unless the request already says, ask in the pop-up: 'Which main visual?' with these options:
+**Always ask, in the first pop-up,** unless the request names the visual itself (astronaut or space image, Qbot or mascot, a pattern, speaker photos). Words about tone or mood (fun, playful, serious, bold) never answer it: ask anyway, and don't decide it from the content or the channel (visual designer, 2026-12-11). Ask: 'Which main visual?' with these options:
 - **Space imagery** (a new astronaut image)
 - **Qbot** (the mascot)
 - **Pattern only** (a plain, simple visual)

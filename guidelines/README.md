@@ -16,7 +16,7 @@ Decided by the visual designer on 2026-11-04.
 
 ## 1. Ask about the main visual, take the design from the rules
 
-**Ask:** unless the request already says, ask one question: which **main visual**? Put the recommended one first and mark it (visual designer, 2026-11-20).
+**Ask:** unless the request already says, ask one question: which **main visual**? Put the recommended one first and mark it (visual designer, 2026-11-20). "Already says" means the request names the visual itself (astronaut or space image, Qbot or mascot, a pattern, speaker photos). Words about tone or mood (fun, playful, serious, bold) never answer it, so ask (visual designer, 2026-12-11).
 
 | Main visual | Recommend it for |
 | --- | --- |
