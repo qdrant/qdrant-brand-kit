@@ -14,8 +14,8 @@ right half and low, open sky on the left and at the top). For each size this scr
      the original pixels never change, only plain sky is added;
   4. fails the size if the subject would still sit in the text area or touch the crop edge: then the
      image is wrong for the set. Pick another option or generate again; never cover it with a mask.
-  5. a single square (a Luma cover, one square post) whose renders put the heading in the left columns
-     (visual designer, 2026-12-11): the image is used whole, as composed, and the check is on the real
+  5. --side-heading, for a single square (a Luma cover, one square post) built with the heading in the
+     left 4 columns (visual designer, 2026-12-11): the image is used whole, as composed, and the check is on the real
      shapes, not boxes: every letter and the logo keep at least the section gap (48 px at 1080) from the
      subject's pixels. Only when the run has that one square size; in a set the heading stays on top.
   6. a size wider than 5:1 (728x90, 320x50) can't show the figure, so it gets a full-width band of the
@@ -61,7 +61,6 @@ STORY_SAFE = (192 / 1920, 256 / 1920)  # story top and bottom safe zones (layout
 MAX_SKY = 0.35     # added sky is at most 35% of a crop (tested 2026-12-10: heavy copy on square and X needs it)
 GAP = 0.04         # about one section gap between the text and the subject
 SIDE_GAP = 48 / 1080  # side heading: the square's section gap between any letter and the subject (visual designer, 2026-12-11)
-SIDE_MAX = 0.75    # a square render whose text column ends left of 75% of the width has a side heading
 
 
 def side_for(w, h, text):
@@ -137,7 +136,7 @@ def check(s, box, side, frac, corners):
     return None
 
 
-def measure(layout, sizes):
+def measure(layout, sizes, side_mode=False):
     """Text area and corner buttons per size, from the renders. With several renders of one size (copy
     variants, A/B), the largest text area wins, so every variant stays clear of the subject."""
     import glob
@@ -171,7 +170,7 @@ def measure(layout, sizes):
                 corners.setdefault(label, []).append((r["x"] / c["w"], r["y"] / c["h"], (r["x"] + r["w"]) / c["w"], (r["y"] + r["h"]) / c["h"]))
         if side == "left":
             v = max(b["x"] + b["w"] for b in col) / c["w"] + GAP
-        elif 0.85 <= c["w"] / c["h"] < 1.4 and max(b["x"] + b["w"] for b in col) < SIDE_MAX * c["w"]:
+        elif side_mode and 0.85 <= c["w"] / c["h"] < 1.4:
             # The heading in the left columns, the image on the right (visual designer, 2026-12-11).
             png = os.path.splitext(f)[0] + ".png"
             if os.path.exists(png):
@@ -227,6 +226,7 @@ def main():
     ap.add_argument("--asset", help="the Design Lab asset_id of the option used as the master")
     ap.add_argument("--from", dest="from_set", help="an earlier set file (<name>.set.json): reuses its subject box, text areas and request, to add a size or new copy without generating again")
     ap.add_argument("--lock", action="store_true", help="with --from: keep the earlier crops exactly for the sizes it already has (an event series where only the city or date changes)")
+    ap.add_argument("--side-heading", action="store_true", help="one square size only, its --layout renders built with the heading in the left 4 of 6 columns: the image is used whole and every letter must keep the section gap from the subject (visual designer, 2026-12-11)")
     ap.add_argument("--max-sky", type=float, default=MAX_SKY, help="most added sky as a share of a crop (default 0.35)")
     ap.add_argument("--layout", help="folder of review/render.py JSONs of the creatives, built first on plain sky (every copy variant): each size keeps clear where its text really ends, plus a gap")
     a = ap.parse_args()
@@ -244,11 +244,12 @@ def main():
     if prev and list(prev.get("master_size", [W, H])) != [W, H]:
         raise SystemExit(f"This isn't the master of {a.from_set}: it was {prev['master_size']}, this is {[W, H]}. Get the master back from Design Lab (get_images with the set's job_id).")
     sizes = [s.strip() for s in a.sizes.split(",") if s.strip()]
-    area, corners, side_heading = measure(a.layout, sizes) if a.layout and not a.no_text else ({}, {}, {})
-    if side_heading and len(sizes) > 1:
+    if a.side_heading and (len(sizes) != 1 or not a.layout):
         # A set crops every size from one image: the heading stays on top there.
-        print("  note: a side heading is only for a single square creative; in a set the heading goes on top")
-        side_heading = {}
+        raise SystemExit("--side-heading is only for one square size, with --layout renders of it: in a set the heading goes on top")
+    area, corners, side_heading = measure(a.layout, sizes, a.side_heading) if a.layout and not a.no_text else ({}, {}, {})
+    if a.side_heading and not side_heading:
+        raise SystemExit("--side-heading needs a square size and its render (.png next to the .json) in --layout")
     if prev:
         # New copy measured now wins; otherwise the earlier text areas and corner buttons are reused.
         for k, v in prev.get("text_areas", {}).items():
