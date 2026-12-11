@@ -267,7 +267,9 @@ export function DeployStage({ active }: { active: number }) {
   }, [])
   const pct = (v: number, of: number) => `${(v / of) * 100}%`
   return (
-    <div ref={frame} role="img" aria-label={`${LABELS[active] ?? ""} ${BASE}`} className="w-[760px] max-w-full">
+    // (Neil, Dec 11, proposal for the design lead): "use red sparingly", red to teal on this stage. Qdrant's parts keep the
+    // key-mark role (the kit's accent), drawn in the themed teal (--web-tone-teal-fg: 400 on dark, 600 on light) here only.
+    <div ref={frame} role="img" aria-label={`${LABELS[active] ?? ""} ${BASE}`} className="w-[760px] max-w-full" style={{ "--web-scene-accent": "var(--web-tone-teal-fg)" } as React.CSSProperties}>
       <DiagramFrame width={760} aspect="2 / 1">
         {/* Reduced motion draws one frame, so each tab gets its own canvas then. */}
         <SceneCanvas key={still ? active : "live"} scene={scene} />

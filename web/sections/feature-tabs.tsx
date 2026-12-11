@@ -2,7 +2,9 @@
 
 import * as React from "react"
 
+import { Button } from "@qdrant/design-system/components/ui/button"
 import { cn } from "@qdrant/design-system/lib/utils"
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import type { Feature } from "../content/sections"
 import { ArrowLink } from "../lib/arrow-link"
@@ -44,6 +46,11 @@ export type FeatureTabsProps = SectionProps & {
   // stage (proposal, PMM 2026-12-10, Meina: the deploy story): one visual for the whole vertical list that stays
   // mounted and takes the active tab's index, in place of each item's own visual, at its own width beside the list.
   stage?: (active: number) => React.ReactNode
+  // next (proposal, PMM 2026-12-11, Neil: no autoplay on the feature tabs, a way to step through them): a Previous and
+  // Next pair under the tab's text and stage, right-aligned: the design system's round outline arrow buttons, as on the
+  // Edge page's demo carousel (Meina: "the next button isn't obvious", reuse a brand kit pattern). They loop.
+  // A step control, not a call to action (Meina, Dec 11). Tabs on top with a visual or stage, and the vertical layout (the platform section, Meina, Dec 11).
+  next?: boolean
 }
 
 // The active item's media: its visual (a product screen or diagram from web/visuals) on a plate in a tray that hugs
@@ -70,7 +77,7 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // Features as a list on the left that switches the media on the right (2026-11-21). The active item shows its
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
-export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, stage, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, stage, next, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
   const tabRow = useTabRow()
   const panelId = React.useId()
   const [active, setTab] = React.useState(0)
@@ -98,6 +105,19 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
     <span key={active} aria-hidden className="web-tab-progress" style={{ animationDuration: `${autoplay}ms` }} />
   ) : null
   const current = items[active]
+  // Previous and Next under the tabs and stage (`next`), shared by the top and vertical layouts.
+  const stepper = next ? (
+        <div className="flex items-center justify-end gap-2">
+          <Button type="button" variant="outline" size="icon-sm" className="rounded-full" onClick={() => setActive((active - 1 + items.length) % items.length)}>
+            <ChevronLeftIcon />
+            <span className="sr-only">Previous: {items[(active - 1 + items.length) % items.length]?.tag}</span>
+          </Button>
+          <Button type="button" variant="outline" size="icon-sm" className="rounded-full" onClick={() => setActive((active + 1) % items.length)}>
+            <ChevronRightIcon />
+            <span className="sr-only">Next: {items[(active + 1) % items.length]?.tag}</span>
+          </Button>
+        </div>
+  ) : null
   const headerAction = header.action ? (
     <LinkButton href={header.action.href} variant="secondary">
       {header.action.label}
@@ -211,6 +231,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
             </div>
             <TabMedia item={stage ? { title: header.title, visual: stage(active) } : current?.visual ? current : { title: header.title, visual }} end />
           </div>
+          {stepper}
         </div>
       </Section>
     )
@@ -303,6 +324,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
         </ul>
         <TabMedia item={stage ? { title: header.title, visual: stage(active) } : items[active]} end />
       </div>
+      {stepper}
     </Section>
   )
 }

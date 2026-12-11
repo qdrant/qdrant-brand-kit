@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendCta, blendDeploy, blendHero, blendResearch, blendResults, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, researchCode, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendCta, blendDeploy, blendHero, blendHnsw, blendResearch, blendResults, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -24,7 +24,9 @@ import { InferenceDiagram, WebUi } from "../visuals/home"
 import {
   CompressionInAction,
   FilterCode,
+  FilterableHnswSteps,
   FlipVisual,
+  GridstoreInAction,
   PipnnInAction,
   ResultsDemo,
   LAYERS,
@@ -33,9 +35,8 @@ import {
   hybridDemo,
   multivectorDemo,
   rerankDemo,
-  AcornInAction,
-  RelevanceFeedbackInAction,
-  minicoilDemo,
+  QueryCutInAction,
+  RelevanceFeedbackOptions,
 } from "../visuals/home-relaunch"
 
 function QueryCode({ code, title = "POST /collections/products/points/query" }: { code: string; title?: string }) {
@@ -65,10 +66,6 @@ export function VectorSearchRelaunchPage() {
   // Blended is the version on show (PMM, 2026-12-09). The other three stay in the file: set SHOW_VERSIONS to bring the
   // switcher back.
   const [version, setVersion] = React.useState<Version>("blend")
-  // (Neil, Dec 10; Meina, Dec 11): the tabs across the top can advance on their own. Off by default, behind the review
-  // tray's switch, for the reviewers to pick (proposal).
-  const [tabAutoplay, setTabAutoplay] = React.useState(false)
-  const topAutoplay = tabAutoplay ? 8000 : undefined
   const tabVisuals = [
     // Code first, then the results (PMM, 2026-12-10): the concept diagrams stay on the home page.
     <FlipVisual key="filter" faces={[{ label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
@@ -80,9 +77,15 @@ export function VectorSearchRelaunchPage() {
   ]
   // The research rows added Dec 10 (PMM): code from the docs (content: researchCode), then the published results.
   const researchVisuals: Record<string, React.ReactNode> = {
-    "relevance-feedback": <FlipVisual faces={[{ label: "Code", node: <QueryCode code={researchCode.relevanceFeedback} /> }, { label: "In action", node: <RelevanceFeedbackInAction /> }]} />,
-    minicoil: <FlipVisual faces={[{ label: "Code", node: <CodePanel title="Python" code={researchCode.minicoil} language="python" className="w-[552px] max-w-full rounded-none border-0" /> }, { label: "In action", node: <ResultsDemo {...minicoilDemo} /> }]} />,
-    acorn: <FlipVisual faces={[{ label: "Code", node: <QueryCode code={researchCode.acorn} title="POST /collections/online_store/points/query" /> }, { label: "In action", node: <AcornInAction /> }]} />,
+    "relevance-feedback": <RelevanceFeedbackOptions />,
+    // (Neil, Dec 11): rows by id. Filterable HNSW shows how its extra links come about, in three panels (Meina); Gridstore shows its article's
+    // published ingestion result.
+    gridstore: <GridstoreInAction />,
+    "query-cut": <QueryCutInAction />,
+    "filterable-hnsw": <FilterableHnswSteps />,
+    // (Meina, Dec 11): TurboQuant shows only its in-action face, no code.
+    quantization: <CompressionInAction />,
+    "index-building": tabVisuals[5],
   }
   const builderVisuals = [
     <CodePanel key="code" title={builders.tabs[0]?.file} // Dec 10 (Neil): a Qdrant Cloud connection here, not a local server; the home page keeps the shared snippet.
@@ -138,19 +141,22 @@ export function VectorSearchRelaunchPage() {
             header={{ title: engineCore.title, description: engineCore.description }}
             items={engineLayers.map((layer) => {
               const row = LAYERS.find((l) => l.name === layer.title)
-              return { tag: layer.title, icon: row?.icon, detail: row?.detail, title: layer.heading, text: layer.text, link: layer.link, links: layer.links }
+              return { tag: layer.title, icon: row?.icon, detail: row?.detail, title: layer.heading, text: layer.text, link: layer.link }
             })}
           />
           {/* (Neil, Dec 10 3pm): HNSW at the core, the search features built on it, as tabs across the top in one
               viewport, the cloud page's pattern; the HNSW walk is the stage each tab changes (Meina, Dec 10).
               (Meina, Dec 10, approved): one story that zooms inward from the index to one result (search-stage.tsx), with
               no view toggle and no Code view; the Filtered frame plays the pre- and post-filtering concept, then the walk. */}
+          {/* (Neil, Dec 11): HNSW on its own before the tabs, its stage opening on the HNSW frame; the tabs are the
+              features built on it, with no autoplay and a Next link (proposal), the stage one frame on from the HNSW. */}
+          <FeatureRows rows={[{ tag: blendHnsw.tag, title: blendHnsw.title, text: blendHnsw.text, link: blendHnsw.link, visual: <SearchStage active={0} /> }]} />
           <FeatureTabs
             layout="top"
             header={{ title: buildingBlocks.title, description: buildingBlocks.description, layout: "split-top" }}
             items={buildingBlocks.items}
-            autoplay={topAutoplay}
-            stage={(active) => <SearchStage active={active} />}
+            next
+            stage={(active) => <SearchStage active={active + 1} />}
           />
           {/* (Neil, Dec 10): deployment in one viewport for the platform team. (Meina, Dec 10): its points as vertical
               tabs that rotate beside one deploy stage, a layer per tab (proposal for the design lead).
@@ -158,6 +164,7 @@ export function VectorSearchRelaunchPage() {
               starts; the stage's REST matches. */}
           <FeatureTabs
             layout="vertical"
+            next
             autoplay={7500}
             autoplayDelay={3000}
             header={blendDeploy.header}
@@ -167,8 +174,8 @@ export function VectorSearchRelaunchPage() {
           {/* (Meina, Dec 10): the research items as named tabs in one viewport, each tag a tab, the HNSW section's pattern:
               the active item's text on the left, its visual on the right. No autoplay. */}
           {(() => {
-            const items = blendResearch.rows.map((row, i) => ({ ...row, visual: researchVisuals[row.id!] ?? tabVisuals[i + 4] }))
-            return <FeatureTabs layout="top" autoplay={topAutoplay} visual={items[0]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
+            const items = blendResearch.rows.map((row) => ({ ...row, visual: researchVisuals[row.id!] }))
+            return <FeatureTabs layout="top" next visual={items[1]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
           })()}
           <CaseStudies header={{ title: blendResults.title }} items={blendResults.items} />
         </>
@@ -210,16 +217,6 @@ export function VectorSearchRelaunchPage() {
       )}
       <Cta layout="centered" {...(version === "blend" ? blendCta : vectorCta)} />
       <Footer variant="full" {...footer} />
-      {version === "blend" && (
-        <div className="web-tray fixed bottom-4 left-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
-          <span className="px-1 text-muted-foreground">Tab autoplay</span>
-          {([false, true] as const).map((on) => (
-            <button key={String(on)} type="button" aria-pressed={tabAutoplay === on} onClick={() => setTabAutoplay(on)} className={cn(tabClass(tabAutoplay === on), "px-2 py-1 text-xs")}>
-              {on ? "On" : "Off"}
-            </button>
-          ))}
-        </div>
-      )}
       {SHOW_VERSIONS && (
         <div className="web-tray fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
         <span className="px-1 text-muted-foreground">Version</span>
