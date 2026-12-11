@@ -923,6 +923,7 @@ function solid(p) {
   return `rgb(${r} ${g} ${b})`;
 }
 var isQdrant = (label) => !!label && /^qdrant\b/i.test(label.trim());
+var series = (p, i) => p[`series-${(i % 5 + 5) % 5 + 1}`];
 var BRAND = 12;
 var font = (p, size = SIZE.label) => `500 ${size}px ${p.mono}`;
 function text(ctx, p, s, value, x, y, o = {}) {
@@ -951,6 +952,7 @@ function measure(ctx, p, s, value, size = SIZE.label) {
   return w;
 }
 function chip(ctx, p, s, parts, x, y, o = {}) {
+  const tone = o.tint ?? (o.lit ? p.glow : void 0);
   ctx.save();
   ctx.font = font(p);
   track(ctx, s);
@@ -985,16 +987,16 @@ function chip(ctx, p, s, parts, x, y, o = {}) {
       ctx.roundRect(left, top, w, h, RADIUS.chip);
       ctx.fillStyle = base;
       ctx.fill();
-      ctx.fillStyle = alpha(p.violet, isDark(p) ? 0.55 : 0.7);
+      ctx.fillStyle = o.tint ? alpha(o.tint, isDark(p) ? 0.22 : 0.16) : o.lit ? alpha(p.violet, isDark(p) ? 0.55 : 0.7) : alpha(p.line, isDark(p) ? 0.55 : 0.45);
       ctx.fill();
       break;
     case "pill":
       ctx.roundRect(left + 0.5, top + 0.5, w, h, h / 2);
       ctx.fillStyle = base;
       ctx.fill();
-      ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.8 : 0.9);
+      ctx.fillStyle = tone ? alpha(tone, isDark(p) ? 0.18 : 0.12) : alpha(p.line, isDark(p) ? 0.35 : 0.3);
       ctx.fill();
-      ctx.strokeStyle = alpha(p.glow, 0.4);
+      ctx.strokeStyle = tone ? alpha(tone, 0.5) : p.line;
       ctx.stroke();
       break;
     case "tab":
@@ -1003,7 +1005,7 @@ function chip(ctx, p, s, parts, x, y, o = {}) {
       ctx.fill();
       ctx.strokeStyle = p.line;
       ctx.stroke();
-      ctx.fillStyle = p.glow;
+      ctx.fillStyle = tone ?? p.dim;
       ctx.fillRect(left, top, 2, h + 1);
       break;
     case "bracket": {
@@ -1020,7 +1022,7 @@ function chip(ctx, p, s, parts, x, y, o = {}) {
       ctx.lineTo(left + w - 0.5, top + 0.5);
       ctx.lineTo(left + w - 0.5, top + h - 0.5);
       ctx.lineTo(left + w - b - 0.5, top + h - 0.5);
-      ctx.strokeStyle = p.glow;
+      ctx.strokeStyle = tone ?? p.dim;
       ctx.stroke();
       break;
     }
@@ -1031,7 +1033,7 @@ function chip(ctx, p, s, parts, x, y, o = {}) {
       ctx.beginPath();
       ctx.moveTo(left, top + h - 4.5);
       ctx.lineTo(left + w, top + h - 4.5);
-      ctx.strokeStyle = alpha(p.glow, 0.8);
+      ctx.strokeStyle = tone ? alpha(tone, 0.8) : p.dim;
       ctx.stroke();
       break;
     case "ink":
@@ -1298,6 +1300,14 @@ function container(ctx, p, s, b, o = {}) {
       ctx.stroke();
       break;
   }
+  if (o.tint && !qdrant) {
+    shape();
+    ctx.setLineDash([]);
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = alpha(o.tint, lit > 0 ? 1 : 0.75);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
   if (qdrant) {
     shape();
     ctx.setLineDash([]);
@@ -1357,11 +1367,11 @@ function zone(ctx, p, s, b, title, opacity = 1) {
   ctx.restore();
   if (title) text(ctx, p, s, title, x + 12, y + 14, { opacity });
 }
-function port(ctx, p, s, x, y, lit = 0) {
+function port(ctx, p, s, x, y, lit = 0, tint) {
   if (s.port === "none") return;
   ctx.save();
-  const fill = lit > 0 ? p.bright : p.surface;
-  const stroke = lit > 0 ? p.bright : alpha(p.glow, 0.85);
+  const fill = lit > 0 ? tint ?? p.bright : p.surface;
+  const stroke = lit > 0 ? tint ?? p.bright : alpha(tint ?? p.glow, 0.85);
   ctx.lineWidth = 1;
   ctx.beginPath();
   switch (s.port) {
@@ -1682,7 +1692,7 @@ function connector(ctx, p, s, a, b, o = {}) {
   const k = o.progress ?? 1;
   if (k <= 0) return pts;
   const emphasis = o.emphasis ?? "line";
-  const color = emphasis === "path" ? p.bright : emphasis === "quiet" || s.connector.neutral ? alpha(p.dim, 0.9) : alpha(p.glow, 0.7);
+  const color = emphasis === "path" ? o.tint ?? p.bright : emphasis === "quiet" || s.connector.neutral ? alpha(p.dim, 0.9) : alpha(o.tint ?? p.glow, 0.7);
   ctx.save();
   ctx.globalAlpha = o.opacity ?? 1;
   ctx.strokeStyle = color;
@@ -1712,10 +1722,10 @@ function connector(ctx, p, s, a, b, o = {}) {
     ctx.restore();
   }
   if (k >= 1 && s.flow !== "none" && o.t !== void 0 && emphasis !== "quiet")
-    flow(ctx, p, s, pts, o.t, o.opacity ?? 1);
+    flow(ctx, p, s, pts, o.t, o.opacity ?? 1, o.tint);
   return pts;
 }
-function flow(ctx, p, s, pts, t, opacity = 1) {
+function flow(ctx, p, s, pts, t, opacity = 1, color = p.bright) {
   const total = lengths(pts).at(-1) ?? 1;
   const u = t * 60 / Math.max(80, total) % 1;
   ctx.save();
@@ -1724,8 +1734,8 @@ function flow(ctx, p, s, pts, t, opacity = 1) {
     case "dots": {
       const at = along(pts, u);
       ctx.globalAlpha = opacity * Math.sin(u * Math.PI) ** 0.5;
-      ctx.fillStyle = p.bright;
-      setGlow(ctx, p, s, p.bright, 1);
+      ctx.fillStyle = color;
+      setGlow(ctx, p, s, color, 1);
       ctx.beginPath();
       ctx.arc(at.x, at.y, 2.2, 0, TAU);
       ctx.fill();
@@ -1734,16 +1744,16 @@ function flow(ctx, p, s, pts, t, opacity = 1) {
     case "dash":
       ctx.setLineDash([3, 9]);
       ctx.lineDashOffset = -t * 24;
-      ctx.strokeStyle = alpha(p.bright, 0.75);
+      ctx.strokeStyle = alpha(color, 0.75);
       ctx.lineWidth = Math.max(1, s.connector.width);
       partial(ctx, pts, 0, 1);
       ctx.stroke();
       break;
     case "pulse":
-      ctx.strokeStyle = p.bright;
+      ctx.strokeStyle = color;
       ctx.lineWidth = s.connector.width + 1;
       ctx.lineCap = "round";
-      setGlow(ctx, p, s, p.bright, 1.2);
+      setGlow(ctx, p, s, color, 1.2);
       partial(ctx, pts, u - 0.12, u);
       ctx.stroke();
       break;
@@ -2619,7 +2629,7 @@ var step = (e, start, duration = 0.6) => ease(clamp((e - start) / duration));
 // diagrams/kit/parts.ts
 function badge(ctx, p, s, n, x, y, o = {}) {
   const lit = o.lit ?? 1;
-  const color = o.key ? p.accent : p.glow;
+  const color = o.key ? p.accent : o.tint ?? p.glow;
   ctx.save();
   ctx.globalAlpha = o.opacity ?? 1;
   ctx.beginPath();
@@ -2687,12 +2697,12 @@ var anchorsOf = (b) => ({
 });
 function nodeCard(ctx, p, s, b, o) {
   const qdrant = o.qdrant ?? isQdrant(o.title);
-  container(ctx, p, s, b, { lit: o.lit, opacity: o.opacity, qdrant });
+  container(ctx, p, s, b, { lit: o.lit, opacity: o.opacity, qdrant, tint: o.tint });
   const op = o.opacity ?? 1;
   if (o.accent) {
     ctx.save();
     ctx.globalAlpha = op;
-    ctx.fillStyle = o.key || qdrant ? p.accent : p.glow;
+    ctx.fillStyle = o.key || qdrant ? p.accent : o.tint ?? p.glow;
     const r = Math.min(s.radius, 6);
     ctx.beginPath();
     if (o.accent === "top")
@@ -2752,7 +2762,8 @@ function nodeCard(ctx, p, s, b, o) {
     }
   }
   const a = anchorsOf(b);
-  for (const side of o.ports ?? []) port(ctx, p, s, a[side].x, a[side].y, o.lit);
+  for (const side of o.ports ?? [])
+    port(ctx, p, s, a[side].x, a[side].y, o.lit, qdrant ? p.accent : o.tint);
   return a;
 }
 function tableCard(ctx, p, s, b, o) {
@@ -2765,11 +2776,11 @@ function tableCard(ctx, p, s, b, o) {
     p,
     s,
     { x: b.x, y: b.y, w: b.w, h },
-    { lit: o.lit, opacity: op }
+    { lit: o.lit, opacity: op, tint: o.tint }
   );
   ctx.save();
   ctx.globalAlpha = op;
-  ctx.fillStyle = alpha(p.glow, isDark(p) ? 0.1 : 0.08);
+  ctx.fillStyle = o.tint ? alpha(o.tint, isDark(p) ? 0.14 : 0.1) : alpha(p.line, isDark(p) ? 0.3 : 0.25);
   ctx.beginPath();
   const r = Math.min(s.radius, 8);
   ctx.roundRect(b.x + 1, b.y + 1, b.w - 2, head2 - 1, [r, r, 0, 0]);
@@ -2847,12 +2858,12 @@ function note(ctx, p, s, x, y, lines, o = {}) {
   ctx.roundRect(x + 0.5, y + 0.5, w, h, RADIUS.chip);
   ctx.fillStyle = solid(p);
   ctx.fill();
-  ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.9 : 1);
+  ctx.fillStyle = alpha(p.line, isDark(p) ? 0.3 : 0.25);
   ctx.fill();
-  ctx.strokeStyle = alpha(p.glow, 0.4);
+  ctx.strokeStyle = p.line;
   ctx.lineWidth = 1;
   ctx.stroke();
-  ctx.fillStyle = p.glow;
+  ctx.fillStyle = o.tint ?? p.glow;
   ctx.fillRect(x + 1, y + 1, w - 1, 2);
   ctx.restore();
   lines.forEach(
@@ -2866,10 +2877,11 @@ function note(ctx, p, s, x, y, lines, o = {}) {
 }
 function edgeLabel(ctx, p, s, pts, value, o = {}) {
   const at = along(pts, o.at ?? 0.5);
-  return chip(ctx, p, s, [[value, p.label]], at.x, at.y, {
+  return chip(ctx, p, s, [[value, o.tint ? p.star : p.label]], at.x, at.y, {
     align: "center",
     opacity: o.opacity,
-    mark: o.key ? p.accent : void 0
+    mark: o.key ? p.accent : void 0,
+    tint: o.tint
   });
 }
 function callout(ctx, p, s, from, to, value, o = {}) {
@@ -2946,7 +2958,7 @@ function legend(ctx, p, s, items, x, y, o = {}) {
       ctx.lineTo(cx + 14, y + 0.5);
       ctx.stroke();
     } else {
-      ctx.fillStyle = kind === "key" ? p.accent : kind === "bright" ? p.bright : kind === "quiet" ? p.dim : p.glow;
+      ctx.fillStyle = typeof kind === "number" ? series(p, kind) : kind === "key" ? p.accent : kind === "bright" ? p.bright : kind === "quiet" ? p.dim : p.glow;
       ctx.fillRect(cx, y - 4, 8, 8);
     }
     ctx.restore();
@@ -3094,8 +3106,9 @@ function span(ctx, p, s, row, x0, x1, o = {}) {
   ctx.globalAlpha = op;
   ctx.beginPath();
   ctx.roundRect(x0, row.y - h / 2, w, h, s.radius === 0 ? 0 : 2);
-  ctx.fillStyle = o.key ? p.accent : lit > 0 ? alpha(p.bright, 0.55 + 0.45 * lit) : alpha(p.glow, 0.45);
-  if (lit > 0 || o.key) setGlow(ctx, p, s, o.key ? p.accent : p.bright, 0.5);
+  const tone = o.tint ?? p.bright;
+  ctx.fillStyle = o.key ? p.accent : lit > 0 ? alpha(tone, 0.55 + 0.45 * lit) : alpha(o.tint ?? p.glow, o.tint ? 0.7 : 0.45);
+  if (lit > 0 || o.key) setGlow(ctx, p, s, o.key ? p.accent : tone, 0.5);
   ctx.fill();
   ctx.restore();
   if (o.duration && k >= 1)
@@ -3167,20 +3180,13 @@ function bars(ctx, p, s, b, items, o = {}) {
 }
 function stack(ctx, p, s, b, parts, o = {}) {
   const total = parts.reduce((a, x2) => a + x2.value, 0) || 1;
-  const shades = [
-    p.glow,
-    p.bright,
-    alpha(p.glow, 0.55),
-    alpha(p.bright, 0.4),
-    alpha(p.glow, 0.3)
-  ];
   let x = b.x;
   const op = o.opacity ?? 1;
   parts.forEach((part, i) => {
     const w = b.w * part.value / total;
     ctx.save();
     ctx.globalAlpha = op;
-    ctx.fillStyle = shades[i % shades.length];
+    ctx.fillStyle = series(p, i);
     ctx.fillRect(Math.round(x), b.y, Math.max(1, Math.round(w) - 1), b.h);
     ctx.restore();
     if (o.labels !== false && w > measure(ctx, p, s, part.label, SIZE.small) + 4)
@@ -3451,7 +3457,6 @@ var kitParts = [
 ];
 
 // diagrams/kit/parts-more.ts
-var series = (p, i) => p[`series-${(i % 5 + 5) % 5 + 1}`];
 function sequence(ctx, p, s, b, actors, messages, o = {}) {
   const op = o.opacity ?? 1;
   const n = actors.length;
@@ -3535,7 +3540,8 @@ function sequence(ctx, p, s, b, actors, messages, o = {}) {
     const mid = (a.x + z.x) / 2;
     badge(ctx, p, s, i + 1, Math.min(a.x, z.x) + 14, y, {
       lit: current ? 1 : 0,
-      opacity: op
+      opacity: op,
+      tint: color(m.from)
     });
     text(ctx, p, s, m.label, mid + 6, y - 9, {
       size: SIZE.small,

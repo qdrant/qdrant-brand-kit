@@ -9,6 +9,7 @@ import {
   measure,
   port,
   isQdrant,
+  series,
   setGlow,
   solid,
   text,
@@ -36,10 +37,11 @@ export function badge(
   n: number | string,
   x: number,
   y: number,
-  o: { key?: boolean; lit?: number; opacity?: number } = {}
+  o: { key?: boolean; lit?: number; opacity?: number; tint?: string } = {}
 ) {
   const lit = o.lit ?? 1
-  const color = o.key ? p.accent : p.glow
+  // The step's color: the line it numbers (tint), else the family's; the key step amaranth.
+  const color = o.key ? p.accent : (o.tint ?? p.glow)
   ctx.save()
   ctx.globalAlpha = o.opacity ?? 1
   ctx.beginPath()
@@ -147,15 +149,18 @@ export function nodeCard(
     ports?: ("l" | "r" | "t" | "b")[]
     opacity?: number
     t?: number
+    // The node's color, for its group or kind (a series color): its outline, accent and ports, and the lines that
+    // leave it (pass the same tint to their connectors).
+    tint?: string
   }
 ): Anchors {
   const qdrant = o.qdrant ?? isQdrant(o.title)
-  container(ctx, p, s, b, { lit: o.lit, opacity: o.opacity, qdrant })
+  container(ctx, p, s, b, { lit: o.lit, opacity: o.opacity, qdrant, tint: o.tint })
   const op = o.opacity ?? 1
   if (o.accent) {
     ctx.save()
     ctx.globalAlpha = op
-    ctx.fillStyle = o.key || qdrant ? p.accent : p.glow
+    ctx.fillStyle = o.key || qdrant ? p.accent : (o.tint ?? p.glow)
     const r = Math.min(s.radius, 6)
     ctx.beginPath()
     if (o.accent === "top")
@@ -216,7 +221,8 @@ export function nodeCard(
     }
   }
   const a = anchorsOf(b)
-  for (const side of o.ports ?? []) port(ctx, p, s, a[side].x, a[side].y, o.lit)
+  for (const side of o.ports ?? [])
+    port(ctx, p, s, a[side].x, a[side].y, o.lit, qdrant ? p.accent : o.tint)
   return a
 }
 
@@ -241,6 +247,8 @@ export function tableCard(
     lit?: number
     opacity?: number
     rowHeight?: number
+    // The table's color, for its group (a series color): its outline and header, and the lines that leave it.
+    tint?: string
   }
 ) {
   const rh = o.rowHeight ?? 22
@@ -252,11 +260,14 @@ export function tableCard(
     p,
     s,
     { x: b.x, y: b.y, w: b.w, h },
-    { lit: o.lit, opacity: op }
+    { lit: o.lit, opacity: op, tint: o.tint }
   )
   ctx.save()
   ctx.globalAlpha = op
-  ctx.fillStyle = alpha(p.glow, isDark(p) ? 0.1 : 0.08)
+  // The header: a neutral band, or the table's color when it has one.
+  ctx.fillStyle = o.tint
+    ? alpha(o.tint, isDark(p) ? 0.14 : 0.1)
+    : alpha(p.line, isDark(p) ? 0.3 : 0.25)
   ctx.beginPath()
   const r = Math.min(s.radius, 8)
   ctx.roundRect(b.x + 1, b.y + 1, b.w - 2, head - 1, [r, r, 0, 0])
@@ -331,8 +342,8 @@ export function tableCard(
   return { h, rows }
 }
 
-// A note pinned to a diagram: a small card with a bar in the family on top and up to three lines of text, for an
-// aside the diagram needs (a rule, a caveat).
+// A note pinned to a diagram: a small neutral card with a bar on top, in the family (or the note's tint), and up to
+// three lines of text, for an aside the diagram needs (a rule, a caveat).
 export function note(
   ctx: Ctx,
   p: Palette,
@@ -340,7 +351,7 @@ export function note(
   x: number,
   y: number,
   lines: string[],
-  o: { w?: number; opacity?: number } = {}
+  o: { w?: number; opacity?: number; tint?: string } = {}
 ) {
   const w =
     o.w ?? Math.max(...lines.map((l) => measure(ctx, p, s, l, SIZE.small))) + 24
@@ -352,12 +363,12 @@ export function note(
   ctx.roundRect(x + 0.5, y + 0.5, w, h, RADIUS.chip)
   ctx.fillStyle = solid(p)
   ctx.fill()
-  ctx.fillStyle = alpha(p.haze, isDark(p) ? 0.9 : 1)
+  ctx.fillStyle = alpha(p.line, isDark(p) ? 0.3 : 0.25)
   ctx.fill()
-  ctx.strokeStyle = alpha(p.glow, 0.4)
+  ctx.strokeStyle = p.line
   ctx.lineWidth = 1
   ctx.stroke()
-  ctx.fillStyle = p.glow
+  ctx.fillStyle = o.tint ?? p.glow
   ctx.fillRect(x + 1, y + 1, w - 1, 2)
   ctx.restore()
   lines.forEach((line, i) =>
@@ -379,13 +390,15 @@ export function edgeLabel(
   s: DiagramStyle,
   pts: Pt[],
   value: string,
-  o: { at?: number; opacity?: number; key?: boolean } = {}
+  o: { at?: number; opacity?: number; key?: boolean; tint?: string } = {}
 ) {
   const at = along(pts, o.at ?? 0.5)
-  return chip(ctx, p, s, [[value, p.label]], at.x, at.y, {
+  // In the connector's color (tint) when it has one, else neutral.
+  return chip(ctx, p, s, [[value, o.tint ? p.star : p.label]], at.x, at.y, {
     align: "center",
     opacity: o.opacity,
     mark: o.key ? p.accent : undefined,
+    tint: o.tint,
   })
 }
 
@@ -470,13 +483,14 @@ export function brace(
   )
 }
 
-// A legend: marks and their meaning in a row, two spaces apart. Each item is a swatch kind and its label.
+// A legend: marks and their meaning in a row, two spaces apart. Each item is a swatch kind and its label; a number is
+// that series color, for a legend of groups or categories.
 export function legend(
   ctx: Ctx,
   p: Palette,
   s: DiagramStyle,
   items: [
-    kind: "family" | "bright" | "quiet" | "key" | "dashed" | "line",
+    kind: "family" | "bright" | "quiet" | "key" | "dashed" | "line" | number,
     label: string,
   ][],
   x: number,
@@ -498,7 +512,9 @@ export function legend(
       ctx.stroke()
     } else {
       ctx.fillStyle =
-        kind === "key"
+        typeof kind === "number"
+          ? series(p, kind)
+          : kind === "key"
           ? p.accent
           : kind === "bright"
             ? p.bright
@@ -686,6 +702,8 @@ export function span(
     progress?: number
     opacity?: number
     height?: number
+    // The span's color, for its stage or service (a series color); else the family's.
+    tint?: string
   } = {}
 ) {
   const op = o.opacity ?? 1
@@ -712,12 +730,13 @@ export function span(
   ctx.globalAlpha = op
   ctx.beginPath()
   ctx.roundRect(x0, row.y - h / 2, w, h, s.radius === 0 ? 0 : 2)
+  const tone = o.tint ?? p.bright
   ctx.fillStyle = o.key
     ? p.accent
     : lit > 0
-      ? alpha(p.bright, 0.55 + 0.45 * lit)
-      : alpha(p.glow, 0.45)
-  if (lit > 0 || o.key) setGlow(ctx, p, s, o.key ? p.accent : p.bright, 0.5)
+      ? alpha(tone, 0.55 + 0.45 * lit)
+      : alpha(o.tint ?? p.glow, o.tint ? 0.7 : 0.45)
+  if (lit > 0 || o.key) setGlow(ctx, p, s, o.key ? p.accent : tone, 0.5)
   ctx.fill()
   ctx.restore()
   if (o.duration && k >= 1)
@@ -820,8 +839,9 @@ export function bars(
   })
 }
 
-// One stacked bar: parts of a whole, in the family's ramp from its deepest to its brightest, each with its label
-// under it when there's room. For memory split by structure, time split by stage.
+// One stacked bar: parts of a whole, each in its series color (they're categories: design lead, 2026-12-11; the
+// family's shades until then), with its label under it when there's room. For memory split by structure, time split
+// by stage.
 export function stack(
   ctx: Ctx,
   p: Palette,
@@ -831,20 +851,13 @@ export function stack(
   o: { opacity?: number; labels?: boolean } = {}
 ) {
   const total = parts.reduce((a, x) => a + x.value, 0) || 1
-  const shades = [
-    p.glow,
-    p.bright,
-    alpha(p.glow, 0.55),
-    alpha(p.bright, 0.4),
-    alpha(p.glow, 0.3),
-  ]
   let x = b.x
   const op = o.opacity ?? 1
   parts.forEach((part, i) => {
     const w = (b.w * part.value) / total
     ctx.save()
     ctx.globalAlpha = op
-    ctx.fillStyle = shades[i % shades.length]!
+    ctx.fillStyle = series(p, i)
     ctx.fillRect(Math.round(x), b.y, Math.max(1, Math.round(w) - 1), b.h)
     ctx.restore()
     if (
