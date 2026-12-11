@@ -63,6 +63,8 @@ function useTween(target: number[], ms = 700) {
 }
 
 type Preset = { name: string; values: number[]; config: string[] }
+// The instrument's axes and its "Tune for" presets; a page can pass its own (the vector search page's search shapes).
+export type ShapeDef = { axes: string[]; presets: Preset[] }
 
 const TRIANGLE = {
   axes: ["Accuracy", "Speed", "Cost"],
@@ -99,8 +101,8 @@ function corner(i: number, n: number, r: number) {
 
 const ring = (n: number, r: number) => Array.from({ length: n }, (_, i) => corner(i, n, r).join(",")).join(" ")
 
-export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
-  const def = shape === "triangle" ? TRIANGLE : HEXAGON
+export function ShapeHero({ shape = "hexagon", def: given }: { shape?: "triangle" | "hexagon"; def?: ShapeDef }) {
+  const def = given ?? (shape === "triangle" ? TRIANGLE : HEXAGON)
   const n = def.axes.length
   const { index, pick } = useCycle(def.presets.length, 3200)
   const preset = def.presets[index]!
@@ -108,9 +110,10 @@ export function ShapeHero({ shape }: { shape: "triangle" | "hexagon" }) {
   const points = values.map((v, i) => corner(i, n, R * v).join(",")).join(" ")
   return (
     <div className="w-[480px] max-w-full font-mono text-xs">
-      <div className="flex items-center justify-center gap-3 px-3 py-2">
+      {/* Wraps only when the preset names outgrow the row (the vector search page's use cases). */}
+      <div className="flex flex-wrap items-center justify-center gap-3 px-3 py-2">
         <span className="text-(--web-scene-label) uppercase">Tune for</span>
-        <div role="tablist" className="flex gap-1">
+        <div role="tablist" className="flex flex-wrap justify-center gap-1">
           {def.presets.map((p, i) => (
             <button key={p.name} type="button" role="tab" aria-selected={i === index} onClick={() => pick(i)} className={tabClass(i === index, "px-2 py-1 text-xs")}>
               {p.name}
@@ -176,63 +179,6 @@ export function EngineLayers({ lit = "Storage" }: { lit?: string }) {
         </li>
       ))}
     </ol>
-  )
-}
-
-// The search shapes on the home page's hexagon (proposal, Dec 10, 3pm review: Neil and Meina), merged with the hero's
-// concept (Meina, Dec 10): the same instrument as ShapeHero, so the filled shape reshapes toward the search shape that
-// is lit, the corner's name sits on the rim, and the Query API lines that run that kind of search sit below, the way
-// the hero shows its config. A click holds a shape. Shapes and lines from content/vector-search-relaunch.ts; each
-// `query` line from the docs (search/search-relevance MMR, embeddings/qdrant-cloud-inference, text-search/sparse,
-// filtering, the batch query API).
-// ponytail: the shape is focus, not a measurement; it marks the lit corner, nothing more.
-export function ShapesRadial({ items }: { items: { icon?: string; title: string; text?: string; query?: string[] }[] }) {
-  const n = items.length
-  const { index, pick } = useCycle(n, 3200)
-  const active = items[index]!
-  const values = useTween(items.map((_, i) => (i === index ? 0.96 : Math.min(Math.abs(i - index), n - Math.abs(i - index)) === 1 ? 0.52 : 0.34)))
-  const points = values.map((v, i) => corner(i, n, R * v).join(",")).join(" ")
-  return (
-    <div className="w-[480px] max-w-full text-sm">
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="mx-auto block w-full max-w-[360px]" role="img" aria-label={`A hexagon of ${n} search shapes, reshaped toward ${active.title}`}>
-        {[1, 0.66, 0.33].map((k) => (
-          <polygon key={k} points={ring(n, R * k)} fill="none" stroke="var(--web-scene-line)" strokeWidth={1} />
-        ))}
-        {items.map((_, i) => {
-          const [x, y] = corner(i, n, R)
-          return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke={i === index ? "var(--web-indigo)" : "var(--web-scene-line)"} strokeWidth={i === index ? 1.5 : 1} />
-        })}
-        <polygon points={points} fill="color-mix(in oklab, var(--web-indigo) 22%, transparent)" stroke="var(--web-indigo)" strokeWidth={1.5} strokeLinejoin="round" />
-        <foreignObject x={C - 14} y={C - 14} width={28} height={28}>
-          <BrandMark name="qdrant" size={28} className="text-(--web-scene-star)" title="Qdrant" />
-        </foreignObject>
-        {items.map((s, i) => {
-          const [x, y] = corner(i, n, R)
-          const [lx, ly] = corner(i, n, R + 30)
-          return (
-            <g key={s.title}>
-              <foreignObject x={x - 18} y={y - 18} width={36} height={36}>
-                <button type="button" aria-label={s.title} aria-pressed={i === index} onClick={() => pick(i)}
-                  className={cn("grid size-9 place-items-center rounded-full border bg-background transition-colors", i === index ? "border-(--web-indigo) text-(--web-indigo-text)" : "border-(--web-line) text-muted-foreground")}>
-                  {s.icon && <Icon name={s.icon} className="size-4" />}
-                </button>
-              </foreignObject>
-              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize={10} className="font-mono uppercase"
-                fill={i === index ? "var(--web-indigo-text)" : "var(--web-scene-label)"} aria-hidden>
-                {s.title.split(" ")[0]}
-              </text>
-            </g>
-          )
-        })}
-      </svg>
-      <div className="flex min-h-28 flex-col items-center gap-1 px-3 py-2 text-center" aria-live="polite">
-        <span className="font-medium text-foreground">{active.title}</span>
-        <span className="text-muted-foreground">{active.text}</span>
-        {active.query?.map((line) => (
-          <span key={line} className="max-w-full truncate font-mono text-xs text-foreground">{line}</span>
-        ))}
-      </div>
-    </div>
   )
 }
 
@@ -409,6 +355,71 @@ export function PipnnInAction() {
   )
 }
 
+// (PMM, Dec 10): research items as rows like Compression and PiPNN. ACORN in action: the "ACORN on a Normal
+// Collection" table in articles/filtered-vector-search-acorn (1M deep-image-96 vectors, default configuration, Qdrant
+// 1.18.2, hnsw_ef=64), recall@10 with the planner's ACORN off vs on, three of its seven filters.
+export function AcornInAction() {
+  const rows = [
+    { label: "Two keywords (4%)", off: 39.7, on: 100, ms: "7.3 ms vs 1.1 ms" },
+    { label: "One keyword (20%)", off: 90.8, on: 100, ms: "5.7 ms vs 1.1 ms" },
+    { label: "Two keywords (1%)", off: 97.2, on: 100, ms: "2.5 ms vs 2.1 ms" },
+  ]
+  return (
+    <div className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
+      <p className="font-mono text-xs text-(--web-scene-label) uppercase">Recall@10 · 1M vectors · filtered search</p>
+      {rows.map((r) => (
+        <div key={r.label} className="flex flex-col gap-1.5">
+          <div className="flex justify-between text-xs">
+            <span className="font-mono text-foreground">{r.label}</span>
+            <span className="text-muted-foreground">{r.on}% vs {r.off}% · {r.ms}</span>
+          </div>
+          <div className="h-2 rounded-full bg-[color-mix(in_oklab,var(--web-indigo)_10%,transparent)]">
+            <div className="h-2 rounded-full bg-(--web-indigo)" style={{ width: `${r.on}%` }} />
+          </div>
+          <div className="h-1 rounded-full bg-(--web-line)" style={{ width: `${r.off}%` }} />
+        </div>
+      ))}
+      <p className="text-xs text-muted-foreground">ACORN on (top bar) against ACORN off (bottom bar), default configuration, Qdrant 1.18.2. The latency is the cost.</p>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <ArrowLink href="/articles/filtered-vector-search-acorn/">Read the ACORN Benchmark</ArrowLink>
+      </div>
+    </div>
+  )
+}
+
+// (PMM, Dec 10): relevance feedback in action: the relative gain in abovethreshold@10 over the plain retriever for
+// Qwen3-Embedding-0.6B with colBERTv2.0 as the feedback model, from the Results table in articles/relevance-feedback.
+// The article simulated the scoring on 100 documents per query; the caption says so.
+export function RelevanceFeedbackInAction() {
+  const rows = [
+    { label: "SCIDOCS", gain: 38.72 },
+    { label: "MSMARCO", gain: 23.23 },
+    { label: "NFCorpus", gain: 10.34 },
+    { label: "FiQA-2018", gain: 6.45 },
+    { label: "Quora", gain: 5.04 },
+  ]
+  return (
+    <div className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
+      <p className="font-mono text-xs text-(--web-scene-label) uppercase">More relevant results in the top 10 · Qwen3-0.6B → colBERTv2.0</p>
+      {rows.map((r) => (
+        <div key={r.label} className="flex flex-col gap-1.5">
+          <div className="flex justify-between text-xs">
+            <span className="font-mono text-foreground">{r.label}</span>
+            <span className="text-muted-foreground">+{r.gain}%</span>
+          </div>
+          <div className="h-2 rounded-full bg-[color-mix(in_oklab,var(--web-indigo)_10%,transparent)]">
+            <div className="h-2 rounded-full bg-(--web-indigo)" style={{ width: `${(r.gain / 38.72) * 100}%` }} />
+          </div>
+        </div>
+      ))}
+      <p className="text-xs text-muted-foreground">Relative gain in abovethreshold@10 over the retriever alone, on five BEIR datasets, simulated on 100 documents per query.</p>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <ArrowLink href="/articles/relevance-feedback/">See All Relevance Feedback Results</ArrowLink>
+      </div>
+    </div>
+  )
+}
+
 // The "in action" examples, one kind of search each instead of one headphone catalog (Neil, Dec 4: "another
 // iteration that doesn't have all the headphone concepts"; Dec 4 1:1: catalogs where meaning matters more, and
 // diversified results). Illustrative data, not a real index.
@@ -490,6 +501,20 @@ export const rerankDemo = {
       { title: "Blue Field No. 4", meta: "Lena Ortiz · Oil · Available", icon: "Image", tag: "Most similar" },
       { title: "Night Current", meta: "Sami Haddad · Ink · Available", icon: "Brush", tag: "Adds variety" },
       { title: "Cobalt Study", meta: "Ana Ruiz · Textile · Available", icon: "Palette", tag: "Adds variety" },
+    ] },
+  ] as Mode[],
+}
+
+// (PMM, Dec 10): miniCOIL in action: the docs' own run, not illustrative data. The top result (limit 1) and its score
+// for "Vectors in Medicine" over 30 titles, BM25 vs miniCOIL, from documentation/fastembed/fastembed-minicoil/.
+export const minicoilDemo = {
+  query: "Vectors in Medicine",
+  modes: [
+    { label: "BM25", caption: "BM25 weighs \"vector\" the same in every title, so a calculus title comes first.", results: [
+      { title: "Advanced Vector Calculus for Engineers", meta: "Score 0.8405", icon: "Sigma", tag: "Keyword match" },
+    ] },
+    { label: "miniCOIL", caption: "miniCOIL reads \"vector\" in the context of medicine and ranks the public health title first.", results: [
+      { title: "Vector Control Strategies in Public Health", meta: "Score 0.7006", icon: "HeartPulse", tag: "Keyword match, in context" },
     ] },
   ] as Mode[],
 }

@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendBuilderTitles, blendBuilders, blendCta, blendDeploy, blendHero, blendResearch, blendResults, boostCode, buildingBlocks, engineCore, queryCode, searchShapes, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendBuilderTitles, blendBuilders, blendCta, blendDeploy, blendHero, blendResearch, blendResults, boostCode, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, researchCode, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -15,7 +15,6 @@ import { FeatureRows } from "../sections/feature-rows"
 import { FeatureTabs } from "../sections/feature-tabs"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
-import { ComposableHero } from "../visuals/diagrams/styled/composable"
 import { Navbar } from "../sections/navbar"
 import { CaseStudies } from "../sections/case-studies"
 import { Steps } from "../sections/steps"
@@ -28,11 +27,14 @@ import {
   PipnnInAction,
   ResultsDemo,
   EngineLayers,
-  ShapesRadial,
+  ShapeHero,
   filterDemo,
   hybridDemo,
   multivectorDemo,
   rerankDemo,
+  AcornInAction,
+  RelevanceFeedbackInAction,
+  minicoilDemo,
 } from "../visuals/home-relaunch"
 
 function QueryCode({ code, title = "POST /collections/products/points/query" }: { code: string; title?: string }) {
@@ -62,9 +64,6 @@ export function VectorSearchRelaunchPage() {
   // Blended is the version on show (PMM, 2026-12-09). The other three stay in the file: set SHOW_VERSIONS to bring the
   // switcher back.
   const [version, setVersion] = React.useState<Version>("blend")
-  // Composable hero (proposal, 2026-12-10, for the design lead): the Query API as a node graph the reader wires, drawn
-  // with @qdrant/diagrams; the tray at the bottom left switches it off to compare with the text-only hero.
-  const [heroVisual, setHeroVisual] = React.useState<"graph" | "text">("text")  // text only by default (Neil, Dec 10, 3pm: "might work")
   const tabVisuals = [
     // Code first, then the results (PMM, 2026-12-10): the concept diagrams stay on the home page.
     <FlipVisual key="filter" faces={[{ label: "Code", node: <FilterCode /> }, { label: "In action", node: <ResultsDemo {...filterDemo} /> }]} />,
@@ -82,6 +81,12 @@ export function VectorSearchRelaunchPage() {
     mmr: tabVisuals[3],
     multivectors: tabVisuals[2],
   }
+  // The research rows added Dec 10 (PMM): code from the docs (content: researchCode), then the published results.
+  const researchVisuals: Record<string, React.ReactNode> = {
+    "relevance-feedback": <FlipVisual faces={[{ label: "Code", node: <QueryCode code={researchCode.relevanceFeedback} /> }, { label: "In action", node: <RelevanceFeedbackInAction /> }]} />,
+    minicoil: <FlipVisual faces={[{ label: "Code", node: <CodePanel title="Python" code={researchCode.minicoil} language="python" className="w-[552px] max-w-full rounded-none border-0" /> }, { label: "In action", node: <ResultsDemo {...minicoilDemo} /> }]} />,
+    acorn: <FlipVisual faces={[{ label: "Code", node: <QueryCode code={researchCode.acorn} title="POST /collections/online_store/points/query" /> }, { label: "In action", node: <AcornInAction /> }]} />,
+  }
   const builderVisuals = [
     <CodePanel key="code" title={builders.tabs[0]?.file} // Dec 10 (Neil): a Qdrant Cloud connection here, not a local server; the home page keeps the shared snippet.
       code={(builders.tabs[0]?.code ?? "").replace('QdrantClient(url="http://localhost:6333")', 'QdrantClient(url="https://your-cluster.cloud.qdrant.io:6333", api_key="YOUR_API_KEY")')} language="python" className="w-[552px] max-w-full rounded-none border-0" />,
@@ -94,10 +99,10 @@ export function VectorSearchRelaunchPage() {
       <Hero
         pattern={["space"]}
         {...(version === "blend" ? blendHero : version === "pillars" ? pillarsHero : version === "timeline" ? timelineHero : vectorHero)}
-        // Dec 10 (Neil): no Docker terminal on Blended, it drives open source over Cloud; a composable hero visual is
-        // with Juan, so the hero is text only until then.
-        layout={version === "blend" && heroVisual === "text" ? "centered" : "split"}
-        visual={version === "blend" ? (heroVisual === "text" ? undefined : <ComposableHero />) : <CodePanel title="Terminal" code={runCommands} language="shell" className="w-[480px] max-w-full" />}
+        // Dec 10 (Neil): no Docker terminal on Blended, it drives open source over Cloud. Text only: the node-graph hero
+        // proposal is off the page (Meina, Dec 10).
+        layout={version === "blend" ? "centered" : "split"}
+        visual={version === "blend" ? undefined : <CodePanel title="Terminal" code={runCommands} language="shell" className="w-[480px] max-w-full" />}
         visualFrame="none"
       />
       {version === "pillars" && (() => {
@@ -127,15 +132,27 @@ export function VectorSearchRelaunchPage() {
         <>
           {/* Dec 10, 3pm review (Neil): viewport by viewport. The shapes, the engine, the features on its index, where it
               runs, research, then customers and a start. */}
-          <FeatureRows rows={[{ tag: searchShapes.tag, title: searchShapes.title, text: searchShapes.description, link: searchShapes.link, visual: <ShapesRadial items={searchShapes.items} /> }]} />
-          <FeatureRows header={{ title: engineCore.title, description: engineCore.description }} rows={engineCore.rows.map((row) => ({ ...row, visual: row.id === "hnsw" ? <HnswDiagram /> : <EngineLayers /> }))} />
+          <FeatureRows rows={[{ tag: searchShapes.tag, title: searchShapes.title, text: searchShapes.description, link: searchShapes.link, visual: <ShapeHero def={searchShapeUseCases} /> }]} />
+          {/* (Meina, Dec 10): the engine's layers as tabs in one viewport, like the cloud page's stack. The stack stays put
+              and the tab's layer lights up; Indexes flips to the HNSW walk on click. */}
+          <FeatureTabs
+            layout="top"
+            header={{ title: engineCore.title, description: engineCore.description }}
+            items={engineLayers.map((layer) => ({
+              title: layer.title,
+              text: `${layer.heading} ${layer.text}`,
+              link: layer.link,
+              links: layer.links,
+              visual: layer.title === "Indexes" ? <FlipVisual auto={false} faces={[{ label: "Layers", node: <EngineLayers lit="Indexes" /> }, { label: "Graph", node: <HnswDiagram /> }]} /> : <EngineLayers lit={layer.title} />,
+            }))}
+          />
           <FeatureTabs
             header={{ title: buildingBlocks.title, description: buildingBlocks.description }}
             items={buildingBlocks.items.map((item) => ({ ...item, visual: blendTabVisuals[item.id!] }))}
           />
           <FeatureRows header={{ title: blendDeploy.title, description: blendDeploy.description }} rows={blendDeploy.rows.map((row) => ({ ...row, visual: <RunAnywhereDiagram /> }))} />
-          <FeatureRows header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} rows={blendResearch.rows.map((row, i) => ({ ...row, visual: tabVisuals[i + 4] }))} />
-          <FeatureGrid appearance="index" marker="none" items={blendResearch.more} />
+          {/* (PMM, Dec 10): research items as rows like Compression and PiPNN, so the index grid is gone. */}
+          <FeatureRows header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action }} rows={blendResearch.rows.map((row, i) => ({ ...row, visual: researchVisuals[row.id!] ?? tabVisuals[i + 4] }))} />
           <CaseStudies header={{ title: blendResults.title }} items={blendResults.items} />
         </>
       )}
@@ -174,16 +191,6 @@ export function VectorSearchRelaunchPage() {
       />
       <Cta layout="centered" {...(version === "blend" ? blendCta : vectorCta)} />
       <Footer variant="full" {...footer} />
-      {version === "blend" && (
-        <div className="web-tray fixed bottom-4 left-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
-          <span className="px-1 text-muted-foreground">Hero visual (proposal)</span>
-          {(["graph", "text"] as const).map((v) => (
-            <button key={v} type="button" aria-pressed={heroVisual === v} onClick={() => setHeroVisual(v)} className={cn(tabClass(heroVisual === v), "px-2 py-1 text-xs capitalize")}>
-              {v === "text" ? "Text only" : "Node graph"}
-            </button>
-          ))}
-        </div>
-      )}
       {SHOW_VERSIONS && (
         <div className="web-tray fixed right-4 bottom-4 z-50 flex items-center gap-1 rounded-(--qd-radius-md) p-2 text-xs shadow-lg">
         <span className="px-1 text-muted-foreground">Version</span>
