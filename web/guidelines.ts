@@ -337,9 +337,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Heroes and calls to action take the large button",
-        text: "The hero, the closing call to action, the 404 and the contact form's submit take the design system's lg button: 40px tall with 16px text, so its text fills it as the default's 14px fills 36px (at 14px it read as a default button with extra padding). Other buttons in a section keep the default size.",
-        decided: "Design lead, 2026-12-01",
-        source: "design-system/styles/components/button-web.css (--qd-ui-button-font-size-lg)",
+        text: "The hero, the closing call to action, the 404 and the contact form's submit take the design system's lg button: 40px tall with 16px text, so its text fills it as the default's 14px fills 36px (at 14px it read as a default button with extra padding). Every button in the page's content, between the hero and the closing call to action, is the medium one, 36px tall: a card's, a table's, a heading's, and a call to action's band, like Observability's Set Up Prometheus Scraping (design lead, 2026-12-10).",
+        decided: "Design lead, 2026-12-01; medium in the content 2026-12-10",
+        source: "design-system/styles/components/button-web.css (--qd-ui-button-font-size-lg), web/sections/cta.tsx",
       },
       {
         title: "Fields are 40px tall",

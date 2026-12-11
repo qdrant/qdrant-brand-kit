@@ -1,7 +1,6 @@
 // The whole pages from web/pages, in Pages (the studio's top menu, design lead, 2026-12-02; 2026-11-26 as a Web tab).
 // Add a page here with its route in app/pages/. They're grouped as qdrant.tech's main menu groups them (design lead, 2026-12-02): pages
-// outside a menu (Home, Pricing, Contact) first, then Products, Developers and Resources, each in its menu's order. The
-// Resilience page, a test page, isn't listed (design lead, 2026-12-02); its code stays in web/ for what imports it.
+// outside a menu (Home, Pricing, Contact) first, then Products, Developers and Resources, each in its menu's order.
 export type WebPageGroup = "Products" | "Developers" | "Resources" | "Company" | "Legal" | "Paid"
 
 // Company and Legal hold the pages outside the main menu that the footer links to (2026-12-05): the footer's Company
@@ -20,6 +19,10 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/pages/private-cloud", label: "Private Cloud", group: "Products" },
   { href: "/pages/edge", label: "Edge", group: "Products" },
   { href: "/pages/serverless", label: "Serverless", group: "Products" },
+  // Qdrant Cloud's Resilience and Observability pages, outside the menu (2026-12-10; Resilience was a hidden test page
+  // from 2026-12-02 until then).
+  { href: "/pages/resilience", label: "Resilience", group: "Products" },
+  { href: "/pages/observability", label: "Observability", group: "Products" },
   // The Products menu's Updates (design lead, 2026-12-02).
   { href: "/pages/changelog", label: "Changelog", group: "Products" },
   { href: "/pages/roadmap", label: "Roadmap", group: "Products" },

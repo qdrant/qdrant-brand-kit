@@ -25,13 +25,16 @@ export type CtaProps = SectionProps & {
 // A call to action (2026-11-21). Use one centered CTA to close a page, a panel or a band inside it. No glows or
 // patterns for now: the library sets layouts and the baseline first, and effects come in a later style stage.
 export function Cta({ layout = "centered", title, description, primary, secondary, command, theme, surface, pattern, cardPattern, id, className }: CtaProps) {
+  // The large button closes a page (centered, panel, command); a band sits in the page's content, where every button
+  // is the medium 36px one (design lead, 2026-12-10).
+  const size = layout === "band" ? "default" : "lg"
   const actions = (
     <ActionGroup className={cn("flex flex-wrap gap-3", layout === "centered" && "justify-center")}>
-      <LinkButton href={primary.href} size="lg">
+      <LinkButton href={primary.href} size={size}>
         {primary.label}
       </LinkButton>
       {secondary && (
-        <LinkButton href={secondary.href} size="lg" variant="secondary">
+        <LinkButton href={secondary.href} size={size} variant="secondary">
           {secondary.label}
         </LinkButton>
       )}

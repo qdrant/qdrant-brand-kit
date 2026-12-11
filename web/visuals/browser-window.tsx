@@ -205,9 +205,13 @@ export function BrowserWindow({
     const fit = () => {
       // The glass's sides are px on the page, so they come off the width before the app is fitted.
       const fits = (Math.min(maxWidth, el.clientWidth) - sidePx * 2) / frameW
-      setScale(Math.max(minScale, fits))
+      // Only a phone keeps the window at half its size and lets it run off the screen's right edge (web/guidelines.ts,
+      // "Product screens are the whole app in a browser window"). From 768px it fits its column, however small that
+      // makes it, so it never covers the rail or cuts a control at the screen's edge (the review, 2026-12-10).
+      const phone = document.documentElement.clientWidth < 768
+      setScale(phone ? Math.max(minScale, fits) : fits)
       setBleed(
-        fits < minScale
+        phone && fits < minScale
           ? Math.max(
               0,
               document.documentElement.clientWidth -

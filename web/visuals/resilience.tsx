@@ -52,29 +52,34 @@ export function ConsoleClusterOverview() {
   )
 }
 
-// "Set up Backup Schedule": the dialog in a faint frame, at 75% (55% on phones) so its buttons clear the Honest Note,
-// which sits over its bottom edge.
+// "Set up Backup Schedule": the dialog in a faint frame, at 75% (55% on phones), over the Honest Note. The note is
+// in the frame's flow at its bottom, and the dialog's area above it ends in a 56px fade into the frame, so however
+// many lines the note takes (more on a narrow frame), it never cuts a line of the dialog in half (the review,
+// 2026-12-10; "An inset cuts cleanly").
 export function ConsoleBackupSchedule() {
   return (
-    <div className="relative isolate h-[500px] w-[516px] max-w-full overflow-hidden">
-      <div className="absolute inset-x-0 top-6 flex justify-center">
+    <div className="relative isolate flex h-[500px] w-[516px] max-w-full flex-col overflow-hidden">
+      <div className="relative min-h-0 flex-1 overflow-hidden pt-6 [mask-image:linear-gradient(to_bottom,black_calc(100%-56px),transparent)]">
+        <div className="flex justify-center">
         <div
           role="img"
           aria-label="Qdrant Cloud console: Set up Backup Schedule dialog"
         >
           <div
             inert
-            className="rounded-t-2xl bg-foreground/5 p-4 [zoom:0.55] sm:[zoom:0.75]"
+            // The dialog's own 512px and the frame's padding: without a width it shrank to its narrowest word.
+            className="w-136 rounded-t-2xl bg-foreground/5 p-4 [zoom:0.55] sm:[zoom:0.75]"
           >
             <ProductPart>
               <BackupScheduleCard />
             </ProductPart>
           </div>
         </div>
+        </div>
       </div>
 
       {/* "Note-Card" (20034:36707): its left edge is the Figma's teal #038585, teal-600. */}
-      <div className="absolute inset-x-0 bottom-0 border-t border-l-2 border-l-(--qd-color-teal-600) bg-card px-6 py-4">
+      <div className="shrink-0 border-t border-l-2 border-l-(--qd-color-teal-600) bg-card px-6 py-4">
         <p className={type.xsmall}>
           <strong className="font-semibold text-foreground">Honest Note</strong>{" "}
           Backups protect against data loss; they are not a fast-failover
