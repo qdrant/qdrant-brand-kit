@@ -336,7 +336,7 @@ export const blendDeploy = {
   header: {
     kicker: "Platform Engineering",
     title: "Qdrant Cloud Runs on Qdrant's Infrastructure or Yours",
-    description: "Platform teams choose where the data plane runs and who operates it. On Managed Cloud, Qdrant operates it on AWS, GCP, or Azure; on Hybrid Cloud and Private Cloud, it runs in your own Kubernetes. All three use the same Qdrant Operator.",
+    description: "On Managed Cloud, Qdrant operates your cluster on AWS, GCP, or Azure; on Hybrid Cloud and Private Cloud, it runs in your own Kubernetes. All three use the same Qdrant Operator.",
     action: { label: "Learn More About Deployment Models", href: "/documentation/shared-responsibility/" },
   },
   items: [

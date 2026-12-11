@@ -17,8 +17,9 @@ import { DiagramFrame } from "./frame"
 //
 // 0 HNSW (manage-data/indexing, Vector Index): three layers, sparse at the top; the query walks down from the entry
 //   point to the bottom layer, where the nearest neighbors are.
-// 1 Hybrid (search/hybrid-queries; manage-data/indexing, Sparse Vector Index): zoom into the bottom layer. Beside the
-//   dense graph, the sparse vectors' own index; each prefetch returns candidates and RRF fuses them into one list.
+// 1 Hybrid (search/hybrid-queries; manage-data/indexing, Sparse Vector Index; search-tuning/hybrid-search): zoom into
+//   the bottom layer, as two equal panels, meaning (dense) and exact words (the sparse vectors' own index). A query
+//   with an identifier that only the keyword side finds; each side's top 3, RRF, and the fused top 3 that keeps it.
 // 2 Filtered (search-design/vector-search-filtering): the same zoom. Points that fail the payload filter dim. First the
 //   concept: post-filtering drops the fails from the top 3 and returns fewer; pre-filtering scores every match. Then
 //   Qdrant's way: filterable HNSW's extra links between points that share an indexed payload value keep the walk
@@ -106,7 +107,15 @@ const scoreOf = (i: number) => 1 - Math.sqrt(d2(nodes[i]!, Q)) * 0.6
 
 // Hybrid: the dense top 3, a sparse top 3 (one shared), fused by Reciprocal Rank Fusion (k = 60).
 const dense = near.slice(0, 3)
-const sparse = [near[7]!, near[1]!, near[11]!]
+// The sparse top 3 leads with the one point that holds the exact identifier, which the dense top 3 misses
+// (search-tuning/hybrid-search: dense retrieval can miss an exact identifier copied into the query).
+const exact = near[11]!
+const sparse = [exact, near[1]!, near[7]!]
+const TERMS: [string, string][] = [
+  ['"waterproof"', "41 POINTS"],
+  ['"boots"', "18 POINTS"],
+  ['"sku-4471"', "1 POINT"],
+]
 const rrf = new Map<number, number>()
 for (const list of [dense, sparse]) list.forEach((i, r) => rrf.set(i, (rrf.get(i) ?? 0) + 1 / (60 + r + 1)))
 const fused = [...rrf].sort((a, b) => b[1] - a[1]).slice(0, 3)
@@ -133,10 +142,15 @@ const cell = (a: number, b: number) => rng(a * 31 + b * 7 + 3)()
 // Where each layer's plane sits in a frame, and how strongly it shows.
 const full = (l: number): Box => ({ x: 104, y: 24 + l * 124, w: 400, h: 84 })
 const zoomed: Box = { x: 24, y: 34, w: 420, h: 150 }
+// Hybrid: two equal panels, meaning (the dense bottom layer) and exact words (the sparse vectors' own index).
+const meaning: Box = { x: 24, y: 40, w: 346, h: 136 }
+const half: Box = { x: 44, y: 70, w: 306, h: 96 }
+const words: Box = { x: 390, y: 40, w: 346, h: 136 }
 const thumb = (l: number): Box => ({ x: 24, y: 70 + l * 52, w: 150, h: 30 })
 function plane(m: number, l: number): [Box, number] {
   if (m === 0) return [full(l), 1]
-  if (m <= 2) return l === 2 ? [zoomed, 1] : [full(l), 0]
+  if (m === 1) return l === 2 ? [half, 1] : [full(l), 0]
+  if (m === 2) return l === 2 ? [zoomed, 1] : [full(l), 0]
   return [thumb(l), m === 5 ? 0 : DIM]
 }
 const list: Box = { x: 210, y: 24, w: 530, h: 330 }
@@ -169,6 +183,12 @@ function makeScene(mode: Mode): CanvasScene<State> {
       ctx.save()
       ctx.scale(s.w / W, s.w / W)
 
+      // Hybrid's meaning panel and query, under the layer they frame.
+      const hyb = m === 1 ? z : m === 2 && s.prev === 1 ? 1 - z : 0
+      if (hyb > 0) {
+        chip(ctx, p, st, ["QUERY", ["waterproof boots sku-4471", p.label]], 24, 18, { opacity: hyb })
+        container(ctx, p, st, meaning, { title: "MEANING: DENSE VECTORS", opacity: hyb })
+      }
       // The layers: each plane between its place in the last frame and in this one.
       const boxes = [0, 1, 2].map((l) => {
         const [a, oa] = plane(s.prev, l)
@@ -320,35 +340,43 @@ function makeScene(mode: Mode): CanvasScene<State> {
         }
       }
 
-      // The sparse index beside the zoomed layer: built on Hybrid, dimmed under Filtered.
-      const sparseOp = m === 1 ? show(0) : m === 2 ? DIM : s.prev <= 2 && s.prev >= 1 ? DIM * (1 - z) : 0
+      // The sparse index, dimmed under Filtered.
+      const sparseOp = m === 2 ? DIM * (s.prev === 1 ? z : 1) : s.prev === 2 ? DIM * (1 - z) : 0
       if (sparseOp > 0) {
         container(ctx, p, st, { x: 24, y: 222, w: 420, h: 132 }, { title: "SPARSE VECTORS, OWN INDEX", opacity: sparseOp })
-        ;[
-          ['"waterproof"', "41 POINTS"],
-          ['"vibram"', "6 POINTS"],
-          ['"sku-4471"', "1 POINT"],
-        ].forEach(([term, n], r) => chip(ctx, p, st, [term!, [n!, p.label]], 40, 262 + r * 30, { opacity: sparseOp }))
+        TERMS.forEach(([term, n], r) => chip(ctx, p, st, [term, [n, p.label]], 40, 262 + r * 30, { opacity: sparseOp }))
+      }
+      // Hybrid: meaning beside exact words, then each side's top 3, RRF, and the fused top 3 with the exact match in it.
+      // Into Filtered, the exact-words panel collapses and the layer grows back to the full zoom.
+      if (hyb > 0) {
+        const wb = m === 1 ? words : lerpBox(words, { x: 744, y: words.y, w: 0, h: words.h }, z)
+        if (wb.w > 40) {
+          container(ctx, p, st, wb, { title: "EXACT WORDS: SPARSE VECTORS", opacity: hyb })
+          TERMS.forEach(([term, n], r) => chip(ctx, p, st, [term, [n, p.label]], wb.x + 16, 84 + r * 30, { mark: r === 2 ? p.accent : undefined, opacity: hyb * (m === 1 ? show(0.2 + r * 0.15) : 1) }))
+        }
       }
       if (m === 1) {
         const lists: [string, number[], number][] = [
-          ["DENSE TOP 3", dense, 48],
-          ["SPARSE TOP 3", sparse, 236],
+          ["DENSE TOP 3", dense, 24],
+          ["SPARSE TOP 3", sparse, 450],
         ]
-        lists.forEach(([title, ranked, y], k) => {
-          const op = show(0.3 + k * 0.3)
-          text(ctx, p, st, title, 470, y, { opacity: op })
-          ranked.forEach((i, r) => chip(ctx, p, st, [names[i]!], 470, y + 26 + r * 28, { opacity: op }))
+        lists.forEach(([title, ranked, x], k) => {
+          const op = show(0.8 + k * 0.3)
+          text(ctx, p, st, title, x, 198, { opacity: op })
+          ranked.forEach((i, r) => chip(ctx, p, st, [names[i]!], x, 224 + r * 28, { mark: i === exact ? p.accent : undefined, opacity: op }))
         })
-        connector(ctx, p, st, { x: 446, y: 110 }, { x: 466, y: 74 }, { head: false, opacity: show(0.3) })
-        connector(ctx, p, st, { x: 446, y: 288 }, { x: 466, y: 262 }, { head: false, opacity: show(0.6) })
-        const f = show(1.1)
-        connector(ctx, p, st, { x: 530, y: 132 }, { x: 580, y: 178 }, { axis: "y", progress: f, opacity: f })
-        connector(ctx, p, st, { x: 530, y: 232 }, { x: 580, y: 202 }, { axis: "y", progress: f, opacity: f })
-        chip(ctx, p, st, ["RRF"], 580, 190, { align: "center", opacity: f })
-        connector(ctx, p, st, { x: 602, y: 190 }, { x: 616, y: 190 }, { progress: show(1.4), opacity: show(1.4) })
-        text(ctx, p, st, "FUSED TOP 3", 620, 120, { opacity: show(1.5) })
-        fused.forEach(([i, v], r) => chip(ctx, p, st, [names[i]!, [v.toFixed(4), p.label]], 620, 148 + r * 30, { mark: r === 0 ? p.accent : undefined, opacity: show(1.5 + r * 0.1) }))
+        const f = show(1.5)
+        connector(ctx, p, st, { x: 96, y: 252 }, { x: 272, y: 252 }, { progress: f, opacity: f })
+        connector(ctx, p, st, { x: 446, y: 252 }, { x: 328, y: 252 }, { progress: f, opacity: f })
+        chip(ctx, p, st, ["RRF"], 300, 252, { align: "center", opacity: f })
+        connector(ctx, p, st, { x: 300, y: 266 }, { x: 300, y: 316 }, { axis: "y", progress: show(1.8), opacity: show(1.8) })
+        text(ctx, p, st, "FUSED TOP 3", 24, 334, { opacity: show(2) })
+        let x = 140
+        fused.forEach(([i, v], r) => {
+          const parts: (string | [string, string])[] = [names[i]!, [v.toFixed(4), p.label]]
+          if (i === exact) parts.push(["EXACT MATCH", p.glow])
+          x += chip(ctx, p, st, parts, x, 334, { mark: i === exact ? p.accent : undefined, opacity: show(2 + r * 0.1) }) + 8
+        })
       }
 
       const ident = cand.map((_, r) => r)
@@ -437,7 +465,7 @@ function makeScene(mode: Mode): CanvasScene<State> {
 
 const LABELS = [
   "HNSW: a query walks the graph index from the sparse top layer down to the bottom layer, where its 3 nearest neighbors are.",
-  "Hybrid search, zoomed into the bottom layer: the dense walk and the sparse vectors' own index each return candidates, and RRF fuses them into one list.",
+  "Hybrid search: meaning from the dense bottom layer beside exact words from the sparse vectors' own index, for the query waterproof boots sku-4471. Only the keyword side finds the point with sku-4471; RRF fuses both top 3 lists, and the fused top 3 includes that exact match.",
   "Filtered search on the bottom layer: post-filtering drops the results that fail the filter and returns fewer than asked for; pre-filtering scores every match. Qdrant filters during the search: points that fail dim, and extra links between points that share a payload value keep the walk connected.",
   "Score boosting: the 6 candidates, reordered by a formula that adds a recency decay to the score.",
   "MMR: the same candidates, reordered so near-duplicates spread apart and the top 3 vary.",

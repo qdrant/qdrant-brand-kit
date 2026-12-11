@@ -42,8 +42,8 @@ export function SectionHeader({
   description?: React.ReactNode
   actions?: React.ReactNode
   align?: "left" | "center"
-  // "action-top" (proposal, PMM, Meina, 2026-12-10): the action layout with the action level with the title, not the text's last line
-  layout?: "stacked" | "split" | "action" | "action-top"
+  // "action-top" and "split-top" (proposals, PMM, Meina, 2026-12-10): the action or the text level with the title's top, not its last line
+  layout?: "stacked" | "split" | "split-top" | "action" | "action-top"
   as?: "h1" | "h2" | "h3"
   className?: string
 }) {
@@ -79,14 +79,14 @@ export function SectionHeader({
     </p>
   ) : null
 
-  if (shape === "split") {
+  if (shape === "split" || shape === "split-top") {
     return (
       <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-x-(--web-split-gap)", className)}>
         <div className="flex flex-col gap-4">
           {kickerEl}
           <Heading className={titleClass}>{whole(title)}</Heading>
         </div>
-        <div className="flex flex-col justify-end gap-6">
+        <div className={cn("flex flex-col gap-6", shape === "split-top" ? "justify-start" : "justify-end")}>
           {descriptionEl}
           {actions && <ActionGroup className="flex flex-wrap gap-3">{actions}</ActionGroup>}
         </div>

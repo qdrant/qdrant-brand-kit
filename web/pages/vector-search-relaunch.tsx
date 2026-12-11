@@ -143,7 +143,7 @@ export function VectorSearchRelaunchPage() {
               no view toggle and no Code view; the Filtered frame plays the pre- and post-filtering concept, then the walk. */}
           <FeatureTabs
             layout="top"
-            header={{ title: buildingBlocks.title, description: buildingBlocks.description, layout: "split" }}
+            header={{ title: buildingBlocks.title, description: buildingBlocks.description, layout: "split-top" }}
             items={buildingBlocks.items}
             stage={(active) => <SearchStage active={active} />}
           />
