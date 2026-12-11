@@ -2,6 +2,7 @@ import { Badge } from "@qdrant/design-system/components/ui/badge"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Feature } from "../content/sections"
+import { Inline } from "./inline"
 import { IconTile, type Tone } from "./tone"
 import { type } from "./type"
 
@@ -24,7 +25,8 @@ export function FeaturePoints({ points, className }: { points?: Feature["points"
     <div className={cn("flex flex-col", className)}>
       {points.map((p, i) => (
         <p key={p.label ?? p.text} className={cn(type.body, "py-4 first:pt-0 last:pb-0", i > 0 && "web-rule")}>
-          {p.label && <strong className="font-semibold text-foreground">{p.label}</strong>} {p.text}
+          {/* A point's text takes Inline's marks, so a point can end on its own link (proposal, PMM, 2026-12-10). */}
+          {p.label && <strong className="font-semibold text-foreground">{p.label}</strong>} <Inline text={p.text} />
         </p>
       ))}
     </div>

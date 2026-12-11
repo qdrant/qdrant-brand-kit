@@ -27,7 +27,8 @@ export type HeroProps = SectionProps & {
   // One line to copy under the buttons, like a prompt for an agent.
   snippet?: { label?: string; text: string; agents?: AgentId[] }
   // Proof points under everything, each with a Lucide icon.
-  trust?: { label: string; icon?: string }[]
+  // `node` replaces the label with something live, like a counter.
+  trust?: { label: string; icon?: string; node?: React.ReactNode }[]
   // Short claims as pills, under the buttons.
   pills?: string[]
   // What fills the media slot: nothing, Qdrant's quickstart search, or a placeholder for an image the page supplies.
@@ -41,6 +42,10 @@ export type HeroProps = SectionProps & {
   // One small line under the buttons, with a link in it: "Need more? Talk to our team about Enterprise."
   // A quiet line under the actions; its link is optional (2026-11-26: the Edge page's beta notice has none).
   note?: { text: string; link?: Link; after?: string }
+  // beam (proposal, PMM 2026-12-04, Neil's ask in the Homepage Brief review): a light that runs around an edge to draw
+  // the eye to it; still for reduced motion. "prompt" puts it on the agent prompt (Neil, Dec 4: Start Free is already
+  // obvious as the colored button), "primary" on the primary button. Its CSS is in web.css, Proposals.
+  beam?: "primary" | "prompt"
 }
 
 // The opening section of a page (2026-11-21): the page's H1 and its main actions, and optionally a media slot,
@@ -60,6 +65,7 @@ export function Hero({
   visual,
   visualFrame = "plate",
   note,
+  beam,
   theme,
   surface, pattern, cardPattern,
   id,
@@ -69,11 +75,18 @@ export function Hero({
   const actions =
     primary || secondary ? (
       <>
-        {primary && (
-          <LinkButton href={primary.href} size="lg">
-            {primary.label}
-          </LinkButton>
-        )}
+        {primary &&
+          (beam === "primary" ? (
+            <span className="web-beam">
+              <LinkButton href={primary.href} size="lg">
+                {primary.label}
+              </LinkButton>
+            </span>
+          ) : (
+            <LinkButton href={primary.href} size="lg">
+              {primary.label}
+            </LinkButton>
+          ))}
         {secondary && (
           <LinkButton href={secondary.href} size="lg" variant="secondary">
             {secondary.label}
@@ -131,7 +144,8 @@ export function Hero({
   )
 
   // The prompt for agents sits above the title, so the buttons under the text stand alone (design lead, 2026-11-26).
-  const snippetEl = snippet ? <CopySnippet label={snippet.label} text={snippet.text} agents={snippet.agents} /> : null
+  const promptEl = snippet ? <CopySnippet label={snippet.label} text={snippet.text} agents={snippet.agents} /> : null
+  const snippetEl = promptEl && beam === "prompt" ? <span className="web-beam web-beam--prompt">{promptEl}</span> : promptEl
 
   // Proof points as a plain row of an icon and a label each, no cells or tiles, under the hero's visual (design lead,
   // 2026-11-26), in the primary text color (2026-11-30). The text keeps the hero's default spacing; a bare visual gets more room around it, 64px above and below.
@@ -141,7 +155,7 @@ export function Hero({
         {trust.map((item) => (
           <li key={item.label} className="flex items-center gap-2">
             <Icon name={item.icon} className="size-4 text-(--web-indigo)" />
-            {item.label}
+            {item.node ?? item.label}
           </li>
         ))}
       </ul>

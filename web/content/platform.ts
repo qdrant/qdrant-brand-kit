@@ -193,7 +193,7 @@ export type ArchitectureRow = {
 export const hybridArchitecture = {
   header: {
     kicker: "Qdrant Hybrid Cloud",
-    title: "A clear split between what you own and what Qdrant operates.",
+    title: "Know Which Parts You Own and Which Parts Qdrant Operates",
     description: "Manage every cluster from the central Qdrant Cloud control plane.",
     action: { label: "See the Quickstart", href: "https://qdrant.tech/documentation/hybrid-cloud/hybrid-cloud-setup/" } as Link,
   },
@@ -216,20 +216,25 @@ export const hybridArchitecture = {
     { control: { name: "Qdrant Cloud Console" }, data: [{ name: "Qdrant Operator" }] },
     { data: [{ name: "Load balancers" }, { name: "Block storage" }] },
   ] as ArchitectureRow[],
+  // Proposal (PMM, 2026-12-09): each note has an icon, shown on its line and in the legend in place of its number.
+  // The notes aren't a sequence; the note ids stay as keys.
   legend: [
     {
       note: "01",
+      icon: "ArrowUpRight",
       text: "The Cloud Agent in your cluster opens outbound connections to api.cloud.qdrant.io and grpc.cloud.qdrant.io on port 443.",
     },
     {
       note: "02",
-      text: "Qdrant Cloud receives operational metadata only: cluster health and resource usage, your Kubernetes configuration, and collection names and counts.",
+      icon: "Activity",
+      text: "Qdrant Cloud receives telemetry, metrics, and status information only.",
     },
     {
       note: "03",
+      icon: "Package",
       text: "Qdrant operates the control plane, the Kubernetes Operator, and the container registry that delivers Qdrant container images to your cluster.",
     },
-    { note: "04", text: "You own the Kubernetes environment, the load balancers, and block storage." },
+    { note: "04", icon: "Server", text: "You own the Kubernetes environment, the load balancers, and block storage." },
   ],
   // The note on the data plane as a whole.
   dataNote: "04",
@@ -292,7 +297,7 @@ export const enterpriseTooling = {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Serverless (/serverless/): "When to Use It" and "When Not to Use It".
+// Serverless (/serverless/): which workloads fit and when a dedicated cluster fits better (relaunch copy, PMM 2026-12-10).
 
 export type FitItem = { title: string; text: string }
 
@@ -300,26 +305,26 @@ export const serverlessFit = {
   header: {
     kicker: "Qdrant Serverless",
     title: "What Is Qdrant Serverless?",
-    description: "Serverless vector search removes the cluster from the equation.",
+    description: "Qdrant Serverless is built for multitenant applications, with no capacity to plan.",
   },
   use: {
-    title: "When to Use It",
-    description: "Serverless is built for workloads where provisioned capacity isn't the best fit.",
+    title: "Workloads That Fit Serverless",
+    description: "Serverless fits many small tenants and traffic that comes and goes.",
     items: [
-      { title: "Multitenant AI Applications", text: "SaaS products where each customer has their own set of vectors that only they can access. Thousands of small, isolated tenants without running a cluster sized for their sum." },
-      { title: "Spiky or Idle Workloads", text: "Applications with bursty, unpredictable, or infrequent traffic. Internal tools, agent memory, and long-tail features that don't justify dedicated compute." },
-      { title: "Fast Starts, Small Footprints", text: "Prototypes and early products that need production-grade vector search from day one without capacity planning. Start small, grow without re-architecting." },
+      { title: "Multitenant AI Applications", text: "Serve thousands of small, isolated tenants, each searching only its own vectors, on capacity that follows their combined traffic." },
+      { title: "Bursty or Occasional Traffic", text: "Run internal tools, agent memory, and long-tail features on query capacity that follows your traffic. Stored data stays an ongoing cost." },
+      { title: "Prototypes That Grow Into Products", text: "Give early products production vector search from the first day, on the same Query API as they grow." },
     ] as FitItem[],
   },
   avoid: {
-    title: "When Not to Use It",
+    title: "When a Dedicated Cluster Fits Better",
     items: [
-      { title: "Sustained, Latency-Critical Traffic", text: "If your workload runs a sustained high query volume with strict latency requirements, a dedicated cluster gives you consistent, predictable performance and is usually more cost-effective at constant utilization." },
-      { title: "Non-Multitenant Use Case", text: "If you have a non-multitenant use case or small set of very large tenants, it may not be a good fit." },
-      { title: "Full Control or Network Isolation", text: "If you need full infrastructure control or network isolation, look at Qdrant Cloud (dedicated), Hybrid Cloud or Private Cloud." },
+      { title: "Sustained, Heavy Traffic", text: "For a sustained high volume of queries or writes with strict latency targets, a dedicated Qdrant Cloud cluster gives consistent performance and usually costs less at steady utilization." },
+      { title: "Large Tenants That Are Always Active", text: "When one large tenant is busy all the time, a cluster sized for it gives steadier latency." },
+      { title: "Full Control or Network Isolation", text: "If you need full control of the infrastructure or network isolation, choose a dedicated Qdrant Cloud cluster, Hybrid Cloud, or Private Cloud." },
     ] as FitItem[],
   },
-  note: "The right tool depends on your workload, which is what the waitlist form asks about.",
+  note: "Tell us about your workload, and we'll suggest the deployment that fits.",
   action: { label: "Join the Waitlist", href: "https://qdrant.tech/serverless/#form" } as Link,
 }
 

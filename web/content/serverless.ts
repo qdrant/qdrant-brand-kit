@@ -1,23 +1,23 @@
-// The Qdrant Serverless page of qdrant.tech (/serverless/, read 2026-11-26 from the site's source), word for word, for
-// web/pages/serverless.tsx. "When to Use It", "When Not to Use It" and the waitlist form are already in the library
+// The Qdrant Serverless page of qdrant.tech (/serverless/), for web/pages/serverless.tsx: the relaunch copy (PMM,
+// 2026-12-10), from the Dec 1 copy pass in the relaunch brief, before the public beta (early access only). "When to Use It", "When Not to Use It" and the waitlist form are already in the library
 // (content/platform.ts's serverlessFit, content/conversion.ts's serverless); this file holds the rest.
 
 import type { Faq } from "./conversion"
 import type { Link } from "./site"
 
 export const serverlessHero = {
-  kicker: "Coming Soon",
-  title: "Qdrant Serverless",
+  kicker: "Early Access",
+  title: "Serverless Vector Search for Multitenant Apps",
   description:
-    "We're bringing serverless to Qdrant Cloud. No clusters, no capacity planning, no scaling to manage: create a collection, load vectors, and search. Same Qdrant API. Tell us about your workload and we'll reach out.",
+    "Give every tenant its own collection, and Qdrant manages the capacity. Create collections, load vectors, and search with the same Query API you use on Qdrant Cloud. Tell us about your workload to join early access.",
   primary: { label: "Join the Waitlist", href: "#form" } as Link,
 }
 
-// "What Is Qdrant Serverless?": its subtitle and description, read as one passage above the two columns.
+// "What Is Qdrant Serverless?": one passage above the two columns.
 export const serverlessWhat = {
   title: "What Is Qdrant Serverless?",
   description:
-    "Serverless vector search removes the cluster from the equation. You don't choose node sizes, plan capacity, or manage scaling. Instead, just create a collection, send vectors, and search. Pricing is based on usage. It runs on the same engine and the same API as other Qdrant deployment, including filtered search, hybrid search, and multivector support.",
+    "Qdrant Serverless is built for multitenant applications, with no node sizes, shard counts, or capacity to plan. It runs the Qdrant engine, with filterable HNSW, hybrid search, and multivectors through the same Query API.",
 }
 
 export const serverlessFaq = {
@@ -26,21 +26,22 @@ export const serverlessFaq = {
     {
       question: "What is serverless vector search?",
       answer:
-        "A deployment model where you don't provision or manage clusters. You send vectors and queries; capacity scales with your workload, and you pay based on usage.",
+        "A deployment model where Qdrant provisions and scales capacity for you. You send vectors and queries, and pricing follows your usage. Stored data is an ongoing cost.",
     },
     {
-      question: "Will it support the full Qdrant API?",
+      question: "Which Qdrant features does Serverless include?",
       answer:
-        "Yes. Serverless runs the same Qdrant engine as every other deployment, including filtered search, hybrid search, and multivector support.",
+        "Search, upserts, and hybrid queries use the same Query API as Qdrant Cloud, with filterable HNSW and multivectors. During early access, Serverless doesn't support collection aliases, snapshots, lookups, schema changes after a collection is created, or updates and deletes by filter.",
     },
     {
       question: "When will it be available?",
       answer:
-        "We're rolling out access in stages, starting with a limited group from the waitlist. Join the waitlist and tell us about your workload to be considered for early access.",
+        "We're opening access in stages, starting with teams from the waitlist, and a public beta follows in early 2027. Join the waitlist and tell us about your workload to be considered for early access.",
     },
     {
       question: "How will pricing work?",
-      answer: "We'll publish details soon.",
+      answer:
+        "You'll pay for what you store, write, and read, so stored data is a cost even when tenants are idle. We'll publish prices with the public beta.",
     },
   ] as Faq[],
 }

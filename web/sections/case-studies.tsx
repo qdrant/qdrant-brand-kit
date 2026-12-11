@@ -45,7 +45,9 @@ function CompanyMark({ name, className }: { name: string; className?: string }) 
 export function CaseStudies({ layout = "cards", header, items = [], story, theme, surface, pattern, cardPattern, id, className }: CaseStudiesProps) {
   const headerEl = header ? (
     <SectionHeader
-      layout={header.action ? "action" : "stacked"}
+      // (Neil, Dec 11 Slack): "maybe point to 'Read all case studies' at the bottom": proposal (PMM, Meina), a header
+      // can pass "action-top" so the link sits to the right of the title's top, the house spot for a section's link.
+      layout={header.action ? (header.layout === "action-top" ? "action-top" : "action") : "stacked"}
       kicker={header.kicker}
       title={header.title}
       description={header.description}

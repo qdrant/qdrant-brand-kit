@@ -27,16 +27,41 @@ export type BentoProps = SectionProps & {
   // (2026-11-24): 4, 5 or 6 cards (cards), arranged by how many there are.
   layout?: "checklist" | "cards"
   // The large tile: a title and a checklist.
-  list?: { title?: string; items: string[] }
+  // link (proposal, PMM 2026-12-03): an arrow link under the checklist, for the page that covers it.
+  // visual (proposal, PMM 2026-12-04): a visual under the checklist, such as provider logos.
+  list?: {
+    title?: string
+    items: string[]
+    link?: { label: string; href: string }
+    visual?: React.ReactNode
+  }
   // The small tiles: a caption each, over a media slot, or over its own visual (web/visuals) when a page gives one
   // (2026-11-26, the home page's enterprise tiles).
-  tiles?: (string | { title: string; visual?: React.ReactNode })[]
+  // href (proposal, PMM 2026-12-03): the caption links to the tile's page.
+  // text, items, link (proposal, PMM 2026-12-04, home relaunch Dec 4 review): a tile with a line, its details as a
+  // checklist, and an arrow link, beside its visual when the tile is wide (from 1024px), under it when small. With two tiles, both are wide,
+  // stacked beside the large tile.
+  tiles?: (
+    | string
+    | {
+        title: string
+        visual?: React.ReactNode
+        href?: string
+        text?: string
+        items?: string[]
+        link?: { label: string; href: string }
+      }
+  )[]
   // Cards for the cards layout: an icon, a title and a line each, 4 to 6 of them, with a tag and a link where the
   // site has them; a card's own visual fills its media slot.
   cards?: Feature[]
   // false: no placeholder in a large card's media slot; it shows only a card's own visual (2026-12-02, the Security
   // page, which has a visual for one of its large cards).
   media?: boolean
+  // Proposal (PMM, 2026-12-04, home relaunch Dec 4 review: "tighten the security section"): compact cards in the
+  // cards layout, with less padding, a smaller gap inside each card, shorter media slots, and rows sized to their
+  // content instead of all the same height. In the checklist layout, the same for the large tile and rich tiles.
+  compact?: boolean
 }
 
 // The cards layout's arrangement on a 6-column grid, by count (design lead, 2026-11-24), and where each card's media
@@ -49,6 +74,12 @@ export type BentoProps = SectionProps & {
 //   small ones under their text. On tablets the tall and the first wide card take the full row, the rest pair up.
 type Place = { span: string; media?: "top" | "side" | "below"; md?: string }
 const arrangements: Record<number, Place[]> = {
+  // Proposal (PMM, 2026-12-04, home relaunch Dec 4 review): 3 cards, three thirds, media on top.
+  3: [
+    { span: "lg:col-span-2", media: "top" },
+    { span: "lg:col-span-2", media: "top" },
+    { span: "lg:col-span-2", media: "top", md: "md:col-span-2" },
+  ],
   4: [
     { span: "lg:col-span-4", media: "top" },
     { span: "lg:col-span-2" },
@@ -83,6 +114,7 @@ export function Bento({
   cards = [],
   label,
   media: placeholders = true,
+  compact = false,
   tones = "mixed",
   theme,
   surface,
@@ -105,6 +137,8 @@ export function Bento({
       {header && (
         <SectionHeader
           layout="action"
+          // The button sits level with the top of the heading (proposal, PMM 2026-12-04).
+          className="md:items-start"
           kicker={header.kicker}
           title={header.title}
           description={header.description}
@@ -122,7 +156,7 @@ export function Bento({
           className={cn(
             "grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-6",
             // Six cards: the three rows the same height, like the reference (design lead, 2026-12-02).
-            cards.length === 6 && "lg:auto-rows-fr"
+            cards.length === 6 && !compact && "lg:auto-rows-fr"
           )}
         >
           {cards.map((card, i) => {
@@ -139,7 +173,12 @@ export function Bento({
             // A card's own visual fills its media slot; with media={false}, a card without one has no slot, its text
             // at the top like the cards beside it.
             const media = !place.media ? null : card.visual ? (
-              <div className="flex min-h-44 flex-1 items-center justify-center">
+              <div
+                className={cn(
+                  "flex flex-1 items-center justify-center",
+                  compact ? "min-h-24" : "min-h-44"
+                )}
+              >
                 {card.visual}
               </div>
             ) : (
@@ -158,7 +197,8 @@ export function Bento({
                 as="li"
                 key={card.title}
                 className={cn(
-                  "flex flex-col gap-6 rounded-xl p-6",
+                  "flex flex-col rounded-xl",
+                  compact ? "gap-4 p-5" : "gap-6 p-6",
                   place.span,
                   place.md ?? (fullOnMd && "md:col-span-2"),
                   place.media === "side" && "lg:flex-row lg:items-end"
@@ -218,7 +258,12 @@ export function Bento({
         </ul>
       ) : (
         <div className="grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
-          <Plate className="relative flex flex-col gap-6 rounded-xl p-8 lg:row-span-2">
+          <Plate
+            className={cn(
+              "relative flex flex-col rounded-xl lg:row-span-2",
+              compact ? "gap-4 p-6" : "gap-6 p-8"
+            )}
+          >
             {/* A subtle pattern fills the tall tile's empty bottom: Pixel drift, faded up into the list (design lead,
                 2026-11-26), and full to the tile's bottom edge, where there's no text to quiet it for (2026-12-01). */}
             <span
@@ -230,7 +275,12 @@ export function Bento({
             {list?.title && (
               <h3 className={cn(heading.card, "relative")}>{list.title}</h3>
             )}
-            <ul className="relative flex flex-col gap-4">
+            <ul
+              className={cn(
+                "relative flex flex-col",
+                compact ? "gap-2.5" : "gap-4"
+              )}
+            >
               {(list?.items ?? []).map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="web-icon-tile web-tone-teal mt-0.5 grid size-5 shrink-0 place-items-center rounded-full">
@@ -242,16 +292,105 @@ export function Bento({
                 </li>
               ))}
             </ul>
+            {list?.visual && <div className="relative">{list.visual}</div>}
+            {list?.link && (
+              <ArrowLink href={list.link.href} className="relative">
+                {list.link.label}
+              </ArrowLink>
+            )}
           </Plate>
           {tiles.map((entry, i) => {
             const tile = typeof entry === "string" ? entry : entry.title
             const visual = typeof entry === "string" ? undefined : entry.visual
+            const href = typeof entry === "string" ? undefined : entry.href
+            const rich =
+              typeof entry === "string"
+                ? undefined
+                : entry.text || entry.items || entry.link
+                  ? entry
+                  : undefined
+            // Three tiles: the first is wide (the original shape); two: both wide; four: a two-by-two grid, none wide.
+            const wide = tiles.length === 2 || (tiles.length === 3 && i === 0)
+            if (rich)
+              return (
+                <Plate
+                  key={tile}
+                  className={cn(
+                    "flex flex-col rounded-xl",
+                    compact ? "gap-3 p-5" : "gap-5 p-6",
+                    wide && "lg:col-span-2 lg:flex-row lg:items-center"
+                  )}
+                >
+                  {/* Compact: every small tile's visual in the same 128px slot, so the titles line up across a row. */}
+                  {visual && !wide && (
+                    <div
+                      className={cn(
+                        "flex items-center",
+                        compact ? "h-32 shrink-0" : "min-h-24"
+                      )}
+                    >
+                      {visual}
+                    </div>
+                  )}
+                  <div
+                    className={cn(
+                      "flex flex-1 flex-col gap-1.5",
+                      wide && "lg:w-1/2 lg:shrink-0"
+                    )}
+                  >
+                    <h3 className={heading.card}>
+                      {href ? (
+                        <a href={href} className="web-link-quiet">
+                          {tile}
+                        </a>
+                      ) : (
+                        tile
+                      )}
+                    </h3>
+                    <div className="flex flex-col gap-3">
+                      {rich.text && <p className={type.small}>{rich.text}</p>}
+                      {rich.items && (
+                        <ul
+                          className={cn(
+                            "grid gap-x-4 gap-y-2",
+                            wide && "sm:grid-cols-2"
+                          )}
+                        >
+                          {rich.items.map((item) => (
+                            <li key={item} className="flex items-start gap-2">
+                              <Check
+                                className="mt-0.5 size-3.5 shrink-0 text-(--web-indigo-text)"
+                                aria-hidden
+                              />
+                              <span
+                                className={cn(type.small, "text-foreground")}
+                              >
+                                {item}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    {rich.link && (
+                      <ArrowLink href={rich.link.href} className="mt-auto pt-3">
+                        {rich.link.label}
+                      </ArrowLink>
+                    )}
+                  </div>
+                  {visual && wide && (
+                    <div className="flex min-h-32 flex-1 items-center justify-center">
+                      {visual}
+                    </div>
+                  )}
+                </Plate>
+              )
             return (
               <Plate
                 key={tile}
                 className={cn(
                   "flex flex-col gap-4 rounded-xl p-4",
-                  i === 0 && "lg:col-span-2"
+                  i === 0 && tiles.length === 3 && "lg:col-span-2"
                 )}
               >
                 {visual ? (
@@ -270,7 +409,13 @@ export function Bento({
                     "px-2 pb-1 font-medium text-foreground"
                   )}
                 >
-                  {tile}
+                  {href ? (
+                    <a href={href} className="web-link-quiet">
+                      {tile}
+                    </a>
+                  ) : (
+                    tile
+                  )}
                 </p>
               </Plate>
             )

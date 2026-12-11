@@ -10,6 +10,13 @@ import {
   edgeWhy,
 } from "../content/edge"
 import { footer, menus, navActions } from "../content/site"
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@qdrant/design-system/components/ui/carousel"
+import { ArrowLink } from "../lib/arrow-link"
+import { FeatureTag } from "../lib/feature-parts"
+import { Plate } from "../lib/plate"
+import { Section } from "../lib/section"
+import { SectionHeader } from "../lib/section-header"
+import { heading, type } from "../lib/type"
 import { CodePanel } from "../lib/code-panel"
 import { CodeTabs } from "../lib/code-tabs"
 import { Cta } from "../sections/cta"
@@ -90,20 +97,38 @@ export function EdgePage() {
           />
         }
       />
-      <FeatureGrid
-        header={{
-          kicker: edgeDemos.kicker,
-          title: edgeDemos.title,
-          description: edgeDemos.description,
-        }}
-        items={edgeDemos.items.map((item, i) => ({
-          ...item,
-          cover: <div className="aspect-video">{covers[i]}</div>,
-        }))}
-        columns={2}
-        appearance="cards"
-        marker="none"
-      />
+      {/* Proposal (PMM, 2026-12-09, from the 1:1 with Daniel): the demos one at a time in a carousel, in place of
+          the two-by-two grid, so the section takes one card's height. Needs the design lead's ok. */}
+      <Section>
+        <SectionHeader kicker={edgeDemos.kicker} title={edgeDemos.title} description={edgeDemos.description} />
+        <Carousel opts={{ loop: true }} className="mt-12">
+          <CarouselContent>
+            {edgeDemos.items.map((item, i) => (
+              <CarouselItem key={item.title}>
+                <Plate className="grid items-center gap-8 rounded-xl p-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+                  <div className="aspect-video overflow-hidden rounded-lg border border-(--web-line)">{covers[i]}</div>
+                  <div className="flex flex-col items-start gap-3">
+                    <FeatureTag tag={item.tag} />
+                    <h3 className={heading.card}>{item.title}</h3>
+                    {item.text && <p className={type.small}>{item.text}</p>}
+                    <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2">
+                      {item.links?.map((l) => (
+                        <ArrowLink key={l.href} href={l.href} className="text-sm">
+                          {l.label}
+                        </ArrowLink>
+                      ))}
+                    </div>
+                  </div>
+                </Plate>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="mt-6 flex items-center justify-end gap-2">
+            <CarouselPrevious className="static inset-auto m-0" />
+            <CarouselNext className="static inset-auto m-0" />
+          </div>
+        </Carousel>
+      </Section>
       <FeatureGrid
         header={{ title: edgeWhy.title, action: edgeWhy.action }}
         items={edgeWhy.items}
@@ -134,7 +159,8 @@ export function EdgePage() {
           description: edgeSteps.description,
           action: edgeSteps.action,
         }}
-        steps={edgeSteps.steps}
+        // Proposal (PMM, 2026-12-09): icons in place of 01, 02, 03, the Steps section's icon flow.
+        steps={edgeSteps.steps.map((step, i) => ({ ...step, icon: ["HardDrive", "Search", "RefreshCw"][i] }))}
       />
       <FeatureTabs
         header={{

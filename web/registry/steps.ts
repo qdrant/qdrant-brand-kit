@@ -14,6 +14,13 @@ export const steps = defineSection<StepsProps>({
   variants: [
     { id: "row", name: "Row", description: "Three or four short steps side by side (Hybrid Cloud).", props: { header, steps: hybridSteps.steps, layout: "row" } },
     { id: "list", name: "List", description: "Steps down a line beside the heading, for longer steps.", props: { header, steps: hybridSteps.steps, layout: "list" } },
+    {
+      id: "icon-flow",
+      name: "Icon flow",
+      description: "Stages of how something works or how to start, each with its own icon on the line in place of a number.",
+      proposal: "PMM, 2026-12-09: a step can take an icon on its tile. From qdrant.tech's How It Works (the Edge page's icon flow in Figma): stages relate through the line, and a number would make the reader count what has no count. Used on the Hybrid Cloud and Edge pages.",
+      props: { header, steps: hybridSteps.steps.map((step, i) => ({ ...step, icon: ["MonitorCog", "Terminal", "Boxes"][i] })), layout: "row" },
+    },
   ],
   docs: {
     use: ["How to get started or how something works, in three or four steps."],
@@ -29,7 +36,7 @@ export const steps = defineSection<StepsProps>({
     ],
     props: [
       { name: "header", type: "{ kicker?, title, description? }", note: "The heading block." },
-      { name: "steps", type: "{ label?, title?, text }[]", note: "The steps." },
+      { name: "steps", type: "{ label?, title?, text, icon?, link? }[]", note: "The steps. icon (proposal): a Lucide icon on the step's tile in place of its number. link (proposal): one arrow link under the text." },
       { name: "layout", type: '"row" | "list"', note: "Side by side, or down a line beside the heading." },
     ],
   },

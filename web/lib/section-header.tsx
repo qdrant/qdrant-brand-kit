@@ -42,7 +42,8 @@ export function SectionHeader({
   description?: React.ReactNode
   actions?: React.ReactNode
   align?: "left" | "center"
-  layout?: "stacked" | "split" | "action"
+  // "action-top" and "split-top" (proposals, PMM, Meina, 2026-12-10): the action or the text level with the title's top, not its last line
+  layout?: "stacked" | "split" | "split-top" | "action" | "action-top"
   as?: "h1" | "h2" | "h3"
   className?: string
 }) {
@@ -71,7 +72,8 @@ export function SectionHeader({
       {kicker}
     </p>
   ) : null
-  const leadClass = cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)")
+  // "\n" inside a paragraph starts a new line (2026-12-11).
+  const leadClass = cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)", typeof description === "string" && description.includes("\n") && "whitespace-pre-line")
   // A string can mark `code`, **bold** and [links](href) (2026-12-02), and hold more than one paragraph, a blank line
   // between them, each its own paragraph 16px apart (the review, 2026-12-09: until then they ran together).
   const paragraphs = typeof description === "string" ? description.split("\n\n") : null
@@ -87,14 +89,14 @@ export function SectionHeader({
     <p className={leadClass}>{typeof description === "string" ? <Inline text={description} /> : description}</p>
   )
 
-  if (shape === "split") {
+  if (shape === "split" || shape === "split-top") {
     return (
       <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-x-(--web-split-gap)", className)}>
         <div className="flex flex-col gap-4">
           {kickerEl}
           <Heading className={titleClass}>{whole(title)}</Heading>
         </div>
-        <div className="flex flex-col justify-end gap-6">
+        <div className={cn("flex flex-col gap-6", shape === "split-top" ? "justify-start" : "justify-end")}>
           {descriptionEl}
           {actions && <ActionGroup className="flex flex-wrap gap-3">{actions}</ActionGroup>}
         </div>
@@ -102,9 +104,9 @@ export function SectionHeader({
     )
   }
 
-  if (shape === "action") {
+  if (shape === "action" || shape === "action-top") {
     return (
-      <div className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
+      <div className={cn("flex flex-col gap-6 md:flex-row md:justify-between", shape === "action-top" ? "md:items-start" : "md:items-end", className)}>
         <div className={cn("flex flex-col gap-4", box ?? "max-w-2xl", wide && "md:flex-1")}>
           {kickerEl}
           <Heading className={cn(titleClass, titleWidth)}>{whole(title)}</Heading>

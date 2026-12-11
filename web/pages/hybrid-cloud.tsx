@@ -4,10 +4,13 @@ import {
   hybridFeatures,
   hybridFit,
   hybridHero,
+  hybridResults,
   hybridSetup,
 } from "../content/hybrid-cloud"
+import { hybridArchitecture } from "../content/platform"
 import { hybridSteps } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
+import { ArchitectureDiagram } from "../sections/architecture-diagram"
 import { Cta } from "../sections/cta"
 import { Faq } from "../sections/faq"
 import { FeatureGrid } from "../sections/feature-grid"
@@ -15,11 +18,11 @@ import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
+import { Stats } from "../sections/stats"
 import { Steps } from "../sections/steps"
 import {
   HybridAgenticDiagram,
   HybridConsoleCard,
-  HybridHero,
 } from "../visuals/hybrid-cloud"
 
 // The Qdrant Hybrid Cloud page of qdrant.tech (/hybrid-cloud/, read 2026-11-26), built from the section library like
@@ -34,12 +37,9 @@ export function HybridCloudPage() {
       className="bg-background text-foreground"
     >
       <Navbar menus={menus} {...navActions} />
-      <Hero
-        layout="centered"
-        {...hybridHero}
-        visual={<HybridHero />}
-        visualFrame="none"
-      />
+      {/* Daniel (2026-12-10): the console screen was a lot to take in above the fold, so the hero is text only, and the
+          sections follow his order: why, how it connects, what you get, getting started, customers, FAQ. */}
+      <Hero layout="centered" {...hybridHero} />
       <FeatureGrid
         header={{
           kicker: hybridFeatures.kicker,
@@ -59,6 +59,23 @@ export function HybridCloudPage() {
         marker="icon"
         tones="mixed"
       />
+      {/* Proposal (PMM, 2026-12-09, from the 1:1 with Daniel): the architecture before the setup steps, since the
+          steps alone don't show how the two planes connect. The section and its content are the library's own
+          (registry/architecture-diagram); the title differs from the card above so the page says it once. */}
+      <ArchitectureDiagram
+        layout="hybrid"
+        {...hybridArchitecture}
+        header={{
+          ...hybridArchitecture.header,
+          title: "How Your Cluster Connects to Qdrant Cloud",
+          // The library's description repeats the hero's trust line; this one describes the picture, from its legend.
+          description:
+            "The Cloud Agent in your cluster opens outbound connections to Qdrant Cloud, and your data plane stays in your Kubernetes cluster.",
+        }}
+      />
+      <FeatureRows
+        rows={[{ ...hybridFit, visual: <HybridAgenticDiagram /> }]}
+      />
       <Steps
         layout="row"
         header={{
@@ -67,11 +84,10 @@ export function HybridCloudPage() {
           description: hybridSetup.description,
           action: hybridSetup.secondary,
         }}
-        steps={hybridSteps.steps}
+        // Proposal (PMM, 2026-12-09): icons in place of 01, 02, 03, as the FPO design registry's icon flow does.
+        steps={hybridSteps.steps.map((step, i) => ({ ...step, icon: ["MonitorCog", "Terminal", "Boxes"][i] }))}
       />
-      <FeatureRows
-        rows={[{ ...hybridFit, visual: <HybridAgenticDiagram /> }]}
-      />
+      <Stats layout="cards" header={{ title: hybridResults.title }} items={hybridResults.cards} />
       <Faq
         layout="split"
         header={{ title: hybridFaq.title }}

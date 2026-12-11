@@ -14,13 +14,17 @@
 // terms), Disney+ (no official vector), CrewAI (no official file of this logo), Agrivero (its file is for dark
 // backgrounds), and BCG X, Meesho and Workato (nothing official found).
 
+// Added 2026-12-07 for the home relaunch logo refresh (Manuel, via Neil): Poshmark's wordmark from its own site's
+// header SVG, Chewy's from the public-domain file on Wikimedia Commons (its blue box dropped, the wordmark kept in its
+// blue). `source: "Company"` marks one-color files cut from those, not from the Figma or qdrant.tech.
+
 export type CustomerLogoData = {
   id: string
   name: string
   width: number
   height: number
   bytes: number
-  source: "Figma" | "qdrant.tech"
+  source: "Figma" | "qdrant.tech" | "Company"
   color?: { width: number; height: number; bytes: number }
   colorFrom?: { kind: "Press kit" | "Brand page" | "GitHub" | "Company site" | "Wikimedia Commons"; url: string }
   rebrand?: boolean
@@ -43,6 +47,7 @@ export const customerLogos: CustomerLogoData[] = [
   { id: "canva", name: "Canva", width: 149.65, height: 48, bytes: 2310, source: "Figma", color: { width: 149.65, height: 48, bytes: 2310 } },
   { id: "cb-insights", name: "CB Insights", width: 142.23, height: 16, bytes: 1956, source: "qdrant.tech", color: { width: 127, height: 14, bytes: 2558 }, colorFrom: { kind: "Company site", url: "https://www.cbinsights.com/" } },
   { id: "cognee", name: "cognee", width: 136, height: 34.33, bytes: 2770, source: "qdrant.tech", color: { width: 7304.83, height: 1842.88, bytes: 4652 }, colorFrom: { kind: "GitHub", url: "https://github.com/topoteretes/cognee/blob/main/cognee-frontend/public/cognee-logo-black.svg" } },
+  { id: "chewy", name: "Chewy", width: 423.67, height: 127.18, bytes: 2405, source: "Company", color: { width: 423.67, height: 127.18, bytes: 2408 }, colorFrom: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Chewy_pet_food_logo.svg" } },
   { id: "cognizant", name: "Cognizant", width: 120, height: 21.49, bytes: 1489, source: "qdrant.tech", color: { width: 118.94, height: 21.3, bytes: 2587 } },
   { id: "cohere", name: "Cohere", width: 124, height: 21, bytes: 2616, source: "qdrant.tech", color: { width: 1918, height: 320, bytes: 3287 }, colorFrom: { kind: "Press kit", url: "https://cohere.com/newsroom" } },
   { id: "convosearch", name: "ConvoSearch", width: 225, height: 36.85, bytes: 5533, source: "Figma", color: { width: 225, height: 36.85, bytes: 5542 } },
@@ -104,6 +109,7 @@ export const customerLogos: CustomerLogoData[] = [
   { id: "perplexity", name: "Perplexity", width: 199.76, height: 48, bytes: 3059, source: "Figma", color: { width: 199.1, height: 48, bytes: 2998 } },
   { id: "pienso", name: "Pienso", width: 230.5, height: 52.91, bytes: 2681, source: "qdrant.tech", color: { width: 230.5, height: 52.91, bytes: 2689 } },
   { id: "poliscope", name: "Poliscope", width: 252.31, height: 53.6, bytes: 503, source: "qdrant.tech", color: { width: 252.31, height: 53.6, bytes: 887 } },
+  { id: "poshmark", name: "Poshmark", width: 105.71, height: 13, bytes: 1632, source: "Company", color: { width: 105.71, height: 13, bytes: 1635 }, colorFrom: { kind: "Company site", url: "https://poshmark.com" } },
   { id: "qa-tech", name: "QA.tech", width: 148.01, height: 35.24, bytes: 4072, source: "Figma", color: { width: 148.01, height: 35.24, bytes: 4075 } },
   { id: "qovery", name: "Qovery", width: 205, height: 55.69, bytes: 1789, source: "Figma", color: { width: 205, height: 55.69, bytes: 2284 } },
   { id: "quora", name: "Quora", width: 86.72, height: 24.01, bytes: 1726, source: "qdrant.tech", color: { width: 200, height: 55.36, bytes: 1863 }, colorFrom: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Quora_logo_2015.svg" } },

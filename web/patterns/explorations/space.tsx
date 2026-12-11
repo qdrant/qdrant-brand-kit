@@ -1,5 +1,7 @@
 "use client"
 
+import * as React from "react"
+
 import {
   GLSL_NOISE,
   SceneCanvas,
@@ -177,4 +179,45 @@ export const ditherHaze = definePattern({
   ),
 })
 
-export const spacePatterns = [halftoneField, ditherHaze, halftoneCorner, blueprint]
+// Dither haze in a band (PMM, 2026-12-04, Dec 4 review): behind the home relaunch's Filter, Fuse, and Rerank heading
+// only. The same haze, cut off at the section's first rule instead of running behind every row; without a rule it
+// fills the section. The pointer light it had was dropped the same day.
+// ponytail: shared with Hex parts' band (hex-parts.tsx); a band without a rule fills the section.
+export function HeadingBand({ className, children }: { className: string; children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    const el = ref.current
+    const section = el?.closest("section")
+    const fit = () => {
+      const rule = section?.querySelector(".web-rule")
+      if (!el || !rule) return
+      el.style.height = `${rule.getBoundingClientRect().top - el.parentElement!.getBoundingClientRect().top}px`
+    }
+    fit()
+    const watch = new ResizeObserver(fit)
+    if (section) watch.observe(section)
+    return () => watch.disconnect()
+  }, [])
+  return (
+    <div ref={ref} className={`${className} absolute inset-x-0 top-0 h-full`}>
+      {children}
+    </div>
+  )
+}
+
+const DitherHazeBand = () => (
+  <HeadingBand className="web-sp-dither">
+    <SceneShader fragment={DITHER} colors={RAMP} />
+  </HeadingBand>
+)
+
+export const ditherHazeBand = definePattern({
+  id: "dither-haze-band",
+  name: "Dither haze, heading band",
+  kind: "background",
+  description: "Dither haze above the section's first rule only. Behind the home relaunch's Filter, Fuse, and Rerank heading.",
+  status: "exploring",
+  Layer: DitherHazeBand,
+})
+
+export const spacePatterns = [halftoneField, ditherHaze, halftoneCorner, blueprint, ditherHazeBand]

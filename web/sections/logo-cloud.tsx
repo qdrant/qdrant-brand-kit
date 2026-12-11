@@ -1,4 +1,6 @@
-import type * as React from "react"
+"use client"
+
+import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
@@ -27,6 +29,9 @@ export type LogoCloudProps = SectionProps & {
   // `brand`: a partner's or integration's logo, its id in content/brand-logos.ts (2026-12-02).
   logos: { name: string; logo?: string; brand?: string; src?: string; href?: string }[]
   action?: Link
+  // quotes (proposal, PMM 2026-12-04, Neil in the Homepage Brief review): in the grid, hovering or focusing a logo
+  // with a quote shows that customer's quote under the grid, word for word from its case study or the live site.
+  quotes?: { logo: string; quote: string; name: string; company: string }[]
 }
 
 // Logos are one color in the text's muted color, so a row blends in and follows the theme; the wall shows a logo's
@@ -110,11 +115,13 @@ function lastCellSpan(cells: number, columns: { md: number; lg: number }) {
 
 // Customer or partner logos (2026-11-21). A logo is never redrawn; it's shown in one color (the customer logo
 // library's mono version) or in its own colors.
-export function LogoCloud({ layout = "row", label, intro, logos, action, theme, surface, pattern, cardPattern, id, className }: LogoCloudProps) {
+export function LogoCloud({ layout = "row", label, intro, logos, action, quotes, theme, surface, pattern, cardPattern, id, className }: LogoCloudProps) {
   // A grid's cells hold only logos: never a link or an empty cell (design lead, 2026-12-01).
   const cells = logos.length
   const columns = gridColumns(cells)
   const lastSpan = lastCellSpan(cells, columns)
+  const [hovered, setHovered] = React.useState<string | undefined>()
+  const shown = quotes?.find((q) => q.logo === hovered)
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className} innerClassName="flex flex-col gap-10">
       {(label || intro || action) && (
@@ -140,7 +147,13 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, theme, 
         // (3 on tablets), 16 in rows of 8 from xl, 4 below (design lead, 2026-12-09). Where a row comes up short at some width, the last cell spans the rest.
         <ul className={cn("web-grid grid-cols-2", columns.className)}>
           {logos.map((logo, i) => (
-            <li key={logo.name} className={cn("group/cell relative grid h-24 place-items-center px-6", i === logos.length - 1 && lastSpan)}>
+            <li
+              key={logo.name}
+              onPointerEnter={() => setHovered(logo.logo)}
+              onPointerLeave={() => setHovered(undefined)}
+              onFocus={() => setHovered(logo.logo)}
+              className={cn("group/cell relative grid h-24 place-items-center px-6", i === logos.length - 1 && lastSpan, quotes?.some((q) => q.logo === logo.logo) && "after:absolute after:bottom-2 after:size-1 after:rounded-full after:bg-(--web-indigo)")}
+            >
               {logo.href ? (
                 <a href={logo.href} aria-label={`${logo.name} case study`} className="absolute inset-0 grid place-items-center px-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) focus-visible:ring-inset">
                   <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--web-indigo)_16%,transparent),transparent_75%)] opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
@@ -153,7 +166,22 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, theme, 
             </li>
           ))}
         </ul>
-      ) : layout === "wall" ? (
+      ) : null}
+      {layout === "grid" && quotes && (
+        <figure aria-live="polite" className="flex min-h-16 flex-col items-center justify-center gap-1 text-center">
+          {shown ? (
+            <>
+              <blockquote className={cn(type.body, "max-w-3xl text-foreground")}>"{shown.quote}"</blockquote>
+              <figcaption className={type.small}>
+                {shown.name}, {shown.company}
+              </figcaption>
+            </>
+          ) : (
+            <p className={type.small}>Hover a marked logo to read what the customer says.</p>
+          )}
+        </figure>
+      )}
+      {layout === "grid" ? null : layout === "wall" ? (
         <ul className="web-grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
           {logos.map((logo) => (
             <li key={logo.name} className="group/logo grid h-24 place-items-center px-5">

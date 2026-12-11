@@ -23,19 +23,27 @@ export const cloudPageHero = {
 }
 
 // "Trusted by Enterprise Teams", the hero's logos, in the site's order.
+// The marketplace listings, at the top like Elastic's Cloud page (Daniel, 2026-12-10, his links).
+export const cloudMarketplaces = [
+  { label: "AWS", href: "https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg" },
+  { label: "Google Cloud", href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant" },
+  { label: "Azure", href: "https://marketplace.microsoft.com/en-us/product/qdrantsolutionsgmbh1698769709989.qdrant-db" },
+]
+
 export const cloudLogos = {
   label: "Trusted by Enterprise Teams",
+  // Rule (Meina, 2026-12-09): a logo needs a published case study, a live account, and this page's deployment.
+  // Checked 2026-12-09 against qdrant.tech, Snowflake, and Salesforce Deployment Type. Off the row: Disney, Canva,
+  // Fandom, and GLG (no case study), Discord and FAZ (Hybrid Cloud), Zepto (renewal lost). Bazaarvoice is held: its
+  // case study says Hybrid and Salesforce says Managed Cloud.
   logos: [
     { name: "Tripadvisor", logo: "tripadvisor" },
-    { name: "Canva", logo: "canva" },
     { name: "Telekom", logo: "telekom" },
-    { name: "Discord", logo: "discord" },
-    { name: "Fandom", logo: "fandom" },
-    { name: "Zepto", logo: "zepto" },
     { name: "OpenTable", logo: "opentable" },
     { name: "Sprinklr", logo: "sprinklr" },
+    { name: "Voiceflow", logo: "voiceflow" },
     { name: "Dust", logo: "dust" },
-    { name: "FAZ", logo: "faz" },
+    { name: "Lyzr", logo: "lyzr" },
   ],
 }
 
@@ -51,7 +59,7 @@ export const cloudOffload: Feature = {
     },
     {
       label: "Audited Compliance",
-      text: "Certified under SOC 2 Type II, HIPAA, and GDPR. BAA and DPA available on request.",
+      text: "SOC 2 Type II and HIPAA certified, with reports in the Trust Center. A Data Processing Agreement covers GDPR.",
     },
     {
       label: "No Vendor Lock-In",
@@ -218,19 +226,19 @@ export const cloudCapabilities = {
         {
           icon: "ShieldCheck",
           title: "Compliance",
-          text: "Reports available under NDA. SOC 2 Type II, HIPAA with BAA, and GDPR with DPA.",
+          text: "SOC 2 Type II and HIPAA certified. A DPA covers GDPR.",
           href: "/documentation/cloud-security/",
         },
         {
           icon: "LockOpen",
           title: "Encryption in Transit",
-          text: "End-to-end protection in flight. TLS 1.2+ on every API endpoint and replication channel.",
+          text: "Protect every API endpoint with TLS.",
           href: "/documentation/cloud-security/",
         },
         {
           icon: "HardDrive",
           title: "Encryption at Rest",
-          text: "Storage protected by default; Premium adds customer-managed keys. AES-256 on storage volumes.",
+          text: "Encrypt every storage volume by default. Premium adds customer-managed keys in AWS KMS, GCP Cloud KMS, or Azure Key Vault.",
           href: "/documentation/cloud-security/",
         },
         {
@@ -444,13 +452,13 @@ export const cloudStart = {
     {
       icon: "Rocket",
       title: "Try Cloud Free",
-      text: "Spin up a permanently free cluster in under 90 seconds. No credit card, no minimum spend, around one million 768-dimension vectors.",
+      text: "Start a free cluster with 1 GB RAM, 0.5 vCPU, and 4 GB disk. No credit card. Reactivate a suspended free cluster within three weeks.",
       link: { label: "Start Free", href: "https://cloud.qdrant.io/signup" },
     },
     {
       icon: "MessageSquare",
       title: "Talk to a Solutions Engineer",
-      text: "For SOC 2 evidence, HIPAA BAA, sizing help, or enterprise procurement.",
+      text: "For SOC 2 evidence, sizing help, or enterprise procurement.",
       link: { label: "Talk to the Team", href: "/contact-us/" },
     },
     {

@@ -15,7 +15,7 @@ import { type } from "../lib/type"
 
 export type TestimonialsProps = SectionProps & {
   // single: one large quote, centered. wall: quote cards in columns. metric: a quote beside a result figure.
-  layout?: "single" | "wall" | "metric"
+  layout?: "single" | "wall" | "metric" | "lead"
   header?: HeaderProps
   quotes: Quote[]
   // The result beside the quote, for the metric layout.
@@ -31,9 +31,25 @@ const initials = (name: string) =>
     .toUpperCase()
 
 // The quote's author: an initials avatar (never a made-up photo), the name, and the role or handle in mono.
-function Author({ quote, size = "default" }: { quote: Quote; size?: "default" | "lg" }) {
+// `bare` (lead layout, PMM 2026-12-04): the card already shows the company's logo, so the author is the name, the
+// title and the case study link, with no avatar and no company repeated.
+function Author({ quote, size = "default", bare = false }: { quote: Quote; size?: "default" | "lg"; bare?: boolean }) {
   if (!quote.name) return null
-  const detail = quote.role ?? quote.handle ?? quote.company
+  if (bare) {
+    return (
+      <figcaption className="flex flex-col">
+        <span className="text-sm font-medium text-foreground">{quote.name}</span>
+        {quote.role && <span className={type.xsmall}>{quote.role}</span>}
+        {quote.link && (
+          <ArrowLink href={quote.link.href} className="mt-1 text-sm">
+            {quote.link.label}
+          </ArrowLink>
+        )}
+      </figcaption>
+    )
+  }
+  // Role and company together, so every quote says who said it and where (PMM, 2026-12-04).
+  const detail = [quote.role ?? quote.handle, quote.company].filter(Boolean).join(", ") || undefined
   return (
     <figcaption className="flex items-center gap-3">
       <Avatar size={size}>
@@ -42,6 +58,11 @@ function Author({ quote, size = "default" }: { quote: Quote; size?: "default" | 
       <span className="flex min-w-0 flex-col">
         <span className="text-sm font-medium text-foreground">{quote.name}</span>
         {detail && <span className={type.xsmall}>{detail}</span>}
+        {quote.link && (
+          <ArrowLink href={quote.link.href} className="mt-1 text-sm">
+            {quote.link.label}
+          </ArrowLink>
+        )}
       </span>
     </figcaption>
   )
@@ -50,9 +71,23 @@ function Author({ quote, size = "default" }: { quote: Quote; size?: "default" | 
 // The company's logo from the customer logo library, in one muted color; a company not in the library stands in as
 // its name, set as text.
 function CompanyMark({ name, className }: { name: string; className?: string }) {
-  const logo = customerLogos.find((l) => l.name.toLowerCase() === name.toLowerCase())
+  const key = name.toLowerCase()
+  // The library may file a logo under a shorter name ("Telekom" for "Deutsche Telekom").
+  const logo = customerLogos.find((l) => l.name.toLowerCase() === key) ?? customerLogos.find((l) => key.includes(l.name.toLowerCase()))
   if (logo) return <CustomerLogo id={logo.id} version="mono" className={cn("h-7 max-w-36 text-muted-foreground", className)} />
   return <span className={cn("font-display text-xl font-medium tracking-tight text-muted-foreground", className)}>{name}</span>
+}
+
+// The quote between quotation marks in indigo, set as marks (aria-hidden), so the quote's text stays as said
+// (PMM, 2026-12-04).
+function Quoted({ text }: { text: string }) {
+  return (
+    <>
+      <span aria-hidden className="text-(--web-indigo-text)">“</span>
+      {text}
+      <span aria-hidden className="text-(--web-indigo-text)">”</span>
+    </>
+  )
 }
 
 // A quote large enough to carry a section, in the display face: the website's H6 (20px) up to lg, H5 (24px) from lg,
@@ -100,6 +135,43 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
             </Plate>
           ))}
         </ul>
+      </Section>
+    )
+  }
+
+  // Proposal (PMM, 2026-12-04, the home relaunch mock): kept through the merge of main, where the design lead
+  // discarded the earlier lead quote proposal (2026-12-03). Needs the design lead's decision.
+  if (layout === "lead") {
+    const [first, ...rest] = quotes
+    return (
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
+        {headerEl}
+        <div className="flex flex-col gap-(--web-card-gap)">
+          {first && (
+            <Plate as="figure" className="flex flex-col gap-10 rounded-2xl p-8 md:p-12">
+              {first.company && <CompanyMark name={first.company} className="h-10 max-w-48 text-foreground" />}
+              <blockquote className={cn(largeQuote, "max-w-4xl text-pretty")}>
+                <Quoted text={first.quote} />
+              </blockquote>
+              <Author quote={first} size="lg" bare />
+            </Plate>
+          )}
+          {rest.length > 0 && (
+            <ul className="grid gap-(--web-card-gap) md:grid-cols-3">
+              {rest.slice(0, 3).map((q) => (
+                <Plate as="li" key={q.quote} className="rounded-xl p-6">
+                  <figure className="flex h-full flex-col gap-6">
+                    {q.company && <CompanyMark name={q.company} className="h-8 max-w-36 text-foreground" />}
+                    <blockquote className={cn(type.body, "grow text-foreground")}>
+                      <Quoted text={q.quote} />
+                    </blockquote>
+                    <Author quote={q} bare />
+                  </figure>
+                </Plate>
+              ))}
+            </ul>
+          )}
+        </div>
       </Section>
     )
   }

@@ -290,13 +290,16 @@ const scene: CanvasScene<State> = {
         ctx.arc(x, y, 5, 0, TAU)
         ctx.stroke()
       } else {
-        ctx.strokeStyle = alpha(p.label, 0.8 * fade)
+        // Proposal (Neil, 2026-12-10): the skipped point's cross in the accent red, so it reads at a glance.
+        ctx.strokeStyle = alpha(p.accent, fade)
+        ctx.lineWidth = 1.5
         ctx.beginPath()
         ctx.moveTo(x - 3.5, y - 3.5)
         ctx.lineTo(x + 3.5, y + 3.5)
         ctx.moveTo(x + 3.5, y - 3.5)
         ctx.lineTo(x - 3.5, y + 3.5)
         ctx.stroke()
+        ctx.lineWidth = 1
       }
     })
     const entry = at(nodes[s.entry]!)

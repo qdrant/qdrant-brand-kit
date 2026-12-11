@@ -1,8 +1,8 @@
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
+import { CopySnippet, type AgentId } from "../lib/copy-snippet"
 import { ActionGroup, LinkButton } from "../lib/link-button"
-import { CopySnippet } from "../lib/copy-snippet"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { heading, type } from "../lib/type"
@@ -17,6 +17,12 @@ export type CtaProps = SectionProps & {
   description?: string
   primary: Link
   secondary?: Link
+  // proposal (Neil, Dec 11 Slack): "Replace 'Agent Skills and MCP' with the 'Give this to your agent' prompt thing from
+  // the homepage". The hero's prompt for agents (CopySnippet); in the centered layout it sits above the title like an
+  // eyebrow, as in a hero, so the buttons stand alone.
+  snippet?: { label?: string; text: string; agents?: AgentId[] }
+  // beam (proposal, Neil, Dec 11 Slack): the hero's light around the prompt, so it reads as something to copy.
+  beam?: boolean
   // centered: a command to run (an install line), under the buttons as the site's line to copy, small and in mono,
   // never as a button's label (design lead, 2026-12-09).
   command?: string
@@ -24,7 +30,7 @@ export type CtaProps = SectionProps & {
 
 // A call to action (2026-11-21). Use one centered CTA to close a page, a panel or a band inside it. No glows or
 // patterns for now: the library sets layouts and the baseline first, and effects come in a later style stage.
-export function Cta({ layout = "centered", title, description, primary, secondary, command, theme, surface, pattern, cardPattern, id, className }: CtaProps) {
+export function Cta({ layout = "centered", title, description, primary, secondary, snippet, beam, command, theme, surface, pattern, cardPattern, id, className }: CtaProps) {
   // The large button closes a page (centered, panel, command); a band sits in the page's content, where every button
   // is the medium 36px one (design lead, 2026-12-10).
   const size = layout === "band" ? "default" : "lg"
@@ -99,6 +105,8 @@ export function Cta({ layout = "centered", title, description, primary, secondar
 
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col items-center gap-8 text-center">
+      {/* proposal (Neil, Dec 11 Slack): the prompt for agents reads like an eyebrow, 16px above the title, as in the hero. */}
+      {snippet && <div className="-mb-4 flex justify-center">{beam ? <span className="web-beam web-beam--prompt"><CopySnippet label={snippet.label} text={snippet.text} agents={snippet.agents} /></span> : <CopySnippet label={snippet.label} text={snippet.text} agents={snippet.agents} />}</div>}
       <h2 className={cn(heading.statement, "max-w-(--web-measure-title) text-balance")}>{title}</h2>
       {/* Centered, so it grows wider than the reading measure for balance (design lead, 2026-12-01), in characters (web.css). */}
       {description && <p className={cn(type.lead, "max-w-(--web-measure-centered)")}>{description}</p>}

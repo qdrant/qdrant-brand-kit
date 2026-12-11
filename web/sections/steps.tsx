@@ -1,5 +1,7 @@
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import type { Link } from "../content/site"
+import { ArrowLink } from "../lib/arrow-link"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
@@ -9,7 +11,10 @@ import { IconTile, toneAt } from "../lib/tone"
 
 export type StepsProps = SectionProps & {
   header: HeaderProps
-  steps: { label?: string; title?: string; text: string }[]
+  // icon (proposal, PMM 2026-12-09): a Lucide icon on the step's tile in place of its number, for stages that explain
+  // how something works and aren't a count of things to do (the FPO design registry's icon flow).
+  // link (proposal, PMM 2026-12-09): one arrow link under a step's text, for a stage with a story or docs page behind it.
+  steps: { label?: string; title?: string; text: string; icon?: string; link?: Link }[]
   // row: steps side by side on a line through their numbers. list: steps down a line, beside the heading. The cells
   // and the pipeline left on 2026-12-03 (design lead).
   layout?: "row" | "list"
@@ -21,9 +26,12 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
   // Each step's number on an icon tile, the icons' size (md), in the color families' order like the number tags (01
   // indigo, 02 teal, 03 blue…), instead of a "Step 01" label, on the line in the node's place (design lead,
   // 2026-12-03). A label of its own shows under it only when the step has one.
-  const number = (i: number, className?: string) => (
-    <IconTile number={String(i + 1).padStart(2, "0")} tone={toneAt(i)} className={className} />
-  )
+  const number = (i: number, className?: string) =>
+    steps[i]?.icon ? (
+      <IconTile name={steps[i]?.icon} tone={toneAt(i)} className={className} />
+    ) : (
+      <IconTile number={String(i + 1).padStart(2, "0")} tone={toneAt(i)} className={className} />
+    )
   // The heading's action, a button beside or under the text (2026-11-26).
   const actions = header.action ? (
     <LinkButton href={header.action.href} variant="secondary">
@@ -49,6 +57,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
               {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
               {s.title && <h3 className={heading.card}>{s.title}</h3>}
               <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
+            {s.link && <ArrowLink href={s.link.href}>{s.link.label}</ArrowLink>}
             </li>
           ))}
         </ol>
@@ -70,6 +79,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
             {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
             {s.title && <h3 className={heading.card}>{s.title}</h3>}
             <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
+            {s.link && <ArrowLink href={s.link.href}>{s.link.label}</ArrowLink>}
           </li>
         ))}
       </ol>

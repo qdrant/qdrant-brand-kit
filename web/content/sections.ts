@@ -16,6 +16,8 @@ export type Feature = {
   id?: string
   // A short label above the title, like who it applies to ("All replicated clusters").
   tag?: string
+  // A one-line description beside the tag on a feature-tabs stack row (proposal, PMM 2026-12-10).
+  detail?: string
   // Lines after the text, each on its own row, with an optional bold label ("Mechanics", "Guarantees") and an
   // optional Lucide icon (shown when the visual is in the center).
   points?: { label?: string; text: string; icon?: string }[]
@@ -182,7 +184,7 @@ export const performance = {
 // Hybrid Cloud: "Set Up Your Hybrid Cluster in a Few Steps From the Console".
 export const hybridSteps = {
   kicker: "Getting Started",
-  title: "Set Up Your Hybrid Cluster in a Few Steps From the Console",
+  title: "Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console",
   description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console.",
   steps: [
     { text: "Open the Qdrant Cloud Console and start the Hybrid Cloud setup." },
@@ -232,4 +234,19 @@ let searchResult = await client.query("test_collection", {
   { "id": 3, "score": 1.208, "payload": null, "vector": null }
 ]`,
   },
+}
+
+// Proposal (PMM, Dec 1 copy review): the how-to-choose block for the Deploy pages, the same on each. On the Private
+// Cloud page first (2026-12-09), where it replaces the logo row: no Private Cloud customer has a published case study.
+// Serverless joins once its launch date is set.
+export const deployChooser = {
+  title: "Qdrant Deploys Anywhere",
+  description: "Every option runs the same Qdrant engine, so you can move between them as your needs change.",
+  items: [
+    { icon: "GitBranch", title: "Open Source Engine", text: "Run Qdrant yourself from the Apache 2.0 Docker image or source, and own every part of operations.", link: { label: "Read the Quickstart", href: "/documentation/quickstart/" } },
+    { icon: "Cloud", title: "Managed Cloud", text: "Let Qdrant run your clusters on AWS, GCP, or Azure, starting with a free cluster.", link: { label: "Explore Managed Cloud", href: "/cloud/" } },
+    { icon: "Layers", title: "Hybrid Cloud", text: "Keep data in your own Kubernetes cluster and manage it from the Qdrant Cloud Console.", link: { label: "Explore Hybrid Cloud", href: "/hybrid-cloud/" } },
+    { icon: "ShieldCheck", title: "Private Cloud", text: "Run Qdrant air-gapped in your Kubernetes cluster and manage it through the Kubernetes API.", link: { label: "Explore Private Cloud", href: "/private-cloud/" } },
+    { icon: "Cpu", title: "Edge (Beta)", text: "Embed vector search in your application on robots, phones, and other devices, and sync with a server when you choose.", link: { label: "Explore Qdrant Edge", href: "/edge/" } },
+  ] as Feature[],
 }
