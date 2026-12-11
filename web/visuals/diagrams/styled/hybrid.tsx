@@ -10,7 +10,7 @@ import { StyledCanvas, type StyledDraw } from "./canvas"
 import type { StyledProps } from "./index"
 
 // Hybrid search in the kit (2026-12-01): the same lists and fusion as ../hybrid.tsx (reciprocal rank fusion, k = 2,
-// Qdrant's default), drawn in the page's style. The two source lists and the fused list are containers in the style's
+// Qdrant's default), drawn in its style. The two source lists and the fused list are containers in the style's
 // material; each fused result's connectors run from its source ranks (ports on the lists' edges) to its fused rank;
 // the top result is the key mark, its path the one that matters. Results that miss the top 6 dim.
 

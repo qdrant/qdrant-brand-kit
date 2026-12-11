@@ -12,7 +12,7 @@ import type { StyledProps } from "./index"
 
 // RAG in the kit (2026-12-01): the same pipeline as ../rag.tsx (the question embedded dense and sparse, the top 3
 // chunks from query_points with limit=3 and a payload filter, the LLM answering from them and citing them), drawn in
-// the page's style. The question, the collection and the answer are containers in the style's material, the LLM a node
+// its style. The question, the collection and the answer are containers in the style's material, the LLM a node
 // card; the points the filter excludes dim; the hits are rings, their chunks chips (the top one the key mark); the top
 // chunk's route the path that matters.
 

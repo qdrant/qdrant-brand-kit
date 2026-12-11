@@ -11,7 +11,6 @@ import { getPattern } from "@qdrant/web/patterns"
 import { decodeMix, getPageExploration, getWorld, renderedKeys, worldPage, worlds } from "./page-explorations"
 import { webPageComponents } from "./web-page-components"
 import { SiteHomeProvider } from "@qdrant/web/lib/site-home"
-import { DiagramStyleProvider } from "@qdrant/web/visuals/diagrams/styled/context"
 import { getHeroVisual } from "@qdrant/web/patterns/explorations/hero-visuals"
 import {
   RenderBlock,
@@ -257,13 +256,9 @@ function FrameContent() {
         className="bg-background text-foreground"
         style={{ "--web-sticky-top": "0px" } as React.CSSProperties}
       >
-        {/* diagram-style (and diagram-tone): every graphic in one diagram style, for the home preview in Diagrams'
-            Kit and Articles, in Plated (2026-12-01); without it, the page's own graphics. */}
-        <DiagramStyleProvider id={params.get("diagram-style")} tone={params.get("diagram-tone")}>
-          <React.Suspense fallback={null}>
-            <WebPageView />
-          </React.Suspense>
-        </DiagramStyleProvider>
+        <React.Suspense fallback={null}>
+          <WebPageView />
+        </React.Suspense>
       </div>
     )
   }

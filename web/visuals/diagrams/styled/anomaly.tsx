@@ -25,7 +25,7 @@ import type { StyledProps } from "./index"
 
 // Anomaly detection in the kit (2026-12-01): the same arrivals as ../anomaly.tsx (each new item searches its 3 nearest
 // neighbors in the baseline; past the threshold on their mean distance it's flagged, otherwise it joins the
-// baseline; distances computed for real), drawn in the page's style. Each arrival is the query while it's measured,
+// baseline; distances computed for real), drawn in its style. Each arrival is the query while it's measured,
 // lines to its neighbors, a readout chip, then a quiet point, or the key mark in a ring when it's the anomaly; the
 // chart below has an axis, the kit's threshold and a bar per arrival.
 

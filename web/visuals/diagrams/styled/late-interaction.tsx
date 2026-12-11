@@ -11,7 +11,7 @@ import type { StyledProps } from "./index"
 
 // Late interaction in the kit (2026-12-01): the same documents and scoring as ../late-interaction.tsx (8 query token
 // vectors against a document's 20, their cosine similarities, each row's maximum summed to the MaxSim score), drawn in
-// the page's style. The similarity matrix is the kit's heatmap in a container; each row is scanned left to right with
+// its style. The similarity matrix is the kit's heatmap in a container; each row is scanned left to right with
 // its running maximum boxed, then a dashed connector leaves the panel through a port to the row's maximum. The three
 // documents are ranked below, the top one the key mark.
 

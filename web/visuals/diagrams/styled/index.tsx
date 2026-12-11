@@ -3,12 +3,12 @@
 import * as React from "react"
 
 import type { DiagramStyle, Tone } from "@qdrant/diagrams/kit"
-import { usePageDiagramStyle } from "./context"
 
 // The home page's graphics rebuilt with the diagram kit (marketing designer, 2026-12-01, exploring), one file each,
 // the same content and behavior as the originals in ../ (each checked against the docs), drawn with the kit's parts in
-// any style. Shown only when a page sets a style (context.tsx, the studio's Diagrams, Kit and Articles); otherwise the original.
-// Each loads only when it's shown.
+// any style. The paid landing pages show them (visuals/lp.tsx); the home page shows its originals. Until 2026-12-11 a
+// page could set a style for every graphic, for the home preview in the studio's Diagrams. Each loads only when it's
+// shown.
 
 export type StyledProps = { style: DiagramStyle; tone: Tone }
 
@@ -36,15 +36,3 @@ export const styledDiagrams = {
 }
 
 export type StyledId = keyof typeof styledDiagrams
-
-// The graphic in the page's style, or the original when the page sets none.
-export function StyledOr({ id, children }: { id: StyledId; children: React.ReactNode }) {
-  const page = usePageDiagramStyle()
-  if (!page) return <>{children}</>
-  const Styled = styledDiagrams[id]
-  return (
-    <React.Suspense fallback={null}>
-      <Styled key={`${page.style.id}-${page.tone}`} style={page.style} tone={page.tone} />
-    </React.Suspense>
-  )
-}
