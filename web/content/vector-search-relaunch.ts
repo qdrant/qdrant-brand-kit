@@ -258,7 +258,7 @@ export const engineCore = {
 // out (the planner routes, it tunes no settings); "best" from course/essentials/day-2/filterable-hnsw ("automatically selects
 // the optimal strategy based on filter selectivity, available indexes, and segment characteristics"), best of its four paths; Rust Core gain from articles/why-rust ("keep memory profile low").
 export const engineLayers = [
-  { title: "Query", heading: "The Query API Shapes Retrieval to Each Question", text: "Start a Query API call with several searches, called prefetches, each with its own vector and filter. Then fuse their results by rank or by normalized score, rescore them with a formula, or diversify them with Maximal Marginal Relevance (MMR). Every search feature further down this page runs through the Query API.", link: { label: "Learn More About the Query API", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Universal Query Release Notes", href: "/blog/qdrant-1.10.x/" }] },
+  { title: "Query", heading: "The Query API Shapes Retrieval to Each Question", text: "Start a Query API call with several searches, called prefetches, each with its own vector and filter. Then fuse their results by rank or by normalized score, rescore them with a formula, or diversify them with Maximal Marginal Relevance (MMR). Call it over REST or gRPC, or through an official client for Python, TypeScript, Rust, Go, .NET, or Java. Every search feature further down this page runs through the Query API.", link: { label: "Learn More About the Query API", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Universal Query Release Notes", href: "/blog/qdrant-1.10.x/" }] },
   { title: "Execution", heading: "Query Planning Picks the Best Search Strategy for Each Filter", text: "For a filtered query, Qdrant plans the search segment by segment. It uses the indexes on the payload, the metadata stored with each vector, to estimate how many points match. When few match, it scores them straight from the payload index. When many match, it walks the filterable Hierarchical Navigable Small World (HNSW) graph and keeps only the points that pass the filter.", link: { label: "Learn More About Query Planning", href: "/documentation/search/search/#query-planning" }, links: [{ label: "Read the Filtered Search Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
   { title: "Indexes", heading: "Filterable HNSW Indexes With GPU-Accelerated Builds", text: "Qdrant indexes dense vectors with filterable HNSW, its own adaptation of HNSW for filtered search. Qdrant gives sparse vectors an exact index of their own, similar to an inverted index. Qdrant also builds the HNSW graph on GPUs: through Vulkan on NVIDIA, AMD, or Intel GPUs when you self-host, and on AWS in Qdrant Cloud.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" }, links: [{ label: "Learn More About GPU Indexing", href: "/documentation/ops-configuration/running-with-gpu/" }, { label: "Read the Filterable HNSW Article", href: "/articles/filtrable-hnsw/" }] },
   { title: "Storage", heading: "Storage Sized to Your Memory Budget, Built on Gridstore", text: "Store vectors compressed with TurboQuant, so they take a fraction of the RAM that float32 vectors take. Qdrant keeps payloads and sparse vectors in Gridstore, its own key-value store, which replaced RocksDB to end the random latency spikes its compaction caused. Choose where each part lives with memory tiers, such as compressed vectors in RAM and the originals on disk.", link: { label: "Learn More About Memory Tiers", href: "/documentation/ops-configuration/memory-tiers/" }, links: [{ label: "Read the TurboQuant Compression Article", href: "/articles/turboquant-quantization/" }, { label: "Read the Gridstore Article", href: "/articles/gridstore-key-value-storage/" }] },
@@ -522,46 +522,15 @@ export const researchCode = {
 
 // Security and governance came off this page (Neil, Dec 10, 3pm: "maybe don't need security and governance on here").
 
-// (Meina, Dec 11, linear-flow): "See Why Engineers Love Qdrant" → a noun-led close on testing with real data (sellucation 12;
+// (Meina, Dec 11, later): back to her "See Why Engineers Love Qdrant"; the subline now carries the try-it-on-your-data
+// close. Earlier the same day (linear-flow): "See Why Engineers Love Qdrant" → a noun-led close on testing with real data (sellucation 12;
 // Neil's noun-lead rule; no "you", Daniel), not repeating the description's "first vector search". Earlier (Meina, Dec 10): title in her wording, overriding Neil's noun-lead rule for headlines (flagged to him). Text follows from
 // it; "in minutes" left out, no source. One ask on Blended (Daniel's one-CTA check): the Quickstart button is dropped here.
-export const blendCta = { ...vectorCta, title: "A Free Cluster to Test Qdrant on Real Data", description: "Start free on Qdrant Cloud and run your first vector search.", secondary: undefined }
-
-// (Meina, Dec 10, approved): the builders section in one viewport, as named tabs on the stage pattern of the HNSW and
-// research sections; one tab per tool, the agent tab added. Sources: documentation/web-ui ("manage both local and cloud
-// deployments"), documentation/inference/cloud-inference (Qdrant-hosted models free on every Managed Cloud cluster, a subset
-// on free tier), documentation/agentic-tools/skills and the qdrant/skills README (Claude Code plugin commands; Cursor,
-// OpenCode, OpenAI Codex), documentation/qdrant-mcp (Docs, Cloud and open-source servers). The header action moved into
-// the agent tab (it duplicated the eras label, sellucation 11).
-// (follow-up copy pass, Dec 10): subline names the four tabs in order (linear-flow 1); agent tab "can diagnose" (meina-voice,
-// is-really-can) and "diagnose and tune search speed, memory use, and relevance" (additive-framing; agentic-tools/skills);
-// Web UI tab's deployment scope moved to the front (williams-style 2).
-// (Meina, Dec 11, line-edits 6, Daniel's hero edit applied page-wide): sentences joined by "and" or a semicolon split where
-// each half stands alone; phrases the next sentence repeats said once (hybrid tab's "keyword search", Rust Core's "memory",
-// the shapes intro's "retrieval need"). Builders reframed as the start step before Start Free: heading and description as
-// the reader's choice of starting point, tags as gains and titles as feature plus gain (line-edits 4).
-// (Meina, Dec 11, the "Page that teaches and sells" recipe on this section): heading from Meina's "check out our developer toolkit",
-// noun-led (Neil, Dec 10: no leading verb) and third person, the category's "get started" without its "you" and no unbaselined "Quick" (sense-of-style 3); clients as the docs list
-// them (documentation/interfaces); Cloud Inference text from the course ("you send raw text or images, and Qdrant creates the
-// vectors and stores them"); skills "think like a solutions architect" (agentic-tools/skills); each title says its point once.
-// (Meina, Dec 11, toolkit rerun after the tags became product names): titles as gain noun phrases in one shape, none
-// repeating its tag (line-edits 6, linear-flow 10); the description lists the four tags in tab order.
-export const blendBuilders = {
-  // (Neil, Dec 11: "I would take toolkit out"): Meina's wording, the plain "get started" label (review-lens 5); the start
-  // step before Start Free (sellucation 12). Was "The Qdrant Developer Toolkit".
-  title: "How to Get Started With Qdrant",
-  description: "Pick your entry point: the official clients, the Web UI, Cloud Inference, or agent skills.",
-  items: [
-    { tag: "Official Clients", title: "Qdrant in Your Language of Choice", text: "Call Qdrant over REST or gRPC, or use an official client for Python, TypeScript, Rust, Go, .NET, or Java.", link: { label: "Learn More About the Qdrant API", href: "https://api.qdrant.tech/api-reference" } },
-    { tag: "The Qdrant Web UI", title: "Points, Payloads, and Vectors in View", text: "Browse collections, run vector and filter queries, and inspect each point, on a local deployment or in Qdrant Cloud.", link: { label: "Learn More About the Web UI", href: "/documentation/web-ui/" } },
-    { tag: "Embeddings Inside Qdrant Cloud", title: "Raw Text and Images Turned Into Vectors", text: "Send raw text or images, and Qdrant creates and stores the vectors. Qdrant-hosted models are free on every Managed Cloud cluster. Free-tier clusters get a subset of those models.", link: { label: "Learn More About Cloud Inference", href: "/documentation/inference/cloud-inference/" } },
-    { tag: "Agent Skills", title: "Qdrant Know-How in Your Coding Agent", text: "Load Qdrant's agent skills in Claude Code, Codex, Cursor, or OpenCode. Your agent then works like a solutions architect: it diagnoses and tunes search speed, memory use, and relevance. Connect the Qdrant Model Context Protocol (MCP) servers so it can also search the docs and manage Qdrant Cloud clusters.", link: { label: "Learn More About Agent Skills", href: "/documentation/agentic-tools/skills/" }, links: [{ label: "Learn More About the Qdrant MCP Servers", href: "/documentation/qdrant-mcp/" }] },
-  ] as Feature[],
-}
-
-export const agentSkillsCode = `# Claude Code: the Qdrant skills, plus the Docs and Cloud MCP servers
-/plugin marketplace add qdrant/skills
-/plugin install qdrant@qdrant
-
-# Cursor, Codex, OpenCode, and other agents
-npx skills add qdrant/skills`
+// (Neil, Dec 11: "I would take toolkit out"; Meina, Dec 11): the developer section is gone from Blended. Its pieces moved:
+// the official clients to the Query layer (one home, linear-flow 4), Cloud Inference to this subline (Cloud first,
+// sellucation 12 and 13; cloud/inference: "Several embedding models are free to use with Qdrant Cloud Inference, including
+// on free-tier clusters"; course: "you send raw text or images, and Qdrant creates the vectors"), agent skills and MCP to
+// the closing CTA as its secondary button (Meina, Dec 11; off the results header, sellucation 9: proof stays
+// business outcomes). This restores a second button here, against Daniel's one-CTA check (review-lens 2), by her call. The Web UI tab is cut
+// (docs-delta: nothing past its docs page).
+export const blendCta = { ...vectorCta, title: "See Why Engineers Love Qdrant", description: "Start free on Qdrant Cloud. Send raw text, and Cloud Inference creates the vectors with a free Qdrant-hosted model.", secondary: { label: "Try Qdrant With Agent Skills and MCP", href: "/documentation/agentic-tools/" } }

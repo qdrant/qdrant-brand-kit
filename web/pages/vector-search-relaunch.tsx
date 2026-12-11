@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { agentSkillsCode, blendBuilders, blendCta, blendDeploy, blendHero, blendResearch, blendResults, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, researchCode, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { blendCta, blendDeploy, blendHero, blendResearch, blendResults, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, researchCode, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -201,20 +201,7 @@ export function VectorSearchRelaunchPage() {
           />
         </>
       )}
-      {version === "blend" ? (
-        // (Meina, Dec 10, approved): the builders in one viewport, named tabs on the HNSW and research sections' stage
-        // pattern, the description beside the heading from lg (split, as on the HNSW section); each visual capped near 560px wide so the tallest (the Web UI, about 365px) fits under the tab row at 1440x900.
-        (() => {
-          const visuals = [
-            builderVisuals[0],
-            <WebUi key="web-ui" maxWidth={560} />,
-            <div key="inference" className="w-[560px] max-w-full"><InferenceDiagram /></div>,
-            <CodePanel key="skills" title="Terminal" code={agentSkillsCode} language="shell" className="w-[552px] max-w-full rounded-none border-0" />,
-          ]
-          const items = blendBuilders.items.map((item, i) => ({ ...item, visual: visuals[i], visualFrame: i === 1 ? ("none" as const) : undefined }))
-          return <FeatureTabs layout="top" autoplay={topAutoplay} visual={items[0]?.visual} header={{ title: blendBuilders.title, description: blendBuilders.description, layout: "split" }} items={items} />
-        })()
-      ) : (
+      {version !== "blend" && (
         <FeatureTabs
           layout="top"
           header={{ title: vectorBuilders.title, description: vectorBuilders.description }}
