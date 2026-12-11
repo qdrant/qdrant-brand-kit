@@ -14,7 +14,11 @@ right half and low, open sky on the left and at the top). For each size this scr
      the original pixels never change, only plain sky is added;
   4. fails the size if the subject would still sit in the text area or touch the crop edge: then the
      image is wrong for the set. Pick another option or generate again; never cover it with a mask.
-  5. a size wider than 5:1 (728x90, 320x50) can't show the figure, so it gets a full-width band of the
+  5. a single square (a Luma cover, one square post) whose renders put the heading in the left columns
+     (visual designer, 2026-12-11): the image is used whole, as composed, and the check is on the real
+     shapes, not boxes: every letter and the logo keep at least the section gap (48 px at 1080) from the
+     subject's pixels. Only when the run has that one square size; in a set the heading stays on top.
+  6. a size wider than 5:1 (728x90, 320x50) can't show the figure, so it gets a full-width band of the
      same image, clear of the figure: calm sky on its left 75% for the row of logo, title and button, and
      the image's light, planet or ground on the right (visual designer, 2026-12-11). Same image, no pattern.
 
@@ -56,6 +60,8 @@ BANNER = 2.5       # from 2.5:1 the size needs an image made for it (build-promp
 STORY_SAFE = (192 / 1920, 256 / 1920)  # story top and bottom safe zones (layout.tokens.json)
 MAX_SKY = 0.35     # added sky is at most 35% of a crop (tested 2026-12-10: heavy copy on square and X needs it)
 GAP = 0.04         # about one section gap between the text and the subject
+SIDE_GAP = 48 / 1080  # side heading: the square's section gap between any letter and the subject (visual designer, 2026-12-11)
+SIDE_MAX = 0.75    # a square render whose text column ends left of 75% of the width has a side heading
 
 
 def side_for(w, h, text):
@@ -135,7 +141,7 @@ def measure(layout, sizes):
     """Text area and corner buttons per size, from the renders. With several renders of one size (copy
     variants, A/B), the largest text area wins, so every variant stays clear of the subject."""
     import glob
-    area, corners = {}, {}
+    area, corners, side_heading = {}, {}, {}
     for f in glob.glob(os.path.join(layout, "**", "*.json"), recursive=True):
         try:
             d = json.load(open(f))
@@ -165,13 +171,47 @@ def measure(layout, sizes):
                 corners.setdefault(label, []).append((r["x"] / c["w"], r["y"] / c["h"], (r["x"] + r["w"]) / c["w"], (r["y"] + r["h"]) / c["h"]))
         if side == "left":
             v = max(b["x"] + b["w"] for b in col) / c["w"] + GAP
+        elif 0.85 <= c["w"] / c["h"] < 1.4 and max(b["x"] + b["w"] for b in col) < SIDE_MAX * c["w"]:
+            # The heading in the left columns, the image on the right (visual designer, 2026-12-11).
+            png = os.path.splitext(f)[0] + ".png"
+            if os.path.exists(png):
+                side_heading.setdefault(label, []).append(png)
+            continue
         else:
             v = max(b["y"] + b["h"] for b in col) / c["h"] + GAP
         area[label] = max(area.get(label, 0), min(0.9, v))
     for label in sizes:
-        if label not in area:
+        if label not in area and label not in side_heading:
             print(f"  note: no render for {label}; using the default text area")
-    return area, corners
+    return area, corners, side_heading
+
+
+def side_check(master, s, renders, size):
+    """Side heading on a single square (visual designer, 2026-12-11): the image whole, and every letter and
+    the logo at least SIDE_GAP from the subject's own pixels (not its box: a station or a raised hand can
+    sit beside a short line). The renders are on plain sky, so their bright pixels are the text."""
+    from scipy import ndimage
+    tw, th = size
+    m = np.asarray(master.convert("L").resize((tw, th), Image.LANCZOS)).astype(np.float32)
+    sx, sy = tw / master.size[0], th / master.size[1]
+    box = np.zeros(m.shape, bool)
+    box[int(s[1] * sy):int(s[3] * sy) + 1, int(s[0] * sx):int(s[2] * sx) + 1] = True
+    subj = ndimage.binary_opening((m > 40) & box, iterations=2)  # drops stars and specks
+    if not subj.any():
+        return None, None
+    dist = ndimage.distance_transform_edt(~subj)
+    closest = None
+    for png in renders:
+        ink = np.asarray(Image.open(png).convert("L").resize((tw, th))) > 110
+        if ink.any():
+            d = float(dist[ink].min())
+            closest = d if closest is None else min(closest, d)
+    if closest is None:
+        return None, None
+    need = SIDE_GAP * tw
+    if closest < need:
+        return f"the heading comes {closest:.0f} px from the subject; it needs {need:.0f} px (the section gap)", closest
+    return None, closest
 
 
 def main():
@@ -204,7 +244,11 @@ def main():
     if prev and list(prev.get("master_size", [W, H])) != [W, H]:
         raise SystemExit(f"This isn't the master of {a.from_set}: it was {prev['master_size']}, this is {[W, H]}. Get the master back from Design Lab (get_images with the set's job_id).")
     sizes = [s.strip() for s in a.sizes.split(",") if s.strip()]
-    area, corners = measure(a.layout, sizes) if a.layout and not a.no_text else ({}, {})
+    area, corners, side_heading = measure(a.layout, sizes) if a.layout and not a.no_text else ({}, {}, {})
+    if side_heading and len(sizes) > 1:
+        # A set crops every size from one image: the heading stays on top there.
+        print("  note: a side heading is only for a single square creative; in a set the heading goes on top")
+        side_heading = {}
     if prev:
         # New copy measured now wins; otherwise the earlier text areas and corner buttons are reused.
         for k, v in prev.get("text_areas", {}).items():
@@ -238,6 +282,22 @@ def main():
             continue
         img, s, added = master, subj, 0
         sky_sides = {}
+        if label in side_heading:
+            # One square, the heading in the left columns: the image whole, checked on the real shapes.
+            box = window(W, H, r, s, "none")
+            why, closest = side_check(master.crop(tuple(round(v) for v in (box[0], box[1], box[0] + box[2], box[1] + box[3]))),
+                                      (s[0] - box[0], s[1] - box[1], s[2] - box[0], s[3] - box[1]), side_heading[label], (tw, th))
+            entry = {"size": label, "text_side": "side-heading", "closest_px": round(closest) if closest is not None else None,
+                     "crop": [round(v) for v in box], "sky_added_px": 0, "sky": {}, "pass": why is None}
+            if why:
+                entry["why"] = why
+                failed = True
+            else:
+                x, y, w, h = box
+                master.crop((round(x), round(y), round(x + w), round(y + h))).resize((tw, th), Image.LANCZOS).save(os.path.join(a.out, f"{a.name}_{label}.png"))
+            report["sizes"].append(entry)
+            print(f"{label:>10}  {'pass' if not why else 'FAIL'}  side heading, crop {entry['crop']}" + (f", {closest:.0f} px from the subject" if closest is not None else "") + (f"  ({why})" if why else ""))
+            continue
         if r > MAX_RATIO and side != "none":
             # Too wide for the figure: a band of the same image without it (visual designer, 2026-12-11).
             box, why = band(master, r, s)
