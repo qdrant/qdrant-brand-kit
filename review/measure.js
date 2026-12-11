@@ -36,6 +36,7 @@
     if (el.closest(".qd-book__card")) return "book";
     if (el.closest(".qd-headshot-card__name, .qd-headshot-circle__name")) return "speaker-name";
     if (el.closest(".qd-headshot-card__role, .qd-headshot-circle__role")) return "speaker-role";
+    if (el.closest(".qd-card-body")) return "card-body"; // one step below supporting, in cards (visual designer, 2026-12-11)
     return "text";
   }
   function src(img) {

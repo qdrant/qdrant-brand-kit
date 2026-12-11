@@ -153,9 +153,9 @@ def check_one(m, rules):
         "all inside" if not out else "; ".join(out[:4]) + f" (margins {round(L)}/{round(T)}/{round(W-R)}/{round(H-B)})",
         "checks.md, Inside margins")
 
-    col = S["col"] * u
-    if pr:  # the columns share the width inside the print margins
-        col = (R - L - (S["cols"] - 1) * S["gut"] * u) / S["cols"]
+    # The columns share the width inside the margins, as layout.css's 1fr grid does. S["col"] * u only holds at
+    # the shape's reference ratio: at 1200x627 it left the right margin off the grid (visual designer, 2026-12-11).
+    col = (R - L - (S["cols"] - 1) * S["gut"] * u) / S["cols"]
     starts = [L + k * (col + S["gut"] * u) for k in range(S["cols"])]
     ends = [L + k * (col + S["gut"] * u) + col for k in range(S["cols"])]
     off = []
@@ -207,7 +207,7 @@ def check_one(m, rules):
         ext = lambda k: cr[k].get("$extensions", {}).get("qdrant", {})
         val = lambda k: px(ext(k).get(shape, cr[k]["$value"]))
         sizes = sorted({round(t["fontSize"], 1) for t in main}, reverse=True)
-        add("Two text sizes", len(sizes) <= 2, f"sizes used: {sizes} px (button and speaker parts not counted)",
+        add("Two text sizes", len(sizes) <= 2, f"sizes used: {sizes} px (button, speaker parts and card body not counted)",
             "guidelines §11 rule 6")
         if main:
             top = max(t["fontSize"] for t in main)
@@ -252,6 +252,21 @@ def check_one(m, rules):
                     add("Title at least 1.6 x supporting", top / max(others) >= 1.6 - 0.02,
                         f"title {top:.1f} px / supporting {max(others):.1f} px = {top / max(others):.2f}",
                         "typography README, Size up when there's room")
+            # Cards in marketing materials (visual designer, 2026-12-11): the card body is one step below the
+            # supporting size (40 under 48, 48 under 56, 56 under 64; print: the format's cardBody in pt).
+            card_body = sorted({round(t["fontSize"], 1) for t in texts if t["role"] == "card-body"})
+            if card_body:
+                if ptype and ptype.get("cardBodyUsed"):
+                    want_cb = [ptype["cardBodyUsed"] * m["print"]["dpi"] / 72]
+                elif ptype:
+                    want_cb = [ptype["supportingUsed"] * m["print"]["dpi"] / 72]
+                else:
+                    down = {48: 40, 56: 48, 64: 56}
+                    sup = [round(x / u) for x in others] or [round(val("supporting"))]
+                    want_cb = [down.get(min(down, key=lambda k: abs(k - x)), 40) * u for x in sup]
+                add("Card body one step down", len(card_body) == 1 and any(abs(card_body[0] - w) <= 1.5 for w in want_cb),
+                    f"card body {card_body} px; wanted {', '.join(f'{w:.1f}' for w in want_cb)} px",
+                    "typography README, Cards in marketing materials")
             bad_case = []
             for t in titles:
                 condensed = "Condensed" in t.get("family", "") or t["stretch"] not in ("100%", "normal")
@@ -459,13 +474,13 @@ def check_one(m, rules):
 
 
 LOOK = ["Hierarchy: one clear title, calm supporting text, nothing competing",
-        "Spread: top block and bottom block, nothing crowded at the top with emptiness below",
+        "Stack: text groups stacked from the top, 2 x section apart, spare space at the bottom (guidelines section 11 rule 7, 2026-12-10)",
         "Crops: heads and shoulders as in the headshot rules, nothing cut badly",
         "Text sits on a calm area of any pattern",
         "Right logo version for the background (Dark / White / Light)",
         "One hero; no eyebrow or series (until the badge); no made-up content",
         "Icons are real Lucide icons, not redrawn (no files in the repo to compare against)",
-        "Pattern: the right one for the tone and layout (light card: Color-Sliced-Pattern-B only; Color-Sliced-A only with headshots)",
+        "Pattern: the right one for the tone and layout (any approved pattern behind the light card since 2026-11-25; Color-Sliced-A only with headshots)",
         "Pattern mask: used when the preset's textMask says so, soft and with no visible edge",
         "Qbot rules (guidelines section 6): placement, crop, no glow or drop shadow, never before the text",
         "Button in a corner: beside the logo only with a full-width text block or on a red pattern, otherwise last in the text block or a bottom corner"]

@@ -98,7 +98,7 @@
       "fixedColors": true,
       "textColor": "dark",
       "textMask": "none",
-      "onHold": "Light mode: on hold (visual designer, 2026-11-26). Don't use it in creatives yet."
+      "$use": "Light mode: off hold (visual designer, 2026-12-11; was on hold 2026-11-26). Only when the person asks for a light creative; never picked by the agent or recommended over the dark colorways, and indigo stays the default for marketing (guidelines section 2a)."
     }
   ],
   "settings": {
@@ -273,5 +273,5 @@
       }
     ]
   },
-  "$colors": "Elements in the family's 800, 700, 600: the lightest is never below 600 (visual designer, 2026-11-25). Dark neutral added 2026-11-24. Filled-hexagon variants 1, 2 and 9 use only 800 and 700 (colorSteps). Light mode (on hold): every element white (Neutral 0) on Neutral 100 → 300, kept white by fixedColors."
+  "$colors": "Elements in the family's 800, 700, 600: the lightest is never below 600 (visual designer, 2026-11-25). Dark neutral added 2026-11-24. Filled-hexagon variants 1, 2 and 9 use only 800 and 700 (colorSteps). Light mode (off hold 2026-12-11, only when asked for): every element white (Neutral 0) on Neutral 100 → 300, kept white by fixedColors."
 }
