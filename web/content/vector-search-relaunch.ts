@@ -215,10 +215,12 @@ export const searchShapeUseCases = {
 // algorithm Qdrant ships with its own extensions (articles/turboquant-quantization); PiPNN (1.20.1) is shown in the research
 // section below. Headings lead with a noun, not an action verb (Neil, Dec 10; overrides the house imperative rule on this page).
 // (full copy pass, Dec 10, pmm-toolkit "Page that teaches and sells"): description's "Pick a layer…" sentence cut (review-lens 1).
+// (Meina, Dec 11, linear-flow on the headings, audited with pmm-toolkit): Neil's "built from scratch" heading kept
+// (headings-and-tables 6); the subline links back to the shapes section (linear-flow 15).
 export const engineCore = {
   title: "Qdrant Is Built From Scratch at Every Layer",
   description:
-    "Qdrant builds each layer of its engine itself, from the Query API at the top to the Rust core at the bottom.",
+    "To serve these kinds of search, Qdrant builds each layer of its engine itself, from the Query API at the top to the Rust core at the bottom.",
 }
 
 // (Meina, Dec 10): one viewport per layer like the cloud page's stack; Neil Dec 10 3pm: from scratch at every layer.
@@ -286,7 +288,7 @@ export const engineLayers = [
 // skipping points that fail the filter", filterable HNSW keeps "that graph walk from getting stuck"). Rejected: "…Returns All the
 // Results You Ask For" (docs say "fewer results than you asked for" only of post-filtering; strict combined filters drop recall).
 export const buildingBlocks = {
-  title: "Search Features Built on the Graph Index",
+  title: "Search Features on Qdrant's Graph Index",
   description:
     "Mix these features in the Query API from one query to the next, so an agent can recompose its search at every step.",
   // (lint, Dec 10): "each feature works on the same index" was wrong for hybrid: sparse vectors and BM25 use their own index → /documentation/manage-data/indexing/
@@ -451,9 +453,11 @@ export const queryCode = {
 // baseline (sellucation 5), kept short for the tab row (review-lens 4); TurboQuant sentence split; ACORN leads with the gain
 // (additive-framing, sellucation 3); Relevance Feedback title unstacked (sense-of-style 4, 5), version moved forward (williams-style).
 // (Meina, Dec 10, approved): PiPNN tag "5x the Default Build Speed" → "5x Faster Index Builds"; the title names the default builder as the baseline.
+// (Meina, Dec 11, linear-flow on the headings): Neil's outline words "Research-forward innovation" kept, where it lands
+// added (headings-and-tables 1, 6); "engine" said once.
 export const blendResearch = {
-  title: "Research-Forward Innovation",
-  description: "Each method here started as research. Qdrant built each one into the engine and published its benchmark or article.",
+  title: "Research-Forward Innovation Inside the Engine",
+  description: "Each method here started as research. Qdrant built each one in and published its benchmark or article.",
   // (Dec 10, Neil's outline: this section points to the Technical Articles under Learn) → /articles/; labels name each article (sellucation rule 11). PiPNN baseline from the article: 16.2 s against 84.0 s for the default HNSW builder (cohere-wiki-1M, Ryzen 5 9600X).
   action: { label: "Read the Technical Articles", href: "/articles/" },
   rows: [
@@ -518,9 +522,10 @@ export const researchCode = {
 
 // Security and governance came off this page (Neil, Dec 10, 3pm: "maybe don't need security and governance on here").
 
-// (Meina, Dec 10): title in her wording, overriding Neil's noun-lead rule for headlines (flagged to him). Text follows from
+// (Meina, Dec 11, linear-flow): "See Why Engineers Love Qdrant" → a noun-led close on testing with real data (sellucation 12;
+// Neil's noun-lead rule; no "you", Daniel), not repeating the description's "first vector search". Earlier (Meina, Dec 10): title in her wording, overriding Neil's noun-lead rule for headlines (flagged to him). Text follows from
 // it; "in minutes" left out, no source. One ask on Blended (Daniel's one-CTA check): the Quickstart button is dropped here.
-export const blendCta = { ...vectorCta, title: "See Why Engineers Love Qdrant", description: "Start free on Qdrant Cloud and run your first vector search.", secondary: undefined }
+export const blendCta = { ...vectorCta, title: "A Free Cluster to Test Qdrant on Real Data", description: "Start free on Qdrant Cloud and run your first vector search.", secondary: undefined }
 
 // (Meina, Dec 10, approved): the builders section in one viewport, as named tabs on the stage pattern of the HNSW and
 // research sections; one tab per tool, the agent tab added. Sources: documentation/web-ui ("manage both local and cloud
@@ -542,7 +547,9 @@ export const blendCta = { ...vectorCta, title: "See Why Engineers Love Qdrant", 
 // (Meina, Dec 11, toolkit rerun after the tags became product names): titles as gain noun phrases in one shape, none
 // repeating its tag (line-edits 6, linear-flow 10); the description lists the four tags in tab order.
 export const blendBuilders = {
-  title: "The Qdrant Developer Toolkit",  // no leading verb (Neil, Dec 10); the start step before Start Free (Meina, Dec 11: sellucation 12, linear-flow 1)
+  // (Neil, Dec 11: "I would take toolkit out"): Meina's wording, the plain "get started" label (review-lens 5); the start
+  // step before Start Free (sellucation 12). Was "The Qdrant Developer Toolkit".
+  title: "How to Get Started With Qdrant",
   description: "Pick your entry point: the official clients, the Web UI, Cloud Inference, or agent skills.",
   items: [
     { tag: "Official Clients", title: "Qdrant in Your Language of Choice", text: "Call Qdrant over REST or gRPC, or use an official client for Python, TypeScript, Rust, Go, .NET, or Java.", link: { label: "Learn More About the Qdrant API", href: "https://api.qdrant.tech/api-reference" } },
