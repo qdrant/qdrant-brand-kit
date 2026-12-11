@@ -1,6 +1,7 @@
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link } from "../content/site"
+import { CopySnippet, type AgentId } from "../lib/copy-snippet"
 import { ActionGroup, LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
@@ -16,11 +17,15 @@ export type CtaProps = SectionProps & {
   description?: string
   primary: Link
   secondary?: Link
+  // proposal (Neil, Dec 11 Slack): "Replace 'Agent Skills and MCP' with the 'Give this to your agent' prompt thing from
+  // the homepage". The hero's prompt for agents (CopySnippet); in the centered layout it sits above the title like an
+  // eyebrow, as in a hero, so the buttons stand alone.
+  snippet?: { label?: string; text: string; agents?: AgentId[] }
 }
 
 // A call to action (2026-11-21). Use one centered CTA to close a page, a panel or a band inside it. No glows or
 // patterns for now: the library sets layouts and the baseline first, and effects come in a later style stage.
-export function Cta({ layout = "centered", title, description, primary, secondary, theme, surface, pattern, cardPattern, id, className }: CtaProps) {
+export function Cta({ layout = "centered", title, description, primary, secondary, snippet, theme, surface, pattern, cardPattern, id, className }: CtaProps) {
   const actions = (
     <ActionGroup className={cn("flex flex-wrap gap-3", layout === "centered" && "justify-center")}>
       <LinkButton href={primary.href} size="lg">
@@ -92,6 +97,8 @@ export function Cta({ layout = "centered", title, description, primary, secondar
 
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col items-center gap-8 text-center">
+      {/* proposal (Neil, Dec 11 Slack): the prompt for agents reads like an eyebrow, 16px above the title, as in the hero. */}
+      {snippet && <div className="-mb-4 flex justify-center"><CopySnippet label={snippet.label} text={snippet.text} agents={snippet.agents} /></div>}
       <h2 className={cn(heading.statement, "max-w-(--web-measure-title) text-balance")}>{title}</h2>
       {/* Centered, so it grows wider than the reading measure for balance (design lead, 2026-12-01), in characters (web.css). */}
       {description && <p className={cn(type.lead, "max-w-(--web-measure-centered)")}>{description}</p>}

@@ -42,6 +42,21 @@ function useCycle(count: number, ms: number) {
   return { index, pick: (i: number) => { setHeldFor(ms); setIndex(i) } }
 }
 
+// (Neil, Dec 11 Slack): "Anything we can animate on these card graphics?" (proposal for the design lead): a looping Web
+// Animation on one element, as a callback ref; nothing runs for reduced motion, so the element shows its still state.
+// Pass module-level frames and timing (stable references), or the loop restarts on every render.
+function useLoop(frames: Keyframe[], timing: KeyframeAnimationOptions) {
+  const still = useReducedMotion()
+  return React.useCallback((el: Element | null) => {
+    if (still || !el) return
+    const a = el.animate(frames, { iterations: Infinity, ...timing })
+    return () => a.cancel()
+  }, [still, frames, timing])
+}
+function Loop({ frames, timing, children }: { frames: Keyframe[]; timing: KeyframeAnimationOptions; children: (ref: React.RefCallback<Element>) => React.ReactNode }) {
+  return <>{children(useLoop(frames, timing))}</>
+}
+
 // Eases an array of numbers toward its target.
 function useTween(target: number[], ms = 700) {
   const [value, setValue] = React.useState(target)
@@ -302,12 +317,19 @@ export function FilterCode() {
 // quote real benchmarks"). Storage and recall from the Qdrant 1.20 performance post (100,000 vectors, 1,536
 // dimensions); the 4-bit line from the TurboQuant article's dbpedia-openai-ada run (8x smaller, recall 0.930 vs
 // 0.963 for float32). Both link out.
+// (Neil, Dec 11 Slack): "Anything we can animate on these card graphics?" (proposal): each bar starts at the float32
+// size and shrinks to its measured size, holds, and grows back; the held state is the measured one.
+const COMP_ROWS = [
+  { label: "float32", mb: 585, note: "recall 94.8" },
+  { label: "turbo16", mb: 293, note: "recall 95.0" },
+  { label: "turbo8", mb: 147, note: "recall 95.4" },
+].map((r) => {
+  const w = `${(r.mb / 585) * 100}%`
+  return { ...r, w, frames: [{ width: "100%" }, { width: w, offset: 0.25 }, { width: w, offset: 0.85 }, { width: "100%" }] as Keyframe[] }
+})
+const COMP_TIMING: KeyframeAnimationOptions = { duration: 6000, easing: "ease-in-out" }
 export function CompressionInAction() {
-  const rows = [
-    { label: "float32", mb: 585, note: "recall 94.8" },
-    { label: "turbo16", mb: 293, note: "recall 95.0" },
-    { label: "turbo8", mb: 147, note: "recall 95.4" },
-  ]
+  const rows = COMP_ROWS
   return (
     <div className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
       <p className="font-mono text-xs text-(--web-scene-label) uppercase">100K vectors × 1,536 dimensions · Qdrant 1.20 benchmark</p>
@@ -318,7 +340,7 @@ export function CompressionInAction() {
             <span className="text-muted-foreground">{r.mb} MB · {r.note}</span>
           </div>
           <div className="h-2 rounded-full bg-[color-mix(in_oklab,var(--web-indigo)_10%,transparent)]">
-            <div className="h-2 rounded-full bg-(--web-indigo)" style={{ width: `${(r.mb / 585) * 100}%` }} />
+            <Loop frames={r.frames} timing={COMP_TIMING}>{(ref) => <div ref={ref} className="h-2 rounded-full bg-(--web-indigo)" style={{ width: r.w }} />}</Loop>
           </div>
         </div>
       ))}
@@ -334,12 +356,22 @@ export function CompressionInAction() {
 // PiPNN in action (vector search page, Dec 4 thread: "cutting edge retrieval research like PiPNN"): build time for the
 // same segment, default HNSW builder vs PiPNN, on a Ryzen 5 9600X, from the PiPNN blog post (Nov 27, 2026; 1.20.1,
 // behind a feature flag). Recall@10 from the same table.
+// (Neil, Dec 11 Slack): "PiPNN will be non-experimental in 1.21 ... Let's just go out assuming that's released."
+// Caption's "In 1.20.1 behind a feature flag." cut. (Neil, Dec 11 Slack): "Anything we can animate on these card
+// graphics?" (proposal): every bar fills like a build timer at one speed (84 s of build = 4.2 s on screen), so PiPNN's
+// bar stops in proportion to its measured time; the held state is the measured one.
+const PIPNN_TIMING: KeyframeAnimationOptions = { duration: 6000, easing: "linear" }
+const pipnnFrames = (s: number): Keyframe[] => {
+  const w = `${(s / 84) * 100}%`
+  return [{ width: "0%" }, { width: w, offset: (s * 50) / 6000 }, { width: w }]
+}
+const PIPNN_ROWS = [
+  { label: "glove-100", hnsw: 38.4, pipnn: 6.9, recall: "81.22% vs 80.51%" },
+  { label: "sift-128", hnsw: 26.5, pipnn: 5.4, recall: "99.07% vs 98.56%" },
+  { label: "cohere-1M", hnsw: 84.0, pipnn: 16.2, recall: "97.83% vs 97.32%" },
+].map((r) => ({ ...r, pipnnFrames: pipnnFrames(r.pipnn), hnswFrames: pipnnFrames(r.hnsw) }))
 export function PipnnInAction() {
-  const rows = [
-    { label: "glove-100", hnsw: 38.4, pipnn: 6.9, recall: "81.22% vs 80.51%" },
-    { label: "sift-128", hnsw: 26.5, pipnn: 5.4, recall: "99.07% vs 98.56%" },
-    { label: "cohere-1M", hnsw: 84.0, pipnn: 16.2, recall: "97.83% vs 97.32%" },
-  ]
+  const rows = PIPNN_ROWS
   return (
     <div className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
       <p className="font-mono text-xs text-(--web-scene-label) uppercase">Index build time · about 1M vectors · Ryzen 5 9600X</p>
@@ -350,12 +382,12 @@ export function PipnnInAction() {
             <span className="text-muted-foreground">{r.pipnn} s vs {r.hnsw} s · recall@10 {r.recall}</span>
           </div>
           <div className="h-2 rounded-full bg-[color-mix(in_oklab,var(--web-indigo)_10%,transparent)]">
-            <div className="h-2 rounded-full bg-(--web-indigo)" style={{ width: `${(r.pipnn / 84) * 100}%` }} />
+            <Loop frames={r.pipnnFrames} timing={PIPNN_TIMING}>{(ref) => <div ref={ref} className="h-2 rounded-full bg-(--web-indigo)" style={{ width: `${(r.pipnn / 84) * 100}%` }} />}</Loop>
           </div>
-          <div className="h-1 rounded-full bg-(--web-line)" style={{ width: `${(r.hnsw / 84) * 100}%` }} />
+          <Loop frames={r.hnswFrames} timing={PIPNN_TIMING}>{(ref) => <div ref={ref} className="h-1 rounded-full bg-(--web-line)" style={{ width: `${(r.hnsw / 84) * 100}%` }} />}</Loop>
         </div>
       ))}
-      <p className="text-xs text-muted-foreground">PiPNN (top bar) against the default HNSW builder (bottom bar), same graph settings. In 1.20.1 behind a feature flag.</p>
+      <p className="text-xs text-muted-foreground">PiPNN (top bar) against the default HNSW builder (bottom bar), same graph settings.</p>
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
         <ArrowLink href="/blog/pipnn-faster-index-builds/">Read the PiPNN Results</ArrowLink>
         <ArrowLink href="/articles/faster-indexing-at-scale-with-pipnn/">See How PiPNN Works</ArrowLink>
@@ -374,21 +406,31 @@ const gsNoise = (i: number) => (((i * 53) % 17) / 17) * 0.12
 const gsCompacting = Array.from({ length: GS_N }, (_, i) => 0.22 + gsNoise(i) + (GS_SPIKES.some((k) => i >= k && i < k + 3) ? 0.55 : 0))
 const gsGridstore = Array.from({ length: GS_N }, (_, i) => 0.22 + gsNoise(i))
 const GS_BLOCKS = [1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+// (Neil, Dec 11 Slack): "Anything we can animate on these card graphics?" (proposal): the lines draw left to right on a
+// loop, and the blocks free and refill: each tick the next write takes the oldest free block and an update or delete
+// frees another, so three blocks stay free (GS_FREE walks GS_SEQ). Reduced motion holds the first state, GS_BLOCKS.
+const GS_SEQ = [2, 6, 11, 4, 9, 14, 0, 7, 12]
+const gsFree = (t: number) => new Set([0, 1, 2].map((k) => GS_SEQ[(t + k) % GS_SEQ.length]))
+const GS_DRAW: Keyframe[] = [{ strokeDasharray: "1", strokeDashoffset: 1 }, { strokeDasharray: "1", strokeDashoffset: 0, offset: 0.6 }, { strokeDasharray: "1", strokeDashoffset: 0 }]
+const GS_DRAW_TIMING: KeyframeAnimationOptions = { duration: 5000, easing: "ease-out" }
 function GsLine({ vals, label }: { vals: number[]; label: string }) {
   const W = 512
   const H = 70
   const pts = vals.map((y, i) => `${(i / (GS_N - 1)) * W},${H - y * H}`).join(" ")
+  const draw = useLoop(GS_DRAW, GS_DRAW_TIMING)
   return (
     <div className="flex flex-col gap-1.5">
       <p className="font-mono text-xs text-(--web-scene-label) uppercase">{label}</p>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" aria-hidden>
         <line x1={0} y1={H - 1} x2={W} y2={H - 1} stroke="var(--web-line)" />
-        <polyline points={pts} fill="none" stroke="var(--web-indigo)" strokeWidth={2} strokeLinejoin="round" />
+        <polyline ref={draw} points={pts} pathLength={1} fill="none" stroke="var(--web-indigo)" strokeWidth={2} strokeLinejoin="round" />
       </svg>
     </div>
   )
 }
 export function GridstoreInAction() {
+  const { index } = useCycle(GS_SEQ.length, 1400)
+  const free = gsFree(index)
   return (
     <div role="img" aria-label="A store that compacts shows write latency spikes at each compaction; Gridstore reuses free blocks in place, so its latency stays smooth. Illustrative." className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
       <GsLine vals={gsCompacting} label="A store that compacts · spikes at each compaction" />
@@ -396,12 +438,15 @@ export function GridstoreInAction() {
       <div className="flex flex-col gap-1.5">
         <p className="font-mono text-xs text-(--web-scene-label) uppercase">Fixed-size blocks · bitmask of used and free</p>
         <div className="flex gap-1">
-          {GS_BLOCKS.map((b, i) => (
-            <div key={i} className="flex flex-1 flex-col items-center gap-1">
-              <div className={b ? "h-5 w-full rounded-sm bg-(--web-indigo)" : "h-5 w-full rounded-sm border border-dashed border-(--web-indigo)"} />
-              <span className="font-mono text-[10px] text-muted-foreground">{b}</span>
-            </div>
-          ))}
+          {GS_BLOCKS.map((_, i) => {
+            const b = free.has(i) ? 0 : 1
+            return (
+              <div key={i} className="flex flex-1 flex-col items-center gap-1">
+                <div className={cn("h-5 w-full rounded-sm border border-(--web-indigo) transition-colors duration-500", b ? "bg-(--web-indigo)" : "border-dashed bg-transparent")} />
+                <span className="font-mono text-[10px] text-muted-foreground">{b}</span>
+              </div>
+            )
+          })}
         </div>
       </div>
       <p className="text-xs text-muted-foreground">An update or delete frees a block (0), and the next write reuses it in place. Lines and blocks are illustrative.</p>
@@ -441,96 +486,6 @@ export function AcornInAction() {
   )
 }
 
-// (Meina, Dec 11, proposal for the design lead): filterable HNSW one level down, in three panels with as few words as
-// possible: the graph with each point's payload value; the links Qdrant adds at index time between points that share a
-// value (docs: "adds extra edges to the graph at index time between points that share a value in an indexed payload
-// field"; articles/filtrable-hnsw builds them per value and merges them into the graph); then a filtered search that
-// walks only matching points to the nearest match. Schematic.
-const FH_NODES: [number, number][] = [[40, 60], [110, 30], [170, 90], [90, 130], [230, 40], [290, 110], [210, 160], [140, 200], [330, 50], [380, 150], [300, 200], [60, 190], [400, 70], [250, 220]]
-const FH_MATCH = new Set([0, 3, 6, 9, 12])
-const FH_EDGES: [number, number][] = [[0, 1], [1, 2], [2, 3], [1, 4], [2, 5], [4, 5], [3, 7], [5, 6], [6, 7], [4, 8], [5, 9], [8, 12], [9, 10], [6, 13], [10, 13], [3, 11], [7, 11]]
-const FH_ADDED: [number, number][] = [[0, 3], [3, 6], [6, 9], [9, 12], [1, 5], [7, 13], [2, 11], [8, 10]]
-// (Meina, Dec 11): animated, the filter alternates Berlin and London (useCycle holds still for reduced motion), so the
-// same graph serves either value through its own added links. Each walk runs over its value's points only.
-const FH_CITIES = [
-  { name: "Berlin", color: "var(--web-indigo)", match: (i: number) => FH_MATCH.has(i), walk: [0, 3, 6, 9, 12] },
-  { name: "London", color: "var(--web-tone-teal-fg)", match: (i: number) => !FH_MATCH.has(i), walk: [1, 4, 8, 10] },
-]
-const fhLine = ([a, b]: [number, number]) => ({ x1: FH_NODES[a]![0], y1: FH_NODES[a]![1], x2: FH_NODES[b]![0], y2: FH_NODES[b]![1] })
-const fhColor = (i: number) => (FH_MATCH.has(i) ? "var(--web-indigo)" : "var(--web-tone-teal-fg)")
-const FH_FADE = { transition: "opacity 500ms ease, stroke-opacity 500ms ease, fill 500ms ease" }
-function FhPanel({ step, label, city }: { step: 0 | 1 | 2; label: string; city: (typeof FH_CITIES)[number] }) {
-  const still = useReducedMotion()
-  const dim = (i: number) => step === 2 && !city.match(i)
-  const end = city.walk[city.walk.length - 1]
-  return (
-    <div className="flex flex-1 flex-col gap-2">
-      <svg viewBox="0 0 440 250" className="w-full" aria-hidden>
-        <defs>
-          <marker id={`fh-arrow-${city.name}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill={city.color} />
-          </marker>
-        </defs>
-        {step < 2 && FH_EDGES.map((e, i) => <line key={i} {...fhLine(e)} stroke="var(--web-line)" strokeWidth={1.5} />)}
-        {step === 1 && FH_ADDED.map((e, i) => {
-          // The current value's links draw in, one after another, each time the filter changes; the other value's sit faint.
-          const on = city.match(e[0])
-          return (
-            <line key={`${city.name}a${i}`} {...fhLine(e)} stroke={fhColor(e[0])} strokeWidth={3} pathLength={1} strokeDasharray={on && !still ? 1 : undefined} strokeDashoffset={on && !still ? 1 : undefined} strokeOpacity={on ? 1 : 0.25}>
-              {on && !still && <animate attributeName="stroke-dashoffset" from="1" to="0" dur="0.5s" begin={`${0.2 * FH_ADDED.filter((x, j) => j < i && city.match(x[0])).length}s`} fill="freeze" />}
-            </line>
-          )
-        })}
-        {step === 2 && FH_ADDED.map((e, i) => (
-          <line key={`a${i}`} {...fhLine(e)} stroke={fhColor(e[0])} strokeWidth={3} style={{ ...FH_FADE, opacity: city.match(e[0]) ? 1 : 0 }} />
-        ))}
-        {step === 2 && city.walk.slice(1).map((b, i) => {
-          // Shorten each hop so its arrowhead stops at the next point's edge.
-          const [x1, y1] = FH_NODES[city.walk[i]!]!
-          const [x2, y2] = FH_NODES[b]!
-          const d = Math.hypot(x2 - x1, y2 - y1)
-          const k = (d - 16) / d
-          return <line key={`${city.name}${i}`} x1={x1} y1={y1} x2={x1 + (x2 - x1) * k} y2={y1 + (y2 - y1) * k} stroke={city.color} strokeWidth={3} markerEnd={`url(#fh-arrow-${city.name})`} />
-        })}
-        {FH_NODES.map(([x, y], i) => (
-          step === 2 && dim(i)
-            ? <circle key={i} cx={x} cy={y} r={3} fill="var(--web-line)" />
-            : <circle key={i} cx={x} cy={y} r={step === 2 && i === end ? 13 : 10} fill={step === 2 && i === end ? "var(--background)" : fhColor(i)} stroke={fhColor(i)} strokeWidth={step === 2 && i === end ? 4 : 2} style={FH_FADE} />
-        ))}
-        {step === 2 && (() => {
-          const [ex, ey] = FH_NODES[city.walk[0]!]!
-          const [qx, qy] = FH_NODES[end!]!
-          return (
-            <>
-              <text x={ex} y={ey - 18} textAnchor="middle" className="fill-(--web-scene-label) font-mono text-[22px]">entry</text>
-              <path d={`M${qx + 28} ${qy - 28} l8 8 l-8 8 l-8 -8 z`} fill="var(--foreground)" />
-              <text x={qx + 28} y={qy - 38} textAnchor="middle" className="fill-(--web-scene-label) font-mono text-[22px]">query</text>
-            </>
-          )
-        })()}
-      </svg>
-      <p className="font-mono text-xs text-(--web-scene-label) uppercase">{label}</p>
-    </div>
-  )
-}
-export function FilterableHnswSteps() {
-  const { index } = useCycle(FH_CITIES.length, 3200)
-  const city = FH_CITIES[index]!
-  return (
-    <div role="img" aria-label="Filterable HNSW in three steps: points in the graph carry a payload value, Berlin or London; at index time Qdrant adds links between points with the same value; a search filtered to Berlin, or to London, walks only that city's points to the nearest match. Schematic." className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
-      <div className="flex gap-4">
-        <FhPanel step={0} label="Payload on each point" city={city} />
-        <FhPanel step={1} label="Index time: link each value" city={city} />
-        <FhPanel step={2} label={`Query time: ${city.name} only`} city={city} />
-      </div>
-      <div className="flex items-center gap-4 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-(--web-indigo)" />city: Berlin</span>
-        <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-(--web-tone-teal-fg)" />city: London</span>
-        <span>Schematic</span>
-      </div>
-    </div>
-  )
-}
 
 // (Meina, Dec 11, proposal for the design lead): the small world, close up. A new scene,
 // patterns/explorations/three/filtered-route-labeled.tsx, built from the marketing designer's filterable HNSW scene
@@ -545,51 +500,6 @@ export function FilterableHnsw3D() {
     </div>
   )
 }
-export function FilterableHnswOptions() {
-  const options = [
-    { label: "3D walk", node: <FilterableHnsw3D /> },
-    { label: "Panels", node: <FilterableHnswSteps /> },
-  ]
-  const [pick, setPick] = React.useState(0)
-  return (
-    <div className="flex w-[552px] max-w-full flex-col">
-      <div className="flex items-center gap-1 border-b border-dashed border-(--web-line) px-2 py-1.5 text-xs">
-        <span className="mr-1 font-mono text-(--web-scene-label) uppercase">Option</span>
-        {options.map((o, i) => (
-          <button key={o.label} type="button" onClick={() => setPick(i)} className={tabClass(i === pick, "px-2 py-1 text-xs")}>{o.label}</button>
-        ))}
-      </div>
-      {options[pick]!.node}
-    </div>
-  )
-}
-
-// Two faces, Code and this one (Neil, Dec 11: "no one's going to click through all this"); the measured BEIR gains are
-// one link away. (Neil, Dec 11: "use Jenny's diagrams"; Meina, Dec 11, proposal for the design lead): the concept from the "How the
-// desired results are defined" figure in articles/relevance-feedback (Evgeniya Sukhodolskaya), redrawn in code: the
-// retriever's scores fall off after its default top 10; rescored with a feedback model, two results deep in the list
-// rise above the rest. Bar heights are illustrative, and the caption says so.
-const RF_N = 48
-const RF_DESIRED = [21, 34]
-const rfRetriever = Array.from({ length: RF_N }, (_, i) => 0.25 + 0.75 * Math.exp(-i / 9))
-const rfRescored = Array.from({ length: RF_N }, (_, i) => (RF_DESIRED.includes(i) ? 0.95 : 0.2 + 0.45 * (((i * 37) % 11) / 11)))
-export function RelevanceFeedbackConcept() {
-  const W = 512, H = 96, bw = W / RF_N
-  const bars = (vals: number[], color: (i: number) => string) =>
-    vals.map((h, i) => <rect key={i} x={i * bw + 1} y={H - h * H} width={bw - 3} height={h * H} rx={1} fill={color(i)} />)
-  return (
-    <div role="img" aria-label="Retriever scores fall off after the top 10; rescored with feedback, two results deep in the list rise to the top. Values are illustrative." className="flex h-full w-[552px] max-w-full flex-col justify-center gap-3 p-5 text-sm">
-      <p className="font-mono text-xs text-(--web-scene-label) uppercase">Retriever model · default top 10</p>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" aria-hidden>{bars(rfRetriever, (i) => (i < 10 ? "var(--web-indigo)" : "var(--web-line)"))}</svg>
-      <p className="font-mono text-xs text-(--web-scene-label) uppercase">Rescored with a feedback model · desired results rise</p>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" aria-hidden>{bars(rfRescored, (i) => (RF_DESIRED.includes(i) ? "var(--web-indigo)" : "var(--web-line)"))}</svg>
-      <p className="text-xs text-muted-foreground">Values are illustrative. After the article by Evgeniya Sukhodolskaya.</p>
-      <div className="text-sm">
-        <ArrowLink href="/articles/relevance-feedback/">See All Relevance Feedback Results</ArrowLink>
-      </div>
-    </div>
-  )
-}
 
 // (Meina, Dec 11, proposal for the design lead): query cutting by its outcome, not its code. Top: a sparse query's
 // dimensions by weight, the strongest kept and the long tail cut. Bottom: the measured result from
@@ -597,15 +507,31 @@ export function RelevanceFeedbackConcept() {
 // illustrative; the two figures are measured.
 const QC_W = Array.from({ length: 28 }, (_, i) => 0.08 + 0.92 * Math.exp(-i / 5))
 const QC_KEEP = 9
+// (Neil, Dec 11 Slack): "Anything we can animate on these card graphics?" (proposal): the cut sweeps in from the right
+// and each tail bar it passes drops out (indigo to the line color), holds, then resets. Reduced motion shows the held state.
+const QC_SVG_W = 512
+const QC_BW = QC_SVG_W / QC_W.length
+const QC_CUT_X = QC_KEEP * QC_BW - 1
+const QC_TIMING: KeyframeAnimationOptions = { duration: 6000, easing: "ease-in-out" }
+const QC_SWEEP: Keyframe[] = [{ transform: `translateX(${QC_SVG_W - QC_CUT_X}px)` }, { transform: "translateX(0px)", offset: 0.4 }, { transform: "translateX(0px)", offset: 0.9 }, { transform: `translateX(${QC_SVG_W - QC_CUT_X}px)` }]
+const QC_DROP: Keyframe[][] = QC_W.map((_, i) => {
+  const t = 0.4 * Math.max(0, Math.min(1, (QC_SVG_W - i * QC_BW) / (QC_SVG_W - QC_CUT_X)))
+  return [{ fill: "var(--web-indigo)" }, { fill: "var(--web-indigo)", offset: t }, { fill: "var(--web-line)", offset: t + 0.04 }, { fill: "var(--web-line)", offset: 0.9 }, { fill: "var(--web-indigo)" }]
+})
 export function QueryCutInAction() {
-  const W = 512, H = 90, bw = W / QC_W.length
+  const W = QC_SVG_W, H = 90, bw = QC_BW
+  const sweep = useLoop(QC_SWEEP, QC_TIMING)
   return (
     <div role="img" aria-label="A sparse query keeps its strongest dimensions and cuts the long tail. Measured on 2 million embeddings from four sparse models: 95% recall@10 or more, and the slowest searches 1.4x to 2.6x faster than exact search." className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
       <p className="font-mono text-xs text-(--web-scene-label) uppercase">Sparse query dimensions · keep the strongest</p>
       <svg viewBox={`0 0 ${W} ${H + 14}`} className="w-full" aria-hidden>
-        {QC_W.map((h, i) => <rect key={i} x={i * bw + 1} y={H - h * H} width={bw - 3} height={h * H} rx={1} fill={i < QC_KEEP ? "var(--web-indigo)" : "var(--web-line)"} />)}
-        <line x1={QC_KEEP * bw - 1} y1={0} x2={QC_KEEP * bw - 1} y2={H + 14} stroke="var(--web-indigo)" strokeDasharray="4 4" />
-        <text x={QC_KEEP * bw + 6} y={H + 12} className="fill-(--web-scene-label) font-mono text-[11px]">cut</text>
+        {QC_W.map((h, i) => i < QC_KEEP
+          ? <rect key={i} x={i * bw + 1} y={H - h * H} width={bw - 3} height={h * H} rx={1} fill="var(--web-indigo)" />
+          : <Loop key={i} frames={QC_DROP[i]!} timing={QC_TIMING}>{(ref) => <rect ref={ref} x={i * bw + 1} y={H - h * H} width={bw - 3} height={h * H} rx={1} fill="var(--web-line)" />}</Loop>)}
+        <g ref={sweep}>
+          <line x1={QC_CUT_X} y1={0} x2={QC_CUT_X} y2={H + 14} stroke="var(--web-indigo)" strokeDasharray="4 4" />
+          <text x={QC_KEEP * bw + 6} y={H + 12} className="fill-(--web-scene-label) font-mono text-[11px]">cut</text>
+        </g>
       </svg>
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1"><span className={heading.card}>95%+</span><span className="text-xs text-muted-foreground">recall@10 kept</span></div>
@@ -619,22 +545,34 @@ export function QueryCutInAction() {
 // (Meina, Dec 11, proposal for Neil): Jenny's other two figures from articles/relevance-feedback, redrawn in code, and
 // an option switch so Neil can pick one; the switch goes once he picks. Teal for feedback (Neil: teal over red).
 const RF_TEAL = "var(--web-tone-teal-fg)"
+const rfOff = "color-mix(in oklab, var(--web-line) 60%, transparent)"
+const rfOn = (c: string, pct = 100) => `color-mix(in oklab, ${c} ${pct}%, transparent)`
+// (Neil, Dec 11 Slack): "Anything we can animate on these card graphics?" (proposal): the feedback marks land on the
+// retrieved list one result at a time, top down, hold, then clear. Reduced motion shows the marked list.
+const RF_MARK_TIMING: KeyframeAnimationOptions = { duration: 5000, easing: "ease-out" }
+const rfMark = (f: string, i: number): Keyframe[] | null => f === rfOff ? null : [{ background: rfOff }, { background: rfOff, offset: 0.08 + 0.1 * i }, { background: f, offset: 0.14 + 0.1 * i }, { background: f, offset: 0.9 }, { background: rfOff }]
 function RfBars({ fills }: { fills: string[] }) {
   return (
     <div className="flex flex-col gap-1.5">
-      {fills.map((f, i) => <div key={i} className="h-3 rounded-sm" style={{ background: f }} />)}
+      {fills.map((f, i) => {
+        const frames = RF_MARKS.get(f)?.[i]
+        return frames
+          ? <Loop key={i} frames={frames} timing={RF_MARK_TIMING}>{(ref) => <div ref={ref} className="h-3 rounded-sm" style={{ background: f }} />}</Loop>
+          : <div key={i} className="h-3 rounded-sm" style={{ background: f }} />
+      })}
     </div>
   )
 }
-const rfOff = "color-mix(in oklab, var(--web-line) 60%, transparent)"
-const rfOn = (c: string, pct = 100) => `color-mix(in oklab, ${c} ${pct}%, transparent)`
 // "Types of relevance feedback": the same retrieved list, marked three ways.
+const RF_TYPE_COLS = [
+  { name: "Pseudo-relevance", by: "Top-K, assumed relevant", icon: "ListOrdered", fills: [rfOn(RF_TEAL), rfOn(RF_TEAL), rfOn(RF_TEAL), rfOff, rfOff] },
+  { name: "Binary feedback", by: "A user or a classifier", icon: "User", fills: [rfOff, rfOn("var(--web-indigo)", 35), rfOff, rfOn(RF_TEAL), rfOff] },
+  { name: "Rescored feedback", by: "A feedback model", icon: "Network", fills: [rfOn(RF_TEAL, 40), rfOn(RF_TEAL), rfOn("var(--web-indigo)", 35), rfOn(RF_TEAL, 20), rfOff] },
+]
+// Stable frames per fill and position, so each bar's loop keeps running across renders.
+const RF_MARKS = new Map(RF_TYPE_COLS.flatMap((c) => c.fills).map((f) => [f, [0, 1, 2, 3, 4].map((i) => rfMark(f, i))]))
 export function RelevanceFeedbackTypes() {
-  const cols = [
-    { name: "Pseudo-relevance", by: "Top-K, assumed relevant", icon: "ListOrdered", fills: [rfOn(RF_TEAL), rfOn(RF_TEAL), rfOn(RF_TEAL), rfOff, rfOff] },
-    { name: "Binary feedback", by: "A user or a classifier", icon: "User", fills: [rfOff, rfOn("var(--web-indigo)", 35), rfOff, rfOn(RF_TEAL), rfOff] },
-    { name: "Rescored feedback", by: "A feedback model", icon: "Network", fills: [rfOn(RF_TEAL, 40), rfOn(RF_TEAL), rfOn("var(--web-indigo)", 35), rfOn(RF_TEAL, 20), rfOff] },
-  ]
+  const cols = RF_TYPE_COLS
   return (
     <div role="img" aria-label="Three kinds of relevance feedback on the same retrieved list: pseudo-relevance marks the top results, binary feedback marks some relevant and some not, rescored feedback gives each a graded score." className="flex h-full w-[552px] max-w-full flex-col justify-center gap-4 p-5 text-sm">
       <p className="font-mono text-xs text-(--web-scene-label) uppercase">Retrieved results · three kinds of feedback</p>
@@ -648,59 +586,6 @@ export function RelevanceFeedbackTypes() {
         ))}
       </div>
       <p className="text-xs text-muted-foreground">Teal marks relevant results, indigo marks results judged not relevant. Schematic, after the article by Evgeniya Sukhodolskaya.</p>
-    </div>
-  )
-}
-// "Context pair": the feedback model rescores the top results; its best and worst become the positive and negative.
-export function RelevanceFeedbackContextPair() {
-  const docs = [
-    { r: 0.95, f: 0.68 },
-    { r: 0.87, f: 1 },
-    { r: 0.7, f: 0.53 },
-    { r: 0.67, f: 0.84 },
-    { r: 0.46, f: 0.37 },
-  ]
-  return (
-    <div role="img" aria-label="A feedback model rescores five retrieved documents; the highest feedback score, document 2, becomes the positive and the lowest, document 5, the negative of the context pair. Values are illustrative." className="flex h-full w-[552px] max-w-full flex-col justify-center gap-3 p-5 text-sm">
-      <p className="font-mono text-xs text-(--web-scene-label) uppercase">Rescore with a feedback model · pick the context pair</p>
-      <div className="flex gap-6">
-        <div className="flex flex-1 flex-col gap-2.5">
-          {docs.map((d, i) => (
-            <div key={i} className="flex items-center gap-3">
-              <span className="w-12 font-mono text-xs text-muted-foreground">Doc {i + 1}</span>
-              <div className="flex flex-1 flex-col gap-1">
-                <div className="h-2 rounded-sm bg-(--web-indigo)" style={{ width: `${d.r * 100}%`, opacity: 0.35 + 0.65 * d.r }} />
-                <div className="h-2 rounded-sm" style={{ width: `${d.f * 100}%`, background: RF_TEAL, opacity: 0.35 + 0.65 * d.f }} />
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="flex w-32 flex-col justify-center gap-3 text-xs">
-          <div className="flex flex-col gap-1"><span className="text-muted-foreground">Positive</span><span className="rounded-sm px-2 py-1.5 font-mono" style={{ background: rfOn(RF_TEAL, 20), color: RF_TEAL }}>Doc 2</span></div>
-          <div className="flex flex-col gap-1"><span className="text-muted-foreground">Negative</span><span className="rounded-sm border border-dashed border-(--web-line) px-2 py-1.5 font-mono text-muted-foreground">Doc 5</span></div>
-        </div>
-      </div>
-      <p className="text-xs text-muted-foreground">Indigo: retriever score. Teal: feedback score. Values are illustrative, after the article by Evgeniya Sukhodolskaya.</p>
-    </div>
-  )
-}
-// The option switch for Neil (proposal): one figure at a time, picked by name.
-export function RelevanceFeedbackOptions() {
-  const options = [
-    { label: "Goal", node: <RelevanceFeedbackConcept /> },
-    { label: "Types", node: <RelevanceFeedbackTypes /> },
-    { label: "Context pair", node: <RelevanceFeedbackContextPair /> },
-  ]
-  const [pick, setPick] = React.useState(0)
-  return (
-    <div className="flex w-[552px] max-w-full flex-col">
-      <div className="flex items-center gap-1 border-b border-dashed border-(--web-line) px-2 py-1.5 text-xs">
-        <span className="mr-1 font-mono text-(--web-scene-label) uppercase">Option</span>
-        {options.map((o, i) => (
-          <button key={o.label} type="button" onClick={() => setPick(i)} className={tabClass(i === pick, "px-2 py-1 text-xs")}>{o.label}</button>
-        ))}
-      </div>
-      {options[pick]!.node}
     </div>
   )
 }

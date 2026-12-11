@@ -51,6 +51,10 @@ export type FeatureTabsProps = SectionProps & {
   // Edge page's demo carousel (Meina: "the next button isn't obvious", reuse a brand kit pattern). They loop.
   // A step control, not a call to action (Meina, Dec 11). Tabs on top with a visual or stage, and the vertical layout (the platform section, Meina, Dec 11).
   next?: boolean
+  // axis (proposal, PMM 2026-12-11, Neil: "an arrow up ... the layers are not just a list, but increasing abstraction"):
+  // stack layout only. An indigo hairline with an arrowhead runs up beside the stack, from the last row to the first,
+  // with this label in mono capitals along it.
+  axis?: string
 }
 
 // The active item's media: its visual (a product screen or diagram from web/visuals) on a plate in a tray that hugs
@@ -77,7 +81,7 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // Features as a list on the left that switches the media on the right (2026-11-21). The active item shows its
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
-export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, stage, next, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, stage, next, axis, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
   const tabRow = useTabRow()
   const panelId = React.useId()
   const [active, setTab] = React.useState(0)
@@ -106,13 +110,18 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
   ) : null
   const current = items[active]
   // Previous and Next under the tabs and stage (`next`), shared by the top and vertical layouts.
+  // (Neil, Dec 11 Slack): "make the forward/back buttons more apparent": the design system's raised secondary button at
+  // icon-lg (was outline icon-sm) with a "2 / 6" counter beside them; on the top layout they sit at the end of the tab
+  // row instead of under the stage (proposal).
   const stepper = next ? (
+        // (Meina, Dec 11): bottom right, under the tab's text and visual, the counter before the buttons.
         <div className="flex items-center justify-end gap-2">
-          <Button type="button" variant="outline" size="icon-sm" className="rounded-full" onClick={() => setActive((active - 1 + items.length) % items.length)}>
+          <span className="mr-1 font-mono text-xs text-muted-foreground tabular-nums">{active + 1} / {items.length}</span>
+          <Button type="button" variant="secondary" size="icon-lg" className="rounded-full" onClick={() => setActive((active - 1 + items.length) % items.length)}>
             <ChevronLeftIcon />
             <span className="sr-only">Previous: {items[(active - 1 + items.length) % items.length]?.tag}</span>
           </Button>
-          <Button type="button" variant="outline" size="icon-sm" className="rounded-full" onClick={() => setActive((active + 1) % items.length)}>
+          <Button type="button" variant="secondary" size="icon-lg" className="rounded-full" onClick={() => setActive((active + 1) % items.length)}>
             <ChevronRightIcon />
             <span className="sr-only">Next: {items[(active + 1) % items.length]?.tag}</span>
           </Button>
@@ -148,7 +157,17 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
                 <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
-          <div role="tablist" aria-orientation="vertical" aria-label={header.title} onKeyDown={onArrows} className="flex flex-col gap-1.5 font-mono text-xs">
+          {/* axis (proposal, Neil, Dec 11): an indigo arrow up the stack's side with its label, bottom row to top row. */}
+          <div className={cn(axis && "flex items-stretch gap-3")}>
+          {axis && (
+            <div className="flex shrink-0 flex-col items-center gap-1.5 font-mono text-xs uppercase text-(--web-indigo-text)">
+              <Icon name="ArrowUp" className="size-4 shrink-0 text-(--web-indigo)" />
+              <span aria-hidden className="w-px flex-1 bg-(--web-indigo)" />
+              <span className="rotate-180 whitespace-nowrap [writing-mode:vertical-rl]">{axis}</span>
+              <span aria-hidden className="w-px flex-1 bg-(--web-indigo)" />
+            </div>
+          )}
+          <div role="tablist" aria-orientation="vertical" aria-label={header.title} onKeyDown={onArrows} className="flex min-w-0 flex-1 flex-col gap-1.5 font-mono text-xs">
             {items.map((item, i) => {
               const on = i === active
               return (
@@ -172,6 +191,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                 </button>
               )
             })}
+          </div>
           </div>
           <div id={panelId} role="tabpanel" className="flex flex-col items-start gap-3">
             <h3 className={heading.card}>{current?.title}</h3>
@@ -203,6 +223,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-8">
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={header.layout} />
         <div className="flex flex-col gap-8" onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
+          {/* (Neil, Dec 11 Slack): "make the forward/back buttons more apparent"; (Meina, Dec 11): the stepper bottom right, under the panel (proposal). */}
           <div role="tablist" ref={tabRow} aria-label={header.title} onKeyDown={onArrows} className={cn(tabListClass, "self-start")}>
             {items.map((item, i) => {
               const on = i === active

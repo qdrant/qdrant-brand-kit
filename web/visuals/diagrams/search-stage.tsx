@@ -157,6 +157,18 @@ function plane(m: number, l: number): [Box, number] {
 const list: Box = { x: 210, y: 24, w: 530, h: 330 }
 const rowY = (r: number) => 92 + r * 40
 const docBox: Box = { x: 210, y: 24, w: 530, h: 330 }
+// (Neil, Dec 11 Slack): "Can the animation repeat?" Each frame's last mark lands at END[mode] seconds after its zoom
+// (from the timings in draw below); the frame holds there HOLD seconds, then replays.
+const HOLD = 3
+const lastHops = (moves: Move[]) => moves.filter((mv) => mv.layer === 2 && !mv.drop).length
+const END = [
+  0.6 + walk.length * STEP + 0.5,
+  Math.max(2.6, 0.3 + lastHops(walk) * STEP + 0.5),
+  3.4 + lastHops(walkF) * STEP + 0.5,
+  3,
+  2.8,
+  2.4,
+]
 const at = (b: Box, n: Point): Pt => {
   const sh = b.h * 0.9
   return { x: b.x + n.x * (b.w - sh) + (1 - n.y) * sh, y: b.y + n.y * b.h }
@@ -175,6 +187,10 @@ function makeScene(mode: Mode): CanvasScene<State> {
         s.mode = mode.current
         s.t0 = t
       }
+      // (Neil, Dec 11 Slack): "Can the animation repeat?" / "repeat the animations": once a frame's story has played,
+      // hold its end state for HOLD seconds, then replay it from the landed zoom (no re-zoom). Reduced motion stays still.
+      const zoom = s.prev === s.mode ? 0 : Z
+      if (!s.still && t - s.t0 - zoom > END[s.mode]! + HOLD) s.t0 = t - zoom
       const m = s.mode
       const e = s.still ? 99 : t - s.t0
       const z = s.still || s.prev === m ? 1 : ease(clamp(e / Z))

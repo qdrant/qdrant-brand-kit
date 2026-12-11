@@ -24,7 +24,7 @@ import { InferenceDiagram, WebUi } from "../visuals/home"
 import {
   CompressionInAction,
   FilterCode,
-  FilterableHnswOptions,
+  FilterableHnsw3D,
   FlipVisual,
   GridstoreInAction,
   PipnnInAction,
@@ -36,7 +36,7 @@ import {
   multivectorDemo,
   rerankDemo,
   QueryCutInAction,
-  RelevanceFeedbackOptions,
+  RelevanceFeedbackTypes,
 } from "../visuals/home-relaunch"
 
 function QueryCode({ code, title = "POST /collections/products/points/query" }: { code: string; title?: string }) {
@@ -77,12 +77,14 @@ export function VectorSearchRelaunchPage() {
   ]
   // The research rows added Dec 10 (PMM): code from the docs (content: researchCode), then the published results.
   const researchVisuals: Record<string, React.ReactNode> = {
-    "relevance-feedback": <RelevanceFeedbackOptions />,
+    // (Neil, Dec 11 Slack, via Meina): picked "Types" for relevance feedback and the "3D walk" for filterable HNSW;
+    // the option switches are gone.
+    "relevance-feedback": <RelevanceFeedbackTypes />,
     // (Neil, Dec 11): rows by id. Filterable HNSW shows how its extra links come about, in three panels (Meina); Gridstore shows its article's
     // published ingestion result.
     gridstore: <GridstoreInAction />,
     "query-cut": <QueryCutInAction />,
-    "filterable-hnsw": <FilterableHnswOptions />,
+    "filterable-hnsw": <FilterableHnsw3D />,
     // (Meina, Dec 11): TurboQuant shows only its in-action face, no code.
     quantization: <CompressionInAction />,
     "index-building": tabVisuals[5],
@@ -139,6 +141,8 @@ export function VectorSearchRelaunchPage() {
             layout="stack"
             autoplay={7500}
             header={{ title: engineCore.title, description: engineCore.description }}
+            // (Neil, Dec 11 Slack): "show an arrow up ... increasing abstraction": the stack's axis arrow (proposal)
+            axis={engineCore.axis}
             items={engineLayers.map((layer) => {
               const row = LAYERS.find((l) => l.name === layer.title)
               return { tag: layer.title, icon: row?.icon, detail: row?.detail, title: layer.heading, text: layer.text, link: layer.link }
@@ -177,7 +181,8 @@ export function VectorSearchRelaunchPage() {
             const items = blendResearch.rows.map((row) => ({ ...row, visual: researchVisuals[row.id!] }))
             return <FeatureTabs layout="top" next visual={items[1]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
           })()}
-          <CaseStudies header={{ title: blendResults.title }} items={blendResults.items} />
+          {/* (Neil, Dec 11 Slack): "maybe point to 'Read all case studies' at the bottom": the link right of the title. */}
+          <CaseStudies header={{ title: blendResults.title, action: blendResults.action, layout: blendResults.layout }} items={blendResults.items} />
         </>
       )}
       {version === "timeline" && (
