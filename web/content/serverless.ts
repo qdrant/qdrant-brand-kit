@@ -17,7 +17,7 @@ export const serverlessHero = {
 export const serverlessWhat = {
   title: "What Is Qdrant Serverless?",
   description:
-    "Qdrant Serverless is built for multitenant applications, with no node sizes, shard counts, or capacity to plan. It runs the Qdrant engine, with filterable HNSW, hybrid search, and multivectors through the same Query API. When a tenant outgrows Serverless, you can move it to a dedicated cluster and keep your query code.",
+    "Qdrant Serverless is built for multitenant applications, with no node sizes, shard counts, or capacity to plan. It runs the Qdrant engine, with filterable HNSW, hybrid search, and multivectors through the same Query API.",
 }
 
 export const serverlessFaq = {
