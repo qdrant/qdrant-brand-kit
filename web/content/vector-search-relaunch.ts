@@ -331,7 +331,10 @@ export const blendHnsw = {
 }
 
 export const buildingBlocks = {
-  title: "Search Features Built on the HNSW Graph",  // (Neil, Dec 11, 00:12:59): no autoplay, "maybe even add a next"; HNSW "needs to be its own component"
+  // (Neil, Dec 11 Slack, last round): "doesn't flow; read the whole page from H2 level only and it should tell a story".
+  // The chain is now engine → graph → what you compose on it; "Compose" picks up the hero's "Composable" and the
+  // subline says "Mix", so no word repeats (line-edits 7). Was "Search Features Built on the HNSW Graph".
+  title: "Compose the Search Each Query Needs",  // (Neil, Dec 11, 00:12:59): no autoplay, "maybe even add a next"; HNSW "needs to be its own component"
   description:  // (Neil, Dec 11, 00:14:09): "HNSW needs to stand on its own" as the foundation; "you could just start here on this"
     "Mix these features in the Query API from one query to the next, so an agent can recompose its search at every step.",
   // (lint, Dec 10): "each feature works on the same index" was wrong for hybrid: sparse vectors and BM25 use their own index → /documentation/manage-data/indexing/
@@ -404,7 +407,8 @@ export const blendDeploy = {
     kicker: "Platform Engineering",
     // (Neil, Dec 11, via Meina): the old heading "Qdrant Cloud Runs on Qdrant's Infrastructure or Yours" was "too loaded";
     // "Our" matches the engine heading's "We". The subline says "lives" so "runs" isn't repeated (line-edits 7).
-    title: "Qdrant Cloud Runs in Our Cloud or Yours",
+    // (Neil, Dec 11 Slack, last round): first "Cloud" removed, so the heading covers Serverless and says "Cloud" once.
+    title: "Qdrant Runs in Our Cloud or Yours",
     description: "On Managed Cloud, Qdrant operates your cluster on AWS, GCP, or Azure. On Hybrid Cloud and Private Cloud, the cluster lives in your own Kubernetes. All three use the same Qdrant Operator.",
     action: { label: "Learn More About Deployment Models", href: "/documentation/shared-responsibility/" },
   },
@@ -531,7 +535,8 @@ export const blendResearch = {
   // us is fast-paced R&D". "Inside the Engine" → "on a Fast Path to Production": the pace as the reason to choose, his
   // approved "Research-Forward Innovation" kept (headings-and-tables 6), ends on a noun (sense-of-style 5), no word shared
   // with the subline's "moves" (line-edits 7). Was "Research-Forward Innovation Inside the Engine".
-  title: "Research-Forward Innovation on a Fast Path to Production",
+  // (Neil, Dec 11 Slack, last round): "too long". Cut to the approved phrase plus the pace. Was "... on a Fast Path to Production".
+  title: "Research-Forward Innovation Ships Fast",
   // (Neil, Dec 11, 00:20:26): "our speed of innovation", research in the engine fast. His "less than six weeks" has no
   // docs source, so the subline carries the pace as "release by release"; the version sentence was cut (Meina, Dec 11).
   // (Meina, Dec 11): the pace line gets its proof, generalized: "within weeks" rests on TurboQuant, Google Research blog Mar 24, 2026 to blog/qdrant-1.18.x May 11, 2026 (48 days); "can" because it is one case. The card line was cut so the claim lives here once.

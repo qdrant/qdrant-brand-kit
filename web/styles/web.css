@@ -1294,6 +1294,10 @@
   transform-origin: left;
   animation: web-tab-progress linear forwards;
 }
+/* (Neil, Dec 11): a countdown, the bar shrinking as the tab's time runs out (FeatureTabs `countdown`). */
+.web-tab-progress--shrink {
+  animation-direction: reverse;
+}
 @keyframes web-tab-progress {
   from {
     transform: scaleX(0);

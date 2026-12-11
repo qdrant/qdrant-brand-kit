@@ -43,6 +43,9 @@ export type FeatureTabsProps = SectionProps & {
   // first tab lights up and the autoplay starts. No tab is current until then, or until the reader picks one. Vertical
   // layout only; no wait for reduced motion.
   autoplayDelay?: number
+  // countdown (proposal, PMM 2026-12-11, Neil: a slow timer "animated via shrinking purple bar"): the progress line
+  // starts full and shrinks, in place of filling.
+  countdown?: boolean
   // stage (proposal, PMM 2026-12-10, Meina: the deploy story): one visual for the whole vertical list that stays
   // mounted and takes the active tab's index, in place of each item's own visual, at its own width beside the list.
   stage?: (active: number) => React.ReactNode
@@ -81,7 +84,7 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // Features as a list on the left that switches the media on the right (2026-11-21). The active item shows its
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
-export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, stage, next, axis, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, countdown, stage, next, axis, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
   const tabRow = useTabRow()
   const panelId = React.useId()
   const [active, setTab] = React.useState(0)
@@ -105,8 +108,9 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
     setHeld(true)
     setTab(i)
   }
+  const bar = cn("web-tab-progress", countdown && "web-tab-progress--shrink")
   const progress = playing ? (
-    <span key={active} aria-hidden className="web-tab-progress" style={{ animationDuration: `${autoplay}ms` }} />
+    <span key={active} aria-hidden className={bar} style={{ animationDuration: `${autoplay}ms` }} />
   ) : null
   const current = items[active]
   // Previous and Next under the tabs and stage (`next`), shared by the top and vertical layouts.
@@ -187,7 +191,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                   {item.icon && <Icon name={item.icon} className={cn("size-4 shrink-0", on ? "text-(--web-indigo-text)" : "text-muted-foreground")} />}
                   <span className="w-20 shrink-0 text-foreground uppercase">{item.tag ?? item.title}</span>
                   {item.detail && <span className="text-muted-foreground">{item.detail}</span>}
-                  {on && playing && <span key={active} aria-hidden className="web-tab-progress absolute inset-x-0 bottom-0 mt-0" style={{ animationDuration: `${autoplay}ms` }} />}
+                  {on && playing && <span key={active} aria-hidden className={cn(bar, "absolute inset-x-0 bottom-0 mt-0")} style={{ animationDuration: `${autoplay}ms` }} />}
                 </button>
               )
             })}
@@ -230,7 +234,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
               return (
                 <button key={item.title} type="button" role="tab" aria-selected={on} aria-controls={panelId} tabIndex={on ? 0 : -1} onClick={() => setActive(i)} className={cn(tabClass(on), "relative overflow-hidden")}>
                   {item.tag ?? item.title}
-                  {on && playing && <span key={active} aria-hidden className="web-tab-progress absolute inset-x-0 bottom-0 mt-0" style={{ animationDuration: `${autoplay}ms` }} />}
+                  {on && playing && <span key={active} aria-hidden className={cn(bar, "absolute inset-x-0 bottom-0 mt-0")} style={{ animationDuration: `${autoplay}ms` }} />}
                 </button>
               )
             })}
