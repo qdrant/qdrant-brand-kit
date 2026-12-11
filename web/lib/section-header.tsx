@@ -73,8 +73,8 @@ export function SectionHeader({
     </p>
   ) : null
   const descriptionEl = description ? (
-    <p className={cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)")}>
-      {/* A string can mark `code`, **bold** and [links](href) (2026-12-02). */}
+    <p className={cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)", typeof description === "string" && description.includes("\n") && "whitespace-pre-line")}>
+      {/* A string can mark `code`, **bold** and [links](href) (2026-12-02), and "\n" starts a new line (2026-12-11). */}
       {typeof description === "string" ? <Inline text={description} /> : description}
     </p>
   ) : null
