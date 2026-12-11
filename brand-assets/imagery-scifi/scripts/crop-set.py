@@ -302,24 +302,31 @@ def main():
                 h = w / r
                 if w < tw:
                     break  # would be upscaled
-                y = min(max(0, s[1] - ay * h), H - h)
-                if s[1] < y + EDGE * h:
-                    tries.append((k, (0, y, w, h), "the subject touches the top edge, where nothing may be cut", None, 0))
+                # Two heights: the legs whole (the subject low, 3% above the bottom edge; heavy copy needs
+                # it, test 2026-12-11), then anchored on the subject's top (the bottom edge cuts).
+                ys = []
+                for y in (s[3] + 0.03 * h - h, s[1] - ay * h):
+                    y = min(max(0, y), H - h)
+                    if s[1] >= y + EDGE * h and all(abs(y - v) > 1 for v in ys):
+                        ys.append(y)
+                if not ys:
+                    tries.append((k, (0, 0, w, h), "the subject touches the top edge, where nothing may be cut", None, 0))
                     break
                 # Slide the frame from the subject centered toward the left (the right edge cutting more),
                 # and keep the first position that clears the heading: the least cut that works.
                 x0 = min(max(0, (s[0] + s[2]) / 2 - ax * w), W - w)
                 best = None
-                for x in sorted({min(max(0, x0 - d * w), W - w) for d in (0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.15)}, reverse=True):
+                for x, y in [(x, y) for y in ys for x in sorted({min(max(0, x0 - d * w), W - w) for d in (0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.15, 0.18)}, reverse=True)]:
                     cut = max((s[2] - (x + w)) / sw, (s[3] - (y + h)) / sh, 0)
                     if cut > CUT_MAX or s[0] < x + EDGE * w:
                         continue
                     c = master.crop((round(x), round(y), round(x + w), round(y + h)))
                     cs = (s[0] - x, s[1] - y, min(s[2], x + w) - x, min(s[3], y + h) - y)
                     why_k, closest_k = side_check(c, cs, side_heading[label], (tw, th))
-                    best = (k, (x, y, w, h), why_k, closest_k, cut)
                     if not why_k:
+                        best = (k, (x, y, w, h), why_k, closest_k, cut)
                         break
+                    best = best or (k, (x, y, w, h), why_k, closest_k, cut)
                 if best is None:
                     break  # every position cuts too much: bigger zooms will too
                 tries.append(best)
