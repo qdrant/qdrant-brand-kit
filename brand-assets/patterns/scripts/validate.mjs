@@ -77,8 +77,8 @@ for (const id of ids) {
     if (!looks.length) errors.push(`${where}: no colorways`);
     for (const look of looks) if (!look.name || !look.colors?.length || !look.backdrop) errors.push(`${where}: every colorway needs a name, colors and a backdrop`);
     // Elements are never lighter than the 500 step, so they blend with the gradient
-    // (visual designer, 2026-11-25). Colorways on hold (light neutral) are exempt.
-    for (const look of looks) if (!look.onHold) for (const ref of look.colors ?? []) {
+    // (visual designer, 2026-11-25). Light colorways (textColor "dark", white top layer) are exempt.
+    for (const look of looks) if (!look.onHold && look.textColor !== "dark") for (const ref of look.colors ?? []) {
       const step = Number(String(ref).match(/\.([0-9]+)\}$/)?.[1]);
       if (step < 500) errors.push(`${where} / ${look.name}: element color ${ref} is lighter than the 500 step`);
     }
@@ -169,8 +169,8 @@ for (const id of ids) {
     if ((layer.colorways?.length ?? 0) !== (p.colorways?.length ?? 0)) errors.push(`${where}: layer ${id} needs one colorway per pattern colorway (${p.colorways?.length}), in the same order`);
     if (!layer.settings?.tones?.[layer.settings?.tone]) errors.push(`${where}: layer ${id} tone curve "${layer.settings?.tone}" isn't in settings.tones`);
     for (const [i, look] of (layer.colorways ?? []).entries()) {
-      // Letters: the lightest is the 600 step (visual designer, 2026-11-25), unless the pattern's colorway is on hold.
-      if (!p.colorways?.[i]?.onHold) for (const ref of look.colors ?? []) {
+      // Letters: the lightest is the 600 step (visual designer, 2026-11-25), unless the pattern's colorway is on hold or light (textColor "dark").
+      if (!p.colorways?.[i]?.onHold && p.colorways?.[i]?.textColor !== "dark") for (const ref of look.colors ?? []) {
         const step = Number(String(ref).match(/\.([0-9]+)\}$/)?.[1]);
         if (step < 600) errors.push(`${where}: layer ${id} / ${look.name}: letter color ${ref} is lighter than the 600 step`);
       }

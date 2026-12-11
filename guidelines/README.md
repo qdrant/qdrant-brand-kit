@@ -60,11 +60,7 @@ Color-Sliced-Pattern-B (slices with QDRANT letters) works for **both tones** (de
 
 Decided in the Pattern Library review (visual designer, 2026-11-24). Everything here sits on top of the other pattern rules; when a rule elsewhere is stricter, the stricter one wins.
 
-**Must: never use anything on hold.** A pattern or colorway marked `onHold` is never used to make a new asset, not even when asked for the look, until the visual designer changes its status. Check with `isOnHold(preset, colorway)` from [`patterns/index.js`](../brand-assets/patterns/patterns/index.js), or `usableColorways(preset)`. On hold now:
-
-| On hold | Why |
-| --- | --- |
-| Every **light-mode** colorway (Neutral 100 → Neutral 300), in every pattern | Added on hold (visual designer, 2026-11-26): no light-pattern creative until it comes off hold |
+**Must: never use anything on hold.** A pattern or colorway marked `onHold` is never used to make a new asset, not even when asked for the look, until the visual designer changes its status. Check with `isOnHold(preset, colorway)` from [`patterns/index.js`](../brand-assets/patterns/patterns/index.js), or `usableColorways(preset)`. Nothing is on hold now: the light-mode colorways came off hold on 2026-12-11 (visual designer), for light creatives only when asked (section 4, "Light-mode patterns").
 
 **Removed from the repo** (visual designer, 2026-11-25), so agents can't use them at all: the mesh patterns (Mesh-Refracted-Pattern-A to D, Mesh-Sliced-Pattern-A, Mesh-Dithered-Pattern-A), Color-Refracted-Pattern-A and Color-Dithered-Pattern-A. They stay in the Pattern Library artifact on Claude. Add one back only when the visual designer asks for it.
 
@@ -104,7 +100,7 @@ The patterns themselves are in [`brand-assets/patterns/`](../brand-assets/patter
 
 ## 3. Red backgrounds
 
-- **Must: patterns are indigo, amaranth, teal or dark neutral** (dark neutral added 2026-11-24; teal 2026-12-08; light mode is on hold). Amaranth only in its approved presets and colorways. Pattern colors and colorways use the color primitives' names (2026-11-24).
+- **Must: patterns are indigo, amaranth, teal or dark neutral** (dark neutral added 2026-11-24; teal 2026-12-08), and light neutral only when the person asks for a light creative (2026-12-11). **Indigo is the default for marketing** and the one most used. Amaranth only in its approved presets and colorways. Pattern colors and colorways use the color primitives' names (2026-11-24).
 - **Teal: approved** (visual designer, 2026-12-08: the council picked the Sci-Fi direction, which uses all four families). Every teal colorway, in every pattern, can be used. Other colors stay out of pattern backgrounds.
 - **Proportions (provisional):** indigo for most creatives, amaranth rarely. Teal's share isn't set yet: until the visual designer sets it, offer teal like amaranth and use it only when the person says yes. The design lead's proposal (2026-11-30) is in section 2a and section 12, for the visual designer's review.
 - **Must:** indigo is the default. An amaranth pattern background (an amaranth colorway) is only for creatives that need to **grab a lot of attention and be more impactful**.
@@ -152,7 +148,7 @@ Rules:
   When the answer differs by colorway, `textMask` sits on the colorway, or in the preset's `textMaskByColorway` when the colorways are inherited (Color-Sliced-Pattern-B).
 - **Text on a card never needs a mask.** Any approved pattern and variant can go behind the card (`.qd-book`), busy ones included (visual designer, 2026-11-25).
 
-- **Must: never mask a light-colored pattern.** The mask turns light colors grey. On a light pattern (a colorway marked `textColor: "dark"`; none is approved right now), use **dark text and the Light logo**, no mask (visual designer, 2026-11-16).
+- **Must: never mask a light-colored pattern.** The mask turns light colors grey. On a light pattern (a colorway marked `textColor: "dark"`), use **dark text and the Light logo**, no mask (visual designer, 2026-11-16).
 - **Must: a contrast fail is a hard stop.** A creative whose text fails the contrast check is never shown, recommended or delivered. On a `none` pattern, use the light or standard mask if the pattern is dark enough not to turn grey; otherwise pick another colorway or pattern (visual designer, 2026-11-16).
 
 - **Must: how the mask looks.** The pattern keeps covering the whole canvas and is masked with a soft, eased gradient: 100% where the visual sits, fading to the mask's strength behind the text (70% of the pattern with the light mask, 40% with the standard mask), with no visible edge between the two. A solid neutral shows through: **neutral 950** on a dark creative, **neutral 100** on a light one. The fade runs top to bottom on square, portrait and story (text at the top) and left to right on wide and ultra-wide (text on the left). The LinkedIn profile cover has its heading on the right, so its fade runs from the right (`.qd-pattern-mask--from-right`, [`guidelines/layout/`](layout/)). Use `.qd-canvas--masked` and `.qd-pattern-mask` from [`guidelines/layout/`](layout/). Never lay a dark or light gradient over the pattern instead: mask the pattern itself. **On every shape the mask is one smooth, continuous gradient across the whole canvas: it starts gently on the text side and builds to full strength on the far side. You must not be able to tell the mask and the pattern are two layers: never a hold-then-fade, a visible edge or a cut** (decided 2026-11-11). If the pattern is calm enough for the text, use no mask at all.
@@ -164,7 +160,7 @@ Rules:
 - **Suggest:** use the card mostly for guide downloads and documentation promotions, where the ad sends people to a resource (like the Get-the-Guide ads). For events and speaker posts, prefer full bleed with text on top, masked when the text needs it (decided 2026-11-04, mask 2026-11-11).
 - **Must:** never put a big headshot ([`headshot-card`](../brand-components/headshot-card/)) inside the card. If a card creative needs a speaker, use [`headshot-circle`](../brand-components/headshot-circle/) (decided 2026-11-04).
 - **Suggest:** dark is the default. Light creatives (the whole canvas on the light theme) are allowed for some moments, like the [Hybrid Cloud ad](https://www.figma.com/design/EXDtNCOBfmPCWabNex7sSJ/Campaigns?node-id=2760-5635) (decided 2026-11-04).
-- **Light-mode patterns (on hold, visual designer, 2026-11-26).** Every pattern has a light colorway, "Neutral 100 → Neutral 300", marked `onHold`: no agent uses it until it comes off hold. When it does, the rules are:
+- **Light-mode patterns (visual designer, 2026-12-11; was on hold from 2026-11-26).** Every pattern has a light colorway, "Neutral 100 → Neutral 300". **Only when the person asks for a light creative:** dark stays the default, indigo stays the default and recommended colorway for marketing, and the agent never picks or recommends light on its own (as with amaranth and teal). Rendered and checked on 2026-12-11: all nine pass at wide, square and story; Burst and Hexagon read almost plain. The rules:
   - **Gradient:** always Neutral 100 → Neutral 300, light at the top. Light patterns are neutral only: no light amaranth, indigo or teal.
   - **Top layer: pure white** (Neutral 0, #FFFFFF): Color-Sliced-B and Motion-Streaks-B letters, Motion Streaks streaks, and every generative element (filled hexagons too). Color-Sliced-A has no top layer.
   - **What varies:** the same options as the dark versions (stripes, letter options, streak ranges, generative variants and open looks), at the same fixed 70° angle.
@@ -324,7 +320,8 @@ There are no fixed post templates. An agent lays out each creative itself, from 
 
 - **A neutral brand with two accents.** Amaranth is the brand color: the brandmark and the button, the exclamation mark on the piece. Indigo is the secondary color and carries most patterns. Teal, blue, purple, green, orange and pink are supporting colors, never a pattern or a background, except teal, which is also a pattern colorway since 2026-12-08 (visual designer, Sci-Fi direction, section 3).
 - **One family carries the piece,** through the pattern's colorway. Measured on 16 approved creatives (2026-11-25 to 11-30): on an indigo pattern about 80% indigo, 14% neutral, 4% white text and 2% amaranth (the brandmark and the button); on dark neutral 90% neutral; on amaranth (with a yes) about 72% amaranth; with space imagery about 45% image and 37% neutral; the light card about 40% of the canvas. Across creatives, about 7 in 10 indigo, 2 in 10 dark neutral, 1 in 10 amaranth.
-- **Light only as a card or plain.** A white card on a dark pattern, or a plain light background for documents and print. Light patterns stay on hold (section 2a).
+- **Light: a card, plain, or a light pattern when asked.** A white card on a dark pattern, a plain light background for documents and print, or a light neutral pattern when the person asks for a light creative (section 4, visual designer, 2026-12-11).
+- **Docs pages: plain solid colors** from the brand system, never a pattern. Patterns are for marketing assets (visual designer, 2026-12-11).
 - **On a pattern, text, marks and icons are white.** Never indigo on an indigo pattern, never amaranth on amaranth (section 3). The logo follows section 8: White on a pattern at full strength, never the red brandmark on amaranth.
 - **Small text on a tint, never a title on a solid.** A label on its family's soft tint, in its text color; a button label on a 600 solid. Titles and supporting text sit on neutrals, a dark pattern or the light card.
 - **Gradients stay in one family:** the patterns' colorways (indigo 975 to 800, amaranth 975 to 800, neutral 1000 to 800) and the headshot backgrounds (975 to 700 of the pattern's family, visual designer, 2026-11-25). `gradient.brand` (amaranth into indigo) is unused and is dropped. Never a gradient on text.

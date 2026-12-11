@@ -62,7 +62,7 @@ Dark is space, depth and technical confidence: where the brand starts. Light is 
 
 - **Website:** dark by default, and the reader can switch to light. A page is always all one theme.
 - **Product (Qdrant Cloud):** follows the operating system's setting.
-- **Creatives:** dark. Light only as a white card on a dark pattern, or a plain light background for documents and print; light patterns stay on hold **(visual designer's yes)**.
+- **Creatives:** dark. Light only as a white card on a dark pattern, or a plain light background for documents and print; light neutral patterns only when the person asks for a light creative (visual designer, 2026-12-11; was on hold).
 - **Documents and print:** light where it suits; print can be either theme (visual designer, 2026-11-26).
 
 ### 4. Approved pairings

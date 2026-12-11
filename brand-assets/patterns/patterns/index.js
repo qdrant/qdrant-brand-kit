@@ -41,8 +41,8 @@ export const loadPatterns = (base = new URL("../presets", import.meta.url).href)
 export const isGenerativePattern = (preset) => preset.recipe === "generative-pattern";
 
 // On hold (visual designer, 2026-11-24): a pattern or colorway marked "onHold" is never used to
-// make a new asset (guidelines/ section 2a). Every light-mode colorway is on hold now; teal came
-// off hold on 2026-12-08, when the council picked the Sci-Fi direction. The other
+// make a new asset (guidelines/ section 2a). Nothing is on hold now: the light-mode colorways came off hold on
+// 2026-12-11 (used only when the person asks for light), teal on 2026-12-08, when the council picked the Sci-Fi direction. The other
 // patterns that were on hold were removed from the repo on 2026-11-25; they live in the
 // Pattern Library artifact until the visual designer asks to add one back.
 // A pattern marked "onlyFor" (the booth looks, Look-1 to Look-6: "booths", 2026-12-10) counts as on hold anywhere else: pass the
