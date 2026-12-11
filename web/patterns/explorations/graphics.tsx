@@ -301,9 +301,28 @@ const illustrations = [
   }),
 ]
 
+// (Meina, Dec 11, proposal for the design lead): the one-stage filtering scene as the small world, close up. Outside
+// `animated`, which pairs each entry with its still by index.
+const filteredRouteLabeled = threePattern({
+  id: "graphic-filtered-route-labeled",
+  name: "Graphic: Filterable HNSW, close up (proposal)",
+  kind: "surface",
+  category: "graphic",
+  description:
+    "Proposal: the one-stage filtering scene framed tight on the base layer, with the upper graph above it, opening on the built graph, each city at its height on the z axis, in two labeled phases: extra links between cities that share a payload value (their country), then a query filtered to one country (Germany, the UK, France) walking down to its nearest match.",
+  notes: [
+    text("the phase, the city names, ENTRY and NEAREST MATCH. All are new labels."),
+    ENGINE,
+    diagram(
+      "It builds on the marketing designer's three.js scene (./three/filtered-route.tsx, untouched): the same layers and computed route, with the payload as a country and its cities as the points."
+    ),
+    motion("One loop runs about 13 seconds: link by payload value (5), then the query; each loop queries the next country."),
+  ],
+  load: () => import("./three/filtered-route-labeled"),
+})
+
 // Each simple version right after its animated one, then the illustrative one where there is one.
-export const graphicPatterns = animated.flatMap((pattern, i) => [
-  pattern,
-  stills[i]!,
-  ...(illustrations[i] ? [illustrations[i]] : []),
-])
+export const graphicPatterns = [
+  ...animated.flatMap((pattern, i) => [pattern, stills[i]!, ...(illustrations[i] ? [illustrations[i]] : [])]),
+  filteredRouteLabeled,
+]

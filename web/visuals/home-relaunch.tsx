@@ -532,14 +532,15 @@ export function FilterableHnswSteps() {
   )
 }
 
-// (Meina, Dec 11, proposal for the design lead): the walk in 3D, the marketing designer's filterable HNSW scene
-// (patterns/explorations/three/filtered-route.tsx, 2026-11-29) on the shared three.js stage: three graph layers,
-// filled points match the filter, the computed route skips non-matching neighbors and drops layer by layer to a match.
+// (Meina, Dec 11, proposal for the design lead): the small world, close up. A new scene,
+// patterns/explorations/three/filtered-route-labeled.tsx, built from the marketing designer's filterable HNSW scene
+// (filtered-route.tsx, 2026-11-29, left untouched): the dense base layer as the one grid, the sparser upper graph above
+// it, cities at their heights on the z axis, and two labeled phases (link by payload value, query by country) with city names on the points.
 // Behind an option switch with the three-panel schematic until a pick.
-const FilteredRoute3D = threeVisual(() => import("../patterns/explorations/three/filtered-route"))
+const FilteredRoute3D = threeVisual(() => import("../patterns/explorations/three/filtered-route-labeled"))
 export function FilterableHnsw3D() {
   return (
-    <div role="img" aria-label="Filterable HNSW in 3D: a stack of graph layers, sparse at the top; points that match the filter are filled, the rest hollow; the search starts at the top layer's entry point, skips neighbors that fail the filter, and drops layer by layer to a matching result." className="relative aspect-[4/3] w-[552px] max-w-full">
+    <div role="img" aria-label="Filterable HNSW, close up: cities on the base layer of the graph, a sparser upper graph above it, and each city that reaches an upper layer joined to its copies by a vertical line. First, cities that share a payload value, their country (Germany, the UK, France), get extra links between them. Then a query filtered to one country: the other countries fade, and the search starts at the top layer's entry point, steps only on that country's cities, and drops down the vertical lines, layer by layer, to the nearest match." className="relative aspect-[4/3] w-[552px] max-w-full">
       <FilteredRoute3D />
     </div>
   )
