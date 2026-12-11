@@ -209,8 +209,8 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
 
   // Angle: the request's own, otherwise rotate.
   const hasAngle = p.angle_words.some((w) => wordRe(w).test(request));
-  const angles = ft ? ft.angles : p.angles;
-  const angle = hasAngle && !ft ? "" : angles[Math.abs(seed) % angles.length];
+  const angles = ft ? ft.angles : ah ? ah.angles : p.angles;
+  const angle = hasAngle && !ft && !ah ? "" : angles[Math.abs(seed) % angles.length];
   // For creatives with text: the subject small, right and low, open sky where the text goes.
   if (ah) {
     const els = found.map(({ m }) => m.word);
