@@ -134,6 +134,7 @@ Put the recommended option first, marked '(Recommended)', as `guidelines/README.
 Of the questions in `guidelines/README.md` section 1, answer everything you can yourself from the request and the repo. Ask only these, only if missing, grouped into as few pop-ups as possible (up to 4 questions each):
 
 - **Channel or size**, only if the request gives no clue. A link is a clue: `qdrant.tech/articles/…` is a technical article hero, `qdrant.tech/blog/…` a blog hero (section 3). Offer the likeliest channels from section 5. A platform alone ('a LinkedIn thing') isn't a channel: ask, with that platform's channels as options (visual designer, 2026-12-11).
+- **Blog hero copy:** don't ask 'What's the copy?'. Ask 'Text on the hero?' with **No text (Recommended)**, described as 'the heading goes in the website's page, above the image'. The second option is **Add text**, described as 'type it in the field below': the pop-up's own answer field. Use exactly what they type; if they pick 'Add text' without typing, ask for it in one short chat line. With any main visual (space imagery, Qbot, pattern), no text is the default (visual designer, 2026-12-11).
 - **Copy:** one question for all of it: 'What's the copy? Title, body, date, time, place, button text, whatever applies.' Options: 'I'll paste it in chat' and 'Write it for me'. If they paste it, wait for it. Never invent copy. If they pick 'Write it for me', write it with the writing-style and qdrant-messaging skills. That covers the wording only (title, supporting line, button). Never write a date, time, place, link, speaker or partner yourself, and never work a date out from 'next week'. If the creative needs them, ask for them in pop-up 2, with the option 'Leave them out'. If the person doesn't give them, leave them out and say so in one short line (visual designer, 2026-12-11).
 - **When copy doesn't fit**, follow the fit order in `guidelines/README.md` section 11. If you wrote the copy, shorten it yourself; never cut the person's copy without asking.
 - **When the person keeps long copy** (they said no to shortening): that answer stands, don't ask again. Use the fit order's steps for kept copy (`guidelines/README.md` section 11, rule 11: a wider text block beside Qbot; in print, the QR code beside the body). Only if nothing passes, ask once, with the options that don't cut copy: another size or shape, two sides in print, or the piece without Qbot (visual designer, 2026-12-11).
@@ -153,7 +154,7 @@ Platform sizes, not brand rules. If the repo names a size for a channel (`guidel
 | Google ads (banners) | 300×250 and 728×90 first, then 336×280, 300×600 and 320×100 |
 | Square post | 1080×1080 |
 | Story | 1080×1920 |
-| Blog hero | 916×458 (with space imagery, the image alone: `brand-assets/imagery-scifi/for-text.md`) |
+| Blog hero | 916×458, no text unless the person adds it (section 4) |
 | Technical article hero | 898×300 (image only, section 6) |
 | Link preview | 1200×630 (qdrant.tech's og:image size) |
 | Slide deck | 1920×1080 |
