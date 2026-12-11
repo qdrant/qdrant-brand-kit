@@ -32,6 +32,7 @@ import { DiagramFrame } from "./frame"
 // 5 Multivectors (manage-data/vectors, Multivectors): zoom into the top document. Its parts are token vectors; each
 //   query token keeps its best match and max_sim sums them.
 // Ids, scores, terms and tokens are illustrative, and the canvas says so.
+// (follow-up copy pass, Dec 10): post-filtering label "SEARCH, THEN DROP THE FAILS" → "SEARCH, THEN APPLY THE FILTER" (write-clearly).
 
 const W = 760
 const H = 380
@@ -309,7 +310,7 @@ function makeScene(mode: Mode): CanvasScene<State> {
           const post = near.slice(0, 3)
           const kept3 = post.filter((i) => pass[i]).length
           container(ctx, p, st, { x: 466, y: 24, w: 274, h: 100 }, { title: "POST-FILTERING", opacity: show(0.2) * cards })
-          text(ctx, p, st, "SEARCH, THEN DROP THE FAILS", 480, 52, { opacity: show(0.2) * cards })
+          text(ctx, p, st, "SEARCH, THEN APPLY THE FILTER", 480, 52, { opacity: show(0.2) * cards })
           post.forEach((i, r) => {
             const out = !pass[i] && show(1) > 0
             chip(ctx, p, st, [names[i]!], 480 + r * 84, 80, { opacity: show(0.4 + r * 0.1) * cards * (out ? 0.35 : 1) })

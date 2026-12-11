@@ -244,11 +244,13 @@ export const engineCore = {
 // Storage heading "Gridstore, TurboQuant, and Memory Tiers" → noun-led gain (headings-and-tables 1, 8; tag and detail line keep the names);
 // Indexes' extra-links mechanism left to the Filtered Search tab (linear-flow 4); "pinned/cold" said plainly (write-clearly).
 // (Meina, Dec 10, approved): Storage heading names Gridstore, after Neil's Gridstore slide.
+// (follow-up copy pass, Dec 10): Storage heading "Gridstore Storage Sized…" → "Storage Built on Gridstore and Sized…"
+// (headings-and-tables 4: one parse, Gridstore kept per Meina's ask; drops the doubled "Storage").
 export const engineLayers = [
   { title: "Query", heading: "Queries Built in Stages", text: "Start a Query API call with several searches, called prefetches, each with its own vector and filter. Then fuse their results by rank or by normalized score, rescore them with a formula, or diversify them with MMR. Every search feature further down this page runs through the Query API.", link: { label: "Learn More About the Query API", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Universal Query Release Notes", href: "/blog/qdrant-1.10.x/" }] },
   { title: "Execution", heading: "A Search Plan for Every Segment", text: "For a filtered query, Qdrant plans the search segment by segment: it uses the indexes on the payload, the metadata stored with each vector, to estimate how many points match. When few match, it scores them straight from the payload index; when many match, it walks the filterable HNSW graph and keeps only the points that pass the filter.", link: { label: "Learn More About Query Planning", href: "/documentation/search/search/#query-planning" }, links: [{ label: "Read the Filtered Search Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
   { title: "Indexes", heading: "Filterable HNSW Built on CPUs or GPUs", text: "Qdrant indexes dense vectors with filterable HNSW, its own adaptation of HNSW for filtered search. Qdrant gives sparse vectors an exact index of their own, similar to an inverted index. It also builds the HNSW graph on GPUs with its own GPU indexing: through Vulkan on NVIDIA, AMD, or Intel GPUs when you self-host, and on AWS in Qdrant Cloud.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" }, links: [{ label: "Learn More About GPU Indexing", href: "/documentation/ops-configuration/running-with-gpu/" }, { label: "Read the Filterable HNSW Article", href: "/articles/filtrable-hnsw/" }] },
-  { title: "Storage", heading: "Gridstore Storage Sized to Your Memory Budget", text: "Since 1.13, Qdrant keeps payloads and sparse vectors in Gridstore, its own key-value store. Gridstore replaced RocksDB, whose compaction caused random latency spikes. Compress vectors with TurboQuant, and use memory tiers to set what stays in RAM, such as compressed vectors kept in RAM and the originals on disk.", link: { label: "Learn More About Memory Tiers", href: "/documentation/ops-configuration/memory-tiers/" }, links: [{ label: "Read the Gridstore Article", href: "/articles/gridstore-key-value-storage/" }, { label: "Read the TurboQuant Compression Article", href: "/articles/turboquant-quantization/" }] },
+  { title: "Storage", heading: "Storage Built on Gridstore and Sized to Your Memory Budget", text: "Since 1.13, Qdrant keeps payloads and sparse vectors in Gridstore, its own key-value store. Gridstore replaced RocksDB, whose compaction caused random latency spikes. Compress vectors with TurboQuant, and use memory tiers to set what stays in RAM, such as compressed vectors kept in RAM and the originals on disk.", link: { label: "Learn More About Memory Tiers", href: "/documentation/ops-configuration/memory-tiers/" }, links: [{ label: "Read the Gridstore Article", href: "/articles/gridstore-key-value-storage/" }, { label: "Read the TurboQuant Compression Article", href: "/articles/turboquant-quantization/" }] },
   { title: "Rust Core", heading: "An Engine Written in Rust", text: "Qdrant uses Rust for memory safety and full control over memory, which keeps its footprint low. The same Qdrant engine compiles into a server binary and, as Qdrant Edge, into a library that runs inside your application.", link: { label: "Learn More About Qdrant Edge", href: "/documentation/edge/" }, links: [{ label: "Read Why Qdrant Chose Rust", href: "/blog/why-rust/" }, { label: "Read the Vector Space Day 2026 Recap", href: "/blog/vector-space-day-2026-recap/" }] },
 ]
 
@@ -270,6 +272,10 @@ export const engineLayers = [
 // search/hybrid-queries (keyword and dense results fused), search-design/vector-search-filtering (filtering during the walk
 // reaches the nearest matches), search/search-relevance (score formula; MMR), manage-data/vectors#multivectors and
 // articles/late-interaction-models (each query token keeps its best match). Tab row about 1,140px at 1440, on one line.
+// (Filtered title pass, Dec 10): "Filtered Search Inside the Graph Walk" → "Filtered Search That Reaches the Nearest Matches"
+// (headings-and-tables 1, gain over mechanism; search-design/vector-search-filtering: Qdrant "searches the HNSW graph while
+// skipping points that fail the filter", filterable HNSW keeps "that graph walk from getting stuck"). Rejected: "…Returns All the
+// Results You Ask For" (docs say "fewer results than you asked for" only of post-filtering; strict combined filters drop recall).
 export const buildingBlocks = {
   title: "Search Features Built on the Graph Index",
   description:
@@ -282,7 +288,7 @@ export const buildingBlocks = {
     { id: "hnsw", tag: "Fast Search at Scale", title: "HNSW Keeps Search Fast as Data Grows", text: "Qdrant indexes dense vectors with HNSW, a graph in layers. It walks the graph from the sparse top layer down to the dense bottom layer, where the nearest neighbors are. On that graph, Qdrant builds filtered search, score boosting, MMR, and the dense half of hybrid search.", link: { label: "Learn More About the HNSW Index", href: "/documentation/manage-data/indexing/#vector-index" } },
     { id: "hybrid-search", tag: "Exact Words and Meaning", title: "Hybrid Search Adds Meaning to Keyword Search", text: "Keyword search matches exact words, such as a product code. Dense vector search matches meaning. Hybrid search runs a keyword search, with sparse vectors or BM25, alongside a dense vector search. Qdrant then fuses the results into one ranking with Reciprocal Rank Fusion (RRF) or Distribution-Based Score Fusion (DBSF).", link: { label: "Learn More About Hybrid Search", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Hybrid Search Guide", href: "/documentation/search-tuning/hybrid-search/" }] },
     // (lint, Dec 10): hybrid tab, "Vector search" → "Dense vector search" (keyword search runs on sparse vectors too); /articles/hybrid-search/ redirects → /documentation/search-tuning/hybrid-search/
-    { id: "filtering", tag: "Accurate Filtered Results", title: "Filtered Search Inside the Graph Walk", text: "Post-filtering drops results after the search, so you can get fewer than you asked for. Pre-filtering scores every match, which takes time when many points match. Qdrant filters during the graph walk and adds links between points that share a metadata value, so a filtered search still reaches its nearest matches. Filter on nested objects or on a geo radius, bounding box, or polygon, and count the points per payload value with facets.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" }, links: [{ label: "Read the Filtering Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
+    { id: "filtering", tag: "Accurate Filtered Results", title: "Filtered Search That Reaches the Nearest Matches", text: "Post-filtering drops results after the search, so you can get fewer than you asked for. Pre-filtering scores every match, which takes time when many points match. Qdrant filters during the graph walk and adds links between points that share a metadata value, so a filtered search still reaches its nearest matches. Filter on nested objects or on a geo radius, bounding box, or polygon, and count the points per payload value with facets.", link: { label: "Learn More About Filtering", href: "/documentation/search/filtering/" }, links: [{ label: "Read the Filtering Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
     // (page review, Dec 10, Neil 11:00 00:19:01): why pre- and post-filtering fail, from
     // documentation/search-design/vector-search-filtering, "Filter During the Search, Not Before or After".
     // (lint, Dec 10): /articles/vector-search-filtering/ redirects → /documentation/search-design/vector-search-filtering/
@@ -332,11 +338,12 @@ export const buildingBlocks = {
 // (full copy pass, Dec 10): "Multi-AZ on Premium" → "Multi-AZ Clusters", Premium named in the body (sellucation 6; Meina's tier caveat
 // kept), "each shard has a replica in another availability zone" (cloud/create-cluster); sharding split and imperative;
 // metrics: "Scrape the OpenMetrics endpoints with…" (garner-usage 2), alert recipient named (cluster-alerts).
+// (follow-up copy pass, Dec 10): intro "it runs in your own Kubernetes" → "the cluster runs…" (write-clearly, pronoun).
 export const blendDeploy = {
   header: {
     kicker: "Platform Engineering",
     title: "Qdrant Cloud Runs on Qdrant's Infrastructure or Yours",
-    description: "On Managed Cloud, Qdrant operates your cluster on AWS, GCP, or Azure; on Hybrid Cloud and Private Cloud, it runs in your own Kubernetes. All three use the same Qdrant Operator.",
+    description: "On Managed Cloud, Qdrant operates your cluster on AWS, GCP, or Azure; on Hybrid Cloud and Private Cloud, the cluster runs in your own Kubernetes. All three use the same Qdrant Operator.",
     action: { label: "Learn More About Deployment Models", href: "/documentation/shared-responsibility/" },
   },
   items: [
@@ -512,14 +519,17 @@ export const blendCta = { ...vectorCta, title: "See Why Engineers Love Qdrant", 
 // on free tier), documentation/agentic-tools/skills and the qdrant/skills README (Claude Code plugin commands; Cursor,
 // OpenCode, OpenAI Codex), documentation/qdrant-mcp (Docs, Cloud and open-source servers). The header action moved into
 // the agent tab (it duplicated the eras label, sellucation 11).
+// (follow-up copy pass, Dec 10): subline names the four tabs in order (linear-flow 1); agent tab "can diagnose" (meina-voice,
+// is-really-can) and "diagnose and tune search speed, memory use, and relevance" (additive-framing; agentic-tools/skills);
+// Web UI tab's deployment scope moved to the front (williams-style 2).
 export const blendBuilders = {
   title: "Qdrant Works With the API, the Tools, and the Coding Agent You Know",  // no leading verb (Neil, Dec 10)
-  description: "Call Qdrant from your language, look at your data in the Web UI, create embeddings in Qdrant Cloud, and give your coding agent Qdrant's skills.",
+  description: "Work with Qdrant through its API and client libraries, the Web UI, Cloud Inference, and your coding agent.",
   items: [
     { tag: "Client Libraries", title: "The API in Your Language", text: "Call Qdrant over REST or gRPC, or with an official client such as Python or TypeScript.", link: { label: "Learn More About the Qdrant API", href: "https://api.qdrant.tech/api-reference" } },
-    { tag: "Web UI", title: "Your Data in the Web UI", text: "Browse collections, run vector and filter queries, and inspect each point's payload and vector, on a local or a Cloud deployment.", link: { label: "Learn More About the Web UI", href: "/documentation/web-ui/" } },
+    { tag: "Web UI", title: "Your Data in the Web UI", text: "On a local or a Cloud deployment, browse collections, run vector and filter queries, and inspect each point's payload and vector.", link: { label: "Learn More About the Web UI", href: "/documentation/web-ui/" } },
     { tag: "Cloud Inference", title: "Embeddings Created in Qdrant Cloud", text: "Create text and image embeddings inside your Qdrant Cloud cluster. Qdrant-hosted models are free on every Managed Cloud cluster, and free-tier clusters get a subset of them.", link: { label: "Learn More About Cloud Inference", href: "/documentation/inference/cloud-inference/" } },
-    { tag: "Agent Skills and MCP", title: "Qdrant Knowledge for Your Coding Agent", text: "Load Qdrant's agent skills in Claude Code, Codex, Cursor, or OpenCode, and your agent diagnoses slow search, growing memory, and poor relevance the way a solutions architect would. Connect the Qdrant MCP servers so it can also search the docs and manage Qdrant Cloud clusters.", link: { label: "Learn More About Agent Skills", href: "/documentation/agentic-tools/skills/" }, links: [{ label: "Learn More About the Qdrant MCP Servers", href: "/documentation/qdrant-mcp/" }] },
+    { tag: "Agent Skills and MCP", title: "Qdrant Knowledge for Your Coding Agent", text: "Load Qdrant's agent skills in Claude Code, Codex, Cursor, or OpenCode, and your agent can diagnose and tune search speed, memory use, and relevance the way a solutions architect would. Connect the Qdrant MCP servers so it can also search the docs and manage Qdrant Cloud clusters.", link: { label: "Learn More About Agent Skills", href: "/documentation/agentic-tools/skills/" }, links: [{ label: "Learn More About the Qdrant MCP Servers", href: "/documentation/qdrant-mcp/" }] },
   ] as Feature[],
 }
 
