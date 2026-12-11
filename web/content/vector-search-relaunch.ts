@@ -534,8 +534,8 @@ export const blendResearch = {
   title: "Research-Forward Innovation on a Fast Path to Production",
   // (Neil, Dec 11, 00:20:26): "our speed of innovation", research in the engine fast. His "less than six weeks" has no
   // docs source, so the subline carries the pace as "release by release"; the version sentence was cut (Meina, Dec 11).
-  // (Meina, Dec 11): the pace line gets its proof, the TurboQuant gap (sources on the quantization row); the card line was cut so the claim lives here once.
-  description: "Qdrant moves new search research into the engine release by release, its own methods and published ones alike. TurboQuant shipped within seven weeks of Google Research's announcement.",
+  // (Meina, Dec 11): the pace line gets its proof, generalized: "within weeks" rests on TurboQuant, Google Research blog Mar 24, 2026 to blog/qdrant-1.18.x May 11, 2026 (48 days); "can" because it is one case. The card line was cut so the claim lives here once.
+  description: "Qdrant moves new search research into the engine release by release, its own methods and published ones alike. A published method can reach Qdrant within weeks of its announcement.",
   action: { label: "Read the Technical Articles", href: "/articles/" },
   rows: [
     // (Neil, Dec 11, 00:20:26): "careful what we're saying", TurboQuant and PiPNN are not our inventions; Gridstore in, miniCOIL out
