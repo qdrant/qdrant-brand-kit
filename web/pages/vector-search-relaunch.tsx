@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendBuilderTitles, blendBuilders, blendCta, blendDeploy, blendHero, blendResearch, blendResults, boostCode, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, researchCode, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { agentSkillsCode, blendBuilders, blendCta, blendDeploy, blendHero, blendResearch, blendResults, boostCode, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, researchCode, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -161,10 +161,13 @@ export function VectorSearchRelaunchPage() {
             items={buildingBlocks.items.map((item) => ({ ...item, visual: blendTabVisuals[item.id!] }))}
           />
           {/* (Neil, Dec 10): deployment in one viewport for the platform team. (Meina, Dec 10): its points as vertical
-              tabs that rotate beside one deploy stage, a layer per tab (proposal for the design lead). */}
+              tabs that rotate beside one deploy stage, a layer per tab (proposal for the design lead).
+              (Meina, Dec 10, approved): the rest frame holds about 4 s first, then the first tab lights up and the autoplay
+              starts; the stage's REST matches. */}
           <FeatureTabs
             layout="vertical"
             autoplay={7500}
+            autoplayDelay={4000}
             header={blendDeploy.header}
             items={blendDeploy.items}
             stage={(active) => <DeployStage active={active} />}
@@ -206,11 +209,26 @@ export function VectorSearchRelaunchPage() {
           />
         </>
       )}
-      <FeatureTabs
-        layout="top"
-        header={version === "blend" ? blendBuilders : { title: vectorBuilders.title, description: vectorBuilders.description }}
-        items={vectorBuilders.items.map((item, i) => ({ ...item, ...(version === "blend" ? { title: blendBuilderTitles[i] } : {}), visual: builderVisuals[i], visualFrame: i === 1 ? ("none" as const) : undefined }))}
-      />
+      {version === "blend" ? (
+        // (Meina, Dec 10, approved): the builders in one viewport, named tabs on the HNSW and research sections' stage
+        // pattern, the description beside the heading from lg (split, as on the HNSW section); each visual capped near 560px wide so the tallest (the Web UI, about 365px) fits under the tab row at 1440x900.
+        (() => {
+          const visuals = [
+            builderVisuals[0],
+            <WebUi key="web-ui" maxWidth={560} />,
+            <div key="inference" className="w-[560px] max-w-full"><InferenceDiagram /></div>,
+            <CodePanel key="skills" title="Terminal" code={agentSkillsCode} language="shell" className="w-[552px] max-w-full rounded-none border-0" />,
+          ]
+          const items = blendBuilders.items.map((item, i) => ({ ...item, visual: visuals[i], visualFrame: i === 1 ? ("none" as const) : undefined }))
+          return <FeatureTabs layout="top" visual={items[0]?.visual} header={{ title: blendBuilders.title, description: blendBuilders.description, layout: "split" }} items={items} />
+        })()
+      ) : (
+        <FeatureTabs
+          layout="top"
+          header={{ title: vectorBuilders.title, description: vectorBuilders.description }}
+          items={vectorBuilders.items.map((item, i) => ({ ...item, visual: builderVisuals[i], visualFrame: i === 1 ? ("none" as const) : undefined }))}
+        />
+      )}
       <Cta layout="centered" {...(version === "blend" ? blendCta : vectorCta)} />
       <Footer variant="full" {...footer} />
       {SHOW_VERSIONS && (

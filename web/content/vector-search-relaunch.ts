@@ -243,11 +243,12 @@ export const engineCore = {
 // Execution "skips points that fail" → "keeps only the points that pass" (additive-framing), payload defined once (write-clearly);
 // Storage heading "Gridstore, TurboQuant, and Memory Tiers" → noun-led gain (headings-and-tables 1, 8; tag and detail line keep the names);
 // Indexes' extra-links mechanism left to the Filtered Search tab (linear-flow 4); "pinned/cold" said plainly (write-clearly).
+// (Meina, Dec 10, approved): Storage heading names Gridstore, after Neil's Gridstore slide.
 export const engineLayers = [
   { title: "Query", heading: "Queries Built in Stages", text: "Start a Query API call with several searches, called prefetches, each with its own vector and filter. Then fuse their results by rank or by normalized score, rescore them with a formula, or diversify them with MMR. Every search feature further down this page runs through the Query API.", link: { label: "Learn More About the Query API", href: "/documentation/search/hybrid-queries/" }, links: [{ label: "Read the Universal Query Release Notes", href: "/blog/qdrant-1.10.x/" }] },
   { title: "Execution", heading: "A Search Plan for Every Segment", text: "For a filtered query, Qdrant plans the search segment by segment: it uses the indexes on the payload, the metadata stored with each vector, to estimate how many points match. When few match, it scores them straight from the payload index; when many match, it walks the filterable HNSW graph and keeps only the points that pass the filter.", link: { label: "Learn More About Query Planning", href: "/documentation/search/search/#query-planning" }, links: [{ label: "Read the Filtered Search Guide", href: "/documentation/search-design/vector-search-filtering/" }] },
   { title: "Indexes", heading: "Filterable HNSW Built on CPUs or GPUs", text: "Qdrant indexes dense vectors with filterable HNSW, its own adaptation of HNSW for filtered search. Qdrant gives sparse vectors an exact index of their own, similar to an inverted index. It also builds the HNSW graph on GPUs with its own GPU indexing: through Vulkan on NVIDIA, AMD, or Intel GPUs when you self-host, and on AWS in Qdrant Cloud.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" }, links: [{ label: "Learn More About GPU Indexing", href: "/documentation/ops-configuration/running-with-gpu/" }, { label: "Read the Filterable HNSW Article", href: "/articles/filtrable-hnsw/" }] },
-  { title: "Storage", heading: "Storage Sized to Your Memory Budget", text: "Since 1.13, Qdrant keeps payloads and sparse vectors in Gridstore, its own key-value store. Gridstore replaced RocksDB, whose compaction caused random latency spikes. Compress vectors with TurboQuant, and use memory tiers to set what stays in RAM, such as compressed vectors kept in RAM and the originals on disk.", link: { label: "Learn More About Memory Tiers", href: "/documentation/ops-configuration/memory-tiers/" }, links: [{ label: "Read the Gridstore Article", href: "/articles/gridstore-key-value-storage/" }, { label: "Read the TurboQuant Compression Article", href: "/articles/turboquant-quantization/" }] },
+  { title: "Storage", heading: "Gridstore Storage Sized to Your Memory Budget", text: "Since 1.13, Qdrant keeps payloads and sparse vectors in Gridstore, its own key-value store. Gridstore replaced RocksDB, whose compaction caused random latency spikes. Compress vectors with TurboQuant, and use memory tiers to set what stays in RAM, such as compressed vectors kept in RAM and the originals on disk.", link: { label: "Learn More About Memory Tiers", href: "/documentation/ops-configuration/memory-tiers/" }, links: [{ label: "Read the Gridstore Article", href: "/articles/gridstore-key-value-storage/" }, { label: "Read the TurboQuant Compression Article", href: "/articles/turboquant-quantization/" }] },
   { title: "Rust Core", heading: "An Engine Written in Rust", text: "Qdrant uses Rust for memory safety and full control over memory, which keeps its footprint low. The same Qdrant engine compiles into a server binary and, as Qdrant Edge, into a library that runs inside your application.", link: { label: "Learn More About Qdrant Edge", href: "/documentation/edge/" }, links: [{ label: "Read Why Qdrant Chose Rust", href: "/blog/why-rust/" }, { label: "Read the Vector Space Day 2026 Recap", href: "/blog/vector-space-day-2026-recap/" }] },
 ]
 
@@ -441,6 +442,7 @@ export const queryCode = {
 // compression") and "5x the Default Build Speed" (blog/pipnn-faster-index-builds: 5.0x to 5.6x on the Ryzen 5 9600X) for a
 // baseline (sellucation 5), kept short for the tab row (review-lens 4); TurboQuant sentence split; ACORN leads with the gain
 // (additive-framing, sellucation 3); Relevance Feedback title unstacked (sense-of-style 4, 5), version moved forward (williams-style).
+// (Meina, Dec 10, approved): PiPNN tag "5x the Default Build Speed" → "5x Faster Index Builds"; the title names the default builder as the baseline.
 export const blendResearch = {
   title: "Research-Forward Innovation",
   description: "Each method here started as research. Qdrant built it into the engine and published the benchmark or article behind it.",
@@ -449,7 +451,7 @@ export const blendResearch = {
   rows: [
     { id: "quantization", tag: "4x to 32x Compression", title: "TurboQuant Compresses float32 Vectors up to 32x", text: "Qdrant's TurboQuant extends a rotation-based method from Google Research to production embeddings: it rotates each vector, then rounds it to the bits you pick. At 4 bits it compresses vectors 8x, at recall and speed similar to scalar quantization. At 32x, on the Quora dataset with Cohere embeddings, rescored 1-bit TurboQuant reaches 0.98 recall, against 0.94 for binary quantization.", link: { label: "Read the TurboQuant Article", href: "/articles/turboquant-quantization/" }, links: [{ label: "Learn More About Quantization Methods", href: "/documentation/manage-data/quantization/" }, { label: "Read the Vector Quantization Article", href: "/articles/vector-quantization-guide/" }] },
     // (lint, Dec 10): 0.98 vs 0.94 had no conditions and no link; it is the guide's Quora/Cohere rescored run (Recall@10, v1.20.0) → /articles/vector-quantization-guide/
-    { id: "index-building", tag: "5x the Default Build Speed", title: "PiPNN Builds HNSW Indexes Faster Than the Default Builder", text: "PiPNN builds the same HNSW graph from small overlapping groups of points. On a Ryzen 5 9600X, it built an index segment of about 1 million vectors in 16.2 s, against 84.0 s for the default HNSW builder, at equal or slightly higher recall@10. PiPNN is experimental, behind a feature flag in Qdrant 1.20.1.", link: { label: "Read the PiPNN Article", href: "/articles/faster-indexing-at-scale-with-pipnn/" } },
+    { id: "index-building", tag: "5x Faster Index Builds", title: "PiPNN Builds HNSW Indexes Faster Than the Default Builder", text: "PiPNN builds the same HNSW graph from small overlapping groups of points. On a Ryzen 5 9600X, it built an index segment of about 1 million vectors in 16.2 s, against 84.0 s for the default HNSW builder, at equal or slightly higher recall@10. PiPNN is experimental, behind a feature flag in Qdrant 1.20.1.", link: { label: "Read the PiPNN Article", href: "/articles/faster-indexing-at-scale-with-pipnn/" } },
     // (lint, Dec 10): "in preview" → experimental, behind a feature flag; machine added; link was the blog post → /articles/faster-indexing-at-scale-with-pipnn/
     // More research (Neil, Dec 10: point to the technical articles). Facts: the 1.17 release and relevance feedback
     // tutorial, the miniCOIL docs, documentation/search-patterns/vector-search-filtering (ACORN).
@@ -508,14 +510,30 @@ export const researchCode = {
 
 // Security and governance came off this page (Neil, Dec 10, 3pm: "maybe don't need security and governance on here").
 
-// Headings without a leading verb on the blended version (Neil, Dec 10, 3pm); the other versions keep theirs.
-export const blendBuilderTitles = ["The API in Your Language", "Your Data in the Web UI", "Embeddings Created in Qdrant Cloud"]
 // (Meina, Dec 10): title in her wording, overriding Neil's noun-lead rule for headlines (flagged to him). Text follows from
 // it; "in minutes" left out, no source. One ask on Blended (Daniel's one-CTA check): the Quickstart button is dropped here.
 export const blendCta = { ...vectorCta, title: "See Why Engineers Love Qdrant", description: "Start free on Qdrant Cloud and run your first vector search.", secondary: undefined }
 
+// (Meina, Dec 10, approved): the builders section in one viewport, as named tabs on the stage pattern of the HNSW and
+// research sections; one tab per tool, the agent tab added. Sources: documentation/web-ui ("manage both local and cloud
+// deployments"), documentation/inference/cloud-inference (Qdrant-hosted models free on every Managed Cloud cluster, a subset
+// on free tier), documentation/agentic-tools/skills and the qdrant/skills README (Claude Code plugin commands; Cursor,
+// OpenCode, OpenAI Codex), documentation/qdrant-mcp (Docs, Cloud and open-source servers). The header action moved into
+// the agent tab (it duplicated the eras label, sellucation 11).
 export const blendBuilders = {
   title: "Qdrant Works With the API, the Tools, and the Coding Agent You Know",  // no leading verb (Neil, Dec 10)
-  description: "In Claude Code or Codex, load Qdrant's agent skills so your agent can deploy, tune, and scale the engine.",
-  action: { label: "Browse the Agent Skills", href: "https://skills.qdrant.tech/" },
+  description: "Call Qdrant from your language, look at your data in the Web UI, create embeddings in Qdrant Cloud, and give your coding agent Qdrant's skills.",
+  items: [
+    { tag: "Client Libraries", title: "The API in Your Language", text: "Call Qdrant over REST or gRPC, or with an official client such as Python or TypeScript.", link: { label: "Learn More About the Qdrant API", href: "https://api.qdrant.tech/api-reference" } },
+    { tag: "Web UI", title: "Your Data in the Web UI", text: "Browse collections, run vector and filter queries, and inspect each point's payload and vector, on a local or a Cloud deployment.", link: { label: "Learn More About the Web UI", href: "/documentation/web-ui/" } },
+    { tag: "Cloud Inference", title: "Embeddings Created in Qdrant Cloud", text: "Create text and image embeddings inside your Qdrant Cloud cluster. Qdrant-hosted models are free on every Managed Cloud cluster, and free-tier clusters get a subset of them.", link: { label: "Learn More About Cloud Inference", href: "/documentation/inference/cloud-inference/" } },
+    { tag: "Agent Skills and MCP", title: "Qdrant Knowledge for Your Coding Agent", text: "Load Qdrant's agent skills in Claude Code, Codex, Cursor, or OpenCode, and your agent diagnoses slow search, growing memory, and poor relevance the way a solutions architect would. Connect the Qdrant MCP servers so it can also search the docs and manage Qdrant Cloud clusters.", link: { label: "Learn More About Agent Skills", href: "/documentation/agentic-tools/skills/" }, links: [{ label: "Learn More About the Qdrant MCP Servers", href: "/documentation/qdrant-mcp/" }] },
+  ] as Feature[],
 }
+
+export const agentSkillsCode = `# Claude Code: the Qdrant skills, plus the Docs and Cloud MCP servers
+/plugin marketplace add qdrant/skills
+/plugin install qdrant@qdrant
+
+# Cursor, Codex, OpenCode, and other agents
+npx skills add qdrant/skills`

@@ -37,6 +37,10 @@ export type FeatureTabsProps = SectionProps & {
   // own, with a progress line on the active one, pause while the pointer is over the section, and stop for good once
   // the reader picks one. Still for reduced motion.
   autoplay?: number
+  // autoplayDelay (proposal, PMM 2026-12-10, Meina: hold the deploy stage's rest frame first): milliseconds before the
+  // first tab lights up and the autoplay starts. No tab is current until then, or until the reader picks one. Vertical
+  // layout only; no wait for reduced motion.
+  autoplayDelay?: number
   // stage (proposal, PMM 2026-12-10, Meina: the deploy story): one visual for the whole vertical list that stays
   // mounted and takes the active tab's index, in place of each item's own visual, at its own width beside the list.
   stage?: (active: number) => React.ReactNode
@@ -66,14 +70,21 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // Features as a list on the left that switches the media on the right (2026-11-21). The active item shows its
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
-export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, stage, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, stage, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
   const tabRow = useTabRow()
   const panelId = React.useId()
   const [active, setTab] = React.useState(0)
   const [held, setHeld] = React.useState(false)
   const [hover, setHover] = React.useState(false)
   const still = useReducedMotion()
-  const playing = Boolean(autoplay) && !held && !hover && !still
+  const [waited, setWaited] = React.useState(!autoplayDelay)
+  const waiting = !waited && !held && !still
+  React.useEffect(() => {
+    if (!waiting) return
+    const t = window.setTimeout(() => setWaited(true), autoplayDelay)
+    return () => window.clearTimeout(t)
+  }, [waiting, autoplayDelay])
+  const playing = Boolean(autoplay) && !waiting && !held && !hover && !still
   React.useEffect(() => {
     if (!playing) return
     const t = window.setTimeout(() => setTab((i) => (i + 1) % items.length), autoplay)
@@ -251,7 +262,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
               <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className={cn("grid grid-cols-1 items-start gap-10 lg:gap-x-(--web-split-gap)", stage ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")}>
         <ul role="tablist" aria-orientation="vertical" className="flex flex-col border-l border-(--web-line)">
           {items.map((item, i) => {
-            const on = i === active
+            const on = i === active && !waiting
             return (
               <li key={item.title} className="relative">
                 <Node clear quiet={!on} className="absolute top-5 -left-1" />
