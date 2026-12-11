@@ -125,15 +125,18 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
   }
 
   // On topic only: space, technology, data or vectors. Nothing unrelated, even next to the astronaut.
+  // Every refusal is collected and given at once, off-topic and jester words included, so a rephrase never
+  // hits a second refusal it wasn't told about (visual designer, 2026-12-11).
+  const refusals = [];
+  const offBrand = [];
   const off = p.topic.off_topic.filter((w) => wordRe(w).test(scene));
-  if (off.length) throw new Error(`Off brand: "${off.join('", "')}". ${p.tone.rule} ${p.tone.suggest}`);
+  offBrand.push(...off);
   const boardWords = [boards.character, ...Object.values(boards.elements)].flatMap((b) => b?.keywords ?? []);
-  if (![...p.topic.keywords, ...boardWords].some((w) => wordRe(w).test(scene))) throw new Error(`Not clearly about space, technology, data or vectors. ${p.topic.rule}`);
+  if (!off.length && ![...p.topic.keywords, ...boardWords].some((w) => wordRe(w).test(scene))) throw new Error(`Not clearly about space, technology, data or vectors. ${p.topic.rule}`);
 
   // No text, no logos or brands, never Qbot or another character, no other style, no recoloring.
   // Every refusal is collected and given at once, each with what to try instead, so the person
   // can fix the request in one go (visual designer, 2026-12-11).
-  const refusals = [];
   const say = (msg, g) => refusals.push(g?.suggest ? `${msg} ${g.suggest}` : msg);
   for (const g of [p.no_text, p.no_brands, p.no_qbot, p.no_other_characters]) {
     if (!g) continue;
@@ -155,12 +158,11 @@ export function buildRequest(request, { color, style, aspect, seed, forText, siz
     const changes = st.character_changes.filter((w) => wordRe(w).test(scene));
     if (changes.length) say(`Character change: "${changes.join('", "')}". The astronaut is used exactly as on the character board: one, masculine, same suit and helmet. ${st.rule}`);
   }
-  if (refusals.length) throw new Error(refusals.join("\n"));
-
   // Tone: an explorer, never a jester. With the astronaut, also a space or technology setting.
   const tn = p.tone;
-  const jester = tn.jester_words.filter((w) => wordRe(w).test(scene));
-  if (jester.length) throw new Error(`Off brand: "${jester.join('", "')}". ${tn.rule} ${tn.suggest}`);
+  offBrand.push(...tn.jester_words.filter((w) => wordRe(w).test(scene) && !offBrand.includes(w)));
+  if (offBrand.length) refusals.unshift(`Off brand: "${offBrand.join('", "')}". ${tn.rule} ${tn.suggest}`);
+  if (refusals.length) throw new Error(refusals.join("\n"));
   if (match(scene, boards.character.keywords)) {
     const settingWords = [...p.topic.keywords, ...Object.values(boards.elements).flatMap((b) => b?.keywords ?? [])];
     let rest = scene;

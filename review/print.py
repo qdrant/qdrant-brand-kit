@@ -81,7 +81,9 @@ def download_profile(region, booth):
     folder = tempfile.mkdtemp(prefix="qd-icc-")
     path = os.path.join(folder, os.path.basename(p["url"]))
     try:
-        with urllib.request.urlopen(p["url"], timeout=60) as r, open(path, "wb") as f:
+        # color.org refuses Python's default User-Agent (HTTP 403, seen 2026-12-11): send a plain client name.
+        req = urllib.request.Request(p["url"], headers={"User-Agent": "qdrant-brand-kit-print"})
+        with urllib.request.urlopen(req, timeout=60) as r, open(path, "wb") as f:
             f.write(r.read())
         if open(path, "rb").read(40)[36:40] != b"acsp":  # every ICC profile has this signature at byte 36
             raise ValueError("the file isn't an ICC profile")
@@ -489,7 +491,8 @@ def main():
                     "spec: overrides the format's minDpi, the vendor wins (visual designer, 2026-11-26)")
     ap.add_argument("--hidden-bottom", type=float, help="mm at the bottom that won't be seen (roll-up base)")
     ap.add_argument("--icc", help="the printer's CMYK profile (.icc), from the spec. Always wins over --profile")
-    ap.add_argument("--profile", choices=["europe", "us"], help="booths only: where it's printed. When the spec names no "
+    ap.add_argument("--profile", choices=["europe", "us"], help="where it's printed (every print format since "
+                    "guidelines/print/ section 1, 2026-12-11; was booths only). When the spec names no "
                     "profile, downloads PSO Coated v3 (europe) or GRACoL 2013 (us) from color.org at run time "
                     "(booths.tokens.json color.profiles), never stored in the repo (guidelines/print/booths.md section 7). "
                     "With --icc, the vendor's profile is used and this only picks the region's rich black, if "
@@ -527,9 +530,9 @@ def main():
         bg = booth["background"]
         a.pattern_dpi = min(a.pattern_dpi or bg["maxDpi"]["$value"], bg["maxDpi"]["$value"])
         a.paint_dpi = a.paint_dpi or bg["paintDpi"]["$value"]
-    if a.profile and not booth:
-        sys.exit("--profile is for booths only (guidelines/print/booths.md section 7): for anything else, use the "
-                 "printer's profile with --icc.")
+    # Every print format may use the region's standard profile when the printer's spec names none
+    # (guidelines/print/ section 1, visual designer, 2026-12-11). The profiles live in booths.tokens.json.
+    profiles = booth or json.load(open(os.path.join(REPO, "guidelines", "print", "booths.tokens.json")))
     from_spec = []
     trim = mm_pair(a.trim) if a.trim else fmt.get("trim")
     if a.trim: from_spec.append("finished size")
@@ -690,7 +693,7 @@ def main():
     # The profile: the vendor's (--icc) always wins; for a booth whose spec names none, the region's from color.org.
     icc, icc_name, icc_tmp = a.icc, os.path.basename(a.icc) if a.icc else "", None
     if not rgb_only and not a.icc and a.profile:
-        icc, icc_name, dl_note = download_profile(a.profile, booth)
+        icc, icc_name, dl_note = download_profile(a.profile, profiles)
         if icc:
             icc_tmp = os.path.dirname(icc)
             icc_name += f" ({'Europe' if a.profile == 'europe' else 'US'}, downloaded from color.org)"

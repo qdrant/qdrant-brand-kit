@@ -25,6 +25,8 @@ Decided by the visual designer on 2026-11-04.
 | **Pattern only** | Sales, and guide or docs downloads (with the light card) |
 | **Headshots** | Speaker announcements (webinar, talk, panel) |
 
+**A photo the person supplies** (a team, offsite or event photo; visual designer, 2026-12-11): only when they ask for it specifically, never offered. It's the main visual on its own (no Qbot, no generated image, no second hero), the text on its calmest part, and every check still passes (contrast first). Never a stock, downloaded or placeholder photo.
+
 **Technical article hero (898×300): no question, the image alone** (visual designer, 2026-12-11). A technical article hero is a new space image from Design Lab, with **no text, no logo, no pattern and no Qbot**. Read the article only to choose the scene: one concrete idea from its content ([`brand-assets/imagery/guidance/images.md`](../brand-assets/imagery/guidance/images.md)), never its title on the image. Make something else (a pattern, a partner lockup) only when the person asks; the title is never on the image, even when asked, since the page shows it above (offer a link preview with the title instead). A "hero" request with a `qdrant.tech/articles/` link is a technical article hero; a `qdrant.tech/blog/` link is a blog hero (visual designer, 2026-12-11). The image is built with `build-prompt.mjs --article-hero` and trimmed to 898×300 ([`brand-assets/imagery-scifi/for-text.md`](../brand-assets/imagery-scifi/for-text.md)). Blog heroes (916×458) are not covered by this rule.
 
 **Print** asks different questions (the vendor's spec, and for large formats where the piece hangs or stands and what covers it): see [`print/`](print/) section 1.
@@ -282,7 +284,8 @@ Every crop is editorial, never accidental.
 ## 10. One creative, many sizes
 
 - **Suggest:** when the same creative goes to several sizes or channels, use the **same pattern and colorway** in all of them, so they read as one.
-- Carousels and campaigns have no rule yet. Each asset can pick its own pattern within the tone.
+- **Carousels** (visual designer, 2026-12-11): the person picks, in the first pop-up: **one pattern in each slide** (the default, recommended) or one pattern running across all the slides; and the logo **on every slide** or on the cover only. Every slide uses the same colorway and the same text sizes.
+- Campaigns have no rule yet. Each asset can pick its own pattern within the tone.
 
 ## 11. Composition
 

@@ -27,11 +27,16 @@ The process should feel seamless: they ask, they get visuals.
   11. A title much longer than 10 words: ask once whether to shorten it, in the first pop-up (`guidelines/README.md` section 9). If they keep it, keep it (section 4) (visual designer, 2026-12-11).
   12. Printed pieces with a call to action (a button, "Book a Demo", "Register"): the link for the QR code, which replaces the button in print (`guidelines/print/README.md` section 5). Never invent it (visual designer, 2026-12-11).
   13. The request asks for something the brand rules don't allow (see "When the request breaks a rule" below).
+  14. The piece needs a new image and Design Lab isn't connected: ask them to get access to Design Lab (section 6) (visual designer, 2026-12-11).
+  15. Carousels only: one pattern in each slide (Recommended) or one across all of them, and the logo on every slide or the cover only, in the first pop-up (`guidelines/README.md` section 10) (visual designer, 2026-12-11).
+  16. Copy in a language other than English: ask in the first pop-up whether to keep their capitalization or use Title Case, and, if a word is too long for the title, whether to shorten it or break it with a hyphen. The tool is made for English; other languages are the person's call (visual designer, 2026-12-11).
 - **Take everything else from the repo's rules:** tone, pattern, layout, mask and every fix. Don't ask design questions or ask the person to confirm your choices.
 - **Where the repo offers options** (small display units, a `both` or unset `textMask`), the person picks: show every option together, with the recommended one marked (section 7).
 - **The output is the contact sheet and the images.** At most one short line, like: 'Here's your LinkedIn post.' Don't explain your choices or say what you'd change: the person decides, and asks for changes if they want any.
 - **Fix problems quietly.** Only mention a problem if it needs the person. Something the person asked for and didn't get is not a quiet fix: say it (below).
 - **Never mention cost or money.**
+- **No animation in v1** (visual designer, 2026-12-11): GIFs and video aren't covered by the brand rules yet. Say so in one short line and offer the still.
+- **Fonts: Mona Sans only.** If the copy has characters Mona Sans doesn't have (Japanese, Chinese, Arabic…), say so in one short line; never swap in another font (visual designer, 2026-12-11).
 
 **How to ask: in the pop-up, with as few pop-ups as possible.**
 - Use your question pop-up tool: `AskUserQuestion` in Claude, `request_user_input` in Codex (or whichever question tool your app has). One pop-up can hold up to 4 questions, and the person answers them one after another, so put every question you can ask now into the same pop-up. Only start a new pop-up for questions that depend on an earlier answer.
@@ -81,7 +86,7 @@ Nobody keeps a copy. Clone it fresh, once per chat, into a temporary folder in y
 - **While working:** everything (pages, images, drafts, contact sheets) stays in a temporary folder in your workspace. Use absolute paths. Keep earlier rounds as `_v2`, `_v3`; never overwrite one.
 - **Delivering:** give the finished images in the chat, ready to download. Save them to the person's computer only if they ask, into the folder they name (suggest `~/qdrant-creatives/`, no subfolders). Ask for folder access only then.
 - Final file names: `<slug>_<channel>-<WxH>.png`, like `hybrid-search-webinar_linkedin-post-1200x627.png`. `<slug>` is 2 to 5 lowercase words from the title, joined by hyphens. Later rounds add `_v2`, `_v3`.
-- Channel names: `linkedin-post`, `linkedin-ad`, `linkedin-banner`, `google-responsive`, `google-banner`, `square`, `story`, `blog-hero`, `article-hero`, `link-preview`, `deck`. For any other channel, a short lowercase name.
+- Channel names: `linkedin-post`, `linkedin-ad`, `linkedin-banner`, `google-responsive`, `google-banner`, `square`, `story`, `blog-hero`, `article-hero`, `link-preview`, `deck`, `carousel-<n>`, `youtube-thumbnail`, `email-header`, `x-post`, `x-header`, `linkedin-company-cover`. For any other channel, a short lowercase name.
 - Changes in a later chat: earlier drafts are gone, so rebuild from the final image and the repo.
 
 ## 2. Read the repo first
@@ -155,7 +160,14 @@ Platform sizes, not brand rules. If the repo names a size for a channel (`guidel
 | Link preview | 1200×630 (qdrant.tech's og:image size) |
 | Slide deck | 1920×1080 |
 
-For any other channel, look up the size online, preferring the platform's own spec page.
+| Carousel (Instagram, LinkedIn) | 1080×1350 per slide (stop 15) |
+| YouTube thumbnail | 1280×720 |
+| Email header | 600×200 |
+| X post | 1200×675 |
+| X header | 1500×500 (`guidelines/layout/README.md`, Other profile headers) |
+| LinkedIn company page cover | 1512×256 (LinkedIn's current size; older lists say 1128×191) |
+
+Make any size or format the person asks for (visual designer, 2026-12-11). For a channel not listed, look up the size online, preferring the platform's own spec page, and keep text and the logo off what the platform covers or crops (`guidelines/layout/README.md`, Any other size).
 
 ## 6. A new image
 
@@ -187,7 +199,7 @@ Use the **Qdrant Design Lab connector** (an MCP server: a connector in Claude, a
 
 **Technical article hero (898×300).** Build with `node brand-assets/imagery-scifi/scripts/build-prompt.mjs "<the scene>" --article-hero`, generate, and review as above. Mark the whole composition with `scripts/suggest-subject.py` and look at its preview: the box covers the astronaut and what he holds or works with; the ground, and a planet or moon that is the setting behind him, may run off the frame (visual designer, 2026-12-11). Then trim with `python3 scripts/crop-set.py <image> --subject x,y,w,h --sizes 898x300 --no-text --out <folder> --name <slug>`. If the trim fails (the subject touches the edge), generate again. Show the trimmed image only: no contact sheet, no render or `check.py`, since there's no layout.
 
-If the connector isn't connected, say in one short line how to connect it: in Claude, Settings > Connectors > Add custom connector, URL `https://qdrant-design-lab.vercel.app/api/mcp`, signed in with your Qdrant Google account; in Codex, an `[mcp_servers.design-lab]` entry with that `url`, then `codex mcp login design-lab`.
+If the connector isn't connected, stop and ask them to get access to Design Lab (visual designer, 2026-12-11). In one short line, how to connect it: in Claude, Settings > Connectors > Add custom connector, URL `https://qdrant-design-lab.vercel.app/api/mcp`, signed in with your Qdrant Google account; in Codex, an `[mcp_servers.design-lab]` entry with that `url`, then `codex mcp login design-lab`.
 
 ## 7. Make, judge, check, then show
 
@@ -210,7 +222,7 @@ Stickers and booths don't use this section: go to section 9 or 10. If the person
 
 1. **The first pop-up** holds the printer's spec, the look (section 3), the copy if it's missing and the QR code's link if the request has a call to action, in as few pop-ups as possible.
 2. **The printer's spec first.** Ask for the printer's spec sheet in that pop-up (option: 'I'll attach it in chat'). Take the format, size, bleed, safe area, folds, color profile and file type from it. If they don't have it, follow `guidelines/print/README.md` section 1.
-3. **Ghostscript:** if `gs` is missing where you're working, run the export in a cloud session (Claude Code on the web or a Codex cloud task). Never ask anyone to install it on their computer.
+3. **Ghostscript:** if `gs` is missing where you're working, install it yourself if you can. If you can't, ask the person to install it, with the one command for their computer (`brew install ghostscript` on a Mac, `apt install ghostscript` on Linux), and wait. Everything delivered for print is print-ready: no drafts, no RGB stand-ins (visual designer, 2026-12-11); replaces "run it in a cloud session, never ask anyone to install it").
 4. **Images:** before generating or placing any image (space imagery or Qbot), check it against the image rules in `guidelines/print/` section 5. If the repo says it's not doable, say so in one line and offer what the repo offers instead.
 5. **Build** the page, then export with `review/print.py`, passing the preset and every value from the printer's spec (`review/README.md`, Print).
 6. **Fix** everything `print.py` and `check.py` fail, in the order `guidelines/print/` gives. Anything the repo calls a hard stop is never shown or delivered. Only show options that pass every hard rule.
