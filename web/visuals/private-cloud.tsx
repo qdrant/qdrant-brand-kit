@@ -8,10 +8,10 @@ import { OnPremise } from "./diagrams/on-premise"
 // current documentation.
 
 // The hero: your applications querying a Qdrant cluster in your own Kubernetes, all inside your infrastructure, with
-// no connection to Qdrant Cloud (docs: private-cloud). Taller on phones, so the cluster stays readable.
+// no connection to Qdrant Cloud (docs: private-cloud). Taller on phones, so the cluster stays readable; 52px taller than 4:1 for the Qdrant Cloud band above the perimeter (proposal, PMM 2026-12-11).
 export function PrivateCloudHero() {
   return (
-    <DiagramFrame width={1200} aspect="4 / 1" className="max-sm:aspect-[3/2]!">
+    <DiagramFrame width={1200} aspect="1200 / 352" className="max-sm:aspect-[4/3]!">
       <OnPremise />
     </DiagramFrame>
   )
