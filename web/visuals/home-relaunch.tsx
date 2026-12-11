@@ -10,6 +10,7 @@ import { ASSETS } from "../lib/assets"
 import { CodePanel } from "../lib/code-panel"
 import { Icon } from "../lib/icon"
 import { heading } from "../lib/type"
+import { threeVisual } from "../patterns/explorations/three"
 import { MonoImage } from "../lib/mono-image"
 import { tabClass } from "../lib/tabs"
 import { useReducedMotion } from "../lib/use-reduced-motion"
@@ -527,6 +528,37 @@ export function FilterableHnswSteps() {
         <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-(--web-tone-teal-fg)" />city: London</span>
         <span>Schematic</span>
       </div>
+    </div>
+  )
+}
+
+// (Meina, Dec 11, proposal for the design lead): the walk in 3D, the marketing designer's filterable HNSW scene
+// (patterns/explorations/three/filtered-route.tsx, 2026-11-29) on the shared three.js stage: three graph layers,
+// filled points match the filter, the computed route skips non-matching neighbors and drops layer by layer to a match.
+// Behind an option switch with the three-panel schematic until a pick.
+const FilteredRoute3D = threeVisual(() => import("../patterns/explorations/three/filtered-route"))
+export function FilterableHnsw3D() {
+  return (
+    <div role="img" aria-label="Filterable HNSW in 3D: a stack of graph layers, sparse at the top; points that match the filter are filled, the rest hollow; the search starts at the top layer's entry point, skips neighbors that fail the filter, and drops layer by layer to a matching result." className="relative aspect-[4/3] w-[552px] max-w-full">
+      <FilteredRoute3D />
+    </div>
+  )
+}
+export function FilterableHnswOptions() {
+  const options = [
+    { label: "3D walk", node: <FilterableHnsw3D /> },
+    { label: "Panels", node: <FilterableHnswSteps /> },
+  ]
+  const [pick, setPick] = React.useState(0)
+  return (
+    <div className="flex w-[552px] max-w-full flex-col">
+      <div className="flex items-center gap-1 border-b border-dashed border-(--web-line) px-2 py-1.5 text-xs">
+        <span className="mr-1 font-mono text-(--web-scene-label) uppercase">Option</span>
+        {options.map((o, i) => (
+          <button key={o.label} type="button" onClick={() => setPick(i)} className={tabClass(i === pick, "px-2 py-1 text-xs")}>{o.label}</button>
+        ))}
+      </div>
+      {options[pick]!.node}
     </div>
   )
 }

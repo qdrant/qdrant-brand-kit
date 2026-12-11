@@ -24,7 +24,7 @@ import { InferenceDiagram, WebUi } from "../visuals/home"
 import {
   CompressionInAction,
   FilterCode,
-  FilterableHnswSteps,
+  FilterableHnswOptions,
   FlipVisual,
   GridstoreInAction,
   PipnnInAction,
@@ -82,7 +82,7 @@ export function VectorSearchRelaunchPage() {
     // published ingestion result.
     gridstore: <GridstoreInAction />,
     "query-cut": <QueryCutInAction />,
-    "filterable-hnsw": <FilterableHnswSteps />,
+    "filterable-hnsw": <FilterableHnswOptions />,
     // (Meina, Dec 11): TurboQuant shows only its in-action face, no code.
     quantization: <CompressionInAction />,
     "index-building": tabVisuals[5],
