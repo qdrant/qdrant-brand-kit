@@ -39,10 +39,10 @@ These rules are written for creatives. [`design-system/AGENTS.md`](design-system
 
 They're the brand's defaults, not a wall (visual designer, 2026-12-11): a person can override one for their creative. The agent says it doesn't follow the guidelines, offers the on-brand way, and if they still want it makes theirs next to the on-brand one, marked off-brand ([`skills/qdrant-creative/SKILL.md`](skills/qdrant-creative/SKILL.md), "When the request breaks a rule"). Never overridden: made-up content, changing or redrawing a logo, a placeholder logo or photo, a downloaded photo, and text that fails contrast. A partner's logo comes from a trusted source, without asking (the partner's own brand or press page first, then a logo library such as Brandfetch; the official file, never one redrawn, traced or recolored by hand, and the source said in one line; visual designer, 2026-12-11).
 
-- Invent content (copy, dates, speakers, links). Write copy only when asked.
+- Invent content (copy, dates, speakers, links). Write copy only when asked. Never add an eyebrow or label the person didn't ask for ([`guidelines/`](guidelines/) section 11, rule 3, 2026-12-14).
 - Change an approved pattern, the logo or an approved part. Never redraw them.
 - Use Bold for titles, right-align text, mix alignments, or use more than two text sizes outside the headshot parts and the card body in cards ([`primitives/typography/`](primitives/typography/), 2026-12-11).
-- Put Qbot with headshots or with a generated image, or use two heroes.
+- Put Qbot with headshots or with a generated image, or use two heroes. Qbot is always the transparent PNG, never drawn into an AI-generated image or scene ([`brand-assets/mascot/`](brand-assets/mascot/), 2026-12-14).
 - Put Qbot between text blocks or over text, the logo or the button, or cut its face ([`guidelines/`](guidelines/) section 6). Never give Qbot a glow or drop shadow, in any medium (visual designer, 2026-12-10): use the plain PNG with `.qd-mascot` from `brand-assets/mascot/3d/mascot.css`.
 - Use an icon that isn't from Lucide, or put an icon in a button ([`brand-assets/icons/`](brand-assets/icons/)).
 - Use red as a background without the person's yes.

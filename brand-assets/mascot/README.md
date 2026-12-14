@@ -10,6 +10,8 @@ Qbot, the Qdrant mascot. Two styles, each a handoff package with its own README.
 ## Shared rules
 
 - **Transparent PNG only.** One generation per new pose. Approved poses are free to download.
+- **Must: Qbot is always the transparent PNG** (visual designer, 2026-12-14): an approved pose, or a new pose made with the mascot's prompt pack, placed as its own layer. Never put Qbot into an AI-generated image or scene (a space image, a realistic environment, a background generated around it), and never ask an image tool to draw Qbot somewhere.
+- **Anywhere a transparent PNG fits** (visual designer, 2026-12-14): creatives on a pattern or a plain background, decks and presentations, diagrams, docs. The approved poses and new poses alike.
 - **Never mix styles.** 3D generations use 3D references only, 2D generations use 2D references only.
 
 ## Notes
