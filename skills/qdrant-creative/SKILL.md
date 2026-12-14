@@ -31,6 +31,7 @@ The process should feel seamless: they ask, they get visuals.
   14. The piece needs a new image and Design Lab isn't connected: ask them to get access to Design Lab (section 6) (visual designer, 2026-12-11).
   15. Carousels only: one pattern in each slide (Recommended) or one across all of them, and the logo on every slide or the cover only, in the first pop-up (`guidelines/README.md` section 10) (visual designer, 2026-12-11).
   16. Copy in a language other than English: ask in the first pop-up whether to keep their capitalization or use Title Case, and, if a word is too long for the title, whether to shorten it or break it with a hyphen. The tool is made for English; other languages are the person's call (visual designer, 2026-12-11).
+  17. Just a Qbot (section 11): only the emotion, when the request names none.
 - **Take everything else from the repo's rules:** tone, pattern, layout, mask and every fix. Don't ask design questions or ask the person to confirm your choices.
 - **Where the repo offers options** (small display units, a `both` or unset `textMask`), the person picks: show every option together, with the recommended one marked (section 7).
 - **The output is the contact sheet and the images.** At most one short line, like: 'Here's your LinkedIn post.' Don't explain your choices or say what you'd change: the person decides, and asks for changes if they want any.
@@ -264,3 +265,13 @@ Any request for booth graphics (back wall, counter, cabinet, header, booth banne
 4. **Three draft previews** of each wall in three of the six booth looks, with the guides drawn on them (`booths.md` sections 1 and 3). The person picks one.
 5. **The final render** of the picked draft only, with `review/print.py` (`review/README.md`, Booths), then the checks in `booths.md` section 8. A file that fails a hard stop is never delivered.
 6. **Deliver** only the final PDF for each piece, with one short line. For the first five booths, or a new vendor, or a 👀 in the checks, ask the person to have a designer check the proof before it goes to the vendor (`booths.md` section 1).
+
+## 11. Just a Qbot
+
+A request for Qbot alone, not a creative ('a Qbot waving', 'the curious Qbot', 'Qbot for my slide', 'a Qbot PNG') (visual designer, 2026-12-14). Sections 3 to 5 and 7 don't apply: no main visual, channel, color or copy question, no pattern, no text, no logo.
+
+1. **Read only** `brand-assets/mascot/README.md`, `brand-assets/mascot/3d/README.md` and `brand-assets/mascot/3d/mascot.config.json`. Sparse-checkout `brand-assets/mascot/3d/` only.
+2. **The emotion.** Qbot comes in 13 emotions: happy, cheerful, excited, playful, proud, friendly, loving, curious, focused, confused, neutral, sad and angry (`mascot.config.json`, `emotions`). Use the one the request names, or the one its words point to ('celebrating' is excited, 'for a debugging talk' is confused, following `mood_groups.context`). When it names none, ask in one pop-up, 'Which Qbot?', with **Happy (Default)**, **Excited**, **Curious** and **Focused**; the pop-up's own field takes any other emotion. Sad and angry only when the person names them (`mood_groups.on_request_only`).
+3. **An approved pose first:** `node brand-assets/mascot/3d/scripts/build-prompt.mjs --approved <emotion>` returns the approved PNG, with nothing generated. 'Helpful' is an approved pose too.
+4. **A new pose only when the request asks for one** the approved poses don't have (an action: waving, presenting, at a laptop, holding a trophy): build it with `--pose <preset>` or `--custom "..."`, plus `--emotion` when one is named or asked, then send, review and finish it as section 6, "A new Qbot pose", says.
+5. **Deliver** the transparent PNG, named like `qbot-<emotion>.png` or `qbot-<pose>-<emotion>.png`, with one short line: 'Transparent PNG, ready for slides, diagrams or docs.' Never a glow, shadow, background or pattern. If the request also asks for a creative or a background, it's a creative with Qbot as the main visual (section 3), not this section.
