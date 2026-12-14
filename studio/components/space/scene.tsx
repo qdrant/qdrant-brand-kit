@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
-// The shared engine for the Space page's canvas and WebGL scenes (an exploration, Step 9). Every scene:
-// - reads its colors from the --sp-* variables in app/space/space.css, so it follows the theme;
+// The shared engine for the Visuals page's canvas and WebGL scenes (an exploration, Step 9). Every scene:
+// - reads its colors from the --sp-* variables in app/visuals/space.css, so it follows the theme;
 // - draws only while it's on screen and the tab is visible;
 // - draws one still frame when the visitor prefers reduced motion;
 // - gets the pointer, relative to the canvas, from the element around it.
@@ -275,7 +275,7 @@ void main() { gl_Position = vec4(position, 0.0, 1.0); }`
 //   uniform vec2 u_pointer;  the pointer in device pixels (y up), or (-1, -1) when it's away
 //   uniform float u_dpr;     device pixels per CSS pixel
 //   uniform vec3 u_c0 ...    the palette colors listed in `colors`, in order
-// Browsers keep about 16 WebGL contexts alive at once, and the Space page shows more shaders than that, so a
+// Browsers keep about 16 WebGL contexts alive at once, and the Visuals page shows more shaders than that, so a
 // shader holds its context only while it's on screen or near it, and gives it back when it scrolls away.
 export function SceneShader({
   fragment,

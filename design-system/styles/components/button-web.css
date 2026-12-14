@@ -52,6 +52,13 @@
     inset 0 1px 0 0 color-mix(in oklab, var(--qd-ui-button-edge-color) calc(4% * var(--qd-ui-button-edge-strength)), transparent),
     inset 0 0 0 1px color-mix(in oklab, var(--qd-ui-button-edge-color) calc(6% * var(--qd-ui-button-edge-strength)), transparent),
     inset 0 0 0 1px color-mix(in oklab, var(--qd-ui-button-edge-color) calc(10% * var(--qd-ui-button-edge-strength)), transparent);
+  /* The secondary button's raised surface: the same, its edges scaled by --qd-ui-button-secondary-edge (1 here, so
+     nothing changes; the website sets it lower for a subtler edge, web.css, 2026-12-10). */
+  --qd-ui-button-raised-secondary:
+    var(--qd-ui-button-drop),
+    inset 0 1px 0 0 color-mix(in oklab, var(--qd-ui-button-edge-color) calc(4% * var(--qd-ui-button-edge-strength) * var(--qd-ui-button-secondary-edge, 1)), transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--qd-ui-button-edge-color) calc(6% * var(--qd-ui-button-edge-strength) * var(--qd-ui-button-secondary-edge, 1)), transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--qd-ui-button-edge-color) calc(10% * var(--qd-ui-button-edge-strength) * var(--qd-ui-button-secondary-edge, 1)), transparent);
 }
 /* The shadow under, by theme (never in the block above, or a [data-context] inside a light section would
    reset it to dark). Its color, and the edge color and strength, are in button.css, shared with the

@@ -79,7 +79,7 @@ export function WithWithout({
         <FitColumn column={avoid} kind="avoid" />
       </div>
       {(note || action) && (
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           {note && (
             <p className={cn(type.small, "flex items-center gap-3")}>
               <IconTile name="Info" size="sm" />

@@ -95,7 +95,7 @@ function row(
   if (opacity <= 0) return
   ctx.save()
   ctx.globalAlpha = opacity
-  chipGround(ctx, p, { x, y: y - 12, w: width, h: 24 })
+  chipGround(ctx, p, { x, y: y - 12, w: width, h: 24 }, { lit: true })
   ctx.restore()
   ctx.save()
   ctx.globalAlpha = opacity

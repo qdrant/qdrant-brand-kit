@@ -54,6 +54,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css (--web-split-gap)",
       },
       {
+        title: "Content under a rule starts as far from it as the section ends",
+        text: "Where a rule splits a section (the home page's Filter, Fuse, and Rerank band over its rows of diagrams), what's under it starts as far below the rule as the section's own padding, so the first diagram sits as far from the rule as the last one from the section's bottom line, measured on the diagram cards. 48 and 64px left the first diagram too close to the rule.",
+        decided: "Design lead, 2026-12-11",
+        source: "web/sections/feature-rows.tsx",
+      },
+      {
         title: "Pages are built from the library",
         text: "A page is made of the library's sections, with its copy in a content file and real visuals (product screens, diagrams) passed to the sections' visual slot. If a page needs something a section can't do, add it to the section as a prop or a slot, so every page gets it. Never a page-only section.",
         decided: "Design lead, 2026-11-22",
@@ -306,7 +312,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A check is teal, for success",
-        text: "Every check mark on the website is teal, the sign of success: bare, like a pricing tier's or a comparison table's included item and a copy button once it has copied, in the teal tone's icon color (--web-success: teal-400 on dark, teal-600 on light), or on a tile, in the teal tone (a bento's checklist, a case for, security's checklist). Never indigo or another family, whatever the set's tone around it. Red stays the X of what's wrong or against.",
+        text: "Every check mark on the website is teal, the sign of success: bare, like a pricing tier's or a comparison table's included item and a copy button once it has copied, in the teal tone's icon color (--web-success: teal-400 on dark, teal-600 on light), or on a tile, in the teal tone (a bento's checklist, a case for, security's checklist). The homes' compact bento keeps its checks bare, at its 14px text's size, with no tile, and its items 4px apart, as its list is a small paragraph (design lead, 2026-12-12). Never indigo or another family, whatever the set's tone around it. Red stays the X of what's wrong or against.",
         decided: "Design lead, 2026-12-04",
         source: "web/styles/web.css (--web-success)",
       },
@@ -322,6 +328,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "The primary action is the design system's primary button (amaranth). A secondary action is its secondary button, white on light. Beside a secondary, the primary always comes first: on the left, and on top when the buttons stack on phones, whichever order the page passes them in (design lead, 2026-12-05; ActionGroup). The navbar keeps its own order, its primary ending the bar.",
         decided: "Design lead, 2026-11-21; the primary first, 2026-12-05",
         source: "design-system/styles/components/, web/lib/link-button.tsx (ActionGroup)",
+      },
+      {
+        title: "A button beside text aligns to the bottom",
+        text: "Wherever a button or a group of buttons sits on the right and text on the left, the button aligns to the bottom of the text, on its last line, never centered on it or at its top: a section header with its action on the right, a call to action on one line, a promo strip, a note with its action, a header band with its button on the right. Where they stack, on phones, the button goes under the text as usual.",
+        decided: "Design lead, 2026-12-10",
+        source: "web/lib/section-header.tsx, web/sections/cta.tsx, promo-banner.tsx, with-without.tsx, feature-rows.tsx",
       },
       {
         title: "Sign up, contact and log in take the brand's color, one at a time",
@@ -447,7 +459,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Logo grids answer the pointer",
-        text: "In a grid of customer logos, every logo turns to the text color on hover. A logo with a case study is a link: the whole cell is clickable with the hand cursor, and on hover an arrow appears in its top-right corner and a subtle indigo light rises from the bottom (the arrow only on hover, and no label, since 2026-11-26). The wall (kept 2026-12-01) is a denser grid, six across, for a customers page or a long home page: a short heading in the h6 style on the left and See more customers on the right above it, its logos in one muted color that turn to their own colors on hover. The marquee (kept 2026-12-01) shows more logos in the space of one row: it drifts left at 60s a lap, fades into the rails at both ends, and holds still under the pointer and for reduced motion. A logo grid's cells hold only logos, never a link like See more customers, and it never shows an empty cell: its logos fill its rows (the home page shows twelve: six across, three on tablets, two on phones, with Zscaler left out of the site's thirteen), and where a row comes up short at some width, the last cell spans the rest of it (2026-12-01; until then the grid's last cell was See more customers). Private Cloud's grid is two rows of eight from xl (four across below), sixteen of the site's seventeen logos with HRS Group left out, under the wall's short heading with See more customers on its right (2026-12-09). Result cards show the customer's logo, not its name, and link to the case study.",
+        text: "In a grid of customer logos, every logo turns to the text color on hover. A logo with a case study is a link: the whole cell is clickable with the hand cursor, and on hover an arrow appears in its top-right corner and a subtle indigo light rises from the bottom (the arrow only on hover, and no label, since 2026-11-26). The wall (kept 2026-12-01) is a denser grid, six across, for a customers page or a long home page: a short heading in the h6 style on the left and See more customers on the right above it, its logos in one muted color that turn to their own colors on hover. The marquee (kept 2026-12-01) shows more logos in the space of one row: it drifts left at 60s a lap, fades into the rails at both ends, and holds still under the pointer and for reduced motion. A logo grid's cells hold only logos, never a link like See more customers, and it never shows an empty cell: its logos fill its rows (the home page shows twelve: six across, three on tablets, two on phones, with Zscaler left out of the site's thirteen), and where a row comes up short at some width, the last cell spans the rest of it (2026-12-01; until then the grid's last cell was See more customers). Private Cloud's grid is two rows of eight from xl (four across below), sixteen of the site's seventeen logos with HRS Group left out, under the wall's short heading with See more customers on its right (2026-12-09). Result cards show the customer's logo, not its name, and link to the case study. The customers' results show their logos in the primary text color, in cells, cards and the slider alike, not muted and with no change on hover (2026-12-12).",
         decided: "Design lead, 2026-11-26; Private Cloud's rows of eight 2026-12-09",
         source: "web/sections/logo-cloud.tsx, web/sections/stats.tsx",
       },
@@ -518,10 +530,22 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/tone.tsx, web/sections/security-compliance.tsx, web/sections/with-without.tsx",
       },
       {
+        title: "A bento tile's link reads as its text's next line",
+        text: "In the compact bento on the home pages, a tile's arrow link is the size of the tile's paragraph or checklist, 14px with the same line height, and sits 8px under it, as one more line, under a paragraph or a checklist alike. It isn't pushed to the tile's bottom or set apart at 16px.",
+        decided: "Design lead, 2026-12-12",
+        source: "web/sections/bento.tsx",
+      },
+      {
         title: "A tall checklist tile ends in a pattern",
         text: "When a bento's checklist tile is taller than its list, Pixel drift fills its bottom half, faded up into the list, so the space isn't empty. A pattern in a card fades only toward the card's text, to keep it clear; the card's edge with no text keeps the pattern full, with no shade over it (2026-12-01).",
         decided: "Design lead, 2026-11-26 and 2026-12-01",
         source: "web/sections/bento.tsx",
+      },
+      {
+        title: "Alternate cards and cells down a page",
+        text: "Cards (Plate: a raised fill, a 1px edge, rounded corners) and cells (a hairline grid on the rails' lines, with no fill) are the two ways to set a group of items. A page alternates them, so it doesn't read as one long stack of boxes, or as one long sheet of lines. Choose by the content first. A card is a frame for something drawn or shown: a diagram, an illustration, a product screen, code, a demo with tabs, a quote, so these are always cards, whatever their neighbors are. A cell holds parallel text: an icon with a title and a line, a figure, a fact, a customer's result, a logo, a step. Then look at the sections around it: text items next to a section of diagram or illustration cards take cells (FeatureGrid appearance=\"cells\", Stats layout=\"cells\"), and next to a section of cells they can take cards. Never three sections of the same kind in a row, and two in a row only when the content leaves no choice. Before building a page, list its sections as card or cell, and change the ones that can change, never the cards that frame a visual. One section keeps one kind: its items are all cards or all cells, except a section whose cards frame visuals beside a list of points, like the Enterprise bento. Hero, CTA, footer, bands and plain text count as neither. The relaunch home pages (Home A and C) show it: the logo grid in cells, Why Qdrant's diagrams in cards, Deploy Qdrant Anywhere in cells, the Enterprise tiles in cards, the customers' results in cards that slide, three in view (the design lead's exception, 2026-12-12: a carousel on every home; in cells before), the testimonials in cards.",
+        decided: "Design lead, 2026-12-11",
+        source: "web/pages/home-relaunch.tsx",
       },
       {
         title: "Cells sit on a section's lines",
@@ -590,6 +614,18 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/plate.tsx",
       },
       {
+        title: "Quotation marks take the quote's color",
+        text: "A quote's opening and closing marks are set in the same color as the quote's text, on every quote on the website, never in indigo or another accent.",
+        decided: "Design lead, 2026-12-10",
+        source: "web/sections/testimonials.tsx (Quoted)",
+      },
+      {
+        title: "A clickable card's edge lights on hover",
+        text: "A card that opens something as a whole (a resource, an integration, a demo, a customer's story, a menu's featured link) answers the pointer with its edge: on hover the 1px edge rises from the rails' line (the text color at 8%) to the text color at 18%, in 150ms (the secondary text color and then 24% were tried the same day and read too strong), and its fill steps one level lighter: neutral-925 on dark (the card is a mix just under it), neutral-850 in a raised band; on light the card is already white and stays. The whole card reads as one target. Its title and arrow keep their own hover. A card that only holds a link, like a testimonial with its Read Case Study link, keeps its edge. Plate gives it to every card that is a link, and to a card a link opens as a whole when it's marked interactive.",
+        decided: "Design lead, 2026-12-10",
+        source: "web/lib/plate.tsx, web/styles/web.css (.web-plate-link)",
+      },
+      {
         title: "What isn't built yet has a dashed edge",
         text: "A card for work that isn't real yet, like a roadmap's planned stage, keeps the plate's fill and shadow with its edge dashed: 4px dashes 8px apart, on the spacing scale (a step wider than a browser's dashed border, 3px apart), in the stronger line (--web-line-strong) so the dashes read. What's being built now, or shipped, keeps the solid edge.",
         decided: "Design lead, 2026-12-05",
@@ -606,6 +642,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "Every newsletter sign-up (the Newsletter band, the footer's) has a secondary Subscribe button, never the primary: the primary is kept for the page's main action. Since every footer has a sign-up, a page sets a Newsletter band only when at least two sections stand between it and the footer; closer, the band goes and the footer's sign-up stays (the Events page has none). The Subscribe page is all sign-up, so its footer drops its own (2026-12-09).",
         decided: "Design lead, 2026-12-05; confirmed, and the Subscribe page's footer without its sign-up, 2026-12-09",
         source: "web/sections/newsletter.tsx, web/sections/footer.tsx, web/pages/ (subscribe.tsx)",
+      },
+      {
+        title: "The footer shows Qdrant's live status",
+        text: "After the copyright, the footer links to the status page (status.qdrant.io) with Qdrant's live status, read when the page loads: the website's hexagon in the state's color, then its label, with no box or line, like the legal links. All systems normal in teal; the status page's own words for the rest, Degraded in orange, Downtime in the error red, Under maintenance in blue. Until the status answers, or if it can't be read, it shows All systems normal. The hexagon pulses very lightly every 6 seconds; still with reduced motion.",
+        decided: "Design lead, 2026-12-12, on the home pages",
+        source: "web/lib/status-link.tsx, web/sections/footer.tsx (status)",
       },
     ],
   },

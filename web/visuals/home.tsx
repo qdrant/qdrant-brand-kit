@@ -76,9 +76,10 @@ export function HybridDiagram() {
 }
 
 // Built-in multivector: late interaction (MaxSim) between query and document token vectors.
-export function MultivectorDiagram() {
+// `aspect`: a page can set a shorter frame; the drawing lays itself out in it.
+export function MultivectorDiagram({ aspect = "552 / 400" }: { aspect?: string } = {}) {
   return (
-    <DiagramFrame aspect="552 / 400" className="max-sm:aspect-square!">
+    <DiagramFrame aspect={aspect} className="max-sm:aspect-square!">
       <LateInteraction />
     </DiagramFrame>
   )
@@ -86,9 +87,10 @@ export function MultivectorDiagram() {
 
 // Efficient, one-stage filtering: a search through the graph that checks the filter as it goes, over the extra edges
 // built from the payload index.
-export function FilteringDiagram() {
+// `aspect`: a page can set a shorter frame; the drawing lays itself out in it.
+export function FilteringDiagram({ aspect = "552 / 420" }: { aspect?: string } = {}) {
   return (
-    <DiagramFrame aspect="552 / 420">
+    <DiagramFrame aspect={aspect}>
       <FilteredRoute />
     </DiagramFrame>
   )
@@ -113,9 +115,10 @@ export function SemanticSearchDiagram() {
 }
 
 // Full-spectrum reranking: many candidates from a prefetch, a rerank stage (ColBERT, a formula or MMR), the top results.
-export function RerankDiagram() {
+// `aspect`: a page can set a shorter frame; the drawing lays itself out in it.
+export function RerankDiagram({ aspect = "552 / 400" }: { aspect?: string } = {}) {
   return (
-    <DiagramFrame aspect="552 / 400">
+    <DiagramFrame aspect={aspect}>
       <Rerank />
     </DiagramFrame>
   )

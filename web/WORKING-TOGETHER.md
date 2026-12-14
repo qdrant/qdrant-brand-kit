@@ -17,7 +17,7 @@ This repo is Qdrant's brand system: the rules and materials for creatives, the d
 | `primitives/` | The tokens: colors, typography, spacing. Generated from their `.tokens.json` files |
 | `design-system/` | shadcn on Base UI, styled only through the primitives. Its rules are in `AGENTS.md` and the look and its decisions in `DESIGN.md` |
 | `web/` | The website's section library: 50 sections, their registry, content, visuals, patterns, pages and the website's guidelines |
-| `studio/` | The Next.js app where everything is reviewed. The Web page shows the library; the Space page holds the space-theme explorations |
+| `studio/` | The Next.js app where everything is reviewed. The Web page shows the library; the Visuals page holds the space-theme explorations |
 | `brand-assets/`, `brand-components/`, `guidelines/`, `review/` | Creatives (social posts, ads, banners). Not part of this work |
 
 The website library lives on the branch `web-sections`, in PR [qdrant/qdrant-brand-kit#16](https://github.com/qdrant/qdrant-brand-kit/pull/16). It targets `main` and waits on the visual designer's review. `main` already has the color work (#14, #15) and the visual designer's creative and print changes (#11 to #13), but not the website library. Always start from `web-sections`.
@@ -121,7 +121,7 @@ Conflicts happen when two branches change the same lines. Stay in your own files
 - `web/visuals/scene.tsx`: the canvas and WebGL engine.
 - New scene files in `web/visuals/`. The design lead owns the existing visual files there (`console.tsx`, `console-setup.tsx`, `cluster-diagram.tsx`, `zone-globe.tsx`), so ask before changing them.
 - `studio/components/web/patterns-view.tsx` and `studio/app/web/(views)/patterns/`: the studio's Patterns tab.
-- `studio/components/space/`, `studio/lib/space.ts` and `studio/app/space/`: the Space page, where options are explored.
+- `studio/components/space/`, `studio/lib/space.ts` and `studio/app/visuals/`: the Visuals page (Space until 2026-12-10), where options are explored.
 
 **The design lead's (components):**
 
@@ -148,7 +148,7 @@ Conflicts happen when two branches change the same lines. Stay in your own files
 - **What the engine does for you.** It draws only while a scene is on screen and the tab is visible, and draws one still frame for reduced motion. A shader also gives back its WebGL context when it scrolls away: browsers keep only about 16 contexts at once, and a surface pattern runs in every card of a section.
 - **Colors.** The palette comes from the `--web-scene-*` variables in `web/styles/web.css`, with different values for dark and light. Never write a hex in a pattern; add a variable instead.
 - **The first pattern** is Depth haze (`web/patterns/depth-haze.tsx`): violet noise lit from above, with sparse stars on the 8px grid, drifting slowly. It's at 50% opacity on dark and 40% on light, behind the Console screens on the Resilience page's Capabilities rows. Use it as the model for the next ones.
-- **The source of the options.** The Space page (`/space`) holds about 80 explorations (backgrounds, signature visuals, card surfaces and WebGL shaders), each with a code like BG-07 or SH-12. They use their own `--sp-*` colors. To bring one to the website:
+- **The source of the options.** The Visuals page (`/visuals`) holds about 80 explorations (backgrounds, signature visuals, card surfaces and WebGL shaders), each with a code like BG-07 or SH-12. They use their own `--sp-*` colors. To bring one to the website:
   1. Port it to `web/` on the scene engine with the `--web-scene-*` colors.
   2. Register it in `web/patterns/index.tsx`.
   3. Add a dated line to `DESIGN.md` and a rule to `web/guidelines.ts`.

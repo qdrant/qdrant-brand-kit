@@ -18,6 +18,9 @@ export type SectionProps = {
   pattern?: string[]
   // A surface pattern inside every card (Plate) of the section.
   cardPattern?: string
+  // Background patterns inside the rails only, the container's column at the section's full height, not the whole
+  // width (design lead, 2026-12-10).
+  framePattern?: string[]
   id?: string
   className?: string
 }
@@ -52,12 +55,14 @@ export function Section({
   surface = "default",
   pattern,
   cardPattern,
+  framePattern,
   width = "content",
   spacing = "default",
   lines = true,
   seam = true,
   className,
   innerClassName,
+  frame,
   children,
   ...props
 }: Omit<React.ComponentProps<"section">, "id"> &
@@ -67,6 +72,9 @@ export function Section({
     lines?: boolean
     seam?: boolean | "bottom"
     innerClassName?: string
+    // A graphic inside the rails, behind the content and cropped by them, like framePattern (Home A's CTA globe,
+    // design lead, 2026-12-10).
+    frame?: React.ReactNode
   }) {
   return (
     <section
@@ -82,6 +90,15 @@ export function Section({
       {...props}
     >
       <PatternLayers ids={pattern} />
+      {(framePattern || frame) && (
+        <div
+          aria-hidden
+          className="web-frame-pattern pointer-events-none absolute inset-y-0 inset-x-0 mx-auto max-w-[calc(var(--qd-layout-content-width)+var(--web-rail-gap)*2)] overflow-hidden md:inset-x-4"
+        >
+          <PatternLayers ids={framePattern} />
+          {frame}
+        </div>
+      )}
       {lines && (
         <div
           aria-hidden

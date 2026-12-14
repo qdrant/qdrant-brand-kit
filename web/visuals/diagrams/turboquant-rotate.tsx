@@ -11,7 +11,9 @@ import { DiagramFrame } from "./frame"
 // bits4 is the default). The rotation is real: five rounds of pairwise rotations by random angles, so each outlier
 // spreads across every value and the length stays the same. Then 4 bits per value (a grid of -7 to 7), 16 bytes in
 // all, 8x smaller than float32. The error readout compares the same 4-bit grid with and without the rotation, for
-// the vector on screen. Illustrative values, not a benchmark.
+// the vector on screen. Illustrative values, not a benchmark. Color carries information (design lead, 2026-12-11): the
+// steps are stages, the float32 input neutral, the rotation in the second series color and Turbo4 in the first (teal
+// since the Dec 4 review), for each step's values, name and size bar, and the arrow that leaves it.
 
 const D = 32
 const CYCLE = 11
@@ -145,7 +147,7 @@ const scene: CanvasScene<State> = {
     }
     // Float32, then the same vector turning: its outliers spread out while its length stays the same.
     bars(rows[0], vec.v, (j) => ease((e - 0.2 - j * 0.02) / 0.5) * fade, p.star)
-    bars(rows[1], now, (j) => clamp((e - 1.2 - j * 0.01) / 0.3) * fade, p.bright)
+    bars(rows[1], now, (j) => clamp((e - 1.2 - j * 0.01) / 0.3) * fade, p["series-2"])
 
     // Turbo4: each rotated value rounded to the grid, one dot per level.
     // Turbo4 in teal (Dec 4 review), the first series color.
@@ -181,18 +183,20 @@ const scene: CanvasScene<State> = {
       { name: "TURBO4", each: "32 × 4 BIT", bytes: 16, note: `ERR ${vec.err.toFixed(3)}`, extra: vec.err < vec.raw ? `${vec.raw.toFixed(3)} UNROTATED` : "" },
     ]
     const appear = [0.6, 1.4, 4.2]
+    // Each step's color: the input neutral, the rotation and Turbo4 in their series colors.
+    const stage = [p.star, p["series-2"], p["series-1"]] as const
     steps.forEach((step, r) => {
       const on = clamp((e - appear[r]!) / 0.4) * fade
       const y = rows[r]!
       if (!wide) return
-      label(ctx, p, step.name, 24, y - 9, { color: r === 2 ? p["series-1"] : p.star, opacity: on })
+      label(ctx, p, step.name, 24, y - 9, { color: stage[r], opacity: on })
       label(ctx, p, step.each, 24, y + 9, { opacity: on })
       labelRow(ctx, p, [[`${step.bytes} B`, p.star], [step.bytes === 128 ? "" : `${128 / step.bytes}× SMALLER`, p.label]], xs, y - 18, { opacity: on })
       const bar = 96
       ctx.globalAlpha = on
       ctx.strokeStyle = p.line
       ctx.strokeRect(xs + 0.5, y - 5.5, bar, 6)
-      ctx.fillStyle = r === 2 ? p["series-1"] : p.bright
+      ctx.fillStyle = stage[r]!
       ctx.fillRect(xs + 1, y - 5, Math.max(1, (bar - 1) * (step.bytes / 128)), 5)
       ctx.globalAlpha = 1
       if (step.note) label(ctx, p, step.note, xs, y + 16, { opacity: on })
@@ -201,8 +205,9 @@ const scene: CanvasScene<State> = {
 
     // Arrows between the steps.
     if (wide) {
-      ctx.strokeStyle = p.line
       for (const r of [0, 1]) {
+        // In the color of the step it leaves: the input's neutral, the rotation's series color.
+        ctx.strokeStyle = r === 0 ? p.line : p["series-2"]
         const on = clamp((e - appear[r + 1]! + 0.3) / 0.3) * fade
         if (on <= 0) continue
         const ya = rows[r]! + 26
@@ -221,9 +226,11 @@ const scene: CanvasScene<State> = {
   },
 }
 
-export function TurboQuantRotate() {
+// Square by default; Home A's feature rows set it to their shared height (design lead, 2026-12-10). The scene lays
+// out from the canvas's height (its rows at 22, 52 and 80%), so it holds at any aspect.
+export function TurboQuantRotate({ aspect = "1 / 1" }: { aspect?: string } = {}) {
   return (
-    <DiagramFrame aspect="1 / 1">
+    <DiagramFrame aspect={aspect}>
       <SceneCanvas scene={scene} />
     </DiagramFrame>
   )

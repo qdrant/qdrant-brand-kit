@@ -7,7 +7,13 @@ import { graphicPatterns } from "./graphics"
 import { heroSpacePatterns } from "./hero-space"
 import { instrumentPatterns } from "./instruments"
 import { qbotPeek } from "./qbot"
+import { wordmarkDots } from "./wordmark-dots"
+import { wordmarkDust } from "./wordmark-dust"
+import { ringDots } from "./ring-dots"
+import { planetRing } from "./planet-ring"
+import { twinkleDots, twinkleDotsColor } from "./twinkle-dots"
 import { referencePatterns } from "./references"
+import { vectorFlows } from "./vector-flow"
 import { signaturePatterns } from "./signature"
 import { hexParts, hexPartsBand, hexPartsTrail, hexPartsTrailBand } from "./hex-parts"
 import { spacePatterns } from "./space"
@@ -461,6 +467,116 @@ export const explorations: PatternDefinition[] = [
       seed: 7,
     },
   }),
+  // Terminal, footer with a developer's characters (design lead, 2026-12-10, Home A's footer): the same word and
+  // field, its ramp from the dots to the dense marks running through the punctuation of code (brackets, braces,
+  // slashes, operators) instead of only " .:-=+*#%@". In its own band between the footer's links and its signup.
+  generativePattern({
+    id: "terminal-code",
+    name: "Terminal, code",
+    kind: "background",
+    fade: false,
+    description: "QDRANT in the characters of code (brackets, braces, slashes, operators) across a band of the footer.",
+    notes: [FOOTER_WORD, LOOPS],
+    params: {
+      layout: "grid",
+      cell: 10,
+      unitPx: 280,
+      shape: "text",
+      text: "QDRANT",
+      size: 1.43,
+      shaping: "fill",
+      softness: 0.04,
+      noiseAmount: 0.45,
+      blend: "mix",
+      noiseScale: 3,
+      warp: 0.03,
+      element: "ascii",
+      ramp: " .,:;-_=+~/\\|<>(){}[]*$#&%@",
+      sizeByValue: false,
+      scale: 1,
+      threshold: 0.12,
+      seed: 7,
+    },
+  }),
+  // A hex grid with QDRANT lit in it, in Hex field's colors (design lead, 2026-12-10, Home A's footer band, in place
+  // of Terminal, code): every cell of the band draws its outlined hexagon, very faint (15%), and the cells inside the
+  // word at full strength, all the same size, so the background reads as one even grid and the word as the cells that
+  // light up. A little noise (10%) keeps the grid from looking flat. Hex field's glow color and strength, without its
+  // violet wash, so the grid is the whole background. The word's field is Hex word, footer's.
+  generativePattern({
+    id: "hex-word-band",
+    name: "Hex word, band",
+    kind: "background",
+    fade: false,
+    loop: 24,
+    strength: "web-field",
+    description: "A faint hex grid across a band of the footer, with the hexagons inside QDRANT lit, in Hex field's colors.",
+    notes: [FOOTER_WORD, LOOPS],
+    params: {
+      ...FOOTER_WORD_FIELD,
+      layout: "hex",
+      cell: 11,
+      shaping: "fill",
+      softness: 0.05,
+      noiseAmount: 0.1,
+      blend: "mix",
+      noiseScale: 3,
+      warp: 0.02,
+      element: "hexagon",
+      paint: "stroke",
+      strokeWidth: 1,
+      orientation: "fixed",
+      elementRotation: 30,
+      scale: 0.85,
+      sizeByValue: false,
+      alphaByValue: true,
+      minAlpha: 0.15,
+      threshold: 0,
+    },
+  }),
+  // The Qdrant wordmark in the letters Q, D, R, A, N, T (design lead, 2026-12-10, Home A's footer band, in place of
+  // Hex word, band): Terminal's dither, its characters the letters of QDRANT in order along each row, and its shape
+  // the wordmark from brand-assets/logo (qdrant-logo-white.svg without the brandmark), as the logo draws it, not
+  // Mona Sans. No warp, so its outline keeps the logo's; the noise only dithers it.
+  generativePattern({
+    id: "wordmark-letters",
+    name: "Wordmark letters, band",
+    kind: "background",
+    fade: false,
+    description: "The Qdrant wordmark, from the logo, dithered in the letters Q, D, R, A, N and T across a band of the footer.",
+    notes: [
+      {
+        rule: "Never redraw the logo",
+        source: "AGENTS.md, Never",
+        text: "The wordmark's shape comes from the logo file itself, unchanged, but here it's drawn in letters and noise at section size, a texture of the logo rather than the logo. Whether the logo can be used this way is for the design lead to decide.",
+      },
+      LOOPS,
+    ],
+    params: {
+      layout: "grid",
+      cell: 10,
+      unitPx: 280,
+      shape: "logo",
+      logo: "/repo/brand-assets/logo/qdrant-logo-white.svg",
+      logoFrom: 0.27,
+      size: 1.43,
+      shaping: "fill",
+      softness: 0.02,
+      noiseAmount: 0.35,
+      blend: "mix",
+      noiseScale: 3,
+      warp: 0,
+      element: "ascii",
+      ramp: "QDRANT",
+      glyphs: "sequence",
+      sizeByValue: false,
+      scale: 1,
+      alphaByValue: true,
+      minAlpha: 0.2,
+      threshold: 0.12,
+      seed: 7,
+    },
+  }),
   // QDRANT in halftone dots: Terminal, footer's word, with dots sized by the value instead of characters.
   generativePattern({
     id: "footer-halftone-word",
@@ -800,6 +916,9 @@ export const explorations: PatternDefinition[] = [
   ...cosmosPatterns,
   // From the references the team shared (references.tsx).
   ...referencePatterns,
+  // Vector flows: the Hex ribbon as a family of fluid shapes made of hexagons, each a vector (vector-flow.tsx; Home E,
+  // design lead, 2026-12-12).
+  ...vectorFlows,
   // From a fiber-optic image: hairline strands curling into a fan, with hexagon tips (fibers.tsx).
   ...fiberPatterns,
   // From a globe over orbit rings, an isometric field of nodes and a spiral of letters (instruments.tsx).
@@ -812,6 +931,17 @@ export const explorations: PatternDefinition[] = [
   ...graphicPatterns,
   // An easter egg for a hero: Qbot peeks over the heading on the first hover (qbot.tsx).
   qbotPeek,
+  wordmarkDots,
+  // The wordmark in the Planet ring's dust, still (Home E's footer, design lead, 2026-12-12).
+  wordmarkDust,
+  // The wordmark wall with a planet ring in place of the word, for a header band (ring-dots.tsx).
+  ringDots,
+  // The vector planet's ring alone, for a header band (planet-ring.tsx).
+  planetRing,
+  // LEDs that appear, grow, blink and fade at random across the wall, for a header band (twinkle-dots.tsx).
+  twinkleDots,
+  // The same in the three main colors, with a 3px size (Home D, design lead, 2026-12-11).
+  twinkleDotsColor,
   // Depth haze with stars in more contrast and more movement, as a surface and a background (depth-haze-vivid.tsx).
   depthHazeVivid,
   depthHazeVividBackground,

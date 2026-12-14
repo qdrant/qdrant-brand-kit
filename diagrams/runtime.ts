@@ -25,8 +25,8 @@ export const KEYS = [
   "ramp-2",
   "ramp-3",
   "ramp-4",
-  // Categorical series for a diagram with several groups (tenants, clusters, documents), in the charts' order:
-  // teal, blue, orange, purple, green (primitives/colors/README.md, Using color, section 7; proposal).
+  // Categorical series for a diagram with several groups (tenants, clusters, documents), indigo always first: indigo,
+  // teal, blue, orange, purple (design lead, 2026-12-11; the charts' order, teal first, before).
   "series-1",
   "series-2",
   "series-3",

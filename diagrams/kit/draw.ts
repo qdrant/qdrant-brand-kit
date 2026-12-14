@@ -60,8 +60,8 @@ export const isQdrant = (label?: string) =>
 
 // ---- Series ------------------------------------------------------------------------------------------------------
 
-// The categorical color for group i (tenants, clusters, documents, actors), in the charts' order: teal, blue,
-// orange, purple, green (cyan, the sixth, left the palette on 2026-12-03). Never amaranth: the key mark keeps it. Replaces the figures' hard-coded palettes.
+// The categorical color for group i (tenants, clusters, documents, actors), indigo always first: indigo, teal, blue,
+// orange, purple (design lead, 2026-12-11; the charts' order, teal first and green fifth, before). Never amaranth: the key mark keeps it. Replaces the figures' hard-coded palettes.
 // A group or a category takes one: its objects, its chips and the lines that leave it (design lead, 2026-12-11).
 export const series = (p: Palette, i: number) =>
   p[`series-${(((i % 5) + 5) % 5) + 1}` as "series-1"]

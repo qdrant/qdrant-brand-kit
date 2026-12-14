@@ -1,4 +1,5 @@
 import { chip, container, defaultStyle, solid } from "@qdrant/diagrams/kit"
+import { isDark } from "@qdrant/diagrams/kit/draw"
 import { alpha, type Palette } from "../scene"
 
 // The website's diagrams in the diagram system's default style, Plated (design lead, 2026-12-01): these diagrams predate
@@ -45,9 +46,10 @@ export function plate(
   }
 }
 
-// A chip's ground in the default style: solid, the family's faint tint on top, at the current opacity. For rows and
-// slabs that draw their own text.
-export function chipGround(ctx: Ctx, p: Palette, b: Box) {
+// A chip's ground in the default style: solid, then neutral on top, as the kit's chip, at the current opacity; in the
+// color of what it belongs to (`tint`, a series color) or the family's when lit (design lead, 2026-12-11: chips are
+// neutral unless lit or tinted; the family's faint tint until then). For rows and slabs that draw their own text.
+export function chipGround(ctx: Ctx, p: Palette, b: Box, o: { tint?: string; lit?: boolean } = {}) {
   ctx.save()
   ctx.beginPath()
   ctx.roundRect(
@@ -59,7 +61,12 @@ export function chipGround(ctx: Ctx, p: Palette, b: Box) {
   )
   ctx.fillStyle = solid(p)
   ctx.fill()
-  ctx.fillStyle = alpha(p.violet, 0.55)
+  const dark = isDark(p)
+  ctx.fillStyle = o.tint
+    ? alpha(o.tint, dark ? 0.22 : 0.16)
+    : o.lit
+      ? alpha(p.violet, dark ? 0.55 : 0.7)
+      : alpha(p.line, dark ? 0.55 : 0.45)
   ctx.fill()
   ctx.restore()
 }

@@ -19,7 +19,8 @@ const nav = [
   // The website's pages, out of Web so their list gets the bar under the menu (design lead, 2026-12-02).
   { href: "/pages", label: "Pages" },
   { href: "/app", label: "App" },
-  { href: "/space", label: "Space" },
+  // Visuals: the space theme's options and the page drafts that try them (design lead, 2026-12-10; "Space" until then).
+  { href: "/visuals", label: "Visuals" },
 ]
 
 // The top menu: the pages, and the theme on the right.

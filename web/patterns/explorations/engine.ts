@@ -14,9 +14,13 @@ export type Params = {
   spread: number
   burstSpeed: number
   depthShade: number
-  shape: "none" | "hexagon" | "gradient" | "text"
+  shape: "none" | "hexagon" | "gradient" | "text" | "logo"
   text: string
   textFont: string
+  // The logo shape: an SVG from brand-assets/logo, drawn as it is, and the share of its width where the part to use
+  // starts (0.27: the wordmark, without the brandmark). It's fit like a text shape, 3 units wide.
+  logo: string
+  logoFrom: number
   size: number
   shaping: "fill" | "outline" | "rings" | "glow"
   softness: number
@@ -45,8 +49,11 @@ export type Params = {
   density: "continuous" | "stochastic"
   invert: boolean
   element: "hexagon" | "circle" | "line" | "ascii"
-  // ASCII marks: one character of the ramp per mark, picked by its value (darkest first), in glyphFont.
+  // ASCII marks: one character of the ramp per mark, picked by its value (darkest first), in glyphFont. With glyphs
+  // "sequence", the ramp's characters in order along each row instead (QDRANTQDRANT...), the value setting only
+  // whether a mark shows and, with alphaByValue, how strong.
   ramp: string
+  glyphs: "ramp" | "sequence"
   glyphFont: string
   // Circles and hexagons filled, or drawn as outlines strokeWidth px wide (the brand's Hexagon patterns).
   paint: "fill" | "stroke"
@@ -76,6 +83,8 @@ export const BASE: Params = {
   shape: "hexagon",
   text: "QDRANT",
   textFont: '"Mona Sans", sans-serif',
+  logo: "",
+  logoFrom: 0,
   size: 0.6,
   shaping: "rings",
   softness: 0.05,
@@ -102,6 +111,7 @@ export const BASE: Params = {
   invert: false,
   element: "circle",
   ramp: " .:-=+*#%@",
+  glyphs: "ramp",
   // Pattern Studio draws its letters in Geist Mono; the website's mono is Mona Sans Mono (primitives/typography).
   glyphFont: '"Mona Sans Mono", ui-monospace, monospace',
   paint: "fill",
@@ -277,7 +287,7 @@ function sdHexagon(x: number, y: number, r: number) {
 }
 
 // A letter's signed distance field, from the text drawn on a 640px canvas (exact Euclidean distance transform).
-type Mask = { n: number; sdf: Float32Array; unit: number }
+export type Mask = { n: number; sdf: Float32Array; unit: number }
 
 function edt1d(f: Float64Array, len: number, d: Float64Array, v: Int32Array, z: Float64Array) {
   let k = 0
@@ -346,6 +356,13 @@ function textMask(text: string, font: string): Mask | null {
   ctx.textAlign = "center"
   ctx.textBaseline = "alphabetic"
   ctx.fillText(s, N / 2, N / 2 + (ascent - descent) / 2)
+  const mask = sdfMask(ctx, N)
+  masks.set(key, mask)
+  return mask
+}
+
+// The signed distance field of what's drawn on an N by N canvas, in units of N / 4.
+function sdfMask(ctx: CanvasRenderingContext2D, N: number): Mask {
   const data = ctx.getImageData(0, 0, N, N).data
   const outside = new Float64Array(N * N)
   const inside = new Float64Array(N * N)
@@ -359,12 +376,63 @@ function textMask(text: string, font: string): Mask | null {
   const unit = N / 4
   const sdf = new Float32Array(N * N)
   for (let i = 0; i < N * N; i += 1) sdf[i] = (Math.sqrt(at(outside, i)) - Math.sqrt(at(inside, i))) / unit
-  const mask = { n: N, sdf, unit }
-  masks.set(key, mask)
-  return mask
+  return { n: N, sdf, unit }
 }
 
-function sampleMask({ n, sdf, unit }: Mask, x: number, y: number) {
+// A shape from a logo file (2026-12-10): the SVG drawn as it is, cut to the part from `from` of its width on and
+// trimmed to its ink, then fit 480px wide on the 640 canvas, centered, like a text shape. The file loads
+// asynchronously: until it's in, `done` waits for it.
+const logoLoads = new Map<string, Promise<Mask | null>>()
+
+export function logoMask(url: string, from: number): Promise<Mask | null> {
+  const key = `${url}|${from}`
+  const known = logoLoads.get(key)
+  if (known) return known
+  const load = new Promise<Mask | null>((resolve) => {
+    const img = new Image()
+    img.onload = () => {
+      const W = 1600
+      const H = Math.max(1, Math.round((W * img.naturalHeight) / Math.max(1, img.naturalWidth)))
+      const src = document.createElement("canvas")
+      src.width = W
+      src.height = H
+      const sctx = src.getContext("2d", { willReadFrequently: true })
+      if (!sctx) return resolve(null)
+      sctx.drawImage(img, 0, 0, W, H)
+      const ink = sctx.getImageData(0, 0, W, H).data
+      let x0 = W
+      let x1 = -1
+      let y0 = H
+      let y1 = -1
+      for (let y = 0; y < H; y += 1)
+        for (let x = Math.floor(from * W); x < W; x += 1)
+          if (at(ink, (y * W + x) * 4 + 3) > 127) {
+            x0 = Math.min(x0, x)
+            x1 = Math.max(x1, x)
+            y0 = Math.min(y0, y)
+            y1 = Math.max(y1, y)
+          }
+      if (x1 < x0) return resolve(null)
+      const N = 640
+      const canvas = document.createElement("canvas")
+      canvas.width = canvas.height = N
+      const ctx = canvas.getContext("2d", { willReadFrequently: true })
+      if (!ctx) return resolve(null)
+      const sw = x1 - x0 + 1
+      const sh = y1 - y0 + 1
+      const dw = 480
+      const dh = (sh * dw) / sw
+      ctx.drawImage(src, x0, y0, sw, sh, (N - dw) / 2, (N - dh) / 2, dw, dh)
+      resolve(sdfMask(ctx, N))
+    }
+    img.onerror = () => resolve(null)
+    img.src = url
+  })
+  logoLoads.set(key, load)
+  return load
+}
+
+export function sampleMask({ n, sdf, unit }: Mask, x: number, y: number) {
   const sx = (x + 2) * unit - 0.5
   const sy = (y + 2) * unit - 0.5
   const cx = clamp(sx, 0, n - 1.001)
@@ -387,7 +455,10 @@ export type State = { noise: Noise; mask: Mask | null }
 export function createState(p: Params): State {
   // Canvas text doesn't ask for a web font by itself: load the glyphs' font, which the frames draw with once it's in.
   if (p.element === "ascii") void document.fonts?.load(`500 16px ${p.glyphFont}`)
-  return { noise: perlin(p.seed), mask: p.shape === "text" ? textMask(p.text, p.textFont) : null }
+  const state: State = { noise: perlin(p.seed), mask: p.shape === "text" ? textMask(p.text, p.textFont) : null }
+  // A logo shape fills in when its file is in; the frames after that draw it.
+  if (p.shape === "logo" && p.logo) void logoMask(p.logo, p.logoFrom).then((mask) => (state.mask = mask))
+  return state
 }
 
 function field(p: Params, s: State, x: number, y: number) {
@@ -397,6 +468,7 @@ function field(p: Params, s: State, x: number, y: number) {
     case "gradient":
       return x / Math.max(p.size, 0.05)
     case "text":
+    case "logo":
       return s.mask ? sampleMask(s.mask, x / p.size, y / p.size) * p.size : 1
     default:
       return 0
@@ -495,7 +567,12 @@ export function compute(p: Params, s: State, width: number, height: number, phas
     if (size < 0.25) return
     if (x < -size * 2 || y < -size * 2 || x > width + size * 2 || y > height + size * 2) return
     const kind = KIND[p.element]
-    const glyph = kind === 3 ? (p.ramp[Math.round(v * (p.ramp.length - 1))] ?? "") : ""
+    const glyph =
+      kind !== 3
+        ? ""
+        : p.glyphs === "sequence"
+          ? (p.ramp[index % p.ramp.length] ?? "")
+          : (p.ramp[Math.round(v * (p.ramp.length - 1))] ?? "")
     if (kind === 3 && (!glyph || glyph === " ")) return
     marks.push({
       x,

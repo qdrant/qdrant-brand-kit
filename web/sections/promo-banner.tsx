@@ -53,7 +53,8 @@ export function PromoBanner({
             <p className="font-display text-base text-foreground">{promo.title}</p>
             {promo.text && <p className={cn(type.small, "max-w-none")}>{promo.text}</p>}
           </div>
-          <LinkButton href={promo.action.href} className="shrink-0">
+          {/* Aligned to the bottom of the text beside it (design lead, 2026-12-10). */}
+          <LinkButton href={promo.action.href} className="shrink-0 md:self-end">
             {promo.action.label}
           </LinkButton>
         </Plate>

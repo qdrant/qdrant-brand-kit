@@ -8,8 +8,9 @@
      neutral when that object is neutral or nothing flows along it; a group or category takes a series color;
    - one family for depth, lines and lit marks: indigo by default, or a supporting color with
      data-diagram-tone="teal | blue | purple | green | orange | pink", 950 to 600 on dark and 50 to 200 on light;
-   - series colors for groups and categories (tenants, clusters, documents, stages), in the charts' order: teal, blue, orange, purple, green
-     (cyan was the sixth until it left the palette, 2026-12-03), 400 on dark and 600 on light (the order waits on the visual designer's yes);
+   - series colors for groups and categories (tenants, clusters, documents, stages), indigo always first (design lead,
+     2026-12-11): indigo, teal, blue, orange, purple, 400 on dark and 600 on light (the charts' order before, teal, blue,
+     orange, purple, green; cyan was the sixth until it left the palette, 2026-12-03);
    - amaranth only for the one key mark.
    The surface is the design system's --card when the page has one, else neutral-950 (dark) or white (light).
    A proposal until the design lead decides it. */
@@ -34,11 +35,11 @@
   --qd-diagram-ramp-2: var(--qd-diagram-family-900);
   --qd-diagram-ramp-3: var(--qd-diagram-family-800);
   --qd-diagram-ramp-4: var(--qd-diagram-family-600);
-  --qd-diagram-series-1: var(--qd-color-teal-400);
-  --qd-diagram-series-2: var(--qd-color-blue-400);
-  --qd-diagram-series-3: var(--qd-color-orange-400);
-  --qd-diagram-series-4: var(--qd-color-purple-400);
-  --qd-diagram-series-5: var(--qd-color-green-400);
+  --qd-diagram-series-1: var(--qd-color-indigo-400);
+  --qd-diagram-series-2: var(--qd-color-teal-400);
+  --qd-diagram-series-3: var(--qd-color-blue-400);
+  --qd-diagram-series-4: var(--qd-color-orange-400);
+  --qd-diagram-series-5: var(--qd-color-purple-400);
 }
 
 /* The family: indigo unless data-diagram-tone names another. */
@@ -149,11 +150,11 @@
   --qd-diagram-ramp-2: var(--qd-diagram-family-100);
   --qd-diagram-ramp-3: var(--qd-diagram-family-200);
   --qd-diagram-ramp-4: var(--qd-diagram-family-200);
-  --qd-diagram-series-1: var(--qd-color-teal-600);
-  --qd-diagram-series-2: var(--qd-color-blue-600);
-  --qd-diagram-series-3: var(--qd-color-orange-600);
-  --qd-diagram-series-4: var(--qd-color-purple-600);
-  --qd-diagram-series-5: var(--qd-color-green-600);
+  --qd-diagram-series-1: var(--qd-color-indigo-600);
+  --qd-diagram-series-2: var(--qd-color-teal-600);
+  --qd-diagram-series-3: var(--qd-color-blue-600);
+  --qd-diagram-series-4: var(--qd-color-orange-600);
+  --qd-diagram-series-5: var(--qd-color-purple-600);
 }
 
 /* Dark again on the element itself, for a dark diagram inside a light page (the studio shows both side by side). */
@@ -175,11 +176,11 @@
   --qd-diagram-ramp-2: var(--qd-diagram-family-900);
   --qd-diagram-ramp-3: var(--qd-diagram-family-800);
   --qd-diagram-ramp-4: var(--qd-diagram-family-600);
-  --qd-diagram-series-1: var(--qd-color-teal-400);
-  --qd-diagram-series-2: var(--qd-color-blue-400);
-  --qd-diagram-series-3: var(--qd-color-orange-400);
-  --qd-diagram-series-4: var(--qd-color-purple-400);
-  --qd-diagram-series-5: var(--qd-color-green-400);
+  --qd-diagram-series-1: var(--qd-color-indigo-400);
+  --qd-diagram-series-2: var(--qd-color-teal-400);
+  --qd-diagram-series-3: var(--qd-color-blue-400);
+  --qd-diagram-series-4: var(--qd-color-orange-400);
+  --qd-diagram-series-5: var(--qd-color-purple-400);
 }
 
 /* The frame of an interactive diagram on a plain page (figure-dom.ts, mountFigure): choices above, the drawing, a status

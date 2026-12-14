@@ -35,7 +35,7 @@ export const footer = defineSection<FooterProps>({
       { part: "Brand", note: "The logo, the tagline and the social marks." },
       { part: "Link columns", note: "Two per row on phones, four from md." },
       { part: "Newsletter", note: "A heading over an email field and Subscribe, no card." },
-      { part: "Badges", note: "SOC 2, GDPR, HIPAA, under the label Compliance." },
+      { part: "Badges", note: "SOC 2, GDPR, HIPAA and heyData's Seal of Quality, Data Protection, under the label Compliance." },
       { part: "Legal bar", note: "The copyright and the legal links." },
     ],
     props: [

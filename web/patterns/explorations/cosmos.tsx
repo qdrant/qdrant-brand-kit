@@ -345,12 +345,16 @@ export function measureGuards(scope: Element, layer: Element, kind: PatternKind)
   const range = document.createRange()
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const parent = n.parentElement
-    if (!parent || !n.textContent?.trim() || skip(parent)) continue
+    // Text on a surface marked data-pattern-through="all" (Home E's code window and tabs, glass over the pattern)
+    // lets the pattern pass behind it too.
+    if (!parent || !n.textContent?.trim() || skip(parent) || parent.closest('[data-pattern-through="all"]')) continue
     range.selectNodeContents(n)
     for (const r of range.getClientRects()) push(r)
   }
+  // A graphic marked data-pattern-through (Home E's hero chart, 2026-12-12) lets the pattern pass behind it; its text is
+  // still kept clear above.
   for (const el of scope.querySelectorAll("input, textarea, select, button, svg, img, video, canvas")) {
-    if (!skip(el)) push(el.getBoundingClientRect())
+    if (!skip(el) && !el.closest("[data-pattern-through]")) push(el.getBoundingClientRect())
   }
   return out
 }
@@ -362,21 +366,36 @@ function CosmosLayer<S>({ scene, kind }: { scene: CanvasScene<S>; kind: PatternK
   React.useEffect(() => {
     const layer = host.current
     // A surface follows its card (Plate wraps the pattern in a span); a background follows its section.
-    const scope =
+    let scope =
       kind === "surface" ? layer?.closest<HTMLElement>(".web-plate") : layer?.closest(".web-pattern")?.parentElement
+    // A wrapper that takes no pointer events (a framed section's pattern frame, web-frame-pattern) never hears the
+    // pointer, so listen on the nearest element around it that does (Home E's call to action, 2026-12-12).
+    while (scope && scope.parentElement && getComputedStyle(scope).pointerEvents === "none") scope = scope.parentElement
     if (!layer || !scope) return
     const measure = () => {
       const canvas = layer.querySelector("canvas")
       if (canvas) GUARDS.set(canvas, measureGuards(scope, layer, kind))
     }
-    // The scene's loop listens on the canvas's parent; the pattern takes no pointer events, so its section's
-    // pointer is passed on to it.
-    const pass = (type: string) => (ev: PointerEvent) =>
-      layer.dispatchEvent(new PointerEvent(type, { clientX: ev.clientX, clientY: ev.clientY }))
-    const move = pass("pointermove")
-    const leave = pass("pointerleave")
-    scope.addEventListener("pointermove", move)
-    scope.addEventListener("pointerleave", leave)
+    // The scene's loop listens on the canvas's parent; the pattern takes no pointer events, so the pointer is passed
+    // on to it whenever it's over the layer, whatever is on top: the layer can reach past its section (Home E's hero
+    // wave, its tail behind the next sections, design lead, 2026-12-12: every particle answers the pointer, wherever
+    // it is), so the page's pointer is read, not only its section's.
+    let over = false
+    const move = (ev: PointerEvent) => {
+      const r = layer.getBoundingClientRect()
+      const inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom
+      if (inside || over)
+        layer.dispatchEvent(
+          new PointerEvent(inside ? "pointermove" : "pointerleave", { clientX: ev.clientX, clientY: ev.clientY })
+        )
+      over = inside
+    }
+    const leave = () => {
+      if (over) layer.dispatchEvent(new PointerEvent("pointerleave"))
+      over = false
+    }
+    window.addEventListener("pointermove", move, { passive: true })
+    document.documentElement.addEventListener("pointerleave", leave)
     scope.addEventListener("pointerenter", measure)
     const ro = new ResizeObserver(measure)
     ro.observe(scope)
@@ -384,8 +403,8 @@ function CosmosLayer<S>({ scene, kind }: { scene: CanvasScene<S>; kind: PatternK
     void document.fonts?.ready.then(measure)
     measure()
     return () => {
-      scope.removeEventListener("pointermove", move)
-      scope.removeEventListener("pointerleave", leave)
+      window.removeEventListener("pointermove", move)
+      document.documentElement.removeEventListener("pointerleave", leave)
       scope.removeEventListener("pointerenter", measure)
       ro.disconnect()
       timers.forEach((id) => window.clearTimeout(id))

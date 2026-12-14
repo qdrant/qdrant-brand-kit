@@ -18,6 +18,10 @@
   --web-surface-highlight: var(--qd-color-background-highlight);
   --web-surface-raised: var(--qd-color-background-raised);
   --web-surface-raised-card: var(--qd-color-background-overlay);
+  /* A clickable card's fill on hover, one step lighter than the card (.web-plate-link, design lead, 2026-12-10). On
+     light the card is already white, the lightest there is, so it stays. */
+  --web-surface-card-hover: var(--web-surface-card);
+  --web-surface-raised-card-hover: var(--web-surface-raised-card);
   /* The kicker's cube softer on light, its sides a step lighter, so it blends a little (design lead, 2026-12-03). */
   --web-cube-top: var(--qd-color-amaranth-400);
   --web-cube-left: var(--qd-color-amaranth-500);
@@ -33,6 +37,10 @@
   --web-surface-popover: var(--qd-color-neutral-925);
   --web-surface-highlight: var(--qd-color-neutral-900);
   --web-surface-raised-card: var(--qd-color-neutral-900);
+  /* On hover a clickable card steps up one: neutral-925 on the page (its card is a mix just under it), neutral-850 in a
+     raised band (its card is neutral-900). */
+  --web-surface-card-hover: var(--qd-color-neutral-925);
+  --web-surface-raised-card-hover: var(--qd-color-neutral-850);
   /* The secondary button a step lighter than the highlight, neutral-800, keeping its raised edges, so it stands apart
      from the page (the marketing designer's proof of concept, liked by the design lead, 2026-12-01): its fill against
      the page goes from 1.14:1 to 1.59:1, its label stays 11.2:1. Light keeps its white raised button. */
@@ -47,6 +55,7 @@
 [data-web] [data-surface] {
   --qd-ui-page: var(--web-surface-page);
   --qd-ui-card: var(--web-surface-card);
+  --web-card-hover: var(--web-surface-card-hover);
   --qd-ui-popover: var(--web-surface-popover);
   --qd-ui-highlight: var(--web-surface-highlight);
   --background: var(--qd-ui-page);
@@ -69,6 +78,7 @@
 [data-web] [data-surface="raised"] {
   --qd-ui-page: var(--web-surface-raised);
   --qd-ui-card: var(--web-surface-raised-card);
+  --web-card-hover: var(--web-surface-raised-card-hover);
 }
 
 /* The website's lines and material (design lead, 2026-11-21): a subtle, shared structure every section draws on, before
@@ -100,6 +110,9 @@
   --web-line-mix: 8%;
   --web-line: color-mix(in oklab, var(--foreground) 8%, transparent);
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
+  /* A clickable card's edge on hover (.web-plate-link): the text color at 18%, a little over twice the rails' line
+     (design lead, 2026-12-10; 24% and the secondary text color earlier the same day, both too strong). */
+  --web-line-hover: color-mix(in oklab, var(--foreground) 18%, transparent);
   /* The browser window frame's 1px light inside its top edge (visuals/browser-window.tsx); cards have none since
      2026-12-03. */
   --web-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
@@ -120,10 +133,18 @@
   --web-line-mix: 9%;
   --web-line: color-mix(in oklab, var(--foreground) 9%, transparent);
   --web-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
+  --web-line-hover: color-mix(in oklab, var(--foreground) 18%, transparent);
   --web-highlight: rgb(255 255 255 / 0.9);
   --web-plate-shadow: 0 1px 2px rgb(7 11 17 / 0.04), 0 4px 12px -4px rgb(7 11 17 / 0.05);
   --web-tray: color-mix(in oklab, var(--foreground) 2.5%, transparent);
   --web-tray-edge: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+/* The secondary button's raised edge at 60% of the design system's, on dark and light (design lead, 2026-12-10): on
+   dark about 9% white all round and 12% along the top (15% and 19% before), on light about 6% and 7% black. Its fill
+   and drop shadow don't change (design-system/styles/components/button-web.css, --qd-ui-button-raised-secondary). */
+[data-web] {
+  --qd-ui-button-secondary-edge: 0.6;
 }
 
 /* The gap between cards side by side or stacked (bento tiles, card grids, result cards): one step under the layout's
@@ -230,6 +251,14 @@
     --web-rail-gap: 32px;
   }
 }
+/* The home pages (data-web-rails="wide", design lead, 2026-12-10 on Home A, every home since 2026-12-11): the rails 40px from the content. Only from 1312px, where the
+   1200px container and the rails 80px wider both fit inside the section's padding and the rails' 16px inset; under
+   that the rails are held by the inset, 32px from the content, so the gap stays 32px there and lines still meet. */
+@media (width >= 82rem) {
+  [data-web][data-web-rails="wide"] {
+    --web-rail-gap: 40px;
+  }
+}
 /* A horizontal line inside a section reaches the rails, --web-rail-gap out on each side of the container, so the
    lines meet (design lead, 2026-11-21). Put it on a cell row, a divider or a band. */
 .web-bleed {
@@ -251,6 +280,27 @@
   background: var(--card);
   border: 1px solid var(--web-line);
   box-shadow: var(--web-plate-shadow);
+}
+/* An elevated surface for small objects set on a card (design lead, 2026-12-12: the Enterprise bento's sign-in chips,
+   monitoring logo tiles, tenant tags and compliance badges): one surface up from the card, a raised band's card
+   (neutral-900 on dark, white on light), with the secondary button's raised edge and drop shadow instead of the plate's
+   hairline, so it stands up from the card in either theme. */
+.web-elevated {
+  background: var(--web-surface-raised-card);
+  box-shadow: var(--qd-ui-button-raised-secondary);
+}
+/* A clickable card (a plate that is a link, or one a link opens as a whole; Plate, as="a" or interactive): on hover its
+   edge rises to --web-line-hover, the text color at 18%, so the whole card answers the pointer (design lead, 2026-12-10;
+   the secondary text color earlier the same day, too strong), and its fill steps one level lighter, --web-card-hover
+   (neutral-925 on dark, neutral-850 in a raised band; light's white cards stay white). */
+.web-plate-link {
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+.web-plate-link:hover {
+  border-color: var(--web-line-hover);
+  background-color: var(--web-card-hover);
 }
 /* A plate for what isn't real yet (a roadmap's planned work, design lead, 2026-12-05): its edge dashed, in the stronger
    line so the dashes read: 4px dashes 8px apart, the spacing scale's steps (a step wider than the browser's dashed
@@ -375,6 +425,29 @@
 .web-seam:has(> div:last-child > :first-child:is(.web-cells, .web-grid)) {
   padding-top: 0;
 }
+/* Section titles as cells (lib/header-cell.tsx; Home D, design lead, 2026-12-11, exploring): a section that opens with
+   its title cell starts at the cell, with no padding above it; the cell has a line at its bottom, and the section's
+   content starts 64px under it, or on it when the content is a hairline grid, which draws that line itself, and ends
+   64px above the section's bottom line (on it when it ends in a hairline grid, .web-seam above). */
+section:has(> div:last-child > [data-web-header-cell]:first-child) {
+  padding-top: 0;
+  padding-bottom: 4rem;
+}
+div:has(> [data-web-header-cell]:first-child) {
+  row-gap: 0;
+}
+[data-web-header-cell] {
+  border-bottom: 1px solid var(--web-line);
+}
+[data-web-header-cell] + * {
+  margin-top: 4rem;
+}
+[data-web-header-cell]:has(+ .web-grid) {
+  border-bottom-width: 0;
+}
+[data-web-header-cell] + .web-grid {
+  margin-top: 0;
+}
 /* A block whose rows end in cells (the partner directory's categories, design lead, 2026-12-05) sits on the section's
    bottom line the same way. */
 .web-seam:has(> div:last-child > :last-child.web-cells-end) {
@@ -457,11 +530,17 @@
   --web-tone-pink-text: var(--qd-color-pink-400);
   --web-tone-amaranth-text: var(--qd-color-amaranth-400);
   --web-tone-error-text: var(--destructive);
+  /* The logo box on the indigo quote card (Testimonials, lead="indigo"): the icon tile's look one step stronger than
+     the card around it, so the logo stands out: indigo 950 on dark, 100 on light (design lead, 2026-12-10). */
+  --web-quote-logo: var(--qd-color-indigo-950);
+  --web-quote-solid: var(--qd-color-indigo-950);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
 [data-theme="light"] [data-web] {
   --web-tone-indigo-bg: var(--qd-color-indigo-50);
+  --web-quote-logo: var(--qd-color-indigo-100);
+  --web-quote-solid: var(--qd-color-indigo-50);
   --web-tone-indigo-edge: var(--qd-color-indigo-100);
   --web-tone-indigo-fg: var(--qd-color-indigo-600);
   --web-tone-teal-bg: var(--qd-color-teal-50);
@@ -598,6 +677,18 @@
   background-color: var(--tone-bg);
   box-shadow: inset 0 0 0 1px var(--tone-edge);
   color: var(--tone-fg);
+}
+/* The indigo quote card (Testimonials, lead="indigo"): the icon tile's tint at the top, rising evenly to one step of
+   indigo above it at the bottom, the logo box's step (--web-quote-logo: 950 on dark, 100 on light), so the light is
+   balanced (design lead, 2026-12-10; the family's color at 22% from a third down, earlier the same day). */
+.web-quote-card {
+  background-image: linear-gradient(to bottom, transparent, var(--web-quote-logo));
+}
+/* The indigo quote card, flat (Testimonials, contrast; Home C, design lead, 2026-12-12): one low-contrast indigo,
+   with no edge or light, that sits quietly on the page in either theme: indigo 950 on dark, 50 on light (100 left the role line under 4.5:1). Its text,
+   role line and link stay the theme's own (a solid indigo 700 with white text, earlier that day). */
+.web-quote-solid {
+  background-color: var(--web-quote-solid);
 }
 /* A number tag in a color family (a diagram's 01, 02…): the icon tile's tint, edge and light, its text in the family's
    text step for 4.5:1 (design lead, 2026-12-03). */
@@ -823,7 +914,13 @@
   --web-scene-bright: var(--qd-color-indigo-300);
   --web-scene-accent: var(--qd-color-amaranth-500);
   --web-scene-plum: var(--qd-color-purple-800);
-  --web-scene-series-1: var(--qd-color-teal-400);
+  --web-scene-series-1: var(--qd-color-indigo-400);
+  /* The other series, as in diagrams.css: groups and categories, and the lines that leave them (design lead,
+     2026-12-11: color carries information), indigo always first (design lead, 2026-12-11; teal first before). */
+  --web-scene-series-2: var(--qd-color-teal-400);
+  --web-scene-series-3: var(--qd-color-blue-400);
+  --web-scene-series-4: var(--qd-color-orange-400);
+  --web-scene-series-5: var(--qd-color-purple-400);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -839,7 +936,13 @@
   --web-scene-bright: var(--qd-color-indigo-600);
   --web-scene-accent: var(--qd-color-amaranth-600);
   --web-scene-plum: var(--qd-color-purple-200);
-  --web-scene-series-1: var(--qd-color-teal-600);
+  --web-scene-series-1: var(--qd-color-indigo-600);
+  /* The other series, as in diagrams.css: groups and categories, and the lines that leave them (design lead,
+     2026-12-11: color carries information), indigo always first (design lead, 2026-12-11; teal first before). */
+  --web-scene-series-2: var(--qd-color-teal-600);
+  --web-scene-series-3: var(--qd-color-blue-600);
+  --web-scene-series-4: var(--qd-color-orange-600);
+  --web-scene-series-5: var(--qd-color-purple-600);
 }
 /* The depth haze, subtle (design lead, 2026-11-22): the shader at half strength (40% on light) over the card's fill. */
 .web-depth-haze {
@@ -875,7 +978,131 @@
   --web-space-light-strength: 0.28;
   opacity: 0.7;
 }
+/* Space in the testimonial's logo box (Home C, design lead, 2026-12-12): its light at the bottom in indigo instead of
+   blue, and subtler (0.2 instead of 0.3 on dark, 0.18 instead of 0.28 on light). */
+[data-web] .web-quote-logo-space .web-space,
+[data-web][data-theme="dark"] .web-quote-logo-space .web-space,
+[data-theme="dark"] [data-web] .web-quote-logo-space .web-space {
+  --web-space-light: var(--qd-color-indigo-950);
+  --web-space-light-edge: var(--qd-color-indigo-800);
+  --web-space-light-strength: 0.2;
+}
+[data-web][data-theme="light"] .web-quote-logo-space .web-space,
+[data-theme="light"] [data-web] .web-quote-logo-space .web-space {
+  --web-space-light: var(--qd-color-indigo-100);
+  --web-space-light-edge: var(--qd-color-indigo-200);
+  --web-space-light-strength: 0.18;
+}
 
+/* Space, haze (2026-12-10, Home C's hero, exploring): Depth haze turned over, lit from the bottom, and kept out of the
+   content (design lead, 2026-12-10): it rises up the two outer sides, outside the content's column, and along the
+   bottom edge it's only a thin strip that fades out before the trust row. */
+.web-space-haze-light {
+  transform: scaleY(-1);
+  /* Turned over, so the mask's top is the hero's bottom. About a third of the area, between the two subtler steps of
+     2026-12-11: the strip along the bottom rises to 112px and fades out on an eased curve, so it has no hard edge
+     and is nearly gone by the trust row, 72px up (48px, fading linearly, read cut); up the sides to 80% of the height
+     and 24% of the width (70% and 20%; 95% and 28% at first). Design lead, 2026-12-11. */
+  mask-image:
+    linear-gradient(
+      to bottom,
+      #000,
+      rgb(0 0 0 / 0.7) 28px,
+      rgb(0 0 0 / 0.38) 56px,
+      rgb(0 0 0 / 0.14) 84px,
+      transparent 112px
+    ),
+    radial-gradient(24% 80% at 0% 0%, #000 20%, transparent),
+    radial-gradient(24% 80% at 100% 0%, #000 20%, transparent);
+}
+/* At full strength here, not Depth haze's usual half (design lead, 2026-12-10: stronger on Home C); the mask already
+   keeps it off the content. */
+[data-web] .web-space-haze .web-space-haze-light .web-depth-haze {
+  opacity: 1;
+}
+/* Home C's haze in indigo (design lead, 2026-12-11: indigo more visible, not tending to violet): Depth haze's plum,
+   purple elsewhere, and its deepest steps in indigo, a step brighter, in the hero and the CTA. Its faintest
+   step is the background itself, so where the haze is thin the background keeps its own dark, with no lighter tone
+   (design lead, 2026-12-11: indigo-950 tinted the hero's lower corners, with rings where the mask fades). */
+[data-web] .web-space-haze .web-depth-haze {
+  --web-scene-haze: var(--web-scene-bg);
+  --web-scene-violet: var(--qd-color-indigo-800);
+  --web-scene-plum: var(--qd-color-indigo-600);
+  --web-scene-glow: var(--qd-color-indigo-400);
+}
+[data-web][data-theme="light"] .web-space-haze .web-depth-haze,
+[data-theme="light"] [data-web] .web-space-haze .web-depth-haze {
+  --web-scene-haze: var(--web-scene-bg);
+  --web-scene-violet: var(--qd-color-indigo-200);
+  --web-scene-plum: var(--qd-color-indigo-300);
+  --web-scene-glow: var(--qd-color-indigo-500);
+}
+/* Space, horizon (2026-12-10, Home A's hero, exploring): the light's colors, all indigo: a light indigo at the bottom
+   edge (core), the glow above it, and a deep indigo where it fades out. */
+[data-web] .web-space-horizon,
+[data-web][data-theme="dark"] .web-space-horizon,
+[data-theme="dark"] [data-web] .web-space-horizon {
+  --web-horizon-deep: var(--qd-color-indigo-900);
+  --web-horizon-glow: var(--qd-color-indigo-600);
+  --web-horizon-core: var(--qd-color-indigo-400);
+  --web-horizon-strength: 0.75;
+  /* The hover's hairlines between a star and its 3 nearest: faint. */
+  --web-space-link: var(--qd-color-indigo-300);
+  --web-space-link-strength: 0.22;
+}
+[data-web][data-theme="light"] .web-space-horizon,
+[data-theme="light"] [data-web] .web-space-horizon {
+  --web-horizon-deep: var(--qd-color-indigo-100);
+  --web-horizon-glow: var(--qd-color-indigo-200);
+  --web-horizon-core: var(--qd-color-indigo-300);
+  --web-horizon-strength: 0.6;
+  --web-space-link: var(--qd-color-indigo-500);
+  --web-space-link-strength: 0.25;
+}
+/* Home A's shooting star (design lead, 2026-12-12; patterns/space.tsx, drawMeteor): one every 8 seconds in its hero
+   and closing call to action (every 16, then 4 seconds earlier that day); not in the Security tile's space. */
+[data-home-a] .web-space-horizon:not(.web-tile-pattern *) {
+  --web-space-meteor: 8;
+}
+/* Inside a section's rails (Section framePattern; Home A's CTA, design lead, 2026-12-10): the horizon sized to the
+   smaller space and starting closer to the bottom edge, its curve rising toward the sides like the hero's: 72% of the
+   height at the sides, about 4 times the middle (patterns/space.tsx; 45% before, about 3 times). */
+.web-frame-pattern {
+  --web-horizon-low: 72;
+  --web-horizon-high: 0.72;
+  --web-horizon-high-max: 300;
+  --web-horizon-below: 24;
+}
+
+/* At the top of a tile (the homes' Security tile, Bento's list pattern; Home A, design lead, 2026-12-12: coming from
+   the top, in the same colors as the hero's): the horizon comes down from the tile's top edge, a band in the middle
+   and deeper at the sides, around the tile's arch of sign-in providers. Like the hero's and the CTA's, it starts 40px
+   past the edge, so its palest indigo stays out of sight and the edge is already blended (design lead, 2026-12-12). */
+.web-tile-pattern {
+  --web-horizon-from: top;
+  --web-horizon-low: 130;
+  --web-horizon-high: 0.85;
+  --web-horizon-high-max: 400;
+  --web-horizon-below: 40;
+}
+/* An indigo glow in a tile's top-right corner (Home A's Compliance tile, design lead, 2026-12-12, to balance the
+   Security tile's indigo across the bento): the hero's and the CTA's indigo, deepest in the corner and blending into
+   the card with no pale core, as the Security tile's, clear well inside its box, so it has no edge. Softer on light.
+   The same indigo fills under Home A's monitoring graph (--web-glow-deep, --web-glow-mid). */
+[data-web],
+[data-web] [data-theme="dark"] {
+  --web-glow-deep: color-mix(in oklab, var(--qd-color-indigo-600) 40%, transparent);
+  --web-glow-mid: color-mix(in oklab, var(--qd-color-indigo-700) 14%, transparent);
+}
+[data-web][data-theme="light"],
+[data-web] [data-theme="light"],
+[data-theme="light"] [data-web] {
+  --web-glow-deep: color-mix(in oklab, var(--qd-color-indigo-200) 70%, transparent);
+  --web-glow-mid: color-mix(in oklab, var(--qd-color-indigo-100) 35%, transparent);
+}
+.web-corner-glow {
+  background: radial-gradient(75% 100% at 100% 0%, var(--web-glow-deep) 0%, var(--web-glow-mid) 45%, transparent 100%);
+}
 /* Patterns being explored (web/patterns/explorations, 2026-11-23, not approved): the Pattern Studio looks, at a
    low strength over the card's fill like the depth haze, softer on light. */
 .web-generative {
@@ -900,6 +1127,14 @@
 [data-web][data-theme="light"] .web-pattern-backdrop,
 [data-theme="light"] [data-web] .web-pattern-backdrop {
   opacity: 0.6;
+}
+/* Home B (design lead, 2026-12-12): its fields at full opacity, the dust taking the field's dimming itself
+   (patterns/explorations/dust.ts, DustFocus.field), so the pointer's spider shows in the hero chart's full indigo. */
+[data-dust-hover="vectors"] .web-field,
+[data-dust-hover="vectors"] [data-web] .web-field,
+[data-dust-hover="vectors"] [data-web][data-theme="light"] .web-field,
+[data-theme="light"] [data-dust-hover="vectors"] [data-web] .web-field {
+  opacity: 1;
 }
 
 /* Surfaces from the Space page (web/patterns/explorations/space.tsx, 2026-11-23, exploring), in the scene
@@ -1001,6 +1236,10 @@
 }
 .web-marquee:hover .web-marquee-track {
   animation-play-state: paused;
+}
+/* The other way, for a second row going right (the homes' Multitenancy tile, 2026-12-12). */
+.web-marquee-reverse {
+  animation-direction: reverse;
 }
 @keyframes web-marquee {
   to {
@@ -1264,9 +1503,18 @@
   position: relative;
   display: inline-flex;
   border-radius: calc(var(--radius-md) + 2px);
-  padding: 1.5px;
-  background: conic-gradient(from var(--web-beam-angle), transparent 0deg 300deg, var(--web-indigo) 330deg, white 345deg, transparent 360deg);
-  animation: web-beam 3.2s linear infinite;
+  padding: 1px;
+  /* Subtler and slower (2026-12-10; 1.5px, 3.2s and a white head until then): a longer, fainter indigo tail whose
+     head is indigo with only a quarter white, one turn every 8 seconds. */
+  background: conic-gradient(
+    from var(--web-beam-angle),
+    transparent 0deg 260deg,
+    color-mix(in oklab, var(--web-indigo) 35%, transparent) 310deg,
+    var(--web-indigo) 340deg,
+    color-mix(in oklab, var(--web-indigo) 75%, white) 352deg,
+    transparent 360deg
+  );
+  animation: web-beam 8s linear infinite;
 }
 @keyframes web-beam {
   to {
@@ -1298,6 +1546,127 @@
   background: var(--background);
 }
 
+/* The radar chart's code strip (design lead, 2026-12-10, Home A): a light glass, lighter at the top, with a hairline edge,
+   blurring what's behind it. */
+[data-web] {
+  --web-shape-glass-edge: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+.web-shape-glass {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--web-frame-tint) var(--web-glass-a), transparent),
+    color-mix(in oklab, var(--web-frame-tint) var(--web-glass-b), transparent)
+  );
+  border: 1px solid var(--web-shape-glass-edge);
+  backdrop-filter: blur(12px);
+}
+/* The same glass with a lighter blur, so the particles behind it still show, moving (Home E's hero chart: its hexagon,
+   code window and selected tab one surface, design lead, 2026-12-12). */
+.web-shape-glass.web-glass-clear {
+  backdrop-filter: blur(3px);
+}
+/* The selected tab on that glass: a brighter, higher-contrast glass, its edge stronger, so it stands out on the tray
+   (Home E, design lead, 2026-12-12). On dark the text color at 16%; on light the page white, lifted by its edge. */
+.web-glass-active {
+  background: color-mix(in oklab, var(--foreground) 16%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+[data-web][data-theme="light"] .web-glass-active,
+[data-web] [data-theme="light"] .web-glass-active,
+[data-theme="light"] [data-web] .web-glass-active {
+  background: color-mix(in oklab, white 85%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+}
+
+/* The radar chart's frame as a glass cube (design lead, 2026-12-10, Home A): each face's tint, at the top and bottom of
+   its gradient. The top face is the lightest: on dark the faintest tint is the darkest face, so the order flips between
+   themes. The tint is a neutral of the palette with its hint of blue, like the cards' (design lead, 2026-12-11: the
+   text color's near-white read as a flat grey beside them): on dark neutral-700, the step whose blue the dark cards
+   carry, its strengths about 2.9 times the near-white's so the faces keep their lightness (the top face comes out near
+   neutral-850), and neutral-500 for the light on the top edges; on light the text color, neutral-900, already blue
+   enough. The code strip's glass takes the same tint. */
+[data-web][data-theme="dark"],
+[data-web] [data-theme="dark"],
+[data-theme="dark"] [data-web] {
+  --web-frame-tint: var(--qd-color-neutral-700);
+  --web-frame-rim: var(--qd-color-neutral-500);
+  --web-glass-a: 20%;
+  --web-glass-b: 9%;
+  --web-frame-top-a: 0.32;
+  --web-frame-top-b: 0.17;
+  --web-frame-left-a: 0.16;
+  --web-frame-left-b: 0.07;
+  --web-frame-right-a: 0.045;
+  --web-frame-right-b: 0;
+}
+[data-web][data-theme="light"],
+[data-web] [data-theme="light"],
+[data-theme="light"] [data-web] {
+  --web-frame-tint: var(--foreground);
+  --web-frame-rim: white;
+  --web-glass-a: 7%;
+  --web-glass-b: 3%;
+  --web-frame-top-a: 0.005;
+  --web-frame-top-b: 0.02;
+  --web-frame-left-a: 0.035;
+  --web-frame-left-b: 0.06;
+  --web-frame-right-a: 0.07;
+  --web-frame-right-b: 0.1;
+}
+
+/* The radar chart's light pulse (design lead, 2026-12-10, Home A): on a click on the cube, the frame's outline grows
+   from the cube to the corners in 1.1s, amaranth at the cube turning indigo at the edge, and fades as it arrives. */
+.web-shape-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: web-shape-pulse 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+/* The footer's status link (lib/status-link.tsx, design lead, 2026-12-12): its hexagon pulses very lightly every 6
+   seconds, a copy of it growing to twice its size and fading out over the first second. Reduced motion: still. */
+.web-status-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 7px;
+  height: 8px;
+  background: var(--web-status, var(--web-tone-teal-fg));
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  opacity: 0;
+  animation: web-status-pulse 6s ease-out infinite;
+}
+@keyframes web-status-pulse {
+  0% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  16%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-status-pulse::after {
+    animation: none;
+  }
+}
+@keyframes web-shape-pulse {
+  from {
+    transform: scale(0.24);
+    opacity: 1;
+    stroke: var(--qd-color-amaranth-400);
+  }
+  55% {
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+    stroke: var(--web-indigo);
+  }
+}
+
 /* Proposal (PMM, 2026-12-04): the progress line under an auto-advancing tab (FeatureTabs `autoplay`). */
 .web-tab-progress {
   display: block;
@@ -1327,4 +1696,164 @@
   --web-mark-on-light: var(--web-if-light) var(--mark-light, var(--foreground));
   --web-mark-on-dark: var(--web-if-dark) var(--mark-dark, var(--foreground));
   color: var(--web-mark-on-light, var(--web-mark-on-dark));
+}
+
+/* Home E, a test for that page only (design lead, 2026-12-12; studio/app/visuals/home-e, data-home-e on its wrapper):
+   - The primary button in indigo, the product accent (indigo-600, 700 on hover, 400 disabled), not marketing's
+     amaranth. Set on the button itself, since its fill variables resolve on the context's root.
+   - The secondary button one contrast level lower on dark: neutral-850, not 800, closer to the page. Light keeps its
+     white raised button, since a step down is the page's own neutral-25.
+   - No rails, seams, nodes, title-cell lines, rules or hairline grids: the page's lines are gone, cards keep their
+     edges, and the grids' cells are cards (below).
+   - The gap between cards (bento tiles, card grids) 4px (design lead, 2026-12-12; 12px, one step under 16px, earlier
+     that day). */
+[data-home-e] {
+  --web-card-gap: var(--qd-spacing-4);
+}
+/* Every border on Home E one solid color from the neutral scale, quieter than before (design lead, 2026-12-12): the
+   scale's own blue hint, where the text color mixed at 5% to 14% over the page read as a gray. Neutral-900 on dark and
+   neutral-100 on light, for the cards, trays, glass, rules and the shadcn border. A color family's edge (an icon tile,
+   an indigo tag), a selected tab's and a form field's (3:1 for a control) keep theirs. */
+[data-home-e] [data-web],
+[data-home-e] [data-web] [data-theme] {
+  --web-line: var(--qd-color-neutral-100);
+  --web-line-strong: var(--qd-color-neutral-100);
+  --web-tray-edge: var(--qd-color-neutral-100);
+  --web-shape-glass-edge: var(--qd-color-neutral-100);
+  --border: var(--qd-color-neutral-100);
+}
+[data-theme="dark"] [data-home-e] [data-web],
+[data-home-e] [data-web][data-theme="dark"],
+[data-home-e] [data-web] [data-theme="dark"] {
+  --web-line: var(--qd-color-neutral-900);
+  --web-line-strong: var(--qd-color-neutral-900);
+  --web-tray-edge: var(--qd-color-neutral-900);
+  --web-shape-glass-edge: var(--qd-color-neutral-900);
+  --border: var(--qd-color-neutral-900);
+}
+/* Home B (design lead, 2026-12-12): the trays stronger, and the cursor frame in the same material
+   (visuals/dust-cursor.tsx), so the frame shows over the particles and reads as the trays behind the cards. Both
+   from the neutral set: on dark a neutral-800 line over a neutral-800 band at 35%, on light a neutral-200 line over
+   a neutral-100 band at 70% (the text color at 1% and 2.5% with Home E's line before, too faint to see over the
+   particles). */
+[data-home-b] [data-web],
+[data-home-b] [data-web] [data-theme] {
+  --web-tray: color-mix(in oklab, var(--qd-color-neutral-100) 70%, transparent);
+  --web-tray-edge: var(--qd-color-neutral-200);
+}
+[data-theme="dark"] [data-home-b] [data-web],
+[data-home-b] [data-web][data-theme="dark"],
+[data-home-b] [data-web] [data-theme="dark"] {
+  --web-tray: color-mix(in oklab, var(--qd-color-neutral-800) 35%, transparent);
+  --web-tray-edge: var(--qd-color-neutral-800);
+}
+/* Home B (design lead, 2026-12-12, a test): every heading in Regular instead of Medium. */
+[data-home-b] :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: var(--qd-font-weight-regular);
+}
+[data-home-e] .qd-ui-button {
+  --qd-ui-button-web-fill: var(--qd-color-secondary);
+  --qd-ui-button-web-fill-hover: var(--qd-color-indigo-700);
+  --qd-ui-button-web-fill-disabled: var(--qd-color-indigo-400);
+}
+[data-home-e] [data-theme="dark"] [data-slot="button"],
+[data-theme="dark"] [data-home-e] [data-slot="button"],
+[data-theme="dark"][data-home-e] [data-slot="button"] {
+  --qd-ui-button-secondary-fill: var(--qd-color-neutral-850);
+}
+[data-home-e] .web-rails {
+  border-inline-color: transparent;
+}
+[data-home-e] .web-rails > :is(.web-node, .web-star) {
+  display: none;
+}
+[data-home-e] :is(.web-seam, .web-rule) {
+  border-top-color: transparent;
+}
+[data-home-e] :is([data-web-header-cell], .web-cells),
+[data-home-e] .web-cells > * {
+  border-color: transparent;
+}
+/* What were cells on Home E (the logos, the Deploy products, the results) are cards (design lead, 2026-12-12): each a
+   plate, the card fill with its 1px edge and the light theme's soft shadow, the cards' gap apart, inside the content
+   container like the bento rather than reaching the rails. The sections they open or close get back 64px of padding
+   there, the title cells' own, since no line holds them any more; the logos' cards sit right under the hero, with no
+   space above them (design lead, 2026-12-12; 64px earlier that day). */
+/* A CTA whose graphic runs to the screen's sides (Home E's, design lead, 2026-12-12): not cropped at the rails, only
+   at the screen's sides (the section clips sideways) and at the section's top and bottom, so the section grows
+   sideways only and keeps its height (a full-screen height tried that day). */
+.web-cta-full > .web-frame-pattern {
+  overflow-x: visible;
+  overflow-y: clip;
+}
+/* The ruled footer's blocks as cards on Home E (design lead, 2026-12-12): the link columns in one card across the
+   container, and under it, the cards' gap apart, the signup and the badges each in its own card, side by side from md.
+   Each card is a plate, with 32px inside it, 40px at the sides, and the footer's first card right under the section
+   above, with no space between them (design lead, 2026-12-12; 80px, as the columns were, earlier that day). */
+[data-home-e] :is(.web-footer-links, .web-footer-cell) {
+  background: var(--card);
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius);
+  box-shadow: var(--web-plate-shadow);
+  padding: 2rem 2.5rem;
+}
+[data-home-e] .web-footer-links {
+  margin-top: 0;
+}
+[data-home-e] .web-footer-signup {
+  gap: var(--web-card-gap);
+  margin: var(--web-card-gap) 0 0;
+}
+/* Nor the ruled footer's lines across the screen (design lead, 2026-12-12). */
+[data-home-e] .web-footer-rule {
+  display: none;
+}
+[data-home-e] .web-grid {
+  gap: var(--web-card-gap);
+  margin-inline: 0;
+  background: none;
+  border: 0;
+}
+[data-home-e] .web-grid > * {
+  background: var(--card);
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius);
+  box-shadow: var(--web-plate-shadow);
+}
+/* Every section heading 48px above its content on Home E (design lead, 2026-12-12; 64px, and 129px under the Engine
+   heading, earlier that day): the title cell's padding under it 48px, with no line or margin added after it. */
+[data-home-e] [data-web-header-cell] {
+  border-bottom-width: 0;
+  padding-bottom: 3rem;
+}
+[data-home-e] [data-web-header-cell] + * {
+  margin-top: 0;
+}
+/* No grid of dots behind Home E's diagrams, so their surface is the plain card fill like the page's other surfaces
+   (design lead, 2026-12-12; visuals/diagrams/frame.tsx, DiagramGrid); on Home A too (the same day). */
+:is([data-home-e], [data-home-a]) .web-diagram-grid {
+  display: none;
+}
+/* The page as one canvas on Home E (design lead, 2026-12-12): its sections have no background of their own, the page's
+   shows through them, and the hero's pattern layer reaches half the hero's height below it, so its wave
+   (flow-wave-long-dust) carries on behind the next sections, under their cards, and off the page's left edge. */
+[data-home-e] main[data-web],
+[data-home-e] section.bg-background:not([data-theme]) {
+  background-color: transparent;
+}
+[data-home-e] section:has(h1) > .web-pattern {
+  bottom: -50%;
+}
+/* The Engine heading, which opens the feature rows, as far above its first row as the logo cards are above it, 129px
+   (design lead, 2026-12-12), where every other heading keeps 48px: 81px more under its cell's 48px. */
+[data-home-e] [data-web-header-cell] + .web-feature-rows {
+  margin-top: 81px;
+}
+/* The logos' cards 40px under the hero's trust row (design lead, 2026-12-12; 73px before): the hero's bottom padding
+   39px, with the logos section's clear 1px top line. */
+[data-home-e] section:has(h1) {
+  padding-bottom: calc(2.5rem - 1px);
+}
+[data-home-e] .web-seam:has(> div:last-child > :last-child:is(.web-cells, .web-grid)) {
+  padding-bottom: 4rem;
 }

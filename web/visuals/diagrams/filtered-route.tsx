@@ -33,7 +33,10 @@ import { readout } from "./plated"
 // built from the indexed payload values, so the matching points stay connected. From the entry the search checks each
 // neighbor: points that fail the filter are skipped on the spot, and it hops to the matching neighbor nearest the
 // query until none is nearer. No pre-filtering pass and no post-filtering: the result already matches. The route is
-// computed, not drawn by hand.
+// computed, not drawn by hand. Color carries information (design lead, 2026-12-11): the points that match the filter
+// are a category, in the first series color (indigo since 2026-12-11), with the filter's value and the payload edges
+// between them; the search, its checks and hops, in the brightest neutral, so it stays apart from the indigo matches
+// (in the family, indigo, before); the graph's own edges are neutral.
 
 export const N = 84
 export const MATCH = 0.45
@@ -197,7 +200,7 @@ const scene: CanvasScene<State> = {
       p,
       [
         [FILTER[0], p.label],
-        [FILTER[1], p.star],
+        [FILTER[1], p["series-1"]],
       ],
       28,
       24
@@ -213,7 +216,7 @@ const scene: CanvasScene<State> = {
       ctx.lineTo(b.x, b.y)
     }
     ctx.stroke()
-    ctx.strokeStyle = alpha(p.glow, 0.32)
+    ctx.strokeStyle = alpha(p["series-1"], 0.32)
     ctx.beginPath()
     for (const [i, j] of s.extra) {
       const a = at(nodes[i]!)
@@ -236,7 +239,7 @@ const scene: CanvasScene<State> = {
         const to = at(nodes[n]!)
         const reach = live ? ease(k * 1.4) : 1
         ctx.strokeStyle = match[n]
-          ? alpha(p.glow, (live ? 0.75 : 0.22) * fade)
+          ? alpha(p.star, (live ? 0.75 : 0.22) * fade)
           : alpha(p.dim, (live ? 0.6 : 0.18) * fade)
         ctx.beginPath()
         ctx.moveTo(from.x, from.y)
@@ -254,7 +257,7 @@ const scene: CanvasScene<State> = {
 
     // Hops, drawn as they happen.
     ctx.lineWidth = 1.5
-    ctx.strokeStyle = alpha(p.glow, fade)
+    ctx.strokeStyle = alpha(p.star, fade)
     for (const step of steps) {
       if (step.to === step.from) continue
       const k = ease((elapsed - step.start - CHECK) / MOVE)
@@ -273,7 +276,7 @@ const scene: CanvasScene<State> = {
       const { x, y } = at(n)
       const on = visited.has(i)
       if (match[i]) {
-        ctx.fillStyle = on ? alpha(p.bright, Math.max(0.35, fade)) : p.label
+        ctx.fillStyle = on ? alpha(p.star, Math.max(0.35, fade)) : p["series-1"]
         ctx.beginPath()
         ctx.arc(x, y, on ? 3.2 : 2.2, 0, TAU)
         ctx.fill()
@@ -285,7 +288,7 @@ const scene: CanvasScene<State> = {
       }
       if (!checked.has(i) || on) return
       if (match[i]) {
-        ctx.strokeStyle = alpha(p.glow, 0.5 * fade)
+        ctx.strokeStyle = alpha(p.star, 0.5 * fade)
         ctx.beginPath()
         ctx.arc(x, y, 5, 0, TAU)
         ctx.stroke()
@@ -344,7 +347,7 @@ const scene: CanvasScene<State> = {
 
     // The legend and the count, along the bottom.
     const y = h - 20
-    ctx.fillStyle = p.label
+    ctx.fillStyle = p["series-1"]
     ctx.beginPath()
     ctx.arc(32, y, 2.2, 0, TAU)
     ctx.fill()
@@ -354,7 +357,7 @@ const scene: CanvasScene<State> = {
     ctx.arc(118, y, 2.4, 0, TAU)
     ctx.stroke()
     label(ctx, p, "NO MATCH", 128, y - 6)
-    ctx.strokeStyle = alpha(p.glow, 0.6)
+    ctx.strokeStyle = alpha(p["series-1"], 0.6)
     ctx.beginPath()
     ctx.moveTo(210, y)
     ctx.lineTo(228, y)

@@ -12,6 +12,9 @@ import { ContourField, DitherHaze } from "./shaders"
 import { StarChart } from "./star-chart"
 import { AnnotatedCard, ConstellationCard, GlassCard, SweepCard } from "./surfaces"
 import { scenes as backgroundScenes } from "./backgrounds/index"
+import { scenes as ledScenes } from "./led/index"
+import { scenes as planetScenes } from "./planets/index"
+import { scenes as polygonScenes } from "./polygons/index"
 import { scenes as shaderScenes } from "./shaders/index"
 import { scenes as signatureScenes } from "./signatures/index"
 import { scenes as surfaceScenes } from "./surfaces/index"
@@ -37,4 +40,7 @@ export const spaceScenes: Record<string, ComponentType> = {
   ...signatureScenes,
   ...surfaceScenes,
   ...shaderScenes,
+  ...planetScenes,
+  ...polygonScenes,
+  ...ledScenes,
 }
