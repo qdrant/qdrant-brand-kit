@@ -24,7 +24,7 @@ import { SHARD, box, nodeName, shard } from "./cluster-marks"
 // own Kubernetes, on your own storage and compute, managed by the Qdrant operator, and Private Cloud "has no connection
 // to Qdrant Cloud". Drawn: your infrastructure as an indigo perimeter; inside it, your applications querying a
 // Qdrant cluster of nodes in Kubernetes, linked to the operator that manages them, every query and answer staying
-// inside; outside, above the perimeter, Qdrant Cloud with no connection. Wide, the applications show; narrow, the
+// inside; Qdrant Cloud with no connection in the perimeter's top row. Wide, the applications show; narrow, the
 // cluster takes the width. Queries keep coming, so there's no cycle; the reduced-motion frame holds a few in flight.
 
 const PERIOD = 0.9
@@ -44,12 +44,12 @@ const scene: CanvasScene<State> = {
     const wide = w >= 720
 
     const pad = Math.round(clamp(h * 0.08, 12, 24))
-    // Qdrant Cloud sits in a band above the perimeter, centered, at every width (proposal, PMM 2026-12-11, from the
-    // product marketing lead's review: on the right it read as an aside, and no connection is the differentiator).
-    const band = 52
+    // (Daniel, Dec 14): "Qdrant Cloud, no connection" moves into the top of the diagram itself, and the diagram goes
+    // back to where it was before the Dec 11 band (4:1 frame, perimeter from the top). The right-hand column it used
+    // to sit in is gone, so the perimeter takes the full width.
     const x0 = pad
     const x1 = w - pad
-    const y0 = pad + band
+    const y0 = pad
     const y1 = h - pad
     const cy = (y0 + y1) / 2
 
@@ -79,7 +79,8 @@ const scene: CanvasScene<State> = {
     const appsX = x0 + 96
     const kx0 = wide ? x0 + 196 : x0 + 12
     const kx1 = x1 - (wide ? 24 : 12)
-    const ky0 = y0 + 40
+    // Narrow, the Qdrant Cloud row sits under the perimeter's label, so Kubernetes starts one row lower.
+    const ky0 = y0 + 40 + (wide ? 0 : 24)
     const ky1 = y1 - 12
     box(ctx, p, kx0, ky0, kx1 - kx0, ky1 - ky0, { opacity: fade })
     const k8s = brandWidth("kubernetes", 12)
@@ -246,26 +247,18 @@ const scene: CanvasScene<State> = {
       }
     }
 
-    // Outside, above: Qdrant Cloud, with no connection. A dashed line stops short of the perimeter at a bar.
+    // Qdrant Cloud, with no connection, in the perimeter's top row: right-aligned wide, under the label narrow.
     {
-      const chipW = textWidth(ctx, p, "QDRANT CLOUD") + 16
-      const cx = Math.round(w / 2) + 0.5
-      const by = pad + 12
-      readout(ctx, p, ["QDRANT CLOUD"], cx - chipW / 2, by, { opacity: 0.9 * fade })
-      labelRow(ctx, p, [["NO CONNECTION", p.star]], cx + chipW / 2 + 12, by, { opacity: fade })
-      ctx.save()
-      ctx.setLineDash([2, 4])
-      ctx.strokeStyle = alpha(p.label, 0.6 * fade)
-      ctx.beginPath()
-      ctx.moveTo(cx, by + 16)
-      ctx.lineTo(cx, y0 - 10)
-      ctx.stroke()
-      ctx.restore()
-      ctx.strokeStyle = alpha(p.label, 0.8 * fade)
-      ctx.beginPath()
-      ctx.moveTo(cx - 6, y0 - 7)
-      ctx.lineTo(cx + 6, y0 - 7)
-      ctx.stroke()
+      const ry = wide ? y0 + 20 : y0 + 44
+      if (wide) {
+        const chipW = textWidth(ctx, p, "QDRANT CLOUD") + 16
+        readout(ctx, p, ["QDRANT CLOUD"], x1 - 16, ry, { opacity: 0.9 * fade, align: "right" })
+        labelRow(ctx, p, [["NO CONNECTION", p.star]], x1 - 16 - chipW - 12, ry, { opacity: fade, align: "right" })
+      } else {
+        const chipW = textWidth(ctx, p, "QDRANT CLOUD") + 16
+        readout(ctx, p, ["QDRANT CLOUD"], x0 + 16, ry, { opacity: 0.9 * fade })
+        labelRow(ctx, p, [["NO CONNECTION", p.star]], x0 + 16 + chipW + 12, ry, { opacity: fade })
+      }
     }
   },
 }
