@@ -24,7 +24,7 @@ import { SHARD, box, nodeName, shard } from "./cluster-marks"
 // own Kubernetes, on your own storage and compute, managed by the Qdrant operator, and Private Cloud "has no connection
 // to Qdrant Cloud". Drawn: your infrastructure as an indigo perimeter; inside it, your applications querying a
 // Qdrant cluster of nodes in Kubernetes, linked to the operator that manages them, every query and answer staying
-// inside; outside, Qdrant Cloud, dim, with no connection. Wide, the applications and Qdrant Cloud show; narrow, the
+// inside; outside, above the perimeter, Qdrant Cloud with no connection. Wide, the applications show; narrow, the
 // cluster takes the width. Queries keep coming, so there's no cycle; the reduced-motion frame holds a few in flight.
 
 const PERIOD = 0.9
@@ -44,10 +44,12 @@ const scene: CanvasScene<State> = {
     const wide = w >= 720
 
     const pad = Math.round(clamp(h * 0.08, 12, 24))
-    const outside = wide ? Math.round(clamp(w * 0.19, 190, 240)) : 0
+    // Qdrant Cloud sits in a band above the perimeter, centered, at every width (proposal, PMM 2026-12-11, from the
+    // product marketing lead's review: on the right it read as an aside, and no connection is the differentiator).
+    const band = 52
     const x0 = pad
-    const x1 = w - pad - outside
-    const y0 = pad
+    const x1 = w - pad
+    const y0 = pad + band
     const y1 = h - pad
     const cy = (y0 + y1) / 2
 
@@ -242,27 +244,27 @@ const scene: CanvasScene<State> = {
         ctx.strokeStyle = alpha(p.glow, 0.8 * fade)
         ctx.stroke()
       }
+    }
 
-      // Outside: Qdrant Cloud, with no connection.
+    // Outside, above: Qdrant Cloud, with no connection. A dashed line stops short of the perimeter at a bar.
+    {
       const chipW = textWidth(ctx, p, "QDRANT CLOUD") + 16
-      const ox = x1 + Math.round((w - x1 - chipW) / 2) + 12
-      readout(ctx, p, ["QDRANT CLOUD"], ox, cy, { opacity: 0.55 * fade })
-      labelRow(ctx, p, [["NO CONNECTION", p.label]], ox + chipW / 2, cy + 30, {
-        align: "center",
-        opacity: fade,
-      })
+      const cx = Math.round(w / 2) + 0.5
+      const by = pad + 12
+      readout(ctx, p, ["QDRANT CLOUD"], cx - chipW / 2, by, { opacity: 0.9 * fade })
+      labelRow(ctx, p, [["NO CONNECTION", p.star]], cx + chipW / 2 + 12, by, { opacity: fade })
       ctx.save()
       ctx.setLineDash([2, 4])
       ctx.strokeStyle = alpha(p.label, 0.6 * fade)
       ctx.beginPath()
-      ctx.moveTo(ox - 6, cy)
-      ctx.lineTo(x1 + 18, cy)
+      ctx.moveTo(cx, by + 16)
+      ctx.lineTo(cx, y0 - 10)
       ctx.stroke()
       ctx.restore()
       ctx.strokeStyle = alpha(p.label, 0.8 * fade)
       ctx.beginPath()
-      ctx.moveTo(x1 + 14, cy - 6)
-      ctx.lineTo(x1 + 14, cy + 6)
+      ctx.moveTo(cx - 6, y0 - 7)
+      ctx.lineTo(cx + 6, y0 - 7)
       ctx.stroke()
     }
   },
