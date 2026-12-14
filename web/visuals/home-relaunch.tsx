@@ -128,7 +128,7 @@ const ring = (n: number, r: number) => Array.from({ length: n }, (_, i) => corne
 
 // The frame as a big glass cube (design lead, 2026-12-10, Home A: "very subtle", a cube rather than a slab): a
 // hexagon with a corner on top is an isometric cube's outline, so its three faces fill it, the top lightest, the left
-// in between, the right darkest, like the glass cube at its center. Its inner edges are the axes to the top-right,
+// in between, the right darkest, like the amaranth cube at its center. Its inner edges are the axes to the top-right,
 // bottom and top-left corners, lit a little more; light catches the top face's outer edges. No blur.
 function GlassFrame({ id }: { id: string }) {
   const P = Array.from({ length: 6 }, (_, i) => corner(i, 6, R).join(","))
@@ -175,9 +175,10 @@ function GlassFrame({ id }: { id: string }) {
 const PAD = 40
 const WIDE = SIZE + PAD * 2
 
-// A glass cube at the center, in place of the Qdrant mark (design lead, 2026-12-10): an isometric cube whose three faces
-// are gradients in the neutrals, near white (design lead, 2026-12-14; amaranth before), see-through, with hairline
-// edges and a light along the top face. The three.js cube (glass-cube-3d.tsx) takes its place once loaded.
+// A glass cube in amaranth at the center, in place of the Qdrant mark (design lead, 2026-12-10): an isometric cube whose
+// three faces are short amaranth gradients around the brandmark's own faces, the top 500, the left 600 and the right
+// 700, nearly solid (design lead, 2026-12-14: closer to the brandmark's cube, after a white cube was tried that day),
+// with hairline edges and a light along the top face. The three.js cube (glass-cube-3d.tsx) takes its place once loaded.
 function GlassCube({ id, size = 30 }: { id: string; size?: number }) {
   const w = size * Math.cos(Math.PI / 6)
   const h = size / 2
@@ -192,22 +193,22 @@ function GlassCube({ id, size = 30 }: { id: string; size?: number }) {
   }
   const pts = (...k: (keyof typeof P)[]) => k.map((key) => P[key].join(",")).join(" ")
   const stop = (offset: number, color: string, opacity: number) => (
-    <stop offset={offset} style={{ stopColor: `var(--qd-color-neutral-${color})`, stopOpacity: opacity }} />
+    <stop offset={offset} style={{ stopColor: `var(--qd-color-amaranth-${color})`, stopOpacity: opacity }} />
   )
   return (
     <g>
       <defs>
         <linearGradient id={`${id}-top`} x1="0" y1="0" x2="0" y2="1">
-          {stop(0, "0", 0.6)}
-          {stop(1, "50", 0.45)}
+          {stop(0, "400", 0.95)}
+          {stop(1, "500", 0.9)}
         </linearGradient>
         <linearGradient id={`${id}-left`} x1="0" y1="0" x2="1" y2="1">
-          {stop(0, "50", 0.5)}
-          {stop(1, "200", 0.3)}
+          {stop(0, "600", 0.95)}
+          {stop(1, "700", 0.9)}
         </linearGradient>
         <linearGradient id={`${id}-right`} x1="1" y1="0" x2="0" y2="1">
-          {stop(0, "200", 0.45)}
-          {stop(1, "400", 0.25)}
+          {stop(0, "700", 0.95)}
+          {stop(1, "800", 0.9)}
         </linearGradient>
       </defs>
       <polygon points={pts("upLeft", "mid", "bottom", "downLeft")} fill={`url(#${id}-left)`} />

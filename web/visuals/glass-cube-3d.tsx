@@ -6,8 +6,8 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { useReducedMotion } from "../lib/use-reduced-motion"
 
-// The radar chart's cube in three.js (design lead, 2026-12-10, tried on Home A): a white glass cube (design lead,
-// 2026-12-14: in the neutrals, near white; amaranth before), seen
+// The radar chart's cube in three.js (design lead, 2026-12-10, tried on Home A): a glass cube in amaranth (design lead,
+// 2026-12-14: back to amaranth after a white glass cube in the neutrals was tried that day), seen
 // isometric like the SVG one it replaces. Near the pointer it turns slightly toward it in 3D (design lead, 2026-12-10:
 // only when the pointer comes close, within about two and a half times the cube's box around it, and settles back when
 // it leaves). It brightens under the pointer; a click turns it once around, quickly, back
@@ -54,7 +54,7 @@ export function GlassCube3D({
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
 
       const css = getComputedStyle(canvas)
-      const tone = (step: number, fallback: string) => new T.Color(css.getPropertyValue(`--qd-color-neutral-${step}`).trim() || fallback)
+      const amaranth = (step: number, fallback: string) => new T.Color(css.getPropertyValue(`--qd-color-amaranth-${step}`).trim() || fallback)
 
       const scene = new T.Scene()
       const half = box / 2
@@ -86,11 +86,12 @@ export function GlassCube3D({
       const qx = new T.Quaternion()
       const qy = new T.Quaternion()
       const geometry = new T.BoxGeometry(edge, edge, edge)
-      // Each face a gradient in the neutrals, near white and low in contrast (design lead, 2026-12-14; amaranth before,
-      // with more contrast between the faces): the top 0 to 50 toward the viewer, the left side 50 to 200 and the right
-      // 200 to 400 downward, the hidden faces 300 to 500. BoxGeometry's faces come +X, -X, +Y, -Y, +Z, -Z.
-      const ramps: [number, number][] = [[200, 400], [300, 500], [0, 50], [300, 500], [50, 200], [300, 500]]
-      const fallbacks: Record<number, string> = { 0: "#FFFFFF", 50: "#F3F3F5", 200: "#D7D9DD", 300: "#CDD0D5", 400: "#ADB2B9", 500: "#889099" }
+      // Each face a short gradient around the brandmark's own faces (design lead, 2026-12-14: closer to the brandmark's
+      // cube, its top amaranth 500, left 600 and right 700): the top 400 to 500 toward the viewer, the left side 600 to
+      // 700 and the right 700 to 800 downward, the hidden faces 700 to 900 (100-300, 400-600 and 600-900 before, from
+      // 2026-12-10). BoxGeometry's faces come +X, -X, +Y, -Y, +Z, -Z.
+      const ramps: [number, number][] = [[700, 800], [700, 900], [400, 500], [700, 900], [600, 700], [700, 900]]
+      const fallbacks: Record<number, string> = { 400: "#F67186", 500: "#F14463", 600: "#DC244C", 700: "#BA1E41", 800: "#9B1E3D", 900: "#821F3B" }
       const position = geometry.getAttribute("position")
       const colors = new Float32Array(position.count * 3)
       const a = new T.Color()
@@ -103,14 +104,14 @@ export function GlassCube3D({
         const z = position.getZ(v) / edge
         // Top: from the far corner to the near one. Sides: from the top edge down.
         const t = face === 2 ? (x + z + 1) / 2 : 0.5 - y
-        a.copy(tone(from, fallbacks[from]!)).lerp(b.copy(tone(to, fallbacks[to]!)), t)
+        a.copy(amaranth(from, fallbacks[from]!)).lerp(b.copy(amaranth(to, fallbacks[to]!)), t)
         colors.set([a.r, a.g, a.b], v * 3)
       }
       geometry.setAttribute("color", new T.BufferAttribute(colors, 3))
       const glass = (side: typeof T.FrontSide | typeof T.BackSide, opacity: number) =>
         new T.MeshPhysicalMaterial({
           vertexColors: true,
-          emissive: tone(0, "#FFFFFF"),
+          emissive: amaranth(400, "#F67186"),
           emissiveIntensity: 0,
           roughness: 0.25,
           metalness: 0,
@@ -122,17 +123,18 @@ export function GlassCube3D({
           side,
         })
       // Glass: the far faces first, fainter, then the near ones, so the inside shows through.
-      // More see-through as a white cube (design lead, 2026-12-14; 0.3 and 0.88 in amaranth).
-      const back = glass(T.BackSide, 0.18)
-      const front = glass(T.FrontSide, 0.55)
+      // Nearly solid, as the brandmark is (design lead, 2026-12-14; 0.88 at the front before).
+      const back = glass(T.BackSide, 0.3)
+      const front = glass(T.FrontSide, 0.95)
       const backMesh = new T.Mesh(geometry, back)
       const frontMesh = new T.Mesh(geometry, front)
       backMesh.renderOrder = 0
       frontMesh.renderOrder = 1
       cube.add(backMesh, frontMesh)
-      // Every edge in white, the far ones too, through the glass.
+      // Every edge in white, the far ones too, through the glass; faint, as the brandmark has none (design lead,
+      // 2026-12-14; 40% before).
       const edgesGeometry = new T.EdgesGeometry(geometry)
-      const edgesMaterial = new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthTest: false })
+      const edgesMaterial = new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.25, depthTest: false })
       const edges = new T.LineSegments(edgesGeometry, edgesMaterial)
       edges.renderOrder = 2
       cube.add(edges)
