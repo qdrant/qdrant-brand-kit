@@ -12,7 +12,8 @@ import { objects, type PolygonId, type PolygonObject } from "./objects"
 //   440px frame, so the polygons are the same size from one object to the next;
 // - one view, close to isometric: an orthographic projection looking down PITCH, the object turned to its best side
 //   and swaying slowly about the vertical;
-// - the globe's lines: the label color, faint at the back and clearer at the front, at most 28%;
+// - the globe's lines: the label color, faint at the back and clearer at the front, at most 18% (design lead,
+//   2026-12-14; 28% before);
 // - the globe's vectors: some of the mesh's points, each an indigo 6px square with its label, the point's own vector
 //   (its position from the object's center, over the object's radius) as the Qdrant docs write one, a JSON array with
 //   one decimal, in 10px mono in the secondary text color; on the near side only, and never two labels overlapping.
@@ -21,12 +22,19 @@ import { objects, type PolygonId, type PolygonObject } from "./objects"
 //
 // Two looks (design lead, 2026-12-11):
 // - "lines": the vector globe's own (Home A's CTA): only its lines, in the label color, 1px, faint at the back and
-//   clearer at the front, at most 28%, with no fill (design lead, 2026-12-12: like the globe again; the hero glass's
+//   clearer at the front, at most 18%, with no fill (design lead, 2026-12-12: like the globe again; the hero glass's
 //   tinted faces and rim light, tried on 2026-12-11, made the objects read gray and solid);
 // - "color": the same object as tinted glass, in its own hue from the color primitives (objects.ts): every triangle
 //   filled with the tint, back to front, so the faces behind show through the ones in front; more color where a face
 //   turns away (its edge, as glass thickens at a rim), a highlight where a face catches the light from the upper left,
 //   and a soft glow of the tint behind it. Its lines are 1.5px, in a lighter step of the same hue.
+// - "glass" (a trial, design lead, 2026-12-14): the hero chart's glass (web.css, .web-shape-glass.web-glass-clear),
+//   once, in the object's outline, under the Lines look's lines, so the polygon objects share the hexagon's material,
+//   30% fainter (web.css, .web-glass-soft) so a whole object reads as light as the hexagon beside its many lines.
+//   The glass is one flat surface, never a face's: every triangle goes into one path, each turned the same way on
+//   screen, so where faces overlap the glass still shows once (filling face by face, front and back, is what made the
+//   Color look read gray). Its fade runs down the outline's box on screen, as on the hexagon, not with the object's
+//   turn; it is a layer behind the canvas, so it blurs what's behind it as the hero's does.
 
 const SCALE = 44
 const PITCH = 0.5
@@ -37,7 +45,7 @@ const VECTORS = 18
 // How near the pointer has to be to a vector to light it, in px.
 const NEAR = 72
 
-export type PolygonLook = "lines" | "color"
+export type PolygonLook = "lines" | "color" | "glass"
 
 type Mesh = { pts: V[]; edges: [number, number][]; faces: [number, number, number][]; radius: number; dots: Dot[] }
 type Dot = { i: number; id: string }
@@ -47,6 +55,8 @@ type State = Mesh & {
   p: Palette
   text: string
   glass: Glass | null
+  // The glass look's layer behind the canvas.
+  outline: HTMLElement | null
   lean: { x: number; y: number; t: number }
 }
 
@@ -111,7 +121,8 @@ function scene(def: PolygonObject, look: PolygonLook): CanvasScene<State> {
     setup: (_size, p, canvas) => {
       const text = getComputedStyle(canvas).getPropertyValue("--muted-foreground").trim() || p.label
       const glass = look === "color" ? glassOf(def, canvas, p) : null
-      return { p, text, glass, ...mesh(id), lean: { x: 0, y: 0, t: 0 } }
+      const outline = look === "glass" ? canvas.parentElement?.querySelector<HTMLElement>("[data-polygon-glass]") ?? null : null
+      return { p, text, glass, outline, ...mesh(id), lean: { x: 0, y: 0, t: 0 } }
     },
     draw: (ctx, s, t, pointer: Pointer, { width, height }) => {
       ctx.clearRect(0, 0, width, height)
@@ -141,8 +152,9 @@ function scene(def: PolygonObject, look: PolygonLook): CanvasScene<State> {
 
       const { p, glass } = s
       if (glass) drawGlass(ctx, s, glass, at, cx, cy, unit)
+      if (s.outline) clipOutline(s.outline, s.faces, at)
 
-      // The lines, in eight steps of depth, each one path: faint at the back, clearer at the front, at most 28% in the
+      // The lines, in eight steps of depth, each one path: faint at the back, clearer at the front, at most 18% in the
       // label color, as on the globe (in the Color look, 1.5px in the glass's line color, up to 62%).
       ctx.lineWidth = glass ? 1.5 : 1
       ctx.strokeStyle = glass ? glass.line : p.label
@@ -158,7 +170,7 @@ function scene(def: PolygonObject, look: PolygonLook): CanvasScene<State> {
       }
       paths.forEach((path, band) => {
         const depth = (band + 0.5) / BANDS
-        ctx.globalAlpha = glass ? 0.1 + 0.52 * depth ** 1.4 : 0.04 + 0.24 * depth ** 1.6
+        ctx.globalAlpha = glass ? 0.1 + 0.52 * depth ** 1.4 : 0.025 + 0.155 * depth ** 1.6
         ctx.stroke(path)
       })
 
@@ -201,6 +213,32 @@ function scene(def: PolygonObject, look: PolygonLook): CanvasScene<State> {
     },
     animate: true,
   }
+}
+
+// The glass look: its layer set to the outline's box, and clipped to every triangle in one path. Each triangle is turned
+// clockwise on screen, so under the nonzero rule the overlaps add up and the union fills once, with no holes.
+function clipOutline(el: HTMLElement, faces: [number, number, number][], at: { x: number; y: number }[]) {
+  let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
+  for (const q of at) {
+    if (q.x < x0) x0 = q.x
+    if (q.x > x1) x1 = q.x
+    if (q.y < y0) y0 = q.y
+    if (q.y > y1) y1 = q.y
+  }
+  const r = (n: number) => Math.round(n * 10) / 10
+  let d = ""
+  for (const [i, j, k] of faces) {
+    const a = at[i]!
+    let b = at[j]!
+    let c = at[k]!
+    if ((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) < 0) [b, c] = [c, b]
+    d += `M${r(a.x - x0)} ${r(a.y - y0)}L${r(b.x - x0)} ${r(b.y - y0)}L${r(c.x - x0)} ${r(c.y - y0)}Z`
+  }
+  el.style.left = `${x0}px`
+  el.style.top = `${y0}px`
+  el.style.width = `${x1 - x0}px`
+  el.style.height = `${y1 - y0}px`
+  el.style.clipPath = `path(nonzero, "${d}")`
 }
 
 // The glass: the tint's glow behind the object, then every triangle, back to front.
@@ -273,6 +311,7 @@ export function Polygon({
 }) {
   return (
     <div aria-hidden className={cn("absolute inset-0", className)}>
+      {look === "glass" && <div data-polygon-glass="" className="web-shape-glass web-glass-clear web-glass-soft absolute border-0" />}
       <SceneCanvas scene={sceneFor(object, look)} />
     </div>
   )

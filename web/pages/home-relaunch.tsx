@@ -119,7 +119,9 @@ export function HomeRelaunchPage({
   securityPattern = heroPattern,
   cellPattern = ledPattern,
   ctaVisual,
+  ctaWhole = false,
   bentoLook = "polygon",
+  quoteWithResults = false,
 }: {
   heroPattern?: string
   heroInteractive?: boolean
@@ -132,7 +134,7 @@ export function HomeRelaunchPage({
   ctaPattern?: string[]
   // footerWordmark: the ruled footer's wordmark band (Footer's wordmark); a faint gradient on Home C (design lead,
   // 2026-12-11).
-  footerWordmark?: "dots" | "fade" | "dust"
+  footerWordmark?: "dots" | "fade" | "dust" | "none"
   // headerCells: every section's title in a cell from rail to rail over the page's LED wall, 64px above and under it,
   // with a line at its bottom (lib/header-cell.tsx; Home D, design lead, 2026-12-11, exploring).
   headerCells?: boolean
@@ -162,11 +164,19 @@ export function HomeRelaunchPage({
   // design lead, 2026-12-12). "dust-planet": the vector planet in the Planet ring's dust where Home A has its vector
   // globe, the text aligned left as on Home A (Home E, design lead, 2026-12-12).
   ctaVisual?: "none" | "dust-planet"
+  // The closing call to action's globe whole (the home, design lead, 2026-12-14: a polygon object is never cut off; parts
+  // of it may hide behind cards): 20% smaller than Home A's, 640px, its sphere about 10px inside the footer card's side so its
+  // lower half stays behind the card, its middle on the section's bottom so the footer's top edge crosses it at its half, and nothing
+  // clips it, its lower half behind the footer's cards (web.css, .web-cta-whole).
+  ctaWhole?: boolean
   // The Enterprise bento's small visuals: in Home A's polygon style, or drawn with the diagram system (Home B, design
   // lead, 2026-12-12; in dust, then in the diagrams' colors on the same HTML parts, earlier that day;
   // visuals/home-bento-diagrams.tsx), where its Resilience globe stays in dust, the particles of the hero flow and the
   // CTA planet.
   bentoLook?: "polygon" | "diagram"
+  // The lead quote (the Telekom indigo card) as part of the results section: no space of its own between them, the
+  // cards' gap under the result cards, as one more card under the results heading (the home, design lead, 2026-12-14).
+  quoteWithResults?: boolean
 } = {}) {
   // Every diagram card in the feature rows the same height from lg, each centered in it, and the square compression
   // diagram set to that height (design lead, 2026-12-10, Home A; on every home since 2026-12-11, when Home C kept each
@@ -292,7 +302,7 @@ export function HomeRelaunchPage({
           }}
           // The SSO providers on an arc at the tile's top, its text at the bottom (design lead, 2026-12-11); on Home A
           // the arc is a bridge's truss in the polygon style (design lead, 2026-12-12).
-          list={{ ...relaunchEnterprise.security, visual: bentoLook === "diagram" ? <SsoDiagram /> : <SsoProviders bridge={heroInteractive} />, visualFirst: true, pattern: securityPattern, patternHold: securityPattern === heroPattern ? 60 : undefined }}
+          list={{ ...relaunchEnterprise.security, visual: bentoLook === "diagram" ? <SsoDiagram /> : <SsoProviders bridge={heroInteractive} />, visualFirst: true, pattern: securityPattern, patternHold: securityPattern === heroPattern || securityPattern === "space-horizon" ? 60 : undefined }}
           tiles={relaunchEnterprise.tiles.map((tile, i) => ({
             ...tile,
             visual: [
@@ -327,6 +337,7 @@ export function HomeRelaunchPage({
           layout="slider"
           header={{ title: relaunchResults.title }}
           items={relaunchResults.cards}
+          className={quoteWithResults ? "web-quote-with-results" : undefined}
         />
         {/* The lead quote in the indigo card, on every home (design lead, 2026-12-12: Home C like Home A and D; a plain
             card on Home C before), the logo on the LED wall, or on Home C on Space's star field. */}
@@ -347,7 +358,7 @@ export function HomeRelaunchPage({
         framePattern={ctaPattern}
         // Home E: the planet isn't cropped at the rails, only at the screen's sides and the section's top and bottom, so
         // more of it shows; the section keeps its height (web.css, .web-cta-full; design lead, 2026-12-12).
-        className={ctaVisual === "dust-planet" ? "web-cta-full" : undefined}
+        className={ctaVisual === "dust-planet" ? "web-cta-full" : ctaWhole ? "web-cta-whole" : undefined}
         visual={
           ctaVisual === "none" ? undefined : ctaVisual === "dust-planet" ? (
             // Home E: the dust planet in the CTA's right corner, where Home A has its globe: the sphere about 390px
@@ -384,7 +395,20 @@ export function HomeRelaunchPage({
             // the rails' right side, a fifth of its radius, so a little more than its left half shows, the curve of its
             // edge in view; its top 32px under the section's top line, the rest cropped at the bottom (design lead,
             // 2026-12-10; its center 100px past the rails before).
-            <VectorGlobe className="absolute top-1 right-0 w-[800px] max-w-none translate-x-[calc(50%-74px)]" />
+            <VectorGlobe
+              upperOnly={ctaWhole}
+              glass={ctaWhole}
+              className={cn(
+                "absolute max-w-none",
+                // Whole: its middle on the section's bottom, so the footer's top edge crosses the globe at its half, and
+                // the sphere's right edge about 10px inside the footer card's side (8 to 16px, design lead, 2026-12-14),
+                // so its lower half stays behind the card. The sphere is 584px of the 640px box, with 28px around it for
+                // the labels; its vectors only on its upper half (upperOnly), so no label shows past the card's side.
+                ctaWhole
+                  ? "top-[calc(100%-320px)] right-[calc(var(--web-rail-gap)-18px)] w-[640px]"
+                  : "top-1 right-0 w-[800px] translate-x-[calc(50%-74px)]"
+              )}
+            />
           ) : undefined
         }
         {...relaunchCta}

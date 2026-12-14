@@ -448,6 +448,17 @@ div:has(> [data-web-header-cell]:first-child) {
 [data-web-header-cell] + .web-grid {
   margin-top: 0;
 }
+/* The results and the lead quote as one section on the home (design lead, 2026-12-14; pages/home-relaunch.tsx,
+   quoteWithResults): the results section ends at its cards, with no padding under them, and the quote's section starts
+   the cards' gap down, with no seam, so the quote card sits right under them. */
+section.web-quote-with-results,
+section.web-quote-with-results:has(> div:last-child > [data-web-header-cell]:first-child) {
+  padding-bottom: 0;
+}
+section.web-quote-with-results + section {
+  border-top-width: 0;
+  padding-top: var(--web-card-gap);
+}
 /* A block whose rows end in cells (the partner directory's categories, design lead, 2026-12-05) sits on the section's
    bottom line the same way. */
 .web-seam:has(> div:last-child > :last-child.web-cells-end) {
@@ -1085,10 +1096,8 @@ div:has(> [data-web-header-cell]:first-child) {
   --web-horizon-high-max: 400;
   --web-horizon-below: 40;
 }
-/* An indigo glow in a tile's top-right corner (Home A's Compliance tile, design lead, 2026-12-12, to balance the
-   Security tile's indigo across the bento): the hero's and the CTA's indigo, deepest in the corner and blending into
-   the card with no pale core, as the Security tile's, clear well inside its box, so it has no edge. Softer on light.
-   The same indigo fills under Home A's monitoring graph (--web-glow-deep, --web-glow-mid). */
+/* The indigo fills under Home A's monitoring graph (visuals/home-relaunch.tsx, MonitoringSteps deep; design lead,
+   2026-12-12): the hero's and the CTA's indigo, deeper at the line and blending into the card. Softer on light. */
 [data-web],
 [data-web] [data-theme="dark"] {
   --web-glow-deep: color-mix(in oklab, var(--qd-color-indigo-600) 40%, transparent);
@@ -1099,9 +1108,6 @@ div:has(> [data-web-header-cell]:first-child) {
 [data-theme="light"] [data-web] {
   --web-glow-deep: color-mix(in oklab, var(--qd-color-indigo-200) 70%, transparent);
   --web-glow-mid: color-mix(in oklab, var(--qd-color-indigo-100) 35%, transparent);
-}
-.web-corner-glow {
-  background: radial-gradient(75% 100% at 100% 0%, var(--web-glow-deep) 0%, var(--web-glow-mid) 45%, transparent 100%);
 }
 /* Patterns being explored (web/patterns/explorations, 2026-11-23, not approved): the Pattern Studio looks, at a
    low strength over the card's fill like the depth haze, softer on light. */
@@ -1528,6 +1534,29 @@ div:has(> [data-web-header-cell]:first-child) {
   }
 }
 
+/* The compliance tile's pulse (the home, design lead, 2026-12-14): a short indigo line, 64px, fading in from its tail,
+   that runs along the tile's grey line from left to right in 2 seconds, once every 8 seconds, behind the badges
+   (visuals/home-relaunch.tsx, ComplianceBadgesAll). Reduced motion: no pulse, the grey line alone. */
+.web-seal-pulse {
+  left: -4rem;
+  background: linear-gradient(to right, transparent, var(--web-indigo));
+  animation: web-seal-pulse 8s linear infinite;
+}
+@keyframes web-seal-pulse {
+  0% {
+    left: -4rem;
+  }
+  25%,
+  100% {
+    left: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-seal-pulse {
+    display: none;
+  }
+}
+
 /* Exploration (PMM, 2026-12-04, Neil's ask): Hex parts behind the home relaunch hero, muted so the hexagon visual and
    the copy stay in front (web/patterns/explorations/hex-parts.tsx). */
 .web-hex-parts {
@@ -1550,6 +1579,9 @@ div:has(> [data-web-header-cell]:first-child) {
    blurring what's behind it. */
 [data-web] {
   --web-shape-glass-edge: color-mix(in oklab, var(--foreground) 14%, transparent);
+  /* The polygon objects' glass against the hexagon's (.web-glass-soft): 30% fainter, then 10% fainter again (design
+     lead, 2026-12-14). */
+  --web-glass-soft: 0.63;
 }
 .web-shape-glass {
   background: linear-gradient(
@@ -1561,21 +1593,27 @@ div:has(> [data-web-header-cell]:first-child) {
   backdrop-filter: blur(12px);
 }
 /* The same glass with a lighter blur, so the particles behind it still show, moving (Home E's hero chart: its hexagon,
-   code window and selected tab one surface, design lead, 2026-12-12). */
+   code window and tabs' tray one surface, design lead, 2026-12-12). */
 .web-shape-glass.web-glass-clear {
   backdrop-filter: blur(3px);
 }
-/* The selected tab on that glass: a brighter, higher-contrast glass, its edge stronger, so it stands out on the tray
-   (Home E, design lead, 2026-12-12). On dark the text color at 16%; on light the page white, lifted by its edge. */
-.web-glass-active {
-  background: color-mix(in oklab, var(--foreground) 16%, transparent);
-  border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+/* The polygon objects' glass (the vector globe, visuals/polygons): the same glass, 30% fainter, then 10% fainter
+   again (--web-glass-soft), so a whole object reads as light as the hero chart's hexagon beside its many lines (design lead,
+   2026-12-14). With only an object's upper
+   half in view (the home's call to action), the whole fade runs down that half. */
+.web-shape-glass.web-glass-soft {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--web-frame-tint) calc(var(--web-glass-a) * var(--web-glass-soft)), transparent),
+    color-mix(in oklab, var(--web-frame-tint) calc(var(--web-glass-b) * var(--web-glass-soft)), transparent)
+  );
 }
-[data-web][data-theme="light"] .web-glass-active,
-[data-web] [data-theme="light"] .web-glass-active,
-[data-theme="light"] [data-web] .web-glass-active {
-  background: color-mix(in oklab, white 85%, transparent);
-  border-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+.web-shape-glass.web-glass-soft.web-glass-upper {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--web-frame-tint) calc(var(--web-glass-a) * var(--web-glass-soft)), transparent),
+    color-mix(in oklab, var(--web-frame-tint) calc(var(--web-glass-b) * var(--web-glass-soft)), transparent) 50%
+  );
 }
 
 /* The radar chart's frame as a glass cube (design lead, 2026-12-10, Home A): each face's tint, at the top and bottom of
@@ -1705,10 +1743,10 @@ div:has(> [data-web-header-cell]:first-child) {
      white raised button, since a step down is the page's own neutral-25.
    - No rails, seams, nodes, title-cell lines, rules or hairline grids: the page's lines are gone, cards keep their
      edges, and the grids' cells are cards (below).
-   - The gap between cards (bento tiles, card grids) 4px (design lead, 2026-12-12; 12px, one step under 16px, earlier
-     that day). */
+   - The gap between cards (bento tiles, card grids) 8px (design lead, 2026-12-14; 4px on 2026-12-12, and 12px, one
+     step under 16px, earlier that day). */
 [data-home-e] {
-  --web-card-gap: var(--qd-spacing-4);
+  --web-card-gap: var(--qd-spacing-8);
 }
 /* Every border on Home E one solid color from the neutral scale, quieter than before (design lead, 2026-12-12): the
    scale's own blue hint, where the text color mixed at 5% to 14% over the page read as a gray. Neutral-900 on dark and
@@ -1747,10 +1785,6 @@ div:has(> [data-web-header-cell]:first-child) {
   --web-tray: color-mix(in oklab, var(--qd-color-neutral-800) 35%, transparent);
   --web-tray-edge: var(--qd-color-neutral-800);
 }
-/* Home B (design lead, 2026-12-12, a test): every heading in Regular instead of Medium. */
-[data-home-b] :is(h1, h2, h3, h4, h5, h6) {
-  font-weight: var(--qd-font-weight-regular);
-}
 [data-home-e] .qd-ui-button {
   --qd-ui-button-web-fill: var(--qd-color-secondary);
   --qd-ui-button-web-fill-hover: var(--qd-color-indigo-700);
@@ -1786,6 +1820,13 @@ div:has(> [data-web-header-cell]:first-child) {
   overflow-x: visible;
   overflow-y: clip;
 }
+/* A CTA whose polygon object stays whole (the home's vector globe, design lead, 2026-12-14: a polygon object is never
+   cut off; parts of it may hide behind cards): nothing clips it, and it runs on below the section, under the footer,
+   whose cards (later on the page) cover its bottom. */
+.web-cta-whole,
+.web-cta-whole > .web-frame-pattern {
+  overflow: visible;
+}
 /* The ruled footer's blocks as cards on Home E (design lead, 2026-12-12): the link columns in one card across the
    container, and under it, the cards' gap apart, the signup and the badges each in its own card, side by side from md.
    Each card is a plate, with 32px inside it, 40px at the sides, and the footer's first card right under the section
@@ -1799,6 +1840,11 @@ div:has(> [data-web-header-cell]:first-child) {
 }
 [data-home-e] .web-footer-links {
   margin-top: 0;
+}
+/* The home's footer cards 40px inside top and bottom, as at the sides (design lead, 2026-12-14; 32px before, as Home
+   E keeps). */
+[data-home-b] :is(.web-footer-links, .web-footer-cell) {
+  padding-block: 2.5rem;
 }
 [data-home-e] .web-footer-signup {
   gap: var(--web-card-gap);

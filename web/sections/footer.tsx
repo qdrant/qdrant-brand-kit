@@ -8,12 +8,14 @@ import { Logo } from "../lib/logo"
 import { StatusLink } from "../lib/status-link"
 import { WordmarkFade } from "../lib/wordmark-fade"
 import { MonoImage } from "../lib/mono-image"
+import { SocialIcon } from "../lib/social-icons"
 import { PatternLayers } from "../patterns"
 import { Section, type SectionProps } from "../lib/section"
 import { type } from "../lib/type"
 
-// The social marks in web/assets, each in its own proportions, drawn in the text color. Only GitHub's link is
-// confirmed (the site's menu); the others get theirs when someone gives them.
+// The social marks in web/assets, each in its own proportions, drawn in the text color. Their links are qdrant.tech's
+// (read 2026-12-14): GitHub, LinkedIn, X and Discord from its footer, YouTube from the channel the site lists for
+// Qdrant in its page data.
 const social: {
   name: string
   file: string
@@ -29,17 +31,20 @@ const social: {
   {
     name: "LinkedIn",
     file: "linkedin",
+    href: "https://qdrant.to/linkedin",
     className: "size-[18.75px]",
   },
   {
     name: "X",
     file: "x",
+    href: "https://qdrant.to/twitter",
     className: "h-[17.5px] w-[19.3px]",
   },
-  { name: "Discord", file: "discord", className: "size-5" },
+  { name: "Discord", file: "discord", href: "https://qdrant.to/discord", className: "size-5" },
   {
     name: "YouTube",
     file: "youtube",
+    href: "https://www.youtube.com/channel/UC6ftm8PwH1RU_LM1jwG0LQA",
     className: "h-[14.2px] w-5",
   },
 ]
@@ -76,8 +81,10 @@ export type FooterProps = SectionProps & {
   // bar first, then the logo's wordmark in a faint neutral gradient at the footer's bottom, cut by it (Home C, design
   // lead, 2026-12-11; in frosted glass over the haze, then outlined in the rails' line, earlier that day).
   // dust: the same band with the wordmark in the Planet ring's dust, still, parting under the pointer (Home E, design
-  // lead, 2026-12-12).
-  wordmark?: "dots" | "fade" | "dust"
+  // lead, 2026-12-12). none: no band, the legal bar right under the signup row, and the brand back in the link columns:
+  // the logo first, before Product, with the social marks under it, in place of the Follow Us column (the home,
+  // design lead, 2026-12-14).
+  wordmark?: "dots" | "fade" | "dust" | "none"
   tagline?: string
   columns?: { title: string; links: Link[] }[]
   // The signup: its heading over the email field, no paragraph (design lead, 2026-12-05).
@@ -146,6 +153,7 @@ export function Footer({
   )
 
   if (variant === "ruled") {
+    const brand = wordmark === "none"
     const cells = [
       ...columns.map((col) => ({
         title: col.title,
@@ -160,7 +168,7 @@ export function Footer({
           </li>
         )),
       })),
-      {
+      ...(brand ? [] : [{
         title: followTitle,
         items: social.map((s) => (
           <li key={s.name}>
@@ -172,8 +180,15 @@ export function Footer({
             </a>
           </li>
         )),
-      },
+      }]),
     ]
+    // The grid the link columns and the signup row share from xl: four equal columns and a 128px one for Follow Us.
+    // With the brand first, every column hugs its content, the logo's too, and the room left is shared between them, so
+    // the columns spread from the left edge to the right one, at least 48px apart (about 95px in the 1200px container;
+    // design lead, 2026-12-14: the logo's column taking the rest, with the links 80px apart, and five equal columns,
+    // with empty room right of Company, before that day); the signup row under it in five equal columns.
+    const linksGrid = brand ? "xl:grid-cols-[repeat(5,max-content)] xl:justify-between xl:gap-x-12" : "xl:grid-cols-[1fr_1fr_1fr_1fr_8rem] xl:gap-x-0"
+    const xlGrid = brand ? "xl:grid-cols-5" : "xl:grid-cols-[1fr_1fr_1fr_1fr_8rem]"
     return (
       <Section
         theme={theme}
@@ -197,15 +212,35 @@ export function Footer({
             same day). On phones two by two. */}
         <nav
           aria-label="Footer"
-          className="web-footer-links grid grid-cols-2 gap-x-6 gap-y-8 pt-20 pb-14 lg:flex lg:justify-between xl:grid xl:grid-cols-[1fr_1fr_1fr_1fr_8rem] xl:gap-x-0"
+          className={cn("web-footer-links grid grid-cols-2 gap-x-6 gap-y-8 pt-20 pb-14 lg:flex lg:justify-between xl:grid", linksGrid)}
         >
+          {/* The brand (wordmark "none"): the logo at the navbar's size, 28px tall (design lead, 2026-12-14; 32px, the
+              full footer's, before), and the social marks 24px under it, in the text's muted color, the whole row on
+              phones. The social marks as outline icons in Lucide's style (lib/social-icons.tsx; a trial, design lead,
+              2026-12-14), 20px like the site's Lucide icons, 16px apart. */}
+          {brand && (
+            <div className="col-span-2 flex flex-col gap-6 lg:min-w-40 xl:col-span-1">
+              <Logo className="h-7 self-start" />
+              <ul aria-label={followTitle} className="flex items-center gap-4 text-muted-foreground">
+                {social.map((s) => (
+                  <li key={s.name}>
+                    <a href={s.href} className="flex hover:text-foreground" aria-label={s.name}>
+                      <SocialIcon name={s.file} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {cells.map((col) => (
             <div
               key={col.title}
-              className="flex flex-col gap-5 lg:min-w-40 lg:last:min-w-32 xl:min-w-48"
+              className={cn("flex flex-col gap-5 lg:min-w-40", brand ? "xl:min-w-0" : "xl:min-w-48 lg:last:min-w-32")}
             >
               <p className="font-medium text-foreground">{col.title}</p>
-              <ul className="flex flex-col gap-4 text-sm">{col.items}</ul>
+              {/* With the brand first, the links 24px apart (the home, design lead, 2026-12-14; 16px before, as the
+                  other footers keep). */}
+              <ul className={cn("flex flex-col text-sm", brand ? "gap-6" : "gap-4")}>{col.items}</ul>
             </div>
           ))}
         </nav>
@@ -219,7 +254,7 @@ export function Footer({
             signup, their line stopping three quarters across, before). The badges 52px, as the Compliance tile's
             (design lead, 2026-12-12; 48px, then 56px, before), 24px apart. Each heading 20px above what it heads, as in the link columns. 56px above and under, like the link columns (40px before; design lead, 2026-12-10). */}
         <div>
-          <div className="web-footer-signup relative -mx-(--web-rail-gap) grid md:grid-cols-2 xl:mx-0 xl:grid-cols-[1fr_1fr_1fr_1fr_8rem]">
+          <div className={cn("web-footer-signup relative -mx-(--web-rail-gap) grid md:grid-cols-2 xl:mx-0", xlGrid)}>
             {fullRule()}
             {newsletter && (
               <form className="web-footer-cell relative flex flex-col gap-5 px-(--web-rail-gap) py-14 xl:col-span-3 xl:px-0">
@@ -324,6 +359,11 @@ export function Footer({
                 </div>
               </div>
             </>
+          ) : brand ? (
+            <div className="relative">
+              {fullRule()}
+              {legalBar}
+            </div>
           ) : (
             <>
               <div className="relative aspect-[37/10] max-h-80">

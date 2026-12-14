@@ -1,11 +1,12 @@
 import { pricingFaq, pricingTiers, supportPlans } from "../content/conversion"
-import { featuresByTier, pricingCta } from "../content/pricing"
+import { featuresByTier, pricingCta, pricingMarketplace } from "../content/pricing"
 import { footer, menus, navActions, pricingHero } from "../content/site"
 import { ComparisonTable } from "../sections/comparison-table"
 import { Cta } from "../sections/cta"
 import { Faq } from "../sections/faq"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
+import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
 import { PricingTiers } from "../sections/pricing-tiers"
 
@@ -27,6 +28,7 @@ export function PricingPage() {
         groups={pricingTiers.groups}
         calculator={pricingTiers.calculator}
       />
+      <LogoCloud layout="row" {...pricingMarketplace} />
       <ComparisonTable
         layout="plans"
         header={{ title: featuresByTier.title, action: featuresByTier.action }}

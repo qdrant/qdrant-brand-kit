@@ -10,6 +10,7 @@ import { CodePanel } from "../lib/code-panel"
 import { CopyButton } from "../lib/copy-button"
 import { Icon } from "../lib/icon"
 import { heading } from "../lib/type"
+import { PatternLayers } from "../patterns"
 import { threeVisual } from "../patterns/explorations/three"
 import { MonoImage } from "../lib/mono-image"
 import { ScrambleText } from "../lib/scramble-text"
@@ -127,7 +128,7 @@ const ring = (n: number, r: number) => Array.from({ length: n }, (_, i) => corne
 
 // The frame as a big glass cube (design lead, 2026-12-10, Home A: "very subtle", a cube rather than a slab): a
 // hexagon with a corner on top is an isometric cube's outline, so its three faces fill it, the top lightest, the left
-// in between, the right darkest, like the amaranth cube at its center. Its inner edges are the axes to the top-right,
+// in between, the right darkest, like the glass cube at its center. Its inner edges are the axes to the top-right,
 // bottom and top-left corners, lit a little more; light catches the top face's outer edges. No blur.
 function GlassFrame({ id }: { id: string }) {
   const P = Array.from({ length: 6 }, (_, i) => corner(i, 6, R).join(","))
@@ -174,8 +175,9 @@ function GlassFrame({ id }: { id: string }) {
 const PAD = 40
 const WIDE = SIZE + PAD * 2
 
-// A glass cube in amaranth at the center, in place of the Qdrant mark (design lead, 2026-12-10): an isometric cube whose
-// three faces are amaranth gradients, see-through, with hairline edges and a light along the top face.
+// A glass cube at the center, in place of the Qdrant mark (design lead, 2026-12-10): an isometric cube whose three faces
+// are gradients in the neutrals, near white (design lead, 2026-12-14; amaranth before), see-through, with hairline
+// edges and a light along the top face. The three.js cube (glass-cube-3d.tsx) takes its place once loaded.
 function GlassCube({ id, size = 30 }: { id: string; size?: number }) {
   const w = size * Math.cos(Math.PI / 6)
   const h = size / 2
@@ -190,22 +192,22 @@ function GlassCube({ id, size = 30 }: { id: string; size?: number }) {
   }
   const pts = (...k: (keyof typeof P)[]) => k.map((key) => P[key].join(",")).join(" ")
   const stop = (offset: number, color: string, opacity: number) => (
-    <stop offset={offset} style={{ stopColor: `var(--qd-color-amaranth-${color})`, stopOpacity: opacity }} />
+    <stop offset={offset} style={{ stopColor: `var(--qd-color-neutral-${color})`, stopOpacity: opacity }} />
   )
   return (
     <g>
       <defs>
         <linearGradient id={`${id}-top`} x1="0" y1="0" x2="0" y2="1">
-          {stop(0, "200", 0.95)}
-          {stop(1, "400", 0.75)}
+          {stop(0, "0", 0.6)}
+          {stop(1, "50", 0.45)}
         </linearGradient>
         <linearGradient id={`${id}-left`} x1="0" y1="0" x2="1" y2="1">
-          {stop(0, "400", 0.9)}
-          {stop(1, "600", 0.55)}
+          {stop(0, "50", 0.5)}
+          {stop(1, "200", 0.3)}
         </linearGradient>
         <linearGradient id={`${id}-right`} x1="1" y1="0" x2="0" y2="1">
-          {stop(0, "500", 0.85)}
-          {stop(1, "800", 0.5)}
+          {stop(0, "200", 0.45)}
+          {stop(1, "400", 0.25)}
         </linearGradient>
       </defs>
       <polygon points={pts("upLeft", "mid", "bottom", "downLeft")} fill={`url(#${id}-left)`} />
@@ -235,8 +237,8 @@ const CUBE_BOX = 100
 // (data-pattern-through), only its labels kept clear, so it sits in the background rather than on a dark panel. The
 // chart's hexagon, the code window and the selected tab are then one surface, the code window's glass with a lighter
 // blur (web-glass-clear), so the particles show through, moving behind them (design lead, 2026-12-12). The tabs' tray
-// is that glass too, and the selected tab on it a brighter, higher-contrast glass (web-glass-active), so it stands out
-// (design lead, 2026-12-12).
+// is that glass too, and the selected tab on it the site's selected tab (web-selected), like every other tab set on the
+// page (design lead, 2026-12-14; a brighter glass of its own, from 2026-12-12).
 // `def`: another set of axes and presets (the vector search page's use cases), in place of the shape's own.
 export function ShapeHero({
   shape = "hexagon",
@@ -258,8 +260,10 @@ export function ShapeHero({
   const id = `shape${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
   // The axis labels are 10px on screen whatever the drawing's width (design lead, 2026-12-10; 10px is the kit's size
   // for small labels in an illustration): the drawing scales with its box, so the font size is set in its own units.
-  // With `interactive`, the chart's lines are the website's border, --web-line (design lead, 2026-12-10, Home A).
-  const line = interactive ? "var(--web-line)" : "var(--web-scene-line)"
+  // With `interactive`, the chart's lines are the text color at the website's line strength (--web-line-mix, 8% on dark,
+  // 9% on light), translucent, so they read with the polygon objects' lines (design lead, 2026-12-14; the website's
+  // border, --web-line, from 2026-12-10, which the home's solid neutral border made too faint).
+  const line = interactive ? "color-mix(in oklab, var(--foreground) var(--web-line-mix), transparent)" : "var(--web-scene-line)"
   const [cube3d, setCube3d] = React.useState(false)
   const [pulse, setPulse] = React.useState(0)
   const still = useReducedMotion()
@@ -296,14 +300,8 @@ export function ShapeHero({
           aria-selected={i === index}
           onClick={() => pick(i)}
           className={tabClass(
-            i === index && !bare,
-            cn(
-              "px-2 py-1 text-xs",
-              interactive && "rounded-[calc(var(--radius-lg)-2px)]",
-              // bare: every tab with a 1px edge, clear unless selected, so the selected glass one keeps their size.
-              bare && "border border-transparent",
-              bare && i === index && "web-glass-active text-foreground! hover:text-foreground"
-            )
+            i === index,
+            cn("px-2 py-1 text-xs", interactive && "rounded-[calc(var(--radius-lg)-2px)]")
           )}
         >
           {p.name}
@@ -974,14 +972,17 @@ export const minicoilDemo = {
 // On a circle (design lead, 2026-12-12: "more circular", balanced rather than raised to a peak; a wide, tall ellipse
 // earlier that day, 350 by 900 each way; the top half of a 140-radius circle before that, and in two centered rows
 // before 2026-12-11), in the rails' 1px line, the chips set on it, Microsoft at its top and two on each side, the line
-// passing behind them. Drawn in a 340 by 190 box, the tile's width without its 24px padding: a circle of radius 200
-// centered on the box, its top 44 units down, so its sides fall just outside the card (the card clips them). Each chip
+// passing behind them. Its top 44 units down a 190-tall box, its sides falling outside the card (the card clips them). Each chip
 // sits where the circle crosses its x, the ones that overlap across at least a chip's height (40) apart, so none touch,
 // and the outer ones about 16px in from the card's edges (design lead, 2026-12-12: tighter chips, 40px tall with 12px
 // sides, the Microsoft mark smaller, and off the card's edges; 48px chips with 16px sides, touching the edges, before).
-const ARC = { w: 340, h: 190, cx: 170, top: 44, r: 200 }
+// A wider, flatter arc (the home, design lead, 2026-12-14: "more natural"; the 200 circle in the 340 box before): a circle
+// of radius 260, drawn across the card's whole width (a 388 box, the 1200px container's bento card at 1:1, reaching over
+// its 24px padding), so the chips have room along a gentler curve; their sides 10px (12 before), Microsoft a touch left
+// of the top so the four outer chips sit evenly, 7 units apart at the closest and about 17px in from the card's edges.
+const ARC = { w: 388, h: 190, cx: 194, top: 44, r: 260 }
 const ARC_CY = ARC.top + ARC.r
-const ARC_X = [24, 80, 170, 262, 316]
+const ARC_X = [46, 105, 188, 277, 342]
 const CHIP_H = 40
 const ARC_AT = ARC_X.map((x) => {
   const dx = x - ARC.cx
@@ -1003,8 +1004,10 @@ const BRIDGE_FADE = [150, 250]
 // chord is the arc itself, as straight segments every 8 degrees (28 units); its bottom chord runs 44 units inside it,
 // below the chips; diagonals zigzag between the two, so the truss is a row of triangles, as the globe's mesh is. Its
 // lines are the globe's (visuals/vector-globe.tsx; design lead, 2026-12-12: the arc's hairline color before): 1px in
-// the scene's label color, the chords at 28%, as the globe's nearest lines, the diagonals at 16%, passing behind the
-// chips. It fades out downward toward the card's sides.
+// the scene's label color, the chords at 18%, as the globe's nearest lines, the diagonals at 10%, passing behind the
+// chips (design lead, 2026-12-14: 35% lower, as the globe's; 28% and 16% before). The truss sits in the polygon
+// objects' glass, in its outline, as the globe does (design lead, 2026-12-14). It fades out downward toward the card's
+// sides.
 function arcBridge() {
   const STEP = 8
   const upper: { x: number; y: number }[] = []
@@ -1012,8 +1015,19 @@ function arcBridge() {
   const lower = upper.slice(0, -1).map((_, i) => arcPoint(-BRIDGE_SPAN + i * STEP + STEP / 2, ARC.r - BRIDGE_DEPTH))
   const line = (pts: { x: number; y: number }[]) => pts.map((q, i) => `${i ? "L" : "M"}${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" ")
   const zigzag = upper.flatMap((q, i) => (lower[i] ? [q, lower[i]!] : [q]))
-  return [line(upper), line(lower), line(zigzag)]
+  // The truss's outline, for its glass: along the top chord and back along the bottom one.
+  const outline = `${line(upper)} ${lower
+    .slice()
+    .reverse()
+    .map((q) => `L${q.x.toFixed(1)},${q.y.toFixed(1)}`)
+    .join(" ")} Z`
+  return { lines: [line(upper), line(lower), line(zigzag)], outline }
 }
+
+// The polygon objects' glass (web.css, .web-glass-soft) as an SVG gradient, for a polygon object drawn in SVG: the same
+// tint and fade, top to bottom of the shape (design lead, 2026-12-14).
+const softGlass = (stop: "a" | "b") =>
+  `color-mix(in oklab, var(--web-frame-tint) calc(var(--web-glass-${stop}) * var(--web-glass-soft)), transparent)`
 
 // bridge: the arc as a bridge's truss, Home A's polygon style (design lead, 2026-12-12).
 export function SsoProviders({ bridge = false }: { bridge?: boolean }) {
@@ -1021,19 +1035,20 @@ export function SsoProviders({ bridge = false }: { bridge?: boolean }) {
   // they shrink together instead of crowding on a smaller arc.
   // On the elevated surface, neutral (web.css, .web-elevated; design lead, 2026-12-12: the plate with a hairline edge
   // before, and the icon tiles' indigo, then a color family each, tried that day and reverted).
-  const chip = "web-elevated flex h-10 items-center rounded-full px-3"
+  const chip = "web-elevated flex h-10 items-center rounded-full px-2.5"
   const name = "font-mono text-sm text-foreground"
   const providers = [
-    { key: "ldap", w: 62, node: <span className={name}>LDAP</span> },
-    { key: "okta", w: 50, node: <MonoImage src={`${ASSETS}/logos/integrations/okta.svg`} label="Okta" className="size-6 text-foreground" /> },
-    { key: "microsoft", w: 110, node: <MonoImage src={`${ASSETS}/logos/customers/microsoft-mono.svg`} label="Microsoft Active Directory and Azure AD" className="h-4 w-[77px] text-foreground" /> },
-    { key: "saml", w: 62, node: <span className={name}>SAML</span> },
-    { key: "oidc", w: 62, node: <span className={name}>OIDC</span> },
+    { key: "ldap", w: 58, node: <span className={name}>LDAP</span> },
+    { key: "okta", w: 46, node: <MonoImage src={`${ASSETS}/logos/integrations/okta.svg`} label="Okta" className="size-6 text-foreground" /> },
+    { key: "microsoft", w: 106, node: <MonoImage src={`${ASSETS}/logos/customers/microsoft-mono.svg`} label="Microsoft Active Directory and Azure AD" className="h-4 w-[77px] text-foreground" /> },
+    { key: "saml", w: 58, node: <span className={name}>SAML</span> },
+    { key: "oidc", w: 58, node: <span className={name}>OIDC</span> },
   ]
   const { w, h, cx, r } = ARC
   const fade = `ssofade${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
+  const bridgeShape = arcBridge()
   const drawing = (
-    <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block w-full max-w-[340px]" overflow="visible" role="list" aria-label="Single sign-on providers">
+    <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block w-full max-w-[388px]" overflow="visible" role="list" aria-label="Single sign-on providers">
       {bridge ? (
         <>
           <defs>
@@ -1044,16 +1059,21 @@ export function SsoProviders({ bridge = false }: { bridge?: boolean }) {
             <mask id={fade} maskUnits="userSpaceOnUse" x={-100} y={-50} width={w + 200} height={400}>
               <rect x={-100} y={-50} width={w + 200} height={400} fill={`url(#${fade}g)`} />
             </mask>
+            <linearGradient id={`${fade}glass`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style={{ stopColor: softGlass("a") }} />
+              <stop offset="1" style={{ stopColor: softGlass("b") }} />
+            </linearGradient>
           </defs>
           <g mask={`url(#${fade})`}>
-        {arcBridge().map((d, i) => (
+        <path aria-hidden d={bridgeShape.outline} fill={`url(#${fade}glass)`} />
+        {bridgeShape.lines.map((d, i) => (
           <path
             key={d}
             aria-hidden
             d={d}
             fill="none"
             stroke="var(--web-scene-label)"
-            strokeOpacity={i < 2 ? 0.28 : 0.16}
+            strokeOpacity={i < 2 ? 0.18 : 0.1}
             strokeWidth={1}
             strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
@@ -1082,56 +1102,38 @@ export function SsoProviders({ bridge = false }: { bridge?: boolean }) {
       })}
     </svg>
   )
-  return drawing
+  // Over the tile's 24px side padding, so the arc spans the card's whole width.
+  return <div className="-mx-6">{drawing}</div>
 }
 
 // The compliance card's badges, all three it names (the home page's ComplianceBadges has no HIPAA): SOC 2, HIPAA and
 // GDPR in the text color (design lead, 2026-12-12: the footer's four for a moment that day, reverted), each 52px on a
-// 76px round tile (20% smaller than 64 on 96, design lead, 2026-12-12) on the monitoring logos' elevated surface (web.css, .web-elevated), round as the badges are (design lead,
-// 2026-12-12; bare at 80px before), centered in the tile. Behind them, three lines across the whole card (design lead,
-// 2026-12-12, from a sketch): one straight through the badges' middles, one dipping from near the top corners toward
-// the middle badge, and one rising from near the bottom corners toward it, so the three gather at the middle badge,
-// the outer two close to the middle one (design lead, 2026-12-12: from the tile's corners to the badge's edge before). In Home A's
-// polygon style, straight segments in the rails' 1px line (--web-line; design lead, 2026-12-12: the vector globe's
-// line, the scene's label color at 28%, before). They fill the tile's 128px visual slot and reach out over its 20px side
-// padding.
+// 76px round tile (20% smaller than 64 on 96, design lead, 2026-12-12) on the monitoring logos' elevated surface
+// (web.css, .web-elevated), round as the badges are (design lead, 2026-12-12; bare at 80px before), centered in the
+// tile. Behind them, one line across the whole card through the badges' middles, 1px in the scene's label color at
+// 28%, the polygon lines' (the SSO bridge, the zone globe), and every 8 seconds a short indigo line runs along it from
+// left to right, behind the badges (web.css, .web-seal-pulse; the home, design lead, 2026-12-14: three lines with a
+// truss of triangles between them, and before that day three plain lines gathering at the middle badge). It fills the
+// tile's 128px visual slot and reaches out over its 20px side padding.
 const SEAL_H = 128
-// The three lines, as points across a width: a curve's eight straight segments (a quadratic from end to end).
-function sealLines(w: number): [number, number][][] {
-  const bend = (y0: number, mid: number): [number, number][] => {
-    const c = 2 * mid - y0
-    return Array.from({ length: 9 }, (_, i) => {
-      const u = i / 8
-      return [w * u, (1 - u) ** 2 * y0 + 2 * u * (1 - u) * c + u * u * y0] as [number, number]
-    })
-  }
-  return [
-    bend(14, 38),
-    [
-      [0, SEAL_H / 2],
-      [w, SEAL_H / 2],
-    ],
-    bend(SEAL_H - 14, SEAL_H - 38),
-  ]
-}
-// glow: an indigo glow in the tile's top-right corner, under the lines (web.css, .web-corner-glow; Home A).
+// glow: the Security tile's indigo, Space's horizon coming down from the tile's top, kept to the tile's top-right
+// corner and faded out toward the left and down, under the line (the home, design lead, 2026-12-14: like Security's;
+// a plain radial indigo glow before, Home A, 2026-12-12).
 export function ComplianceBadgesAll({ glow = false }: { glow?: boolean }) {
   return (
     <div className="relative -mx-5 flex w-[calc(100%+40px)] shrink-0 items-center justify-center" style={{ height: SEAL_H }}>
-      {glow && <span aria-hidden className="web-corner-glow pointer-events-none absolute -top-5 right-0 h-[200px] w-full rounded-tr-xl" />}
-      <svg aria-hidden viewBox={`0 0 100 ${SEAL_H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
-        {sealLines(100).map((pts, i) => (
-          <path
-            key={i}
-            d={polyline(pts)}
-            fill="none"
-            stroke="var(--web-line)"
-            strokeWidth={1}
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
+      {glow && (
+        <span
+          aria-hidden
+          className="web-tile-pattern pointer-events-none absolute -top-5 right-0 h-[240px] w-full overflow-hidden rounded-tr-xl [mask-image:radial-gradient(70%_90%_at_100%_0%,black_10%,transparent_70%)]"
+        >
+          <PatternLayers ids={["space-horizon"]} />
+        </span>
+      )}
+      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-px overflow-hidden">
+        <span className="absolute inset-0 bg-(--web-scene-label) opacity-28" />
+        <span className="web-seal-pulse absolute inset-y-0 w-16" />
+      </span>
       <ul aria-label="Compliance" className="relative flex items-center gap-4">
         {[["soc-2", "SOC 2 Type II"], ["hipaa", "HIPAA"], ["gdpr", "GDPR"]].map(([file, label]) => (
           <li key={file} className="web-elevated grid size-19 place-items-center rounded-full">

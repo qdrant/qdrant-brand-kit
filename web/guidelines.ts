@@ -670,6 +670,24 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/pages/subscribe.tsx",
       },
       {
+        title: "Polygon objects are always whole",
+        text: "A polygon object (the wire-mesh globes, planets and other objects drawn in the polygon style, web/visuals/polygons and visuals/vector-globe.tsx) is never cut off: not by its section's top or bottom, the container or the screen's side. Size and place it so all of it is in view; parts of it may pass behind cards, which cover it as they would anything behind them. The home's closing call to action shows the vector globe whole, 640px, the sphere's right edge 8 to 16px inside the footer card's side, and its middle on the section's bottom, so the footer's top edge crosses it at its half and its lower half is behind the footer's cards, with its vector labels only on its upper half so none shows past the card's side.",
+        decided: "Design lead, 2026-12-14",
+        source: "web/pages/home-relaunch.tsx",
+      },
+      {
+        title: "Polygon objects sit in the hero chart's glass",
+        text: "A polygon object (the vector globes, the Security tile's truss, the objects in web/visuals/polygons) is filled with the hero chart's glass, once, in its outline: never face by face, which doubles the glass where faces overlap and reads gray. Its glass is 63% as strong as the hexagon's (web.css, .web-glass-soft), fading top to bottom of the part in view, and its lines are the scene's label color at 2.5% at the back to 18% at the front. The hero chart's own lines are the text color at the website's line strength (8% on dark, 9% on light), translucent, so the two read together. The page's pattern passes behind both.",
+        decided: "Design lead, 2026-12-14",
+        source: "web/styles/web.css",
+      },
+      {
+        title: "Particles answer only a pointer that's on them",
+        text: "A dust pattern's particles (the Vector flow patterns in their dust look) answer the pointer wherever their layer reaches, even behind the next sections, but not through a graphic on top of them: over a chart, a picture or another canvas (an svg, img, canvas or video, or anything marked data-dust-cover), they act as if the pointer had left. No pull, no picked vector. Over text and the page's background they answer as before.",
+        decided: "Design lead, 2026-12-14",
+        source: "web/patterns/explorations/cosmos.tsx",
+      },
+      {
         title: "The home planet searches only for the pointer",
         text: "At rest the home hero's planet searches nothing: its tag reads 0. The pointer around it searches, lighting the five nearest points and showing the nearest one's id, score and vector. With reduced motion the planet holds still and shows a found point instead (its lines, lit neighbors and tag), since a tag that never leaves its zeros reads as broken.",
         decided: "Marketing designer, 2026-12-01 (the zeros at rest); design lead, 2026-12-09 (reduced motion)",

@@ -163,8 +163,9 @@ export const pricingHero = {
   title: "Qdrant Cloud Pricing",
   description:
     "Start free. Scale to production with fully managed vector search. Meet all enterprise security and compliance requirements.",
-  primary: { label: "Talk to our Team", href: "/contact-us/" },
-  secondary: { label: "Try our Pricing Calculator", href: "https://cloud.qdrant.io/calculator" },
+  // Start Free first, the calculator in the band under the tiers (landing_page #3368, 2026-12-14).
+  primary: { label: "Start Free", href: "https://cloud.qdrant.io" },
+  secondary: { label: "Talk to Our Team", href: "/contact-us/" },
 }
 
 export const closingCta = {

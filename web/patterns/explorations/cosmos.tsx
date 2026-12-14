@@ -379,11 +379,18 @@ function CosmosLayer<S>({ scene, kind }: { scene: CanvasScene<S>; kind: PatternK
     // The scene's loop listens on the canvas's parent; the pattern takes no pointer events, so the pointer is passed
     // on to it whenever it's over the layer, whatever is on top: the layer can reach past its section (Home E's hero
     // wave, its tail behind the next sections, design lead, 2026-12-12: every particle answers the pointer, wherever
-    // it is), so the page's pointer is read, not only its section's.
+    // it is), so the page's pointer is read, not only its section's. Over a graphic on top of it (a chart, a picture, a
+    // canvas: an svg, img, canvas or video, or anything marked data-dust-cover), the pointer counts as gone, so the
+    // particles behind it don't answer a pointer that isn't on them (design lead, 2026-12-14: Home E's hero chart).
     let over = false
     const move = (ev: PointerEvent) => {
       const r = layer.getBoundingClientRect()
-      const inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom
+      const covered =
+        ev.target instanceof Element &&
+        !layer.contains(ev.target) &&
+        !!ev.target.closest("svg, img, canvas, video, [data-dust-cover]")
+      const inside =
+        !covered && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom
       if (inside || over)
         layer.dispatchEvent(
           new PointerEvent(inside ? "pointermove" : "pointerleave", { clientX: ev.clientX, clientY: ev.clientY })

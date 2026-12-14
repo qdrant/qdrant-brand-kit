@@ -14,6 +14,8 @@ import { geodesic } from "./vector-globe"
 // The composition (design lead's sketch, 2026-12-12): a large globe filling the tile's top, cut by its top edge and
 // sides, so only its lower part shows, its curve coming down from the top corners to just above the title. The zones
 // sit on that lower part. It rocks a little either way; a zone that's down is gray (status, never amaranth).
+// The mesh look sits in the polygon objects' glass (web.css, .web-glass-soft; design lead, 2026-12-14), cut to the
+// sphere's outline, its fade running down the part in view.
 // look "dust", Home B's (design lead, 2026-12-12: Home B in the particles style, not the polygons): the same globe,
 // zones and links, its body the Planet ring's dust instead of the mesh, as Home B's CTA planet. Its indigo links at half
 // the opacity, and each moving square or zone ring runs once, then rests (REST), so the effects come less often at the
@@ -44,7 +46,17 @@ function sparse(t: number, rate: number, offset: number) {
 }
 
 type V = [number, number, number]
-type State = { p: Palette; text: string; pts: V[]; edges: [number, number][]; zones: V[]; client: V; dust: Dust }
+type State = {
+  p: Palette
+  text: string
+  pts: V[]
+  edges: [number, number][]
+  zones: V[]
+  client: V
+  dust: Dust
+  // The mesh look's glass layer behind the canvas.
+  glass: HTMLElement | null
+}
 
 const fromLatLon = ([lat = 0, lon = 0]: readonly number[]): V => {
   const a = (lat * Math.PI) / 180
@@ -135,7 +147,8 @@ const makeScene = (look: "mesh" | "dust"): CanvasScene<State> => ({
     const { pts, edges } = geodesic(SPLIT)
     const text = getComputedStyle(canvas).getPropertyValue("--muted-foreground").trim() || p.label
     const dust: Dust = { painter: new DustPainter(), sphere: new Float32Array(0), key: "" }
-    return { p, text, pts, edges, zones: ZONES.map((z) => fromLatLon(z.at)), client: fromLatLon(CLIENT), dust }
+    const glass = canvas.parentElement?.querySelector<HTMLElement>("[data-polygon-glass]") ?? null
+    return { p, text, pts, edges, zones: ZONES.map((z) => fromLatLon(z.at)), client: fromLatLon(CLIENT), dust, glass }
   },
   draw: (ctx, s, t, _pointer, { width, height }) => {
     ctx.clearRect(0, 0, width, height)
@@ -152,6 +165,8 @@ const makeScene = (look: "mesh" | "dust"): CanvasScene<State> => ({
     }
     if (look === "dust") drawDust(ctx, s, t, { width, height, R, cx, cy, cs, sn })
     else {
+      // The polygon objects' glass (web.css, .web-glass-soft) in the sphere's outline, its fade down the part in view.
+      if (s.glass) s.glass.style.clipPath = `circle(${R}px at ${cx}px ${cy}px)`
       const at = s.pts.map((v) => project(v))
       // The mesh, as the vector globe's: faint at the back, clearer at the front.
       ctx.lineWidth = 1
@@ -161,7 +176,8 @@ const makeScene = (look: "mesh" | "dust"): CanvasScene<State> => ({
         const n = at[j]
         if (!m || !n) continue
         const depth = ((m.z + n.z) / 2 + 1) / 2
-        ctx.globalAlpha = 0.04 + 0.24 * depth ** 1.6
+        // As the vector globe's lines, at most 18% (design lead, 2026-12-14; 28% before).
+        ctx.globalAlpha = 0.025 + 0.155 * depth ** 1.6
         ctx.beginPath()
         ctx.moveTo(m.x, m.y)
         ctx.lineTo(n.x, n.y)
@@ -264,6 +280,10 @@ export function ZoneGlobePolygon({ look = "mesh" }: { look?: "mesh" | "dust" }) 
       className="relative -mx-5 -mt-5 w-[calc(100%+40px)] shrink-0 overflow-hidden rounded-t-xl"
       style={{ height: HEIGHT }}
     >
+      {/* The mesh in the polygon objects' glass, as the CTA's vector globe (design lead, 2026-12-14). */}
+      {look === "mesh" && (
+        <div data-polygon-glass="" className="web-shape-glass web-glass-clear web-glass-soft absolute inset-0 border-0" />
+      )}
       <SceneCanvas scene={scenes[look]} />
     </div>
   )

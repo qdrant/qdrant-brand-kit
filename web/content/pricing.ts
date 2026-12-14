@@ -1,7 +1,9 @@
-// qdrant.tech's /pricing/ (read 2026-12-02), word for word. The hero, the tiers, Support & Reliability and the FAQs
+// qdrant.tech's /pricing/ (read 2026-12-02), word for word, with the copy fixes of landing_page #3368 and #3369
+// (2026-12-14: free Cloud Inference on every tier, the buttons, the tier cards listing what each adds, the
+// marketplaces). The hero, the tiers, Support & Reliability and the FAQs
 // are the library's (content/site.ts pricingHero, content/conversion.ts pricingTiers, supportPlans and pricingFaq,
-// checked against the page). This file adds "Features by Tier", its buttons and the closing call to action, whose
-// button differs from the home page's.
+// checked against the page). This file adds "Features by Tier", its buttons, the cloud marketplaces and the closing
+// call to action, whose button differs from the home page's.
 
 import type { TableColumn, TableGroup } from "./conversion"
 import type { Link } from "./site"
@@ -32,7 +34,7 @@ export const featuresByTier = {
       rows: [
         {
           label: "Cloud Inference",
-          values: [false, "Only free and external models", true, true],
+          values: [false, true, true, true],
         },
         {
           label: "Cloud Providers",
@@ -109,8 +111,8 @@ export const featuresByTier = {
   ] as TableGroup[],
   actions: [
     {
-      label: "Start Free",
-      href: "https://cloud.qdrant.io",
+      label: "Get Started",
+      href: "/documentation/quickstart/",
     },
     {
       label: "Start Free",
@@ -121,10 +123,23 @@ export const featuresByTier = {
       href: "https://cloud.qdrant.io",
     },
     {
-      label: "Deploy on Cloud",
+      label: "Talk to Our Engineers",
       href: "/contact-us/",
     },
   ] as Link[],
+}
+
+// The cloud marketplaces Qdrant Cloud can be bought through, a row of partner logos between the tier cards and Features
+// by Tier (landing_page #3369, 2026-12-14). The row's logos aren't links, so the action goes to the billing docs and
+// the FAQ links each listing.
+export const pricingMarketplace = {
+  intro: "Pay Through Your Cloud Marketplace",
+  action: { label: "How Marketplace Billing Works", href: "/documentation/cloud-pricing-payments/" } as Link,
+  logos: [
+    { name: "AWS Marketplace", brand: "partners/aws" },
+    { name: "Google Cloud Marketplace", brand: "partners/google-cloud" },
+    { name: "Azure Marketplace", brand: "partners/azure" },
+  ],
 }
 
 export const pricingCta = {

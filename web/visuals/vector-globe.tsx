@@ -105,7 +105,9 @@ function vector(v: V | undefined) {
   return `[${v.map((c) => (Math.abs(c) < 0.05 ? 0 : c).toFixed(1)).join(", ")}]`
 }
 
-const scene: CanvasScene<Globe> = {
+// upperOnly: the vectors on the sphere's upper half only, for a globe whose lower half sits behind a card (the home's
+// call to action, its lower half behind the footer, design lead, 2026-12-14), so no label shows past the card's side.
+const makeScene = (upperOnly: boolean): CanvasScene<Globe> => ({
   setup: (_size, p, canvas) => {
     const { pts, edges } = geodesic(SPLIT)
     const dots: Dot[] = []
@@ -131,8 +133,8 @@ const scene: CanvasScene<Globe> = {
       return { x: cx + x1 * r, y: cy - y2 * r, z: z2 }
     })
     const { p } = s
-    // The lines: faint at the back, clearer at the front, at most 28% (design lead, 2026-12-10: lower contrast; 46%
-    // before).
+    // The lines: faint at the back, clearer at the front, at most 18% (design lead, 2026-12-14: 35% lower contrast, beside
+    // the hero chart's glass; 28% from 2026-12-10, 46% before).
     ctx.lineWidth = 1
     ctx.strokeStyle = p.label
     for (const [i, j] of s.edges) {
@@ -140,7 +142,7 @@ const scene: CanvasScene<Globe> = {
       const n = at[j]
       if (!m || !n) continue
       const depth = ((m.z + n.z) / 2 + 1) / 2
-      ctx.globalAlpha = 0.04 + 0.24 * depth ** 1.6
+      ctx.globalAlpha = 0.025 + 0.155 * depth ** 1.6
       ctx.beginPath()
       ctx.moveTo(m.x, m.y)
       ctx.lineTo(n.x, n.y)
@@ -156,7 +158,7 @@ const scene: CanvasScene<Globe> = {
     ctx.textAlign = "left"
     for (const d of s.dots) {
       const q = at[d.i]
-      if (!q || q.z < 0.1) continue
+      if (!q || q.z < 0.1 || (upperOnly && q.y > cy - 8)) continue
       const box = { x0: q.x + 8, x1: q.x + 14 + ctx.measureText(d.id).width, y: q.y }
       if (placed.some((b) => Math.abs(b.y - box.y) < 16 && b.x0 < box.x1 && box.x0 < b.x1)) continue
       placed.push(box)
@@ -170,12 +172,40 @@ const scene: CanvasScene<Globe> = {
     ctx.globalAlpha = 1
   },
   animate: true,
-}
+})
+const scene = makeScene(false)
+const upperScene = makeScene(true)
 
-export function VectorGlobe({ className }: { className?: string }) {
+// glass (a trial, design lead, 2026-12-14): the hero chart's glass (web.css, .web-shape-glass.web-glass-clear) once, in
+// the sphere's outline, a circle whatever its turn, under the lines, so the globe shares the hexagon's material.
+export function VectorGlobe({
+  className,
+  upperOnly = false,
+  glass = false,
+}: {
+  className?: string
+  upperOnly?: boolean
+  glass?: boolean
+}) {
   return (
-    <div aria-hidden className={cn("relative aspect-square w-full max-w-[440px]", className)}>
-      <SceneCanvas scene={scene} />
+    // In glass, the page's pattern passes behind it, as behind the hero chart's glass (data-pattern-through).
+    <div
+      aria-hidden
+      className={cn("relative aspect-square w-full max-w-[440px]", className)}
+      data-pattern-through={glass ? "" : undefined}
+    >
+      {glass && (
+        <div
+          // The polygon objects' glass, 30% fainter than the hexagon's (web.css, .web-glass-soft); with only the upper
+          // half in view (upperOnly), its whole fade runs down that half (design lead, 2026-12-14).
+          className={cn(
+            "web-shape-glass web-glass-clear web-glass-soft absolute rounded-full border-0",
+            upperOnly && "web-glass-upper"
+          )}
+          style={{ inset: PAD }}
+        />
+      )}
+      <SceneCanvas scene={upperOnly ? upperScene : scene} />
     </div>
   )
 }

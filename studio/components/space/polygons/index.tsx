@@ -6,10 +6,12 @@ import { Polygon, type PolygonId, type PolygonLook } from "@qdrant/web/visuals/p
 // client module, which a server component can't read.
 const ids: PolygonId[] = ["satellite", "rocket", "qbot", "station", "lander", "asteroid", "ringed", "capsule", "probe"]
 
-// The page's two looks, its sub-tabs (design lead, 2026-12-11): Lines (the vector globe's) and Color (tinted glass).
+// The page's looks, its sub-tabs (design lead, 2026-12-11): Lines (the vector globe's) and Color (tinted glass); and
+// Glass, the hero chart's glass in the outline (a trial, design lead, 2026-12-14).
 export const polygonLooks: { id: PolygonLook; label: string }[] = [
   { id: "lines", label: "Lines" },
   { id: "color", label: "Color" },
+  { id: "glass", label: "Glass" },
 ]
 
 const make = (id: PolygonId, look: PolygonLook) => {
@@ -24,6 +26,7 @@ const inLook = (look: PolygonLook): Record<string, ComponentType> =>
 export const polygonScenes: Record<PolygonLook, Record<string, ComponentType>> = {
   lines: inLook("lines"),
   color: inLook("color"),
+  glass: inLook("glass"),
 }
 
 // The Lines look, the page's default, for the Visuals scene map.

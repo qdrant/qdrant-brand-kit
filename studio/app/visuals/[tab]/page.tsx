@@ -9,6 +9,7 @@ import { spaceScenes } from "@/components/space"
 import { subNavPill } from "@/components/sub-nav"
 import { planetFamilies } from "@/components/space/planets/families"
 import { polygonLooks, polygonScenes } from "@/components/space/polygons"
+import type { PolygonLook } from "@qdrant/web/visuals/polygons/index"
 import { spaceOptions, spaceTabs, type SpaceOption } from "@/lib/space"
 
 import "../space.css"
@@ -40,9 +41,10 @@ export default async function SpaceTab({
   const { style } = await searchParams
   const current = spaceTabs.find(({ id }) => id === tab)
   if (!current) notFound()
-  // Polygon has two looks, as sub-tabs: Lines (the default) and Color (?style=color). Planets has Styles (the default,
-  // every look) and one sub-tab per look's family of four (?style=<family>), named by its effect.
-  const look = current.id === "polygon" && style === "color" ? "color" : "lines"
+  // Polygon has its looks as sub-tabs: Lines (the default), Color (?style=color) and Glass (?style=glass). Planets has
+  // Styles (the default, every look) and one sub-tab per look's family of four (?style=<family>), named by its effect.
+  const look: PolygonLook =
+    current.id === "polygon" && (style === "color" || style === "glass") ? style : "lines"
   const family =
     current.id === "planets"
       ? planetFamilies.find(({ id }) => id === style)
@@ -53,7 +55,7 @@ export default async function SpaceTab({
   const number = (option: SpaceOption, i: number) =>
     family
       ? `${family.code}.${i + 1}`
-      : `${look === "color" ? `${CODES[option.tab]}C` : CODES[option.tab]}-${String(i + 1).padStart(2, "0")}`
+      : `${CODES[option.tab]}${look === "color" ? "C" : look === "glass" ? "G" : ""}-${String(i + 1).padStart(2, "0")}`
   const subTabs =
     current.id === "polygon"
       ? polygonLooks.map(({ id, label }) => ({
@@ -129,7 +131,7 @@ function Option({
 }: {
   option: SpaceOption
   number: string
-  look: "lines" | "color"
+  look: PolygonLook
 }) {
   const Scene =
     (option.tab === "polygon" ? polygonScenes[look][option.id] : undefined) ??
