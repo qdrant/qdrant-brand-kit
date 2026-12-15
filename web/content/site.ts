@@ -39,7 +39,7 @@ export const menus: Menu[] = [
           { label: "Qdrant Hybrid Cloud", href: "/hybrid-cloud/", icon: "Layers", mark: "hybrid", description: "Bring your own Kubernetes with decoupled control and data planes." },
           { label: "Qdrant Private Cloud", href: "/private-cloud/", icon: "ShieldCheck", mark: "private", description: "Maximum control with air-gapped, compliant deployments." },
           { label: "Qdrant Edge", href: "/edge/", tag: "Beta", icon: "Cpu", mark: "edge", description: "Lightweight, low-latency vector search close to where data is generated." },
-          { label: "Qdrant Serverless", href: "/serverless/", tag: "Waitlist", icon: "Zap", mark: "serverless", description: "Serverless vector search removes the cluster from the equation." },
+          { label: "Qdrant Serverless", href: "/serverless/", tag: "Early Access Waitlist", icon: "Zap", mark: "serverless", description: "Serverless vector search removes the cluster from the equation." },
         ],
       },
     ],
@@ -183,7 +183,7 @@ export const footer = {
         { label: "Qdrant Managed Cloud", href: "/cloud/" },
         { label: "Qdrant Hybrid Cloud", href: "/hybrid-cloud/" },
         { label: "Qdrant Edge (Beta)", href: "/edge/" },
-        { label: "Qdrant Serverless (Waitlist)", href: "/serverless/" },
+        { label: "Qdrant Serverless (Early Access Waitlist)", href: "/serverless/" },
       ],
     },
     {

@@ -16,7 +16,7 @@ import {
   relaunchResults,
   relaunchWhy,
 } from "../content/home-relaunch"
-import { type Menu, footer, menus, navActions } from "../content/site"
+import { footer, menus, navActions } from "../content/site"
 import { tabClass } from "../lib/tabs"
 import { Bento } from "../sections/bento"
 import { Cta } from "../sections/cta"
@@ -64,25 +64,7 @@ import {
 //   Performance and Builders are cut for now.
 // - The options still open sit in a bar at the bottom right: the H1 and the logo-hover quotes (v2, so off by default).
 
-// Serverless goes from Waitlist to Beta on Dec 15.
-const relaunchMenus: Menu[] = menus.map((menu) =>
-  menu.groups
-    ? {
-        ...menu,
-        groups: menu.groups.map((g) => ({
-          ...g,
-          items: g.items.map((item) => (item.tag === "Waitlist" ? { ...item, tag: "Beta" } : item)),
-        })),
-      }
-    : menu
-)
-const relaunchFooter = {
-  ...footer,
-  columns: footer.columns.map((c) => ({
-    ...c,
-    links: c.links.map((l) => ({ ...l, label: l.label.replace("(Waitlist)", "(Beta)") })),
-  })),
-}
+// Serverless is "Early Access Waitlist" in the shared menu and footer (PMM, 2026-12-15), so Home uses them as they are.
 
 type Options = { h1: keyof typeof HERO_OPTIONS; hover: "lift" | "trail"; logos: "quotes" | "plain"; flips: "auto" | "click" }
 
@@ -137,7 +119,7 @@ export function HomeRelaunchPage() {
 
   return (
     <main data-web data-context="marketing" className="bg-background text-foreground">
-      <Navbar sticky menus={relaunchMenus} {...navActions} />
+      <Navbar sticky menus={menus} {...navActions} />
       <Hero
         layout="split"
         pattern={[options.hover === "lift" ? "hex-parts" : "hex-parts-trail"]}
@@ -166,7 +148,7 @@ export function HomeRelaunchPage() {
       <Stats layout="cards" header={{ title: relaunchResults.title }} items={relaunchResults.cards} />
       <Testimonials layout="lead" quotes={relaunchQuotes} />
       <Cta layout="centered" {...relaunchCta} />
-      <Footer variant="full" {...relaunchFooter} />
+      <Footer variant="full" {...footer} />
       <OptionBar options={options} set={setOptions} />
     </main>
   )

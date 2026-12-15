@@ -50,8 +50,8 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/pages/about", label: "About Us", group: "Company" },
   { href: "/pages/brand-resources", label: "Brand Resources", group: "Company" },
   { href: "/pages/filtered-search-benchmark", label: "Filtered Search Benchmark", group: "Company" },
-  // The new /benchmarks page, a draft for the Dec 16 launch: a featured benchmark and a filterable log (PMM, 2026-12-14).
-  { href: "/pages/benchmarks-hub", label: "Benchmarks (Dec 16 draft)", group: "Company" },
+  // The new /benchmarks page: a featured benchmark and a filterable log (PMM, 2026-12-14; out of draft 2026-12-15).
+  { href: "/pages/benchmarks-hub", label: "Benchmarks", group: "Company" },
   // The RAG evaluation guide's download page, an ad landing page too (Dec 10 review).
   { href: "/pages/rag-evaluation-guide", label: "RAG Evaluation Guide", group: "Paid" },
   { href: "/pages/lp/ai", label: "AI", group: "Paid" },
