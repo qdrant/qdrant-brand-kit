@@ -1,7 +1,7 @@
 import type * as React from "react"
 
 import { type BarPanel, filterRows, trafficRows } from "../content/benchmarks-hub"
-import { type FrontierSeries, singleNodeFrontier } from "../content/single-node-benchmark"
+import { type EngineValues, type FrontierSeries, singleNodeFrontier } from "../content/single-node-benchmark"
 
 // The benchmarks hub concept's charts (local worktree only, 2026-12-07): plain SVG in the website's variables, sized
 // like a diagram (552px, narrower on phones) so a feature row's plate hugs them. No grid of dots behind a chart (the
@@ -338,6 +338,72 @@ export function FrontierChart() {
       <text x={w / 2} y={h - 4} fill={muted} fontSize={10} textAnchor="middle" style={mono}>
         PRECISION
       </text>
+    </ChartBox>
+  )
+}
+
+// The ANN featured section's latency and indexing charts (proposal, PMM 2026-12-15): one small panel per dataset, a bar
+// per engine in the report's order, each panel on its own scale with the value beside each bar. Qdrant in the accent.
+// `flag` marks an engine whose values are doubtful, with the reason in the legend.
+export function DatasetBars({ data, unit, decimals, label, flag }: { data: Record<string, EngineValues>; unit: string; decimals: number; label: string; flag?: { engine: string; note: string } }) {
+  const w = W - 48
+  const gap = 24
+  const pw = (w - gap) / 2
+  const labelW = 76
+  const barH = 12
+  const step = 19
+  const names = Object.keys(data)
+  const rows = Math.max(...names.map((n) => data[n]?.length ?? 0))
+  const ph = 22 + rows * step
+  const h = Math.ceil(names.length / 2) * (ph + 14) - 14
+  const fmt = (v: number) => v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+  const engineNames = data[names[0] ?? ""]?.map((e) => e.engine) ?? []
+  return (
+    <ChartBox
+      height={h}
+      label={label}
+      legend={[
+        <Key key="q" color={qdrant} label="Qdrant" />,
+        <Key key="o" color={other} label="Other engines" />,
+        <span key="n">{`${unit}, lower is better`}</span>,
+        ...(flag ? [<span key="f">{`* ${flag.note}`}</span>] : []),
+      ]}
+      table={{ head: ["Dataset", ...engineNames], rows: names.map((n) => [n, ...(data[n] ?? []).map((e) => fmt(e.value))]) }}
+    >
+      {names.map((n, i) => {
+        const ox = (i % 2) * (pw + gap)
+        const oy = Math.floor(i / 2) * (ph + 14)
+        const values = data[n] ?? []
+        const max = Math.max(...values.map((e) => e.value))
+        const left = ox + labelW + 6
+        const right = ox + pw - 46
+        return (
+          <g key={n}>
+            <text x={ox} y={oy + 10} fill={text} fontSize={11} style={mono}>
+              {n}
+            </text>
+            {values.map((e, j) => {
+              const y = oy + 22 + j * step
+              const isQ = e.engine === "Qdrant"
+              const bw = Math.max(2, (e.value / max) * (right - left))
+              const flagged = flag?.engine === e.engine
+              return (
+                <g key={e.engine}>
+                  <text x={ox + labelW} y={y + 10} fill={isQ ? text : muted} fontSize={10} textAnchor="end">
+                    {e.engine}
+                  </text>
+                  <rect x={left} y={y} width={bw} height={barH} rx={2} fill={isQ ? qdrant : other} opacity={isQ ? 1 : 0.55}>
+                    <title>{`${e.engine}: ${fmt(e.value)} ${unit}`}</title>
+                  </rect>
+                  <text x={left + bw + 5} y={y + 10} fill={text} fontSize={10} style={mono}>
+                    {fmt(e.value) + (flagged ? "*" : "")}
+                  </text>
+                </g>
+              )
+            })}
+          </g>
+        )
+      })}
     </ChartBox>
   )
 }

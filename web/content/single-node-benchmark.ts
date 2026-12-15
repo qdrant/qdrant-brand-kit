@@ -43,6 +43,27 @@ export const singleNodeFrontier: Record<string, FrontierSeries[]> = {
   ],
 }
 
+// The featured section's bar charts (proposal, PMM 2026-12-15): Tables 3 and 5 of the report, per dataset, in the
+// report's engine order. Mean latency in ms with one client, and upload and indexing time in minutes, each at the best
+// configuration that reaches precision 0.95.
+export type EngineValues = { engine: string; value: number }[]
+const engines = ["Qdrant", "Weaviate", "Elasticsearch", "Redis", "Milvus"]
+const row = (values: number[]): EngineValues => values.map((value, i) => ({ engine: engines[i] ?? "", value }))
+
+export const singleNodeLatency: Record<string, EngineValues> = {
+  "dbpedia-openai-1M": row([1.64, 6.2, 9.27, 1.93, 13.84]),
+  "deep-image-96": row([3.12, 9.79, 8.33, 2.57, 7.47]),
+  "gist-960": row([5.36, 21.51, 20.63, 7.48, 8.78]),
+  "glove-100": row([7.12, 16.2, 15.07, 5.18, 10.82]),
+}
+
+export const singleNodeIndexing: Record<string, EngineValues> = {
+  "dbpedia-openai-1M": row([7.5, 13.9, 73.1, 36.5, 1.2]),
+  "deep-image-96": row([11.0, 13.9, 308.4, 106.3, 15.1]),
+  "gist-960": row([6.3, 13.9, 122.8, 101.9, 7.9]),
+  "glove-100": row([9.5, 13.9, 96.5, 61.9, 3.7]),
+}
+
 export const singleNodeReport = {
   back: { label: "All benchmarks", href: "#log" } as Link,
   title: "ANN Benchmarks: Single Node Speed and Filtered Search",
