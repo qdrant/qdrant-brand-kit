@@ -48,7 +48,7 @@ export function AboutPage() {
         rows={ourStory.chapters.map((chapter, i) => ({
           title: "",
           text: [...chapter.text, ...(i === ourStory.chapters.length - 1 ? [ourStory.statement] : [])].join("\n\n"),
-          visual: <TeamPhoto src={chapter.photo} alt={chapter.media} {...photoSizes[i]!} />,
+          visual: <TeamPhoto src={chapter.photo} alt={chapter.media} {...photoSizes[i]!} priority={i === 0} />,
         }))}
       />
       <FeatureGrid

@@ -817,8 +817,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Blog thumbnails are Sci-Fi images",
-        text: "A post's thumbnail, and its hero on the post, is one of the Sci-Fi imagery's approved images (brand-assets/imagery-scifi, the style images of its indigo, amaranth and teal boards), cut to 16:9 at 1440×810 with 4px corners (its tray on a post 8px; 2026-12-09) and never recolored, retouched or overlaid with text. Each image keeps its one color, and across the blog the colors follow the Sci-Fi ratio, 60% indigo, 20% amaranth and 20% teal, so indigo is most of the page: the featured post is indigo, and amaranth and teal are spread out, never side by side. A new image comes from the Sci-Fi boards once a designer approves it, never made for the site on its own. They replace the Lightspeed concept's thumbnails.",
-        decided: "Design lead, 2026-12-09",
+        text: "A post's thumbnail, and its hero on the post, is one of the Sci-Fi imagery's approved images (brand-assets/imagery-scifi, the style images of its indigo, amaranth and teal boards), cut to 2:1 at 1440×720, the ratio of every blog image on qdrant.tech (its cards 700×350, a post's hero 1536×768; 2026-12-15, 16:9 at 1440×810 until then, and 4:3 in a row), in a card, a row and a post's hero alike, with 4px corners (its tray on a post 8px; 2026-12-09) and never recolored, retouched or overlaid with text. Each image keeps its one color, and across the blog the colors follow the Sci-Fi ratio, 60% indigo, 20% amaranth and 20% teal, so indigo is most of the page: the featured post is indigo, and amaranth and teal are spread out, never side by side. A new image comes from the Sci-Fi boards once a designer approves it, never made for the site on its own. They replace the Lightspeed concept's thumbnails.",
+        decided: "Design lead, 2026-12-09; 2:1 on 2026-12-15",
         source: "web/content/blog.ts",
       },
       {

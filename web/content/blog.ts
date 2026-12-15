@@ -1,5 +1,5 @@
 // The blog (/blog/, page 1) and one post (/blog/qdrant-1.20.x/) from qdrant.tech, read 2026-11-26, word for word, for
-// web/pages/blog.tsx and blog-post.tsx. Thumbnails are JPGs in web/assets/blog (1440×810), cut from the Sci-Fi
+// web/pages/blog.tsx and blog-post.tsx. Thumbnails are JPGs in web/assets/blog (1440×720, 2:1 as on qdrant.tech; 1440×810 until 2026-12-15), cut from the center of the Sci-Fi
 // imagery's style images (brand-assets/imagery-scifi/references/style; Figma: Qdrant Brand Design, 24041:11542 to
 // 11544), the only images the blog uses (design lead, 2026-12-09; the Lightspeed concept's until then). Each keeps its
 // one color, and across the blog they follow the Sci-Fi ratio, 60% indigo, 20% amaranth, 20% teal: five indigo, two

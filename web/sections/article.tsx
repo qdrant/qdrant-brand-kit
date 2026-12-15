@@ -310,14 +310,16 @@ export function Article({
       {hero ? (
         // The post's image, like its thumbnail on the blog, has 4px corners, its tray 4px more (design lead, 2026-12-09).
         <div className="web-tray rounded-[calc(var(--radius-sm)+4px)]">
-          <div className="web-plate aspect-[21/9] overflow-hidden rounded-sm">
-            <img src={hero} alt="" className="size-full object-cover" />
+          {/* 2:1, as a post's hero on qdrant.tech (design lead, 2026-12-15; 21:9 until then). */}
+          <div className="web-plate aspect-[2/1] overflow-hidden rounded-sm">
+            {/* The page's largest image, in the first screen: fetched first (2026-12-15). */}
+            <img src={hero} alt="" width={1440} height={720} fetchPriority="high" decoding="async" className="size-full object-cover" />
           </div>
         </div>
       ) : (
         heroImage && (
           <div className="web-tray rounded-[calc(var(--radius-xl)+4px)]">
-            <MediaFrame label="Hero image" className="web-plate aspect-[21/9]" />
+            <MediaFrame label="Hero image" className="web-plate aspect-[2/1]" />
           </div>
         )
       )}
