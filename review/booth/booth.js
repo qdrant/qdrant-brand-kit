@@ -185,7 +185,11 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
   const svg = cv.querySelector("svg.qd-booth-look");
   Object.assign(svg.style, { position: "absolute", left: 0, top: 0, zIndex: 0, overflow: "hidden" });
   svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  if (look.preset !== null) {
+  // Counters and cabinets carry the gradient and its streaks only, no look (booths.tokens.json pieces.counter.look,
+  // visual designer, 2026-12-15): the piece type comes from the page's qd-booth block.
+  const pieceType = JSON.parse(document.getElementById("qd-booth")?.textContent || "{}").piece || "backwall";
+  const pieceConf = (await (await fetch(BOOTH_TOKENS)).json()).pieces[pieceType];
+  if (look.preset !== null && pieceConf?.look !== false) {
     const preset = by(look.preset || "Look-1");
     // The six fixed booth looks only (booths.md section 3, 2026-12-10): any other pattern stops the build, and
     // so does any change to a look's values or placement.

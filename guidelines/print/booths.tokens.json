@@ -2,7 +2,7 @@
   "$description": "Booth settings (guidelines/print/booths.md, visual designer, 2026-11-27). Sizes in mm unless named in in. The vendor's spec always wins for size, bleed, safe area, keep-clear zones, dpi, color profile and file format. Values marked 'to confirm' are proposals from the WCNA26 test.",
   "pieces": {
     "backwall": { "name": "Back wall", "stands": true, "layers": ["logo", "heading", "supporting", "partnerLogos", "footerRow"] },
-    "counter":  { "name": "Counter or cabinet front", "stands": true, "layers": ["logo", "supporting"] },
+    "counter":  { "name": "Counter or cabinet front", "stands": true, "layers": ["logo", "supporting"], "look": false, "$look": "Counters and cabinets carry the gradient and its Motion Streaks only, no generative look on top (visual designer, 2026-12-15)" },
     "header":   { "name": "Header or fascia", "stands": false, "layers": ["logo", "heading"] },
     "banner":   { "name": "Banner or roll-up", "stands": true, "layers": ["logo", "heading", "supporting", "footerRow"] },
     "hanging":  { "name": "Hanging sign", "stands": false, "layers": ["logo", "heading"] }
