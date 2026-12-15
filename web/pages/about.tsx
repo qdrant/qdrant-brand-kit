@@ -23,11 +23,12 @@ import { PhotoStrip } from "../visuals/photo-strip"
 import { TeamPhoto } from "../visuals/team-photo"
 import { Page } from "../lib/page"
 
-// The photos' sizes on qdrant.tech (read 2026-12-05).
+// The photos' sizes on qdrant.tech (read 2026-12-05), and the light line along their edges cropped (design lead,
+// 2026-12-15): the first has one at its bottom (its white top is the photo's mist), the others at their top and bottom.
 const photoSizes = [
-  { width: 1110, height: 484 },
-  { width: 400, height: 361 },
-  { width: 400, height: 362 },
+  { width: 1110, height: 484, crop: { bottom: 2 } },
+  { width: 400, height: 361, crop: { top: 2, bottom: 2 } },
+  { width: 400, height: 362, crop: { top: 2, bottom: 2 } },
 ]
 
 // The About page of qdrant.tech (/about-us/, read 2026-11-21 and 2026-12-02), built from the section library: the story
