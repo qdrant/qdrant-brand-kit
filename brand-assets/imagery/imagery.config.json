@@ -10,8 +10,9 @@
   "channels": {
     "blog": {
       "label": "Blog post hero",
-      "w": 2002,
-      "h": 1122
+      "w": 1832,
+      "h": 916,
+      "note": "The full-size 2:1 image (design lead, 2026-12-15): qdrant/landing_page's automation/process-blog-img.sh scales it to 916x458 for the page and builds the 1200x630 social preview from it, so a smaller source goes blurry."
     },
     "technical_article": {
       "label": "Technical article",
