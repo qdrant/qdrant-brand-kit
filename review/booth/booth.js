@@ -58,19 +58,56 @@ function fail(msg) {
   throw new Error(msg);
 }
 
-// Every hexagon that touches a content block (the logo, text, partner logos, the QR code and its line) is deleted:
-// no clear space around it and no fade, so text never sits on a busy background and the rest stays at full
-// strength (booths.md section 3; visual designer, 2026-12-10, replacing the 2.5 in clear space and 8 in fade).
-function clearUnder(group, blocks) {
-  const els = Array.from(group.querySelectorAll("circle, polygon, line, text, rect, path"));
-  for (const el of els) {
-    const b = el.getBBox();
-    const cx = b.x + b.width / 2 + (group.__dx || 0), cy = b.y + b.height / 2 + (group.__dy || 0);
-    const radius = Math.max(b.width, b.height) / 2;
-    for (const r of blocks) {
-      const dx = Math.max(r.left - cx, 0, cx - r.right), dy = Math.max(r.top - cy, 0, cy - r.bottom);
-      if (Math.hypot(dx, dy) < radius) { el.remove(); break; }
+// The look goes around the content's own shapes, not its boxes (booths.md section 3; visual designer, 2026-12-15,
+// replacing "every hexagon that touches a content block", 2026-12-10): each letter of the heading and supporting
+// text, and the logo's own shape, is drawn into a mask, grown by `clearEm` of its own size (booths.tokens.json
+// look.glyphClear), and only hexagons that touch the mask are deleted. So the pattern runs between words and lines
+// and never sits behind a letter, with no box-shaped hole. The QR code and anything else that isn't text or the
+// logo keep the box rule: a QR code needs its quiet zone.
+function clearUnder(group, items, cvr, W, H, clearEm) {
+  const scale = Math.max(1, Math.max(W, H) / 2400);           // mask px per page px, enough to follow a letter
+  const mw = Math.ceil(W / scale), mh = Math.ceil(H / scale);
+  const mask = document.createElement("canvas"); mask.width = mw; mask.height = mh;
+  const ctx = mask.getContext("2d");
+  ctx.setTransform(1 / scale, 0, 0, 1 / scale, -cvr.left / scale, -cvr.top / scale);
+  ctx.fillStyle = ctx.strokeStyle = "#000"; ctx.lineJoin = "round";
+  for (const el of items) {
+    if (el.tagName === "IMG" && el.classList.contains("qd-logo")) {          // the logo's own shape, grown all round
+      const r = el.getBoundingClientRect(), grow = clearEm * r.height;
+      for (let k = 0; k < 24; k++) { const t = (k / 24) * 2 * Math.PI;
+        ctx.drawImage(el, r.left + grow * Math.cos(t), r.top + grow * Math.sin(t), r.width, r.height); }
+      ctx.drawImage(el, r.left, r.top, r.width, r.height);
+      continue;
     }
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let textSeen = false;
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const cs = getComputedStyle(n.parentElement), size = parseFloat(cs.fontSize);
+      ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      ctx.lineWidth = 2 * clearEm * size;
+      const range = document.createRange();
+      for (let i = 0; i < n.data.length; i++) {
+        const ch = n.data[i]; if (!ch.trim()) continue;
+        range.setStart(n, i); range.setEnd(n, i + 1);
+        const r = range.getClientRects()[0]; if (!r) continue;
+        const asc = ctx.measureText(ch).fontBoundingBoxAscent;
+        ctx.fillText(ch, r.left, r.top + asc); ctx.strokeText(ch, r.left, r.top + asc); textSeen = true;
+      }
+    }
+    if (!textSeen) { const r = el.getBoundingClientRect(); ctx.fillRect(r.left, r.top, r.width, r.height); }   // QR code, partner tiles: the box
+  }
+  // Summed-area table of the mask, so each hexagon is one lookup.
+  const a = ctx.getImageData(0, 0, mw, mh).data, sat = new Float64Array((mw + 1) * (mh + 1));
+  for (let y = 0; y < mh; y++) { let row = 0;
+    for (let x = 0; x < mw; x++) { row += a[(y * mw + x) * 4 + 3] > 40 ? 1 : 0; sat[(y + 1) * (mw + 1) + x + 1] = sat[y * (mw + 1) + x + 1] + row; } }
+  const hit = (x0, y0, x1, y1) => {
+    x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(mw, Math.ceil(x1)); y1 = Math.min(mh, Math.ceil(y1));
+    if (x1 <= x0 || y1 <= y0) return false;
+    return sat[y1 * (mw + 1) + x1] - sat[y0 * (mw + 1) + x1] - sat[y1 * (mw + 1) + x0] + sat[y0 * (mw + 1) + x0] > 0;
+  };
+  for (const el of Array.from(group.querySelectorAll("circle, polygon, line, text, rect, path"))) {
+    const b = el.getBBox(), dx = group.__dx || 0, dy = group.__dy || 0;
+    if (hit((b.x + dx) / scale, (b.y + dy) / scale, (b.x + b.width + dx) / scale, (b.y + b.height + dy) / scale)) el.remove();
   }
 }
 
@@ -136,9 +173,9 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
     } catch (e) { fail("booth: " + e.message); }
     g.__dx = cx - fw / 2; g.__dy = cy - fh / 2;
     g.classList.add("qd-booth-look__shapes");
-    const blocks = content.map((id) => document.getElementById(id)).filter(Boolean).map((el) => el.getBoundingClientRect());
-    const cvr = cv.getBoundingClientRect();
-    clearUnder(g, blocks.map((r) => ({ left: r.left - cvr.left, right: r.right - cvr.left, top: r.top - cvr.top, bottom: r.bottom - cvr.top })));
+    const items = content.map((id) => document.getElementById(id)).filter(Boolean);
+    const lookTokens = (await (await fetch(BOOTH_TOKENS)).json()).look;
+    clearUnder(g, items, cv.getBoundingClientRect(), W, H, lookTokens.glyphClear.$value);
   }
   document.documentElement.dataset.boothReady = "1";   // print.py waits for this before it photographs
   return { W, H, inch, B };

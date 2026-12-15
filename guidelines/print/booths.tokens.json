@@ -46,7 +46,7 @@
   },
   "look": {
     "output": { "$value": "svg", "$description": "Vector, from the pattern engine's own SVG output (renderPatternSvg): no dpi, no background; the fade is each shape's opacity (visual designer, 2026-11-27)" },
-    "clear": { "$value": 0, "$description": "in of extra empty space around each content block. Locked at 0: every hexagon that touches the logo, text, partner logos, the QR code or its line is deleted instead (visual designer, 2026-12-10; was 2.5)" },
+    "glyphClear": { "$value": 0.12, "$description": "em: the gap between a letter (or the logo's own shape) and the nearest hexagon. Only hexagons that touch the letters, grown by this much, are deleted, so the look runs between words and lines with no box-shaped hole; the QR code keeps a box (visual designer, 2026-12-15; replaces deleting every hexagon that touches a content block's box, 2026-12-10)" },
     "fade": { "$value": 0, "$description": "in over which the look fades back in. Locked at 0: the rest of the look stays at full strength (visual designer, 2026-12-10; was 8)" }
   },
   "dpi": {
