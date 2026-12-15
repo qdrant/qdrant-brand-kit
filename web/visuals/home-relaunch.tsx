@@ -1110,15 +1110,18 @@ export function SsoProviders() {
 const SEAL_H = 128
 // The glow: the website's layered indigo light from the tile's top-right corner, faded out before the tile's text
 // (patterns/glow.tsx, design lead, 2026-12-14; Space's horizon there earlier that day, and a plain radial indigo glow before, Home A, 2026-12-12).
-export function ComplianceBadgesAll() {
+// glow: false drops the corner glow (Head of Growth, 2026-12-15 review: the Enterprise section "too loud on color" next to the rest of the page).
+export function ComplianceBadgesAll({ glow = true }: { glow?: boolean } = {}) {
   return (
     <div className="relative -mx-5 flex w-[calc(100%+40px)] shrink-0 items-center justify-center" style={{ height: SEAL_H }}>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -top-5 right-0 h-[240px] w-full overflow-hidden rounded-tr-xl [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
-      >
-        <PatternLayers ids={["glow-corner"]} />
-      </span>
+      {glow && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -top-5 right-0 h-[240px] w-full overflow-hidden rounded-tr-xl [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
+        >
+          <PatternLayers ids={["glow-corner"]} />
+        </span>
+      )}
       <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-px overflow-hidden">
         <span className="absolute inset-0 bg-(--web-scene-label) opacity-28" />
         <span className="web-seal-pulse absolute inset-y-0 w-16" />
@@ -1182,7 +1185,8 @@ function graphPoints(w: number) {
 // The fill in the Compliance tile's corner glow's indigo, deeper at the line and blending down (Home A, design lead,
 // 2026-12-12, to balance it with the bento's other indigo; web.css, --web-glow-deep). Drawn for the line: the website's
 // layered glow never goes here (design lead, 2026-12-14).
-export function MonitoringSteps() {
+// fill: false keeps the line and its points with no indigo fill under them (Head of Growth, 2026-12-15 review, as ComplianceBadgesAll).
+export function MonitoringSteps({ fill: filled = true }: { fill?: boolean } = {}) {
   const box = React.useRef<HTMLDivElement>(null)
   const [w, setW] = React.useState(388)
   const fill = `obs${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
@@ -1216,7 +1220,7 @@ export function MonitoringSteps() {
           strokeLinecap="round"
           strokeDasharray="0 5"
         />
-        <path d={`${line} L${w},${GRAPH_H} L0,${GRAPH_H} Z`} fill={`url(#${fill})`} />
+        {filled && <path d={`${line} L${w},${GRAPH_H} L0,${GRAPH_H} Z`} fill={`url(#${fill})`} />}
         <path d={line} fill="none" stroke="var(--web-indigo)" strokeWidth={1.5} strokeLinejoin="round" />
         {value
           .filter(([x], i) => x > 0 && x < w && !tools.some((t) => t.at === value[i]))
