@@ -15,7 +15,9 @@
     "diagrams:check": "node diagrams/build.mjs --check",
     "review:web": "node review/web/review.mjs",
     "logo-ink": "node web/scripts/logo-ink.mjs",
-    "logo-ink:check": "node web/scripts/logo-ink.mjs --check"
+    "logo-ink:check": "node web/scripts/logo-ink.mjs --check",
+    "icons": "node web/scripts/icons.mjs",
+    "icons:check": "node web/scripts/icons.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^10",
