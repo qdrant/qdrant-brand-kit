@@ -298,6 +298,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "logo-cloud": [
+    { version: "1.8", date: "2026-12-15", changes: ["A split layout: the short heading with its link under it on the left, and a few logos in small cards on the right (design lead, 2026-12-15, the Pricing page's cloud marketplaces)."] },
     { version: "1.7", date: "2026-12-05", changes: ["Proposal, off by default: in the grid, quotes marks the logos that have a customer quote with an indigo dot and shows the quote under the grid on hover or focus."] },
     { version: "1.6", date: "2026-12-09", changes: ["The grid takes 16 logos in rows of eight from xl, four across below (design lead, 2026-12-09)."] },
     { version: "1.5", date: "2026-12-05", changes: ["Logos are at least 16px tall, the logo rule's floor, instead of 14px (design lead, 2026-12-05)."] },

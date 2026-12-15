@@ -33,6 +33,12 @@ export const logoCloud = defineSection<LogoCloudProps>({
       description: "One row that drifts slowly sideways, faded at the ends, still on hover.",
       props: { layout: "marquee", logos: wall },
     },
+    {
+      id: "split",
+      name: "Split",
+      description: "A short heading with its link under it on the left, and a few logos in small cards on the right, as the Pricing page's cloud marketplaces.",
+      props: { layout: "split", intro: "Pay Through Your Cloud Marketplace", action: { label: "How Marketplace Billing Works", href: "/documentation/cloud-pricing-payments/" }, logos: [{ name: "AWS Marketplace", brand: "partners/aws" }, { name: "Google Cloud Marketplace", brand: "partners/google-cloud" }, { name: "Azure Marketplace", brand: "partners/azure" }] },
+    },
   ],
   docs: {
     use: [
@@ -51,7 +57,7 @@ export const logoCloud = defineSection<LogoCloudProps>({
       { part: "Logos", note: "A row, or a grid of cards." },
     ],
     props: [
-      { name: "layout", type: '"row" | "grid" | "wall" | "marquee"', note: "Row, cell grid, wall or marquee." },
+      { name: "layout", type: '"row" | "grid" | "wall" | "marquee" | "split"', note: "Row, cell grid, wall, marquee or split." },
       { name: "logos", type: "{ name, logo?, brand?, src?, href? }[]", note: "Company names, with their id in the customer logo library (logo), or a partner's or integration's id in content/brand-logos.ts (brand). In the grid, its columns follow the number of logos: 10 in rows of 5, 12 or 18 in rows of 6, 14 in rows of 7, 16 in rows of 8 from xl (4 below); a short row's last cell spans the rest." },
       { name: "label, intro, action", type: "string, string, { label, href }", note: "Optional. The label and intro on the left, the action on the right, above the logos." },
     ],
@@ -59,6 +65,6 @@ export const logoCloud = defineSection<LogoCloudProps>({
   fields: [
     { prop: "label", label: "Label", kind: "text" },
     { prop: "intro", label: "Intro", kind: "text" },
-    { prop: "layout", label: "Layout", kind: "select", options: [{ value: "row", label: "Row" }, { value: "grid", label: "Cell grid" }, { value: "wall", label: "Wall" }, { value: "marquee", label: "Marquee" }] },
+    { prop: "layout", label: "Layout", kind: "select", options: [{ value: "row", label: "Row" }, { value: "grid", label: "Cell grid" }, { value: "wall", label: "Wall" }, { value: "marquee", label: "Marquee" }, { value: "split", label: "Split" }] },
   ],
 })

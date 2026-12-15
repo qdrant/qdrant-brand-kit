@@ -19,7 +19,9 @@ export type LogoCloudProps = SectionProps & {
   // their colors on hover.
   // marquee (kept 2026-12-01): one row that drifts slowly sideways, faded at both ends, still on hover and for
   // reduced motion.
-  layout?: "row" | "grid" | "wall" | "marquee"
+  // split (design lead, 2026-12-15, the Pricing page's cloud marketplaces): the intro with the action under it on the
+  // left, and a few logos in small cards on the right, one row of them from sm.
+  layout?: "row" | "grid" | "wall" | "marquee" | "split"
   label?: string
   // A short heading on what the logos prove, on the left above them in the h6 style, with the action on the right
   // (design lead, 2026-12-01).
@@ -49,9 +51,10 @@ function logoSize(id: string): React.CSSProperties {
   return { height, width: "auto" }
 }
 
-function Logo({ name, logo, brand, src, hoverColor }: { name: string; logo?: string; brand?: string; src?: string; hoverColor?: boolean }) {
+function Logo({ name, logo, brand, src, hoverColor, small }: { name: string; logo?: string; brand?: string; src?: string; hoverColor?: boolean; small?: boolean }) {
   if (brand && hasBrandLogo(brand)) {
-    return <BrandLogo id={brand} optical={{ area: 2000, max: 40 }} className="block max-w-32 text-muted-foreground transition-colors duration-200 group-hover/cell:text-foreground" />
+    // In the split layout's small cards, each logo gets a smaller area, so a wide wordmark fits its card.
+    return <BrandLogo id={brand} optical={small ? { area: 1200, max: 32 } : { area: 2000, max: 40 }} className="block max-w-32 text-muted-foreground transition-colors duration-200 group-hover/cell:text-foreground" />
   }
   if (logo) {
     const size = logoSize(logo)
@@ -123,6 +126,28 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, quotes,
   const lastSpan = lastCellSpan(cells, columns)
   const [hovered, setHovered] = React.useState<string | undefined>()
   const shown = quotes?.find((q) => q.logo === hovered)
+  if (layout === "split") {
+    return (
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className} innerClassName="grid items-center gap-8 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
+        <div className="flex flex-col items-start gap-3">
+          {label && <p className={cn(type.small, "font-mono uppercase")}>{label}</p>}
+          {intro && <h2 className={type.h6}>{intro}</h2>}
+          {action && (
+            <ArrowLink href={action.href} className="text-sm">
+              {action.label}
+            </ArrowLink>
+          )}
+        </div>
+        <ul className="web-grid grid-cols-1 sm:grid-cols-3">
+          {logos.map((logo) => (
+            <li key={logo.name} className="group/cell grid h-20 place-items-center px-5">
+              <Logo {...logo} small />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className} innerClassName="flex flex-col gap-10">
       {(label || intro || action) && (

@@ -129,9 +129,10 @@ export const featuresByTier = {
   ] as Link[],
 }
 
-// The cloud marketplaces Qdrant Cloud can be bought through, a row of partner logos between the tier cards and Features
-// by Tier (landing_page #3369, 2026-12-14). The row's logos aren't links, so the action goes to the billing docs and
-// the FAQ links each listing.
+// The cloud marketplaces Qdrant Cloud can be bought through, between the tier cards and Features by Tier
+// (landing_page #3369, 2026-12-14): the heading with the action under it, and the logos in small cards on the right
+// (LogoCloud's split layout, design lead, 2026-12-15). The logos aren't links, so the action goes to the billing docs
+// and the FAQ links each listing.
 export const pricingMarketplace = {
   intro: "Pay Through Your Cloud Marketplace",
   action: { label: "How Marketplace Billing Works", href: "/documentation/cloud-pricing-payments/" } as Link,
