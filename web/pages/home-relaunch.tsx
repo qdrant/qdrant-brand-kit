@@ -63,10 +63,30 @@ import { Page } from "../lib/page"
 // logos, flips on click), and without the Hex parts pattern behind the Why Qdrant heading; the hero has the Space
 // pattern instead.
 
-// Serverless stays on Waitlist (Head of Growth, 2026-12-15 review: list it as "Waitlist"), so the menus and the footer are the site's own; Beta
-// in place of Waitlist on 2026-12-15 before.
-const relaunchMenus: Menu[] = menus
-const relaunchFooter = footer
+// Serverless goes from Waitlist to Beta on Dec 15.
+const relaunchMenus: Menu[] = menus.map((menu) =>
+  menu.groups
+    ? {
+        ...menu,
+        groups: menu.groups.map((g) => ({
+          ...g,
+          items: g.items.map((item) =>
+            item.tag === "Waitlist" ? { ...item, tag: "Beta" } : item
+          ),
+        })),
+      }
+    : menu
+)
+const relaunchFooter = {
+  ...footer,
+  columns: footer.columns.map((c) => ({
+    ...c,
+    links: c.links.map((l) => ({
+      ...l,
+      label: l.label.replace("(Waitlist)", "(Beta)"),
+    })),
+  })),
+}
 
 // The home page (pages/home.tsx) passes nothing: every default below is the home's (design lead, 2026-12-14). The
 // settings are the Home drafts' in the studio's Visuals (studio/app/visuals/home-*), so each keeps its own look; the
@@ -94,7 +114,6 @@ export function HomeRelaunchPage({
   cellPattern = ledPattern,
   ctaVisual,
   ctaBackdrop,
-  quietEnterprise = false,
   heroVisual = "chart",
 }: {
   heroPattern?: string
@@ -151,10 +170,6 @@ export function HomeRelaunchPage({
   // planet: the vector planet alone, Saturn-like, with no tabs or code window (design lead, 2026-12-15: the hero is
   // abstract).
   heroVisual?: "chart" | "morph" | "planet"
-  // The Enterprise bento without its indigo light: no glow at the Security tile's top or the Compliance tile's corner,
-  // and the monitoring graph's line with no fill (Head of Growth, 2026-12-15 review: "too loud on color compared to rest
-  // of page"; the home's, design lead, 2026-12-15).
-  quietEnterprise?: boolean
 } = {}) {
   // Every diagram card in the feature rows the same height from lg, each centered in it, and the square compression
   // diagram set to that height (design lead, 2026-12-10, Home A; on every home since 2026-12-11, when Home C kept each
@@ -244,14 +259,14 @@ export function HomeRelaunchPage({
           // The SSO providers on an arc at the tile's top, its text at the bottom (design lead, 2026-12-11), the arc a
           // bridge's truss in the polygon style (design lead, 2026-12-12). The tiles' graphics are Home A's, the
           // polygon style, on the home and every draft (design lead, 2026-12-14).
-          list={{ ...relaunchEnterprise.security, visual: <SsoProviders />, visualFirst: true, pattern: quietEnterprise ? undefined : securityPattern, patternHold: securityPattern === heroPattern || securityPattern === "space-horizon" ? 60 : undefined }}
+          list={{ ...relaunchEnterprise.security, visual: <SsoProviders />, visualFirst: true, pattern: securityPattern, patternHold: securityPattern === heroPattern || securityPattern === "space-horizon" ? 60 : undefined }}
           tiles={relaunchEnterprise.tiles.map((tile, i) => ({
             ...tile,
             visual: [
               <TenantKeys key="tenants" />,
               // An indigo glow in its top-right corner, to balance the Security tile's (design lead, 2026-12-12).
-              <ComplianceBadgesAll key="compliance" glow={!quietEnterprise} />,
-              <MonitoringSteps key="monitoring" fill={!quietEnterprise} />,
+              <ComplianceBadgesAll key="compliance" />,
+              <MonitoringSteps key="monitoring" />,
               // The zones on a large mesh globe cut by the tile's top and sides (design lead, 2026-12-12).
               <ZoneGlobePolygon key="zones" />,
             ][i],
