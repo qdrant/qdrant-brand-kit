@@ -59,7 +59,7 @@ export type FeatureTabsProps = SectionProps & {
   // with this label in mono capitals along it.
   axis?: string
   // facts (proposal, PMM 2026-12-08, the benchmarks page's featured benchmark): facts in a row of hairline cells
-  // between the heading and the tabs, like a report's setup. Vertical layout only.
+  // under the tabs and the media, like a report's setup (moved from above the tabs, PMM 2026-12-15). Vertical layout only.
   facts?: Feature[]
   // spacing (proposal, PMM 2026-12-08): compact is 80px above and below instead of 120px, for a section that opens a
   // dense page.
@@ -314,18 +314,6 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing={spacing} id={id} className={className} innerClassName={cn("flex flex-col gap-(--qd-layout-heading-to-content-min)", spacing === "default" && "lg:gap-(--qd-layout-heading-to-content-max)")}>
       {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={header.layout ?? (headerAction ? "split" : undefined)} />)}
-      {/* With facts (the benchmarks page's featured benchmark), phones put the chart first (proposal, PMM 2026-12-15,
-          a benchmark engineer's review: the result shows on landing): the header, the media, the tabs, then the facts, two to a row. */}
-      {facts && facts.length > 0 && (
-        <dl className="web-grid order-last grid-cols-2 lg:order-none lg:grid-cols-4">
-          {facts.map((f) => (
-            <div key={f.title} className="flex flex-col gap-1 px-4 py-3 sm:px-6 sm:py-4">
-              <dt className={cn(type.xsmall, "font-mono uppercase")}>{f.title}</dt>
-              <dd className={cn(type.small, "text-foreground")}>{f.text}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
               <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className={cn("grid grid-cols-1 items-start gap-10 lg:gap-x-(--web-split-gap)", stage ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")}>
         <ul role="tablist" aria-orientation="vertical" className="flex flex-col border-l border-(--web-line)">
           {items.map((item, i) => {
@@ -369,6 +357,20 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
           <TabMedia item={stage ? { title: header.title, visual: stage(active) } : items[active]} end />
         </div>
       </div>
+      {/* With facts (the benchmarks page's featured benchmark), the facts sit under the tabs and the media on every
+          width, so the chart is the first thing under the heading (proposal, PMM 2026-12-15, a benchmark engineer's
+          review and the product marketing lead: the result shows on landing). Phones put the media before the tabs
+          and the facts two to a row. */}
+      {facts && facts.length > 0 && (
+        <dl className="web-grid grid-cols-2 lg:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.title} className="flex flex-col gap-1 px-4 py-3 sm:px-6 sm:py-4">
+              <dt className={cn(type.xsmall, "font-mono uppercase")}>{f.title}</dt>
+              <dd className={cn(type.small, "text-foreground")}>{f.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {stepper}
     </Section>
   )
