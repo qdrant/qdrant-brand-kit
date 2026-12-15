@@ -64,7 +64,7 @@ import {
 //   Performance and Builders are cut for now.
 // - The options still open sit in a bar at the bottom right: the H1 and the logo-hover quotes (v2, so off by default).
 
-// Serverless is "Early Access Waitlist" in the shared menu and footer (PMM, 2026-12-15), so Home uses them as they are.
+// Serverless is "Waitlist" in the shared menu and footer on every page (PMM, 2026-12-15), so Home uses them as they are.
 
 type Options = { h1: keyof typeof HERO_OPTIONS; hover: "lift" | "trail"; logos: "quotes" | "plain"; flips: "auto" | "click" }
 

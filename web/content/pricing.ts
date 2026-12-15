@@ -32,7 +32,7 @@ export const featuresByTier = {
       rows: [
         {
           label: "Cloud Inference",
-          values: [false, "Only free and external models", true, true],
+          values: [false, true, true, true],
         },
         {
           label: "Cloud Providers",
@@ -109,8 +109,8 @@ export const featuresByTier = {
   ] as TableGroup[],
   actions: [
     {
-      label: "Start Free",
-      href: "https://cloud.qdrant.io",
+      label: "Get Started",
+      href: "/documentation/quickstart/",
     },
     {
       label: "Start Free",
@@ -121,7 +121,7 @@ export const featuresByTier = {
       href: "https://cloud.qdrant.io",
     },
     {
-      label: "Deploy on Cloud",
+      label: "Talk to Our Engineers",
       href: "/contact-us/",
     },
   ] as Link[],
