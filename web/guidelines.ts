@@ -275,6 +275,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "By OKLab distance, through its --qd-color-* variable, never a hex. Fills, borders and dots use the dark theme's value; colored text and icons use the contrast steps above. Give every color a light value.",
         decided: "Design lead, 2026-11-16",
       },
+      {
+        title: "On Hybrid and Private Cloud, Qdrant's parts in diagrams are indigo",
+        text: "On the Hybrid Cloud and Private Cloud pages, the parts Qdrant runs or operates in a diagram (Qdrant Cloud, the Operator, the clusters, the Helm charts, the Qdrant Operates key) are drawn in indigo, like the rest of the diagram, not in amaranth. Only Qdrant's brandmark stays amaranth. The page sets data-web-diagram-accent=\"indigo\" on its root; the diagram kit draws the brandmark in its own brand color.",
+        decided: "Design lead, 2026-12-15 (amaranth, the diagram system's color for Qdrant itself, before)",
+        source: "web/styles/web.css ([data-web-diagram-accent]), web/pages/hybrid-cloud.tsx, web/pages/private-cloud.tsx, diagrams/kit/brands.ts",
+      },
     ],
   },
   {
@@ -284,13 +290,13 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Lucide only",
-        text: "Never draw an icon or use another set. Use the nearest Lucide icon when a design has another one. The one exception is Qdrant's product marks in the Products menu: custom, from simple shapes, drawn in hexagons (design lead, 2026-11-24, exploring; see the menu's special section).",
+        text: "Never draw an icon or use another set. Use the nearest Lucide icon when a design has another one. The one exception is Qdrant's product marks: custom, from simple shapes, drawn in hexagons (design lead, 2026-11-24, exploring; web/lib/hex-icon.tsx, in Docs, Product marks). The Products menu doesn't use them since 2026-12-15: its links have Lucide icons like every menu.",
         source: "brand-assets/icons/",
       },
       {
-        title: "Icons have color, never amaranth",
-        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family, a soft light from the bottom (transparent at the top, the icon's color at 10% at the bottom) and a hairline in it, a step quiet: the family's 950 at 70% on dark, its 100 on light (2026-12-03; 900 and 200 on a flat tint before). The icon is in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, green, orange and pink (2026-11-30, when pink became a supporting color; cyan left the palette on 2026-12-03). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. The changelog and roadmap tell products apart by color with the website's hexagon, not an icon (Nodes, below). Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
-        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02; cyan removed, the light from the bottom and the quieter edge 2026-12-03",
+        title: "Icons are indigo",
+        text: "Every icon on the website is indigo, on every page and in every section: one color, never a mix of families, never amaranth. An icon sits on an IconTile: a small indigo tile with a subtle tint, a soft light from the bottom (transparent at the top, the icon's color at 10% at the bottom) and a hairline in it, a step quiet: indigo 950 at 70% on dark, 100 on light (2026-12-03). The icon is the solid indigo (400 on dark, 600 on light). A number in a tile's place (01, 02…), a bare icon (the bento's cards) and a list's check marks are indigo too. Red is the error color, not a choice: only for what's wrong or against, like the X before a case against (tone \"error\", 2026-12-02). Not icons, so they keep their colors: a product's color on its mark and tag (the changelog and roadmap), the architecture diagram's numbered notes, status colors (the system status, a copied or failed copy) and drawn visuals. Until 2026-12-15 an icon took one of seven color families, and a set of equal features cycled through them. The one exception is the navbar's menus (below).",
+        decided: "Design lead, 2026-12-15 (indigo only); the tile 2026-11-21 and 2026-12-03; the error tone 2026-12-02",
         source: "web/lib/tone.tsx",
       },
       {
@@ -301,15 +307,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Menu icons are bare and neutral",
-        text: "In the navbar's menus, an icon has no tile and no color family: it's bare, 16px, in the muted text color, and turns to the text color when its item is hovered or focused, so the menu reads as a list of words (Cloudflare's menus were the reference). The one exception is a menu's special section (below).",
-        decided: "Design lead, 2026-11-23",
+        text: "In the navbar's menus, every link is the same: a Lucide icon with no tile and no color, bare, 16px, in the muted text color, turning to the text color when its item is hovered or focused, then its label and an optional tag, with no description, so the menu reads as a list of words (Cloudflare's menus were the reference). The Products menu too: from 2026-11-24 to 2026-12-15 it was the menu's special section, each product with its mark drawn in hexagons on a 48px tile in its color family, a larger label and a one-line description.",
+        decided: "Design lead, 2026-11-23; the Products menu like the others 2026-12-15",
         source: "web/sections/navbar.tsx",
-      },
-      {
-        title: "A menu's special section: the products (exploring)",
-        text: "The Products menu is the menu's special section: each product has a 48px tile in its color family with its product mark drawn in hexagons, a 15px label with its tag, and a one-line description in the muted text color, taken word for word from qdrant.tech. Two columns of three, the rows lined up. The product marks are custom and simple, one solid shape each with at most a cut-out, of about the same weight: kept simple so each reads at a glance (2026-11-24): the Vector Search Engine a magnifying glass, Managed Cloud a cloud (a tall dome between two lower lobes), Hybrid Cloud a wireframe globe (a ring, a meridian and the equator), Private Cloud a padlock, Edge a robot head like Qbot's (a helmet with its visor and two eyes), Serverless a lightning bolt. They're measured onto a grid of small upright hexagons, like the brandmark, in one of four styles being compared (Docs, Product marks; the navbar's markStyle): matrix, the menu's (2026-11-24): even hexagons on a coarse grid, 13 across, a little smaller along the edges, in the product's color on its tinted tile with nothing behind it; halftone, four sizes from the center out; tones, a fine grid with solid parts in full hexagons and shaded parts in small ones; and outline, full hexagons along each edge with a light fill (web/lib/hex-icon.tsx).",
-        decided: "Design lead, 2026-11-24",
-        source: "web/sections/navbar.tsx, web/lib/hex-icon.tsx",
       },
       {
         title: "Icon lines are pixel perfect",
@@ -427,7 +427,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Menus open in the center",
-        text: "The menus sit at the center of the page: from lg the bar is three columns, and the logo's and the actions' are always the same width, whatever each holds. Between 1024 and about 1064px the actions are wider than their column and reach up to 20px into the side margin, inside the frame around the container. A menu's panel always opens centered under the whole navbar, whichever menu opened it, and slides between sizes as the reader moves from menu to menu. Its links have 12px padding (the step after 8 on the spacing scale), so they're easy to hit. A panel grows across, not down: a column holds up to five links, as wide as its longest label, and a group of six or more splits into columns of even length, filled top to bottom. Groups sit side by side, each a mono label over its columns, with a hairline between them, and 12px between a group's links and the line beside them, a hairline or the panel's edge, so a hovered link has the same gap on both sides (2026-11-24, it was 16px). The panel has the tray's double border: the outer frame with its 4px band, then the panel's own line. One item in a menu can be its highlight, the Developers menu's Documentation: a tile at the top of its group's column, above the group's other links, with only its link and an arrow, and the marketing designer's Pixel drift moving slowly on its right, masked toward the label. A plate with a quieter edge, the text color at 6% (2026-11-25, chosen over a feature card, a top band and a hub column).",
+        text: "The menus sit at the center of the page: from lg the bar is three columns, and the logo's and the actions' are always the same width, whatever each holds. Between 1024 and about 1064px the actions are wider than their column and reach up to 20px into the side margin, inside the frame around the container. A menu's panel always opens centered under the whole navbar, whichever menu opened it, and slides between sizes as the reader moves from menu to menu. Its links have 12px padding (the step after 8 on the spacing scale), so they're easy to hit. A panel grows across, not down: a column holds up to five links, as wide as its longest label, and a group of six or more splits into columns of even length, filled top to bottom. Groups sit side by side, each a mono label over its columns, with a hairline between them, and 12px between a group's links and the line beside them, a hairline or the panel's edge, so a hovered link has the same gap on both sides (2026-11-24, it was 16px). The panel has the tray's double border in exactly the tray's material: the outer frame with the tray's line and its 4px band, then the panel, a card with its own line (design lead, 2026-12-15: the tray is the same in every component; the page's line over the menu's color before). Every item in a menu is a plain link: no item is highlighted (design lead, 2026-12-15; the Developers menu's Documentation was a tile at the top of its group's column, with Pixel drift on its right, from 2026-11-24).",
         decided: "Design lead, 2026-11-23",
         source: "web/sections/navbar.tsx",
       },
@@ -554,6 +554,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/logo-cloud.tsx",
       },
       {
+        title: "Results' logos count their ink",
+        text: "In the customers' results (cells, cards and the slider), each logo covers about the same area, about 2,600 px², and a logo with more ink than most is a little smaller: its ink (how much of its box is filled, measured from its one-color file) counts at half weight, so a solid wordmark like Dust's doesn't look louder than Tripadvisor's or HubSpot's at the same height. The typical wordmark stays about 28px tall, between 16 and 32px, in a 32px slot so the figures under the logos line up. Equal heights (28px) until 2026-12-15; a full ink correction was shown and not chosen, as it shrank the solid logos too far.",
+        decided: "Design lead, 2026-12-15",
+        source: "web/lib/customer-logo.tsx (optical), web/scripts/logo-ink.mjs, web/sections/stats.tsx",
+      },
+      {
         title: "A list's mark is sized to its text",
         text: "A check, an X or another mark before a list item sits on the 24px icon tile with a 14px icon (IconTile size xs), a little taller than a 14px or 16px item's line, so it balances the text instead of outweighing it: the security checklist and the with and without lists alike. The 32px tile and up are for a card's or a feature's lead icon, beside a title.",
         decided: "Design lead, 2026-12-02 (with and without) and 2026-12-03 (the security checklist)",
@@ -585,8 +591,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A lead quote after the results joins them",
-        text: "When the lead quote (Testimonials, lead) comes right after the customers' results (Stats, slider), it's part of their section, as on the home: its indigo card sits the cards' gap (8px) under the result cards, with no section space between them. Its logo sits on the box's plain tint, with no pattern behind it unless the design lead adds one.",
-        decided: "Design lead, 2026-12-14 (the home; the LED wall behind the logo from 2026-12-10)",
+        text: "When the lead quote (Testimonials, lead) comes right after the customers' results (Stats, slider), it's part of their section, as on the home: its card sits the cards' gap (8px) under the result cards, with no section space between them. It's a plain card like the result cards, no indigo, so the section stays as quiet as the rest of the page: the company's logo on the left in a box of the page's own color with the card's line, the quote on the right.",
+        decided: "Design lead, 2026-12-14 (the home; the LED wall behind the logo from 2026-12-10); a plain card 2026-12-15 (the indigo card with its light toward the bottom read too loud)",
         source: "web/sections/stats.tsx, web/sections/testimonials.tsx, web/styles/web.css",
       },
       {
@@ -600,6 +606,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "A product screen, diagram or image sits in a frame (a plate in a tray) exactly its size, never in a bigger box, and on the outer side of its row when there's room (the right when the visual is on the right). A visual with its own look, like the globe or a product screen in its browser window (below), sits bare. The Resilience page's product screens are set in from the frame's top-left corner and cropped at its right and bottom, so the frame's surface shows around them.",
         decided: "Design lead, 2026-11-22",
         source: "web/visuals/, web/sections/feature-rows.tsx",
+      },
+      {
+        title: "The home's feature cards show the concept and the code",
+        text: "Each feature card on the home page has two faces, its concept diagram and its request in code, its tabs on the card's left, and turns between them on its own every 7.5 seconds; a click on a tab holds it, and with reduced motion it stays on the diagram. No \"In action\" face: the search demos stay on the Vector Search Engine page.",
+        decided: "Design lead, 2026-12-15 (until then a third face, In action, turned only by a click, the tabs on the right)",
+        source: "web/pages/home-relaunch.tsx, web/visuals/home-relaunch.tsx (FlipVisual, QueryCode)",
       },
       {
         title: "Product screens are the whole app in a browser window",
@@ -639,7 +651,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Cards are plates",
-        text: "Every page has the material, always, not as an option (2026-11-24). Cards and panels are a plain fill in the card color with a 1px edge: no gradient and no inner top light, so every card's top shows one line (2026-12-03; until then a touch lighter at the top, with a 1px highlight inside the edge except on simple cards). On light, a soft shadow. The edge is the page's line: one solid color from the neutral scale, neutral-900 on dark and neutral-100 on light, the same for the cards, the glass and shadcn's border (--web-line, 2026-12-14; the text color at 8% on dark and 9% on light from 2026-12-03, which read as a gray). A color family's edge (an icon tile, an indigo tag), a selected tab's and a form field's (3:1 for a control) keep theirs. Media sit in a tray, a framed holder 4px inside its line (2026-12-03; 6px until then), stronger than the cards' line so it shows over the page's particles and reads as the holder behind the cards: on dark a neutral-800 line over a neutral-800 band at 35%, on light a neutral-200 line over a neutral-100 band at 70% (--web-tray-edge and --web-tray, 2026-12-14; the text color at 5% and 1% on dark, 6% and 2.5% on light, until then). The dust cursor's frame is the same material.",
+        text: "Every page has the material, always, not as an option (2026-11-24). Cards and panels are a plain fill in the card color with a 1px edge: no gradient and no inner top light, so every card's top shows one line (2026-12-03; until then a touch lighter at the top, with a 1px highlight inside the edge except on simple cards). On light, a soft shadow. The edge is the page's line: one solid color from the neutral scale, neutral-900 on dark and neutral-100 on light, the same for the cards, the glass and shadcn's border (--web-line, 2026-12-14; the text color at 8% on dark and 9% on light from 2026-12-03, which read as a gray). A color family's edge (an icon tile, an indigo tag), a selected tab's and a form field's (3:1 for a control) keep theirs. Media sit in a tray, a framed holder 4px inside its line (2026-12-03; 6px until then), between Home B's and the earlier quiet one, so it shows as the holder behind the cards without competing with them: on dark a neutral-900 line at 80% opacity over a neutral-800 band at 12%, on light a neutral-50 line at 80% over a neutral-100 band at 25% (--web-tray-edge and --web-tray, design lead, 2026-12-15: the line quieter than the cards' line, and the band lower than first tried that day; Home B's neutral-800 line over a neutral-800 band at 35%, and neutral-200 over neutral-100 at 70% on light, from 2026-12-14 read too strong; the text color at 5% over 1% on dark and 6% over 2.5% on light, from 2026-12-01 and 2026-12-05, too subtle). The dust cursor's frame is the same material at Home B's strength (a neutral-800 line over a neutral-800 band at 35% on dark, neutral-200 over neutral-100 at 70% on light), so it shows over the page's particles (2026-12-15).",
         decided: "Design lead, 2026-11-21, 2026-11-24, 2026-12-01 (the tray's edge), 2026-12-03 (a plain fill, no top light; the tray's 4px) and 2026-12-14 (neutral lines, stronger trays)",
         source: "web/lib/plate.tsx",
       },
@@ -776,6 +788,12 @@ export const guidelines: GuidelineGroup[] = [
     title: "Content and originality",
     intro: "Real copy, original design.",
     rules: [
+      {
+        title: "The pricing page opens with the calculator",
+        text: "On the pricing page the sizing calculator comes right after the hero, before the tiers: the heading on its left, its inputs and the estimate on its right, and its button to Qdrant Cloud's pricing calculator. The tiers no longer carry the calculator line under them.",
+        decided: "Design lead, 2026-12-15 (a line under the tiers, pointing to cloud.qdrant.io's calculator, before)",
+        source: "web/pages/pricing.tsx, web/sections/pricing-calculator.tsx",
+      },
       {
         title: "Never invent copy, dates, names or links",
         text: "Use the copy you're given, or qdrant.tech's, word for word. A slot with no copy stays empty, and a link with no known target is \"#\".",

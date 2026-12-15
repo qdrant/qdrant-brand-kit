@@ -18,6 +18,8 @@ export const KEYS = [
   "glow",
   "bright",
   "accent",
+  // Qdrant's brandmark: amaranth, even where a page draws Qdrant's own parts (accent) in another color (2026-12-15).
+  "brand",
   "plum",
   "faint",
   "ramp-0",

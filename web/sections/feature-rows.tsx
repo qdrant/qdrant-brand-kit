@@ -11,7 +11,7 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
-import { IconTile, type Tone } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type FeatureRowsProps = SectionProps & {
@@ -163,7 +163,7 @@ export function FeatureRows({ header, rows, start = "media-right", closing, clos
               <div className={cn("flex flex-col items-start gap-4 lg:max-w-md", mediaLeft ? "lg:order-2 lg:justify-self-end" : "")}>
                 {/* No numbers before a row's title (design lead, 2026-12-01), and the title one step under the
                     section's H2 at every width: heading.row, 32px on desktop (20px with 01, 02… before). */}
-                {row.icon && <IconTile name={row.icon} tone={(row.tone as Tone) ?? "indigo"} />}
+                {row.icon && <IconTile name={row.icon} />}
                 <FeatureTag tag={row.tag} />
                 {/* A row may have no title, a passage of a story beside its photo (About, 2026-12-05), and its text may
                     hold more than one paragraph, a blank line between them. */}

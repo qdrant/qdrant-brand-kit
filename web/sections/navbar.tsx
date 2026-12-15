@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUpRight, Menu as MenuIcon } from "lucide-react"
+import { Menu as MenuIcon } from "lucide-react"
 
 import {
   Accordion,
@@ -29,10 +29,7 @@ import {
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Link, Menu, MenuGroup } from "../content/site"
-import { generativePattern } from "../patterns/explorations/generative"
-import { HexIcon, type HexStyle } from "../lib/hex-icon"
 import { Icon } from "../lib/icon"
-import { toneAt } from "../lib/tone"
 import { Plate } from "../lib/plate"
 import { ActionGroup, LinkButton } from "../lib/link-button"
 import { Logo } from "../lib/logo"
@@ -48,8 +45,6 @@ export type NavbarProps = SectionProps & {
   featured?: { tag?: string; title: string; link: Link }
   // Stays at the top of the window while the page scrolls.
   sticky?: boolean
-  // How the products' marks are drawn in the menu's special section (exploring; matrix, design lead, 2026-11-24).
-  markStyle?: HexStyle
   // A menu open from the start, for previews (the studio's canvas and docs).
   openMenu?: string
 }
@@ -65,7 +60,6 @@ export function Navbar({
   start,
   featured,
   sticky,
-  markStyle = "matrix",
   openMenu,
   theme,
   surface,
@@ -112,9 +106,11 @@ export function Navbar({
         anchor={bar}
         align="center"
         sideOffset={8}
-        // The tray's double border (web.css .web-tray): the popup is the outer frame and its 4px band, and the
-        // panel inside has its own line (design lead, 2026-11-23).
-        popupClassName="rounded-[calc(var(--radius-xl)+4px)] bg-[linear-gradient(var(--web-tray),var(--web-tray))] ring-(--web-line)"
+        // The tray's double border (web.css .web-tray), in exactly the tray's material: the popup is the outer frame,
+        // its line the tray's (--web-tray-edge) and its 4px band the tray's (--web-tray) over the page's color, as a
+        // tray sits on the page; the panel inside is a card (design lead, 2026-11-23; the tray's own line and band
+        // since 2026-12-15, the page's line over the menu's color before).
+        popupClassName="rounded-[calc(var(--radius-xl)+4px)] bg-background bg-[linear-gradient(var(--web-tray),var(--web-tray))] ring-(--web-tray-edge)"
         className="hidden lg:flex"
         defaultValue={openMenu}
       >
@@ -129,8 +125,6 @@ export function Navbar({
                   <MegaPanel
                     groups={menu.groups}
                     featured={i === 0 ? featured : undefined}
-                    markStyle={markStyle}
-                    highlight={menu.highlight}
                   />
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -174,7 +168,7 @@ export function Navbar({
           {start.label}
         </LinkButton>
         </ActionGroup>
-        <MobileMenu menus={shown} login={login} contact={contact} markStyle={markStyle} />
+        <MobileMenu menus={shown} login={login} contact={contact} />
       </div>
     </Section>
   )
@@ -192,84 +186,18 @@ function columnsOf<T>(items: T[]): T[][] {
   )
 }
 
-// An item of a feature group, the menu's special section (design lead, 2026-11-24, exploring): its icon drawn in
-// hexagons on a tile of its color family, a larger label with its tag, and its description under it.
-function FeatureItem({
-  item,
-  index,
-  markStyle,
-}: {
-  item: MenuGroup["items"][number]
-  index: number
-  markStyle: HexStyle
-}) {
-  return (
-    <NavigationMenuLink
-      href={item.href}
-      className="group/item w-full items-start gap-4 p-3"
-    >
-      <span
-        className={cn(
-          "web-icon-tile grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl",
-          `web-tone-${toneAt(index)}`
-        )}
-      >
-        {(item.mark || item.icon) && (
-          <HexIcon
-            mark={item.mark}
-            name={item.icon}
-            variant={markStyle}
-            className="size-9"
-          />
-        )}
-      </span>
-      <span className="flex min-w-0 flex-col gap-1 pt-0.5">
-        <span className="flex items-center gap-2 text-[15px] leading-snug font-medium text-foreground">
-          {item.label}
-          {item.tag && (
-            <Badge variant="outline">
-              {item.tag}
-            </Badge>
-          )}
-        </span>
-        {item.description && (
-          <span className="text-[13px] leading-snug text-muted-foreground">
-            {item.description}
-          </span>
-        )}
-      </span>
-    </NavigationMenuLink>
-  )
-}
-
 // A menu's panel (design lead, 2026-11-23, after Cloudflare's): quiet and easy to read. Each group is a mono label over
 // its columns, with a hairline between groups. An item is its icon, bare and neutral (no tile, no color family; it
 // turns to the text color on hover), its label and an optional tag. The panel has the tray's inner line.
 function MegaPanel({
-  groups: allGroups,
+  groups,
   featured,
-  markStyle,
-  highlight,
 }: {
   groups: MenuGroup[]
   featured?: NavbarProps["featured"]
-  markStyle: HexStyle
-  highlight?: Link
 }) {
-  // The highlighted item becomes a tile at the top of its group's column, so it leaves the group's list.
-  const homeGroup = highlight
-    ? allGroups.find((group) =>
-        group.items.some((item) => item.href === highlight.href)
-      )
-    : undefined
-  const groups = highlight
-    ? allGroups.map((group) => ({
-        ...group,
-        items: group.items.filter((item) => item.href !== highlight.href),
-      }))
-    : allGroups
   return (
-    <div className="flex h-full gap-2 rounded-xl border border-(--web-line) bg-popover p-2">
+    <div className="flex h-full gap-2 rounded-xl border border-(--web-line) bg-card p-2">
       <div className="flex gap-2">
         <div className="flex divide-x divide-(--web-line,var(--border))">
           {groups.map((group, i) => (
@@ -284,56 +212,36 @@ function MegaPanel({
                   {group.title}
                 </p>
               )}
-              {highlight && homeGroup?.title === group.title && (
-                <HighlightTile item={highlight} />
-              )}
-              {group.feature ? (
-                // One grid, filled column by column, so the rows line up across columns however long a description is.
-                <ul
-                  className="grid grid-flow-col grid-cols-[repeat(2,22rem)] gap-x-2 gap-y-0.5"
-                  style={{
-                    gridTemplateRows: `repeat(${Math.ceil(group.items.length / 2)}, auto)`,
-                  }}
-                >
-                  {group.items.map((item, index) => (
-                    <li key={item.label} className="flex">
-                      <FeatureItem
-                        item={item}
-                        index={index}
-                        markStyle={markStyle}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <div className="flex gap-2">
-                  {columnsOf(group.items).map((column, c) => (
-                    <ul key={c} className="flex min-w-56 flex-col gap-0.5">
-                      {column.map((item) => (
-                        <li key={item.label}>
-                          <NavigationMenuLink
-                            href={item.href}
-                            className="group/item gap-3 p-3 text-sm"
-                          >
-                            <Icon
-                              name={item.icon}
-                              className="size-4 shrink-0 text-muted-foreground transition-colors group-hover/item:text-foreground group-focus-visible/item:text-foreground"
-                            />
-                            <span className="flex-1 whitespace-nowrap">
-                              {item.label}
-                            </span>
-                            {item.tag && (
-                              <Badge variant="outline">
-                                {item.tag}
-                              </Badge>
-                            )}
-                          </NavigationMenuLink>
-                        </li>
-                      ))}
-                    </ul>
-                  ))}
-                </div>
-              )}
+              {/* Every group, Products too, is a list of plain links: a bare, neutral Lucide icon, the label and an
+                  optional tag, no description (design lead, 2026-12-15; Products had larger marks on color tiles
+                  with descriptions until then). */}
+              <div className="flex gap-2">
+                {columnsOf(group.items).map((column, c) => (
+                  <ul key={c} className="flex min-w-56 flex-col gap-0.5">
+                    {column.map((item) => (
+                      <li key={item.label}>
+                        <NavigationMenuLink
+                          href={item.href}
+                          className="group/item gap-3 p-3 text-sm"
+                        >
+                          <Icon
+                            name={item.icon}
+                            className="size-4 shrink-0 text-muted-foreground transition-colors group-hover/item:text-foreground group-focus-visible/item:text-foreground"
+                          />
+                          <span className="flex-1 whitespace-nowrap">
+                            {item.label}
+                          </span>
+                          {item.tag && (
+                            <Badge variant="outline">
+                              {item.tag}
+                            </Badge>
+                          )}
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
             </div>
           ))}
         </div>
@@ -365,12 +273,10 @@ function MobileMenu({
   menus,
   login,
   contact,
-  markStyle,
 }: {
   menus: Menu[]
   login?: Link
   contact?: Link
-  markStyle: HexStyle
 }) {
   const home = useSiteHome()
   return (
@@ -430,48 +336,7 @@ function MobileMenu({
                               {group.title}
                             </p>
                           )}
-                          {/* The menu's highlight as on desktop (2026-12-01): its tile at the top of its group,
-                              out of the group's list (it showed as a plain link with an icon). */}
-                          {menu.highlight && group.items.some((item) => item.href === menu.highlight?.href) && (
-                            <div className="pt-1 pb-1">
-                              <HighlightTile item={menu.highlight} plain />
-                            </div>
-                          )}
-                          {group.items
-                            .filter((item) => item.href !== menu.highlight?.href)
-                            .map((item, index) =>
-                            group.feature ? (
-                              // A feature group's item as on desktop (FeatureItem), smaller: its mark drawn in
-                              // hexagons on a tile of its color family, its label and its description (2026-12-01:
-                              // the phone menu showed the products' plain icons).
-                              <a
-                                key={item.label}
-                                href={item.href}
-                                className="flex items-start gap-3 rounded-md py-2.5 no-underline! hover:text-foreground"
-                              >
-                                <span
-                                  className={cn(
-                                    "web-icon-tile grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg",
-                                    `web-tone-${toneAt(index)}`
-                                  )}
-                                >
-                                  {(item.mark || item.icon) && (
-                                    <HexIcon mark={item.mark} name={item.icon} variant={markStyle} className="size-7" />
-                                  )}
-                                </span>
-                                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                  <span className="flex items-center gap-2 text-base font-medium text-foreground">
-                                    {item.label}
-                                    {item.tag && <Badge variant="outline">{item.tag}</Badge>}
-                                  </span>
-                                  {item.description && (
-                                    <span className="text-sm leading-snug text-muted-foreground">
-                                      {item.description}
-                                    </span>
-                                  )}
-                                </span>
-                              </a>
-                            ) : (
+                          {group.items.map((item) => (
                               <a
                                 key={item.label}
                                 href={item.href}
@@ -488,8 +353,7 @@ function MobileMenu({
                                   </Badge>
                                 )}
                               </a>
-                            )
-                          )}
+                            ))}
                         </div>
                       ))}
                     </div>
@@ -529,88 +393,5 @@ function MobileMenu({
         )}
       </SheetContent>
     </Sheet>
-  )
-}
-
-// The tile's pattern: Pixel drift (web/patterns/explorations, the marketing designer's), with its own params and
-// smaller hexagons, on a 20-second loop instead of 6 so it drifts more quietly, and without its fade, since the tile masks it to a corner.
-const docsDrift = generativePattern({
-  id: "docs-pixel-drift",
-  name: "Pixel drift (Documentation tile)",
-  kind: "surface",
-  description:
-    "Pixel drift, slower, for the Documentation tile in the Developers menu.",
-  loop: 20,
-  fade: false,
-  params: {
-    layout: "grid",
-    // Smaller than Pixel drift's 10px cells, for the tile's short height, and spaced out for about a quarter fewer
-    // hexagons at the same size (design lead, 2026-11-24).
-    cell: 7,
-    shape: "gradient",
-    rotation: 40,
-    size: 1,
-    shaping: "fill",
-    softness: 1.2,
-    noiseAmount: 0.45,
-    blend: "add",
-    noiseScale: 4,
-    octaves: 2,
-    warp: 0,
-    element: "hexagon",
-    orientation: "fixed",
-    elementRotation: 30,
-    scale: 0.53,
-    sizeByValue: false,
-    density: "stochastic",
-    threshold: 0,
-    seed: 7,
-  },
-})
-
-// A menu's highlight (design lead, 2026-11-24; kept 2026-11-25 over a feature card, a top band and a hub column):
-// the item as a compact tile at the top of its group's column, above its other links, only its main link, with
-// Pixel drift moving quietly on its right side (after the design lead's reference: dark resource tiles with a pixel
-// accent in a corner).
-// plain: an ordinary link, for the phone menu, outside the desktop menu's NavigationMenu (2026-12-01).
-function HighlightTile({ item, plain = false }: { item: Link; plain?: boolean }) {
-  const Drift = docsDrift.Layer
-  const TileLink = plain ? "a" : NavigationMenuLink
-  return (
-    // A plate with a much quieter edge than a card's: the text color at 6%
-    // (design lead, 2026-11-24).
-    <Plate
-      as="div"
-      className="group/tile relative isolate flex h-11 shrink-0 overflow-hidden rounded-lg"
-      style={{
-        borderColor: "color-mix(in oklab, var(--foreground) 6%, transparent)",
-      }}
-    >
-      {/* The whole tile is the link, with the menu's links' hover; its label and arrow turn indigo on hover, and the arrow is
-          as heavy as the label (2.75 on Lucide's grid, Mona Sans Medium's stem, like ArrowLink; design lead, 2026-11-24). The label sits at the top, in line with the column's rows. */}
-      <TileLink
-        href={item.href}
-        className={cn(
-          "group/doc z-0 w-full items-center gap-1.5 rounded-lg p-3 text-sm font-medium text-foreground hover:text-(--web-link) focus-visible:text-(--web-link)",
-          plain && "flex no-underline!"
-        )}
-      >
-        {item.label}
-        <ArrowUpRight
-          strokeWidth={2.75}
-          className="web-icon-text size-[1em] shrink-0 text-muted-foreground transition-colors group-hover/doc:text-(--web-link) group-focus-visible/doc:text-(--web-link)"
-          aria-hidden
-        />
-      </TileLink>
-      {/* The pattern fills the right side, past the label, and fades toward it, above the hover's fill. It's
-          mirrored so its dense side (it gathers toward the lower left) sits at the tile's edge, and a little
-          stronger than in a card. */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[58%] -scale-x-100 [mask-image:linear-gradient(to_left,transparent,black_55%)] [&_.web-generative]:opacity-85"
-      >
-        <Drift />
-      </span>
-    </Plate>
   )
 }

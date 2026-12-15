@@ -124,12 +124,15 @@
      2026-12-03. */
   --web-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
   --web-plate-shadow: 0 0 0 0 transparent;
-  /* A tray, stronger than the cards' line so it shows over the page's particles and reads as the holder behind the
-     cards, and the dust cursor's frame in the same material (visuals/dust-cursor.tsx; design lead, 2026-12-14, from
-     Home B, 2026-12-12): on dark a neutral-800 line over a neutral-800 band at 35%, on light a neutral-200 line over a
-     neutral-100 band at 70% (the text color at 1% and 5% on dark, 2.5% and 6% on light, until then). */
-  --web-tray: color-mix(in oklab, var(--qd-color-neutral-800) 35%, transparent);
-  --web-tray-edge: var(--qd-color-neutral-800);
+  /* A tray (the dust cursor's frame keeps Home B's, .web-cursor-frame): between Home B's and the
+     earlier quiet one (design lead, 2026-12-15), so it shows as the holder behind the cards without competing with
+     them. On dark a neutral-900 line at 80%, quieter than the cards' line (neutral-850, then neutral-900, then
+     neutral-900 at 60%, earlier that day), over a
+     neutral-800 band at 12% (18% earlier that day). Home B's (2026-12-14), a neutral-800 line over a
+     neutral-800 band at 35%, read too strong; the earlier one, the text color at 5% over 1% (2026-12-01 and
+     2026-12-05), too subtle. */
+  --web-tray: color-mix(in oklab, var(--qd-color-neutral-800) 12%, transparent);
+  --web-tray-edge: color-mix(in oklab, var(--qd-color-neutral-900) 80%, transparent);
 }
 [data-web][data-theme="light"],
 [data-web] [data-theme="light"],
@@ -143,13 +146,15 @@
   --border: var(--qd-color-neutral-100);
   --web-highlight: rgb(255 255 255 / 0.9);
   --web-plate-shadow: 0 1px 2px rgb(7 11 17 / 0.04), 0 4px 12px -4px rgb(7 11 17 / 0.05);
-  --web-tray: color-mix(in oklab, var(--qd-color-neutral-100) 70%, transparent);
-  --web-tray-edge: var(--qd-color-neutral-200);
+  /* The tray on light, between the two the same way: a neutral-50 line at 80% over a neutral-100 band at 25% (design lead,
+     2026-12-15, the line neutral-100, then neutral-50, then at 60%, and the band 35% earlier that day; neutral-200 over neutral-100 at 70% from 2026-12-14, the text color at 6% over 2.5% before). */
+  --web-tray: color-mix(in oklab, var(--qd-color-neutral-100) 25%, transparent);
+  --web-tray-edge: color-mix(in oklab, var(--qd-color-neutral-50) 80%, transparent);
 }
-/* Muted text one step darker on light's tinted holders: the tray's band (neutral-100 at 70%, 2026-12-14), the glass
-   shape's fill and the indigo quote card's tint bring the muted neutral-600 to about 4.3:1, under AA's 4.5:1, so it's
-   neutral-700 there (an inactive tab, the hero chart's options, a quote's role). */
-[data-theme="light"] [data-web] :is(.web-tray, .web-shape-glass, .web-quote-card) {
+/* Muted text one step darker on light's tinted holders: the glass shape's fill and the indigo quote card's tint bring
+   the muted neutral-600 to about 4.3:1, under AA's 4.5:1, so it's neutral-700 there (the hero chart's options, a
+   quote's role). The tray's band is lighter since 2026-12-15 (neutral-100 at 25%), so its muted text keeps neutral-600 (about 5:1). */
+[data-theme="light"] [data-web] :is(.web-shape-glass, .web-quote-card) {
   --muted-foreground: var(--qd-color-neutral-700);
 }
 
@@ -324,23 +329,6 @@
   border-color: var(--web-line-hover);
   background-color: var(--web-card-hover);
 }
-/* And it lights from its bottom, as the home's logo and results cards do: the website's glow (.web-glow-bottom, its
-   layers below), faded in under the card's content over 300ms (every clickable card, 2026-12-15, from the home's).
-   Plate isolates the card, so the light sits over its fill and under what it holds. */
-.web-plate-link:not(.web-plate-dashed)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 300ms ease;
-}
-.web-plate-link:not(.web-plate-dashed):hover::before,
-.web-plate-link:not(.web-plate-dashed):focus-visible::before,
-.web-plate-link:not(.web-plate-dashed):focus-within::before {
-  opacity: 1;
-}
 /* A plate for what isn't real yet (a roadmap's planned work, design lead, 2026-12-05): its edge dashed, in the stronger
    line so the dashes read: 4px dashes 8px apart, the spacing scale's steps (a step wider than the browser's dashed
    border, 3px apart, at the design lead's ask that day). A border can't set its gap, so the edge is drawn: the border
@@ -380,6 +368,18 @@
   padding: 4px;
   border: 1px solid var(--web-tray-edge);
   background: var(--web-tray);
+}
+/* The dust cursor's frame (visuals/dust-cursor.tsx) is the tray's material at Home B's strength, kept when the trays
+   went quieter (design lead, 2026-12-15): on dark a neutral-800 line over a neutral-800 band at 35%, on light a
+   neutral-200 line over a neutral-100 band at 70%, so it shows over the page's particles. */
+.web-cursor-frame {
+  --web-tray: color-mix(in oklab, var(--qd-color-neutral-800) 35%, transparent);
+  --web-tray-edge: var(--qd-color-neutral-800);
+}
+[data-theme="light"] .web-cursor-frame,
+.web-cursor-frame[data-theme="light"] {
+  --web-tray: color-mix(in oklab, var(--qd-color-neutral-100) 70%, transparent);
+  --web-tray-edge: var(--qd-color-neutral-200);
 }
 /* A row of tabs that scrolls on phones (useTabRow sets data-more) fades out over its last 32px on the side with more
    tabs, so the row shows it goes on (design lead, 2026-12-03). */
@@ -868,10 +868,11 @@ div:has(> [data-web-header-cell]:first-child) {
   transform: scaleX(0);
   transform-origin: 17.5px 12px;
 }
-.web-arrow-link:is(:hover, :focus-visible) .web-arrow-head {
+/* A clickable card's chevron turns the same way when the card does (.web-arrow-card, ArrowIcon). */
+:is(.web-arrow-link, .web-arrow-card):is(:hover, :focus-visible) .web-arrow-head {
   transform: translateX(3px);
 }
-.web-arrow-link:is(:hover, :focus-visible) .web-arrow-shaft {
+:is(.web-arrow-link, .web-arrow-card):is(:hover, :focus-visible) .web-arrow-shaft {
   opacity: 1;
   transform: scaleX(1);
 }
@@ -904,6 +905,8 @@ div:has(> [data-web-header-cell]:first-child) {
   --web-scene-glow: var(--qd-color-indigo-400);
   --web-scene-bright: var(--qd-color-indigo-300);
   --web-scene-accent: var(--qd-color-amaranth-500);
+  --web-scene-brand: var(--qd-color-amaranth-500);
+  --web-scene-accent-indigo: var(--qd-color-indigo-400);
   --web-scene-plum: var(--qd-color-purple-800);
   --web-scene-series-1: var(--qd-color-indigo-400);
   /* The other series, as in diagrams.css: groups and categories, and the lines that leave them (design lead,
@@ -926,6 +929,8 @@ div:has(> [data-web-header-cell]:first-child) {
   --web-scene-glow: var(--qd-color-indigo-500);
   --web-scene-bright: var(--qd-color-indigo-600);
   --web-scene-accent: var(--qd-color-amaranth-600);
+  --web-scene-brand: var(--qd-color-amaranth-600);
+  --web-scene-accent-indigo: var(--qd-color-indigo-600);
   --web-scene-plum: var(--qd-color-purple-200);
   --web-scene-series-1: var(--qd-color-indigo-600);
   /* The other series, as in diagrams.css: groups and categories, and the lines that leave them (design lead,
@@ -934,6 +939,12 @@ div:has(> [data-web-header-cell]:first-child) {
   --web-scene-series-3: var(--qd-color-blue-600);
   --web-scene-series-4: var(--qd-color-orange-600);
   --web-scene-series-5: var(--qd-color-purple-600);
+}
+/* Diagrams with Qdrant's parts in indigo, not amaranth, on a page that sets data-web-diagram-accent="indigo" (the
+   Hybrid and Private Cloud pages; design lead, 2026-12-15): the parts Qdrant runs or operates take the indigo the
+   rest of the diagram uses, and only Qdrant's brandmark stays amaranth (--web-scene-brand). */
+[data-web-diagram-accent="indigo"] * {
+  --web-scene-accent: var(--web-scene-accent-indigo);
 }
 /* The depth haze, subtle (design lead, 2026-11-22): the shader at half strength (40% on light) over the card's fill. */
 .web-depth-haze {
@@ -1113,8 +1124,7 @@ div:has(> [data-web-header-cell]:first-child) {
   --web-glow-core: color-mix(in oklab, var(--qd-color-indigo-200) 70%, transparent);
   --web-glow-rim: color-mix(in oklab, var(--qd-color-indigo-400) 70%, transparent);
 }
-.web-glow-bottom,
-.web-plate-link:not(.web-plate-dashed)::before {
+.web-glow-bottom {
   background:
     linear-gradient(90deg, transparent 8%, var(--web-glow-rim) 50%, transparent 92%) 50% 100% / 100% 1px no-repeat,
     radial-gradient(36% 18% at 50% 100%, var(--web-glow-core), transparent),

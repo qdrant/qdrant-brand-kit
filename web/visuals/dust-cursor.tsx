@@ -6,8 +6,8 @@ import { ScrambleText } from "../lib/scramble-text"
 import { dustCursor } from "../patterns/explorations/dust"
 
 // The cursor frame (Home B, design lead, 2026-12-12): the spider's frame (patterns/explorations/dust.ts) as one frame
-// for the page, in exactly the cards' tray material (.web-tray in web.css: its band's fill and its outer line), so the
-// two read as one. It follows the pointer as a 20px square with the page's 4px corners wherever it is on the page
+// for the page, in the cards' tray material (.web-tray in web.css: its band's fill and its outer line) at Home B's
+// strength (.web-cursor-frame: the trays went quieter on 2026-12-15 and the frame kept it). It follows the pointer as a 20px square with the page's 4px corners wherever it is on the page
 // (design lead, 2026-12-12: the frame stays when the space background has no spider; only while the pointer had a
 // vector pinned before), and over anything clickable (a button, a link, a tab, a field; design lead, 2026-12-12: buttons first) it
 // grows to wrap it as a tray wraps a card: 4px around it, its corners 4px rounder than the element's; the spider lets
@@ -131,7 +131,7 @@ export function DustCursor() {
         ref={frame}
         data-web=""
         aria-hidden
-        className="web-tray pointer-events-none fixed top-0 left-0 z-[60] box-border opacity-0"
+        className="web-tray web-cursor-frame pointer-events-none fixed top-0 left-0 z-[60] box-border opacity-0"
         // The tray's band and line only: its middle (the content box, 4px inside the line) is cut out.
         style={{
           mask: "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)",

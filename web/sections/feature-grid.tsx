@@ -5,7 +5,7 @@ import { ArrowLink } from "../lib/arrow-link"
 import { FeaturePoint, FeaturePoints, FeatureTag } from "../lib/feature-parts"
 import { Inline } from "../lib/inline"
 import { Plate } from "../lib/plate"
-import { IconTile, toneAt, type Tone } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { LinkButton } from "../lib/link-button"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -25,8 +25,6 @@ export type FeatureGridProps = SectionProps & {
   // icon: a Lucide icon on a tinted tile. number: 01, 02… in mono, 40px and light indigo in cards and cells (14px
   // and muted in the index's rows). none: the title alone.
   marker?: "icon" | "number" | "none"
-  // The icons' color: one family for all (indigo by default), or mixed, each item the next family (web.css, Tones).
-  tones?: Tone | "mixed"
 }
 
 const cols = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" }
@@ -39,7 +37,6 @@ export function FeatureGrid({
   columns = 3,
   appearance = "cards",
   marker = "icon",
-  tones = "indigo",
   theme,
   surface, pattern, cardPattern,
   id,
@@ -68,7 +65,6 @@ export function FeatureGrid({
         )}
         <ul className="flex flex-col border-t border-(--web-line)">
           {items.map((item, i) => {
-            const tone = (item.tone as Tone) ?? (tones === "mixed" ? toneAt(i) : tones)
             return (
               // The icon and the heading side by side, centered on each other; the description beside them, 48px
               // away, and all of it aligned to the top of the row (design lead, 2026-11-24). On phones the last row
@@ -80,7 +76,7 @@ export function FeatureGrid({
               >
                 <div className="flex items-center gap-4">
                   {marker === "icon" && item.icon ? (
-                    <IconTile name={item.icon} tone={tone} />
+                    <IconTile name={item.icon} />
                   ) : (
                     <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                   )}
@@ -141,11 +137,10 @@ export function FeatureGrid({
         )}
       >
         {items.map((item, i) => {
-          const tone = (item.tone as Tone) ?? (tones === "mixed" ? toneAt(i) : tones)
           const markerEl = (
             <>
               {marker === "icon" && item.icon && (
-                <IconTile name={item.icon} tone={tone} />
+                <IconTile name={item.icon} />
               )}
               {/* The number reads like a large icon: 40px, twice the card title (design lead, 2026-12-01), in the
                   primary text color like every large number (design lead, 2026-12-04; indigo before). */}
@@ -209,7 +204,7 @@ export function FeatureGrid({
           const side = (list: typeof points, className?: string, toward?: boolean) => (
             <div className={cn("flex flex-col gap-10 xl:max-w-64 xl:gap-16", className)}>
               {list.map((p) => (
-                <FeaturePoint key={p.text} point={p} tone={tone} className={cn(toward && "xl:items-end xl:text-right")} />
+                <FeaturePoint key={p.text} point={p} className={cn(toward && "xl:items-end xl:text-right")} />
               ))}
             </div>
           )

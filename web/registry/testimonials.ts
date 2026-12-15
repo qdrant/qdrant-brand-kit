@@ -16,7 +16,7 @@ export const testimonials = defineSection<TestimonialsProps>({
       name: "Lead quote",
       description:
         "The home page: the first quote in the indigo card, its company's logo on the left, the other quotes as cards under it. Right after the results slider it joins it, the cards' gap under the result cards.",
-      props: { layout: "lead", lead: "indigo", quotes: relaunchQuotes },
+      props: { layout: "lead", lead: "logo", quotes: relaunchQuotes },
     },
     {
       id: "single",
@@ -62,7 +62,7 @@ export const testimonials = defineSection<TestimonialsProps>({
     ],
     props: [
       { name: "layout", type: '"lead" | "single" | "wall" | "metric"', note: "The arrangement." },
-      { name: "lead", type: '"card" | "indigo"', note: "Lead only: the first quote on a card, or in the indigo card with the logo." },
+      { name: "lead", type: '"card" | "indigo" | "logo"', note: "Lead only: the first quote on a card, in the indigo card with the logo, or that layout on a plain card (logo, the home's)." },
       { name: "logoPattern", type: "string", note: "Lead only: a pattern behind the indigo card's logo; none by default." },
       { name: "quotes", type: "{ quote, name?, role?, company?, handle? }[]", note: "Single and result use the first." },
       { name: "metric", type: "{ value, label, text?, link? }", note: "The result beside the quote." },

@@ -3,7 +3,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Feature } from "../content/sections"
 import { Inline } from "./inline"
-import { IconTile, type Tone } from "./tone"
+import { IconTile } from "./tone"
 import { type } from "./type"
 
 // The optional parts of a feature (content/sections.ts), shared by the sections that show features.
@@ -38,16 +38,14 @@ export function FeaturePoints({ points, className }: { points?: Feature["points"
 // center layout).
 export function FeaturePoint({
   point,
-  tone = "indigo",
   className,
 }: {
   point: NonNullable<Feature["points"]>[number]
-  tone?: Tone
   className?: string
 }) {
   return (
     <div className={cn("flex flex-col items-start gap-4", className)}>
-      {point.icon && <IconTile name={point.icon} tone={tone} />}
+      {point.icon && <IconTile name={point.icon} />}
       <p className={type.body}>
         {point.label && <strong className="font-semibold text-foreground">{point.label}</strong>} {point.text}
       </p>

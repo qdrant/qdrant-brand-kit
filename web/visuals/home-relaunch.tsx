@@ -480,7 +480,8 @@ export function FlipVisual({ faces, ms = 7500, auto = true, height }: { faces: {
   const { index, pick } = useCycle(faces.length, auto ? ms : 0)
   return (
     <div className="flex w-[552px] max-w-full flex-col">
-      <div role="tablist" className="flex justify-end gap-1 border-b border-(--web-line) px-2 py-1.5">
+      {/* The faces' tabs on the left (design lead, 2026-12-15; on the right before). */}
+      <div role="tablist" className="flex justify-start gap-1 border-b border-(--web-line) px-2 py-1.5">
         {faces.map((f, i) => (
           <button key={f.label} type="button" role="tab" aria-selected={i === index} onClick={() => pick(i)} className={tabClass(i === index, "px-2 py-1 text-xs")}>
             {f.label}
@@ -555,14 +556,23 @@ export function ResultsDemo({ query, chips, modes, start = modes.length - 1 }: {
   )
 }
 
-// The filter query from the live home page, broken so no line scrolls sideways (Neil, Dec 3).
-// 16px around the code and lines at 1.5, so the panel fits the feature rows' 368px cards (design lead, 2026-12-11).
-export function FilterCode() {
+// A feature card's code face: a request, 16px around the code and lines at 1.5, so the panel fits the feature rows'
+// 368px cards (design lead, 2026-12-11).
+export function QueryCode({ code, title = "POST /collections/products/points/query" }: { code: string; title?: string }) {
   return (
     <CodePanel
-      title="POST /collections/products/points/query"
+      title={title}
       language="json"
       className="w-[552px] max-w-full rounded-none border-0 [&_pre]:p-4 [&_pre]:leading-normal"
+      code={code}
+    />
+  )
+}
+
+// The filter query from the live home page, broken so no line scrolls sideways (Neil, Dec 3).
+export function FilterCode() {
+  return (
+    <QueryCode
       code={`{
   "query": [0.2, 0.1, 0.9, 0.7],
   "filter": {

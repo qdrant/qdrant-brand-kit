@@ -35,11 +35,10 @@ export function ObservabilityPage() {
         items={observabilityWhy.items}
         columns={3}
         appearance="cells"
-        tones="mixed"
       />
       <Cta layout="band" {...observabilityStack} />
       <FeatureRows header={header} rows={[{ ...lead, visual: <ObservabilityMetrics />, visualFrame: "none" }]} />
-      <FeatureGrid items={items} columns={3} appearance="cells" tones="mixed" />
+      <FeatureGrid items={items} columns={3} appearance="cells" />
       <ComparisonTable
         layout="matrix"
         header={observabilityDeployment.header}

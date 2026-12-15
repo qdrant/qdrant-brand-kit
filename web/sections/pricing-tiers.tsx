@@ -36,7 +36,7 @@ function FeatureList({ items }: { items: string[] }) {
     <ul className="flex flex-col gap-3">
       {items.map((f) => (
         <li key={f} className={cn(type.small, "flex items-start gap-2.5 text-foreground")}>
-          <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-(--web-success)" />
+          <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-(--web-indigo)" />
           {f}
         </li>
       ))}

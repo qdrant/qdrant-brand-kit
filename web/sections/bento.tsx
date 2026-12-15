@@ -14,7 +14,6 @@ import { SectionHeader } from "../lib/section-header"
 import type { Feature } from "../content/sections"
 import type { HeaderProps } from "../lib/section-props"
 import { Icon } from "../lib/icon"
-import { toneAt, type Tone } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type BentoProps = SectionProps & {
@@ -124,14 +123,13 @@ export function Bento({
   label,
   media: placeholders = true,
   compact = false,
-  tones = "mixed",
   theme,
   surface,
   pattern,
   cardPattern,
   id,
   className,
-}: BentoProps & { tones?: Tone | "mixed" }) {
+}: BentoProps) {
   return (
     <Section
       theme={theme}
@@ -172,8 +170,6 @@ export function Bento({
             const place: Place = arrangements[cards.length]?.[i] ?? {
               span: "lg:col-span-2",
             }
-            const tone =
-              (card.tone as Tone) ?? (tones === "mixed" ? toneAt(i) : tones)
             // On tablets two columns: the first card, and the last when the rest don't pair up, take the full row,
             // unless the arrangement says otherwise.
             const fullOnMd =
@@ -234,16 +230,11 @@ export function Bento({
                       {card.tag}
                     </p>
                   )}
-                  {/* A card's icon is bare, without a tile, in its color family, at the title's size: 20px (design
-                      lead, 2026-12-01). */}
+                  {/* A card's icon is bare, without a tile, at the title's size: 20px (design lead, 2026-12-01), indigo like
+                      every icon (2026-12-15). */}
                   <div className="flex items-center gap-3">
                     {card.icon && (
-                      <span
-                        className={cn(
-                          `web-tone-${tone}`,
-                          "flex shrink-0 text-(--tone-fg) [&_svg]:size-5"
-                        )}
-                      >
+                      <span className="web-tone-indigo flex shrink-0 text-(--tone-fg) [&_svg]:size-5">
                         <Icon name={card.icon} />
                       </span>
                     )}
@@ -306,12 +297,13 @@ export function Bento({
             >
               {(list?.items ?? []).map((item) => (
                 <li key={item} className={cn("flex items-start", compact ? "gap-2.5" : "gap-3")}>
-                  {/* Compact (the homes): a bare teal check, the paragraph's size, centered on its first line, with no
-                      tile behind it, as the text is a small paragraph (design lead, 2026-12-12; on the teal tile before). */}
+                  {/* Compact (the homes): a bare check, the paragraph's size, centered on its first line, with no tile
+                      behind it, as the text is a small paragraph (design lead, 2026-12-12; on a tile before). Indigo
+                      like every icon (2026-12-15; teal until then). */}
                   {compact ? (
-                    <Check className="mt-[3.5px] size-3.5 shrink-0 text-(--web-success)" aria-hidden />
+                    <Check className="mt-[3.5px] size-3.5 shrink-0 text-(--web-indigo)" aria-hidden />
                   ) : (
-                    <span className="web-icon-tile web-tone-teal mt-0.5 grid size-5 shrink-0 place-items-center rounded-full">
+                    <span className="web-icon-tile web-tone-indigo mt-0.5 grid size-5 shrink-0 place-items-center rounded-full">
                       <Check className="size-3" aria-hidden />
                     </span>
                   )}

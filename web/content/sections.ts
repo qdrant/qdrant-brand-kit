@@ -10,7 +10,6 @@ export type Feature = {
   title: string
   text?: string
   icon?: string
-  tone?: string
   link?: Link
   // An in-page anchor (#id), for an anchor nav.
   id?: string

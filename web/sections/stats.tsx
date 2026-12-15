@@ -23,6 +23,10 @@ export type StatsProps = SectionProps & {
 // Numbers that prove a claim (2026-11-21): figures in mono, so they read as data, each with its label or source,
 // in the primary text color, like every large number on the site (design lead, 2026-12-04; indigo from 2026-12-03).
 // Only real figures, with a source; never a round number made up for the layout.
+// The results' logos (design lead, 2026-12-15): each about 2,600 px² with its ink counted at half weight
+// (CustomerLogo's optical), so the typical wordmark is about 28px tall, as they were, and up to the 32px slot.
+const RESULT_LOGO = { area: 2600, max: 32 }
+
 // A customer's result as a cell: its logo (or name), result and line, the logo in the primary text color on every
 // layout (design lead, 2026-12-12; muted, turning to the text color on hover, before). With a case study it's a link as
 // a whole: on hover an indigo light rises from the bottom and an arrow shows in the top-right
@@ -31,11 +35,10 @@ function ResultCell({ item }: { item: StatsProps["items"][number] }) {
   const body = (
     <>
       {item.logo ? (
-        <CustomerLogo
-          id={item.logo}
-          version="mono"
-          className="relative h-7 w-auto max-w-36 self-start text-foreground"
-        />
+        // Sized optically, by area and ink, in a 32px slot so the figures under them line up (design lead, 2026-12-15).
+        <span className="relative flex h-8 items-center self-start">
+          <CustomerLogo id={item.logo} version="mono" optical={RESULT_LOGO} className="w-auto text-foreground" />
+        </span>
       ) : (
         item.company && <p className={cn(type.small, "relative font-mono uppercase")}>{item.company}</p>
       )}
@@ -152,11 +155,9 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
             const body = (
               <>
                 {item.logo ? (
-                  <CustomerLogo
-                    id={item.logo}
-                    version="mono"
-                    className="h-7 w-auto max-w-36 self-start text-foreground"
-                  />
+                  <span className="flex h-8 items-center self-start">
+                    <CustomerLogo id={item.logo} version="mono" optical={RESULT_LOGO} className="w-auto text-foreground" />
+                  </span>
                 ) : (
                   item.company && <p className={cn(type.small, "font-mono uppercase")}>{item.company}</p>
                 )}
@@ -168,8 +169,6 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
               <Plate as="li" key={item.value ?? item.company} interactive={Boolean(item.href)} className="group/card rounded-xl">
                 {item.href ? (
                   <a href={item.href} aria-label={item.company} className="flex h-full flex-col gap-6 p-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)">
-                    {/* The arrow the home's result cards show on hover (ResultCell); Plate gives the light. */}
-                    <ArrowUpRight aria-hidden className="absolute top-3 right-3 size-3.5 text-(--web-link) opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" />
                     {body}
                   </a>
                 ) : (

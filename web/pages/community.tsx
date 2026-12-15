@@ -29,7 +29,6 @@ export function CommunityPage() {
         items={communityPrograms.items}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
       <Newsletter {...communityNewsletter} />
       <CommunityWall

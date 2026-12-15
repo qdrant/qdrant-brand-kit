@@ -54,7 +54,6 @@ export function EnginePage() {
         items={engineFeatures.items}
         appearance="index"
         marker="icon"
-        tones="mixed"
       />
       <Cta layout="band" {...engineCloudBand} />
       <FeatureGrid
@@ -63,7 +62,6 @@ export function EnginePage() {
         columns={4}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
       <Cta layout="closing" {...getStartedFree} />
       <Footer variant="full" {...footer} />

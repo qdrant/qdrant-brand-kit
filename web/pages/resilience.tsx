@@ -39,7 +39,6 @@ export function ResiliencePage() {
         items={resilienceHowItWorks.items}
         columns={3}
         appearance="cells"
-        tones="blue"
       />
       <FeatureGrid
         header={resilienceConfiguration.header}

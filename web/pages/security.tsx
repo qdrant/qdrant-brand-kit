@@ -46,7 +46,6 @@ export function SecurityPage() {
         columns={2}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
       {readMore && (
         <Cta layout="band" title={readMore.title} primary={readMore.link} />

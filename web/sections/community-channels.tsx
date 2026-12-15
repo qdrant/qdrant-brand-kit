@@ -9,7 +9,7 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
-import { IconTile, toneAt, type Tone } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type CommunityChannelsProps = SectionProps & {
@@ -17,8 +17,6 @@ export type CommunityChannelsProps = SectionProps & {
   items: Channel[]
   // cards: programs on plates in three columns. list: channels as rows, the link on the right (a hairline list until 2026-12-14).
   layout?: "cards" | "list"
-  // The tiles' color: one family for all, or mixed, each item the next family.
-  tones?: Tone | "mixed"
 }
 
 // The social marks in web/assets/social, in their own proportions (as in footer.tsx).
@@ -30,23 +28,22 @@ const marks: Record<string, { label: string; className: string }> = {
   youtube: { label: "YouTube", className: "h-[14.2px] w-5" },
 }
 
-// A Lucide icon on its tile, or a social mark on the same tile, in the tile's color.
-function ChannelTile({ item, tone }: { item: Channel; tone: Tone }) {
+// A Lucide icon on its tile, or a social mark on the same tile, indigo like every icon (design lead, 2026-12-15).
+function ChannelTile({ item }: { item: Channel }) {
   const mark = item.mark ? marks[item.mark] : undefined
   if (mark && item.mark) {
     return (
-      <span className={cn("web-icon-tile grid size-10 shrink-0 place-items-center rounded-lg", `web-tone-${tone}`)}>
+      <span className={cn("web-icon-tile grid size-10 shrink-0 place-items-center rounded-lg", "web-tone-indigo")}>
         <MonoImage src={`${ASSETS}/social/${item.mark}.svg`} label={mark.label} className={mark.className} />
       </span>
     )
   }
-  return <IconTile name={item.icon} tone={tone} />
+  return <IconTile name={item.icon} />
 }
 
 // The ways to join a community (2026-11-21): programs or channels, each with an icon tile, a title, a line and a
 // link, under a heading with one primary action.
-export function CommunityChannels({ header, items, layout = "cards", tones = "mixed", theme, surface, pattern, cardPattern, id, className }: CommunityChannelsProps) {
-  const toneFor = (i: number) => (tones === "mixed" ? toneAt(i) : tones)
+export function CommunityChannels({ header, items, layout = "cards", theme, surface, pattern, cardPattern, id, className }: CommunityChannelsProps) {
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader
@@ -58,9 +55,9 @@ export function CommunityChannels({ header, items, layout = "cards", tones = "mi
       />
       {layout === "cards" ? (
         <ul className="grid grid-cols-1 gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, i) => (
+          {items.map((item) => (
             <Plate as="li" key={item.title} className="flex flex-col gap-4 rounded-xl p-6">
-              <ChannelTile item={item} tone={toneFor(i)} />
+              <ChannelTile item={item} />
               <div className="flex flex-1 flex-col gap-2">
                 <h3 className={heading.card}>{item.title}</h3>
                 <p className={type.small}>{item.text}</p>
@@ -75,9 +72,9 @@ export function CommunityChannels({ header, items, layout = "cards", tones = "mi
         </ul>
       ) : (
         <ul className="flex flex-col">
-          {items.map((item, i) => (
+          {items.map((item) => (
             <li key={item.title} className="flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-6">
-              <ChannelTile item={item} tone={toneFor(i)} />
+              <ChannelTile item={item} />
               <div className="flex flex-1 flex-col gap-1">
                 <h3 className={heading.card}>{item.title}</h3>
                 <p className={type.small}>{item.text}</p>

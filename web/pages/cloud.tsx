@@ -25,7 +25,6 @@ import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
-import type { Tone } from "../lib/tone"
 import { CloudConsoleTab, InfrastructureDiagram } from "../visuals/cloud"
 import { Page } from "../lib/page"
 
@@ -110,7 +109,6 @@ export function CloudPage() {
             items={group.items}
             appearance="index"
             marker="icon"
-            tones={group.tone as Tone}
           />
         ))}
       </div>
@@ -130,7 +128,6 @@ export function CloudPage() {
         columns={4}
         appearance="cells"
         marker="icon"
-        tones="mixed"
       />
       <Cta layout="band" {...cloudPricing} />
       <FeatureGrid
@@ -139,7 +136,6 @@ export function CloudPage() {
         columns={3}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
       {/* Daniel (2026-12-10): the logo row carries proof up top; the customer stories sit near the end. */}
       <CaseStudies

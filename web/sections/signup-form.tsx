@@ -5,7 +5,7 @@ import { Inline } from "../lib/inline"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
-import { IconTile, toneAt } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
 import { SiteForm } from "./contact"
 
@@ -53,9 +53,9 @@ export function SignupForm({ layout = "application", header, benefitsTitle, bene
             // instead of a plate each, so they don't compete with the form's plate (design lead, 2026-12-05; a vertical
             // line earlier that day). The title's first line is level with the tile's middle.
             <ul className="flex flex-col border-t border-(--web-line)">
-              {benefits.map((b, i) => (
+              {benefits.map((b) => (
                 <li key={b.title} className="flex gap-5 border-b border-(--web-line) py-6">
-                  {b.icon && <IconTile name={b.icon} tone={toneAt(i)} className="shrink-0" />}
+                  {b.icon && <IconTile name={b.icon} className="shrink-0" />}
                   <div className="flex flex-col gap-1 pt-1">
                     <h4 className={heading.card}>{b.title}</h4>
                     {b.text && (

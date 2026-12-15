@@ -12,6 +12,7 @@ import {
   relaunchWhy,
 } from "../content/home-relaunch"
 import { type Menu, footer, menus, navActions } from "../content/site"
+import { queryCode } from "../content/vector-search-relaunch"
 import { Bento } from "../sections/bento"
 import { Cta } from "../sections/cta"
 import { FeatureGrid } from "../sections/feature-grid"
@@ -35,17 +36,12 @@ import {
   MonitoringSteps,
   SsoProviders,
   TenantKeys,
-  CompressionInAction,
   DownloadsCounter,
   FilterCode,
   FlipVisual,
+  QueryCode,
   GitHubStars,
-  ResultsDemo,
   ShapeHero,
-  filterDemo,
-  hybridDemo,
-  multivectorDemo,
-  rerankDemo,
 } from "../visuals/home-relaunch"
 import { type LedPlanetId, PlanetMoment } from "../visuals/moments"
 import { DustPlanet } from "../visuals/dust-planet"
@@ -175,54 +171,25 @@ export function HomeRelaunchPage({
   // Filtering diagram's own height, before). The drawings lay themselves out in the shorter frame.
   const DIAGRAM_ASPECT = "552 / 368"
   const flipHeight = 368
-  const whyVisuals = [
+  // Each feature card shows its concept diagram and its request, and turns between the two on its own; a click holds it
+  // (design lead, 2026-12-15: diagrams and code only, no "In action" face, cycling automatically; until then three faces
+  // on the Filtering card, two on the others, turned only by a click).
+  const whyVisuals = ([
+    ["filter", <FilteringDiagram aspect={DIAGRAM_ASPECT} />, <FilterCode />],
+    ["hybrid", <HybridDiagram />, <QueryCode code={queryCode.hybrid} />],
+    ["multivector", <MultivectorDiagram aspect={DIAGRAM_ASPECT} />, <QueryCode code={queryCode.multivector} />],
+    ["rerank", <RerankDiagram aspect={DIAGRAM_ASPECT} />, <QueryCode code={queryCode.mmr} />],
+    ["compression", <TurboQuantRotate aspect={DIAGRAM_ASPECT} />, <QueryCode code={queryCode.turbo} title="PUT /collections/products" />],
+  ] as const).map(([key, concept, code]) => (
     <FlipVisual
-      auto={false}
       height={flipHeight}
-      key="filter"
+      key={key}
       faces={[
-        { label: "Concept", node: <FilteringDiagram aspect={DIAGRAM_ASPECT} /> },
-        { label: "Code", node: <FilterCode /> },
-        { label: "In action", node: <ResultsDemo {...filterDemo} /> },
+        { label: "Concept", node: concept },
+        { label: "Code", node: code },
       ]}
-    />,
-    <FlipVisual
-      auto={false}
-      height={flipHeight}
-      key="hybrid"
-      faces={[
-        { label: "Concept", node: <HybridDiagram /> },
-        { label: "In action", node: <ResultsDemo {...hybridDemo} /> },
-      ]}
-    />,
-    <FlipVisual
-      auto={false}
-      height={flipHeight}
-      key="multivector"
-      faces={[
-        { label: "Concept", node: <MultivectorDiagram aspect={DIAGRAM_ASPECT} /> },
-        { label: "In action", node: <ResultsDemo {...multivectorDemo} /> },
-      ]}
-    />,
-    <FlipVisual
-      auto={false}
-      height={flipHeight}
-      key="rerank"
-      faces={[
-        { label: "Concept", node: <RerankDiagram aspect={DIAGRAM_ASPECT} /> },
-        { label: "In action", node: <ResultsDemo {...rerankDemo} /> },
-      ]}
-    />,
-    <FlipVisual
-      auto={false}
-      height={flipHeight}
-      key="compression"
-      faces={[
-        { label: "Concept", node: <TurboQuantRotate aspect={DIAGRAM_ASPECT} /> },
-        { label: "In action", node: <CompressionInAction /> },
-      ]}
-    />,
-  ]
+    />
+  ))
 
   return (
     <Page
@@ -274,7 +241,6 @@ export function HomeRelaunchPage({
           // down a page; Home A first, Home C the same day).
           appearance="cells"
           marker="icon"
-          tones="mixed"
         />
         <Bento
           compact
@@ -307,13 +273,13 @@ export function HomeRelaunchPage({
           header={{ title: relaunchResults.title }}
           items={relaunchResults.cards}
         />
-        {/* The lead quote in the indigo card, on every home (design lead, 2026-12-12: Home C like Home A and D; a plain
-            card on Home C before), right under the result cards (Testimonials joins the results before it; the home,
+        {/* The lead quote on a plain card, its logo on the left, on every home (design lead, 2026-12-15: the indigo card
+            read too loud next to the page; the indigo card since 2026-12-12, Home C like Home A and D), right under the result cards (Testimonials joins the results before it; the home,
             design lead, 2026-12-14). Its logo on the box's plain tint, on the LED wall on Homes A and D, or on Home C on
             Space's star field. */}
         <Testimonials
           layout="lead"
-          lead="indigo"
+          lead="logo"
           logoPattern={logoPattern}
           logoSurface={logoPattern === "space" ? "page" : "tint"}
           contrast={quotesContrast}

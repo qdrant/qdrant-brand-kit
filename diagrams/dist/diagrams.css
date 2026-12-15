@@ -147,6 +147,7 @@
   --qd-diagram-line: var(--qd-color-neutral-700);
   --qd-diagram-label: var(--qd-color-neutral-400);
   --qd-diagram-accent: var(--qd-color-amaranth-500);
+  --qd-diagram-brand: var(--qd-color-amaranth-500);
   --qd-diagram-plum: var(--qd-color-purple-800);
   --qd-diagram-haze: var(--qd-diagram-family-950);
   --qd-diagram-violet: var(--qd-diagram-family-900);
@@ -262,6 +263,7 @@
   --qd-diagram-line: var(--qd-color-neutral-300);
   --qd-diagram-label: var(--qd-color-neutral-600);
   --qd-diagram-accent: var(--qd-color-amaranth-600);
+  --qd-diagram-brand: var(--qd-color-amaranth-600);
   --qd-diagram-plum: var(--qd-color-purple-200);
   --qd-diagram-haze: var(--qd-diagram-family-50);
   --qd-diagram-violet: var(--qd-diagram-family-100);
@@ -288,6 +290,7 @@
   --qd-diagram-line: var(--qd-color-neutral-700);
   --qd-diagram-label: var(--qd-color-neutral-400);
   --qd-diagram-accent: var(--qd-color-amaranth-500);
+  --qd-diagram-brand: var(--qd-color-amaranth-500);
   --qd-diagram-plum: var(--qd-color-purple-800);
   --qd-diagram-haze: var(--qd-diagram-family-950);
   --qd-diagram-violet: var(--qd-diagram-family-900);

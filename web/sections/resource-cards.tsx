@@ -1,14 +1,14 @@
-import { ChevronRight } from "lucide-react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Resource } from "../content/listings"
+import { ArrowIcon } from "../lib/arrow-link"
 import { LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
-import { IconTile, type Tone } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type ResourceCardsProps = SectionProps & {
@@ -18,12 +18,12 @@ export type ResourceCardsProps = SectionProps & {
   items: Resource[]
 }
 
-// The icon and color of each kind of resource. Anything else gets a file.
-const kinds: Record<string, { icon: string; tone: Tone }> = {
-  Article: { icon: "FileText", tone: "indigo" },
-  Course: { icon: "GraduationCap", tone: "teal" },
-  Guide: { icon: "BookOpen", tone: "blue" },
-  Video: { icon: "Play", tone: "purple" },
+// The icon of each kind of resource, indigo like every icon. Anything else gets a file.
+const kinds: Record<string, string> = {
+  Article: "FileText",
+  Course: "GraduationCap",
+  Guide: "BookOpen",
+  Video: "Play",
 }
 
 function Tag({ item }: { item: Resource }) {
@@ -46,7 +46,8 @@ function Facts({ item, className }: { item: Resource; className?: string }) {
       {item.meta.map((m) => (
         <div key={m.value} className={cn(type.xsmall, "flex flex-wrap gap-x-1.5")}>
           {m.label && <dt className="font-mono uppercase">{m.label}</dt>}
-          <dd className="text-foreground">{m.value}</dd>
+          {/* In the secondary text color, as the label (design lead, 2026-12-15; the text color before). */}
+          <dd>{m.value}</dd>
         </div>
       ))}
     </dl>
@@ -84,13 +85,14 @@ export function ResourceCards({ layout = "grid", header, items, theme, surface, 
       {layout === "grid" ? (
         <ul className="grid gap-(--web-card-gap) md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => {
-            const kind = item.icon ? { icon: item.icon, tone: kinds[item.type]?.tone ?? ("indigo" as Tone) } : (kinds[item.type] ?? { icon: "File", tone: "indigo" as Tone })
+            const icon = item.icon ?? kinds[item.type] ?? "File"
             return (
               <li key={item.href} className="flex">
-                <Plate as="a" href={item.href} className="group flex flex-1 flex-col gap-4 rounded-xl p-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)">
+                <Plate as="a" href={item.href} className="group web-arrow-card flex flex-1 flex-col gap-4 rounded-xl p-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)">
                   <div className="flex items-center justify-between gap-4">
-                    <IconTile name={kind.icon} tone={kind.tone} size="sm" />
-                    <ChevronRight aria-hidden className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-(--web-indigo)" />
+                    <IconTile name={icon} size="sm" />
+                    {/* The chevron turns into an arrow on hover, as a text link's does (design lead, 2026-12-15). */}
+                    <ArrowIcon strokeWidth={2} className="size-4 text-muted-foreground transition-colors group-hover:text-(--web-indigo) group-focus-visible:text-(--web-indigo)" />
                   </div>
                   <Tag item={item} />
                   <div className="flex flex-col gap-2">
@@ -106,22 +108,22 @@ export function ResourceCards({ layout = "grid", header, items, theme, surface, 
       ) : (
         <ul className="flex flex-col gap-(--web-card-gap)">
           {items.map((item) => {
-            const kind = item.icon ? { icon: item.icon, tone: kinds[item.type]?.tone ?? ("indigo" as Tone) } : (kinds[item.type] ?? { icon: "File", tone: "indigo" as Tone })
+            const icon = item.icon ?? kinds[item.type] ?? "File"
             return (
               <li key={item.href}>
                 <Plate
                   as="a"
                   href={item.href}
-                  className="group grid items-center gap-4 rounded-xl p-5 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) md:grid-cols-[auto_minmax(0,1fr)_minmax(0,16rem)_auto] md:gap-6 md:p-6"
+                  className="group web-arrow-card grid items-center gap-4 rounded-xl p-5 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) md:grid-cols-[auto_minmax(0,1fr)_minmax(0,16rem)_auto] md:gap-6 md:p-6"
                 >
-                  <IconTile name={kind.icon} tone={kind.tone} />
+                  <IconTile name={icon} />
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <Tag item={item} />
                     <h3 className={heading.card}>{item.title}</h3>
                     {item.text && <p className={cn(type.small, "line-clamp-2")}>{item.text}</p>}
                   </div>
                   <Facts item={item} />
-                  <ChevronRight aria-hidden className="hidden size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-(--web-indigo) md:block" />
+                  <ArrowIcon strokeWidth={2} className="hidden size-4 text-muted-foreground transition-colors group-hover:text-(--web-indigo) group-focus-visible:text-(--web-indigo) md:block" />
                 </Plate>
               </li>
             )

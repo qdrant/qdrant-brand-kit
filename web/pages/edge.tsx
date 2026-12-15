@@ -137,7 +137,6 @@ export function EdgePage() {
         columns={3}
         appearance="cells"
         marker="icon"
-        tones="mixed"
       />
       <FeatureGrid
         header={{

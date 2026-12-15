@@ -2,6 +2,7 @@ import type * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
+import { customerLogoInk } from "../content/customer-logo-ink"
 import { customerLogos, type CustomerLogoData } from "../content/customer-logos"
 import { ASSETS } from "./assets"
 
@@ -15,6 +16,19 @@ import { ASSETS } from "./assets"
 // Each logo has two files: `<id>.svg` (color) and `<id>-mono.svg`, a mask (the logo white, the parts cut out of it
 // black) that CSS paints in any color. Size it with a height (`h-8`): the width follows the logo's proportions. Give
 // it a width too and it fits inside that box, centered.
+//
+// Or size it optically (`optical`, design lead, 2026-12-15): every logo gets about the same area, and a logo with more
+// ink than most (a solid wordmark like Dust's) a little less, so none looks louder at the same height. The height is
+// sqrt(area / (ratio x sqrt(ink / 0.35))): ink is how much of the logo's box is filled (customer-logo-ink.ts, measured
+// by web/scripts/logo-ink.mjs), 0.35 a typical wordmark's, and its square root counts half its weight, as a full
+// correction shrinks a solid logo too far. Between 16px (the logo rule's floor) and `max`.
+export function opticalHeight(id: string, { area, max }: { area: number; max: number }) {
+  const logo = byId.get(id)
+  if (!logo) return max
+  const density = Math.sqrt((customerLogoInk[id] ?? 0.35) / 0.35)
+  return Math.round(Math.min(max, Math.max(16, Math.sqrt(area / ((logo.width / logo.height) * density)))))
+}
+
 export type CustomerLogoVersion = "color" | "light" | "dark" | "mono"
 
 const byId = new Map(customerLogos.map((logo) => [logo.id, logo]))
@@ -25,16 +39,19 @@ export const customerLogoSrc = (logo: CustomerLogoData, file: "color" | "mono") 
 export function CustomerLogo({
   id,
   version = "mono",
+  optical,
   className,
   style,
 }: {
   id: string
   version?: CustomerLogoVersion
+  optical?: { area: number; max: number }
   className?: string
   style?: React.CSSProperties
 }) {
   const logo = byId.get(id)
   if (!logo) return null
+  if (optical) style = { height: opticalHeight(id, optical), ...style }
 
   if (version === "color" && logo.color) {
     return (

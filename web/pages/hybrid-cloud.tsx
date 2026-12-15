@@ -32,7 +32,9 @@ import { Page } from "../lib/page"
 // wide card with its console beside the text, the three small ones under it.
 export function HybridCloudPage() {
   return (
-    <Page>
+    // Qdrant's parts in the diagrams are indigo, not amaranth; only Qdrant's brandmark stays amaranth (design lead,
+    // 2026-12-15; web.css, [data-web-diagram-accent]).
+    <Page data-web-diagram-accent="indigo">
       <Navbar menus={menus} {...navActions} />
       {/* Daniel (2026-12-10): the console screen was a lot to take in above the fold, so the hero is text only, and the
           sections follow his order: why, how it connects, what you get, getting started, customers, FAQ. */}
@@ -55,7 +57,6 @@ export function HybridCloudPage() {
         columns={3}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
       {/* Proposal (PMM, 2026-12-09, from the 1:1 with Daniel): the architecture before the setup steps, since the
           steps alone don't show how the two planes connect. The section and its content are the library's own

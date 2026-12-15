@@ -19,9 +19,10 @@ export type TestimonialsProps = SectionProps & {
   layout?: "single" | "wall" | "metric" | "lead"
   header?: HeaderProps
   quotes: Quote[]
-  // The lead layout's first quote: a card (the default), or an indigo card with the company's logo on a square on the
-  // left and the quote on the right (design lead, 2026-12-10, Home A).
-  lead?: "card" | "indigo"
+  // The lead layout's first quote: a card (the default); an indigo card with the company's logo on a square on the
+  // left and the quote on the right (design lead, 2026-12-10, Home A); or "logo", that layout on a plain card, the
+  // logo's box neutral, no indigo (the home, design lead, 2026-12-15: the indigo card read too loud next to the page).
+  lead?: "card" | "indigo" | "logo"
   // A pattern behind the indigo card's logo: none by default, the logo on the box's plain tint (the home, design lead,
   // 2026-12-14); the Home drafts in Visuals keep theirs (the LED wall, twinkle-dots, on Home A, twinkle-dots-color on
   // Home D, design lead, 2026-12-11; Space on Home C).
@@ -117,6 +118,17 @@ const largeQuote = cn(
 
 // What customers and the community say (2026-11-21): real quotes only, each with its person or company as the
 // site shows them. Long quotes are cut to their first full sentence, never reworded.
+// The lead quote's frame: a plate for the plain "logo" lead, the indigo card's own figure otherwise.
+function LeadFrame({ plain, className, children }: { plain: boolean; className?: string; children: React.ReactNode }) {
+  return plain ? (
+    <Plate as="figure" className={className}>
+      {children}
+    </Plate>
+  ) : (
+    <figure className={className}>{children}</figure>
+  )
+}
+
 export function Testimonials({ layout = "single", lead = "card", logoPattern, logoSurface = "tint", contrast = false, header, quotes, metric, theme, surface, pattern, cardPattern, id, className }: TestimonialsProps) {
   const headerEl = header ? (
     <SectionHeader
@@ -163,7 +175,7 @@ export function Testimonials({ layout = "single", lead = "card", logoPattern, lo
       <Section data-web-lead-quote="" theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         {headerEl}
         <div className="flex flex-col gap-(--web-card-gap)">
-          {first && lead === "indigo" && (
+          {first && (lead === "indigo" || lead === "logo") && (
             // The card in the indigo icon tiles' look (.web-icon-tile, web-tone-indigo): the family's tint, its 1px edge
             // and a stronger light toward the bottom (.web-quote-card), the text and quotation marks in the page's own
             // colors (design lead, 2026-12-10; a flat indigo, 600 then 900 then 950 on dark, before). The logo's box, 16px
@@ -171,17 +183,22 @@ export function Testimonials({ layout = "single", lead = "card", logoPattern, lo
             // tall as the three quote cards under it at 1440; its tint one step stronger than the card's (--web-quote-logo)
             // so the logo stands out, with no edge, and its corners 4px: the card's 16px less the 16px between them would
             // be square, so a small curve keeps it soft. Nothing behind the logo unless the page sets a pattern (logoPattern).
-            <figure
+            // "logo": the same layout as a plain card (a plate), its logo's box the page's own color with the card's line.
+            <LeadFrame
+              plain={lead === "logo"}
               className={cn(
                 "grid gap-8 rounded-2xl p-4 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12",
-                contrast ? "web-quote-solid web-tone-indigo" : "web-icon-tile web-quote-card web-tone-indigo"
+                lead === "indigo" && (contrast ? "web-quote-solid web-tone-indigo" : "web-icon-tile web-quote-card web-tone-indigo")
               )}
             >
               {first.company && (
                 <div
                   className={cn(
-                    "relative flex aspect-[4/3] h-28 items-center justify-center overflow-hidden rounded-sm web-icon-tile [--tone-bg:var(--web-quote-logo)] [--tone-edge:transparent] [--tone-fg:var(--web-tone-indigo-fg)] p-5 md:h-56 lg:h-58",
-                    logoSurface === "page" && "web-quote-logo-space bg-none! [--tone-bg:var(--background)]"
+                    "relative flex aspect-[4/3] h-28 items-center justify-center overflow-hidden rounded-sm p-5 md:h-56 lg:h-58",
+                    lead === "indigo"
+                      ? "web-icon-tile [--tone-bg:var(--web-quote-logo)] [--tone-edge:transparent] [--tone-fg:var(--web-tone-indigo-fg)]"
+                      : "border border-(--web-line) bg-background",
+                    lead === "indigo" && logoSurface === "page" && "web-quote-logo-space bg-none! [--tone-bg:var(--background)]"
                   )}
                 >
                   <PatternLayers ids={logoPattern} />
@@ -196,7 +213,7 @@ export function Testimonials({ layout = "single", lead = "card", logoPattern, lo
                 </blockquote>
                 <Author quote={first} size="lg" bare />
               </div>
-            </figure>
+            </LeadFrame>
           )}
           {first && lead === "card" && (
             <Plate as="figure" className="flex flex-col gap-10 rounded-2xl p-8 md:p-12">

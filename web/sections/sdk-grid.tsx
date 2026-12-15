@@ -61,7 +61,7 @@ function Name({ sdk }: { sdk: Sdk }) {
 
 // The install line to copy, or, for a library the docs give no line for, its registry link.
 function Install({ sdk }: { sdk: Sdk }) {
-  // min-w-0: in the grid's row it may shrink below its text, so a long command truncates inside the card on phones.
+  // min-w-0: it may shrink below its text, so a long command truncates inside the card (design lead, 2026-12-15).
   if (sdk.install) return <CopySnippet text={sdk.install} language="shell" className="min-w-0 max-w-none" />
   if (sdk.registry)
     return (

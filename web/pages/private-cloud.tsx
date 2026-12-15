@@ -35,7 +35,9 @@ export function PrivateCloudPage() {
   // Two mocks for review (2026-12-09): the anonymized use cases alone, or with the how-to-choose block under them.
   const [chooser, setChooser] = React.useState(true)
   return (
-    <Page>
+    // Qdrant's parts in the diagrams are indigo, not amaranth; only Qdrant's brandmark stays amaranth (design lead,
+    // 2026-12-15; web.css, [data-web-diagram-accent]).
+    <Page data-web-diagram-accent="indigo">
       <Navbar menus={menus} {...navActions} />
       {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Corner: a quarter circle in the top-right corner, beside the heading and clear of the diagram under it. */}
       <Hero pattern={["flow-corner-dust"]}
@@ -51,7 +53,7 @@ export function PrivateCloudPage() {
       <Stats layout="cards" header={{ title: privateUseCases.title }} items={privateUseCases.cards} />
       <FeatureRows rows={[{ ...privateFit, visual: <PrivateOps />, visualFrame: "none" }]} />
       {chooser && (
-        <FeatureGrid header={{ title: deployChooser.title, description: deployChooser.description }} items={deployChooser.items} columns={3} appearance="cards" marker="icon" tones="mixed" />
+        <FeatureGrid header={{ title: deployChooser.title, description: deployChooser.description }} items={deployChooser.items} columns={3} appearance="cards" marker="icon" />
       )}
       <Cta layout="band" {...privateContact} />
       <Footer variant="full" {...footer} />

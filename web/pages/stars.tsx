@@ -57,7 +57,6 @@ export function StarsPage() {
         items={starsPerks.items}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
       <Steps
         layout="row"

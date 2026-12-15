@@ -68,6 +68,5 @@ export const navbar = defineSection<NavbarProps>({
   },
   fields: [
     { prop: "sticky", label: "Sticky", kind: "boolean" },
-    { prop: "markStyle", label: "Product marks", kind: "select", options: [{ value: "halftone", label: "Halftone" }, { value: "tones", label: "Tones" }, { value: "outline", label: "Outline" }, { value: "matrix", label: "Matrix" }] },
   ],
 })

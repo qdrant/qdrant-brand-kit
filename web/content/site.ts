@@ -1,17 +1,12 @@
 // Copy from the current qdrant.tech (read 2026-11-21), verbatim, for the sections' examples in the studio, the docs
-// and the page builder. Never invent copy: when the site has none for a slot (a menu item's description), the
-// slot stays empty. Long paragraphs that weren't captured word for word are left out rather than paraphrased.
+// and the page builder. Never invent copy: when the site has none for a slot, the slot stays empty. Long paragraphs that weren't captured word for word are left out rather than paraphrased.
 
 export type Link = { label: string; href: string }
 
-export type MenuItem = Link & { tag?: string; icon?: string; description?: string; mark?: string }
-// `feature` shows a group as the menu's special section (design lead, 2026-11-24): larger icons drawn in hexagons,
-// larger labels and each item's description.
-export type MenuGroup = { title?: string; feature?: boolean; items: MenuItem[] }
+export type MenuItem = Link & { tag?: string; icon?: string }
+export type MenuGroup = { title?: string; items: MenuItem[] }
 // `hidden` keeps a menu out of the bar and the phone sheet while keeping its copy here.
-// `highlight` is one of the menu's items, shown as a tile at the top of its group's column (design lead, 2026-11-25:
-// the Developers menu's Documentation).
-export type Menu = ({ label: string; groups: MenuGroup[]; highlight?: Link } | (Link & { groups?: undefined })) & {
+export type Menu = ({ label: string; groups: MenuGroup[] } | (Link & { groups?: undefined })) & {
   hidden?: boolean
 }
 
@@ -29,17 +24,15 @@ export const menus: Menu[] = [
     groups: [
       {
         title: "Deploy",
-        feature: true,
-        // Descriptions from qdrant.tech (2026-11-24), verbatim: the Vector Search Engine's from its page's hero
-        // ("Qdrant. Efficient, Scalable, Fast."), Cloud, Hybrid (its first sentence), Private and Edge from the home
-        // page's Deploy cards, and Serverless from its page.
+        // Two columns: the cloud offers (Managed, Hybrid, Private), then the open-source engine, Edge and Serverless
+        // (design lead, 2026-12-15).
         items: [
-          { label: "Qdrant Vector Search Engine", href: "/qdrant-vector-database/", icon: "Database", mark: "engine", description: "Efficient, Scalable, Fast." },
-          { label: "Qdrant Managed Cloud", href: "/cloud/", icon: "Cloud", mark: "cloud", description: "Fully managed with high availability and auto-sharding on AWS, GCP, or Azure." },
-          { label: "Qdrant Hybrid Cloud", href: "/hybrid-cloud/", icon: "Layers", mark: "hybrid", description: "Bring your own Kubernetes with decoupled control and data planes." },
-          { label: "Qdrant Private Cloud", href: "/private-cloud/", icon: "ShieldCheck", mark: "private", description: "Maximum control with air-gapped, compliant deployments." },
-          { label: "Qdrant Edge", href: "/edge/", tag: "Beta", icon: "Cpu", mark: "edge", description: "Lightweight, low-latency vector search close to where data is generated." },
-          { label: "Qdrant Serverless", href: "/serverless/", tag: "Waitlist", icon: "Zap", mark: "serverless", description: "Serverless vector search removes the cluster from the equation." },
+          { label: "Qdrant Managed Cloud", href: "/cloud/", icon: "Cloud" },
+          { label: "Qdrant Hybrid Cloud", href: "/hybrid-cloud/", icon: "Layers" },
+          { label: "Qdrant Private Cloud", href: "/private-cloud/", icon: "ShieldCheck" },
+          { label: "Qdrant Vector Search Engine", href: "/qdrant-vector-database/", icon: "Database" },
+          { label: "Qdrant Edge", href: "/edge/", tag: "Beta", icon: "Cpu" },
+          { label: "Qdrant Serverless", href: "/serverless/", tag: "Waitlist", icon: "Zap" },
         ],
       },
     ],
@@ -73,7 +66,6 @@ export const menus: Menu[] = [
   },
   {
     label: "Developers",
-    highlight: { label: "Documentation", href: "/documentation/" },
     groups: [
       {
         title: "Build",

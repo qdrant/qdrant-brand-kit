@@ -16,7 +16,7 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import { tabClass, tabListClass } from "../lib/tabs"
-import { IconTile, toneAt } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 function FieldControl({ field, id }: { field: FormField; id: string }) {
@@ -180,9 +180,9 @@ export function Contact({ title, description, options = [], form, titleAs = "h1"
         <SectionHeader as={titleAs} title={title} description={description} />
         {options.length > 0 && (
           <ul className="flex flex-col gap-(--web-card-gap)">
-            {options.map((o, i) => (
+            {options.map((o) => (
               <Plate as="li" key={o.title} className="flex items-start gap-4 rounded-xl p-5">
-                <IconTile name={o.icon} tone={toneAt(i)} />
+                <IconTile name={o.icon} />
                 <div className="flex flex-col gap-1">
                   <h2 className={heading.card}>{o.title}</h2>
                   <p className={type.small}>
