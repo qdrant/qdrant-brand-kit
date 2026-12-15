@@ -57,6 +57,15 @@ type Stars = {
   last: number
   hover: number
   still: boolean
+  // What the last drawing showed (2026-12-15: it drew every frame for the whole visit): the canvas is cleared once and
+  // left blank in the middle of the page, and while nothing moves the slow twinkle is drawn 20 times a second.
+  blank: boolean
+  drawn: number
+  scroll: number
+  px: number
+  py: number
+  inside: boolean
+  moving: boolean
 }
 
 function mulberry(seed: number) {
@@ -109,16 +118,36 @@ const scene: CanvasScene<Stars> = {
     last: -1,
     hover: 0,
     still: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    blank: false,
+    drawn: -1,
+    scroll: -1,
+    px: 0,
+    py: 0,
+    inside: false,
+    moving: true,
   }),
   draw(ctx, s, t, pointer, { width, height }) {
     layout(s, width)
-    ctx.clearRect(0, 0, width, height)
     const dt = s.last < 0 ? 0 : Math.min(Math.max(t - s.last, 0), 0.1)
     s.last = t
     const scroll = window.scrollY
     measure(s)
-    // In the middle of a page, far from every marked section, there's nothing to draw.
-    if (!s.zones.some((z) => z.bottom + FADE > scroll && z.top - FADE < scroll + height)) return
+    // In the middle of a page, far from every marked section, there's nothing to draw: clear it once.
+    if (!s.zones.some((z) => z.bottom + FADE > scroll && z.top - FADE < scroll + height)) {
+      if (!s.blank) ctx.clearRect(0, 0, width, height)
+      s.blank = true
+      return
+    }
+    const idle = scroll === s.scroll && pointer.x === s.px && pointer.y === s.py && pointer.inside === s.inside && !s.moving
+    if (idle && !s.blank && t - s.drawn < 1 / 20) return
+    s.blank = false
+    s.drawn = t
+    s.scroll = scroll
+    s.px = pointer.x
+    s.py = pointer.y
+    s.inside = pointer.inside
+    ctx.clearRect(0, 0, width, height)
+    let moving = Math.abs((pointer.inside ? 1 : 0) - s.hover) > 0.001
     s.hover += ((pointer.inside ? 1 : 0) - s.hover) * (1 - Math.exp(-dt * 4))
     const ease = Math.min(1, dt * 6)
     const shift = scroll * (s.still ? 1 : DEPTH)
@@ -139,6 +168,7 @@ const scene: CanvasScene<Stars> = {
       const [tx, ty] = dustMove(x - pointer.x, y - pointer.y, s.hover)
       const ox = (s.off[i * 2] ?? 0) + (tx - (s.off[i * 2] ?? 0)) * ease
       const oy = (s.off[i * 2 + 1] ?? 0) + (ty - (s.off[i * 2 + 1] ?? 0)) * ease
+      if (Math.abs(ox - (s.off[i * 2] ?? 0)) > 0.01 || Math.abs(oy - (s.off[i * 2 + 1] ?? 0)) > 0.01) moving = true
       s.off[i * 2] = ox
       s.off[i * 2 + 1] = oy
       for (; y < height + 8; y += FIELD) {
@@ -149,6 +179,7 @@ const scene: CanvasScene<Stars> = {
       }
     }
     painter.end(ctx, s.glow, s.bright)
+    s.moving = moving
   },
   animate: true,
 }

@@ -1525,20 +1525,28 @@ div:has(> [data-web-header-cell]:first-child) {
 
 /* Proposal (PMM, 2026-12-04, Neil in the Homepage Brief review): a light beam that runs around the hero's primary
    button, so the main way into Qdrant Cloud draws the eye. Hero's `beam` prop; still for reduced motion. */
-@property --web-beam-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
 .web-beam {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
+  overflow: hidden;
   border-radius: calc(var(--radius-md) + 2px);
   padding: 1px;
-  /* Subtler and slower (2026-12-10; 1.5px, 3.2s and a white head until then): a longer, fainter indigo tail whose
-     head is indigo with only a quarter white, one turn every 8 seconds. */
+}
+/* Subtler and slower (2026-12-10; 1.5px, 3.2s and a white head until then): a longer, fainter indigo tail whose head
+   is indigo with only a quarter white, one turn every 8 seconds. The light is a square of conic gradient behind the
+   element, half again as wide, turned as a layer (2026-12-15: it was the gradient's angle, animated, which repainted on
+   the main thread every frame, about a sixth of an idle home's work); the element clips it to its 1px edge. */
+.web-beam::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
   background: conic-gradient(
-    from var(--web-beam-angle),
     transparent 0deg 260deg,
     color-mix(in oklab, var(--web-indigo) 35%, transparent) 310deg,
     var(--web-indigo) 340deg,
@@ -1549,14 +1557,20 @@ div:has(> [data-web-header-cell]:first-child) {
 }
 @keyframes web-beam {
   to {
-    --web-beam-angle: 360deg;
+    rotate: 360deg;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .web-beam {
-    animation: none;
-    background: none;
+  .web-beam::before {
+    display: none;
   }
+}
+
+/* An endless animation pauses while it's off screen (lib/pause-offscreen.tsx, 2026-12-15). */
+[data-web-offscreen],
+[data-web-offscreen]::before,
+[data-web-offscreen]::after {
+  animation-play-state: paused !important;
 }
 
 /* The compliance tile's pulse (the home, design lead, 2026-12-14): a short indigo line, 64px, fading in from its tail,
