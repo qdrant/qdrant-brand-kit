@@ -265,7 +265,7 @@ function Lines({ c }: { c: Extract<Chart, { kind: "lines" }> }) {
 }
 
 // One line per engine across measured points, on a log x scale when asked; a hollow point is one the engine could not
-// hold. Draws the featured benchmark's QPS vs p99 chart at card size (2026-12-15, Daniel: the tile matches the featured
+// hold. Draws the featured benchmark's QPS vs p99 chart at card size (2026-12-15, product marketing lead: the tile matches the featured
 // section). Each axis is named beside it: y at the top-left, x at the bottom.
 function Curves({ c }: { c: Extract<Chart, { kind: "curves" }> }) {
   const left = 36

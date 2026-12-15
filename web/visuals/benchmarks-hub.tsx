@@ -120,7 +120,7 @@ export function FilterChart() {
 }
 
 // p99 against the request rate sent, both engines; a hollow point where the engine could not keep up.
-// QPS served against p99 latency (flipped 2026-12-15 after Kumar's review: QPS up the side so Qdrant's curve sits on
+// QPS served against p99 latency (flipped 2026-12-15 after a benchmark engineer's review: QPS up the side so Qdrant's curve sits on
 // top, the way a throughput chart reads at a glance). Each point is one target QPS step; hollow means saturated.
 export function TrafficChart() {
   const w = W - 48

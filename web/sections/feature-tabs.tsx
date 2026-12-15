@@ -315,7 +315,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing={spacing} id={id} className={className} innerClassName={cn("flex flex-col gap-(--qd-layout-heading-to-content-min)", spacing === "default" && "lg:gap-(--qd-layout-heading-to-content-max)")}>
       {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
       {/* With facts (the benchmarks page's featured benchmark), phones put the chart first (proposal, PMM 2026-12-15,
-          Kumar's review: the result shows on landing): the header, the media, the tabs, then the facts, two to a row. */}
+          a benchmark engineer's review: the result shows on landing): the header, the media, the tabs, then the facts, two to a row. */}
       {facts && facts.length > 0 && (
         <dl className="web-grid order-last grid-cols-2 lg:order-none lg:grid-cols-4">
           {facts.map((f) => (

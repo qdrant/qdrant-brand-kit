@@ -41,7 +41,7 @@ export function BenchmarksHubPage() {
       <AnnouncementBar {...conceptNote} />
       <Navbar menus={menus} {...navActions} />
       <PageHeader layout="simple" {...benchmarksHeader} />
-      {/* Phones skip the anchor nav so the featured chart shows on landing (proposal, PMM 2026-12-15, Kumar's review). */}
+      {/* Phones skip the anchor nav so the featured chart shows on landing (proposal, PMM 2026-12-15, a benchmark engineer's review). */}
       <AnchorNav items={benchmarksAnchors} sticky className="max-lg:hidden" />
 
       <FeatureTabs

@@ -30,7 +30,6 @@ export const reportHref = "#report/opensearch"
 export const featured = {
   header: {
     title: "Qdrant vs OpenSearch for filtered search",
-    description: "Both engines tuned to 95% recall@10, then run one at a time on the same server, December 2 and 3, 2026.",
     action: { label: "Read the report", href: reportHref } as Link,
   },
   facts: [
@@ -160,7 +159,7 @@ export const benchmarkLog = {
   items: [
     {
       name: "Qdrant vs OpenSearch",
-      // Leads with the featured section's first result and chart, QPS vs p99 (2026-12-15, Daniel).
+      // Leads with the featured section's first result and chart, QPS vs p99 (2026-12-15, product marketing lead).
       hero: { stat: "1.7x", label: "the QPS of OpenSearch with p99 latency under 150 ms", caption: "QPS served vs p99 latency", chart: { kind: "curves", xLabel: "p99 ms, log", yLabel: "QPS", logX: true, xTicks: [10, 100, 1000], yTicks: [0, 600, 1200], series: ["Qdrant", "OpenSearch"].map((e) => ({ name: e, qdrant: e === "Qdrant", points: trafficRows.filter((r) => r.engine === e).map((r) => ({ x: r.p99, y: r.served, hollow: r.served < r.sent * 0.98 })) })) } },
       title: "Filtered product search on 10M products: 1.7x the QPS of OpenSearch with p99 under 150 ms, and 13x lower p99 at the slowest filter",
       meta: "Report · 12/26",
