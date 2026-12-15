@@ -125,7 +125,7 @@ export function FilterChart() {
 export function TrafficChart() {
   const w = W - 48
   const h = 290
-  const left = 48
+  const left = 66
   const right = w - 78
   const y0 = 14
   const bottom = h - 44
@@ -153,8 +153,12 @@ export function TrafficChart() {
           {nf(v)}
         </text>
       ))}
+      {/* Each axis named beside it (2026-12-15, Daniel). */}
       <text x={(left + right) / 2} y={h - 6} fill={muted} fontSize={10} textAnchor="middle" style={mono}>
-        P99 LATENCY, MS, LOG SCALE · Y: QPS SERVED
+        P99 LATENCY, MS, LOG SCALE
+      </text>
+      <text transform={`translate(10 ${(y0 + bottom) / 2}) rotate(-90)`} fill={muted} fontSize={10} textAnchor="middle" style={mono}>
+        QPS SERVED
       </text>
       {engines.map((e) => {
         const pts = trafficRows.filter((r) => r.engine === e)
@@ -261,7 +265,7 @@ function FrontierPanel({ title, series, ox, oy, pw, ph }: { title: string; serie
   const all = series.flatMap((s) => s.points)
   const xMin = Math.floor(Math.min(...all.map((p) => p[0])) * 50) / 50
   const yMax = Math.ceil(Math.max(...all.map((p) => p[1])) / 500) * 500
-  const left = ox + 38
+  const left = ox + 52
   const right = ox + pw - 6
   const top = oy + 22
   const bottom = oy + ph - 22
@@ -283,6 +287,9 @@ function FrontierPanel({ title, series, ox, oy, pw, ph }: { title: string; serie
           </text>
         </g>
       ))}
+      <text transform={`translate(${ox + 8} ${(top + bottom) / 2}) rotate(-90)`} fill={muted} fontSize={9} textAnchor="middle" style={mono}>
+        REQUESTS/S
+      </text>
       {xTicks.map((v) => (
         <text key={v} x={x(v)} y={bottom + 14} fill={muted} fontSize={9} textAnchor={v === 1 ? "end" : v === xMin ? "start" : "middle"} style={mono}>
           {v.toFixed(2)}
@@ -329,7 +336,7 @@ export function FrontierChart() {
         <FrontierPanel key={n} title={n} series={singleNodeFrontier[n] ?? []} ox={(i % 2) * (pw + gap)} oy={Math.floor(i / 2) * (ph + 10)} pw={pw} ph={ph} />
       ))}
       <text x={w / 2} y={h - 4} fill={muted} fontSize={10} textAnchor="middle" style={mono}>
-        PRECISION · Y: REQUESTS PER SECOND, 100 CLIENTS
+        PRECISION
       </text>
     </ChartBox>
   )
