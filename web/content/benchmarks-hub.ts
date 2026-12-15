@@ -160,15 +160,16 @@ export const benchmarkLog = {
   items: [
     {
       name: "Qdrant vs OpenSearch",
-      hero: { stat: "13x", label: "lower p99 latency than OpenSearch at the slowest of 12 filters", caption: "p99 latency by filter, log", chart: { kind: "lines", log: true, unit: "ms", xFirst: "No filter", xLast: "Narrowest filter", ticks: [3, 10, 30, 100, 300], series: [{ name: "Qdrant", qdrant: true, values: filterRows.map((r) => r.qdrant) }, { name: "OpenSearch", values: filterRows.map((r) => r.opensearch) }] } },
-      title: "Filtered product search on 10M products: p99 latency 13x lower at the slowest filter, 1.7x the QPS under 150 ms",
+      // Leads with the featured section's first result and chart, QPS vs p99 (2026-12-15, Daniel).
+      hero: { stat: "1.7x", label: "the QPS of OpenSearch with p99 latency under 150 ms", caption: "QPS served vs p99 latency", chart: { kind: "curves", xLabel: "p99 ms, log", yLabel: "QPS", logX: true, xTicks: [10, 100, 1000], yTicks: [0, 600, 1200], series: ["Qdrant", "OpenSearch"].map((e) => ({ name: e, qdrant: e === "Qdrant", points: trafficRows.filter((r) => r.engine === e).map((r) => ({ x: r.p99, y: r.served, hollow: r.served < r.sent * 0.98 })) })) } },
+      title: "Filtered product search on 10M products: 1.7x the QPS of OpenSearch with p99 under 150 ms, and 13x lower p99 at the slowest filter",
       meta: "Report · 12/26",
       href: reportHref,
       facets: { industry: ["Filtered search"], comparison: ["Other engines"], source: ["Qdrant"], format: ["Report"] },
       detail: {
         summary: "Qdrant and OpenSearch on product search with real shopping queries, both tuned to 95% recall@10 and run one at a time on the same server. Covers filtered latency, throughput, cost, freshness under price updates, hybrid search quality and indexing, including where OpenSearch comes out ahead.",
         facts: [
-          fact("Result", "p99 4.8 to 17 ms vs 25 to 225 ms across 12 filters; 1,000 vs 600 QPS under 150 ms p99"),
+          fact("Result", "1,000 vs 600 QPS under 150 ms p99; p99 4.8 to 17 ms vs 25 to 225 ms across 12 filters"),
           fact("Compared with", "OpenSearch 3.10.1"),
           fact("Dataset", "10M Amazon products, Amazon ESCI queries"),
           fact("Setup", "Qdrant 1.20.3, Hetzner CCX43 (16 vCPU, 64 GB RAM)"),

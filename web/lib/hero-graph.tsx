@@ -69,6 +69,8 @@ function draw(c: Chart): React.ReactNode {
       return <Blocks c={c} />
     case "scatter":
       return <Scatter c={c} />
+    case "curves":
+      return <Curves c={c} />
     case "panel":
       return <Panel c={c} />
   }
@@ -94,6 +96,8 @@ function describe(c: Chart): string {
       return c.rows.map((r) => `${r.label} ${r.display}`).join(", ")
     case "scatter":
       return c.points.map((p) => `${p.label}: ${p.x}, ${p.y}`).join("; ")
+    case "curves":
+      return c.series.map((s) => `${s.name}: ${s.points.map((p) => `${p.y} at ${p.x}`).join(", ")}`).join("; ")
     case "panel":
       return `${c.value}, ${c.note}`
   }
@@ -255,6 +259,59 @@ function Lines({ c }: { c: Extract<Chart, { kind: "lines" }> }) {
       </text>
       <text x={0} y={8} fontSize={fs - 1} fill={M} style={mono}>
         {c.unit}
+      </text>
+    </g>
+  )
+}
+
+// One line per engine across measured points, on a log x scale when asked; a hollow point is one the engine could not
+// hold. Draws the featured benchmark's QPS vs p99 chart at card size (2026-12-15, Daniel: the tile matches the featured
+// section). Each axis is named beside it: y at the top-left, x at the bottom.
+function Curves({ c }: { c: Extract<Chart, { kind: "curves" }> }) {
+  const left = 36
+  const right = W - 8
+  const top = 30
+  const bottom = H - 30
+  const fx = (v: number) => (c.logX ? Math.log10(v) : v)
+  const xlo = fx(Math.min(...c.xTicks))
+  const xhi = fx(Math.max(...c.xTicks))
+  const ylo = Math.min(...c.yTicks)
+  const yhi = Math.max(...c.yTicks)
+  const x = (v: number) => left + ((fx(v) - xlo) / (xhi - xlo)) * (right - left)
+  const y = (v: number) => bottom - ((v - ylo) / (yhi - ylo)) * (bottom - top)
+  const n = (v: number) => v.toLocaleString("en-US")
+  return (
+    <g>
+      <Legend items={c.series.map((s) => ({ name: s.name, color: s.qdrant ? Q : O }))} />
+      {c.yTicks.map((t) => (
+        <g key={`y${t}`}>
+          <line x1={left} x2={right} y1={y(t)} y2={y(t)} stroke={t === ylo ? L : G} />
+          <text x={left - 5} y={y(t) + 3} fontSize={fs - 1} fill={M} textAnchor="end" style={mono}>
+            {n(t)}
+          </text>
+        </g>
+      ))}
+      {c.xTicks.map((t) => (
+        <text key={`x${t}`} x={x(t)} y={bottom + 13} fontSize={fs - 1} fill={M} textAnchor="middle" style={mono}>
+          {n(t)}
+        </text>
+      ))}
+      {[...c.series].sort((a) => (a.qdrant ? 1 : -1)).map((s) => {
+        const col = s.qdrant ? Q : O
+        return (
+          <g key={s.name}>
+            <polyline points={s.points.map((p) => `${x(p.x)},${y(p.y)}`).join(" ")} fill="none" stroke={col} strokeWidth={2} strokeLinejoin="round" />
+            {s.points.map((p, i) => (
+              <circle key={i} cx={x(p.x)} cy={y(p.y)} r={2.8} fill={p.hollow ? "var(--background)" : col} stroke={col} strokeWidth={1.5} />
+            ))}
+          </g>
+        )
+      })}
+      <text x={0} y={8} fontSize={fs - 1} fill={M} style={mono}>
+        {c.yLabel}
+      </text>
+      <text x={(left + right) / 2} y={H - 2} fontSize={fs - 1} fill={M} textAnchor="middle" style={mono}>
+        {c.xLabel}
       </text>
     </g>
   )

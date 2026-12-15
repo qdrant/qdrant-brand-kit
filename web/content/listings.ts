@@ -227,6 +227,7 @@ export type HeroChart =
   | { kind: "interval"; value: number; low: number; high: number; min: number; max: number; ticks: number[]; valueLabel: string; baseline: string; note: string }
   | { kind: "waffle"; total: number; columns: number; highlight: number; highlightLabel: string; restLabel: string }
   | { kind: "blocks"; rows: { label: string; units: number; display: string; qdrant?: boolean }[] }
+  | { kind: "curves"; xLabel: string; yLabel: string; logX?: boolean; xTicks: number[]; yTicks: number[]; series: { name: string; qdrant?: boolean; points: { x: number; y: number; hollow?: boolean }[] }[] }
   | { kind: "scatter"; xLabel: string; yLabel: string; logX?: boolean; xTicks: number[]; yTicks: number[]; points: { label: string; x: number; y: number; qdrant?: boolean; pos?: "above" | "below" | "left" | "right" }[] }
   | { kind: "panel"; value: string; note: string }
 
