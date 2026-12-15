@@ -68,7 +68,7 @@ A gradient in the look's own color with a generative pattern on top (visual desi
 
   **Sizes:** each look was approved on a 2880 × 2500 mm test wall. On another size it scales by the piece's area, like every generative pattern.
 - **Mask:** the contrast score decides ([`guidelines/`](../README.md) section 4). Because the look never sits behind text, no mask is the usual result.
-- **Grain:** `background.base.grain`, 2% Gaussian, the same on R, G and B, added by `print.py` to the gradient at its delivered dpi, so its 8-bit steps dither instead of banding (visual designer, 2026-12-15; was no grain on a solid color). Never on the look, text or logo: they're vector on top.
+- **Grain and the banding check:** the gradient's 8-bit steps are smoothed, then `background.base.grain` (2%) Gaussian grain, the same on R, G and B, is added at the delivered dpi, and `review/banding.py` checks it in the vendor's CMYK from 2 m (`background.base.viewMm`). Still banded: more grain, 0.5% at a time, at most 4%; still banded at 4%, a hard stop ([`README.md`](README.md) section 3, visual designer, 2026-12-15; was no grain on a solid color). Never on the look, text or logo: they're vector on top.
 - Picking an approved pattern, variant or colorway is not making a pattern. Anything outside the approved ranges goes through the Pattern Library review first.
 
 ## 4. Content layers

@@ -15,7 +15,7 @@ For generated images, also use the image review in [`brand-assets/imagery-scifi/
 | `print.js` | Added to the page by `render.py`. Does nothing unless `print.py` asks for a print layout |
 | `sheet.py` | Puts every render in one labelled `contact-sheet.png`: rows are names, columns are shapes. An option of a shape (`<name>-<shape>-b.png`) gets its own column; `--label name="text"` replaces a row's name |
 
-Needs Google Chrome (or Chromium) and Python 3 with Pillow (`pip install pillow`). Nothing else is installed. `render.py` finds Chrome on a Mac or on Linux (the cloud) by itself; set `QD_CHROME` to its path if it's somewhere else.
+Needs Google Chrome (or Chromium) and Python 3 with Pillow (`pip install pillow`); print exports also need numpy (`pip install numpy`) for the banding check. Nothing else is needed. `render.py` finds Chrome on a Mac or on Linux (the cloud) by itself; set `QD_CHROME` to its path if it's somewhere else.
 
 ## Use
 
@@ -44,13 +44,29 @@ python3 review/print.py my-flyer.html --format flyer-a4 --out out/ --name spring
 - `--format` is a preset from `print.tokens.json`. The printer's spec overrides it: `--trim 210x297`, `--bleed 3`, `--safe 5`, `--panels 100,100,97`, `--hidden-bottom 100`, `--min-dpi 150` (the vendor's image resolution, over the format's `minDpi`: 300 up close, 100 to 150 for large formats; the vendor wins, visual designer, 2026-11-26), `--pdfx 4`. The checks show which values still come from the preset. The file format has no brand default: pass the vendor's `--pdfx`, or the checks list it as not from the spec (visual designer, 2026-11-26).
 - Margins are the format's `margin` (8% of the short side, never under 1.5 × the safe area), from the trim: 17 mm on A4, 12 mm on A5, 8.4 mm on A6. The shape and scale come from the finished size, not trim + bleed (visual designer, 2026-11-20).
 - **Text sizes** come from the format's `title` and `supporting` in pt (`print.tokens.json`), so pages never set print sizes: `print.js` sets `.qd-title`, `.qd-supporting` and `.qd-icon`. `--print-scale small` uses `titleMin` and `supportingMin`, for space imagery when that keeps the text in the calm sky. `check.py` checks the print sizes instead of the social scale.
-- **Grain:** image fades get a light grain in the PDF only, so they don't band in CMYK.
+- **Grain and banding** (visual designer, 2026-12-15): every painted background (CSS gradients, Motion Streaks and other patterns, image fades, a booth's gradient) goes through `review/banding.py` before the PDF: the 8-bit steps are smoothed in smooth areas, grain is added (`grain`, 2%) before rounding, and the banding check runs in the printer's CMYK at the piece's viewing distance. Still banded, the grain goes up 0.5% at a time to `grainMax` (4%); still banded at 4%, the **Banding** row fails (a hard stop). See [Banding](#banding).
 - `--icc` is the printer's color profile. **Without it** the run ends at the proof and `<name>-rgb.pdf` for review, not for the printer, and the color check fails: color is always checked, so nothing goes to the printer without the CMYK conversion (visual designer, 2026-11-20). With `--icc` but no Ghostscript, the color check fails, with how to install it.
 - It writes `<name>.pdf` (for the printer, only with `--icc`), `<name>-rgb.pdf` (before CMYK, not for the printer), `<name>-proof.png` (the piece after cutting, folds dashed), `<name>-full.png` and `.json` (the 300 dpi render and measurements, for `check.py`) and `<name>-print.md` (the print checks).
 - Print checks: printer's spec, margin, text size, text on a busy background (a hard stop: detail or a subject behind text that isn't in a card, visual designer, 2026-11-20), reversed text (light on dark: 10 pt or more, Regular or heavier, visual designer, 2026-11-26), no button (a QR code replaces it), images (Qbot fails with its glow; space imagery fails on a large format, small prints only; space imagery always needs 300 dpi, visual designer, 2026-11-26), folds, logo size, patterns (allowed since 2026-11-26: a 👀 to check the proof for fringing and moiré, and to ask before using the pattern mask), QR codes, image resolution (a hard stop: "Not doable for now", never a plain resize; measured on the part of the file that shows, so a cropped Qbot counts its crop), fonts (all text is outlined in the CMYK conversion, so the print file has no fonts; fails if any are left, visual designer, 2026-11-26), color. Then run `check.py` on the `.json` for the brand checks.
 - **QR codes:** mark the QR code's element with the class `.qd-qr` (the code plus its quiet zone). The check fails under the format's `qrMin` (25 mm hand-held, 100 mm posters and roll-ups, 300 mm booths) or when it isn't dark on light. Test-scan it from the proof. A button on a print piece fails: the QR code replaces it (visual designer, 2026-11-26).
-- Text and the logo stay sharp at any size in the PDF. A backdrop with a pattern, a mask or an image fade goes in as one 300 dpi image painted at the printed size, because Chrome's PDF export loses CSS masks; a plain color backdrop stays a flat color.
+- Text and the logo stay sharp at any size in the PDF. A backdrop with a pattern, a mask, an image fade or a CSS gradient goes in as one 300 dpi image painted at the printed size (Chrome's PDF export loses CSS masks, and a vector gradient can't take grain); a plain color backdrop stays a flat color. A CSS gradient on an element with text stays vector and gets a 👀.
 - Needs Ghostscript (`brew install ghostscript` on a Mac, `apt install ghostscript` on Linux) on top of what's listed above.
+
+## Banding
+
+`review/banding.py` checks any print background for banding, and fixes it. `print.py` runs it on every export; run it by hand on any file:
+
+```bash
+python3 review/banding.py flyer.pdf --icc printer.icc                    # a print PDF: its background image, at its printed dpi
+python3 review/banding.py bg.png --dpi 300 --view 400 --icc printer.icc  # an image: its dpi at print size, the viewing distance in mm
+python3 review/banding.py bg.png --dpi 300 --fix bg-fixed.png            # smooth the steps, add grain (2% up to 4%), re-check
+```
+
+- **Why grain alone isn't enough:** an 8-bit gradient is a staircase, one value per step. Grain on top hides the steps, but the eye still averages them back. So the fix first rebuilds the smooth ramp under the steps (in smooth areas only: pattern dots, edges and photos keep their pixels), then adds grain before rounding, which dithers the steps away.
+- **How it checks:** 40 tiles sampled across the image. In each, it skips what isn't smooth, averages the pixels along the gradient's lines (which cancels the grain and keeps any step), and blurs that profile by what the eye merges at the viewing distance (about 1 mm at 40 cm). A band is a staircase in it: plateaus on whole 8-bit values, at least one eye window long, 1 to 3 values apart, filling at least 45% of the profile. A smooth ramp, a soft streak or a glow never stays on whole values; one flat color is one plateau. It looks per channel in the printer's CMYK with `--icc` (otherwise RGB). Pass: at most 5% of the gradient tiles band.
+- **Calibrated** (2026-12-15, PSO Coated v3): with no fix, an A5 indigo 950 → 800 → 600 gradient, an A5 dark neutral → indigo 900 gradient, a 2.5 m booth gradient at 100 dpi and a Motion Streaks A flyer all band. Smoothed with no grain, they still band. Smoothed with 2% grain, all pass in RGB and CMYK (1% passes too; 0.5% doesn't always in CMYK). Flat color and pattern dots never band.
+- **Speed:** a flyer about 10 s more; a 2880 × 2500 mm booth wall at 100 dpi about 30 s more, with about 3 GB of memory at peak.
+- Needs numpy (`pip install numpy`), and pikepdf to read a PDF.
 
 ## Stickers
 

@@ -38,6 +38,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import render  # noqa: E402  (the same Chrome, server and measurements as social creatives)
+try:  # grain and the banding check on painted backgrounds (guidelines/print/ section 3); needs numpy
+    import banding  # noqa: E402
+except ImportError:
+    banding = None
 
 try:  # Booths need pikepdf (rich black, PDF/X-4); other prints work without it, as before 2026-12-09.
     import pikepdf  # noqa: F401
@@ -671,33 +675,6 @@ def main():
     # 2. The PDF: trim + bleed + crop marks, at real size, text sharp at any size. A plain backdrop stays a flat
     #    color. Only when there's a pattern, a mask or an image fade does the backdrop go in as one image, painted
     #    at 300 dpi at the printed size, because Chrome's PDF export loses CSS masks.
-    rgb_pdf = os.path.join(a.out, f"{name}-rgb.pdf")
-    backdrop = Image.open(backdrop_png).convert("RGB")
-    # Grain on image fades, print only, so large fades don't band in CMYK (guidelines/print/ section 3).
-    # Booths: grain on the whole base gradient instead (booths.md section 3, visual designer, 2026-12-15), at the
-    # delivered dpi, background.base.grain % of full scale, Gaussian and the same on R, G and B, so its 8-bit steps
-    # dither instead of banding. Other prints keep main's grain on image fades only (2026-12-09).
-    base = (booth or {}).get("background", {}).get("base", {})
-    if booth and base.get("stops") and pinfo["canvases"]:
-        sigma = base["grain"]["$value"] / 100 * 255
-        for y0 in range(0, backdrop.height, 1024):   # in strips, so a 10 ft wall at 100 dpi stays light on memory
-            box = (0, y0, backdrop.width, min(backdrop.height, y0 + 1024))
-            noise = Image.effect_noise((box[2], box[3] - y0), sigma).convert("RGB")
-            backdrop.paste(ImageChops.add(backdrop.crop(box), noise, 1.0, -128), box)
-    for f in pinfo.get("fades", []):
-        box = (max(0, int(f["x"] * s_bg)), max(0, int(f["y"] * s_bg)), min(W_bg, int((f["x"] + f["w"]) * s_bg)), min(H_bg, int((f["y"] + f["h"]) * s_bg)))
-        if box[2] > box[0] and box[3] > box[1]:
-            region = backdrop.crop(box)
-            noise = Image.effect_noise(region.size, 4).convert("RGB")  # about ±4 levels around 128
-            backdrop.paste(ImageChops.add(region, noise, 1.0, -128), box)
-    backdrop.save(os.path.join(layer_dir, "backdrop-grain.png"))
-    srv.extra = {"/qd-layer/": layer_dir}
-    painted_backdrop = bool(pinfo["masks"] or pinfo["canvases"] or pinfo.get("fades"))
-    render.chrome(["--no-pdf-header-footer", f"--print-to-pdf={rgb_pdf}",
-                   url + "&qd-pdf=1" + ("&qd-backdrop=/qd-layer/backdrop-grain.png" if painted_backdrop else "")])
-    if not os.path.exists(rgb_pdf):
-        sys.exit("Chrome made no PDF")
-    final_pdf = os.path.join(a.out, f"{name}.pdf")
     color_note = ""
     gs = shutil.which("gs")
     # The profile: the vendor's (--icc) always wins; for a booth whose spec names none, the region's from color.org.
@@ -709,6 +686,34 @@ def main():
             icc_name += f" ({'Europe' if a.profile == 'europe' else 'US'}, downloaded from color.org)"
         else:
             color_note = dl_note
+    rgb_pdf = os.path.join(a.out, f"{name}-rgb.pdf")
+    painted_backdrop = bool(pinfo["masks"] or pinfo["canvases"] or pinfo.get("fades") or pinfo.get("gradients"))
+    backdrop = Image.open(backdrop_png).convert("RGB")
+    # Grain and the banding check (guidelines/print/ section 3, visual designer, 2026-12-15): every painted
+    # background (gradients, Motion Streaks and other patterns, image fades, a booth's base gradient) gets its 8-bit
+    # steps smoothed in smooth areas and grain added before rounding (review/banding.py). The grain starts at the
+    # format's (print.tokens.json grain, 2%; booths: background.base.grain) and goes up 0.5% at a time until the
+    # banding check passes in the printer's CMYK (or RGB with no profile yet), at most grainMax (4%). Still banded
+    # at grainMax: the Banding row fails and the file isn't for the printer.
+    band = None
+    if painted_backdrop and not rgb_only:
+        if banding is None:
+            sys.exit("The banding check needs numpy: pip install numpy (guidelines/print/ section 3)")
+        base = (booth or {}).get("background", {}).get("base", {})
+        start = base["grain"]["$value"] if booth and base.get("grain") else defaults["grain"]
+        view = (base.get("viewMm", {}).get("$value", 2000) if booth else
+                defaults["viewMmLarge"] if large else defaults["viewMm"])
+        ppm_bg = PX_PER_MM * s_bg
+        g, _ = banding.choose_grain(backdrop, ppm_bg, view, start, max(start, defaults["grainMax"]), icc)
+        backdrop = banding.smooth_and_grain(backdrop, ppm_bg, g, view)
+        band = dict(banding.check(backdrop, ppm_bg, view, icc), grain=g, view=view)   # the delivered image itself
+    backdrop.save(os.path.join(layer_dir, "backdrop-grain.png"))
+    srv.extra = {"/qd-layer/": layer_dir}
+    render.chrome(["--no-pdf-header-footer", f"--print-to-pdf={rgb_pdf}",
+                   url + "&qd-pdf=1" + ("&qd-backdrop=/qd-layer/backdrop-grain.png" if painted_backdrop else "")])
+    if not os.path.exists(rgb_pdf):
+        sys.exit("Chrome made no PDF")
+    final_pdf = os.path.join(a.out, f"{name}.pdf")
     rich_black = None   # booths: the background's fill colors in the CMYK file, for the check
     if rgb_only:
         shutil.copy(rgb_pdf, final_pdf)
@@ -880,9 +885,19 @@ def main():
     if pat_canvases: pat.append(f"{pat_canvases} pattern canvas")
     if pinfo["patternFiles"] and not pat: pat.append("files from brand-assets/patterns/")
     if booth and pinfo.get("boothBase"):
-        g = booth["background"]["base"]
-        row("Background", True, f"the look's gradient, one image at {a.pattern_dpi:g} dpi with {g['grain']['$value']:g}% grain "
-            "so it doesn't band (guidelines/print/booths.md section 3)")
+        row("Background", True, f"the look's gradient, one image at {a.pattern_dpi:g} dpi (guidelines/print/booths.md section 3)")
+    if band:
+        where = f"in the printer's CMYK ({icc_name})" if icc else "in RGB (no printer's profile yet: run again with it)"
+        row("Banding", band["pass"],
+            (f"smooth: grain {band['grain']:g}%, steps smoothed first; {band['gradientTiles']} gradient areas checked {where}, "
+             f"seen from {band['view'] / 1000:g} m" if band["pass"] else
+             f"Blocked: {band['bandedTiles']} of {band['gradientTiles']} gradient areas still band {where} at "
+             f"{band['grain']:g}% grain, the most allowed (first: {band['worst'].get('channel')} channel, area "
+             f"{band['worst'].get('box')} px of the background). Make the gradient span more colors or shorter, "
+             "or ask a designer") + " (guidelines/print/ section 3, review/banding.py)")
+    if pinfo.get("vectorGradients"):
+        row("Vector gradients", "look", f"{pinfo['vectorGradients']} CSS gradient(s) on elements with text stay vector: "
+            "the printer's RIP dithers them, not review/banding.py. Check the proof, or move the gradient to the background")
     row("Patterns", True if not pat else "look", "no pattern" if not pat else
         ", ".join(pat) + ": allowed in print (visual designer, 2026-11-26). Check the proof for fringing on fine lines and moiré on dithered patterns; ask before using the pattern mask (guidelines/print/ section 3)")
     row("No button", not meas["buttons"], "no button" if not meas["buttons"] else
