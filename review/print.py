@@ -788,6 +788,8 @@ def main():
     def row(check, ok, detail):
         rows.append((check, "pass" if ok is True else ("fail" if ok is False else ok), detail))
     defaults_used = [x for x in ("finished size", "bleed", "safe area", "file format") if x not in from_spec]
+    if booth:
+        row("Design team check", "look", "required for every booth before it goes to the vendor (guidelines/print/booths.md section 1)")
     if fmt.get("status") == "in-progress":  # large format (guidelines/print/, visual designer, 2026-11-20)
         row("Format", "look", f"{fmt['name']} is in progress: large-format rules aren't settled. Treat this as a test and have a designer check it")
     row("Printer's spec", True if not defaults_used else "look",
@@ -1006,8 +1008,10 @@ def main():
                "delivered (guidelines/print/ section 5). Never plain-resize it. " + TOPAZ]
     if color_note and "Converted" not in color_note and not rgb_only:
         md += ["", color_note]
+    # Booths: the design team checks every one before the vendor (booths.md section 1, visual designer, 2026-12-15).
+    design_check = booth.get("review", {}).get("designCheck", {}).get("$value") if booth else None
     md += ["", "Brand checks: `python3 review/check.py " + os.path.join(a.out, f"{name}-full.json") + "`.",
-           "Suggested: have a designer check the proof before it goes to the printer."]
+           f"**{design_check}**" if design_check else "Suggested: have a designer check the proof before it goes to the printer."]
     open(os.path.join(a.out, f"{name}-print.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
     srv.shutdown()

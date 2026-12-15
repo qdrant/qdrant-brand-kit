@@ -4,7 +4,7 @@ This repo is the Qdrant brand system: the rules and materials for **creatives** 
 
 ## Making a creative
 
-**Booths?** Read only [`guidelines/print/booths.md`](guidelines/print/booths.md), its `booths.tokens.json` and what it links to. None of this page's questions are asked, and only its Never list applies (visual designer, 2026-11-27; Never list 2026-12-09).
+**Booths?** Read only [`guidelines/print/booths.md`](guidelines/print/booths.md), its `booths.tokens.json` and what it links to. None of this page's questions are asked, and only its Never list applies (visual designer, 2026-11-27; Never list 2026-12-09). Every booth goes to the design team before the vendor, with the warning in `booths.md` section 1 (2026-12-15).
 
 **Stickers?** Read only [`guidelines/print/stickers.md`](guidelines/print/stickers.md), its `stickers.tokens.json` and what it links to, and build with [`review/sticker/`](review/sticker/). Nothing else on this page applies, and none of its questions are asked (visual designer, 2026-11-27).
 

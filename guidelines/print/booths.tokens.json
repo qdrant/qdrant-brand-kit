@@ -72,7 +72,7 @@
     "$description": "Only when the spec names no profile (same exception and files as stickers): downloaded at run time, never stored in the repo (visual designer, 2026-12-09). The proof says which was used"
   },
   "fileName": { "$value": "{event}_{piece}_{w}x{h}mm.pdf", "$description": "When the vendor's spec has no naming rule; the vendor's rule wins (visual designer, 2026-12-09)" },
-  "review": { "firstBooths": { "$value": 5, "$description": "The agent asks the requester to have a designer check the proof for the first five booths, then only for a new vendor or a 👀 (visual designer, 2026-12-09)" } },
+  "review": { "designCheck": { "$value": "⚠️ Before this goes to the vendor, send the proof and the PDF to the design team for a check. Gradients, grain and print color can't be judged on a screen or an office printer.", "$description": "Every booth goes to the design team before the vendor: the agent shows this line at the start and when it delivers, and print.py adds it to the check report (visual designer, 2026-12-15; replaces a designer check on the first five booths only, 2026-12-09)" } },
   "safe": { "$value": "spec", "$description": "From the vendor's spec. Not a blocker when it's missing: the print margin keeps content inside and the checks mark it 👀 (visual designer, 2026-12-09; replaces asking the vendor)" },
   "spec": { "$value": "required", "$description": "The vendor's spec sheet, attached by the requester (usually field marketing). Without it the agent asks again and doesn't start: no booth from defaults (visual designer, 2026-12-09)" }
 }
