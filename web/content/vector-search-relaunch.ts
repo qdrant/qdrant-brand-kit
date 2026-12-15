@@ -291,9 +291,9 @@ export const engineLayers = [
   // (Neil, Dec 11, 00:06:41): Indexes say "on GPUs", no vendor list; about how it was built; Gridstore goes to research
   { title: "Indexes", heading: "Filterable HNSW Indexes With GPU-Accelerated Builds", text: "Qdrant indexes dense vectors with filterable HNSW, its own version of HNSW for filtered search. Sparse vectors get an index of their own, similar to an inverted index. Qdrant can build the graph on GPUs, self-hosted or on Qdrant Cloud clusters on AWS.", link: { label: "Learn More About Indexing", href: "/documentation/manage-data/indexing/" } },
   // (Neil, Dec 11, 00:09:24): no TurboQuant name here, readers meet it later; no "replaced RocksDB", that is history
-  { title: "Storage", heading: "Storage Sized to Your Memory Budget, Built on Gridstore", text: "Store vectors compressed up to 32x, in a fraction of the RAM float32 vectors take. Qdrant keeps payloads and sparse vectors in Gridstore, its own custom key-value store. Choose where each part lives with memory tiers: compressed vectors in RAM, originals on disk.", link: { label: "Learn More About Memory Tiers", href: "/documentation/ops-configuration/memory-tiers/" } },
+  { title: "Storage", heading: "Storage Sized to Your Memory Budget",  /* (Meina and Daniel, Dec 11 Slack, post-merge): Gridstore is named in the text */ text: "Store vectors compressed up to 32x, in a fraction of the RAM float32 vectors take. Qdrant keeps payloads and sparse vectors in Gridstore, its own custom key-value store. Choose where each part lives with memory tiers: compressed vectors in RAM, originals on disk.", link: { label: "Learn More About Memory Tiers", href: "/documentation/ops-configuration/memory-tiers/" } },
   // (Neil, Dec 11, 00:10:38): "store vectors compressed to 32x"; payloads and sparse vectors in Gridstore, our own store
-  { title: "Rust Core", heading: "A Rust Engine With a Small Memory Footprint", text: "Qdrant uses Rust for memory safety and full control over the stack and heap. The same Qdrant engine compiles into a server binary and, as Qdrant Edge, into a library that runs inside your application.", link: { label: "Read Why Qdrant Chose Rust", href: "/blog/why-rust/" } },
+  { title: "Rust Core", heading: "Built in Rust for a Small Memory Footprint",  /* (Meina, Dec 14; Neil and Daniel asked for a change post-merge): noun-led, avoids "keeps" */ text: "Qdrant uses Rust for memory safety and full control over the stack and heap. The same Qdrant engine compiles into a server binary and, as Qdrant Edge, into a library that runs inside your application.", link: { label: "Read Why Qdrant Chose Rust", href: "/blog/why-rust/" } },
   // (Neil, Dec 11 Slack): "Storage layer should say 'its own *custom* key-value store'": added "custom"
   // (articles/qdrant-internals: "Introducing Gridstore: Qdrant's Custom Key-Value Store").
   // (Neil, Dec 11 Slack): "Can we point to something else besides 'Qdrant Edge' for Rust Core? Okay if not": link
@@ -420,8 +420,10 @@ export const blendDeploy = {
     // (Neil, Dec 11, via Meina): the old heading "Qdrant Cloud Runs on Qdrant's Infrastructure or Yours" was "too loaded";
     // "Our" matches the engine heading's "We". The subline says "lives" so "runs" isn't repeated (line-edits 7).
     // (Neil, Dec 11 Slack, last round): first "Cloud" removed, so the heading covers Serverless and says "Cloud" once.
-    title: "Qdrant Runs in Our Cloud or Yours",
-    description: "On Managed Cloud, Qdrant operates your cluster on AWS, GCP, or Azure. On Hybrid Cloud and Private Cloud, the cluster lives in your own Kubernetes. All three use the same Qdrant Operator.",
+    // (Daniel, Dec 11 Slack, post-merge; Neil and Meina agreed): "Operates" leads into the four subheaders, which are about operations.
+    // The subline now says "runs" so "operates" isn't repeated (line-edits 7).
+    title: "Qdrant Operates in Our Cloud or Yours",
+    description: "On Managed Cloud, Qdrant runs your cluster on AWS, GCP, or Azure. On Hybrid Cloud and Private Cloud, the cluster lives in your own Kubernetes. All three use the same Qdrant Operator.",
     action: { label: "Learn More About Deployment Models", href: "/documentation/shared-responsibility/" },
   },
   items: [

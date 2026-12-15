@@ -69,7 +69,16 @@
       var r = el.getBoundingClientRect();
       return { x: r.left, y: r.top, w: r.width, h: r.height };
     });
-    var info = { masks: cv.querySelectorAll(".qd-pattern-mask").length, canvases: cv.querySelectorAll("canvas").length, boxes: boxes,
+    // CSS gradients (guidelines/print/ section 3, 2026-12-15): on the canvas itself or on an element with no text,
+    // they're painted into the backdrop (class qd-print-gradient) so print.py can smooth them and add grain. One on
+    // an element with text stays vector, and print.py flags it.
+    var gradients = 0, vectorGradients = 0;
+    [cv].concat([].slice.call(cv.querySelectorAll("*"))).forEach(function (el) {
+      if (!/gradient\(/.test(getComputedStyle(el).backgroundImage)) return;
+      if (el === cv || !el.textContent.trim()) { gradients++; if (el !== cv) el.classList.add("qd-print-gradient"); }
+      else vectorGradients++;
+    });
+    var info = { gradients: gradients, vectorGradients: vectorGradients, masks: cv.querySelectorAll(".qd-pattern-mask").length, canvases: cv.querySelectorAll("canvas").length, boothBase: cv.querySelectorAll("canvas.qd-booth-base").length, boxes: boxes,
                  patternFiles: loaded.slice(0, 5), qr: qr, fades: fades };
     var tag = document.getElementById("qd-print-measure");
     if (!tag) { tag = document.createElement("script"); tag.type = "application/json"; tag.id = "qd-print-measure"; document.body.appendChild(tag); }
@@ -80,9 +89,10 @@
   // The backdrop: the canvas color, patterns and faded images. Chrome's PDF export drops or weakens CSS
   // masks (the pattern mask, the image fade), so print.py photographs the backdrop on its own at 300 dpi
   // (&qd-layer=backdrop) and the PDF uses that photo instead. Text, logo and button stay vector on top.
-  var BACK = ".qd-pattern-mask, .qd-image-fade, canvas";
+  var BACK = ".qd-pattern-mask, .qd-image-fade, canvas, .qd-print-gradient";
   function style(css) { var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); }
   if (q.get("qd-layer") === "backdrop") {
+    record();   // marks the gradient elements before they're shown alone
     style(".qd-canvas *{visibility:hidden!important}" +
           ".qd-canvas :is(" + BACK + "), .qd-canvas :is(" + BACK + ") *{visibility:visible!important}");
   }
