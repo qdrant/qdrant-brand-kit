@@ -36,11 +36,15 @@ function layers(ctx: CanvasRenderingContext2D, { p }: Base, t: number) {
   )
   container(ctx, p, s, { x: 40, y: 148, w: 472, h: 128 }, { title: "QDRANT CLUSTER", opacity: at(1.4) })
   nodes(ctx, p, 56, 188, 136, at(1.7))
+  // The chips sit in a row by their own widths, 12 apart like the cards above, so the last one stays inside the frame.
+  let x = 24
   ;[
     [["STORAGECLASS", p.label], "CSI"],
     [["LOAD BALANCER", p.label]],
     [["IMAGE REGISTRY", p.label], "mirrored"],
-  ].forEach((parts, i) => chip(ctx, p, s, parts as [string, string][], 24 + i * 176, 316, { opacity: at(2.2 + i * 0.2) }))
+  ].forEach((parts, i) => {
+    x += chip(ctx, p, s, parts as [string, string][], x, 316, { opacity: at(2.2 + i * 0.2) }) + 12
+  })
   chip(ctx, p, s, [["AIR-GAPPED", p.label], "no Qdrant Cloud connectivity"], 24, 372, { opacity: at(2.9) })
 }
 
