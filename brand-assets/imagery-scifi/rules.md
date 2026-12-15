@@ -2,7 +2,7 @@
 
 - **Base:** dark navy sky with sparse stars outdoors; a dark interior indoors. Never a light or colored background.
 - **One color per image:** indigo, amaranth or teal, as flare leaks entering from the edges. Never two colors in one image.
-- **Ratio:** the target is 60% indigo, 20% amaranth, 20% teal, so indigo is the majority (visual designer, 2026-12-08). It's reached by offering, never by chance: indigo is the default, and amaranth or teal is used only when the person says yes, as [`guidelines/README.md`](../../guidelines/README.md) section 3 says (design lead, 2026-12-09).
+- **Ratio:** the target is 60% indigo, 20% amaranth, 20% teal, so indigo is the majority (visual designer, 2026-12-08). For one image it's reached by offering, never by chance: indigo is the default, and amaranth or teal is used only when the person says yes, as [`guidelines/README.md`](../../guidelines/README.md) section 3 says (design lead, 2026-12-09). In bulk (images for several different creatives in one request), the colors cycle in the order in [`guidelines/README.md`](../../guidelines/README.md) section 2a, with no color question (design lead, 2026-12-15).
 - **Subjects are neutral:** the suit, hardware, planets and rockets are white, grey and black. The color comes only from the light.
 - **Small red lights** on hardware stay red in every colorway.
 - **Photoreal and cinematic:** 35mm camera, always an editorial crop. Any angle: low, eye level, high, wide, profile, close-up, top-down (visual designer, 2026-12-08).

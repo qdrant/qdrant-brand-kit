@@ -31,7 +31,7 @@
       "teal"
     ],
     "default": "indigo",
-    "pick": "Indigo unless the person names amaranth or teal. Claude offers amaranth for pieces that need to grab attention, and teal, and uses either only when the person says yes; the builder never picks them on its own (guidelines/README.md section 3; design lead, 2026-12-09). The visual designer's 60/20/20 target (2026-12-08) is reached by offering them, not by chance.",
+    "pick": "Indigo unless the person names amaranth or teal. Claude offers amaranth for pieces that need to grab attention, and teal, and uses either only when the person says yes; the builder never picks them on its own (guidelines/README.md section 3; design lead, 2026-12-09). The visual designer's 60/20/20 target (2026-12-08) is reached by offering them, not by chance. In bulk (images for several different creatives in one request), Claude cycles the colors in the order in guidelines/README.md section 2a instead of asking, and passes each image's color with --color (design lead, 2026-12-15).",
     "one_per_image": true,
     "flare_phrase": "{color} flare leaks"
   },

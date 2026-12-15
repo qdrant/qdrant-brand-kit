@@ -12,13 +12,16 @@
 // - The styling is not free: the last image is always one style image from the indigo,
 //   amaranth or teal board, and the prompt ends "with <color> flare leaks". Indigo unless the
 //   person says yes to amaranth or teal: the builder never picks them on its own (design lead,
-//   2026-12-09, following guidelines/README.md section 3).
+//   2026-12-09, following guidelines/README.md section 3). In bulk, Claude cycles the colors
+//   60/20/20 in the order in guidelines/README.md section 2a and passes each one with --color
+//   (design lead, 2026-12-15).
 // - On topic only (space, technology, data, vectors), clean and minimal: realistic proportions,
 //   at most three depth layers, few elements.
 // - Always an editorial crop. The angle comes from the request, otherwise it rotates.
 //
 // Options:
-//   --color   indigo (default) | amaranth | teal. Amaranth or teal only when the person said yes
+//   --color   indigo (default) | amaranth | teal. Amaranth or teal only when the person said yes,
+//             or from the bulk color cycle (guidelines/README.md section 2a)
 //   --style   a style ref of the chosen color (picked if left out)
 //   --aspect  16:9 (default), 4:3, 1:1, 4:5, 9:16
 //   --copy    heavy: with --for-text, for title + body + button: the composition smaller and further
