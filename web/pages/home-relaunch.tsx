@@ -11,7 +11,7 @@ import {
   relaunchResults,
   relaunchWhy,
 } from "../content/home-relaunch"
-import { type Menu, footer, menus, navActions } from "../content/site"
+import { footer, menus, navActions } from "../content/site"
 import { queryCode } from "../content/vector-search-relaunch"
 import { Bento } from "../sections/bento"
 import { Cta } from "../sections/cta"
@@ -63,30 +63,7 @@ import { Page } from "../lib/page"
 // logos, flips on click), and without the Hex parts pattern behind the Why Qdrant heading; the hero has the Space
 // pattern instead.
 
-// Serverless goes from Waitlist to Beta on Dec 15.
-const relaunchMenus: Menu[] = menus.map((menu) =>
-  menu.groups
-    ? {
-        ...menu,
-        groups: menu.groups.map((g) => ({
-          ...g,
-          items: g.items.map((item) =>
-            item.tag === "Waitlist" ? { ...item, tag: "Beta" } : item
-          ),
-        })),
-      }
-    : menu
-)
-const relaunchFooter = {
-  ...footer,
-  columns: footer.columns.map((c) => ({
-    ...c,
-    links: c.links.map((l) => ({
-      ...l,
-      label: l.label.replace("(Waitlist)", "(Beta)"),
-    })),
-  })),
-}
+// Serverless is "Waitlist" in the shared menu and footer on every page (PMM, 2026-12-15), so Home uses them as they are.
 
 // The home page (pages/home.tsx) passes nothing: every default below is the home's (design lead, 2026-12-14). The
 // settings are the Home drafts' in the studio's Visuals (studio/app/visuals/home-*), so each keeps its own look; the
@@ -205,7 +182,7 @@ export function HomeRelaunchPage({
       data-web-rails="wide"
     >
       <HeaderCells pattern={headerCells ? (cellPattern ? [cellPattern] : []) : undefined}>
-        <Navbar sticky menus={relaunchMenus} {...navActions} />
+        <Navbar sticky menus={menus} {...navActions} />
         <Hero
           layout="split"
           pattern={heroPattern === "" ? [] : heroPattern ? [heroPattern] : undefined}
@@ -346,7 +323,7 @@ export function HomeRelaunchPage({
         }
         {...relaunchCta}
       />
-      <Footer wordmark={footerWordmark} {...relaunchFooter} />
+      <Footer wordmark={footerWordmark} {...footer} />
     </Page>
   )
 }
