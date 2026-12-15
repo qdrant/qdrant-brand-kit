@@ -165,7 +165,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
   if (layout === "stack") {
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
-        {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
+        {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={header.layout ?? (headerAction ? "split" : undefined)} />)}
                 <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
           {/* axis (proposal, Neil, Dec 11): an arrow up the stack's side with its label, in the foreground color (Neil, Dec 11 polish: "could be white"), bottom row to top row. */}
           <div className={cn(axis && "flex items-stretch gap-3")}>
@@ -313,7 +313,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
 
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing={spacing} id={id} className={className} innerClassName={cn("flex flex-col gap-(--qd-layout-heading-to-content-min)", spacing === "default" && "lg:gap-(--qd-layout-heading-to-content-max)")}>
-      {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
+      {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={header.layout ?? (headerAction ? "split" : undefined)} />)}
       {/* With facts (the benchmarks page's featured benchmark), phones put the chart first (proposal, PMM 2026-12-15,
           a benchmark engineer's review: the result shows on landing): the header, the media, the tabs, then the facts, two to a row. */}
       {facts && facts.length > 0 && (

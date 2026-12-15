@@ -30,6 +30,8 @@ export const reportHref = "#report/opensearch"
 export const featured = {
   header: {
     title: "Qdrant vs OpenSearch for filtered search",
+    // The report button under the title, not pinned beside it (product marketing lead, 2026-12-15).
+    layout: "stacked" as const,
     action: { label: "Read the report", href: reportHref } as Link,
   },
   facts: [
