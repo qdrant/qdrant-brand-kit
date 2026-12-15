@@ -34,7 +34,7 @@ export type WebPage = {
 // deleting both. Add a switch here and it appears in the canvas, the docs and the builder.
 export const styleSwitches = [
   { key: "trialType", label: "Trial type", title: "Headings from 56px in Medium; off shows today's type set", query: ["type", "current"], attr: ["data-web-type", "current"], on: true },
-  { key: "topLight", label: "Top light", title: "Proposal: light from above. A lit top edge on plates, trays and seams, fading at the ends", query: ["toplight", "1"], attr: ["data-web-top-light", "on"], on: false, proposal: true },
+  { key: "topLight", label: "Top light", title: "Proposal: light from above. A lit top edge on plates and trays, fading at the ends", query: ["toplight", "1"], attr: ["data-web-top-light", "on"], on: false, proposal: true },
   { key: "bevel", label: "Bevel", title: "Proposal: cards and trays with cut corners, the hexagon's angle, instead of rounded ones", query: ["bevel", "1"], attr: ["data-web-bevel", "on"], on: false, proposal: true },
 ] as const
 

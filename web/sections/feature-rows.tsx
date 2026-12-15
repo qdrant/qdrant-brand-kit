@@ -25,12 +25,13 @@ export type FeatureRowsProps = SectionProps & {
   // heading, so the heading stands alone as a title, with a rule before the rows.
   closing?: { text: string; action: { label: string; href: string } }
   // How the closing shows (design lead, 2026-12-10, Home A): "card", its line and button on a card beside the heading;
-  // "band", no card: the header in a band from the section's top to the rule before the rows, over headerPattern, the
+  // "band", no card: the header in a band from the section's top to the rows' space, over headerPattern, the
   // heading on the left, its line and button on the right, aligned to the heading's bottom (design lead, 2026-12-11;
   // the line under the heading and the button alone on the right before). Its button marks the center of a ring
   // pattern (data-ring-center). "cell": the band as the page's title cell (lib/header-cell.tsx, a page with
   // HeaderCells; Home D, design lead, 2026-12-11): the heading, line and button laid out as in the band, the cell's
-  // own 64px above and under them and its line at the bottom, and the rows 64px under it.
+  // own 64px above them. With "card" and "cell" the heading is a super-heading, 128px above
+  // the rows, whose own headings read as its children (SectionHeader superHeading, design lead, 2026-12-14).
   closingLayout?: "card" | "band" | "cell"
   headerPattern?: string[]
 }
@@ -56,8 +57,8 @@ export function FeatureRows({ header, rows, start = "media-right", closing, clos
       )}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       {header && closing && closingLayout === "band" && (
-        // The band's space below its text equals the section's above it, 80px at every width, down to the rule over the
-        // rows (design lead, 2026-12-10: top and bottom even; 104px from lg until 2026-12-11).
+        // The band's space below its text equals the section's above it, at every width, down to the rows' space (design
+        // lead, 2026-12-10: top and bottom even; 104px from lg until 2026-12-11; a rule over the rows until 2026-12-14).
         <div
           data-ring-band
           className="relative pb-[calc(var(--qd-layout-section-padding-min)-var(--qd-layout-heading-to-content-min))] lg:pb-[calc(var(--qd-layout-section-padding-min)-var(--qd-layout-heading-to-content-max))]"
@@ -89,6 +90,7 @@ export function FeatureRows({ header, rows, start = "media-right", closing, clos
       )}
       {header && closing && closingLayout === "cell" && (
         <SectionHeader
+          superHeading
           layout="split"
           kicker={header.kicker}
           title={header.title}
@@ -101,7 +103,13 @@ export function FeatureRows({ header, rows, start = "media-right", closing, clos
         />
       )}
       {(header || closing) && closingLayout === "card" && (
-        <div className={cn(header && closing && "grid items-center gap-8 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)")}>
+        // The heading block as a super-heading (web.css, .web-super-heading): on its wrapper, which holds the closing card too.
+        <div
+          className={cn(
+            header && "web-super-heading",
+            header && closing && "grid items-center gap-8 lg:grid-cols-2 lg:gap-(--qd-layout-column-gap)"
+          )}
+        >
           {header && (
             <SectionHeader
               layout={closing ? "stacked" : "split"}
@@ -127,15 +135,12 @@ export function FeatureRows({ header, rows, start = "media-right", closing, clos
           )}
         </div>
       )}
-      {/* Under the rule, the rows start as far from it as the section ends below the last one, so the first diagram sits
-          as far from the rule as the last one from the section's bottom line (design lead, 2026-12-11; 48 and 64px
-          before, which left the first diagram too close to the rule). */}
+      {/* Under the band, the rows start a section's padding below it, as far as the section ends below the last one
+          (design lead, 2026-12-11; under a rule until 2026-12-14). Under a super-heading, its 128px. */}
       <div
         className={cn(
           "web-feature-rows flex flex-col gap-16 lg:gap-24",
-          closing &&
-            closingLayout !== "cell" &&
-            "web-rule web-bleed pt-(--qd-layout-section-padding-min) lg:pt-(--qd-layout-section-padding-max)"
+          closing && closingLayout === "band" && "pt-(--qd-layout-section-padding-min) lg:pt-(--qd-layout-section-padding-max)"
         )}
       >
         {rows.map((row, i) => {

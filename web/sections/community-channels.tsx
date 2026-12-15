@@ -15,7 +15,7 @@ import { heading, type } from "../lib/type"
 export type CommunityChannelsProps = SectionProps & {
   header: HeaderProps
   items: Channel[]
-  // cards: programs on plates in three columns. list: channels as rows in a hairline list, the link on the right.
+  // cards: programs on plates in three columns. list: channels as rows, the link on the right (a hairline list until 2026-12-14).
   layout?: "cards" | "list"
   // The tiles' color: one family for all, or mixed, each item the next family.
   tones?: Tone | "mixed"
@@ -74,7 +74,7 @@ export function CommunityChannels({ header, items, layout = "cards", tones = "mi
           ))}
         </ul>
       ) : (
-        <ul className="web-bleed flex flex-col divide-y divide-(--web-line) border-y border-(--web-line)">
+        <ul className="flex flex-col">
           {items.map((item, i) => (
             <li key={item.title} className="flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-6">
               <ChannelTile item={item} tone={toneFor(i)} />

@@ -31,7 +31,7 @@ export const announcementBar = defineSection<AnnouncementBarProps>({
     rules: [
       "One line on desktop. If it wraps at 1200px, shorten the text.",
       "The link names where it goes (Read the release notes), never Click here.",
-      "It sits on the raised surface, one step from the page, with a hairline below.",
+      "It sits on the raised surface, one step from the page.",
       "The version shows once: when the text names the tag (Qdrant 1.20), the tag takes its place in the line; otherwise it leads it (design lead, 2026-12-01).",
     ],
     anatomy: [

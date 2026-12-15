@@ -16,7 +16,7 @@ import { heading, type } from "../lib/type"
 
 export type SecurityComplianceProps = SectionProps & {
   header: HeaderProps
-  // grid: security features in a hairline cell grid, then the badges and the Trust Center. split: a checklist on
+  // grid: security features in a grid of cards (web.css, .web-grid), then the badges and the Trust Center. split: a checklist on
   // the left, the badges and the Trust Center on the right.
   layout?: "grid" | "split"
   // For grid: each feature with an icon, a title, a line, an optional tag (a tier) and a link.

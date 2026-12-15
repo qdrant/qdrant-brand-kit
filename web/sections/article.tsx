@@ -282,12 +282,12 @@ export function Article({
           style={{ "--web-measure": "none" } as React.CSSProperties}
         >
           <Prose blocks={blocks} size="lead" />
-          {share && share.length > 0 && <Share links={share} className="web-rule pt-6" />}
+          {share && share.length > 0 && <Share links={share} />}
         </article>
         {entries.length > 0 && (
           <aside className="hidden flex-col gap-8 lg:sticky lg:top-8 lg:flex">
             <Contents title={tocTitle} entries={entries} />
-            {share && share.length > 0 && <Share links={share} className="web-rule flex-col pt-6" />}
+            {share && share.length > 0 && <Share links={share} className="flex-col" />}
           </aside>
         )}
       </div>

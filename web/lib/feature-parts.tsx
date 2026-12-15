@@ -18,13 +18,14 @@ export function FeatureTag({ tag, className }: { tag?: string; className?: strin
   )
 }
 
-// Lines after a feature's text, each on a row with a hairline between them, with an optional bold label.
+// Lines after a feature's text, each on its own row, 32px apart (a hairline between them until 2026-12-14), with an
+// optional bold label.
 export function FeaturePoints({ points, className }: { points?: Feature["points"]; className?: string }) {
   if (!points?.length) return null
   return (
     <div className={cn("flex flex-col", className)}>
-      {points.map((p, i) => (
-        <p key={p.label ?? p.text} className={cn(type.body, "py-4 first:pt-0 last:pb-0", i > 0 && "web-rule")}>
+      {points.map((p) => (
+        <p key={p.label ?? p.text} className={cn(type.body, "py-4 first:pt-0 last:pb-0")}>
           {/* A point's text takes Inline's marks, so a point can end on its own link (proposal, PMM, 2026-12-10). */}
           {p.label && <strong className="font-semibold text-foreground">{p.label}</strong>} <Inline text={p.text} />
         </p>

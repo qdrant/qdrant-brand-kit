@@ -54,6 +54,7 @@ export function PageHeader({
 
   return (
     <Section
+      data-web-stars=""
       theme={theme}
       surface={surface}
       pattern={pattern}

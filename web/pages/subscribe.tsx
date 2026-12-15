@@ -7,6 +7,7 @@ import { FeatureGrid } from "../sections/feature-grid"
 import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { PageHeader } from "../sections/page-header"
+import { Page } from "../lib/page"
 
 // The Subscribe page of qdrant.tech (/subscribe/, read 2026-12-02), built from the section library: the sign-up's title
 // and line beside its one-field form, set as the contact section, its form in a tray. The site's astronaut image is
@@ -19,21 +20,16 @@ const subscribeForm: FormSpec = {
 
 export function SubscribePage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <Contact
-        pattern={["space"]}
         title={subscribe.title}
         description={subscribe.description}
         form={subscribeForm}
       />
       {/* The page is the sign-up, so the footer leaves out its own: one sign-up at a time (design lead, 2026-12-09). */}
       <Footer variant="full" {...footer} newsletter={undefined} />
-    </main>
+    </Page>
   )
 }
 
@@ -42,11 +38,7 @@ export function SubscribePage() {
 export function SubscribeConfirmationPage() {
   const { title, description, reading, readMore, cta } = subscribeConfirmation
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <PageHeader layout="simple" title={title} description={description} />
       <FeatureGrid
@@ -55,8 +47,8 @@ export function SubscribeConfirmationPage() {
         appearance="cards"
         marker="none"
       />
-      <Cta layout="centered" {...cta} />
+      <Cta layout="closing" {...cta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

@@ -14,8 +14,9 @@ import { Section, type SectionProps } from "../lib/section"
 import { type } from "../lib/type"
 
 export type LogoCloudProps = SectionProps & {
-  // row: a quiet label above one row of logos. grid: logos in a hairline cell grid that reaches the rails.
-  // wall (kept 2026-12-01): a denser hairline grid of six across whose logos turn to their colors on hover.
+  // row: a quiet label above one row of logos. grid: logos in a grid of cards (web.css, .web-grid; a hairline cell
+  // grid reaching the rails until 2026-12-14). wall (kept 2026-12-01): a denser grid of six across whose logos turn to
+  // their colors on hover.
   // marquee (kept 2026-12-01): one row that drifts slowly sideways, faded at both ends, still on hover and for
   // reduced motion.
   layout?: "row" | "grid" | "wall" | "marquee"

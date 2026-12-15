@@ -1,7 +1,6 @@
 import type * as React from "react"
 
 import { HomeRelaunchPage } from "@qdrant/web/pages/home-relaunch"
-import { DustStars } from "@qdrant/web/visuals/dust-stars"
 
 import { WebBody } from "@/components/web/web-body"
 
@@ -23,42 +22,12 @@ export const metadata = { title: "Home E · Visuals · Qdrant Studio" }
 // exploring). The cells under the titles, with the content, 64px at the top and bottom like the titles' (web.css), and
 // the sections without a title 72px, at every width, by setting the layout's section padding on the page (design lead,
 // 2026-12-11; 64px earlier that day). Its copy is the draft's, not site copy. Sticky
-// parts of the page stop under the studio's 48px top bar. Every radius on it is 4px, a test for this page only
-// (design lead, 2026-12-12).
-// Also a test for this page only (design lead, 2026-12-12; web.css, [data-home-e]): the primary buttons in indigo, the
-// secondary one contrast level lower, no rails or horizontal lines, and the cards' gap 4px. Behind the whole page, a very
-// sparse field of stars in the same dust (visuals/dust-stars.tsx, design lead, 2026-12-12); the wrapper isolates its
-// stacking so the field stays under the page's content.
+// parts of the page stop under the studio's 48px top bar. Its 4px radius, indigo buttons, 8px card gap, missing lines and
+// stars, tests for this page on 2026-12-12, are the website's own since 2026-12-14 (web.css, lib/page.tsx).
 export default function HomeE() {
   return (
-    <div
-      data-home-e=""
-      className="relative isolate"
-      style={
-        {
-          "--web-sticky-top": "3rem",
-          "--qd-layout-section-padding-min": "72px",
-          "--qd-layout-section-padding-max": "72px",
-          // Every radius on the page 4px, as a test for this page only (design lead, 2026-12-12): the radius
-          // primitives and shadcn's names, set here because the names resolve the primitives at the root.
-          "--qd-radius-xs": "4px",
-          "--qd-radius-sm": "4px",
-          "--qd-radius-md": "4px",
-          "--qd-radius-lg": "4px",
-          "--radius": "4px",
-          "--radius-xs": "4px",
-          "--radius-sm": "4px",
-          "--radius-md": "4px",
-          "--radius-lg": "4px",
-          "--radius-xl": "4px",
-          "--radius-2xl": "4px",
-          "--radius-3xl": "4px",
-          "--radius-4xl": "4px",
-        } as React.CSSProperties
-      }
-    >
+    <div style={{ "--web-sticky-top": "3rem" } as React.CSSProperties}>
       <WebBody />
-      <DustStars />
       {/* The hero chart's three.js cube, pulse and framed tabs, tried here first (design lead, 2026-12-10). */}
       <HomeRelaunchPage
         heroInteractive

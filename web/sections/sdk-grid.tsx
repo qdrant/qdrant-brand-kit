@@ -18,7 +18,7 @@ import { tabBarClass, tabClass } from "../lib/tabs"
 export type SdkGridProps = SectionProps & {
   header: HeaderProps
   items: Sdk[]
-  // grid: every library in a hairline cell grid. tabs: one tab per language over its install line.
+  // grid: every library in a grid of cards (web.css, .web-grid). tabs: one tab per language over its install line.
   layout?: "grid" | "tabs"
 }
 

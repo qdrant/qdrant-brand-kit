@@ -25,6 +25,7 @@ import { Stats } from "../sections/stats"
 import { tabClass } from "../lib/tabs"
 import { PrivateOps } from "../visuals/diagrams/styled/private-ops"
 import { DataPrivacyDiagram, PrivateCloudHero } from "../visuals/private-cloud"
+import { Page } from "../lib/page"
 
 // The Qdrant Private Cloud page of qdrant.tech (/private-cloud/, read 2026-11-26), built from the section library like
 // the home page (design lead, 2026-11-26): its copy from content/private-cloud.ts, word for word, and its image redrawn
@@ -34,11 +35,7 @@ export function PrivateCloudPage() {
   // Two mocks for review (2026-12-09): the anonymized use cases alone, or with the how-to-choose block under them.
   const [chooser, setChooser] = React.useState(true)
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <Hero
         layout="centered"
@@ -65,6 +62,6 @@ export function PrivateCloudPage() {
           </button>
         ))}
       </div>
-    </main>
+    </Page>
   )
 }

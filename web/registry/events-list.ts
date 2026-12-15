@@ -6,14 +6,14 @@ export const eventsList = defineSection<EventsListProps>({
   id: "events-list",
   name: "Events list",
   category: "listings",
-  summary: "Upcoming and past events with a date block in mono, the type, title, place and a link out, as rows reaching the rails.",
+  summary: "Upcoming and past events with a date block in mono, the type, title, place and a link out, as rows.",
   file: "events-list",
   component: EventsList,
   variants: [
     {
       id: "list",
       name: "List",
-      description: "The upcoming event and recent past ones as rows reaching the rails (/events/).",
+      description: "The upcoming event and recent past ones as rows (/events/).",
       props: { upcomingTitle: events.upcomingTitle, upcoming: events.upcoming, pastTitle: events.pastTitle, past: events.past },
     },
   ],

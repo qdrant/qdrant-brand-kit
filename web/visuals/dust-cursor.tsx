@@ -14,7 +14,7 @@ import { dustCursor } from "../patterns/explorations/dust"
 // go while it's there. Like a tray it paints only its 4px band and its line, never over what it holds, so a button's
 // fill and text stay as they are; around the pointer its middle is open too. It eases to each new place and size in about a tenth of a second,
 // and fades out when the pointer leaves the page. Reduced motion: it moves at once. It takes no pointer events and sits over the
-// content and the sticky navbar (z-40), so the navbar's links and buttons get it too; only the page's own elements (inside its data-home-b root) count, not the
+// content and the sticky navbar (z-40), so the navbar's links and buttons get it too; only the page's own elements (inside its data-web-page root, lib/page.tsx) count, not the
 // studio's.
 
 // The picked vector's label (design lead, 2026-12-12): its vector to the frame's right, as the footer CTA globe's
@@ -36,9 +36,9 @@ export function DustCursor() {
   React.useEffect(() => {
     const el = frame.current
     if (!el) return
-    const root = el.closest("[data-home-b]")
+    const root = el.closest("[data-web-page]")
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    // on: the pointer is over the page (inside its data-home-b root).
+    // on: the pointer is over the page (inside its data-web-page root).
     const pointer = { x: -100, y: -100, on: false }
     let button: HTMLElement | null = null
     const now = { x: -100, y: -100, w: SIZE, h: SIZE, r: RADIUS, o: 0 }
@@ -121,7 +121,7 @@ export function DustCursor() {
       dustCursor.paused = false
     }
   }, [])
-  // data-web gives it the website's tray variables (and Home E's tray line, [data-home-e] [data-web] in web.css).
+  // data-web gives it the website's tray variables.
   return (
     <>
       <div

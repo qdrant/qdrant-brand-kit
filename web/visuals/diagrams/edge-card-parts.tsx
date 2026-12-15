@@ -3,8 +3,8 @@ import type * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 // The parts the Qdrant Edge page's four "Search Locally, Sync Centrally" cards share (2026-11-26), so they read as
-// one family: a 280 x 210 drawing (4:3) in SVG that follows the theme through the --web-scene-* variables, on a
-// quiet dot grid, with the server and Edge Shards drawn the same way in each, mono 12px labels, indigo connectors
+// one family: a 280 x 210 drawing (4:3) in SVG that follows the theme through the --web-scene-* variables, on the
+// card's plain fill (no dot grid, design lead, 2026-12-14), with the server and Edge Shards drawn the same way in each, mono 12px labels, indigo connectors
 // and amaranth for the one key item. At 280px wide, a label is 12px.
 
 export const W = 280
@@ -30,10 +30,6 @@ export function CardSvg({
       aria-label={label}
       className={cn("relative aspect-[4/3] w-full", className)}
     >
-      <span
-        aria-hidden
-        className="absolute inset-0 bg-[conic-gradient(at_1px_1px,transparent_75%,var(--web-scene-line)_0)] bg-size-[14px_14px] bg-center opacity-50"
-      />
       <svg
         aria-hidden
         viewBox={`0 0 ${W} ${H}`}

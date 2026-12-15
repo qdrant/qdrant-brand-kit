@@ -15,6 +15,7 @@ import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
 import { PageHeader } from "../sections/page-header"
 import { Stats } from "../sections/stats"
+import { Page } from "../lib/page"
 
 // The Customers page of qdrant.tech (/customers/, read 2026-12-02), built from the section library: the header with its
 // kicker and Talk to Sales, the four featured customers as cards (each its logo and result, with no link, as on the
@@ -23,11 +24,7 @@ import { Stats } from "../sections/stats"
 // content/customers.ts, word for word.
 export function CustomersPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <PageHeader layout="simple" {...customersHeader} />
       <Stats
@@ -46,9 +43,11 @@ export function CustomersPage() {
         countLabel={["story", "stories"]}
         items={customerDirectory.items}
       />
-      <Cta layout="centered" {...customersGetStarted} />
+      {/* The contact band before the closing call to action, which closes the page right before the footer, its globe's
+          lower half behind the footer's cards (design lead, 2026-12-14; after it until then). */}
       <Cta layout="band" {...customersContact} />
+      <Cta layout="closing" {...customersGetStarted} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

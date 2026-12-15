@@ -6,14 +6,14 @@ export const newsletter = defineSection<NewsletterProps>({
   id: "newsletter",
   name: "Newsletter",
   category: "forms",
-  summary: "One email field and a Subscribe button, with a title and a line, as a band on hairlines.",
+  summary: "One email field and a Subscribe button, with a title and a line, as a band.",
   file: "newsletter",
   component: Newsletter,
   variants: [
     {
       id: "band",
       name: "Band",
-      description: "The title and line on the left, the field centered in its cell on the right, between hairlines (the footer's copy).",
+      description: "The title and line on the left, the field on the right (the footer's copy).",
       props: { ...content },
     },
   ],

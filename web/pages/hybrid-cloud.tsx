@@ -24,6 +24,7 @@ import {
   HybridAgenticDiagram,
   HybridConsoleCard,
 } from "../visuals/hybrid-cloud"
+import { Page } from "../lib/page"
 
 // The Qdrant Hybrid Cloud page of qdrant.tech (/hybrid-cloud/, read 2026-11-26), built from the section library like
 // the home page (design lead, 2026-11-26): its copy from content/hybrid-cloud.ts and the Hybrid Cloud content the
@@ -31,11 +32,7 @@ import {
 // wide card with its console beside the text, the three small ones under it.
 export function HybridCloudPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       {/* Daniel (2026-12-10): the console screen was a lot to take in above the fold, so the hero is text only, and the
           sections follow his order: why, how it connects, what you get, getting started, customers, FAQ. */}
@@ -93,8 +90,8 @@ export function HybridCloudPage() {
         header={{ title: hybridFaq.title }}
         items={hybridFaq.items}
       />
-      <Cta layout="centered" {...hybridCta} />
+      <Cta layout="closing" {...hybridCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

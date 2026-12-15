@@ -3,7 +3,6 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { CardPatternProvider, PatternLayers } from "../patterns"
-import { Junction } from "./node"
 
 // What every website section accepts, so pages and the page builder can set them the same way on any section
 // (design lead, 2026-11-21). theme: dark or light, or the page's when left out. surface: the background role,
@@ -18,8 +17,8 @@ export type SectionProps = {
   pattern?: string[]
   // A surface pattern inside every card (Plate) of the section.
   cardPattern?: string
-  // Background patterns inside the rails only, the container's column at the section's full height, not the whole
-  // width (design lead, 2026-12-10).
+  // Background patterns in the frame around the container only (the container and --web-rail-gap on each side), at the
+  // section's full height, not the whole width (design lead, 2026-12-10).
   framePattern?: string[]
   id?: string
   className?: string
@@ -35,21 +34,18 @@ const widths = {
 } as const
 
 const spacings = {
-  // 80px on phones, 120px from lg.
+  // The website's section padding, 64px at the top and the bottom (web.css, [data-web]; 80 to 120px until 2026-12-14).
   default: "py-(--qd-layout-section-padding-min) lg:py-(--qd-layout-section-padding-max)",
-  // 80px at every size, the least a section has: CTAs inside a page, logo strips, stats.
+  // The minimum at every size (64px, like default since 2026-12-14): CTAs inside a page, logo strips, stats.
   compact: "py-(--qd-layout-section-padding-min)",
   // None, for the site's chrome (the announcement bar, the navbar).
   none: "",
 } as const
 
 // A page section: the theme and surface, the vertical padding, the side padding (24px on phones, 48px from md),
-// the centered container, and the website's lines (web.css): the rails --web-rail-gap (32px from md; design lead,
-// 2026-12-01) outside the container, a seam at the top
-// and a node where they meet. `lines={false}` leaves them out; `seam={false}` keeps the rails without the seam.
-// `seam="bottom"` puts the nodes on the section's bottom line instead, for a section that draws its own bottom line
-// and sits above the next one (the sticky anchor nav), so its nodes are never under its background; the next
-// section then draws no seam (web.css).
+// no background of its own unless it sets a theme or a surface, so the page is one canvas and the section floats in
+// its space, and the centered container. No lines: space separates sections (design lead, 2026-12-14; rails down the
+// page's sides, a seam at each section's top and a node where they met, from 2026-11-21).
 export function Section({
   theme,
   surface = "default",
@@ -58,8 +54,6 @@ export function Section({
   framePattern,
   width = "content",
   spacing = "default",
-  lines = true,
-  seam = true,
   className,
   innerClassName,
   frame,
@@ -69,11 +63,9 @@ export function Section({
   SectionProps & {
     width?: keyof typeof widths
     spacing?: keyof typeof spacings
-    lines?: boolean
-    seam?: boolean | "bottom"
     innerClassName?: string
-    // A graphic inside the rails, behind the content and cropped by them, like framePattern (Home A's CTA globe,
-    // design lead, 2026-12-10).
+    // A graphic in the frame around the container, behind the content and cropped by it, like framePattern (Home A's
+    // CTA globe, design lead, 2026-12-10).
     frame?: React.ReactNode
   }) {
   return (
@@ -81,9 +73,8 @@ export function Section({
       data-theme={theme}
       data-surface={surface === "default" ? undefined : surface}
       className={cn(
-        "relative overflow-x-clip bg-background px-6 text-foreground md:px-12",
-        lines && seam === true && "web-seam",
-        lines && seam === "bottom" && "web-seam-bottom",
+        "relative overflow-x-clip px-6 text-foreground md:px-12",
+        (theme || surface !== "default") && "bg-background",
         spacings[spacing],
         className
       )}
@@ -97,19 +88,6 @@ export function Section({
         >
           <PatternLayers ids={framePattern} />
           {frame}
-        </div>
-      )}
-      {lines && (
-        <div
-          aria-hidden
-          className="web-rails pointer-events-none absolute inset-y-0 inset-x-0 mx-auto max-w-[calc(var(--qd-layout-content-width)+var(--web-rail-gap)*2)] md:inset-x-4"
-        >
-          {seam && (
-            <>
-              <Junction className={cn("web-node -left-1.5", seam === "bottom" && "web-node-bottom")} />
-              <Junction className={cn("web-node -right-1.5", seam === "bottom" && "web-node-bottom")} />
-            </>
-          )}
         </div>
       )}
       <div className={cn("relative mx-auto w-full", widths[width], innerClassName)}>

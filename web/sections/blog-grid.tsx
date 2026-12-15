@@ -158,16 +158,15 @@ export function BlogGrid({
       pattern={pattern}
       cardPattern={cardPattern}
       id={id}
-      // Posts sit as close to the section's lines as to the rails (design lead, 2026-12-09): a grid of posts with no
-      // header, like the blog's all posts, starts the rails' gap under its top line, and the featured post ends the
-      // rails' gap above the line under it (24px on phones, 32px from md), instead of the section's padding. Like the
-      // rails, which are 1px lines inside that gap, both paddings are 1px less, so the posts sit as far from each line's
-      // near edge as from the rails'.
-      data-padding-top={layout === "grid" && !header ? "rails" : undefined}
-      data-padding-bottom={layout === "featured" ? "rails" : undefined}
+      // The featured post and all posts read as one listing (design lead, 2026-12-09, then between the section's lines
+      // and as close to them as to the rails): a grid of posts with no header, like the blog's all posts, starts the
+      // frame's gap under its top, and the featured post ends the frame's gap above its bottom (24px on phones, 32px
+      // from md), instead of the section's padding, so they're 48 to 64px apart.
+      data-padding-top={layout === "grid" && !header ? "close" : undefined}
+      data-padding-bottom={layout === "featured" ? "close" : undefined}
       className={cn(
-        layout === "grid" && !header && "pt-[calc(var(--web-rail-gap)-1px)] lg:pt-[calc(var(--web-rail-gap)-1px)]",
-        layout === "featured" && "pb-[calc(var(--web-rail-gap)-1px)] lg:pb-[calc(var(--web-rail-gap)-1px)]",
+        layout === "grid" && !header && "pt-(--web-rail-gap) lg:pt-(--web-rail-gap)",
+        layout === "featured" && "pb-(--web-rail-gap) lg:pb-(--web-rail-gap)",
         className
       )}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"

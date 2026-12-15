@@ -8,6 +8,7 @@ import { BenchmarkChart } from "../sections/benchmark-chart"
 import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { PageHeader } from "../sections/page-header"
+import { Page } from "../lib/page"
 
 // The Filtered Search Benchmark page of qdrant.tech (/benchmarks/filtered-search-benchmark/, read 2026-12-02 and
 // 2026-12-05), built from the section library: the page header (the site's heading is empty, so the title is the
@@ -17,11 +18,7 @@ import { PageHeader } from "../sections/page-header"
 // shaped in content/filtered-search-benchmark.ts.
 export function FilteredSearchBenchmarkPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <PageHeader
         layout="simple"
@@ -31,6 +28,6 @@ export function FilteredSearchBenchmarkPage() {
       />
       <BenchmarkChart layout="scatter" {...filteredSearchChart} notes={filteredSearchProse} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

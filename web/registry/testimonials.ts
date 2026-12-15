@@ -29,7 +29,7 @@ export const testimonials = defineSection<TestimonialsProps>({
     {
       id: "metric",
       name: "Quote and result",
-      description: "A customer's quote beside the result it led to, in a hairline grid (Deutsche Telekom).",
+      description: "A customer's quote beside the result it led to, in a grid of cards (Deutsche Telekom).",
       props: { layout: "metric", quotes: [telekomResult.quote], metric: telekomResult.metric },
     },
   ],

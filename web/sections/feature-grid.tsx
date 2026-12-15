@@ -17,7 +17,8 @@ export type FeatureGridProps = SectionProps & {
   header?: HeaderProps
   items: Feature[]
   columns?: 2 | 3 | 4
-  // cards: each feature on a plate. cells: features in a hairline grid, no cards.
+  // cards: each feature on a plate. cells: features in a grid of cards (web.css, .web-grid; a hairline grid until
+  // 2026-12-14).
   // index (kept 2026-12-01): the heading held on the left while the features run down the right as rows of a
   // hairline list, each with its marker, title, text and link on one line, like a spec sheet.
   appearance?: "cards" | "cells" | "index"
@@ -71,8 +72,7 @@ export function FeatureGrid({
             return (
               // The icon and the heading side by side, centered on each other; the description beside them, 48px
               // away, and all of it aligned to the top of the row (design lead, 2026-11-24). On phones the last row
-              // has no line under it: the next section's seam is the list's end, so there'd be two (marketing
-              // designer, 2026-12-01).
+              // has no line under it (marketing designer, 2026-12-01).
               <li
                 key={item.id ?? `${item.title}-${i}`}
                 id={item.id}

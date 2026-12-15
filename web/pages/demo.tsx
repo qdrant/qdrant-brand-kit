@@ -5,6 +5,7 @@ import { FilterableIndex } from "../sections/filterable-index"
 import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { PageHeader } from "../sections/page-header"
+import { Page } from "../lib/page"
 
 // The Demo page of qdrant.tech (/demo/, read 2026-12-02 and 2026-12-05), built from the section library: the title and
 // line, the six demos in the filterable index with the site's one filter (the category), its search and its grid or
@@ -12,11 +13,7 @@ import { PageHeader } from "../sections/page-header"
 // Its copy is in content/demo.ts, word for word.
 export function DemoPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <PageHeader layout="simple" title={demoHeader.title} description={demoHeader.description} />
       <FilterableIndex
@@ -27,8 +24,8 @@ export function DemoPage() {
         countLabel={["demo", "demos"]}
         items={demoItems}
       />
-      <Cta layout="centered" {...demoGetStarted} />
+      <Cta layout="closing" {...demoGetStarted} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

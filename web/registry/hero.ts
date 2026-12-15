@@ -96,7 +96,7 @@ export const hero = defineSection<HeroProps>({
       { part: "Actions", note: "Primary and secondary buttons." },
       { part: "Pills or prompt", note: "Optional: short claims as outline badges, or one line to copy." },
       { part: "Media", note: "Optional: code, or an image the page supplies." },
-      { part: "Proof points", note: "Optional: a hairline, then facts with icons." },
+      { part: "Proof points", note: "Optional: facts with icons, in a plain row." },
     ],
     props: [
       { name: "layout", type: '"centered" | "split" | "wide"', note: "Split puts the media on the right from lg; wide puts it across the container under the heading, with the text and actions beside the title from xl." },

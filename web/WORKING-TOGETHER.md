@@ -174,13 +174,13 @@ All of these are in `web/guidelines.ts` with their dates. A short list, so you k
 
 - **Layout.** A 1200px container with 24px column gaps, on the 4px spacing scale. Pages are built only from the library.
 - **Colors.**
-  - Amaranth is the accent and indigo the second color.
+  - Indigo is the action color (buttons, focus, links); amaranth stays small: the logo, highlights and small marks.
   - Links are indigo (400 on dark, 800 on light).
   - Colors follow the color guidelines' contrast steps by theme.
 - **Icons.** Lucide only, in color and never amaranth, with pixel-perfect lines: 1px up to 18px, 1.5px from 20 to 32px, 2px from 40px.
 - **Lines and material.**
-  - Rails run down each side of the page and seams between sections, with hexagon nodes where they meet.
-  - A hairline grid's lines are one color, inside and out.
+  - No lines between sections: space separates them, and every page floats in space.
+  - Every group of items is cards, 8px apart.
   - Cards are plates, a touch darker than the page's surfaces on dark.
   - A window's dots are a step lighter than their bar, with a very subtle glass.
   - The selected tab has a clear fill.

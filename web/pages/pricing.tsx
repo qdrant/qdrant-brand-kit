@@ -9,6 +9,7 @@ import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
 import { PricingTiers } from "../sections/pricing-tiers"
+import { Page } from "../lib/page"
 
 // The Pricing page of qdrant.tech (/pricing/, read 2026-12-02), built from the section library (design lead,
 // 2026-12-02): the hero, the tiers with the Managed / On-Premise toggle and the calculator line (the calculator itself
@@ -16,13 +17,9 @@ import { PricingTiers } from "../sections/pricing-tiers"
 // in content/conversion.ts, site.ts and pricing.ts.
 export function PricingPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" pattern={["space"]} {...pricingHero} />
+      <Hero layout="centered" {...pricingHero} />
       <PricingTiers
         layout="grid"
         groups={pricingTiers.groups}
@@ -51,8 +48,8 @@ export function PricingPage() {
         header={{ title: pricingFaq.title }}
         items={pricingFaq.items}
       />
-      <Cta layout="centered" {...pricingCta} />
+      <Cta layout="closing" {...pricingCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

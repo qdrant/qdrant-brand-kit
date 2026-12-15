@@ -13,6 +13,7 @@ import { Navbar } from "../sections/navbar"
 import { SignupForm } from "../sections/signup-form"
 import { WithWithout } from "../sections/with-without"
 import { ServerlessHero } from "../visuals/serverless"
+import { Page } from "../lib/page"
 
 // The Qdrant Serverless page of qdrant.tech (/serverless/, read 2026-11-26), built from the section library like the
 // home page (design lead, 2026-11-26): its copy from content/serverless.ts and the Serverless content the library
@@ -20,11 +21,7 @@ import { ServerlessHero } from "../visuals/serverless"
 // waitlist (id "form", where the hero's button goes) has the site's form and nothing beside it to repeat them.
 export function ServerlessPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <Hero
         layout="centered"
@@ -49,6 +46,6 @@ export function ServerlessPage() {
         items={serverlessFaq.items}
       />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

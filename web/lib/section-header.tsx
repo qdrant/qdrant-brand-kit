@@ -37,7 +37,8 @@ export function SectionHeader({
   layout = "stacked",
   as: Heading = "h2",
   cell = true,
-  className,
+  superHeading = false,
+  className: classNameProp,
 }: {
   kicker?: React.ReactNode
   title: React.ReactNode
@@ -50,8 +51,13 @@ export function SectionHeader({
   // cell: on a page with HeaderCells, the block in its title cell (lib/header-cell.tsx); false for a heading that isn't
   // a section's title (a single feature row's). A page's H1 never is one.
   cell?: boolean
+  // superHeading: a heading over content made of headed blocks (the feature rows, each with its own heading), 128px
+  // above it, the sections' gap, instead of 48px, so the headings under it read as its children (web.css,
+  // .web-super-heading; design lead, 2026-12-14).
+  superHeading?: boolean
   className?: string
 }) {
+  const className = cn(superHeading && "web-super-heading", classNameProp)
   const titleClass = cn(Heading === "h1" ? heading.page : heading.section, "text-balance")
   // A left-aligned heading block is one box as wide as its text's reading measure (design lead, 2026-12-01): the
   // kicker, title and description wrap at the same edge. The box sets the lead's 18px so its 52ch is the description's

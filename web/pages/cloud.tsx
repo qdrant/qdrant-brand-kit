@@ -27,6 +27,7 @@ import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
 import type { Tone } from "../lib/tone"
 import { CloudConsoleTab, InfrastructureDiagram } from "../visuals/cloud"
+import { Page } from "../lib/page"
 
 // The Qdrant Managed Cloud page of qdrant.tech (/cloud/, read 2026-11-26), built from the section library like the
 // home page (design lead, 2026-11-26): its copy from content/cloud.ts and the Cloud content the library already
@@ -55,11 +56,7 @@ export function CloudPage() {
     />,
   ]
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       {/* Daniel (2026-12-10): no product screen above the fold; the marketplaces lead the proof row instead. */}
       <Hero
@@ -154,8 +151,8 @@ export function CloudPage() {
         header={{ title: cloudFaq.title }}
         categories={cloudFaq.categories}
       />
-      <Cta layout="centered" {...cloudCta} />
+      <Cta layout="closing" {...cloudCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

@@ -13,19 +13,16 @@ import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
 import { Newsletter } from "../sections/newsletter"
+import { Page } from "../lib/page"
 
 // The Community page of qdrant.tech (/community/, read 2026-12-02), built from the section library (design lead,
 // 2026-12-02): the hero (its visual comes with the hero graphics, a proposal), the programs, the newsletter, what the
 // community says, with their photos, and the closing call to action. Its copy is in content/community.ts.
 export function CommunityPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" pattern={["space"]} {...communityHero} />
+      <Hero layout="centered" {...communityHero} />
       <FeatureGrid
         header={{ title: communityPrograms.title }}
         items={communityPrograms.items}
@@ -38,8 +35,8 @@ export function CommunityPage() {
         header={{ title: communityPosts.title }}
         quotes={communityPosts.quotes}
       />
-      <Cta layout="centered" {...communityCta} />
+      <Cta layout="closing" {...communityCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

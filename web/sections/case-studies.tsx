@@ -90,9 +90,9 @@ export function CaseStudies({ layout = "cards", header, items = [], story, theme
             </div>
             <div className="flex flex-col gap-8">
               {story.metrics && story.metrics.length > 0 && (
-                <dl className="web-cells grid grid-cols-2">
+                <dl className="grid grid-cols-2 gap-8">
                   {story.metrics.map((m) => (
-                    <div key={m.label} className="flex flex-col-reverse gap-1 px-4 py-5 first:pl-0">
+                    <div key={m.label} className="flex flex-col-reverse gap-1">
                       <dt className={cn(type.xsmall, "font-mono uppercase")}>{m.label}</dt>
                       <dd className="font-mono text-3xl tracking-tight text-foreground tabular-nums">{m.value}</dd>
                     </div>

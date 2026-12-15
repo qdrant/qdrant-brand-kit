@@ -175,7 +175,8 @@ export const closingCta = {
 }
 
 export const footer = {
-  tagline: "High-Performance Vector Search",
+  // The status page's link beside the copyright, with Qdrant's live status (design lead, 2026-12-12; lib/status-link.tsx).
+  status: { href: "https://status.qdrant.io/" },
   columns: [
     {
       title: "Product",

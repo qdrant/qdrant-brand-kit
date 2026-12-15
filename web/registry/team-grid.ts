@@ -19,7 +19,7 @@ export const teamGrid = defineSection<TeamGridProps>({
     {
       id: "compact",
       name: "Compact rows",
-      description: "The same team in a hairline grid, a small round photo beside each name, for a longer list.",
+      description: "The same team in a grid of cards, a small round photo beside each name, for a longer list.",
       props: { header: { title: leadership.title }, people: leadership.people, layout: "compact" },
     },
   ],

@@ -23,9 +23,9 @@ const ranks = [
   { cols: "grid-cols-1 md:grid-cols-4", count: 4, filler: "hidden md:grid", cell: "h-24", name: "text-lg", logo: { area: 1600, max: 32 } },
 ]
 
-// An event's sponsors grouped by tier (2026-11-21): each tier a mono label over a hairline cell grid, the cells
+// An event's sponsors grouped by tier (2026-11-21): each tier a mono label over a grid of cards, the cards
 // larger for higher tiers. Logos are never redrawn, in one muted color that follows the theme; a sponsor without one
-// shows its name as text. The empty cells that complete a row hold an open slot, "Your logo", linked to the
+// shows its name as text. The empty cards that complete a row hold an open slot, "Your logo", linked to the
 // heading's action when there is one (design lead, 2026-12-05).
 export function SponsorTiers({ header, tiers, theme, surface, pattern, cardPattern, id, className }: SponsorTiersProps) {
   const action = header?.action ? (

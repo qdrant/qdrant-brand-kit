@@ -15,7 +15,7 @@ export const partnerDirectory = defineSection<PartnerDirectoryProps>({
     {
       id: "grouped",
       name: "Grouped by category",
-      description: "Cloud, implementation and resell partners, each category in its own row, its partners in hairline cells (Partners).",
+      description: "Cloud, implementation and resell partners, each category in its own row, its partners in cards (Partners).",
       props: { header, groups: directory.groups },
     },
   ],
@@ -26,7 +26,7 @@ export const partnerDirectory = defineSection<PartnerDirectoryProps>({
     rules: [
       "Categories and their order as the site has them.",
       "A partner's logo stands in place of its name (design lead, 2026-12-05; above it until then), from the brand logo library (content/brand-logos.ts, design lead, 2026-12-02), in one color at an even optical size in a 40px row; a partner without a file there shows its name in the same row. A logo that's a symbol alone (Azure's, Airnauts') keeps the name beside it. Never redraw a logo.",
-      "One layout (design lead, 2026-12-05): each category a row between the page's lines, its title and line on the left, its partners in hairline cells in two columns on the right, never cards. The cells reach the right rail and the row's lines above and below, and the last row sits on the section's bottom line; on phones they reach both rails under the title.",
+      "One layout (design lead, 2026-12-05): each category a row, its title and line on the left, its partners in two columns on the right, under the title on phones. The partners are cards, the cards' gap apart (hairline cells between the page's lines until 2026-12-14).",
       "A partner links out only where the site does. Its line is the site's first full sentence.",
     ],
     anatomy: [

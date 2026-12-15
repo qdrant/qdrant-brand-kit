@@ -4,8 +4,8 @@ import type * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
-// A node (design lead, 2026-11-22): the small hexagon where the website's lines meet, and the mark before a kicker, a step
-// or a tab. It stands like the logo's brandmark, a point at the top and the bottom, 7 by 8px. Every node is filled
+// A node (design lead, 2026-11-22): the small hexagon on a line in the content (steps, a timeline), and the mark before
+// a step or a tab. It stands like the logo's brandmark, a point at the top and the bottom, 7 by 8px. Every node is filled
 // in indigo (design lead, 2026-12-02; hollow until then), so a line under it stops at its edge.
 // In a list with a current item (vertical tabs, a changelog), the others are `quiet`: filled in a softer indigo.
 // A kicker leads with the Cube instead (below). Its colors are in styles/web.css (.web-hex).
@@ -56,7 +56,7 @@ export function Cube({ className }: { className?: string }) {
 
 // A node as a stop on a line that connects cards or parts (design lead, 2026-12-01): the line runs to each side and
 // stops --web-node-gap (8px, styles/web.css) short of the node, the same on both sides, so the node never touches
-// it. Every connector with a node uses this; the page's own lines (rails, seams, timelines) keep their nodes on them.
+// it. Every connector with a node uses this; a timeline's own line keeps its nodes on it.
 export function LinkNode({ vertical, className }: { vertical?: boolean; className?: string }) {
   const line = cn("flex-1 bg-(--web-line-strong)", vertical ? "w-px" : "h-px")
   return (
@@ -68,26 +68,5 @@ export function LinkNode({ vertical, className }: { vertical?: boolean; classNam
       <Node />
       <span className={line} />
     </span>
-  )
-}
-
-// Where a seam meets the rails, at the outer edges of a section (design lead, 2026-11-24): the corners the two lines
-// make are filled with curves in the lines' own color, so the lines widen into a four-point star where they cross.
-// Each corner is its own shape, drawn beside the 1px lines and never over them (the lines are translucent, so an
-// overlap would read darker), with its curve tangent to both lines, so the points are sharp. 11 by 11px, centered on
-// the crossing; the lines run through x and y 5 to 6. The upper or lower pair is left out where its line stops
-// (styles/web.css), so a line that ends at the seam gets only the corners it has.
-export function Junction({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 11 11" className={cn("web-star block size-[11px] shrink-0 overflow-visible", className)}>
-      <g className="web-star-up">
-        <path d="M5 0Q4.4 4.4 0 5H5Z" />
-        <path d="M6 0Q6.6 4.4 11 5H6Z" />
-      </g>
-      <g className="web-star-down">
-        <path d="M5 11Q4.4 6.6 0 6H5Z" />
-        <path d="M6 11Q6.6 6.6 11 6H6Z" />
-      </g>
-    </svg>
   )
 }

@@ -33,7 +33,7 @@ export const sponsorTiers = defineSection<SponsorTiersProps>({
     ],
     anatomy: [
       { part: "Heading", note: "Optional: kicker, title, a line and an action." },
-      { part: "Tier", note: "A mono label over a hairline cell grid." },
+      { part: "Tier", note: "A mono label over a grid of cards." },
       { part: "Sponsor", note: "A logo, or the name as text, centered in its cell." },
       { part: "Open slot", note: "A dashed \"Your logo\" in the row's empty cells." },
     ],

@@ -141,7 +141,7 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
         }
       />
       <PhoneColumns columns={columns} groups={groups} actions={actions} className={wide ? "lg:hidden" : "md:hidden"} />
-      <div className={cn("hidden overflow-x-auto border-y border-(--web-line) web-bleed", wide ? "lg:block" : "md:block", sticky && "lg:overflow-visible")}>
+      <div className={cn("hidden overflow-x-auto", wide ? "lg:block" : "md:block", sticky && "lg:overflow-visible")}>
         <table className={cn("w-full border-collapse text-left", layout === "versus" ? "min-w-[820px]" : "min-w-[640px]")}>
           <thead className={cn(sticky && "lg:sticky lg:top-0 lg:z-10")}>
             <tr className="border-b border-(--web-line-strong) bg-background">

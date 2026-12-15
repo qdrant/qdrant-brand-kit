@@ -7,6 +7,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { Plate } from "@qdrant/web/lib/plate"
 import { Section } from "@qdrant/web/lib/section"
 import { getPattern } from "@qdrant/web/patterns"
+import { DustStars } from "@qdrant/web/visuals/dust-stars"
 
 import { decodeMix, getPageExploration, getWorld, renderedKeys, worldPage, worlds } from "./page-explorations"
 import { webPageComponents } from "./web-page-components"
@@ -114,7 +115,7 @@ function FrameContent() {
     const keys = renderedKeys(world)
     const send = () => {
       const base = el.getBoundingClientRect().top
-      const sections = [...el.children].map((c, i) => {
+      const sections = [...el.children].slice(0, keys.length).map((c, i) => {
         const r = c.getBoundingClientRect()
         return { key: keys[i] ?? "", top: r.top - base, height: r.height }
       })
@@ -127,7 +128,7 @@ function FrameContent() {
     return () => ro.disconnect()
   }, [key, mixWorld, liveMix])
   // A style can bring room under a section's content (its pad, 2026-11-27), as the Explorations' frames add it: set
-  // on that section's own element, since a wrapper would break the seams' :first-child and next-sibling rules.
+  // on that section's own element, since a wrapper would break the sections' next-sibling rules.
   React.useLayoutEffect(() => {
     const el = root.current
     if (!mixWorld || !el) return
@@ -189,7 +190,7 @@ function FrameContent() {
         data-context="marketing"
         data-theme={pageTheme}
         {...styleAttrs}
-        className="min-h-svh bg-background text-foreground"
+        className="relative isolate min-h-svh bg-background text-foreground"
       >
         {page?.blocks.length ? (
           page.blocks.map((block: Block) => (
@@ -212,6 +213,7 @@ function FrameContent() {
             Add sections from the library on the left.
           </p>
         )}
+        <DustStars />
       </div>
     )
   }
@@ -233,11 +235,13 @@ function FrameContent() {
         data-theme={theme}
         data-web-pattern-tone={params.get("pattern-tone") ?? undefined}
         {...styleAttrs}
-        className="bg-background text-foreground"
+        className="relative isolate bg-background text-foreground"
       >
         {page?.blocks.map((block, i) => (
           <RenderBlock key={i} block={{ ...block, uid: `page-${i}` }} />
         ))}
+        {/* The space behind the page, as on the website (web/lib/page.tsx); last, so the sections keep their indexes. */}
+        <DustStars />
       </div>
     )
   }
@@ -341,9 +345,11 @@ function FrameContent() {
       data-theme={theme}
       data-web-pattern-tone={params.get("pattern-tone") ?? undefined}
       {...styleAttrs}
+      // A section floats in space, like every page (design lead, 2026-12-14; web/lib/page.tsx): the stars behind it, in
+      // a root that isolates its stacking so they stay under it.
       className={cn(
-        "bg-background text-foreground",
-        room > 0 && "[&_section:has(>.web-pattern)_.web-rule:last-child]:mt-(--pattern-room)",
+        "relative isolate bg-background text-foreground",
+        room > 0 && "[&_section:has(>.web-pattern)>div:last-child>:last-child]:mt-(--pattern-room)",
         pad > 0 && "[&_section:has(>.web-pattern)]:pb-(--pattern-pad)!"
       )}
       style={
@@ -356,6 +362,7 @@ function FrameContent() {
       }
     >
       <RenderBlock block={block} />
+      <DustStars />
     </div>
   )
 }

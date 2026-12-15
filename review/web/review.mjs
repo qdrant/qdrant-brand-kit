@@ -103,11 +103,12 @@ function typeProbes() {
 const PROBES = typeProbes()
 
 // The section padding, from primitives/spacing/spacing.css.
+// The website's section padding, set on [data-web] in web/styles/web.css from the spacing scale (64px since 2026-12-14).
 function sectionPadding() {
-  const css = read("primitives/spacing/spacing.css")
-  const v = (n) => Number(css.match(new RegExp(`--qd-layout-section-padding-${n}:\\s*(\\d+)px`))?.[1])
+  const css = read("web/styles/web.css")
+  const v = (n) => Number(css.match(new RegExp(`--qd-layout-section-padding-${n}:\\s*var\\(--qd-spacing-(\\d+)\\)`))?.[1])
   const min = v("min"), max = v("max")
-  if (!min || !max) fail("Couldn't read --qd-layout-section-padding-min/max from primitives/spacing/spacing.css")
+  if (!min || !max) fail("Couldn't read --qd-layout-section-padding-min/max from web/styles/web.css")
   return { min, max }
 }
 const PADDING = sectionPadding()
@@ -472,17 +473,15 @@ function checks(r) {
     else if (!/mona/i.test(fam)) add("fonts", "warn", null, `${n} text element(s) in "${fam}", not a Mona Sans face`)
   }
 
-  // Section padding: 80px minimum (spacing.css), 120px maximum. Chrome (the navbar, bars, the footer's bottom) is left
-  // out; cells set on the section's line, and a side marked data-padding-top or -bottom="rails" (the blog's posts), are
-  // the rules' exceptions.
+  // Section padding: the website's 64px (web.css). Chrome (the navbar, bars, the footer's bottom) and the hero (its own
+  // spacing) are left out; the sides the rules set apart (measure.mjs, exemptTop and exemptBottom) are the exceptions.
   for (const s of m.sections) {
-    if (s.kind === "navbar" || s.kind === "bar") continue
+    if (s.kind === "navbar" || s.kind === "bar" || s.kind === "hero") continue
     for (const side of ["top", "bottom"]) {
       if (s.kind === "footer" && side === "bottom") continue
       const v = side === "top" ? s.padTop : s.padBottom
       if (v >= PADDING.min && v <= PADDING.max) continue
-      if (v === 0 && (side === "top" ? s.flushTop : s.flushBottom)) continue // "Cells sit on a section's lines"
-      if (side === "top" ? s.railsTop : s.railsBottom) continue // data-padding-top/bottom="rails": "The blog's posts sit as close to their lines as to the rails"
+      if (side === "top" ? s.exemptTop : s.exemptBottom) continue
       if (v > PADDING.max) add("padding", "warn", s.index, `${side} padding over ${PADDING.max}px`, `${v}px`)
       else add("padding", "fail", s.index, `${side} padding under ${PADDING.min}px`, `${v}px`)
     }
@@ -629,9 +628,9 @@ function markdown(ctx, findings, renders) {
   L.push("## What the checks can't judge", "")
   L.push("Look at the section images (`sections/`) against `web/guidelines.ts` for these; `.claude/agents/web-reviewer.md` does it:", "")
   for (const s of [
-    "Composition: hierarchy, alignment to the 1200px container, 40–64px between a heading block and its content, cards 16px apart, grids collapsing to one column on phones.",
-    "Lines and material: rails, seams, hexagon nodes and four-point junctions where they should be; cards as plates; media in trays; a visual's frame hugging it.",
-    "Color by eye: amaranth only on the primary button, highlights and small marks; indigo on nodes, links and active states; no flat fill behind text; dark and light pages telling the same story.",
+    "Composition: hierarchy, alignment to the 1200px container, 128px between sections, 48px between a heading block and its content (128px under a super-heading), cards 8px apart, grids collapsing to one column on phones.",
+    "Lines and material: no rails, seams or rules between or across sections, the page's stars behind every section; every group of items as cards (plates); media in trays; a visual's frame hugging it.",
+    "Color by eye: indigo on buttons, nodes, links and active states; amaranth only for the logo, highlights and small marks; no flat fill behind text; dark and light pages telling the same story.",
     "Icons: Lucide, on tinted tiles, never amaranth; menu icons bare; 1, 1.5 or 2px lines.",
     "Diagrams and visuals: drawn, not placeholders or photos; labels mono 12px (10px small); one key result marked.",
     "Content: copy word for word from the content files; no invented names, dates or links.",

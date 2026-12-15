@@ -8,14 +8,14 @@ export const pricingTiers = defineSection<PricingTiersProps>({
   id: "pricing-tiers",
   name: "Pricing tiers",
   category: "pricing",
-  summary: "The plans side by side in a hairline grid, with a toggle between groups, or wide cards for enterprise options.",
+  summary: "The plans side by side in a grid of cards, with a toggle between groups, or wide cards for enterprise options.",
   file: "pricing-tiers",
   component: PricingTiers,
   variants: [
     {
       id: "grid",
       name: "Tier grid",
-      description: "Free, Standard and Premium split by hairlines, with the Managed / On-Premise toggle (Pricing).",
+      description: "Free, Standard and Premium as cards side by side, with the Managed / On-Premise toggle (Pricing).",
       props: {
         layout: "grid",
         header: { title: content.title, description: content.description, action: content.action, secondaryAction: content.secondaryAction },
@@ -36,7 +36,7 @@ export const pricingTiers = defineSection<PricingTiersProps>({
     ],
     rules: [
       "Price lines exactly as the site writes them. Never a number for the layout.",
-      "Tiers are split by hairlines, not floating cards. One tier is highlighted: an indigo mark on its top edge and the primary button; the rest have secondary buttons, even one to sign up or contact us (design lead, 2026-12-04).",
+      "Tiers are cards side by side, the cards' gap apart (split by hairlines until 2026-12-14). One tier is highlighted: an indigo mark on its top edge and the primary button; the rest have secondary buttons, even one to sign up or contact us (design lead, 2026-12-04).",
       "Feature checks are small teal marks, the sign of success (design lead, 2026-12-04); no other icons.",
       "In the grid, every tier's button sits on one line, and its list starts on one line, whatever the text above (design lead, 2026-12-04).",
       "The toggle shows only with two or more groups.",

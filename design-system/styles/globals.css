@@ -102,7 +102,8 @@
    website and anything else for brand or marketing put data-context="marketing" on their root (a website page
    has it next to data-web); data-context="product" switches a piece back inside it, like a Console screen on a
    web page. Declared only on :root and the contexts, so a [data-theme] section inside a context keeps that
-   context's accent. Creatives don't load this file: their button takes amaranth from components/button.css. */
+   context's accent. Creatives don't load this file: their button takes amaranth from components/button.css. The
+   website sets its marketing context's accent back to indigo, its action color since 2026-12-14 (web/styles/web.css). */
 :root,
 [data-context="product"] {
   --qd-ui-accent: var(--qd-color-secondary);

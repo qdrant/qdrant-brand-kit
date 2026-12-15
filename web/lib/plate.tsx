@@ -7,7 +7,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { PatternLayers, useCardPattern } from "../patterns"
 
 type PlateProps = React.HTMLAttributes<HTMLElement> & {
-  as?: "div" | "li" | "article" | "figure" | "a" | "form" | "section"
+  as?: "div" | "li" | "article" | "figure" | "a" | "form" | "section" | "nav"
   // Link and form attributes, for a card that's a link or a form.
   href?: string
   target?: string

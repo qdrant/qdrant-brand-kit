@@ -163,7 +163,7 @@ export function Hero({
 
   if (layout === "wide") {
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-16">
+      <Section data-web-stars="" theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-16">
         <div className="flex flex-col gap-8">
           {snippetEl && <div className="flex">{snippetEl}</div>}
           <SectionHeader as="h1" layout="split" kicker={kicker} title={title} description={description} actions={actions} className="lg:grid-cols-1 xl:grid-cols-[3fr_2fr] xl:gap-x-(--web-split-gap)" />
@@ -178,11 +178,11 @@ export function Hero({
   if (centered) {
     return (
       <Section
+        data-web-stars=""
         theme={theme}
         surface={surface}
         pattern={pattern}
         cardPattern={cardPattern}
-        lines={false}
         id={id}
         className={className}
         innerClassName="flex flex-col items-center gap-10"
@@ -198,7 +198,7 @@ export function Hero({
   }
 
   return (
-    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} lines={false} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-24">
+    <Section data-web-stars="" theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-12 lg:gap-24">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-x-(--web-split-gap) *:min-w-0">
         <div className="flex flex-col items-start gap-6">
           {snippetEl}

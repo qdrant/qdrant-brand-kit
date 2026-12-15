@@ -1768,11 +1768,6 @@ function field(ctx, p, s, w, h, t = 0) {
   switch (s.field) {
     case "none":
       break;
-    case "dots":
-      ctx.fillStyle = alpha(p.line, dark ? 0.55 : 0.7);
-      for (let x = 8; x < w; x += 16)
-        for (let y = 8; y < h; y += 16) ctx.fillRect(x, y, 1, 1);
-      break;
     case "grid":
       ctx.strokeStyle = alpha(p.grid, dark ? 0.9 : 1);
       ctx.lineWidth = 1;
@@ -4390,10 +4385,12 @@ var diagramStyles = [
     id: "plated",
     name: "Plated",
     theme: "Modern",
-    description: "Machined plates on a grid of 1px squares: containers lit from above with a soft shadow, dot ports, filled chips, curves with dots running along.",
+    description: "Machined plates on a plain field: containers lit from above with a soft shadow, dot ports, filled chips, curves with dots running along.",
     from: "Railway, Laravel Cloud and Supabase's canvases (Mobbin), the design system's Plated variation",
     tone: "indigo",
-    field: "dots",
+    // No grid behind it (design lead, 2026-12-14: no dot grid anywhere; 1px squares every 16px from 2026-12-01, round
+    // dots before).
+    field: "none",
     material: "plate",
     radius: 4,
     // Zones and regions one step rounder than the plates they hold (design lead, 2026-12-01: plates from 8px to 4px).

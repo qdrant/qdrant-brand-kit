@@ -13,7 +13,7 @@ import { Node } from "../lib/node"
 export type ValuesProps = SectionProps & {
   header: HeaderProps
   items: Principle[]
-  // numbered: the items in a hairline grid of cells, each with its number in mono and a short line from the top.
+  // numbered: the items in a grid of cards, each with its number in mono and a short line from the top.
   // icons: the items on plates, each with an icon tile.
   layout?: "numbered" | "icons"
   // The tiles' color in the icons layout: one family for all, or mixed.

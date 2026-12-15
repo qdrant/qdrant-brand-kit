@@ -11,7 +11,7 @@ export const stats = defineSection<StatsProps>({
   file: "stats",
   component: Stats,
   variants: [
-    { id: "cells", name: "Cells", description: "The company's figures in a hairline grid (About).", props: { layout: "cells", items: aboutStats } },
+    { id: "cells", name: "Cells", description: "The company's figures in a grid of cards (About).", props: { layout: "cells", items: aboutStats } },
     {
       id: "results",
       name: "Customer results",

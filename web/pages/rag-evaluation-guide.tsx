@@ -18,13 +18,14 @@ import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
 import { SignupForm } from "../sections/signup-form"
 import { LpDiagram } from "../visuals/lp"
+import { Page } from "../lib/page"
 
 // The RAG evaluation guide's landing page (/rag/rag-evaluation-guide/), reskinned in the new kit (Dec 10 review), in
 // the live page's order: hero, the form, how to evaluate, the stages (the RAG diagram in place of the stages image),
 // why evaluate and the frameworks, what the guide covers, the closing band, the customers' logos. One ask, the download.
 export function RagEvaluationGuidePage() {
   return (
-    <main data-web data-context="marketing" className="bg-background text-foreground">
+    <Page>
       <Navbar login={navActions.login} start={ragGuideAsk} />
       <Hero layout="centered" {...ragGuideHero} primary={ragGuideAsk} />
       <SignupForm
@@ -54,9 +55,10 @@ export function RagEvaluationGuidePage() {
         marker="none"
       />
       <FeatureGrid header={{ title: ragGuideDeepDive.title }} items={ragGuideDeepDive.items} columns={3} appearance="cells" marker="icon" />
-      <Cta layout="centered" {...ragGuideCta} primary={ragGuideAsk} />
+      {/* No globe: the logos and a minimal footer follow, with no cards to hide its lower half (sections/cta.tsx, visual). */}
+      <Cta layout="closing" {...ragGuideCta} primary={ragGuideAsk} visual={null} />
       <LogoCloud layout="marquee" logos={customers.home} />
       <Footer variant="minimal" {...footer} />
-    </main>
+    </Page>
   )
 }

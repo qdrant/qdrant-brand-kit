@@ -47,7 +47,7 @@ export function AnnouncementBar({ tag, text, link, theme, surface = "raised", pa
       pattern={pattern}
       cardPattern={cardPattern}
       spacing="none"
-      lines={false}
+     
       id={id}
       className={className}
       innerClassName="py-2.5"

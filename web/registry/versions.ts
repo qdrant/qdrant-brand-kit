@@ -150,7 +150,8 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   cta: [
-    { version: "1.10", date: "2026-12-11", changes: ["Proposal (PMM, Meina; Neil, Dec 11): the centered layout can take the hero's prompt for agents (snippet), above the title like an eyebrow, 16px from it."] },
+    { version: "2.0", date: "2026-12-14", changes: ["Closing replaces Centered as the default: the home's closing call to action on every page, the text and buttons on the left and Home A's vector globe whole on the right, its lower half behind the footer's cards (design lead, 2026-12-14). visual gives a page's own graphic, or null for none.", "Band: on a card, no longer a row between two hairlines (design lead, 2026-12-14)."] },
+    { version: "1.10", date: "2026-12-11", changes: ["Proposal (PMM and Head of Growth, 2026-12-11): the centered layout can take the hero's prompt for agents (snippet), above the title like an eyebrow, 16px from it."] },
     { version: "1.9", date: "2026-12-10", changes: ["Band: its buttons are the medium 36px one, like every button in the page's content; the large button stays for the centered, panel and command layouts, which close a page (design lead, 2026-12-10)."] },
     { version: "1.8", date: "2026-12-09", changes: ["Centered: an optional command, under the buttons as a line to copy, never a button's label (design lead, 2026-12-09)."] },
     { version: "1.7", date: "2026-12-05", changes: ["The primary button always comes first, on the left, and on top on phones (design lead, 2026-12-05)."] },
@@ -239,6 +240,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   footer: [
+    { version: "3.0", date: "2026-12-14", changes: ["The home's footer on every page (design lead, 2026-12-14): the brand and the link columns in one card, the signup and the badges each in a card under it, then the legal bar, with no lines. The earlier full footer (the brand block beside the columns, a hairline between the badges and the signup) and the ruled one left the library; the tagline went with the brand block.", "Its cards sit 128px under the section above, like any section."] },
     { version: "2.0", date: "2026-12-05", changes: ["Fields are 40px tall instead of 36px, for accessibility, like every field on the website (design lead, 2026-12-05); the Subscribe button beside the field takes its height.", "The signature variant, a proposal, left the library (design lead, 2026-12-05).", "The newsletter is its heading over the email field: its paragraph and its card are gone (design lead, 2026-12-05).", "A hairline at the container's very center splits the badges, on the left under a short mono label, Compliance, from the newsletter, on the right, from the line above to the legal bar's (design lead, 2026-12-05).", "Subscribe is the secondary button, never the primary (design lead, 2026-12-05)."] },
     { version: "1.2", date: "2026-12-03", changes: ["Cards and panels in a plain fill with only their 1px edge: no lighter top and no inner top light.", "Cards' edge in the page's line, the rails' color: the text color at 8% on dark and 9% on light instead of 11% and 10%."] },
     { version: "1.1", date: "2026-11-24", changes: ["A proposed signature variant, off by default: the link columns as cells split by hairlines with the brand block first, then the logo across the whole container, then the legal bar."] },

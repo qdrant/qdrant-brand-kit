@@ -10,7 +10,7 @@ import type { HeaderProps } from "../lib/section-props"
 import { type } from "../lib/type"
 
 export type StatsProps = SectionProps & {
-  // cells: numbers in a hairline grid, or customers' results (a logo or text given) laid out like the cards. cards: a
+  // cells: numbers in a grid of cards (web.css, .web-grid), or customers' results (a logo or text given) laid out like the cards. cards: a
   // customer's result on a plate, with its line. slider: the customers' results as cards in a row that slides, three
   // in view, with two arrow buttons on the heading's right (lib/card-slider.tsx; Home E, design lead, 2026-12-12).
   layout?: "cells" | "cards" | "slider"
@@ -91,7 +91,7 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
       )}
       {layout === "cells" && items.some((item) => item.logo || item.text) ? (
         // Customers' results as cells (design lead, 2026-12-11, Home A: cards and cells alternate down a page): the
-        // cards' logo, result and line in a hairline grid, laid out like the cards (five sit three over two).
+        // cards' logo, result and line in a grid of cards, laid out like the cards (five sit three over two).
         <ul
           className={cn(
             "web-grid grid-cols-1 sm:grid-cols-2",

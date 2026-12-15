@@ -86,7 +86,7 @@ export function Navbar({
       pattern={pattern}
       cardPattern={cardPattern}
       spacing="none"
-      lines={false}
+     
       id={id}
       className={cn(
         "web-navbar overflow-visible border-b border-(--web-line)",

@@ -53,6 +53,7 @@ import { type LedPlanetId, PlanetMoment } from "../visuals/moments"
 import { DustPlanet } from "../visuals/dust-planet"
 import { VectorGlobe } from "../visuals/vector-globe"
 import { HeaderCells } from "../lib/header-cell"
+import { Page } from "../lib/page"
 
 // DRAFT for review (PMM, 2026-12-04): the home page for the Dec 14 relaunch, remocked from the Homepage Brief review
 // (Neil, Daniel, Meina, Dec 3) and Meina and Daniel's 1:1 (Dec 3). Copy from content/home-relaunch.ts (not site copy).
@@ -89,8 +90,6 @@ const relaunchFooter = {
       label: l.label.replace("(Waitlist)", "(Beta)"),
     })),
   })),
-  // The status page's link beside the copyright, with Qdrant's live status (design lead, 2026-12-12; lib/status-link.tsx).
-  status: { href: "https://status.qdrant.io/" },
 }
 
 // heroPattern: the hero's background, Space with the indigo horizon by default (Home A); Home C passes Space with the
@@ -132,8 +131,8 @@ export function HomeRelaunchPage({
   ledPattern?: string
   bandPattern?: string[]
   ctaPattern?: string[]
-  // footerWordmark: the ruled footer's wordmark band (Footer's wordmark); a faint gradient on Home C (design lead,
-  // 2026-12-11).
+  // footerWordmark: the footer's wordmark band (Footer's wordmark): none on the home; a faint gradient on Home C (design
+  // lead, 2026-12-11).
   footerWordmark?: "dots" | "fade" | "dust" | "none"
   // headerCells: every section's title in a cell from rail to rail over the page's LED wall, 64px above and under it,
   // with a line at its bottom (lib/header-cell.tsx; Home D, design lead, 2026-12-11, exploring).
@@ -164,10 +163,8 @@ export function HomeRelaunchPage({
   // design lead, 2026-12-12). "dust-planet": the vector planet in the Planet ring's dust where Home A has its vector
   // globe, the text aligned left as on Home A (Home E, design lead, 2026-12-12).
   ctaVisual?: "none" | "dust-planet"
-  // The closing call to action's globe whole (the home, design lead, 2026-12-14: a polygon object is never cut off; parts
-  // of it may hide behind cards): 20% smaller than Home A's, 640px, its sphere about 10px inside the footer card's side so its
-  // lower half stays behind the card, its middle on the section's bottom so the footer's top edge crosses it at its half, and nothing
-  // clips it, its lower half behind the footer's cards (web.css, .web-cta-whole).
+  // The closing call to action's own graphic, the vector globe whole, as every page has it (the home, design lead,
+  // 2026-12-14; sections/cta.tsx, CtaGlobe), in place of the drafts' cropped globe or planets.
   ctaWhole?: boolean
   // The Enterprise bento's small visuals: in Home A's polygon style, or drawn with the diagram system (Home B, design
   // lead, 2026-12-12; in dust, then in the diagrams' colors on the same HTML parts, earlier that day;
@@ -235,13 +232,10 @@ export function HomeRelaunchPage({
   ]
 
   return (
-    <main
-      data-web
-      data-context="marketing"
-      // The rails 40px from the content on wide screens, on every home (web.css; design lead, 2026-12-10 on Home A,
-      // 2026-12-11 on Home C too).
+    <Page
+      // The frame around the content 40px wide on wide screens, on every home (web.css, --web-rail-gap; design lead,
+      // 2026-12-10 on Home A, 2026-12-11 on Home C too).
       data-web-rails="wide"
-      className="bg-background text-foreground"
     >
       <HeaderCells pattern={headerCells ? [cellPattern].filter(Boolean) : undefined}>
         <Navbar sticky menus={relaunchMenus} {...navActions} />
@@ -354,13 +348,15 @@ export function HomeRelaunchPage({
           globe on the right with the text aligned left (design lead, 2026-12-10). Home D has its hero's LED wall there
           too, and Home C Space, haze in teal (design lead, 2026-12-11). */}
       <Cta
-        layout="centered"
+        layout="closing"
         framePattern={ctaPattern}
         // Home E: the planet isn't cropped at the rails, only at the screen's sides and the section's top and bottom, so
         // more of it shows; the section keeps its height (web.css, .web-cta-full; design lead, 2026-12-12).
-        className={ctaVisual === "dust-planet" ? "web-cta-full" : ctaWhole ? "web-cta-whole" : undefined}
+        className={ctaVisual === "dust-planet" ? "web-cta-full" : undefined}
+        // The home (ctaWhole) takes the CTA's own graphic, the vector globe whole (sections/cta.tsx, CtaGlobe; every
+        // page's since 2026-12-14); the drafts keep theirs.
         visual={
-          ctaVisual === "none" ? undefined : ctaVisual === "dust-planet" ? (
+          ctaVisual === "none" ? null : ctaWhole ? undefined : ctaVisual === "dust-planet" ? (
             // Home E: the dust planet in the CTA's right corner, where Home A has its globe: the sphere about 390px
             // across, its ring running past the rails' right side, in a 1000px by 700px box. 25% larger than first
             // placed, grown toward the bottom right with its top-left edge where it was (its center 39px under the
@@ -395,30 +391,12 @@ export function HomeRelaunchPage({
             // the rails' right side, a fifth of its radius, so a little more than its left half shows, the curve of its
             // edge in view; its top 32px under the section's top line, the rest cropped at the bottom (design lead,
             // 2026-12-10; its center 100px past the rails before).
-            <VectorGlobe
-              upperOnly={ctaWhole}
-              glass={ctaWhole}
-              className={cn(
-                "absolute max-w-none",
-                // Whole: its middle on the section's bottom, so the footer's top edge crosses the globe at its half, and
-                // the sphere's right edge about 10px inside the footer card's side (8 to 16px, design lead, 2026-12-14),
-                // so its lower half stays behind the card. The sphere is 584px of the 640px box, with 28px around it for
-                // the labels; its vectors only on its upper half (upperOnly), so no label shows past the card's side.
-                ctaWhole
-                  ? "top-[calc(100%-320px)] right-[calc(var(--web-rail-gap)-18px)] w-[640px]"
-                  : "top-1 right-0 w-[800px] translate-x-[calc(50%-74px)]"
-              )}
-            />
+            <VectorGlobe className="absolute top-1 right-0 w-[800px] max-w-none translate-x-[calc(50%-74px)]" />
           ) : undefined
         }
         {...relaunchCta}
       />
-      {/* The ruled footer on every home (design lead, 2026-12-11: Home C like Home A; the full one on Home C before). */}
-      <Footer
-        variant="ruled"
-        wordmark={footerWordmark}
-        {...relaunchFooter}
-      />
-    </main>
+      <Footer wordmark={footerWordmark} {...relaunchFooter} />
+    </Page>
   )
 }
