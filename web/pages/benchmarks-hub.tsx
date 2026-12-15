@@ -31,8 +31,8 @@ import { BarPanels, FilterChart, TrafficChart } from "../visuals/benchmarks-hub"
 // Copy in content/benchmarks-hub.ts, charts in visuals/benchmarks-hub.tsx, the report in pages/benchmark-report.tsx.
 export function BenchmarksHubPage() {
   const visuals = [
-    <FilterChart key="filter" />,
     <TrafficChart key="traffic" />,
+    <FilterChart key="filter" />,
     <BarPanels key="cost" panels={costPanels} label="Bar chart of monthly cost per 1,000 QPS. Under 150 ms p99: Qdrant €276, OpenSearch €460. Under 50 ms p99: Qdrant €460, OpenSearch can't reach it." />,
     <BarPanels key="fresh" panels={freshnessPanels} label="Bar chart at 200 updates/s. Time until a new price is searchable, p99: Qdrant 0.4 s, OpenSearch 2.4 s. Search p99 during updates: Qdrant 107 ms, OpenSearch 608 ms." />,
   ]
@@ -41,7 +41,8 @@ export function BenchmarksHubPage() {
       <AnnouncementBar {...conceptNote} />
       <Navbar menus={menus} {...navActions} />
       <PageHeader layout="simple" {...benchmarksHeader} />
-      <AnchorNav items={benchmarksAnchors} sticky />
+      {/* Phones skip the anchor nav so the featured chart shows on landing (proposal, PMM 2026-12-15, Kumar's review). */}
+      <AnchorNav items={benchmarksAnchors} sticky className="max-lg:hidden" />
 
       <FeatureTabs
         id="featured"

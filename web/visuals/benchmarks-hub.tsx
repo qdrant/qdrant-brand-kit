@@ -1,11 +1,12 @@
 import type * as React from "react"
 
 import { type BarPanel, filterRows, trafficRows } from "../content/benchmarks-hub"
+import { type FrontierSeries, singleNodeFrontier } from "../content/single-node-benchmark"
 
 // The benchmarks hub concept's charts (local worktree only, 2026-12-07): plain SVG in the website's variables, sized
 // like a diagram (552px, narrower on phones) so a feature row's plate hugs them. No grid of dots behind a chart (the
-// design system's research: grids behind charts tip over). In a comparison Qdrant is amaranth and the other engine
-// neutral (guidelines.ts, "Charts: Qdrant in amaranth"). Every chart has a legend or direct labels.
+// design system's research: grids behind charts tip over). In a comparison Qdrant is indigo and the other engine
+// neutral (proposal, PMM 2026-12-15: indigo where guidelines.ts says amaranth, for the design lead to decide). Every chart has a legend or direct labels.
 
 const W = 552
 const mono = { fontFamily: "var(--font-mono)" }
@@ -13,7 +14,7 @@ const axis = "var(--web-line-strong)"
 const grid = "var(--web-line)"
 const muted = "var(--muted-foreground)"
 const text = "var(--foreground)"
-const qdrant = "var(--qd-color-amaranth-500)"
+const qdrant = "var(--qd-color-indigo-500)"
 const other = "var(--muted-foreground)"
 const nf = (n: number) => n.toLocaleString("en-US")
 
@@ -119,56 +120,58 @@ export function FilterChart() {
 }
 
 // p99 against the request rate sent, both engines; a hollow point where the engine could not keep up.
+// QPS served against p99 latency (flipped 2026-12-15 after Kumar's review: QPS up the side so Qdrant's curve sits on
+// top, the way a throughput chart reads at a glance). Each point is one target QPS step; hollow means saturated.
 export function TrafficChart() {
   const w = W - 48
   const h = 290
   const left = 48
-  const right = w - 70
-  const y0 = 10
+  const right = w - 78
+  const y0 = 14
   const bottom = h - 44
-  const x = (v: number) => left + (v / 1250) * (right - left)
-  const y = (ms: number) => y0 + (1 - (Math.log10(ms) - 1) / 2) * (bottom - y0)
+  const x = (ms: number) => left + ((Math.log10(ms) - 1) / 2) * (right - left)
+  const y = (qps: number) => bottom - (qps / 1200) * (bottom - y0)
   const engines = ["Qdrant", "OpenSearch"]
   const color = (e: string) => (e === "Qdrant" ? qdrant : other)
   return (
     <ChartBox
       height={h}
-      label="Line chart of p99 latency against target QPS. Qdrant stays under 20 ms to 600 QPS and under 100 ms at 1,000 QPS; OpenSearch sits at 110 to 130 ms and saturates near 770 QPS."
-      legend={[<Key key="q" color={qdrant} label="Qdrant" />, <Key key="o" color={other} label="OpenSearch" />, <Key key="h" color={muted} label="Saturated (served below target QPS)" hollow />]}
+      label="Line chart of QPS served against p99 latency. Qdrant serves 600 QPS at 14 ms p99 and 1,000 QPS at 97 ms; OpenSearch serves 600 QPS at 130 ms and saturates near 770 QPS, where its p99 passes 600 ms."
+      legend={[<Key key="q" color={qdrant} label="Qdrant" />, <Key key="o" color={other} label="OpenSearch" />, <Key key="h" color={muted} label="Saturated (served below target QPS)" hollow />, <span key="n">Up and left is better</span>]}
       table={{ head: ["Engine", "Target QPS", "QPS served", "p99 latency, ms"], rows: trafficRows.map((r) => [r.engine, r.sent, r.served, r.p99]) }}
     >
-      {[10, 20, 50, 100, 200, 500, 1000].map((v) => (
+      {[0, 300, 600, 900, 1200].map((v) => (
         <g key={v}>
-          <line x1={left} x2={right} y1={y(v)} y2={y(v)} stroke={v === 10 ? axis : grid} />
+          <line x1={left} x2={right} y1={y(v)} y2={y(v)} stroke={v === 0 ? axis : grid} />
           <text x={left - 8} y={y(v) + 4} fill={muted} fontSize={10} textAnchor="end" style={mono}>
             {nf(v)}
           </text>
         </g>
       ))}
-      {[0, 400, 800, 1200].map((v) => (
+      {[10, 20, 50, 100, 200, 500, 1000].map((v) => (
         <text key={v} x={x(v)} y={bottom + 18} fill={muted} fontSize={10} textAnchor="middle" style={mono}>
           {nf(v)}
         </text>
       ))}
       <text x={(left + right) / 2} y={h - 6} fill={muted} fontSize={10} textAnchor="middle" style={mono}>
-        TARGET QPS · Y: P99 LATENCY, MS, LOG SCALE
+        P99 LATENCY, MS, LOG SCALE · Y: QPS SERVED
       </text>
       {engines.map((e) => {
         const pts = trafficRows.filter((r) => r.engine === e)
         const last = pts.at(-1)
         return (
           <g key={e}>
-            <polyline points={pts.map((p) => `${x(p.sent)},${y(p.p99)}`).join(" ")} fill="none" stroke={color(e)} strokeWidth={2.25} />
+            <polyline points={pts.map((p) => `${x(p.p99)},${y(p.served)}`).join(" ")} fill="none" stroke={color(e)} strokeWidth={2.25} />
             {pts.map((p) => {
               const sat = p.served < p.sent * 0.98
               return (
-                <circle key={p.sent} cx={x(p.sent)} cy={y(p.p99)} r={4.5} fill={sat ? "var(--background)" : color(e)} stroke={color(e)} strokeWidth={2}>
+                <circle key={p.sent} cx={x(p.p99)} cy={y(p.served)} r={4.5} fill={sat ? "var(--background)" : color(e)} stroke={color(e)} strokeWidth={2}>
                   <title>{`${e}: ${nf(p.sent)} target QPS, ${nf(p.served)} QPS served, p99 latency ${p.p99} ms`}</title>
                 </circle>
               )
             })}
             {last && (
-              <text x={x(last.sent) + 10} y={y(last.p99) + 4} fill={text} fontSize={11}>
+              <text x={x(last.p99) + 10} y={y(last.served) + 4} fill={text} fontSize={11}>
                 {e}
               </text>
             )}
@@ -234,6 +237,100 @@ export function BarPanels({ panels, label }: { panels: BarPanel[]; label: string
           </g>
         )
       })}
+    </ChartBox>
+  )
+}
+
+// The ANN report's Figure 1 (proposal, PMM 2026-12-15): requests per second against precision, one panel per dataset,
+// each engine's best configurations joined by a line. Qdrant in the accent, drawn last so it sits on top; the other
+// engines neutral, told apart by dash pattern and named in the legend.
+const dashes: Record<string, string | undefined> = { Weaviate: undefined, Elasticsearch: "6 3", Redis: "2 3", Milvus: "8 3 2 3" }
+
+function LineKey({ color, label, dash, thick }: { color: string; label: string; dash?: string; thick?: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      <svg aria-hidden width={24} height={8} className="shrink-0">
+        <line x1={0} x2={24} y1={4} y2={4} stroke={color} strokeWidth={thick ? 2.5 : 1.5} strokeDasharray={dash} />
+      </svg>
+      {label}
+    </span>
+  )
+}
+
+function FrontierPanel({ title, series, ox, oy, pw, ph }: { title: string; series: FrontierSeries[]; ox: number; oy: number; pw: number; ph: number }) {
+  const all = series.flatMap((s) => s.points)
+  const xMin = Math.floor(Math.min(...all.map((p) => p[0])) * 50) / 50
+  const yMax = Math.ceil(Math.max(...all.map((p) => p[1])) / 500) * 500
+  const left = ox + 38
+  const right = ox + pw - 6
+  const top = oy + 22
+  const bottom = oy + ph - 22
+  const x = (v: number) => left + ((v - xMin) / (1 - xMin)) * (right - left)
+  const y = (v: number) => bottom - (v / yMax) * (bottom - top)
+  const yTicks = Array.from({ length: yMax / 500 + 1 }, (_, i) => i * 500).filter((v, _, a) => a.length <= 6 || v % 1000 === 0)
+  const xTicks = [xMin, (xMin + 1) / 2, 1]
+  const ordered = [...series].sort((a) => (a.qdrant ? 1 : -1))
+  return (
+    <g>
+      <text x={ox} y={oy + 10} fill={text} fontSize={11} style={mono}>
+        {title}
+      </text>
+      {yTicks.map((v) => (
+        <g key={v}>
+          <line x1={left} x2={right} y1={y(v)} y2={y(v)} stroke={v === 0 ? axis : grid} />
+          <text x={left - 6} y={y(v) + 3} fill={muted} fontSize={9} textAnchor="end" style={mono}>
+            {nf(v)}
+          </text>
+        </g>
+      ))}
+      {xTicks.map((v) => (
+        <text key={v} x={x(v)} y={bottom + 14} fill={muted} fontSize={9} textAnchor={v === 1 ? "end" : v === xMin ? "start" : "middle"} style={mono}>
+          {v.toFixed(2)}
+        </text>
+      ))}
+      {ordered.map((s) => {
+        const color = s.qdrant ? qdrant : other
+        return (
+          <g key={s.engine}>
+            <polyline points={s.points.map((p) => `${x(p[0])},${y(p[1])}`).join(" ")} fill="none" stroke={color} strokeWidth={s.qdrant ? 2.5 : 1.5} strokeDasharray={s.qdrant ? undefined : dashes[s.engine]} strokeLinejoin="round" />
+            {s.qdrant &&
+              s.points.map((p, i) => (
+                <circle key={i} cx={x(p[0])} cy={y(p[1])} r={2.4} fill={color}>
+                  <title>{`${s.engine}: ${nf(p[1])} requests/s at precision ${p[0]}`}</title>
+                </circle>
+              ))}
+          </g>
+        )
+      })}
+    </g>
+  )
+}
+
+export function FrontierChart() {
+  const w = W - 48
+  const gap = 24
+  const pw = (w - gap) / 2
+  const ph = 190
+  const h = ph * 2 + 30
+  const names = Object.keys(singleNodeFrontier)
+  const at95 = (s: FrontierSeries) => Math.max(0, ...s.points.filter((p) => p[0] >= 0.95).map((p) => p[1]))
+  return (
+    <ChartBox
+      height={h}
+      label="Four line charts, one per dataset, of requests per second against precision with 100 parallel clients. At precision 0.95 Qdrant serves the most requests per second on every dataset: 1,261 on dbpedia-openai-1M, 1,502 on deep-image-96, 710 on gist-960, and 873 on glove-100."
+      legend={[
+        <LineKey key="q" color={qdrant} label="Qdrant" thick />,
+        ...Object.keys(dashes).map((e) => <LineKey key={e} color={other} label={e} dash={dashes[e]} />),
+        <span key="n">Up and right is better</span>,
+      ]}
+      table={{ head: ["Dataset", "Engine", "Best requests/s at precision 0.95 or higher"], rows: names.flatMap((n) => (singleNodeFrontier[n] ?? []).map((s) => [n, s.engine, nf(at95(s))])) }}
+    >
+      {names.map((n, i) => (
+        <FrontierPanel key={n} title={n} series={singleNodeFrontier[n] ?? []} ox={(i % 2) * (pw + gap)} oy={Math.floor(i / 2) * (ph + 10)} pw={pw} ph={ph} />
+      ))}
+      <text x={w / 2} y={h - 4} fill={muted} fontSize={10} textAnchor="middle" style={mono}>
+        PRECISION · Y: REQUESTS PER SECOND, 100 CLIENTS
+      </text>
     </ChartBox>
   )
 }

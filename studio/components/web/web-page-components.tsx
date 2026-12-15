@@ -151,7 +151,7 @@ export const webPageComponents: Record<string, Page> = {
     (m) => m.FilteredSearchBenchmarkPage
   ),
   "benchmarks-hub": lazy(
-    () => import("@qdrant/web/pages/benchmarks-hub"),
-    (m) => m.BenchmarksHubPage
+    () => import("@qdrant/web/pages/benchmarks-site"),
+    (m) => m.BenchmarksSite
   ),
 }

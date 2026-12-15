@@ -314,10 +314,12 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing={spacing} id={id} className={className} innerClassName={cn("flex flex-col gap-(--qd-layout-heading-to-content-min)", spacing === "default" && "lg:gap-(--qd-layout-heading-to-content-max)")}>
       {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
+      {/* With facts (the benchmarks page's featured benchmark), phones put the chart first (proposal, PMM 2026-12-15,
+          Kumar's review: the result shows on landing): the header, the media, the tabs, then the facts, two to a row. */}
       {facts && facts.length > 0 && (
-        <dl className="web-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="web-grid order-last grid-cols-2 lg:order-none lg:grid-cols-4">
           {facts.map((f) => (
-            <div key={f.title} className="flex flex-col gap-1 px-6 py-4">
+            <div key={f.title} className="flex flex-col gap-1 px-4 py-3 sm:px-6 sm:py-4">
               <dt className={cn(type.xsmall, "font-mono uppercase")}>{f.title}</dt>
               <dd className={cn(type.small, "text-foreground")}>{f.text}</dd>
             </div>
@@ -363,7 +365,9 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
             )
           })}
         </ul>
-        <TabMedia item={stage ? { title: header.title, visual: stage(active) } : items[active]} end />
+        <div className={cn("min-w-0", facts && facts.length > 0 && "order-first lg:order-none")}>
+          <TabMedia item={stage ? { title: header.title, visual: stage(active) } : items[active]} end />
+        </div>
       </div>
       {stepper}
     </Section>

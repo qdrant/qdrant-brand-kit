@@ -4,6 +4,7 @@
 
 import type { DirectoryItem, FacetGroup, ProseBlock } from "./listings"
 import type { Feature } from "./sections"
+import { singleNodeHref } from "./single-node-benchmark"
 import type { Link } from "./site"
 
 export const conceptNote = {
@@ -40,12 +41,12 @@ export const featured = {
   ] as Feature[],
   results: [
     {
-      title: "13x lower p99 latency on filtered search",
-      text: "17 ms for Qdrant and 225 ms for OpenSearch, at each engine's slowest filter. Unfiltered the gap is about 3x; with selective filters it is 12 to 23x. Qdrant adds HNSW links for each indexed payload value, so the graph stays connected under a filter.",
-    },
-    {
       title: "1.7x higher QPS with p99 latency under 150 ms",
       text: "1,000 QPS for Qdrant and 600 for OpenSearch, replaying 5,000 ESCI queries, most of them filtered, at rising target QPS. OpenSearch saturates near 770 QPS.",
+    },
+    {
+      title: "13x lower p99 latency on filtered search",
+      text: "17 ms for Qdrant and 225 ms for OpenSearch, at each engine's slowest filter. Unfiltered the gap is about 3x; with selective filters it is 12 to 23x. Qdrant adds HNSW links for each indexed payload value, so the graph stays connected under a filter.",
     },
     {
       title: "40% lower monthly cost per 1,000 QPS",
@@ -147,7 +148,7 @@ export const logGroups: FacetGroup[] = [
   },
   { id: "comparison", label: "Compared with", options: ["Other engines", "Qdrant only"] },
   { id: "source", label: "Run by", options: ["Qdrant", "Third party"] },
-  { id: "format", label: "Format", options: ["Report", "Article", "Code", "Mentioned in"] },
+  { id: "format", label: "Format", options: ["Report", "Article", "Mentioned in"] },
 ]
 
 const fact = (label: string, value: string) => ({ label, value })
@@ -218,22 +219,22 @@ export const benchmarkLog = {
     },
     {
       name: "Hybrid vs dense vs keyword",
-      hero: { stat: "+3.1", label: "nDCG@10 for hybrid over dense search, with no filter", caption: "nDCG@10 gain over dense", chart: { kind: "interval", value: 3.1, low: 2.9, high: 3.3, min: -0.5, max: 4, ticks: [0, 1, 2, 3, 4], valueLabel: "+3.1", baseline: "Dense search", note: "Confidence interval 2.9 to 3.3" } },
-      title: "On the same Amazon catalog, hybrid search adds 3.1 nDCG@10 over dense with no filter",
+      hero: { stat: "+3.1", label: "nDCG@10 for hybrid over dense search, with no filter", caption: "nDCG@10, no filter", chart: { kind: "hbars", better: "higher", note: "Amazon ESCI, 1.8M products", bars: [{ label: "Hybrid (RRF)", value: 37.27, display: "37.27", qdrant: true }, { label: "BM25", value: 34.25, display: "34.25" }, { label: "Dense", value: 34.17, display: "34.17" }] } },
+      title: "On the same Amazon catalog, hybrid search scores 37.3 nDCG@10 against 34.3 for BM25 and 34.2 for dense, with no filter",
       meta: "Report · 11/26",
       href: "#hybrid-esci",
       facets: { industry: ["Search quality"], comparison: ["Qdrant only"], source: ["Qdrant"], format: ["Report"] },
       detail: {
-        summary: "Result quality of hybrid, dense and BM25 keyword search on the same Amazon product catalog.",
+        summary: "Result quality of hybrid, dense and BM25 keyword search on the same Amazon product catalog, with no filter and with brand and color filters.",
         facts: [
-          fact("Result", "Hybrid +3.1 nDCG@10 over dense (CI 2.9 to 3.3)"),
-          fact("Compared with", "Qdrant only"),
-          fact("Dataset", "Amazon products, Amazon ESCI queries"),
+          fact("Result", "nDCG@10 with no filter: hybrid 37.27, BM25 34.25, dense 34.17; hybrid +3.11 over dense (CI 2.94 to 3.28)"),
+          fact("Compared with", "Qdrant only: BM25 (stemmed), dense (Qwen3), and hybrid with reciprocal rank fusion"),
+          fact("Dataset", "1.8M Amazon products, Amazon ESCI queries"),
           fact("Setup", "In the report"),
           fact("Run by", "Qdrant"),
           fact("Date", "November 2026"),
         ],
-      },
+      }
     },
     {
       name: "arXiv 2611.09501",
@@ -253,27 +254,6 @@ export const benchmarkLog = {
           fact("Date", "November 2026"),
         ],
         source: { label: "Read the paper on arXiv", href: "https://arxiv.org/abs/2611.09501" },
-      },
-    },
-    {
-      name: "Keyword search with narrow filters",
-      hero: { stat: "33x", label: "faster BM25 query with a narrow brand filter (p50), in an open pull request", caption: "Narrow-filter latency, log", chart: { kind: "slope", log: true, before: "Today", after: "With the change", items: [{ label: "p50, brand with 5 products", before: 10.96, after: 0.33, beforeDisplay: "10.96 ms", afterDisplay: "0.33 ms" }, { label: "p99, 1,000 brand-filtered queries", before: 8.42, after: 0.92, beforeDisplay: "8.42 ms", afterDisplay: "0.92 ms" }] } },
-      title: "A proposed change to how BM25 applies filters cuts narrow-filter queries from 10.96 ms to 0.33 ms in testing",
-      meta: "Code · 11/26",
-      href: "https://github.com/qdrant/qdrant/pull/11615",
-      facets: { industry: ["Filtered search"], comparison: ["Qdrant only"], source: ["Qdrant"], format: ["Code"] },
-      detail: {
-        summary: "An open pull request that changes how BM25 keyword search handles narrow filters, measured before and after on Amazon products.",
-        facts: [
-          fact("Result", "Brand filter with 5 products: 10.96 ms to 0.33 ms (p50); 1,000 brand-filtered queries: p99 8.42 ms to 0.92 ms"),
-          fact("Compared with", "Qdrant without the change"),
-          fact("Dataset", "1.81M Amazon ESCI products"),
-          fact("Setup", "Default collection config, 8 segments; server time, p50 of 20 runs; hardware not stated"),
-          fact("Run by", "Qdrant"),
-          fact("Date", "November 18, 2026"),
-        ],
-        source: { label: "Open the pull request", href: "https://github.com/qdrant/qdrant/pull/11615" },
-        note: "Not merged or released yet.",
       },
     },
     {
@@ -318,28 +298,8 @@ export const benchmarkLog = {
       },
     },
     {
-      name: "Quantization explorer",
-      hero: { stat: "8x", label: "smaller vectors with TurboQuant 4-bit at float32's recall@10 on a FineWeb-10B sample", caption: "Recall@10, FineWeb-10B sample", chart: { kind: "hbars", better: "higher", note: "float32 0.983 · rescore, 2x", bars: [{ label: "Scalar", value: 0.985, display: "0.985 · 4x" }, { label: "TQ 4-bit", value: 0.983, display: "0.983 · 8x", qdrant: true }, { label: "TQ 2-bit", value: 0.967, display: "0.967 · 16x" }, { label: "TQ 1-bit", value: 0.855, display: "0.855 · 32x" }, { label: "Binary", value: 0.575, display: "0.575 · 32x" }] } },
-      title: "Scalar, binary, product and TurboQuant quantization on real data, explorable by dataset",
-      meta: "Code · 10/26",
-      href: "https://qdrant-labs.github.io/modern-quantization-bench",
-      facets: { industry: ["Memory and cost"], comparison: ["Qdrant only"], source: ["Qdrant"], format: ["Code"] },
-      detail: {
-        summary: "An explorer for quantization runs on real datasets: scalar, binary, product and TurboQuant, with the code to rerun them.",
-        facts: [
-          fact("Result", "Results by method and dataset"),
-          fact("Compared with", "Qdrant only"),
-          fact("Dataset", "Several, small scale so far"),
-          fact("Setup", "In the repository"),
-          fact("Run by", "Qdrant"),
-          fact("Date", "October 2026"),
-        ],
-        source: { label: "Open the explorer", href: "https://qdrant-labs.github.io/modern-quantization-bench" },
-      },
-    },
-    {
       name: "Embedding Gemma 2",
-      hero: { stat: "77x", label: "less vector RAM at 256 dimensions, keeping 94.5% of nDCG@10", caption: "Vector RAM, one cell each", chart: { kind: "waffle", total: 77, columns: 11, highlight: 1, highlightLabel: "1-bit, 256 dims, rescored", restLabel: "float32, full size: all 77" } },
+      hero: { stat: "77x", label: "less vector RAM at 256 dimensions, keeping 94.5% of nDCG@10", caption: "Vector RAM, 10M documents", chart: { kind: "hbars", better: "lower", note: "At $2 per GB of RAM a month", bars: [{ label: "float32, 768 dims", value: 30.7, display: "30.7 GB · $61/mo" }, { label: "1-bit, 256 dims", value: 0.4, display: "0.4 GB · $0.80/mo", qdrant: true }] } },
       title: "Fit into 77x less vector RAM with 1-bit vectors and rescoring",
       meta: "Article · 10/26",
       href: "https://qdrant.tech/blog/embeddinggemma-2/",
@@ -347,7 +307,7 @@ export const benchmarkLog = {
       detail: {
         summary: "Vector memory and retrieval quality for Embedding Gemma 2 in Qdrant with 1-bit TurboQuant, at full and reduced dimensions.",
         facts: [
-          fact("Result", "256 dimensions with rescoring: 77x less vector RAM, 94.5% of nDCG@10 kept; 768 dimensions: 30x less, 99.0% kept"),
+          fact("Result", "10M documents: 30.7 GB of vector RAM in float32 vs 0.4 GB at 1 bit and 256 dimensions with rescoring (77x less, 94.5% of nDCG@10 kept); 768 dimensions at 1 bit: 30x less, 99.0% kept"),
           fact("Compared with", "Exact search over full-size float32 vectors"),
           fact("Dataset", "BEIR SciFact, NFCorpus, ArguAna, SCIDOCS and FiQA, averaged"),
           fact("Setup", "Not stated"),
@@ -358,24 +318,24 @@ export const benchmarkLog = {
       },
     },
     {
-      name: "Single node benchmarks",
+      name: "ANN benchmarks",
       hero: { stat: "1.1 to 1.6x", label: "the requests per second of the next engine, at 0.95 precision (2024 versions)", caption: "RPS at 0.95 precision", chart: { kind: "hbars", better: "higher", note: "dbpedia-openai-1M", bars: [{ label: "Qdrant", value: 1261, display: "1,261", qdrant: true }, { label: "Weaviate", value: 1142, display: "1,142" }, { label: "Elasticsearch", value: 717, display: "717" }, { label: "Redis", value: 709, display: "709" }, { label: "Milvus", value: 219, display: "219" }] } },
-      title: "At 0.95 precision on one node, Qdrant served 1.1 to 1.6x the requests per second of the next engine on four datasets (2024 engine versions)",
+      title: "Single node speed (2024) and filtered search (2023): at 0.95 precision, Qdrant served 1.1 to 1.6x the requests per second of the next engine on four datasets",
       meta: "Report · 6/24",
-      href: "https://qdrant.tech/benchmarks/single-node-speed-benchmark/",
-      facets: { industry: ["Speed and scale"], comparison: ["Other engines"], source: ["Qdrant"], format: ["Report"] },
+      href: singleNodeHref,
+      facets: { industry: ["Speed and scale", "Filtered search"], comparison: ["Other engines"], source: ["Qdrant"], format: ["Report"] },
       detail: {
-        summary: "Qdrant, Elasticsearch, Milvus, Redis and Weaviate on the same single server, each at its best setting for a given precision: requests per second with 100 parallel clients, latency with one client, and indexing time. Redis had the lower single-client latency on two of the four datasets.",
+        summary: "Our original ANN benchmarks in one report. Qdrant, Elasticsearch, Milvus, Redis and Weaviate on the same single server, each at its best setting for a given precision: requests per second with 100 parallel clients, latency with one client, and indexing time. Redis had the lower single-client latency on two of the four datasets. Also covers the 2023 filtered search run on 11 datasets.",
         facts: [
           fact("Result", "At precision 0.95: 710 to 1,502 RPS, 1.1 to 1.6x the next engine; lowest single-client p95 latency on 2 of 4 datasets"),
           fact("Compared with", "Elasticsearch, Milvus, Redis, Weaviate (2024 versions)"),
           fact("Dataset", "dbpedia-openai-1M (1,536 dims), deep-image-96 (10M), gist-960 (1M), glove-100 (1.2M)"),
           fact("Setup", "Azure D8s v3 server (8 vCPU, 32 GiB), D8ls v5 client; engines in Docker capped at 25 GB; best of several HNSW settings per engine"),
           fact("Run by", "Qdrant"),
-          fact("Date", "June 15, 2024 (first published August 23, 2022)"),
+          fact("Date", "June 15, 2024; filtered search February 13, 2023; first published August 23, 2022"),
         ],
-        source: { label: "Read the report", href: "https://qdrant.tech/benchmarks/single-node-speed-benchmark/" },
-        note: "Engine versions from 2024. Figures from the published results file.",
+        source: { label: "Read the report", href: singleNodeHref },
+        note: "Engine versions from 2023 and 2024.",
       },
     },
   ] as DirectoryItem[],

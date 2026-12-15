@@ -7,12 +7,13 @@ import type { HeroChart as Chart, HeroGraph as HeroGraphData } from "../content/
 // A card's hero graph (proposal, PMM 2026-12-10: Dillon via Daniel, then Daniel after clickhouse.com/benchmarks): a
 // small chart as the card's picture, a different kind per entry where the data allows (line, ranked bars, grouped
 // bars, slope, paired metrics, interval, waffle, bit blocks, scatter), with the headline figure under it. SVG in the
-// website's variables, one viewBox for every kind so the cards line up. Qdrant, or the change measured, is amaranth;
-// everything else neutral (guidelines.ts, "Charts: Qdrant in amaranth"). Each chart's aria-label says its numbers.
+// website's variables, one viewBox for every kind so the cards line up. Qdrant, or the change measured, is indigo;
+// everything else neutral. Proposal (PMM 2026-12-15): indigo on the benchmarks page, where guidelines.ts says
+// amaranth ("Charts: Qdrant in amaranth"), for the design lead to decide. Each chart's aria-label says its numbers.
 
 const W = 300
 const H = 168
-const Q = "var(--qd-color-amaranth-500)"
+const Q = "var(--qd-color-indigo-500)"
 // Readability pass (Dec 14, Dylan in #proj-competitive-benchmarks: "the results are the dimmest"): labels and the
 // other series sit closer to the foreground than the site's muted grey, and the type is a step larger.
 const O = "color-mix(in oklab, var(--foreground) 45%, transparent)"
