@@ -32,7 +32,7 @@
       ]
     }
   ],
-  "$colors": "One color, the family's 200, on every element: the look is monochrome, on a background in the same family's 800 (booths.tokens.json background.base) (visual designer, 2026-12-10; was three steps per look on the dark page color). Booth looks may go lighter than 500; elsewhere the 500 floor stays.",
+  "$colors": "One color, the family's 200, on every element: the look is monochrome, on the same family's gradient, 950 to 600 (booths.tokens.json background.base) (visual designer, 2026-12-15; on its 800 from 2026-12-10; was three steps per look on the dark page color). Booth looks may go lighter than 500; elsewhere the 500 floor stays.",
   "settings": {
     "designSize": {
       "width": 1920,
