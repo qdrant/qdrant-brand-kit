@@ -111,15 +111,22 @@
   /* The hero chart's lines (visuals/home-relaunch.tsx, ShapeHero): the text color at 8% on dark, 9% on light. */
   --web-line-mix: 8%;
   /* Every line one solid color from the neutral scale (design lead, 2026-12-14, from Home B; 2026-12-12 on Home E):
-     the scale's own blue hint, where the text color mixed at 8% to 14% over the page read as a gray. Neutral-900 on
-     dark and neutral-100 on light, for the cards, the glass, the rules and shadcn's border. A color family's edge (an
+     the scale's own blue hint, where the text color mixed at 8% to 14% over the page read as a gray. Neutral-850 on
+     dark and neutral-200 on light, for the cards, the glass, the rules and shadcn's border: one step up from
+     neutral-900 and 100 (design lead, 2026-12-15), which at about 1.15:1 to the page hardly showed, so a stack's layers
+     or a table's rows didn't read as separate; one step, not more, so the page stays quiet. A color family's edge (an
      icon tile, an indigo tag), a selected tab's and a form field's (3:1 for a control) keep theirs. */
-  --web-line: var(--qd-color-neutral-900);
-  --web-line-strong: var(--qd-color-neutral-900);
-  /* A clickable card's edge on hover (.web-plate-link): two steps up the scale from the line, neutral-800 on dark and
-     300 on light (design lead, 2026-12-14; the text color at 18% from 2026-12-10, a little over twice the line). */
+  --web-page-line: var(--qd-color-neutral-850);
+  --web-line: var(--web-page-line);
+  --web-line-strong: var(--web-page-line);
+  /* A clickable card's edge on hover (.web-plate-link): neutral-800 on dark and 300 on light, one step up the scale from
+     the line (design lead, 2026-12-14, two steps from the line then; the text color at 18% from 2026-12-10). */
   --web-line-hover: var(--qd-color-neutral-800);
-  --border: var(--qd-color-neutral-900);
+  --border: var(--web-page-line);
+  /* A card's edge (.web-plate, a .web-grid's cells): quieter than the line, halfway between it and the step under it,
+     neutral-900 and 850 on dark, 100 and 200 on light, so the cards stay subtle while the dividers, a stack's layers
+     and a table's rows read (design lead, 2026-12-15). The lines inside a card take it too (below, .web-plate). */
+  --web-card-edge: color-mix(in oklab, var(--qd-color-neutral-900) 50%, var(--qd-color-neutral-850));
   /* The browser window frame's 1px light inside its top edge (visuals/browser-window.tsx); cards have none since
      2026-12-03. */
   --web-highlight: color-mix(in oklab, var(--foreground) 5%, transparent);
@@ -140,10 +147,12 @@
   --web-if-dark: initial;
   --web-if-light: ;
   --web-line-mix: 9%;
-  --web-line: var(--qd-color-neutral-100);
-  --web-line-strong: var(--qd-color-neutral-100);
+  --web-page-line: var(--qd-color-neutral-200);
+  --web-line: var(--web-page-line);
+  --web-line-strong: var(--web-page-line);
   --web-line-hover: var(--qd-color-neutral-300);
-  --border: var(--qd-color-neutral-100);
+  --border: var(--web-page-line);
+  --web-card-edge: color-mix(in oklab, var(--qd-color-neutral-100) 50%, var(--qd-color-neutral-200));
   --web-highlight: rgb(255 255 255 / 0.9);
   --web-plate-shadow: 0 1px 2px rgb(7 11 17 / 0.04), 0 4px 12px -4px rgb(7 11 17 / 0.05);
   /* The tray on light, between the two the same way: a neutral-50 line at 80% over a neutral-100 band at 25% (design lead,
@@ -301,12 +310,24 @@
 
 /* A card's material: a plain fill in the card color and its 1px edge, with no gradient and no inner top light, so its
    top shows one line (design lead, 2026-12-03; until then a touch lighter at the top, with a 1px highlight inside the
-   edge). Its edge is the page's line, the rails' and seams' color (--web-line: the text color at 8% on dark, 9% on
-   light; design lead, 2026-12-03; 11% and 10% from 2026-11-24). On light, a soft shadow. */
+   edge). Its edge is the cards' own, a little quieter than the page's line (--web-card-edge, design lead, 2026-12-15;
+   the line until then: the text color at 8% on dark and 9% on light from 2026-12-03). On light, a soft shadow. */
 .web-plate {
   background: var(--card);
-  border: 1px solid var(--web-line);
+  border: 1px solid var(--web-card-edge);
   box-shadow: var(--web-plate-shadow);
+}
+/* The lines inside a card are its edge's color, not the page's line: a card's footer rule, its dividers and the edges of
+   what sits on it (design lead, 2026-12-15). A product screen on a card keeps the page's line, as it had. */
+.web-plate,
+.web-grid > * {
+  --web-line: var(--web-card-edge);
+  --border: var(--web-card-edge);
+}
+.web-plate [data-context="product"],
+.web-grid > * [data-context="product"] {
+  --web-line: var(--web-page-line);
+  --border: var(--web-page-line);
 }
 /* An elevated surface for small objects set on a card (design lead, 2026-12-12: the Enterprise bento's sign-in chips,
    monitoring logo tiles, tenant tags and compliance badges): one surface up from the card, a raised band's card
@@ -425,7 +446,7 @@
 }
 .web-grid > * {
   background: var(--card);
-  border: 1px solid var(--web-line);
+  border: 1px solid var(--web-card-edge);
   border-radius: var(--radius);
   box-shadow: var(--web-plate-shadow);
 }
@@ -1746,22 +1767,20 @@ div:has(> [data-web-header-cell]:first-child) {
   }
 }
 
-/* Proposal (PMM, 2026-12-04): the progress line under an auto-advancing tab (FeatureTabs `autoplay`). */
+/* Proposal (PMM, 2026-12-04): the progress line under an auto-advancing tab (FeatureTabs `autoplay`). It fills from
+   left to right and is 1px, a line's weight (design lead, 2026-12-15; 2px until then, and a countdown could shrink it). */
 .web-tab-progress {
   display: block;
-  height: 2px;
+  height: 1px;
   margin-top: 4px;
-  border-radius: 1px;
   background: var(--web-indigo);
   transform-origin: left;
   animation: web-tab-progress linear forwards;
 }
-/* A progress line laid exactly over a hairline (the feature-tabs stack's rows, design lead, 2026-12-15): the line's
-   own 1px, with no margin above it. */
+/* A progress line laid exactly over a hairline (the feature-tabs stack's rows, design lead, 2026-12-15): no margin
+   above it. */
 .web-tab-progress.web-tab-progress--line {
-  height: 1px;
   margin-top: 0;
-  border-radius: 0;
 }
 /* The feature-tabs stack's axis (its arrow, dashed line and label; design lead, 2026-12-15: "even less contrast"
    than the secondary text): the label at the faintest gray that still passes AA for its 12px text on the page, 4.7:1 on
@@ -1781,10 +1800,6 @@ div:has(> [data-web-header-cell]:first-child) {
 .web-axis-dash {
   width: 1px;
   background: repeating-linear-gradient(to bottom, var(--web-axis-line) 0 4px, transparent 4px 10px);
-}
-/* (Neil, Dec 11): a countdown, the bar shrinking as the tab's time runs out (FeatureTabs `countdown`). */
-.web-tab-progress--shrink {
-  animation-direction: reverse;
 }
 @keyframes web-tab-progress {
   from {
