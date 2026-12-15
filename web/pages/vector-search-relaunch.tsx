@@ -20,7 +20,7 @@ import { CaseStudies } from "../sections/case-studies"
 import { Steps } from "../sections/steps"
 import { DeployStage } from "../visuals/diagrams/deploy-stage"
 import { SearchStage } from "../visuals/diagrams/search-stage"
-import { InferenceDiagram, WebUi } from "../visuals/home"
+import { InferenceDiagram } from "../visuals/home"
 import {
   CompressionInAction,
   FilterCode,
@@ -49,6 +49,17 @@ function QueryCode({ code, title = "POST /collections/products/points/query" }: 
 // releases), each retrieval stage one level deeper than the home rows that link here, plus PiPNN index builds, then
 // the API tools and a start. Cut from the first draft: the how-it-works cards, Deploy, and Stats, which the home page
 // carries. Copy in content/vector-search-relaunch.ts.
+
+// The Web UI shows only in the versions under review (the builders' tabs), and it brings the whole product library, so
+// it loads only when one of them draws it (2026-12-15).
+const WebUiLayer = React.lazy(() => import("../visuals/web-ui").then((m) => ({ default: m.WebUi })))
+function WebUi() {
+  return (
+    <React.Suspense fallback={null}>
+      <WebUiLayer />
+    </React.Suspense>
+  )
+}
 
 const versions = [
   { id: "research", label: "As of Dec 4" },
