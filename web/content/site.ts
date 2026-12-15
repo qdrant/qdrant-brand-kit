@@ -173,12 +173,10 @@ export const footer = {
   columns: [
     {
       title: "Product",
-      // The Products menu's order, with Private Cloud, which was missing (2026-12-15 review).
       links: [
+        { label: "Qdrant Vector Search Engine", href: "/qdrant-vector-database/" },
         { label: "Qdrant Managed Cloud", href: "/cloud/" },
         { label: "Qdrant Hybrid Cloud", href: "/hybrid-cloud/" },
-        { label: "Qdrant Private Cloud", href: "/private-cloud/" },
-        { label: "Qdrant Vector Search Engine", href: "/qdrant-vector-database/" },
         { label: "Qdrant Edge (Beta)", href: "/edge/" },
         { label: "Qdrant Serverless (Waitlist)", href: "/serverless/" },
       ],
