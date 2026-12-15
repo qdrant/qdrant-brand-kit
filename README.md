@@ -1,6 +1,6 @@
 # Qdrant Marketing Brand System
 
-The building blocks for Qdrant marketing creatives (social posts, ads, banners, events) and the design system for web UI, written as code. Product UI comes later and will use the same design system. Organised like [Primer Brand](https://primer.style/brand/): rules first, then brand assets, then the components built from both. Each folder has its own README.
+The building blocks for Qdrant marketing creatives (social posts, ads, banners, events) and the design system written as code. Each folder has its own README.
 
 **Agents: start with [`AGENTS.md`](AGENTS.md).** It gives the reading order and the rules never to break.
 
