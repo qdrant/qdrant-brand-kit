@@ -44,7 +44,7 @@ const scene: CanvasScene<State> = {
     const wide = w >= 720
 
     const pad = Math.round(clamp(h * 0.08, 12, 24))
-    // (Daniel, Dec 14): Qdrant Cloud and "No connection" sit on top of the diagram, centered above the perimeter, in a
+    // (product marketing lead, 2026-12-14): Qdrant Cloud and "No connection" sit on top of the diagram, centered above the perimeter, in a
     // 36px band taken from the perimeter's own height, so the hero's frame stays 4:1 and the diagram stays where it
     // was. Nothing is left on the right, so the perimeter takes the full width.
     const band = 36
