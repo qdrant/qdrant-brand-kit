@@ -7,7 +7,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import { PatternLayers, useCardPattern } from "../patterns"
 
 type PlateProps = React.HTMLAttributes<HTMLElement> & {
-  as?: "div" | "li" | "article" | "figure" | "a" | "form" | "section" | "nav"
+  as?: "div" | "li" | "article" | "figure" | "a" | "form" | "section" | "nav" | "button"
   // Link and form attributes, for a card that's a link or a form.
   href?: string
   target?: string
@@ -15,6 +15,8 @@ type PlateProps = React.HTMLAttributes<HTMLElement> & {
   action?: string
   method?: string
   noValidate?: boolean
+  // A card that opens something on the page (proposal, PMM 2026-12-08: a benchmark's summary).
+  type?: "button"
   // A surface pattern for this card only; otherwise the section's cardPattern.
   pattern?: string
   // A card that opens something as a whole without being a link itself (a link stretched over it, or one filling it):
