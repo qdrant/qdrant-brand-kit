@@ -2,8 +2,9 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Icon } from "./icon"
 
-// The color families icons may use (web/styles/web.css, Tones), never amaranth. Indigo is the default; cycle
-// through them for a set of features of equal weight, or give each item its own.
+// The color families (web/styles/web.css, Tones), never amaranth. Icons don't use them: every icon is indigo (design
+// lead, 2026-12-15, IconTile). They stay for what a color identifies: a
+// product's tag (the changelog and roadmap) and the architecture diagram's numbered notes, in this order by number.
 export const tones = ["indigo", "teal", "blue", "purple", "green", "orange", "pink"] as const
 export type Tone = (typeof tones)[number]
 
@@ -27,9 +28,10 @@ const numberSizes = {
   lg: "text-base",
 }
 
-// A Lucide icon on a small tile tinted with its color family, the icon in a solid color of the family. "error" is
-// the status color, red, only for what's wrong or against (an X), never a family to cycle through (2026-12-02).
-// With `number`, the tile holds that number instead of an icon (01, 02…), the same tile at the same size.
+// A Lucide icon on a small indigo tile: every icon on the website is indigo (design lead, 2026-12-15; until then a set
+// of equal features cycled through the color families). "error" is the status color, red, only for what's wrong or
+// against (an X) (2026-12-02). With `number`, the tile holds that number instead of an icon (01, 02…), the same tile
+// at the same size, indigo too.
 export function IconTile({
   name,
   number,
@@ -39,7 +41,7 @@ export function IconTile({
 }: {
   name?: string
   number?: string
-  tone?: Tone | "error"
+  tone?: "indigo" | "error"
   size?: keyof typeof sizes
   className?: string
 }) {

@@ -38,7 +38,7 @@ export function brandFor(label?: string): BrandName | undefined {
 }
 
 // Draws a brandmark centered on (x, y), `size` px tall (14 by default), in one color: the label color given, or
-// amaranth for Qdrant's. Returns its width, for the text that follows.
+// Qdrant's in its brand color (p.brand, amaranth, also where the page draws Qdrant's parts in indigo). Returns its width, for the text that follows.
 export function brandmark(
   ctx: CanvasRenderingContext2D,
   p: Palette,
@@ -57,7 +57,7 @@ export function brandmark(
   ctx.translate(x - w / 2, y - h / 2)
   ctx.scale(k, k)
   if (b.origin) ctx.translate(-b.origin[0], -b.origin[1])
-  ctx.fillStyle = name === "qdrant" ? p.accent : (o.color ?? p.star)
+  ctx.fillStyle = name === "qdrant" ? p.brand : (o.color ?? p.star)
   for (const path of b.paths)
     ctx.fill(new Path2D(path.d), path.rule ?? "nonzero")
   ctx.restore()

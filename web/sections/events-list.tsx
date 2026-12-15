@@ -10,7 +10,7 @@ import { heading, type } from "../lib/type"
 import { Cube } from "../lib/node"
 
 export type EventsListProps = SectionProps & {
-  // One event per row, reaching the rails. The cards layout was rejected (design lead, 2026-12-05).
+  // One event per row (reaching the rails until 2026-12-14). The cards layout was rejected (design lead, 2026-12-05).
   header?: HeaderProps
   upcomingTitle?: string
   upcoming?: EventItem[]
@@ -51,7 +51,7 @@ function Row({ event }: { event: EventItem }) {
   const link = event.href !== "#"
   const Tag = link ? "a" : "div"
   return (
-    <li className="web-rule web-bleed">
+    <li>
       <Tag
         {...(link ? { href: event.href } : {})}
         {...(outside(event.href) ? { target: "_blank", rel: "noreferrer" } : {})}
@@ -102,7 +102,7 @@ function Group({ title, events }: { title?: string; events: EventItem[] }) {
           <span className="font-mono tabular-nums">{events.length}</span>
         </p>
       )}
-      <ul className="flex flex-col [&>li:last-child]:border-b [&>li:last-child]:border-(--web-line)">
+      <ul className="flex flex-col">
         {events.map((event) => (
           <Row key={event.date + event.title} event={event} />
         ))}
@@ -112,7 +112,6 @@ function Group({ title, events }: { title?: string; events: EventItem[] }) {
 }
 
 // Upcoming and past events (2026-11-21): each with a date block in mono, its type, title, place and a link out.
-// Rows reach the rails, like the page's own lines.
 export function EventsList({
   header,
   upcomingTitle,

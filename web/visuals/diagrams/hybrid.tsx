@@ -22,7 +22,9 @@ import { chipGround } from "./plated"
 // Query API does it: score = sum of 1 / (k + rank) over the lists a point is in, ranks counted from 0 and k = 2, its
 // default (docs: search/hybrid-queries, checked 2026-11-26; 60 is the original paper's value, not Qdrant's). Lines
 // carry each result from its source ranks to its fused rank; points that don't make the top 6 dim. New lists every
-// cycle.
+// cycle. Color carries information (design lead, 2026-12-11): the two searches are two categories, sparse in the first
+// series color and dense in the second, for their headings, their rules, their rows and the lines that leave them; the
+// fused list is lit in the family, its top result amaranth, the one key mark.
 
 export const TOP = 6
 export const RRF_K = 2
@@ -93,12 +95,15 @@ function slab(
   width: number,
   parts: [string, string, string],
   opacity: number,
-  mark?: string
+  mark?: string,
+  // The row's ground: the color of the search it comes from (tint), or lit in the family (design lead, 2026-12-11:
+  // the rows colored by their search; all in the family's faint tint before, then neutral the same day).
+  ground: { tint?: string; lit?: boolean } = {}
 ) {
   if (opacity <= 0) return
   ctx.save()
   ctx.globalAlpha = opacity
-  chipGround(ctx, p, { x, y: y - 12, w: width, h: 24 })
+  chipGround(ctx, p, { x, y: y - 12, w: width, h: 24 }, ground)
   ctx.font = mono(p)
   ctx.textBaseline = "middle"
   const ty = Math.round(y) + 1
@@ -183,7 +188,7 @@ const scene: CanvasScene<State> = {
       ctx,
       p,
       [
-        ["SPARSE", p.star],
+        ["SPARSE", p["series-1"]],
         ...(phone ? [] : ([["BM25", p.label]] as [string, string][])),
       ],
       x1,
@@ -205,39 +210,41 @@ const scene: CanvasScene<State> = {
       ctx,
       p,
       [
-        ["DENSE", p.star],
+        ["DENSE", p["series-2"]],
         ...(phone ? [] : ([["COS", p.label]] as [string, string][])),
       ],
       x2,
       y0 + 8,
       { opacity: fade }
     )
-    ctx.strokeStyle = alpha(p.line, fade)
-    ctx.beginPath()
-    for (const [x = 0, width = 0] of [
-      [x1, CW],
-      [xf, FW],
-      [x2, CW],
-    ]) {
+    for (const [x, width, color] of [
+      [x1, CW, p["series-1"]],
+      [xf, FW, p.line],
+      [x2, CW, p["series-2"]],
+    ] as const) {
+      ctx.strokeStyle = alpha(color, fade)
+      ctx.beginPath()
       ctx.moveTo(x, y0 + 20.5)
       ctx.lineTo(x + width, y0 + 20.5)
+      ctx.stroke()
     }
-    ctx.stroke()
 
     // The fusion: connectors from each result's source ranks to its fused rank.
     const merged = 1.9 + TOP * 0.28
     fused.forEach((f, r) => {
       const k = ease((e - 1.9 - r * 0.28) / 0.5)
       if (k <= 0) return
-      ctx.strokeStyle = alpha(
-        r === 0 ? p.bright : p.glow,
-        (r === 0 ? 0.9 : 0.55) * fade
-      )
+      // Each line in the color of the search it comes from, the top result's clearer.
+      const strength = (r === 0 ? 0.9 : 0.55) * fade
       const yf = rowY(r)
-      if (f.sparse >= 0)
+      if (f.sparse >= 0) {
+        ctx.strokeStyle = alpha(p["series-1"], strength)
         curve(ctx, { x: x1 + CW, y: rowY(f.sparse) }, { x: xf, y: yf }, k)
-      if (f.dense >= 0)
+      }
+      if (f.dense >= 0) {
+        ctx.strokeStyle = alpha(p["series-2"], strength)
         curve(ctx, { x: x2, y: rowY(f.dense) }, { x: xf + FW, y: yf }, k)
+      }
     })
 
     // The source lists: results that miss the fused top 6 dim once the merge is done.
@@ -255,7 +262,9 @@ const scene: CanvasScene<State> = {
         rowY(r),
         CW,
         [String(r + 1), entry.id, phone ? "" : entry.score.toFixed(2)],
-        on
+        on,
+        undefined,
+        { tint: p["series-1"] }
       )
     })
     dense.forEach((entry, r) => {
@@ -270,7 +279,9 @@ const scene: CanvasScene<State> = {
         rowY(r),
         CW,
         [String(r + 1), entry.id, phone ? "" : entry.score.toFixed(3)],
-        on
+        on,
+        undefined,
+        { tint: p["series-2"] }
       )
     })
     fused.forEach((f, r) => {
@@ -283,7 +294,8 @@ const scene: CanvasScene<State> = {
         FW,
         [String(r + 1), f.id, f.score.toFixed(3)],
         on,
-        r === 0 ? p.accent : undefined
+        r === 0 ? p.accent : undefined,
+        { lit: true }
       )
     })
 

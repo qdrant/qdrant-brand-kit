@@ -140,7 +140,6 @@ export const resilienceCapabilities = {
       id: "automatic-failover",
       tag: "All replicated clusters",
       icon: "Route",
-      tone: "indigo",
       title: "Automatic Failover",
       points: [
         {
@@ -158,7 +157,6 @@ export const resilienceCapabilities = {
       id: "zero-downtime-upgrades",
       tag: "All replicated clusters",
       icon: "RefreshCw",
-      tone: "blue",
       title: "Zero-Downtime Upgrades",
       points: [
         {
@@ -176,7 +174,6 @@ export const resilienceCapabilities = {
       id: "backup-recovery",
       tag: "All paid clusters",
       icon: "DatabaseBackup",
-      tone: "teal",
       title: "Backups and Disaster Recovery",
       points: [
         {
@@ -196,7 +193,6 @@ export const resilienceCapabilities = {
       id: "support",
       tag: "Tier-dependent",
       icon: "LifeBuoy",
-      tone: "blue",
       title: "Engineering Support",
       points: [
         {
@@ -214,7 +210,6 @@ export const resilienceCapabilities = {
       id: "multi-az-placement",
       tag: "Premium-tier",
       icon: "Globe",
-      tone: "orange",
       title: "Multi-AZ Placement",
       points: [
         {

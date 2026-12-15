@@ -4,7 +4,9 @@ import * as React from "react"
 
 import { depthHaze } from "./depth-haze"
 import { explorations, pixelDriftOpen } from "./explorations"
-import { space } from "./space"
+import { dustPlanet, dustPlanetSide } from "./dust-planet"
+import { glows } from "./glow"
+import { space, spaceHaze, spaceHorizon } from "./space"
 import type { PatternDefinition } from "./types"
 
 export * from "./types"
@@ -17,11 +19,16 @@ export const patterns: PatternDefinition[] = [space, depthHaze]
 export const allPatterns = (): PatternDefinition[] => [
   ...patterns.map((p) => ({ ...p, status: p.status ?? ("approved" as const) })),
   ...explorations,
+  spaceHorizon,
+  spaceHaze,
+  ...glows,
+  dustPlanet,
+  dustPlanetSide,
 ]
 
 // Finds approved and explored patterns alike, so the Patterns tab's previews can draw an exploration.
 export const getPattern = (id: string) =>
-  patterns.find((p) => p.id === id) ?? explorations.find((p) => p.id === id)
+  [...patterns, ...explorations, spaceHorizon, spaceHaze, ...glows, dustPlanet, dustPlanetSide].find((p) => p.id === id)
 export const backgroundPatterns = () => patterns.filter((p) => p.kind === "background")
 export const surfacePatterns = () => patterns.filter((p) => p.kind === "surface")
 

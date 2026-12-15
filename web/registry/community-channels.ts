@@ -18,14 +18,13 @@ export const communityChannels = defineSection<CommunityChannelsProps>({
         header: { title: programs.title, description: programs.description, action: programs.action },
         items: programs.items,
         layout: "cards",
-        tones: "mixed",
       },
     },
     {
       id: "list",
       name: "Channel list",
       description: "GitHub, Discord and X as rows with their social marks, the link on the right (Stars).",
-      props: { header: { title: channels.title, action: channels.action }, items: channels.items, layout: "list", tones: "indigo" },
+      props: { header: { title: channels.title, action: channels.action }, items: channels.items, layout: "list" },
     },
   ],
   docs: {
@@ -48,24 +47,9 @@ export const communityChannels = defineSection<CommunityChannelsProps>({
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block; the action is the primary button." },
       { name: "items", type: "{ title, text, icon?, mark?, link? }[]", note: "mark: github, discord, x, linkedin or youtube." },
       { name: "layout", type: '"cards" | "list"', note: "Cards in three columns, or rows." },
-      { name: "tones", type: "Tone | \"mixed\"", note: "The tiles' color family." },
     ],
   },
   fields: [
     { prop: "layout", label: "Layout", kind: "select", options: [{ value: "cards", label: "Cards" }, { value: "list", label: "List" }] },
-    {
-      prop: "tones",
-      label: "Icon colors",
-      kind: "select",
-      options: [
-        { value: "mixed", label: "Mixed" },
-        { value: "indigo", label: "Indigo" },
-        { value: "teal", label: "Teal" },
-        { value: "blue", label: "Blue" },
-        { value: "purple", label: "Purple" },
-        { value: "green", label: "Green" },
-        { value: "orange", label: "Orange" },
-      ],
-    },
   ],
 })

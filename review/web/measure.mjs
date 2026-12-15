@@ -56,18 +56,26 @@ export function measure({ probes }) {
     const r = s.getBoundingClientRect()
     const h = s.querySelector("h1, h2, h3")
     const kicker = s.querySelector(".font-mono.uppercase")
-    const inner = [...s.children].filter((c) => !c.matches("[aria-hidden='true'], .web-rails") && getComputedStyle(c).position !== "absolute").pop()
-    // Content that starts or ends on the section's own line: a hairline grid or a row of cells flush with the edge.
-    const flush = (edge) => {
-      if (!inner) return null
-      const kids = [...inner.querySelectorAll(".web-grid, .web-cells")].filter(visible)
-      for (const k of kids) {
-        const kr = k.getBoundingClientRect()
-        if (edge === "top" && Math.abs(kr.top - r.top) <= 1.5) return describe(k)
-        if (edge === "bottom" && Math.abs(kr.bottom - r.bottom) <= 1.5) return describe(k)
-      }
-      return null
-    }
+    // A section's padding the website's rules set apart from its 64px (web/guidelines.ts), by side: the rule's title,
+    // or null.
+    const innerOf = (sec) => sec && [...sec.children].filter((c) => !c.matches("[aria-hidden='true']") && getComputedStyle(c).position !== "absolute").pop()
+    const opensWithCards = (sec) => !!innerOf(sec)?.firstElementChild?.matches(".web-grid")
+    const prev = allSections[i - 1], next = allSections[i + 1]
+    const isHero = (sec) => !!sec?.querySelector("h1")
+    const exemptTop =
+      s.dataset.paddingTop === "close" ? "The blog's posts read as one listing"
+        : isHero(prev) && opensWithCards(s) ? "Cards right under the hero belong to it"
+        : innerOf(s)?.firstElementChild?.matches("[data-web-header-cell]") ? "Section titles as cells"
+        : prev?.classList.contains("web-quote-with-results") ? "Results and the lead quote as one section"
+        : prev?.classList.contains("web-cta-visual") && s.classList.contains("web-footer") ? "The footer after a call to action with a graphic"
+        : s.classList.contains("web-cta-visual") ? "A call to action with a graphic keeps its 104px"
+        : null
+    const exemptBottom =
+      s.dataset.paddingBottom === "close" ? "The blog's posts read as one listing"
+        : isHero(s) && opensWithCards(next) ? "Cards right under the hero belong to it"
+        : s.classList.contains("web-quote-with-results") ? "Results and the lead quote as one section"
+        : s.classList.contains("web-cta-visual") ? "A call to action with a graphic keeps its 104px"
+        : null
     let kind = "content"
     if (s.classList.contains("web-navbar")) kind = "navbar"
     else if (s.querySelector("nav[aria-label='Footer']") || (i === allSections.length - 1 && s.querySelector("nav") && !s.querySelector("h1, h2"))) kind = "footer"
@@ -83,10 +91,8 @@ export function measure({ probes }) {
       height: r.height,
       padTop: parseFloat(cs.paddingTop),
       padBottom: parseFloat(cs.paddingBottom),
-      flushTop: flush("top"),
-      railsTop: s.dataset.paddingTop === "rails",
-      railsBottom: s.dataset.paddingBottom === "rails",
-      flushBottom: flush("bottom"),
+      exemptTop,
+      exemptBottom,
     }
   })
   const sectionOf = (el) => {

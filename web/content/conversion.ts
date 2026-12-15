@@ -169,12 +169,13 @@ export type Tier = {
 export type TierGroup = { label: string; tiers: Tier[] }
 
 // Pricing: the tier cards under the hero, in the page's two tabs, Managed and On-Premise.
+// Copy as in the website repo's pricing copy refresh (landing_page PR 3368; PMM, 2026-12-15).
 export const pricingTiers = {
   title: "Qdrant Cloud Pricing",
   description:
     "Start free. Scale to production with fully managed vector search. Meet all enterprise security and compliance requirements.",
-  action: { label: "Talk to our Team", href: "/contact-us/" },
-  secondaryAction: { label: "Try our Pricing Calculator", href: "https://cloud.qdrant.io/calculator" },
+  action: { label: "Start Free", href: "https://cloud.qdrant.io" },
+  secondaryAction: { label: "Talk to Our Team", href: "/contact-us/" },
   groups: [
     {
       label: "Managed",
@@ -182,23 +183,32 @@ export const pricingTiers = {
         {
           name: "Free Tier",
           price: "Free forever",
-          description: "For testing, and prototypes",
-          features: ["Single Node Cluster", "0.5 vCPU / 1GB RAM/ 4 GB Disk.", "Free Cloud Inference With Selected Models"],
+          description: "For testing and prototypes",
+          // Each card lists only what it adds to the one before it; the full lists are in Features by Tier and Support
+          // & Reliability (landing_page #3369, 2026-12-14).
+          featureGroups: [
+            {
+              label: "Includes:",
+              items: ["Single Node: 0.5 vCPU / 1 GB RAM / 4 GB disk", "Free Cloud Inference on Selected Qdrant-Hosted Models"],
+            },
+          ],
           cta: { label: "Start Free", href: "https://cloud.qdrant.io" },
         },
         {
           name: "Standard Tier",
           price: "Usage-based pricing",
           description: "For production workloads and scaling applications",
-          features: [
-            "Dedicated Resources",
-            "Flexible Vertical and Horizontal Scaling",
-            "Highly Available Setups",
-            "Backup & Disaster Recovery",
-            "Free Tokens for Paid Inference Models",
-            "99.5% Uptime SLA",
+          featureGroups: [
+            {
+              label: "Everything in Free, plus:",
+              items: [
+                "Dedicated Resources That Scale Up and Out",
+                "High Availability, Backups, and Disaster Recovery",
+                "Free Cloud Inference on All Qdrant-Hosted Models",
+                "99.5% Uptime SLA",
+              ],
+            },
           ],
-          note: "Subscribe on Marketplace.",
           cta: { label: "Deploy on Cloud", href: "https://cloud.qdrant.io" },
           highlight: true,
         },
@@ -206,7 +216,12 @@ export const pricingTiers = {
           name: "Premium Tier",
           price: "Minimum spend required",
           description: "For enterprises with additional security and compliance needs",
-          features: ["SSO", "Private VPC Links", "99.9% Uptime SLA", "Extra Support"],
+          featureGroups: [
+            {
+              label: "Everything in Standard, plus:",
+              items: ["SSO and Private VPC Links", "99.9% Uptime SLA", "24/7 Support With a 1-Hour Response SLA"],
+            },
+          ],
           cta: { label: "Talk to Our Engineers", href: "/contact-us/" },
         },
       ],
@@ -404,6 +419,7 @@ export const securityMatrix = {
 export type Faq = { question: string; answer?: string; list?: string[] }
 
 // Pricing: "FAQs".
+// Copy as in the website repo's pricing copy refresh (landing_page PR 3368; PMM, 2026-12-15).
 export const pricingFaq = {
   title: "FAQs",
   items: [
@@ -412,8 +428,8 @@ export const pricingFaq = {
       answer: "If your data size growth exceeds the Free Tier limits (1GB RAM and 4GB disk), you can easily upgrade to a Standard Tier and scale up your cluster.",
     },
     {
-      question: "How Does Qdrant Cloud Pricing Work",
-      answer: "Qdrant Cloud pricing is based on resource usage, if you have a bigger cluster, you pay for more. The free tier includes 1GB RAM and 4GB disk storage, upgrading will get you a dedicated cluster.",
+      question: "How Does Qdrant Cloud Pricing Work?",
+      answer: "Qdrant Cloud pricing is based on resource usage. A bigger cluster costs more. The Free Tier includes 1 GB RAM and 4 GB disk storage. Upgrading gets you a dedicated cluster.",
     },
     {
       question: "Can I Migrate from OSS to Qdrant Cloud?",
@@ -421,15 +437,19 @@ export const pricingFaq = {
     },
     {
       question: "How Do I Choose Between Free Tier and Standard Tier?",
-      answer: "The Free Tier is ideal for testing, and prototypes being limited to 1GB RAM and 4GB disk without high availability. Choose the Standard Tier for workloads that require dedicated clusters, higher availability, and advanced features.",
+      answer: "The Free Tier is ideal for testing and prototypes. It's limited to 1 GB RAM and 4 GB disk, without high availability. Choose the Standard Tier for workloads that require dedicated clusters, higher availability, and advanced features.",
     },
     {
       question: "What's the Difference Between Managed, Hybrid, and Private Cloud?",
-      answer: "Managed Cloud is fully managed by Qdrant. Hybrid Cloud lets you bring your own infrastructure while using Qdrant's management plane. Private Cloud gives you complete control with on-premise deployment.",
+      answer: "Managed Cloud is fully managed by Qdrant. Hybrid Cloud lets you bring your own infrastructure while using Qdrant's management plane. Private Cloud runs Qdrant in your own Kubernetes cluster, on premises or in your cloud, and can run fully air-gapped.",
     },
     {
       question: "How Is Billing Calculated Month-to-Month?",
-      answer: "Billing is calculated based on actual resource usage during the billing period. You're charged for compute (vCPU), memory (GB), storage (GB) consumed by your clusters, storage (GB) consumed by backups, and used inference tokens of paid models. Usage is billed hourly, and you can monitor it through the Qdrant Cloud dashboard.",
+      answer: "Billing is calculated based on actual resource usage during the billing period. You're charged for compute (vCPU), memory (GB), storage (GB) consumed by your clusters, and storage (GB) consumed by backups. Usage is billed hourly, and you can monitor it through the Qdrant Cloud dashboard.",
+    },
+    {
+      question: "Can I Pay Through AWS, Google Cloud, or Azure Marketplace?",
+      answer: "Yes. You can pay for paid clusters through [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg), [Google Cloud Marketplace](https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant), or [Azure Marketplace](https://marketplace.microsoft.com/en-us/product/qdrantsolutionsgmbh1698769709989.qdrant-db). Usage is added to your existing cloud bill, and clusters you pay for this way run in that provider's regions. See [Billing & Payments](/documentation/cloud-pricing-payments/) for setup.",
     },
   ] as Faq[],
 }

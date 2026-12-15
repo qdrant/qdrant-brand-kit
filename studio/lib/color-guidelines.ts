@@ -260,8 +260,8 @@ export const guideSections: GuideSection[] = [
       "How color runs down a qdrant.tech page. Neutral carries it, with color at the hero and the closing call to action and quiet in between. Indigo is the thread, amaranth marks the actions, and the visuals take indigo and the supporting colors.",
     rules: [
       {
-        lead: "Sections share the page's surface.",
-        text: "Rails, seams and nodes separate them, not color bands. A raised band at most once a page, to set one block apart, like the closing call to action.",
+        lead: "Sections share the page's space.",
+        text: "Space separates them, not lines or color bands. A raised band at most once a page, to set one block apart, like the closing call to action.",
       },
       {
         lead: "Color peaks at the top and the end.",

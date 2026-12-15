@@ -19,6 +19,7 @@ import {
   ConsoleCreateCluster,
 } from "../visuals/resilience"
 import { ZoneGlobe } from "../visuals/zone-globe"
+import { Page } from "../lib/page"
 
 // The Resilience page of qdrant.tech (/resilience/, read 2026-12-10; first built from its Figma, Qdrant Web Design,
 // "Resilience-Subpage", node 19452:25124), from the section library (design lead, 2026-11-22): its copy from
@@ -29,15 +30,15 @@ export function ResiliencePage() {
   const consoles = [<ConsoleCreateCluster key="create" />, <ConsoleClusterOverview key="overview" />, <ConsoleBackupSchedule key="backup" />]
 
   return (
-    <main data-web data-context="marketing" className="bg-background text-foreground">
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="split" {...resilienceHero} visual={<ConsoleClusterSetup />} />
+      {/* No dust behind the hero: only the product pages have a dust shape (design lead, 2026-12-15). */}
+      <Hero pattern={[]} layout="split" {...resilienceHero} visual={<ConsoleClusterSetup />} />
       <FeatureGrid
         header={resilienceHowItWorks.header}
         items={resilienceHowItWorks.items}
         columns={3}
         appearance="cells"
-        tones="blue"
       />
       <FeatureGrid
         header={resilienceConfiguration.header}
@@ -86,6 +87,6 @@ export function ResiliencePage() {
       <Faq layout="split" header={resilienceFaq.header} items={resilienceFaq.items} />
       <Cta layout="panel" {...resilienceCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

@@ -24,7 +24,6 @@ export const values = defineSection<ValuesProps>({
         header: { kicker: starsBenefits.kicker, title: starsBenefits.title, action: starsBenefits.action },
         items: starsBenefits.items,
         layout: "icons",
-        tones: "mixed",
       },
     },
   ],
@@ -47,24 +46,9 @@ export const values = defineSection<ValuesProps>({
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "The heading block." },
       { name: "items", type: "{ title, text, icon? }[]", note: "Three to six items." },
       { name: "layout", type: '"numbered" | "icons"', note: "Cells with numbers, or cards with icons." },
-      { name: "tones", type: 'Tone | "mixed"', note: "The icon tiles' color family." },
     ],
   },
   fields: [
     { prop: "layout", label: "Layout", kind: "select", options: [{ value: "numbered", label: "Numbered" }, { value: "icons", label: "Icons" }] },
-    {
-      prop: "tones",
-      label: "Icon colors",
-      kind: "select",
-      options: [
-        { value: "mixed", label: "Mixed" },
-        { value: "indigo", label: "Indigo" },
-        { value: "teal", label: "Teal" },
-        { value: "blue", label: "Blue" },
-        { value: "purple", label: "Purple" },
-        { value: "green", label: "Green" },
-        { value: "orange", label: "Orange" },
-      ],
-    },
   ],
 })

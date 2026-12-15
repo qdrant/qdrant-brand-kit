@@ -46,9 +46,6 @@ function PartnerBody({ partner }: { partner: Partner }) {
   )
 }
 
-// The empty cells a row of `columns` needs after `count` items.
-const pads = (count: number, columns: number) => Array.from({ length: (columns - (count % columns)) % columns }, (_, k) => k)
-
 // A directory of partners by category (2026-11-21), in the site's categories and order, each with its logo in place of
 // its name (its name where it has none); a cell links out only where the site does.
 export function PartnerDirectory({ header, groups, theme, surface, pattern, cardPattern, id, className }: PartnerDirectoryProps) {
@@ -67,26 +64,21 @@ export function PartnerDirectory({ header, groups, theme, surface, pattern, card
           ) : undefined
         }
       />
-      {/* Each category a row between the page's lines, its partners in hairline cells instead of cards (design lead,
-          2026-12-05): the cells reach the right rail and the row's lines above and below, and the last row sits on
-          the section's bottom line (.web-cells-end); on phones they reach both rails under the title. */}
-      <div className="web-cells-end flex flex-col">
+      {/* Each category a row, its title on the left and its partners in a grid of cards on the right; on phones the cards
+          under the title (design lead, 2026-12-05: hairline cells between the page's lines until 2026-12-14). */}
+      <div className="flex flex-col gap-8">
         {groups.map((group) => (
-          <div key={group.title} className="web-rule web-bleed grid lg:grid-cols-3 lg:gap-x-(--web-split-gap)">
-            {/* The title's padding is the cells' from lg, so its top lines up with the first cell's. */}
+          <div key={group.title} className="grid lg:grid-cols-3 lg:gap-x-(--web-split-gap)">
+            {/* The title's padding is the cards' from lg, so its top lines up with the first card's text. */}
             <div className="flex flex-col gap-2 py-10 lg:py-8">
               <h3 className={heading.card}>{group.title}</h3>
               <p className={type.small}>{group.text}</p>
             </div>
-            <ul className="web-grid web-grid-end grid-cols-1 md:grid-cols-2 lg:col-span-2">
+            <ul className="web-grid grid-cols-1 md:grid-cols-2 lg:col-span-2">
               {group.partners.map((partner) => (
                 <li key={partner.name} className="flex flex-col gap-3 px-6 py-8">
                   <PartnerBody partner={partner} />
                 </li>
-              ))}
-              {/* Empty cells fill the last row, so the grid's line color doesn't show through a gap. */}
-              {pads(group.partners.length, 2).map((k) => (
-                <li key={`pad-${k}`} aria-hidden className="hidden md:block" />
               ))}
             </ul>
           </div>

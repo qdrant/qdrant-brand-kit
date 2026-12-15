@@ -27,11 +27,9 @@ function Mark({ name, brand, src }: { name: string; brand?: string; src?: string
   )
 }
 
-// A company's investors (2026-11-21): their logos in a hairline cell grid that reaches the rails, and a funding
+// A company's investors (2026-11-21): their logos in a grid of cards (a hairline cell grid until 2026-12-14), and a funding
 // line of links to the rounds' stories. Logos are never redrawn; an investor without a file shows its name.
 export function Backers({ header, investors, links = [], theme, surface, pattern, cardPattern, id, className }: BackersProps) {
-  const lgPads = (3 - (investors.length % 3)) % 3
-  const smPads = investors.length % 2
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />
@@ -41,13 +39,6 @@ export function Backers({ header, investors, links = [], theme, surface, pattern
             <li key={investor.name} className="grid h-28 place-items-center px-6 md:h-36">
               <Mark {...investor} />
             </li>
-          ))}
-          {/* Empty cells fill the last row, so the grid's line color doesn't show through a gap. */}
-          {Array.from({ length: smPads }, (_, k) => (
-            <li key={`sm-${k}`} aria-hidden className="md:hidden" />
-          ))}
-          {Array.from({ length: lgPads }, (_, k) => (
-            <li key={`md-${k}`} aria-hidden className="hidden md:block" />
           ))}
         </ul>
         {/* The funding line sits at the grid's right edge from sm (design lead, 2026-12-05), on phones stacked at the left. */}

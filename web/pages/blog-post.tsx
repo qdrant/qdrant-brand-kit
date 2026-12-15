@@ -4,6 +4,7 @@ import { Article } from "../sections/article"
 import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { postFigures } from "../visuals/blog"
+import { Page } from "../lib/page"
 
 // A blog post of qdrant.tech (/blog/qdrant-1.20.x/, read 2026-11-26), built from the section library (design lead,
 // 2026-11-26): the whole post from content/blog.ts, its hero the Sci-Fi thumbnail it has on the blog, and its
@@ -15,11 +16,7 @@ export function BlogPostPage() {
       : block
   )
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <Article
         title={releasePostFull.title}
@@ -31,6 +28,6 @@ export function BlogPostPage() {
         share={releasePostFull.share}
       />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

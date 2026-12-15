@@ -3,7 +3,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import type { Feature } from "../content/sections"
 import { Inline } from "./inline"
-import { IconTile, type Tone } from "./tone"
+import { IconTile } from "./tone"
 import { type } from "./type"
 
 // The optional parts of a feature (content/sections.ts), shared by the sections that show features.
@@ -18,13 +18,14 @@ export function FeatureTag({ tag, className }: { tag?: string; className?: strin
   )
 }
 
-// Lines after a feature's text, each on a row with a hairline between them, with an optional bold label.
+// Lines after a feature's text, each on its own row, 32px apart (a hairline between them until 2026-12-14), with an
+// optional bold label.
 export function FeaturePoints({ points, className }: { points?: Feature["points"]; className?: string }) {
   if (!points?.length) return null
   return (
     <div className={cn("flex flex-col", className)}>
-      {points.map((p, i) => (
-        <p key={p.label ?? p.text} className={cn(type.body, "py-4 first:pt-0 last:pb-0", i > 0 && "web-rule")}>
+      {points.map((p) => (
+        <p key={p.label ?? p.text} className={cn(type.body, "py-4 first:pt-0 last:pb-0")}>
           {/* A point's text takes Inline's marks, so a point can end on its own link (proposal, PMM, 2026-12-10). */}
           {p.label && <strong className="font-semibold text-foreground">{p.label}</strong>} <Inline text={p.text} />
         </p>
@@ -37,16 +38,14 @@ export function FeaturePoints({ points, className }: { points?: Feature["points"
 // center layout).
 export function FeaturePoint({
   point,
-  tone = "indigo",
   className,
 }: {
   point: NonNullable<Feature["points"]>[number]
-  tone?: Tone
   className?: string
 }) {
   return (
     <div className={cn("flex flex-col items-start gap-4", className)}>
-      {point.icon && <IconTile name={point.icon} tone={tone} />}
+      {point.icon && <IconTile name={point.icon} />}
       <p className={type.body}>
         {point.label && <strong className="font-semibold text-foreground">{point.label}</strong>} {point.text}
       </p>

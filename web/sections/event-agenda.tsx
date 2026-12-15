@@ -10,7 +10,7 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
-import { IconTile, toneAt } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type EventAgendaProps = SectionProps & {
@@ -123,7 +123,7 @@ export function EventAgenda({
           {tracks.map((t, i) => (
             <Plate as="li" key={t.title} className="flex min-h-48 flex-col justify-between gap-8 rounded-xl p-6">
               <div className="flex items-center justify-between">
-                {t.icon && <IconTile name={t.icon} tone={toneAt(i)} />}
+                {t.icon && <IconTile name={t.icon} />}
                 <span className="font-mono text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <div className="flex flex-col gap-2">

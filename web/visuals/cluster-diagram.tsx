@@ -3,7 +3,6 @@ import * as React from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { Node as Hex } from "../lib/node"
-import { DiagramGrid } from "./diagrams/frame"
 
 // Small cluster diagrams (from the Resilience page's Figma, "Cluster-Configuration", node 20840:112203): three nodes
 // with their shard replicas, and for a request, the lines to the nodes with one node down. Drawn in HTML from the
@@ -125,12 +124,11 @@ function Diagram({ diagram }: { diagram: ClusterDiagramData }) {
   )
 }
 
-// The diagram centered in its slot on the default style's grid, hidden from assistive tech (the text beside it says
+// The diagram centered in its slot, hidden from assistive tech (the text beside it says
 // the same).
 export function ClusterDiagram({ diagram, className }: { diagram: ClusterDiagramData; className?: string }) {
   return (
     <div aria-hidden className={cn("relative mx-auto flex w-full max-w-xs flex-col px-1 py-4 xl:px-4", className)}>
-      <DiagramGrid />
       <div className="relative flex flex-1 flex-col">
         <Diagram diagram={diagram} />
       </div>

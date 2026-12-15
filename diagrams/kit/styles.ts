@@ -25,7 +25,6 @@ export const tones: Tone[] = [
 // What fills the frame behind the marks.
 export type Field =
   | "none"
-  | "dots"
   | "grid"
   | "blueprint"
   | "stars"
@@ -257,10 +256,12 @@ export const diagramStyles: DiagramStyle[] = [
     name: "Plated",
     theme: "Modern",
     description:
-      "Machined plates on a grid of 1px squares: containers lit from above with a soft shadow, dot ports, filled chips, curves with dots running along.",
+      "Machined plates on a plain field: containers lit from above with a soft shadow, dot ports, filled chips, curves with dots running along.",
     from: "Railway, Laravel Cloud and Supabase's canvases (Mobbin), the design system's Plated variation",
     tone: "indigo",
-    field: "dots",
+    // No grid behind it (design lead, 2026-12-14: no dot grid anywhere; 1px squares every 16px from 2026-12-01, round
+    // dots before).
+    field: "none",
     material: "plate",
     radius: 4,
     // Zones and regions one step rounder than the plates they hold (design lead, 2026-12-01: plates from 8px to 4px).

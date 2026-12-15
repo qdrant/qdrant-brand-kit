@@ -12,7 +12,7 @@ Read, in full:
 
 1. `web/guidelines.ts`: the website's rules. Every finding you report cites one of them by its group and title.
 2. `review/web/README.md`: what the script checks, and what it leaves to you.
-3. `web/AGENTS.md`, "How sections are built": the parts (rails, seams, nodes, plates, trays, IconTile, ArrowLink) you'll be looking at.
+3. `web/AGENTS.md`, "How sections are built": the parts (plates, trays, nodes, IconTile, ArrowLink) you'll be looking at.
 
 Never name a team member; say design lead, visual designer or marketing designer.
 
@@ -43,10 +43,10 @@ The script can't judge composition, material or meaning. Look for yourself, in t
 
 Look for, at least:
 
-- **Layout**: the 1200px container (rails 24px outside it), 40 to 64px between a heading block and its content, cards 16px apart, columns 24px, text aligned, nothing crowded against a line.
-- **Lines and material**: rails, seams, hexagon nodes and the four-point star where a seam meets the rails; cards as plates; media in a tray, its frame hugging the visual; a row of cells sitting on the section's lines; the hero with no rails.
+- **Layout**: the 1200px container, 128px between sections (64px inside each at the top and the bottom), 48px between a heading block and its content (128px under a super-heading), cards 8px apart, columns 24px, text aligned, nothing crowded.
+- **Lines and material**: no rails, seams or rules between or across sections, the page's stars over the hero, the closing call to action and the footer, thinning out to none between them, with no layer over them; every group of items as cards (plates); media in a tray, its frame hugging the visual; cards right under the hero 40px under it.
 - **Type**: the H1 the largest heading; kickers in mono 12px with their node on the first line; mono only for eyebrows, numbers and code; nothing Bold.
-- **Color**: amaranth only for the primary button, highlights and small marks, never a flat fill behind text; indigo on nodes, links, active tabs and checkmarks; the selected pill's fill; icons on tinted tiles, never amaranth; code in its syntax colors.
+- **Color**: indigo on the primary button, nodes, links, active tabs and checkmarks; amaranth only for the logo, highlights and small marks, never a flat fill behind text; the selected pill's fill; icons on tinted tiles, never amaranth; code in its syntax colors.
 - **Visuals**: diagrams drawn (not placeholders or photos), labels in mono 12px (10px for small labels); logos balanced by area; product screens in their browser window.
 - **Content**: nothing that looks invented (placeholder copy, lorem ipsum, "Title", made-up names or numbers). You can check copy against `web/content/<page>.ts`.
 

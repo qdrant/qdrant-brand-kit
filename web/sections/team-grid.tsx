@@ -12,7 +12,7 @@ export type TeamGridProps = SectionProps & {
   header: HeaderProps
   // A person's photo, loaded from qdrant.tech (2026-12-05, About's leadership), round through Avatar.
   people: (Person & { photo?: string })[]
-  // grid: a card per person, a square photo slot on top, four columns from lg. compact: rows in a hairline grid,
+  // grid: a card per person, a square photo slot on top, four columns from lg. compact: a grid of small cards,
   // a small round photo beside the name, two columns from md.
   layout?: "grid" | "compact"
 }

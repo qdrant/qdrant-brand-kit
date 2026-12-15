@@ -13,7 +13,9 @@
     "tokens:check": "node primitives/build.mjs --check",
     "diagrams": "node diagrams/build.mjs",
     "diagrams:check": "node diagrams/build.mjs --check",
-    "review:web": "node review/web/review.mjs"
+    "review:web": "node review/web/review.mjs",
+    "logo-ink": "node web/scripts/logo-ink.mjs",
+    "logo-ink:check": "node web/scripts/logo-ink.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "^10",

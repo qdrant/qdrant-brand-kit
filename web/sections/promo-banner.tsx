@@ -5,7 +5,7 @@ import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
-import { IconTile, type Tone } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type PromoBannerProps = SectionProps & {
@@ -15,7 +15,6 @@ export type PromoBannerProps = SectionProps & {
   // For split: which side the media is on.
   media?: "right" | "left"
   mediaLabel?: string
-  tone?: Tone
 }
 
 // A promo for a webinar, a guide or a report (2026-11-21): a kicker naming what it is, its title, a line and one
@@ -29,7 +28,6 @@ export function PromoBanner({
   layout = "split",
   media = "right",
   mediaLabel,
-  tone = "purple",
   theme,
   surface,
   pattern,
@@ -39,7 +37,7 @@ export function PromoBanner({
 }: PromoBannerProps) {
   const kicker = (
     <p className={cn(type.kicker, "flex items-center gap-3")}>
-      {promo.icon && <IconTile name={promo.icon} tone={tone} size="sm" />}
+      {promo.icon && <IconTile name={promo.icon} size="sm" />}
       {promo.kicker}
     </p>
   )
@@ -48,12 +46,13 @@ export function PromoBanner({
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className}>
         <Plate className="flex flex-col items-start gap-4 rounded-xl p-5 md:flex-row md:items-center md:gap-6 md:px-6">
-          {promo.icon && <IconTile name={promo.icon} tone={tone} size="md" />}
+          {promo.icon && <IconTile name={promo.icon} size="md" />}
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <p className="font-display text-base text-foreground">{promo.title}</p>
             {promo.text && <p className={cn(type.small, "max-w-none")}>{promo.text}</p>}
           </div>
-          <LinkButton href={promo.action.href} className="shrink-0">
+          {/* Aligned to the bottom of the text beside it (design lead, 2026-12-10). */}
+          <LinkButton href={promo.action.href} className="shrink-0 md:self-end">
             {promo.action.label}
           </LinkButton>
         </Plate>

@@ -7,6 +7,7 @@ import { Article } from "../sections/article"
 import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { FilterChart, FrontierChart, TrafficChart } from "../visuals/benchmarks-hub"
+import { Page } from "../lib/page"
 
 // The featured benchmark's report (proposal, PMM 2026-12-08): what the Head of Growth asked to see, a benchmark that reads like a
 // paper rather than a landing page or a blog post. Dense text, numbered sections, tables with captions, the same
@@ -25,7 +26,7 @@ export function BenchmarkReportPage({ id = "opensearch" }: { id?: ReportId }) {
   const report = reports[id]
   const blocks = report.blocks.map((b): ProseBlock => (b.type === "figure" && b.id && charts[b.id] ? { ...b, visual: charts[b.id] } : b))
   return (
-    <main data-web data-context="marketing" className="bg-background text-foreground">
+    <Page>
       <AnnouncementBar {...conceptNote} />
       <Navbar menus={menus} {...navActions} />
       <Article
@@ -40,6 +41,6 @@ export function BenchmarkReportPage({ id = "opensearch" }: { id?: ReportId }) {
         back={report.back}
       />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

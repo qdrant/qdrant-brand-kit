@@ -231,7 +231,7 @@ export function ArchitectureDiagram({
           </div>
 
           {/* Legend */}
-          <figcaption className="web-rule web-bleed grid gap-x-(--qd-layout-column-gap) gap-y-4 pt-8 md:grid-cols-2">
+          <figcaption className="grid gap-x-(--qd-layout-column-gap) gap-y-4 pt-8 md:grid-cols-2">
             {legend.map((item) => (
               <p key={item.note} className={cn(type.small, "flex items-start gap-3")}>
                 <NoteMark note={item.note} />

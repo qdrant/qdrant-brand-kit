@@ -17,6 +17,7 @@ import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
 import { ObservabilityMetrics } from "../visuals/observability"
+import { Page } from "../lib/page"
 
 // The Observability page of qdrant.tech (/observability/, read 2026-12-10), built from the section library: the hero,
 // why it matters, the banner as a band, what you can see (its first card beside the Console's Metrics tab, then the
@@ -25,19 +26,19 @@ import { ObservabilityMetrics } from "../visuals/observability"
 export function ObservabilityPage() {
   const { header, lead, items } = observabilityVisibility
   return (
-    <main data-web data-context="marketing" className="bg-background text-foreground">
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" pattern={["space"]} {...observabilityHero} />
+      {/* No dust behind the hero: only the product pages have a dust shape (design lead, 2026-12-15). */}
+      <Hero pattern={[]} layout="centered" {...observabilityHero} />
       <FeatureGrid
         header={observabilityWhy.header}
         items={observabilityWhy.items}
         columns={3}
         appearance="cells"
-        tones="mixed"
       />
       <Cta layout="band" {...observabilityStack} />
       <FeatureRows header={header} rows={[{ ...lead, visual: <ObservabilityMetrics />, visualFrame: "none" }]} />
-      <FeatureGrid items={items} columns={3} appearance="cells" tones="mixed" />
+      <FeatureGrid items={items} columns={3} appearance="cells" />
       <ComparisonTable
         layout="matrix"
         header={observabilityDeployment.header}
@@ -45,8 +46,8 @@ export function ObservabilityPage() {
         groups={observabilityDeployment.groups}
       />
       <Faq layout="split" header={observabilityFaq.header} items={observabilityFaq.items} />
-      <Cta layout="centered" {...observabilityCta} />
+      <Cta layout="closing" {...observabilityCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

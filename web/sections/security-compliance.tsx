@@ -11,12 +11,12 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
-import { IconTile, toneAt, type Tone } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type SecurityComplianceProps = SectionProps & {
   header: HeaderProps
-  // grid: security features in a hairline cell grid, then the badges and the Trust Center. split: a checklist on
+  // grid: security features in a grid of cards (web.css, .web-grid), then the badges and the Trust Center. split: a checklist on
   // the left, the badges and the Trust Center on the right.
   layout?: "grid" | "split"
   // For grid: each feature with an icon, a title, a line, an optional tag (a tier) and a link.
@@ -27,7 +27,6 @@ export type SecurityComplianceProps = SectionProps & {
   badges: { name: string; file: string }[]
   // The Trust Center: a title, a line and its link.
   compliance: { title?: string; text?: string; action: Link }
-  tones?: Tone | "mixed"
 }
 
 // The badges in a row, drawn in the text color so they follow the theme.
@@ -81,7 +80,6 @@ export function SecurityCompliance({
   checklist = [],
   badges,
   compliance,
-  tones = "indigo",
   theme,
   surface,
   pattern,
@@ -113,7 +111,7 @@ export function SecurityCompliance({
               <li key={item} className="flex items-center gap-3 text-sm text-foreground">
                 {/* The check at 14px on a 24px tile, just above the item's 14px text on its 20px line, like the with and
                     without lists' marks (design lead, 2026-12-03; 16px on 32px before). */}
-                <IconTile name="Check" tone="teal" size="xs" />
+                <IconTile name="Check" size="xs" />
                 {item}
               </li>
             ))}
@@ -142,9 +140,9 @@ export function SecurityCompliance({
         actions={action}
       />
       <ul className="web-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
-        {features.map((f, i) => (
+        {features.map((f) => (
           <li key={f.title} className="flex flex-col gap-4 px-(--web-rail-gap) py-8">
-            <IconTile name={f.icon} tone={tones === "mixed" ? toneAt(i) : tones} />
+            <IconTile name={f.icon} />
             <div className="flex flex-1 flex-col gap-2">
               {f.tag && (
                 <Badge variant="outline">

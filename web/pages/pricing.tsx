@@ -1,32 +1,35 @@
-import { pricingFaq, pricingTiers, supportPlans } from "../content/conversion"
-import { featuresByTier, pricingCta } from "../content/pricing"
+import { pricingFaq, pricingTiers, sizing, supportPlans } from "../content/conversion"
+import { featuresByTier, pricingCta, pricingMarketplace } from "../content/pricing"
 import { footer, menus, navActions, pricingHero } from "../content/site"
 import { ComparisonTable } from "../sections/comparison-table"
 import { Cta } from "../sections/cta"
 import { Faq } from "../sections/faq"
 import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
+import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
+import { PricingCalculator } from "../sections/pricing-calculator"
 import { PricingTiers } from "../sections/pricing-tiers"
+import { Page } from "../lib/page"
 
 // The Pricing page of qdrant.tech (/pricing/, read 2026-12-02), built from the section library (design lead,
-// 2026-12-02): the hero, the tiers with the Managed / On-Premise toggle and the calculator line (the calculator itself
-// is on cloud.qdrant.io), Features by Tier, Support & Reliability, the FAQs and the closing call to action. Its copy is
+// 2026-12-02): the hero, the sizing calculator right under it (design lead, 2026-12-15: the calculator more prominent
+// and at the top; a line under the tiers before, pointing to the one on cloud.qdrant.io, which its button still opens),
+// the tiers with the Managed / On-Premise toggle, Features by Tier, Support & Reliability, the FAQs and the closing call to action. Its copy is
 // in content/conversion.ts, site.ts and pricing.ts.
 export function PricingPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" pattern={["space"]} {...pricingHero} />
-      <PricingTiers
-        layout="grid"
-        groups={pricingTiers.groups}
-        calculator={pricingTiers.calculator}
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...pricingHero} />
+      <PricingCalculator
+        layout="aside"
+        header={{ title: sizing.title, description: sizing.description, action: sizing.action }}
+        source={sizing.source}
       />
+      <PricingTiers layout="grid" groups={pricingTiers.groups} />
+      <LogoCloud layout="row" {...pricingMarketplace} />
       <ComparisonTable
         layout="plans"
         header={{ title: featuresByTier.title, action: featuresByTier.action }}
@@ -49,8 +52,8 @@ export function PricingPage() {
         header={{ title: pricingFaq.title }}
         items={pricingFaq.items}
       />
-      <Cta layout="centered" {...pricingCta} />
+      <Cta layout="closing" {...pricingCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

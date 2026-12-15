@@ -233,8 +233,18 @@ export const engineCore = {
   axis: "More Abstraction",
 }
 
+// The engine's layers, top to bottom: each one's Lucide icon, name and detail line. Here, not in the client module
+// that draws them (visuals/home-relaunch.tsx, EngineLayers), so the section registry can read them on the server.
+export const LAYERS = [
+  { icon: "Braces", name: "Query", detail: "Query API: prefetch, fusion, formulas, MMR" },
+  { icon: "Workflow", name: "Execution", detail: "Planner picks the search path by filter cardinality" },
+  { icon: "Network", name: "Indexes", detail: "Filterable HNSW, GPU indexing, sparse vectors, multivectors" },
+  { icon: "HardDrive", name: "Storage", detail: "TurboQuant, Gridstore, memory tiers" },
+  { icon: "Cpu", name: "Rust Core", detail: "The engine, written in Rust" },
+]
+
 // (Meina, Dec 10): one viewport per layer like the cloud page's stack; Neil Dec 10 3pm: from scratch at every layer.
-// Rows of FeatureTabs' "stack" layout, top to bottom as LAYERS in visuals/home-relaunch.tsx; `title` must match a layer's name (its icon and detail line).
+// Rows of FeatureTabs' "stack" layout, top to bottom as LAYERS; `title` must match a layer's name (its icon and detail line).
 // Facts: search/hybrid-queries (prefetch, RRF and DBSF fusion, formulas), search/search-relevance (MMR); search/search
 // "Query Planning" and search-design/vector-search-filtering (cardinality from payload indexes, per segment);
 // manage-data/indexing, articles/dedicated-vector-search, ops-configuration/running-with-gpu, cloud/create-cluster

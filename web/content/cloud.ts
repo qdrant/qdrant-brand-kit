@@ -78,7 +78,6 @@ export const cloudCapabilities = {
   groups: [
     {
       id: "qdrant-cloud-capabilities-tab-0",
-      tone: "teal",
       title: "Composable Search for the Whole Retrieval Pipeline",
       description:
         "You choose how each query is ranked, filtered, and scored. Combine dense vectors, sparse vectors, and metadata filters at query time.",
@@ -135,7 +134,6 @@ export const cloudCapabilities = {
     },
     {
       id: "qdrant-cloud-capabilities-tab-1",
-      tone: "green",
       title: "Control Performance at Scale",
       description:
         "The same engine runs from in-memory dev to web-scale production. Tune memory, indexing speed, and capacity for each workload.",
@@ -179,7 +177,6 @@ export const cloudCapabilities = {
     },
     {
       id: "qdrant-cloud-capabilities-tab-2",
-      tone: "purple",
       title: "High Availability and Recovery",
       description:
         "Engine-handled operations on highly available clusters. Continuous backups and live upgrades.",
@@ -218,7 +215,6 @@ export const cloudCapabilities = {
     },
     {
       id: "qdrant-cloud-capabilities-tab-3",
-      tone: "blue",
       title: "Defense in Depth for Production Workloads",
       description:
         "Encryption on every channel and volume, granular access control, and private network options. Compliance-ready under SOC 2, HIPAA, and GDPR.",
@@ -263,7 +259,6 @@ export const cloudCapabilities = {
     },
     {
       id: "qdrant-cloud-capabilities-tab-4",
-      tone: "orange",
       title: "Monitoring and Observability Toolkit",
       description:
         "Monitor cluster health, audit every API call, and visualize capacity in real time. Configurable retention for compliance.",

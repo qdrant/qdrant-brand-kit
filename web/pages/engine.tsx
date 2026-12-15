@@ -19,6 +19,7 @@ import {
   RunAnywhereDiagram,
 } from "../visuals/engine"
 import { BenchmarkDiagram } from "../visuals/home"
+import { Page } from "../lib/page"
 
 // The Qdrant Vector Search Engine page of qdrant.tech (/qdrant-vector-database/, read 2026-11-26), built from the
 // section library like the home page (design lead, 2026-11-26): its copy from content/engine.ts, word for word, and
@@ -30,13 +31,10 @@ export function EnginePage() {
     <RunAnywhereDiagram key="anywhere" />,
   ]
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Lanes, organic: three lanes in one soft wave, showing beside the graph under the heading. */}
+      <Hero pattern={["flow-lanes-dust"]}
         layout="centered"
         {...engineHero}
         visual={<EngineHero />}
@@ -56,7 +54,6 @@ export function EnginePage() {
         items={engineFeatures.items}
         appearance="index"
         marker="icon"
-        tones="mixed"
       />
       <Cta layout="band" {...engineCloudBand} />
       <FeatureGrid
@@ -65,10 +62,9 @@ export function EnginePage() {
         columns={4}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
-      <Cta layout="centered" {...getStartedFree} />
+      <Cta layout="closing" {...getStartedFree} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

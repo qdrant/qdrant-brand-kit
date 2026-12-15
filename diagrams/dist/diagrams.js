@@ -14,6 +14,8 @@ var KEYS = [
   "glow",
   "bright",
   "accent",
+  // Qdrant's brandmark: amaranth, even where a page draws Qdrant's own parts (accent) in another color (2026-12-15).
+  "brand",
   "plum",
   "faint",
   "ramp-0",
@@ -21,8 +23,8 @@ var KEYS = [
   "ramp-2",
   "ramp-3",
   "ramp-4",
-  // Categorical series for a diagram with several groups (tenants, clusters, documents), in the charts' order:
-  // teal, blue, orange, purple, green (primitives/colors/README.md, Using color, section 7; proposal).
+  // Categorical series for a diagram with several groups (tenants, clusters, documents), indigo always first: indigo,
+  // teal, blue, orange, purple (design lead, 2026-12-11; the charts' order, teal first, before).
   "series-1",
   "series-2",
   "series-3",
@@ -732,7 +734,7 @@ function brandmark(ctx, p, name, x, y, o = {}) {
   ctx.translate(x - w / 2, y - h / 2);
   ctx.scale(k, k);
   if (b.origin) ctx.translate(-b.origin[0], -b.origin[1]);
-  ctx.fillStyle = name === "qdrant" ? p.accent : o.color ?? p.star;
+  ctx.fillStyle = name === "qdrant" ? p.brand : o.color ?? p.star;
   for (const path of b.paths)
     ctx.fill(new Path2D(path.d), path.rule ?? "nonzero");
   ctx.restore();
@@ -1767,11 +1769,6 @@ function field(ctx, p, s, w, h, t = 0) {
   ctx.save();
   switch (s.field) {
     case "none":
-      break;
-    case "dots":
-      ctx.fillStyle = alpha(p.line, dark ? 0.55 : 0.7);
-      for (let x = 8; x < w; x += 16)
-        for (let y = 8; y < h; y += 16) ctx.fillRect(x, y, 1, 1);
       break;
     case "grid":
       ctx.strokeStyle = alpha(p.grid, dark ? 0.9 : 1);
@@ -4390,10 +4387,12 @@ var diagramStyles = [
     id: "plated",
     name: "Plated",
     theme: "Modern",
-    description: "Machined plates on a grid of 1px squares: containers lit from above with a soft shadow, dot ports, filled chips, curves with dots running along.",
+    description: "Machined plates on a plain field: containers lit from above with a soft shadow, dot ports, filled chips, curves with dots running along.",
     from: "Railway, Laravel Cloud and Supabase's canvases (Mobbin), the design system's Plated variation",
     tone: "indigo",
-    field: "dots",
+    // No grid behind it (design lead, 2026-12-14: no dot grid anywhere; 1px squares every 16px from 2026-12-01, round
+    // dots before).
+    field: "none",
     material: "plate",
     radius: 4,
     // Zones and regions one step rounder than the plates they hold (design lead, 2026-12-01: plates from 8px to 4px).

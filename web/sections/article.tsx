@@ -288,8 +288,9 @@ export function Article({
       innerClassName="flex flex-col gap-10 lg:gap-14"
     >
       {/* The post's title is a page's H1, so it takes the whole container; text-balance keeps its lines even
-          (design lead, 2026-12-02). The prose under it keeps the reading measure. */}
-      <header className="flex flex-col gap-6">
+          (design lead, 2026-12-02). The prose under it keeps the reading measure. The page's stars show over the title
+          (data-web-stars), as over a hero, and are gone before the prose (design lead, 2026-12-14). */}
+      <header data-web-stars="" className="flex flex-col gap-6">
         {back && (
           <ArrowLink href={back.href} className="text-sm">
             {back.label}
@@ -331,12 +332,12 @@ export function Article({
           style={{ "--web-measure": "none" } as React.CSSProperties}
         >
           <Prose blocks={blocks} size={density === "paper" ? "body" : "lead"} />
-          {share && share.length > 0 && <Share links={share} className="web-rule pt-6" />}
+          {share && share.length > 0 && <Share links={share} />}
         </article>
         {entries.length > 0 && (
           <aside className="hidden flex-col gap-8 lg:sticky lg:top-8 lg:flex">
             <Contents title={tocTitle} entries={entries} />
-            {share && share.length > 0 && <Share links={share} className="web-rule flex-col pt-6" />}
+            {share && share.length > 0 && <Share links={share} className="flex-col" />}
           </aside>
         )}
       </div>

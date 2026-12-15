@@ -13,19 +13,17 @@ import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
 import { Steps } from "../sections/steps"
+import { Page } from "../lib/page"
 
 // The Services page of qdrant.tech (/services/, read 2026-12-02), built from the section library (design lead,
 // 2026-12-02): the hero, the certified partners, what they help build, how it works and the project form (#form).
 // Its copy is in content/services.ts.
 export function ServicesPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" pattern={["space"]} {...servicesHero} />
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...servicesHero} />
       <LogoCloud layout="grid" {...servicesPartners} />
       <FeatureGrid
         header={{
@@ -46,6 +44,6 @@ export function ServicesPage() {
       />
       <Contact id="form" titleAs="h2" {...servicesForm} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

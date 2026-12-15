@@ -14,8 +14,9 @@ import { Section, type SectionProps } from "../lib/section"
 import { type } from "../lib/type"
 
 export type LogoCloudProps = SectionProps & {
-  // row: a quiet label above one row of logos. grid: logos in a hairline cell grid that reaches the rails.
-  // wall (kept 2026-12-01): a denser hairline grid of six across whose logos turn to their colors on hover.
+  // row: a quiet label above one row of logos. grid: logos in a grid of cards (web.css, .web-grid; a hairline cell
+  // grid reaching the rails until 2026-12-14). wall (kept 2026-12-01): a denser grid of six across whose logos turn to
+  // their colors on hover.
   // marquee (kept 2026-12-01): one row that drifts slowly sideways, faded at both ends, still on hover and for
   // reduced motion.
   layout?: "row" | "grid" | "wall" | "marquee"
@@ -141,7 +142,8 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, quotes,
       )}
       {layout === "grid" ? (
         // Every logo turns to the text color on hover. A logo with a case study is a link: the whole cell, with an
-        // arrow in its corner and a subtle indigo light from the bottom on hover (design lead, 2026-11-26). The cells
+        // arrow in its corner on hover, and the clickable cards' hover (web-plate-link: the edge and fill a step up), as
+        // every other card (design lead, 2026-12-15; an indigo light from the bottom from 2026-11-26). The cells
         // hold only logos (2026-12-01): an action shows above the grid, as in the other layouts.
         // Columns follow the number of logos (2026-11-26): 14 in rows of 7, 10 in rows of 5, 12 or 18 in rows of 6
         // (3 on tablets), 16 in rows of 8 from xl, 4 below (design lead, 2026-12-09). Where a row comes up short at some width, the last cell spans the rest.
@@ -152,11 +154,10 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, quotes,
               onPointerEnter={() => setHovered(logo.logo)}
               onPointerLeave={() => setHovered(undefined)}
               onFocus={() => setHovered(logo.logo)}
-              className={cn("group/cell relative grid h-24 place-items-center px-6", i === logos.length - 1 && lastSpan, quotes?.some((q) => q.logo === logo.logo) && "after:absolute after:bottom-2 after:size-1 after:rounded-full after:bg-(--web-indigo)")}
+              className={cn("group/cell relative grid h-24 place-items-center px-6", logo.href && "web-plate-link", i === logos.length - 1 && lastSpan, quotes?.some((q) => q.logo === logo.logo) && "after:absolute after:bottom-2 after:size-1 after:rounded-full after:bg-(--web-indigo)")}
             >
               {logo.href ? (
                 <a href={logo.href} aria-label={`${logo.name} case study`} className="absolute inset-0 grid place-items-center px-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) focus-visible:ring-inset">
-                  <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--web-indigo)_16%,transparent),transparent_75%)] opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
                   <ArrowUpRight aria-hidden className="absolute top-3 right-3 size-3.5 text-(--web-link) opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
                   <span className="relative grid place-items-center"><Logo {...logo} /></span>
                 </a>

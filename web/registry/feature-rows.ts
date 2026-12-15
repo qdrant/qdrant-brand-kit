@@ -1,4 +1,5 @@
 import { FeatureRows, type FeatureRowsProps } from "../sections/feature-rows"
+import { relaunchWhy } from "../content/home-relaunch"
 import { whyQdrant } from "../content/sections"
 import { defineSection } from "./types"
 
@@ -11,9 +12,16 @@ export const featureRows = defineSection<FeatureRowsProps>({
   component: FeatureRows,
   variants: [
     {
+      id: "closing",
+      name: "With a closing line",
+      description:
+        "The home page: the heading on the left, a line and a button on its right, as a super-heading 128px above the rows (each row's visual comes from the page).",
+      props: { header: { title: relaunchWhy.title }, closing: relaunchWhy.closing, rows: relaunchWhy.rows },
+    },
+    {
       id: "alternating",
       name: "Alternating",
-      description: "Features that each need a visual to explain them (home).",
+      description: "Features that each need a visual to explain them (the qdrant.tech home until 2026-12-14).",
       props: { header: { kicker: whyQdrant.kicker, title: whyQdrant.title, description: whyQdrant.description }, rows: whyQdrant.rows },
     },
     {

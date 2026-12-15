@@ -23,9 +23,8 @@ export type AnchorNavProps = SectionProps & {
 // follows the reader: the part nearest the top of the screen is the active tab (scroll-spy), and a click marks the
 // tab right away. Parts it can't find on the page leave the active tab to clicks. A click scrolls to its part with an
 // ease (lib/smooth-scroll.ts), stopping just under the nav, and the tabs don't follow the scroll on the way there.
-// Its background covers what scrolls under it, so it draws the page's rails itself, without a seam on top: they run
-// through it, sticky or not. The nodes where they meet its bottom line are its own too (seam="bottom"), so its
-// background never covers them (design lead, 2026-11-23).
+// Sticky, its background covers what scrolls under it, the page's at 85% with a blur, like the navbar's, and its bottom
+// line marks its edge (the sections have no background of their own since 2026-12-14).
 export function AnchorNav({
   items,
   label,
@@ -93,9 +92,12 @@ export function AnchorNav({
       pattern={pattern}
       cardPattern={cardPattern}
       spacing="none"
-      seam="bottom"
       id={id}
-      className={cn("border-b border-(--web-line)", sticky && "sticky top-[calc(var(--web-sticky-top,0px)+var(--web-nav-offset,0px))] z-20", className)}
+      className={cn(
+        "border-b border-(--web-line)",
+        sticky && "sticky top-[calc(var(--web-sticky-top,0px)+var(--web-nav-offset,0px))] z-20 bg-background/85 backdrop-blur-md",
+        className
+      )}
     >
       <nav ref={navRef} aria-label={label ?? "On this page"} className="flex items-center gap-8">
         {label && (

@@ -13,14 +13,13 @@ export const securityCompliance = defineSection<SecurityComplianceProps>({
     {
       id: "grid",
       name: "Grid",
-      description: "The Security page's controls in a hairline grid, then the badges and the Trust Center on one plate.",
+      description: "The Security page's controls in a grid of cards, then the badges and the Trust Center on one plate.",
       props: {
         layout: "grid",
         header: security.header,
         features: security.features,
         badges: security.badges,
         compliance: security.compliance,
-        tones: "indigo",
       },
     },
     {
@@ -58,16 +57,5 @@ export const securityCompliance = defineSection<SecurityComplianceProps>({
   },
   fields: [
     { prop: "layout", label: "Layout", kind: "select", options: [{ value: "grid", label: "Grid" }, { value: "split", label: "Split" }] },
-    {
-      prop: "tones",
-      label: "Icon colors",
-      kind: "select",
-      options: [
-        { value: "indigo", label: "Indigo" },
-        { value: "mixed", label: "Mixed" },
-        { value: "teal", label: "Teal" },
-        { value: "blue", label: "Blue" },
-      ],
-    },
   ],
 })

@@ -111,7 +111,7 @@ function shard(
 ) {
   ctx.save()
   ctx.globalAlpha = options.opacity ?? 1
-  chipGround(ctx, p, { x, y, w, h: 22 })
+  chipGround(ctx, p, { x, y, w, h: 22 }, { lit: true })
   if (options.edge) box(ctx, x, y, w, 22, 4, null, options.edge)
   ctx.font = mono(p)
   ctx.textAlign = "center"

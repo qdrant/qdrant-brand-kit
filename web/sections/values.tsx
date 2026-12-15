@@ -6,25 +6,23 @@ import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
-import { IconTile, toneAt, type Tone } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
 import { Node } from "../lib/node"
 
 export type ValuesProps = SectionProps & {
   header: HeaderProps
   items: Principle[]
-  // numbered: the items in a hairline grid of cells, each with its number in mono and a short line from the top.
+  // numbered: the items in a grid of cards, each with its number in mono and a short line from the top.
   // icons: the items on plates, each with an icon tile.
   layout?: "numbered" | "icons"
-  // The tiles' color in the icons layout: one family for all, or mixed.
-  tones?: Tone | "mixed"
 }
 
 const cols = (n: number) => (n === 4 ? "md:grid-cols-2 lg:grid-cols-4" : n % 3 === 0 ? "md:grid-cols-3" : "md:grid-cols-2")
 
 // A short set of principles, reasons or benefits (2026-11-21), three to six, each a title and a line: numbered in
 // a cell grid when they read as a list, or on plates with icon tiles. The header's action sits on the right.
-export function Values({ header, items, layout = "numbered", tones = "mixed", theme, surface, pattern, cardPattern, id, className }: ValuesProps) {
+export function Values({ header, items, layout = "numbered", theme, surface, pattern, cardPattern, id, className }: ValuesProps) {
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       <SectionHeader
@@ -57,9 +55,9 @@ export function Values({ header, items, layout = "numbered", tones = "mixed", th
         </ol>
       ) : (
         <ul className={cn("grid grid-cols-1 gap-(--web-card-gap)", cols(items.length))}>
-          {items.map((item, i) => (
+          {items.map((item) => (
             <Plate as="li" key={item.title} className="flex flex-col gap-4 rounded-xl p-6">
-              <IconTile name={item.icon} tone={tones === "mixed" ? toneAt(i) : tones} />
+              <IconTile name={item.icon} />
               <div className="flex flex-col gap-2">
                 <h3 className={heading.card}>{item.title}</h3>
                 <p className={type.small}>{item.text}</p>

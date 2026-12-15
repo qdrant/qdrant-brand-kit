@@ -1,5 +1,7 @@
 import { Hero, type HeroProps } from "../sections/hero"
 import { cloudHero, homeHero, pricingHero } from "../content/site"
+import { relaunchHero } from "../content/home-relaunch"
+import { ShapeHero } from "../visuals/home-relaunch"
 import { defineSection } from "./types"
 
 export const hero = defineSection<HeroProps>({
@@ -11,9 +13,22 @@ export const hero = defineSection<HeroProps>({
   component: Hero,
   variants: [
     {
+      id: "chart",
+      name: "Split with the hero chart",
+      description:
+        "The home page: heading, two actions, the agent prompt and the proof points on the left, the hero chart on the right with no plate, the vector flow in dust behind it.",
+      props: {
+        layout: "split",
+        ...relaunchHero,
+        beam: "prompt",
+        visual: <ShapeHero shape="hexagon" interactive bare />,
+        visualFrame: "none",
+      },
+    },
+    {
       id: "home",
       name: "Centered with prompt",
-      description: "The home page: centered heading, two actions, a prompt to copy and a row of proof points.",
+      description: "The qdrant.tech home until 2026-12-14: centered heading, two actions, a prompt to copy and a row of proof points.",
       props: {
         layout: "centered",
         title: homeHero.title,
@@ -96,7 +111,7 @@ export const hero = defineSection<HeroProps>({
       { part: "Actions", note: "Primary and secondary buttons." },
       { part: "Pills or prompt", note: "Optional: short claims as outline badges, or one line to copy." },
       { part: "Media", note: "Optional: code, or an image the page supplies." },
-      { part: "Proof points", note: "Optional: a hairline, then facts with icons." },
+      { part: "Proof points", note: "Optional: facts with icons, in a plain row." },
     ],
     props: [
       { name: "layout", type: '"centered" | "split" | "wide"', note: "Split puts the media on the right from lg; wide puts it across the container under the heading, with the text and actions beside the title from xl." },

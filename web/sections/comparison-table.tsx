@@ -12,7 +12,7 @@ import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { tabClass, tabListClass } from "../lib/tabs"
-import { IconTile, toneAt } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 import { type } from "../lib/type"
 import { useTabRow } from "../lib/use-tab-row"
 
@@ -33,7 +33,7 @@ function CellValue({ value }: { value: Cell }) {
   if (value === true) {
     return (
       <>
-        <Check aria-hidden className="size-4 text-(--web-success)" />
+        <Check aria-hidden className="size-4 text-(--web-indigo)" />
         <span className="sr-only">Included</span>
       </>
     )
@@ -141,14 +141,14 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
         }
       />
       <PhoneColumns columns={columns} groups={groups} actions={actions} className={wide ? "lg:hidden" : "md:hidden"} />
-      <div className={cn("hidden overflow-x-auto border-y border-(--web-line) web-bleed", wide ? "lg:block" : "md:block", sticky && "lg:overflow-visible")}>
+      <div className={cn("hidden overflow-x-auto", wide ? "lg:block" : "md:block", sticky && "lg:overflow-visible")}>
         <table className={cn("w-full border-collapse text-left", layout === "versus" ? "min-w-[820px]" : "min-w-[640px]")}>
           <thead className={cn(sticky && "lg:sticky lg:top-0 lg:z-10")}>
             <tr className="border-b border-(--web-line-strong) bg-background">
               <th scope="col" className={cn(type.xsmall, "w-[28%] py-4 pr-6 align-bottom font-mono font-normal uppercase")}>
                 {rowHeader}
               </th>
-              {columns.map((col, i) => (
+              {columns.map((col) => (
                 <th
                   key={col.label}
                   scope="col"
@@ -159,7 +159,7 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
                 >
                   {col.highlight && <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-(--web-indigo)" />}
                   <span className="flex flex-col items-start gap-3">
-                    {layout === "matrix" && col.icon && <IconTile name={col.icon} tone={toneAt(i)} size="sm" />}
+                    {layout === "matrix" && col.icon && <IconTile name={col.icon} size="sm" />}
                     {col.label}
                   </span>
                 </th>

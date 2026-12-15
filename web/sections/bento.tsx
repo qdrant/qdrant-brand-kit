@@ -8,13 +8,12 @@ import { Inline } from "../lib/inline"
 import { LinkButton } from "../lib/link-button"
 import { MediaFrame } from "../lib/media-frame"
 import { Plate } from "../lib/plate"
-import { PixelDriftOpenLayer } from "../patterns"
+import { PatternLayers, PixelDriftOpenLayer } from "../patterns"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { Feature } from "../content/sections"
 import type { HeaderProps } from "../lib/section-props"
 import { Icon } from "../lib/icon"
-import { toneAt, type Tone } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type BentoProps = SectionProps & {
@@ -29,11 +28,20 @@ export type BentoProps = SectionProps & {
   // The large tile: a title and a checklist.
   // link (proposal, PMM 2026-12-03): an arrow link under the checklist, for the page that covers it.
   // visual (proposal, PMM 2026-12-04): a visual under the checklist, such as provider logos.
+  // visualFirst: the visual at the tile's top and the text at its bottom (the homes' Security tile, design lead,
+  // 2026-12-11), with no pattern behind it (design lead, 2026-12-12; Pixel drift at the top, faded down and at 30%,
+  // before). pattern: a pattern at the top of that tile instead, over its top 60% and faded down (Home C's Depth haze,
+  // design lead, 2026-12-12). patternHold: how far down that layer the pattern stays full before it fades out, in
+  // percent, 30 by default; the homes with their hero's pattern there hold it to 60, so the hero's horizon, wave or
+  // LEDs show and fade out just above the heading (design lead, 2026-12-12).
   list?: {
     title?: string
     items: string[]
     link?: { label: string; href: string }
     visual?: React.ReactNode
+    visualFirst?: boolean
+    pattern?: string
+    patternHold?: number
   }
   // The small tiles: a caption each, over a media slot, or over its own visual (web/visuals) when a page gives one
   // (2026-11-26, the home page's enterprise tiles).
@@ -115,14 +123,13 @@ export function Bento({
   label,
   media: placeholders = true,
   compact = false,
-  tones = "mixed",
   theme,
   surface,
   pattern,
   cardPattern,
   id,
   className,
-}: BentoProps & { tones?: Tone | "mixed" }) {
+}: BentoProps) {
   return (
     <Section
       theme={theme}
@@ -137,8 +144,8 @@ export function Bento({
       {header && (
         <SectionHeader
           layout="action"
-          // The button sits level with the top of the heading (proposal, PMM 2026-12-04).
-          className="md:items-start"
+          // The button level with the bottom of the text, as on every header with a button (design lead, 2026-12-11; level
+          // with the top of the heading in the compact bento before, a proposal from PMM, 2026-12-04).
           kicker={header.kicker}
           title={header.title}
           description={header.description}
@@ -163,8 +170,6 @@ export function Bento({
             const place: Place = arrangements[cards.length]?.[i] ?? {
               span: "lg:col-span-2",
             }
-            const tone =
-              (card.tone as Tone) ?? (tones === "mixed" ? toneAt(i) : tones)
             // On tablets two columns: the first card, and the last when the rest don't pair up, take the full row,
             // unless the arrangement says otherwise.
             const fullOnMd =
@@ -225,16 +230,11 @@ export function Bento({
                       {card.tag}
                     </p>
                   )}
-                  {/* A card's icon is bare, without a tile, in its color family, at the title's size: 20px (design
-                      lead, 2026-12-01). */}
+                  {/* A card's icon is bare, without a tile, at the title's size: 20px (design lead, 2026-12-01), indigo like
+                      every icon (2026-12-15). */}
                   <div className="flex items-center gap-3">
                     {card.icon && (
-                      <span
-                        className={cn(
-                          `web-tone-${tone}`,
-                          "flex shrink-0 text-(--tone-fg) [&_svg]:size-5"
-                        )}
-                      >
+                      <span className="web-tone-indigo flex shrink-0 text-(--tone-fg) [&_svg]:size-5">
                         <Icon name={card.icon} />
                       </span>
                     )}
@@ -266,35 +266,63 @@ export function Bento({
           >
             {/* A subtle pattern fills the tall tile's empty bottom: Pixel drift, faded up into the list (design lead,
                 2026-11-26), and full to the tile's bottom edge, where there's no text to quiet it for (2026-12-01). */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden rounded-b-xl [mask-image:linear-gradient(to_top,black,transparent)] opacity-70"
-            >
-              <PixelDriftOpenLayer />
-            </span>
-            {list?.title && (
-              <h3 className={cn(heading.card, "relative")}>{list.title}</h3>
+            {!list?.visualFirst && (
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden rounded-b-xl opacity-70 [mask-image:linear-gradient(to_top,black,transparent)]"
+              >
+                <PixelDriftOpenLayer />
+              </span>
             )}
+            {list?.visualFirst && list.pattern && (
+              <span
+                aria-hidden
+                className="web-tile-pattern pointer-events-none absolute inset-x-0 top-0 h-3/5 overflow-hidden rounded-t-xl [mask-image:linear-gradient(to_bottom,black_var(--hold),transparent)]"
+                style={{ "--hold": `${list.patternHold ?? 30}%` } as React.CSSProperties}
+              >
+                <PatternLayers ids={[list.pattern]} />
+              </span>
+            )}
+            {list?.visual && list.visualFirst && <div className="relative">{list.visual}</div>}
+            {list?.title && (
+              <h3 className={cn(heading.card, "relative", list.visualFirst && "mt-auto")}>{list.title}</h3>
+            )}
+            {/* Compact (the homes): the items 4px apart, close as a small paragraph's lines (design lead, 2026-12-12;
+                10px before). */}
             <ul
               className={cn(
                 "relative flex flex-col",
-                compact ? "gap-2.5" : "gap-4"
+                compact ? "gap-1" : "gap-4"
               )}
             >
               {(list?.items ?? []).map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="web-icon-tile web-tone-teal mt-0.5 grid size-5 shrink-0 place-items-center rounded-full">
-                    <Check className="size-3" aria-hidden />
-                  </span>
-                  <span className={cn(type.body, "text-foreground")}>
+                <li key={item} className={cn("flex items-start", compact ? "gap-2.5" : "gap-3")}>
+                  {/* Compact (the homes): a bare check, the paragraph's size, centered on its first line, with no tile
+                      behind it, as the text is a small paragraph (design lead, 2026-12-12; on a tile before). Indigo
+                      like every icon (2026-12-15; teal until then). */}
+                  {compact ? (
+                    <Check className="mt-[3.5px] size-3.5 shrink-0 text-(--web-indigo)" aria-hidden />
+                  ) : (
+                    <span className="web-icon-tile web-tone-indigo mt-0.5 grid size-5 shrink-0 place-items-center rounded-full">
+                      <Check className="size-3" aria-hidden />
+                    </span>
+                  )}
+                  {/* Compact (the homes): in the tiles' paragraph style, 14px in the muted color, like the text beside it
+                      (design lead, 2026-12-12; 16px in the text color before). */}
+                  <span className={compact ? type.small : cn(type.body, "text-foreground")}>
                     {item}
                   </span>
                 </li>
               ))}
             </ul>
-            {list?.visual && <div className="relative">{list.visual}</div>}
+            {list?.visual && !list.visualFirst && <div className="relative">{list.visual}</div>}
+            {/* Compact (the homes): the link in the list's own size and line height, 14px, 8px under the last item, as
+                if it were one more line (design lead, 2026-12-12; 16px, 16px under it, before). */}
             {list?.link && (
-              <ArrowLink href={list.link.href} className="relative">
+              <ArrowLink
+                href={list.link.href}
+                className={cn("relative", compact && "-mt-2 text-(length:--qd-font-size-14)")}
+              >
                 {list.link.label}
               </ArrowLink>
             )}
@@ -372,8 +400,13 @@ export function Bento({
                         </ul>
                       )}
                     </div>
+                    {/* Compact (the homes): the link in the paragraph's size and line height, 14px, 8px under it, as its
+                        next line (design lead, 2026-12-12; 16px, 18px under it and at the tile's bottom, before). */}
                     {rich.link && (
-                      <ArrowLink href={rich.link.href} className="mt-auto pt-3">
+                      <ArrowLink
+                        href={rich.link.href}
+                        className={compact ? "mt-0.5 text-(length:--qd-font-size-14)" : "mt-auto pt-3"}
+                      >
                         {rich.link.label}
                       </ArrowLink>
                     )}

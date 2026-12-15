@@ -17,6 +17,7 @@ import { ProfileGrid } from "../sections/profile-grid"
 import { ResourceCards } from "../sections/resource-cards"
 import { Stats } from "../sections/stats"
 import { Steps } from "../sections/steps"
+import { Page } from "../lib/page"
 
 // The Qdrant Stars page of qdrant.tech (/stars/, read 2026-12-02), built from the section library (design lead,
 // 2026-12-02): the hero (its portraits come with the hero graphics, a proposal) and its figures, the 23 Stars with
@@ -24,13 +25,10 @@ import { Steps } from "../sections/steps"
 // closing call to action. Its copy is in content/stars.ts.
 export function StarsPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" pattern={["space"]} {...starsHero} />
+      {/* No dust behind the hero: the galaxy (Spiral) it had left the set, and every other shape is another page's (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...starsHero} />
       <Stats layout="cells" items={starsFigures} />
       <ProfileGrid
         header={{
@@ -59,15 +57,14 @@ export function StarsPage() {
         items={starsPerks.items}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
       <Steps
         layout="row"
         header={{ kicker: starsSteps.kicker, title: starsSteps.title }}
         steps={starsSteps.steps}
       />
-      <Cta layout="centered" {...starsCta} />
+      <Cta layout="closing" {...starsCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

@@ -18,7 +18,7 @@ import { tabBarClass, tabClass } from "../lib/tabs"
 export type SdkGridProps = SectionProps & {
   header: HeaderProps
   items: Sdk[]
-  // grid: every library in a hairline cell grid. tabs: one tab per language over its install line.
+  // grid: every library in a grid of cards (web.css, .web-grid). tabs: one tab per language over its install line.
   layout?: "grid" | "tabs"
 }
 
@@ -61,7 +61,8 @@ function Name({ sdk }: { sdk: Sdk }) {
 
 // The install line to copy, or, for a library the docs give no line for, its registry link.
 function Install({ sdk }: { sdk: Sdk }) {
-  if (sdk.install) return <CopySnippet text={sdk.install} language="shell" className="max-w-none" />
+  // min-w-0: it may shrink below its text, so a long command truncates inside the card (design lead, 2026-12-15).
+  if (sdk.install) return <CopySnippet text={sdk.install} language="shell" className="min-w-0 max-w-none" />
   if (sdk.registry)
     return (
       <ArrowLink href={sdk.registry.href} className="text-sm">
@@ -144,9 +145,9 @@ export function SdkGrid({ header, items, layout = "grid", theme, surface, patter
       ) : (
         <ul className="web-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {items.map((sdk) => (
-            <li key={sdk.name} className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-5 px-(--web-rail-gap) py-8">
+            <li key={sdk.name} className="row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-5 px-(--web-rail-gap) py-8">
               <Name sdk={sdk} />
-              <div className="flex min-h-10 items-center">
+              <div className="flex min-h-10 min-w-0 items-center">
                 <Install sdk={sdk} />
               </div>
               <Links sdk={sdk} />

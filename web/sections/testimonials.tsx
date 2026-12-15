@@ -8,6 +8,7 @@ import { ArrowLink } from "../lib/arrow-link"
 import { CustomerLogo } from "../lib/customer-logo"
 import { LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
+import { PatternLayers } from "../patterns"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
@@ -18,6 +19,20 @@ export type TestimonialsProps = SectionProps & {
   layout?: "single" | "wall" | "metric" | "lead"
   header?: HeaderProps
   quotes: Quote[]
+  // The lead layout's first quote: a card (the default); an indigo card with the company's logo on a square on the
+  // left and the quote on the right (design lead, 2026-12-10, Home A); or "logo", that layout on a plain card, the
+  // logo's box neutral, no indigo (the home, design lead, 2026-12-15: the indigo card read too loud next to the page).
+  lead?: "card" | "indigo" | "logo"
+  // A pattern behind the indigo card's logo: none by default, the logo on the box's plain tint (the home, design lead,
+  // 2026-12-14); the Home drafts in Visuals keep theirs (the LED wall, twinkle-dots, on Home A, twinkle-dots-color on
+  // Home D, design lead, 2026-12-11; Space on Home C).
+  logoPattern?: string
+  // The logo box's own fill under that background: the indigo tint one step over the card's, or the page's own dark,
+  // as in the hero (Home C on Space, design lead, 2026-12-12).
+  logoSurface?: "tint" | "page"
+  // The lead layout's indigo card flat (Home C, design lead, 2026-12-12): one low-contrast indigo in each theme, with
+  // no edge or light (.web-quote-solid; a solid indigo 700, and the three cards under it light, earlier that day).
+  contrast?: boolean
   // The result beside the quote, for the metric layout.
   metric?: { value: string; label: string; text?: string; link?: Link }
 }
@@ -78,14 +93,14 @@ function CompanyMark({ name, className }: { name: string; className?: string }) 
   return <span className={cn("font-display text-xl font-medium tracking-tight text-muted-foreground", className)}>{name}</span>
 }
 
-// The quote between quotation marks in indigo, set as marks (aria-hidden), so the quote's text stays as said
-// (PMM, 2026-12-04).
+// The quote between quotation marks in the quote's own color, everywhere (design lead, 2026-12-10; indigo before), set
+// as marks (aria-hidden), so the quote's text stays as said (PMM, 2026-12-04).
 function Quoted({ text }: { text: string }) {
   return (
     <>
-      <span aria-hidden className="text-(--web-indigo-text)">“</span>
+      <span aria-hidden>“</span>
       {text}
-      <span aria-hidden className="text-(--web-indigo-text)">”</span>
+      <span aria-hidden>”</span>
     </>
   )
 }
@@ -103,7 +118,18 @@ const largeQuote = cn(
 
 // What customers and the community say (2026-11-21): real quotes only, each with its person or company as the
 // site shows them. Long quotes are cut to their first full sentence, never reworded.
-export function Testimonials({ layout = "single", header, quotes, metric, theme, surface, pattern, cardPattern, id, className }: TestimonialsProps) {
+// The lead quote's frame: a plate for the plain "logo" lead, the indigo card's own figure otherwise.
+function LeadFrame({ plain, className, children }: { plain: boolean; className?: string; children: React.ReactNode }) {
+  return plain ? (
+    <Plate as="figure" className={className}>
+      {children}
+    </Plate>
+  ) : (
+    <figure className={className}>{children}</figure>
+  )
+}
+
+export function Testimonials({ layout = "single", lead = "card", logoPattern, logoSurface = "tint", contrast = false, header, quotes, metric, theme, surface, pattern, cardPattern, id, className }: TestimonialsProps) {
   const headerEl = header ? (
     <SectionHeader
       layout={header.action ? "action" : "stacked"}
@@ -140,14 +166,56 @@ export function Testimonials({ layout = "single", header, quotes, metric, theme,
   }
 
   // Proposal (PMM, 2026-12-04, the home relaunch mock): kept through the merge of main, where the design lead
-  // discarded the earlier lead quote proposal (2026-12-03). Needs the design lead's decision.
+  // discarded the earlier lead quote proposal (2026-12-03); the home's since the design lead chose its direction
+  // (2026-12-14). Right after the customer results (Stats), it joins them: the indigo card the cards' gap under the
+  // result cards, as one section (web.css, [data-web-results] + [data-web-lead-quote]; the home, design lead, 2026-12-14).
   if (layout === "lead") {
     const [first, ...rest] = quotes
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
+      <Section data-web-lead-quote="" theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         {headerEl}
         <div className="flex flex-col gap-(--web-card-gap)">
-          {first && (
+          {first && (lead === "indigo" || lead === "logo") && (
+            // The card in the indigo icon tiles' look (.web-icon-tile, web-tone-indigo): the family's tint, its 1px edge
+            // and a stronger light toward the bottom (.web-quote-card), the text and quotation marks in the page's own
+            // colors (design lead, 2026-12-10; a flat indigo, 600 then 900 then 950 on dark, before). The logo's box, 16px
+            // from the card's edges (8px, then 24px, before), is 4:3, 309 by 232px from lg, so the card is 264px tall, as
+            // tall as the three quote cards under it at 1440; its tint one step stronger than the card's (--web-quote-logo)
+            // so the logo stands out, with no edge, and its corners 4px: the card's 16px less the 16px between them would
+            // be square, so a small curve keeps it soft. Nothing behind the logo unless the page sets a pattern (logoPattern).
+            // "logo": the same layout as a plain card (a plate), its logo's box the page's own color with the card's line.
+            <LeadFrame
+              plain={lead === "logo"}
+              className={cn(
+                "grid gap-8 rounded-2xl p-4 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12",
+                lead === "indigo" && (contrast ? "web-quote-solid web-tone-indigo" : "web-icon-tile web-quote-card web-tone-indigo")
+              )}
+            >
+              {first.company && (
+                <div
+                  className={cn(
+                    "relative flex aspect-[4/3] h-28 items-center justify-center overflow-hidden rounded-sm p-5 md:h-56 lg:h-58",
+                    lead === "indigo"
+                      ? "web-icon-tile [--tone-bg:var(--web-quote-logo)] [--tone-edge:transparent] [--tone-fg:var(--web-tone-indigo-fg)]"
+                      : "border border-(--web-line) bg-background",
+                    lead === "indigo" && logoSurface === "page" && "web-quote-logo-space bg-none! [--tone-bg:var(--background)]"
+                  )}
+                >
+                  <PatternLayers ids={logoPattern} />
+                  {/* The logo at about the size of the cards' logos below but a little larger (48px tall, up to 208px wide), centered in the box
+                      (design lead, 2026-12-10; it filled the box before). */}
+                  <CompanyMark name={first.company} className="relative h-12 w-auto max-w-52 text-foreground" />
+                </div>
+              )}
+              <div className="flex flex-col justify-between gap-10 px-2 pb-2 md:py-8 md:pr-8 md:pl-0">
+                <blockquote className={cn(largeQuote, "max-w-4xl text-pretty")}>
+                  <Quoted text={first.quote} />
+                </blockquote>
+                <Author quote={first} size="lg" bare />
+              </div>
+            </LeadFrame>
+          )}
+          {first && lead === "card" && (
             <Plate as="figure" className="flex flex-col gap-10 rounded-2xl p-8 md:p-12">
               {first.company && <CompanyMark name={first.company} className="h-10 max-w-48 text-foreground" />}
               <blockquote className={cn(largeQuote, "max-w-4xl text-pretty")}>

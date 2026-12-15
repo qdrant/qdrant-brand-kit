@@ -14,6 +14,7 @@ import { FeatureGrid } from "../sections/feature-grid"
 import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { PageHeader } from "../sections/page-header"
+import { Page } from "../lib/page"
 
 // The kit's logo files, served to the studio from brand-assets/logo (content/brand-resources.ts).
 const LOGOS = "/repo/brand-assets/logo"
@@ -53,11 +54,7 @@ const logoItem = (logo: BrandLogo) => ({
 export function BrandResourcesPage() {
   const [logo, colors, typography, trademarks] = brandResourcesHeader.nav
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <PageHeader layout="simple" title={brandResourcesHeader.title} description={brandResourcesHeader.description} />
       <AnchorNav items={brandResourcesHeader.nav} />
@@ -114,6 +111,6 @@ export function BrandResourcesPage() {
         items={[]}
       />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

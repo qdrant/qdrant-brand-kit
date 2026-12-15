@@ -390,6 +390,7 @@ function DemoCard({ item, view }: { item: DirectoryItem; view: "grid" | "list" }
   const tag = item.tag ?? item.facets.industry?.[0]
   return (
     <Plate
+      interactive
       className={cn(
         "group relative flex flex-1 rounded-xl p-5 has-[h3>a:focus-visible]:ring-(length:--qd-ui-focus-width) has-[h3>a:focus-visible]:ring-(--qd-ui-focus-color)",
         view === "grid" ? "flex-col gap-4" : "flex-col gap-4 md:flex-row md:items-center md:gap-6"

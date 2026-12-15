@@ -6,6 +6,7 @@ import { Inline } from "./inline"
 import { ActionGroup } from "./link-button"
 import { heading, type } from "./type"
 import { Cube } from "./node"
+import { HeaderCell } from "./header-cell"
 
 // A hyphenated word in a title never breaks at its hyphen (design lead, 2026-12-05): "High-" alone at a line's end reads
 // as a broken word, so "High-Performance" wraps as one word.
@@ -35,7 +36,10 @@ export function SectionHeader({
   align = "left",
   layout = "stacked",
   as: Heading = "h2",
-  className,
+  cell = true,
+  superHeading = false,
+  size = "lead",
+  className: classNameProp,
 }: {
   kicker?: React.ReactNode
   title: React.ReactNode
@@ -45,8 +49,19 @@ export function SectionHeader({
   // "action-top" and "split-top" (proposals, PMM, Meina, 2026-12-10): the action or the text level with the title's top, not its last line
   layout?: "stacked" | "split" | "split-top" | "action" | "action-top"
   as?: "h1" | "h2" | "h3"
+  // cell: on a page with HeaderCells, the block in its title cell (lib/header-cell.tsx); false for a heading that isn't
+  // a section's title (a single feature row's). A page's H1 never is one.
+  cell?: boolean
+  // superHeading: a heading over content made of headed blocks (the feature rows, each with its own heading), 128px
+  // above it, the sections' gap, instead of 48px, so the headings under it read as its children (web.css,
+  // .web-super-heading; design lead, 2026-12-14).
+  superHeading?: boolean
+  // The description's size: the 18px lead by default, or the 16px body (the page header's split layout, design lead,
+  // 2026-12-15).
+  size?: "lead" | "body"
   className?: string
 }) {
+  const className = cn(superHeading && "web-super-heading", classNameProp)
   const titleClass = cn(Heading === "h1" ? heading.page : heading.section, "text-balance")
   // A left-aligned heading block is one box as wide as its text's reading measure (design lead, 2026-12-01): the
   // kicker, title and description wrap at the same edge. The box sets the lead's 18px so its 52ch is the description's
@@ -73,7 +88,7 @@ export function SectionHeader({
     </p>
   ) : null
   // "\n" inside a paragraph starts a new line (2026-12-11).
-  const leadClass = cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)", typeof description === "string" && description.includes("\n") && "whitespace-pre-line")
+  const leadClass = cn(size === "body" ? type.body : type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)", typeof description === "string" && description.includes("\n") && "whitespace-pre-line")
   // A string can mark `code`, **bold** and [links](href) (2026-12-02), and hold more than one paragraph, a blank line
   // between them, each its own paragraph 16px apart (the review, 2026-12-09: until then they ran together).
   const paragraphs = typeof description === "string" ? description.split("\n\n") : null
@@ -89,8 +104,9 @@ export function SectionHeader({
     <p className={leadClass}>{typeof description === "string" ? <Inline text={description} /> : description}</p>
   )
 
+  let el: React.ReactNode
   if (shape === "split" || shape === "split-top") {
-    return (
+    el = (
       <div className={cn("grid gap-6 lg:grid-cols-2 lg:gap-x-(--web-split-gap)", className)}>
         <div className="flex flex-col gap-4">
           {kickerEl}
@@ -102,10 +118,8 @@ export function SectionHeader({
         </div>
       </div>
     )
-  }
-
-  if (shape === "action" || shape === "action-top") {
-    return (
+  } else if (shape === "action" || shape === "action-top") {
+    el = (
       <div className={cn("flex flex-col gap-6 md:flex-row md:justify-between", shape === "action-top" ? "md:items-start" : "md:items-end", className)}>
         <div className={cn("flex flex-col gap-4", box ?? "max-w-2xl", wide && "md:flex-1")}>
           {kickerEl}
@@ -115,23 +129,25 @@ export function SectionHeader({
         {actions && <ActionGroup className="flex shrink-0 flex-wrap gap-3">{actions}</ActionGroup>}
       </div>
     )
+  } else {
+    el = (
+      <div
+        className={cn(
+          "flex flex-col gap-4",
+          box,
+          centered ? "items-center text-center" : "items-start",
+          className
+        )}
+      >
+        {kickerEl}
+        <Heading className={cn(titleClass, (centered || wide) && "max-w-(--web-measure-title)")}>{whole(title)}</Heading>
+        {descriptionEl}
+        {actions && (
+          <ActionGroup className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</ActionGroup>
+        )}
+      </div>
+    )
   }
 
-  return (
-    <div
-      className={cn(
-        "flex flex-col gap-4",
-        box,
-        centered ? "items-center text-center" : "items-start",
-        className
-      )}
-    >
-      {kickerEl}
-      <Heading className={cn(titleClass, (centered || wide) && "max-w-(--web-measure-title)")}>{whole(title)}</Heading>
-      {descriptionEl}
-      {actions && (
-        <ActionGroup className={cn("mt-4 flex flex-wrap gap-3", centered && "justify-center")}>{actions}</ActionGroup>
-      )}
-    </div>
-  )
+  return <HeaderCell off={!cell || Heading === "h1"}>{el}</HeaderCell>
 }

@@ -6,6 +6,7 @@ import { Cta } from "../sections/cta"
 import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { PartnerCover } from "../visuals/blog"
+import { Page } from "../lib/page"
 
 // The blog of qdrant.tech (/blog/, page 1, read 2026-11-26), built from the section library (design lead, 2026-11-26):
 // its posts from content/blog.ts with the Sci-Fi imagery's thumbnails (2026-12-09), the Poliscope case study on the
@@ -19,11 +20,7 @@ export function BlogPage() {
       : post
   )
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
       <BlogGrid
         layout="featured"
@@ -36,11 +33,11 @@ export function BlogPage() {
       />
       <BlogGrid layout="grid" posts={posts} pagination={blogPage.pagination} />
       <Cta
-        layout="centered"
+        layout="closing"
         title={blogPage.cta.title}
         primary={blogPage.cta.primary}
       />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

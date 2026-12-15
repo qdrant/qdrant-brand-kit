@@ -24,6 +24,7 @@ import {
   HybridAgenticDiagram,
   HybridConsoleCard,
 } from "../visuals/hybrid-cloud"
+import { Page } from "../lib/page"
 
 // The Qdrant Hybrid Cloud page of qdrant.tech (/hybrid-cloud/, read 2026-11-26), built from the section library like
 // the home page (design lead, 2026-11-26): its copy from content/hybrid-cloud.ts and the Hybrid Cloud content the
@@ -31,15 +32,14 @@ import {
 // wide card with its console beside the text, the three small ones under it.
 export function HybridCloudPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    // Qdrant's parts in the diagrams are indigo, not amaranth; only Qdrant's brandmark stays amaranth (design lead,
+    // 2026-12-15; web.css, [data-web-diagram-accent]).
+    <Page data-web-diagram-accent="indigo">
       <Navbar menus={menus} {...navActions} />
       {/* Daniel (2026-12-10): the console screen was a lot to take in above the fold, so the hero is text only, and the
           sections follow his order: why, how it connects, what you get, getting started, customers, FAQ. */}
-      <Hero layout="centered" {...hybridHero} />
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Infinity: two loops joined, your environment and Qdrant's. */}
+      <Hero pattern={["flow-infinity-dust"]} layout="centered" {...hybridHero} />
       <FeatureGrid
         header={{
           kicker: hybridFeatures.kicker,
@@ -57,7 +57,6 @@ export function HybridCloudPage() {
         columns={3}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
       {/* Proposal (PMM, 2026-12-09, from the 1:1 with Daniel): the architecture before the setup steps, since the
           steps alone don't show how the two planes connect. The section and its content are the library's own
@@ -93,8 +92,8 @@ export function HybridCloudPage() {
         header={{ title: hybridFaq.title }}
         items={hybridFaq.items}
       />
-      <Cta layout="centered" {...hybridCta} />
+      <Cta layout="closing" {...hybridCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

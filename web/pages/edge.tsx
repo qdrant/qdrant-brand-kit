@@ -10,8 +10,9 @@ import {
   edgeWhy,
 } from "../content/edge"
 import { footer, menus, navActions } from "../content/site"
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@qdrant/design-system/components/ui/carousel"
+import { Carousel, CarouselContent, CarouselItem } from "@qdrant/design-system/components/ui/carousel"
 import { ArrowLink } from "../lib/arrow-link"
+import { CarouselButtons } from "../lib/card-slider"
 import { FeatureTag } from "../lib/feature-parts"
 import { Plate } from "../lib/plate"
 import { Section } from "../lib/section"
@@ -39,6 +40,7 @@ import {
   SmartGlassesCover,
   VisualSearchCover,
 } from "../visuals/edge"
+import { Page } from "../lib/page"
 
 // The Qdrant Edge page of qdrant.tech (/edge/, read 2026-11-26), built from the section library like the home page
 // (design lead, 2026-11-26): its copy from content/edge.ts, word for word, its code as the site has it, and the demos'
@@ -74,13 +76,10 @@ export function EdgePage() {
     <EdgeFacetDiagram key="facets" />,
   ]
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Helix: two strands twisting across the section, behind the text and the code. */}
+      <Hero pattern={["flow-helix-dust"]}
         layout="split"
         kicker={edgeHero.kicker}
         title={edgeHero.title}
@@ -100,8 +99,15 @@ export function EdgePage() {
       {/* Proposal (PMM, 2026-12-09, from the 1:1 with Daniel): the demos one at a time in a carousel, in place of
           the two-by-two grid, so the section takes one card's height. Needs the design lead's ok. */}
       <Section>
-        <SectionHeader kicker={edgeDemos.kicker} title={edgeDemos.title} description={edgeDemos.description} />
-        <Carousel opts={{ loop: true }} className="mt-12">
+        {/* The heading sits inside the carousel so its arrows can sit in it, on its right (design lead, 2026-12-14). */}
+        <Carousel opts={{ loop: true }} className="flex flex-col gap-12">
+          <SectionHeader
+            kicker={edgeDemos.kicker}
+            title={edgeDemos.title}
+            description={edgeDemos.description}
+            layout="action"
+            actions={<CarouselButtons label="demo" />}
+          />
           <CarouselContent>
             {edgeDemos.items.map((item, i) => (
               <CarouselItem key={item.title}>
@@ -123,10 +129,6 @@ export function EdgePage() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <div className="mt-6 flex items-center justify-end gap-2">
-            <CarouselPrevious className="static inset-auto m-0" />
-            <CarouselNext className="static inset-auto m-0" />
-          </div>
         </Carousel>
       </Section>
       <FeatureGrid
@@ -135,7 +137,6 @@ export function EdgePage() {
         columns={3}
         appearance="cells"
         marker="icon"
-        tones="mixed"
       />
       <FeatureGrid
         header={{
@@ -201,8 +202,8 @@ export function EdgePage() {
         header={{ title: edgeFaq.title }}
         items={edgeFaq.items}
       />
-      <Cta layout="centered" {...edgeCta} />
+      <Cta layout="closing" {...edgeCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

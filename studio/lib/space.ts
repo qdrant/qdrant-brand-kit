@@ -1,4 +1,4 @@
-// The Space page (Step 9 of the plan): options for the space theme in web sections, to compare, not
+// The Visuals page (Step 9 of the plan; Space until 2026-12-10): options for the space theme in web sections, to compare, not
 // decisions. Each one follows the Brand Direction: dark first, precise (hairline grids, 8px measures, mono
 // labels), violet depth, the accent only for one small mark, and stars that are always data.
 //
@@ -9,6 +9,9 @@
 // hexagons) lives with its components in components/space/<tab>/options.ts.
 
 import { options as backgroundOptions } from "@/components/space/backgrounds/options"
+import { options as ledOptions } from "@/components/space/led/options"
+import { options as planetOptions } from "@/components/space/planets/options"
+import { options as polygonOptions } from "@/components/space/polygons/options"
 import { options as shaderOptions } from "@/components/space/shaders/options"
 import { options as signatureOptions } from "@/components/space/signatures/options"
 import { options as surfaceOptions } from "@/components/space/surfaces/options"
@@ -31,8 +34,16 @@ export const spaceTabs = [
     label: "Shaders",
   },
   {
-    id: "sections",
-    label: "In a section",
+    id: "planets",
+    label: "Planets",
+  },
+  {
+    id: "polygon",
+    label: "Polygon",
+  },
+  {
+    id: "led",
+    label: "LED",
   },
 ] as const
 
@@ -40,7 +51,7 @@ export type SpaceTab = (typeof spaceTabs)[number]["id"]
 
 export type SpaceOption = {
   id: string
-  tab: Exclude<SpaceTab, "sections">
+  tab: SpaceTab
   name: string
   idea: string
   // The part of the Brand Direction it comes from.
@@ -198,4 +209,7 @@ export const spaceOptions: SpaceOption[] = [
   ...signatureOptions,
   ...surfaceOptions,
   ...shaderOptions,
+  ...planetOptions,
+  ...polygonOptions,
+  ...ledOptions,
 ]

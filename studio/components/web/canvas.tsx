@@ -206,10 +206,9 @@ export function WebCanvas() {
       <div
         ref={viewport}
         className={cn(
-          "absolute inset-0 touch-none overflow-hidden bg-muted/30 [background-image:radial-gradient(var(--border)_1px,transparent_1px)]",
+          "absolute inset-0 touch-none overflow-hidden bg-muted/30",
           dragging ? "cursor-grabbing" : panning ? "cursor-grab" : "cursor-default"
         )}
-        style={{ backgroundSize: `${24 * view.z}px ${24 * view.z}px`, backgroundPosition: `${view.x}px ${view.y}px` }}
         onPointerDown={(e) => {
           if (!panning && (e.target as HTMLElement).tagName === "IFRAME") return
           drag.current = { x: e.clientX, y: e.clientY }

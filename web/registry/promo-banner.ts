@@ -14,13 +14,13 @@ export const promoBanner = defineSection<PromoBannerProps>({
       id: "split",
       name: "Split with media",
       description: "The AI Agents page's on-demand webinar, with a slot for its cover on the right.",
-      props: { layout: "split", promo: agentsWebinar, media: "right", mediaLabel: "Webinar cover", tone: "purple" },
+      props: { layout: "split", promo: agentsWebinar, media: "right", mediaLabel: "Webinar cover" },
     },
     {
       id: "slim",
       name: "Slim",
       description: "The RAG page's evaluation guide in one row inside a plate, between two sections.",
-      props: { layout: "slim", promo: ragGuide, tone: "blue" },
+      props: { layout: "slim", promo: ragGuide },
     },
   ],
   docs: {

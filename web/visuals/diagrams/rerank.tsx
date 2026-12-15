@@ -24,7 +24,10 @@ import { chipGround } from "./plated"
 // formula ($score plus a payload boost, computed) and MMR (diversity 0.5 over the 100 candidates, computed, results
 // in selection order with their similarity to the query). Lines carry each result from its prefetch rank to its
 // new rank; a result from below the candidates on show comes from the "+ more" row. Candidates that don't make
-// the top 5 dim.
+// the top 5 dim. Color carries information (design lead, 2026-12-11): the two stages are two categories, the prefetch (a
+// dense search) in the second series color, as the dense search in Hybrid, and the rerank in the first, for their
+// headings, rules and rows; the lines leave the prefetch, so they take its color. The top result is amaranth, the one key
+// mark.
 
 export const LIMIT = 100
 export const TOP = 5
@@ -139,12 +142,15 @@ function slab(
   width: number,
   parts: [string, string, string],
   opacity: number,
-  mark?: string
+  mark?: string,
+  // The row's ground: the color of the search it comes from (tint), or lit in the family (design lead, 2026-12-11:
+  // the rows colored by their search; all in the family's faint tint before, then neutral the same day).
+  ground: { tint?: string; lit?: boolean } = {}
 ) {
   if (opacity <= 0) return
   ctx.save()
   ctx.globalAlpha = opacity
-  chipGround(ctx, p, { x, y: y - 11, w: width, h: 22 })
+  chipGround(ctx, p, { x, y: y - 11, w: width, h: 22 }, ground)
   ctx.font = mono(p)
   ctx.textBaseline = "middle"
   const ty = Math.round(y) + 1
@@ -229,7 +235,7 @@ const scene: CanvasScene<State> = {
       ctx,
       p,
       [
-        ["PREFETCH", p.star],
+        ["PREFETCH", p["series-2"]],
         [`LIMIT ${LIMIT}`, p.label],
       ],
       x1,
@@ -241,17 +247,20 @@ const scene: CanvasScene<State> = {
       ctx,
       p,
       [
-        ["RERANK", p.star],
-        [method, p.bright],
+        ["RERANK", p["series-1"]],
+        [method, p.star],
       ],
       x2,
       y0 + 8,
       { opacity: head }
     )
-    ctx.strokeStyle = alpha(p.line, fade)
+    ctx.strokeStyle = alpha(p["series-2"], fade)
     ctx.beginPath()
     ctx.moveTo(x1, y0 + 20.5)
     ctx.lineTo(x1 + CW, y0 + 20.5)
+    ctx.stroke()
+    ctx.strokeStyle = alpha(p["series-1"], head)
+    ctx.beginPath()
     ctx.moveTo(x2, y0 + 20.5)
     ctx.lineTo(x2 + RW, y0 + 20.5)
     ctx.stroke()
@@ -263,10 +272,8 @@ const scene: CanvasScene<State> = {
     top.forEach((r, i) => {
       const k = ease((e - start - i * step) / 0.5)
       if (k <= 0) return
-      ctx.strokeStyle = alpha(
-        i === 0 ? p.bright : p.glow,
-        (i === 0 ? 0.9 : 0.55) * fade
-      )
+      // In the prefetch's color, where the results come from; the top result's clearer.
+      ctx.strokeStyle = alpha(p["series-2"], (i === 0 ? 0.9 : 0.55) * fade)
       const from = r.from < shown ? rowY(r.from) : moreY
       curve(ctx, { x: x1 + CW, y: from }, { x: x2, y: topY(i) }, k)
     })
@@ -286,7 +293,9 @@ const scene: CanvasScene<State> = {
         rowY(r),
         CW,
         [String(r + 1), c.id, c.score.toFixed(3)],
-        on
+        on,
+        undefined,
+        { tint: p["series-2"] }
       )
     })
     const rest = top.some((r) => r.from >= shown)
@@ -306,7 +315,8 @@ const scene: CanvasScene<State> = {
         RW,
         [String(i + 1), r.id, r.score],
         on,
-        i === 0 ? p.accent : undefined
+        i === 0 ? p.accent : undefined,
+        { tint: p["series-1"] }
       )
     })
 

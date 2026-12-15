@@ -18,7 +18,7 @@ import { tabClass, tabListClass } from "../lib/tabs"
 import { useTabRow } from "../lib/use-tab-row"
 
 export type PricingTiersProps = SectionProps & {
-  // grid: tiers side by side in a hairline grid, with a toggle between groups. enterprise: wide cards with
+  // grid: tiers side by side as cards (web.css, .web-grid), with a toggle between groups. enterprise: wide cards with
   // labeled lists, for deployment options sold through sales. The price list, each tier a row, was proposed on
   // 2026-11-24 and not approved (design lead, 2026-12-04).
   layout?: "grid" | "enterprise"
@@ -36,7 +36,7 @@ function FeatureList({ items }: { items: string[] }) {
     <ul className="flex flex-col gap-3">
       {items.map((f) => (
         <li key={f} className={cn(type.small, "flex items-start gap-2.5 text-foreground")}>
-          <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-(--web-success)" />
+          <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-(--web-indigo)" />
           {f}
         </li>
       ))}
@@ -58,7 +58,7 @@ function GroupedLists({ tier }: { tier: Tier }) {
   )
 }
 
-// A tier in the hairline grid: name, price line, who it's for, the action, then what's included. The highlighted
+// A tier in the grid of cards: name, price line, who it's for, the action, then what's included. The highlighted
 // tier carries an indigo mark on its top edge and the primary button. Its three blocks are rows of the grid
 // (subgrid), so every tier's button and list start on one line however long its text above (design lead,
 // 2026-12-04).

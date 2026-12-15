@@ -18,6 +18,7 @@ import { Footer } from "../sections/footer"
 import { Hero } from "../sections/hero"
 import { Navbar } from "../sections/navbar"
 import { ComplianceBadges } from "../visuals/home"
+import { Page } from "../lib/page"
 
 // The Security page of qdrant.tech (/security/, read 2026-12-02), built from the section library (design lead,
 // 2026-12-02): the hero, the security on each deployment model, isolation and encryption, the two banners as bands,
@@ -26,13 +27,10 @@ import { ComplianceBadges } from "../visuals/home"
 export function SecurityPage() {
   const [readMore, compare] = securityBanners
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" pattern={["space"]} {...securityHero} />
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...securityHero} />
       <ComparisonTable
         layout="matrix"
         header={{ title: securityMatrix.title }}
@@ -48,7 +46,6 @@ export function SecurityPage() {
         columns={2}
         appearance="cards"
         marker="icon"
-        tones="mixed"
       />
       {readMore && (
         <Cta layout="band" title={readMore.title} primary={readMore.link} />
@@ -78,8 +75,8 @@ export function SecurityPage() {
         header={{ title: securityFaq.title }}
         items={securityFaq.items}
       />
-      <Cta layout="centered" {...securityCta} />
+      <Cta layout="closing" {...securityCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

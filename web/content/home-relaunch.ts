@@ -80,7 +80,7 @@ export const relaunchDeploy = {
     { icon: "Layers", title: "Hybrid Cloud", text: "Run clusters in your own Kubernetes while Qdrant Cloud manages them.", link: { label: "Explore Hybrid Cloud", href: "/hybrid-cloud/" } },
     { icon: "ShieldCheck", title: "Private Cloud", text: "Run and manage Qdrant entirely inside your own infrastructure, including air-gapped environments.", link: { label: "Explore Private Cloud", href: "/private-cloud/" } },
     { icon: "Cpu", title: "Edge (Beta)", text: "Embed Qdrant in your app for in-process search on robots, kiosks, and phones.", link: { label: "Explore Qdrant Edge", href: "/edge/" } },
-    { icon: "Zap", title: "Serverless (Beta)", text: "Create collections and search on capacity Qdrant manages, built for multitenant apps.", link: { label: "Explore Qdrant Serverless", href: "/serverless/" } },
+    { icon: "Zap", title: "Serverless (Waitlist)", text: "Create collections and search on capacity Qdrant manages, built for multitenant apps.", link: { label: "Explore Qdrant Serverless", href: "/serverless/" } },
   ] as Feature[],
 }
 

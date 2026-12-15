@@ -13,7 +13,7 @@ export const sdkGrid = defineSection<SdkGridProps>({
     {
       id: "grid",
       name: "Grid",
-      description: "All six libraries in a hairline cell grid, each with its install line and links (Interfaces docs).",
+      description: "All six libraries in a grid of cards, each with its install line and links (Interfaces docs).",
       props: { layout: "grid", header: sdks.header, items: sdks.items },
     },
     {

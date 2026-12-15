@@ -8,7 +8,9 @@ import { SectionHeader } from "../lib/section-header"
 
 export type PageHeaderProps = SectionProps & {
   // simple: left-aligned, the opener of an inner page. search: centered, with a search field, for an index page.
-  layout?: "simple" | "search"
+  // split: the title on the left and the text on the right in the body's 16px, from lg (Security Incidents, design
+  // lead, 2026-12-15).
+  layout?: "simple" | "search" | "split"
   kicker?: string
   title: string
   description?: string
@@ -54,6 +56,7 @@ export function PageHeader({
 
   return (
     <Section
+      data-web-stars=""
       theme={theme}
       surface={surface}
       pattern={pattern}
@@ -65,12 +68,14 @@ export function PageHeader({
     >
       <SectionHeader
         as="h1"
+        layout={layout === "split" ? "split" : "stacked"}
+        size={layout === "split" ? "body" : "lead"}
         align={centered ? "center" : "left"}
         kicker={kicker}
         title={title}
         description={description}
         actions={actions}
-        className={centered ? undefined : "max-w-3xl"}
+        className={centered ? undefined : layout === "split" ? "w-full" : "max-w-3xl"}
       />
       {searchEl}
     </Section>

@@ -1,24 +1,23 @@
 "use client"
 
 import { SceneCanvas, alpha, rgb, type CanvasScene, type Palette, type Pointer } from "./scene"
+import { DustPainter } from "../patterns/explorations/dust"
 import { rng } from "@qdrant/diagrams/rand"
-import { TAU, crosshair, isDark, prefersStill } from "@qdrant/diagrams/lib"
+import { TAU, isDark, prefersStill } from "@qdrant/diagrams/lib"
 
 // The vector planet (home page hero, design lead, 2026-11-30): the hero lab's Vector galaxy (EX-01) rebuilt on the
 // website's own canvas runner (visuals/scene.tsx) instead of three.js, so it adds nothing to the page's weight.
 // A planet of points spread evenly over a sphere, lit from the upper left, smaller and darker toward the night side,
 // in a ring of particles with a gap, tilted toward the viewer and rolled across the view, inner ones orbiting faster; the planet hides the ring behind it, and the
 // ring's shadow crosses the planet. The planet turns slowly and leans toward the pointer.
-// A query (the crosshair) rests on the front of the ring, or follows the pointer around the planet. Its 5 nearest
-// points light up and connect to it, and a tag shows the nearest as Qdrant stores a point (documentation/manage-data/
-// points): its id, its score and its dense vector, a list of floats. The vector is the point's own direction on the
-// sphere (x, y, z), the rest of an embedding's dimensions left out; the score is the cosine similarity between it and
-// the query's direction. Ids are illustrative.
-// At rest (no pointer around the planet), the query stays still on the ring and searches nothing: no lines, no lit
-// points, and the tag reads zero, its id, score and vector all 0 (marketing designer, 2026-12-01); with reduced motion
-// it shows the point it finds there instead (design lead, 2026-12-09). With no hover (a
-// touch screen) or at a phone's width, there's no query at all, no crosshair and no tag, as a phone would show it:
-// the planet and its ring alone.
+// A query rests on the front of the ring, or follows the pointer around the planet, unseen: no crosshair since
+// 2026-12-15, the page's cursor frame marks the pointer. Its 5 nearest points light up and connect to it. On the ring the pointer picks a particle as a vector, as on the dust patterns
+// (patterns/explorations/dust.ts), and the page's cursor frame shows its vector beside it, with no spider drawn
+// (design lead, 2026-12-15). The nearest point's tag, its id, score and vector in a dark box, is gone that day too.
+// At rest (no pointer around the planet), the query stays still on the ring and searches nothing: no lines and no lit
+// points (marketing designer, 2026-12-01); with reduced motion it shows the points it finds there instead (design
+// lead, 2026-12-09). With no hover (a touch screen) or at a phone's width, there's no query at all, as
+// a phone would show it: the planet and its ring alone.
 
 const NS = 1000 // points on the sphere
 const NR = 3400 // particles in the ring
@@ -44,8 +43,6 @@ const STEPS = 10
 const REST_A = Math.PI / 2 - 0.85
 const REST_R = 2.02
 const RETURN = 1.1
-// How long the tag's values take to count from 0 to a found point's (seconds).
-const COUNT = 0.35
 // The pointer works only inside this ellipse around the planet (in radii), so no line crosses the hero.
 const NEAR_X = 2.6
 const NEAR_Y = 1.5
@@ -71,7 +68,6 @@ const smooth = (a: number, b: number, x: number) => {
 const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + ((b[i] ?? 0) - v) * t)
 const css = ([r = 0, g = 0, b = 0]: number[], a = 1) => `rgb(${Math.round(r)} ${Math.round(g)} ${Math.round(b)} / ${a})`
 const inOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2)
-const recordId = (i: number) => 1000 + ((i * 7919 + 4243) % 9000)
 
 type State = {
   p: Palette
@@ -96,22 +92,21 @@ type State = {
   ringHot: number[]
   look: { yaw: number; tilt: number }
   query: { x: number; y: number; ready: boolean; near: boolean; fromX: number; fromY: number; since: number }
-  tag: { x: number; y: number; ready: boolean; offX: number; offY: number; opacity: number }
   shown: Map<number, number>
   last: number
   // Reduced motion: one finished frame.
   still: boolean
-  // No hover, or a phone's width: no query, no crosshair and no tag (2026-12-01).
-  noTag: boolean
-  // The tag's count (0 at rest, 1 showing a found point) and the last point it showed, so it counts back down.
-  count: number
-  counted: { i: number; score: number }
+  // The dust's pick on the ring's particles, for the cursor frame's vector (patterns/explorations/dust.ts; design lead,
+  // 2026-12-15).
+  dust: DustPainter
+  // No hover, or a phone's width: no query (2026-12-01).
+  noQuery: boolean
 }
 
 function setup({ width: w, height: h }: { width: number; height: number }, p: Palette): State {
   const dark = isDark({ ...p, bg: p.bg === "transparent" ? p.surface : p.bg })
-  // The ring always fits the width, with room on the right for the tag.
-  // As large as the canvas allows: the rolled ring's width fits it, with room for the tag.
+  // The ring always fits the width, with room on the right (for the tag until 2026-12-15).
+  // As large as the canvas allows: the rolled ring's width fits it, with that room kept.
   const a = RING_OUT
   const b = RING_OUT * Math.sin(TILT)
   const across = Math.sqrt(a * a * ROLL_C * ROLL_C + b * b * ROLL_S * ROLL_S)
@@ -151,6 +146,7 @@ function setup({ width: w, height: h }: { width: number; height: number }, p: Pa
     dot: R * Math.sqrt((4 * Math.PI) / NS) * 0.42,
     dirs,
     ring,
+    dust: new DustPainter(),
     xs: new Float32Array(N),
     ys: new Float32Array(N),
     vs: new Float32Array(N * 3),
@@ -161,13 +157,10 @@ function setup({ width: w, height: h }: { width: number; height: number }, p: Pa
     ringHot: hot,
     look: { yaw: 0, tilt: TILT },
     query: { x: 0, y: 0, ready: false, near: false, fromX: 0, fromY: 0, since: 0 },
-    tag: { x: 0, y: 0, ready: false, offX: 0, offY: 0, opacity: 0 },
     shown: new Map(),
     last: -1,
     still: prefersStill(),
-    noTag: typeof window !== "undefined" && window.matchMedia("(hover: none), (max-width: 767px)").matches,
-    count: 0,
-    counted: { i: -1, score: 0 },
+    noQuery: typeof window !== "undefined" && window.matchMedia("(hover: none), (max-width: 767px)").matches,
   }
 }
 
@@ -187,48 +180,6 @@ function hex(path: Path2D, x: number, y: number, r: number) {
   path.closePath()
 }
 
-// The tag: the nearest point as Qdrant stores it, its id and score above its vector. i < 0 is the tag at rest, all 0;
-// amount (0 to 1) scales the score and the vector, for the count from 0 up to the point's and back (2026-12-01). The
-// id is a label, not a quantity, so it shows as it is (scaled, it would flicker through unrelated numbers).
-function tagChip(
-  ctx: CanvasRenderingContext2D,
-  p: Palette,
-  s: State,
-  i: number,
-  score: number,
-  x: number,
-  y: number,
-  opacity: number,
-  amount = 1
-) {
-  const v = i < 0 ? [0, 0, 0] : [s.vs[i * 3] ?? 0, s.vs[i * 3 + 1] ?? 0, s.vs[i * 3 + 2] ?? 0]
-  const vector = `[${v.map((n) => (Math.abs(n * amount).toFixed(2) === "0.00" ? "0.00" : (n * amount).toFixed(2))).join(", ")}, ...]`
-  const head = `id ${i < 0 ? 0 : recordId(i)}`
-  const right = `score ${(score * amount).toFixed(3)}`
-  ctx.save()
-  ctx.font = `500 12px ${p.mono}`
-  const width = Math.ceil(Math.max(ctx.measureText(vector).width, ctx.measureText(`${head}  ${right}`).width)) + 16
-  const left = Math.round(Math.min(x, s.w - width - 2))
-  const top = Math.round(Math.min(y - 22, s.h - 46))
-  ctx.globalAlpha = opacity
-  ctx.beginPath()
-  ctx.roundRect(left + 0.5, top + 0.5, width, 44, 4)
-  ctx.fillStyle = alpha(p.surface, 0.9)
-  ctx.fill()
-  ctx.strokeStyle = p.line
-  ctx.lineWidth = 1
-  ctx.stroke()
-  ctx.textBaseline = "middle"
-  ctx.fillStyle = p.label
-  ctx.fillText(head, left + 8, top + 14)
-  ctx.textAlign = "right"
-  ctx.fillText(right, left + width - 8, top + 14)
-  ctx.textAlign = "left"
-  ctx.fillStyle = p.star
-  ctx.fillText(vector, left + 8, top + 31)
-  ctx.restore()
-}
-
 function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Pointer) {
   const { p, cx, cy, R, w, h } = s
   const dt = s.last < 0 ? 1 / 60 : Math.min(0.1, Math.max(0, t - s.last))
@@ -237,7 +188,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
 
   // The planet turns slowly, and leans toward the pointer while it's around the planet.
   const near =
-    !s.noTag &&
+    !s.noQuery &&
     pointer.inside &&
     ((pointer.x - cx) / (R * NEAR_X)) ** 2 + ((pointer.y - cy) / (R * NEAR_Y)) ** 2 < 1
   const k = 1 - Math.exp(-dt * 2)
@@ -303,6 +254,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   // The ring's particles, in a few shades: hidden behind the planet, dark in its shadow.
   const shades = 6
   const ringPaths = Array.from({ length: shades * 2 }, () => new Path2D())
+  s.dust.begin()
   for (let j = 0; j < NR; j++) {
     const r = s.ring[j * 4]!
     const a = s.ring[j * 4 + 1]! + (t * 0.2) / Math.pow(r, 1.5) // inner particles orbit faster
@@ -321,6 +273,8 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     const shadow =
       pl < 0 && Math.hypot(v[0] - pl * LIGHT[0], v[1] - pl * LIGHT[1], v[2] - pl * LIGHT[2]) < 1 ? 0.1 : 1
     const wgt = s.ring[j * 4 + 3]!
+    // The brighter lit particles are vectors the pointer can pick, as the dust's are.
+    if (wgt > 0.5 && shadow === 1) s.dust.pick(x, y, j)
     const hi = s.hi[i]!
     const strength = Math.min(1, shadow * (0.32 + 0.68 * wgt) + hi)
     const shade = Math.min(shades - 1, Math.floor(strength * shades))
@@ -333,13 +287,14 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     ctx.fillStyle = css(color, (shade + 0.5) / shades)
     ctx.fill(path)
   })
+  // The pointer picks a ring particle as a vector for the page's cursor frame, with no spider drawn (bare).
+  s.dust.spider(ctx, { x: pointer.x, y: pointer.y, inside: pointer.inside && !s.noQuery, t, ink: p.star, indigo: p["series-1"], still: s.still, bare: true })
 
   // The query: the pointer while it's around the planet, or its rest spot on the front of the ring.
   const q = s.query
   const rest = orient(REST_R * Math.cos(REST_A), 0, REST_R * Math.sin(REST_A), 0, TILT)
   const restX = cx + rest[0] * R
   const restY = cy - rest[1] * R
-  let back = 1
   if (near) {
     const qk = q.ready ? 1 - Math.exp(-dt * 7) : 1
     q.x += (pointer.x - q.x) * qk
@@ -349,10 +304,8 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
       q.fromX = q.ready ? q.x : restX
       q.fromY = q.ready ? q.y : restY
       q.since = t
-      s.tag.offX = s.tag.ready ? s.tag.x - q.fromX : 58
-      s.tag.offY = s.tag.ready ? s.tag.y - q.fromY : 40
     }
-    back = inOut(Math.min(1, (t - q.since) / RETURN))
+    const back = inOut(Math.min(1, (t - q.since) / RETURN))
     q.x = q.fromX + (restX - q.fromX) * back
     q.y = q.fromY + (restY - q.fromY) * back
   }
@@ -361,8 +314,8 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
 
   // Its nearest points, within reach (0.9 radii), nearest first: only while the pointer is around the planet. At rest
   // the query searches nothing, so nothing changes on its own as the planet turns under it (2026-12-01). With reduced
-  // motion the planet holds still, so the query at rest shows a found point, its lines, lit neighbors and tag: a tag
-  // that never leaves its zeros reads as broken (design lead, 2026-12-09).
+  // motion the planet holds still, so the query at rest shows a found point, its lines and lit neighbors
+  // (design lead, 2026-12-09: a tag that never left its zeros read as broken; the tag is gone since 2026-12-15).
   const searching = near || s.still
   const reach = (R * 0.9) ** 2
   const best: [number, number][] = []
@@ -406,44 +359,6 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     ctx.stroke()
   })
   ctx.restore()
-  if (!s.noTag) crosshair(ctx, p, q.x, q.y, 0.95)
-
-  // The nearest point's tag: beside it while the pointer is around the planet, beside the query at rest.
-  const tag = s.tag
-  const tk = tag.ready ? 1 - Math.exp(-dt * 6) : 1
-  const first = best[0]
-  if (near || (s.still && first)) {
-    const i = first ? first[1] : -1
-    tag.x += ((i >= 0 ? s.xs[i]! : q.x) + 58 - tag.x) * tk
-    tag.y += ((i >= 0 ? s.ys[i]! : q.y) + 40 - tag.y) * tk
-  } else {
-    tag.x = q.x + tag.offX + (58 - tag.offX) * back
-    tag.y = q.y + tag.offY + (40 - tag.offY) * back
-  }
-  tag.ready = true
-  // Always there on a screen with hover, at 0 while nothing is found; never on a touch screen or a phone.
-  tag.opacity += ((s.noTag ? 0 : 1) - tag.opacity) * e
-  if (first) {
-    const i = first[1]
-    // The query's direction: where it sits on the planet's front, or in the ring's plane beside it.
-    const qx = (q.x - cx) / R
-    const qy = -(q.y - cy) / R
-    const qz = Math.sqrt(Math.max(0, 1 - qx * qx - qy * qy))
-    const ql = Math.hypot(qx, qy, qz) || 1
-    const score = Math.min(
-      0.999,
-      Math.max(0, (qx * s.vs[i * 3]! + qy * s.vs[i * 3 + 1]! + qz * s.vs[i * 3 + 2]!) / ql)
-    )
-    s.counted = { i, score }
-  }
-  // The score and the vector count up from 0 when a point is found (0.35 s, easing out), follow it while the pointer
-  // moves, and count back down to 0 when the pointer leaves, the id with them (2026-12-01).
-  s.count = s.still ? (first ? 1 : 0) : Math.min(1, Math.max(0, s.count + ((first ? 1 : -1) * dt) / COUNT))
-  if (tag.opacity > 0.02) {
-    const amount = 1 - (1 - s.count) ** 3
-    if (s.count > 0 && s.counted.i >= 0) tagChip(ctx, p, s, s.counted.i, s.counted.score, tag.x, tag.y, tag.opacity, amount)
-    else tagChip(ctx, p, s, -1, 0, tag.x, tag.y, tag.opacity)
-  }
 }
 
 const scene: CanvasScene<State> = { setup, draw, animate: true }
@@ -452,7 +367,7 @@ export function VectorPlanet({ className }: { className?: string }) {
   return (
     <div
       role="img"
-      aria-label="A planet of vectors in a ring of points: a query finds its five nearest points and shows the nearest one's id, score and vector"
+      aria-label="A planet of vectors in a ring of points: a query finds its five nearest points"
       // From lg the planet takes the right column and reaches into the page's margin on the right (up to 112px) and
       // into the hero's padding above and below (48px each), so it's larger without coming nearer the text.
       className={

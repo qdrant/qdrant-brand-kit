@@ -25,6 +25,7 @@ import { Stats } from "../sections/stats"
 import { tabClass } from "../lib/tabs"
 import { PrivateOps } from "../visuals/diagrams/styled/private-ops"
 import { DataPrivacyDiagram, PrivateCloudHero } from "../visuals/private-cloud"
+import { Page } from "../lib/page"
 
 // The Qdrant Private Cloud page of qdrant.tech (/private-cloud/, read 2026-11-26), built from the section library like
 // the home page (design lead, 2026-11-26): its copy from content/private-cloud.ts, word for word, and its image redrawn
@@ -34,13 +35,12 @@ export function PrivateCloudPage() {
   // Two mocks for review (2026-12-09): the anonymized use cases alone, or with the how-to-choose block under them.
   const [chooser, setChooser] = React.useState(true)
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    // Qdrant's parts in the diagrams are indigo, not amaranth; only Qdrant's brandmark stays amaranth (design lead,
+    // 2026-12-15; web.css, [data-web-diagram-accent]).
+    <Page data-web-diagram-accent="indigo">
       <Navbar menus={menus} {...navActions} />
-      <Hero
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Corner: a quarter circle in the top-right corner, beside the heading and clear of the diagram under it. */}
+      <Hero pattern={["flow-corner-dust"]}
         layout="centered"
         {...privateHero}
         visual={<PrivateCloudHero />}
@@ -53,7 +53,7 @@ export function PrivateCloudPage() {
       <Stats layout="cards" header={{ title: privateUseCases.title }} items={privateUseCases.cards} />
       <FeatureRows rows={[{ ...privateFit, visual: <PrivateOps />, visualFrame: "none" }]} />
       {chooser && (
-        <FeatureGrid header={{ title: deployChooser.title, description: deployChooser.description }} items={deployChooser.items} columns={3} appearance="cards" marker="icon" tones="mixed" />
+        <FeatureGrid header={{ title: deployChooser.title, description: deployChooser.description }} items={deployChooser.items} columns={3} appearance="cards" marker="icon" />
       )}
       <Cta layout="band" {...privateContact} />
       <Footer variant="full" {...footer} />
@@ -65,6 +65,6 @@ export function PrivateCloudPage() {
           </button>
         ))}
       </div>
-    </main>
+    </Page>
   )
 }

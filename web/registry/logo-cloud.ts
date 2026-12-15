@@ -10,7 +10,7 @@ export const logoCloud = defineSection<LogoCloudProps>({
   id: "logo-cloud",
   name: "Logo cloud",
   category: "logos",
-  summary: "Customer or partner logos, as a quiet row or a hairline cell grid.",
+  summary: "Customer or partner logos, as a quiet row or a grid of cards.",
   file: "logo-cloud",
   component: LogoCloud,
   variants: [
@@ -18,13 +18,13 @@ export const logoCloud = defineSection<LogoCloudProps>({
     {
       id: "grid",
       name: "Cell grid",
-      description: "The home page's logos in a hairline grid that reaches the rails, only logos in its cells.",
+      description: "The home page's logos in a grid of cards, only logos in them.",
       props: { layout: "grid", logos: customers.home },
     },
     {
       id: "wall",
       name: "Wall",
-      description: "A short heading on what the logos prove with See more customers on the right, then eighteen logos, six across in a hairline grid, each in its colors on hover.",
+      description: "A short heading on what the logos prove with See more customers on the right, then eighteen logos, six across in a grid of cards, each in its colors on hover.",
       props: { layout: "wall", intro: customers.intro, logos: wall, action: customers.action },
     },
     {
@@ -48,7 +48,7 @@ export const logoCloud = defineSection<LogoCloudProps>({
       { part: "Label", note: "Optional, mono capitals, quiet." },
       { part: "Intro", note: "Optional: a short heading on what the logos prove, on the left, an H2 in the h6 style (design lead, 2026-12-01). No customer count or superlative without an approved source." },
       { part: "Action", note: "Optional link to all customers, on the right." },
-      { part: "Logos", note: "A row, or cells in a hairline grid." },
+      { part: "Logos", note: "A row, or a grid of cards." },
     ],
     props: [
       { name: "layout", type: '"row" | "grid" | "wall" | "marquee"', note: "Row, cell grid, wall or marquee." },

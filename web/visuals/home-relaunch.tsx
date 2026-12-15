@@ -4,16 +4,20 @@ import * as React from "react"
 
 import { cn } from "@qdrant/design-system/lib/utils"
 
-import { BrandMark } from "@qdrant/diagrams/brandmark"
 import { ArrowLink } from "../lib/arrow-link"
 import { ASSETS } from "../lib/assets"
 import { CodePanel } from "../lib/code-panel"
+import { CopyButton } from "../lib/copy-button"
 import { Icon } from "../lib/icon"
 import { heading } from "../lib/type"
+import { PatternLayers } from "../patterns"
 import { threeVisual } from "../patterns/explorations/three"
 import { MonoImage } from "../lib/mono-image"
+import { ScrambleText } from "../lib/scramble-text"
+import { LAYERS } from "../content/vector-search-relaunch"
 import { tabClass } from "../lib/tabs"
 import { useReducedMotion } from "../lib/use-reduced-motion"
+import { GlassCube3D } from "./glass-cube-3d"
 
 // DRAFT for review (PMM, 2026-12-04), from the Homepage Brief review (Neil, Daniel, Dec 3) and Meina and Daniel's 1:1:
 // - ShapeHero: the hero as a coded animation instead of a static diagram or the planet. Two options to compare, a
@@ -26,8 +30,8 @@ import { useReducedMotion } from "../lib/use-reduced-motion"
 // - ResultsDemo: search results "in action", one e-commerce thread (electronics) through every row (Daniel's
 //   Composable Homepage Results). Products and stores are made up, for illustration.
 
-// Steps through `count` options every `ms` until the reader picks one.
-function useCycle(count: number, ms: number) {
+// Steps through `count` options every `ms` until the reader picks one. Also the vector morph's views (vector-morph.tsx).
+export function useCycle(count: number, ms: number) {
   const still = useReducedMotion()
   const [index, setIndex] = React.useState(0)
   // A click holds the cycle, but only for the timing it was clicked under: switching Flips back to Auto (a new ms)
@@ -58,7 +62,9 @@ function Loop({ frames, timing, children }: { frames: Keyframe[]; timing: Keyfra
 }
 
 // Eases an array of numbers toward its target.
-function useTween(target: number[], ms = 700) {
+// The shape morphs in 900ms with a slow start and a slow stop (ease-in-out cubic), like the site's anchor scrolling
+// (design lead, 2026-12-10: 700ms easing out read too fast).
+function useTween(target: number[], ms = 900) {
   const [value, setValue] = React.useState(target)
   const from = React.useRef(target)
   React.useEffect(() => {
@@ -67,7 +73,7 @@ function useTween(target: number[], ms = 700) {
     let frame = 0
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / ms)
-      const e = 1 - Math.pow(1 - t, 3)
+      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
       const next = target.map((v, i) => (begin[i] ?? v) + (v - (begin[i] ?? v)) * e)
       from.current = next
       setValue(next)
@@ -102,9 +108,10 @@ const TRIANGLE = {
 // ponytail: shapes are illustrative, not measured; swap in benchmark numbers when we have them.
 const HEXAGON = {
   axes: ["Accuracy", "Latency", "Throughput", "Cost", "Footprint", "Freshness"],
+  // Speed first, the one the hero opens on (design lead, 2026-12-10).
   presets: [
-    { name: "Accuracy", values: [0.96, 0.5, 0.45, 0.42, 0.4, 0.9], config: ['"hnsw_config": { "m": 32, "ef_construct": 256 }', '"params": { "hnsw_ef": 256 }'] },
     { name: "Speed", values: [0.74, 0.96, 0.92, 0.62, 0.7, 0.5], config: ['"turbo": { "bits": "bits4", "memory": "pinned" }', '"params": { "indexed_only": true }'] },
+    { name: "Accuracy", values: [0.96, 0.5, 0.45, 0.42, 0.4, 0.9], config: ['"hnsw_config": { "m": 32, "ef_construct": 256 }', '"params": { "hnsw_ef": 256 }'] },
     { name: "Cost", values: [0.66, 0.55, 0.56, 0.96, 0.96, 0.9], config: ['"vectors": { "memory": "cold" }', '"turbo": { "bits": "bits2", "memory": "pinned" }'] },
   ] as Preset[],
 }
@@ -120,59 +127,325 @@ function corner(i: number, n: number, r: number) {
 
 const ring = (n: number, r: number) => Array.from({ length: n }, (_, i) => corner(i, n, r).join(",")).join(" ")
 
-export function ShapeHero({ shape = "hexagon", def: given }: { shape?: "triangle" | "hexagon"; def?: ShapeDef }) {
+// The frame as a big glass cube (design lead, 2026-12-10, Home A: "very subtle", a cube rather than a slab): a
+// hexagon with a corner on top is an isometric cube's outline, so its three faces fill it, the top lightest, the left
+// in between, the right darkest, like the amaranth cube at its center. Its inner edges are the axes to the top-right,
+// bottom and top-left corners, lit a little more; light catches the top face's outer edges. No blur.
+function GlassFrame({ id }: { id: string }) {
+  const P = Array.from({ length: 6 }, (_, i) => corner(i, 6, R).join(","))
+  const mid = `${C},${C}`
+  // Each face's tint from styles/web.css (--web-frame-*), so in light mode the top face stays the lightest; in a neutral
+  // of the palette, with its hint of blue, like the cards (--web-frame-tint, design lead, 2026-12-11: pure white tints
+  // read as a flat grey beside them), and so is the light on its top edges (--web-frame-rim).
+  const tint = (offset: number, face: string) => <stop offset={offset} style={{ stopColor: "var(--web-frame-tint)", stopOpacity: `var(--web-frame-${face})` }} />
+  const light = (offset: number, opacity: number) => <stop offset={offset} style={{ stopColor: "var(--web-frame-rim)", stopOpacity: opacity }} />
+  return (
+    <g aria-hidden>
+      <defs>
+        <linearGradient id={`${id}-frame-top`} x1="0" y1="0" x2="0" y2="1">
+          {tint(0, "top-a")}
+          {tint(1, "top-b")}
+        </linearGradient>
+        <linearGradient id={`${id}-frame-left`} x1="0" y1="0" x2="1" y2="1">
+          {tint(0, "left-a")}
+          {tint(1, "left-b")}
+        </linearGradient>
+        <linearGradient id={`${id}-frame-right`} x1="1" y1="0" x2="0" y2="1">
+          {tint(0, "right-a")}
+          {tint(1, "right-b")}
+        </linearGradient>
+        <linearGradient id={`${id}-frame-rim`} gradientUnits="userSpaceOnUse" x1={C - R} y1={C} x2={C + R} y2={C}>
+          {light(0, 0.06)}
+          {light(0.5, 0.4)}
+          {light(1, 0.04)}
+        </linearGradient>
+      </defs>
+      <polygon points={[P[5], P[0], P[1], mid].join(" ")} fill={`url(#${id}-frame-top)`} />
+      <polygon points={[P[5], mid, P[3], P[4]].join(" ")} fill={`url(#${id}-frame-left)`} />
+      <polygon points={[mid, P[1], P[2], P[3]].join(" ")} fill={`url(#${id}-frame-right)`} />
+      <g fill="none" stroke="var(--web-line)" strokeWidth={1}>
+        <polyline points={[P[5], mid, P[1]].join(" ")} />
+        <line x1={C} y1={C} x2={C} y2={C + R} />
+      </g>
+      <polyline points={[P[5], P[0], P[1]].join(" ")} fill="none" stroke={`url(#${id}-frame-rim)`} strokeWidth={1} strokeLinejoin="round" />
+    </g>
+  )
+}
+
+// The drawing is wider than it's tall (PAD on each side), so the side corners' labels sit beside them, outside the frame.
+const PAD = 40
+const WIDE = SIZE + PAD * 2
+
+// A glass cube in amaranth at the center, in place of the Qdrant mark (design lead, 2026-12-10): an isometric cube whose
+// three faces are short amaranth gradients around the brandmark's own faces, the top 500, the left 600 and the right
+// 700, nearly solid (design lead, 2026-12-14: closer to the brandmark's cube, after a white cube was tried that day),
+// with hairline edges and a light along the top face. The three.js cube (glass-cube-3d.tsx) takes its place once loaded.
+function GlassCube({ id, size = 30 }: { id: string; size?: number }) {
+  const w = size * Math.cos(Math.PI / 6)
+  const h = size / 2
+  const P = {
+    top: [C, C - size],
+    upRight: [C + w, C - h],
+    downRight: [C + w, C + h],
+    bottom: [C, C + size],
+    downLeft: [C - w, C + h],
+    upLeft: [C - w, C - h],
+    mid: [C, C],
+  }
+  const pts = (...k: (keyof typeof P)[]) => k.map((key) => P[key].join(",")).join(" ")
+  const stop = (offset: number, color: string, opacity: number) => (
+    <stop offset={offset} style={{ stopColor: `var(--qd-color-amaranth-${color})`, stopOpacity: opacity }} />
+  )
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`${id}-top`} x1="0" y1="0" x2="0" y2="1">
+          {stop(0, "400", 0.95)}
+          {stop(1, "500", 0.9)}
+        </linearGradient>
+        <linearGradient id={`${id}-left`} x1="0" y1="0" x2="1" y2="1">
+          {stop(0, "600", 0.95)}
+          {stop(1, "700", 0.9)}
+        </linearGradient>
+        <linearGradient id={`${id}-right`} x1="1" y1="0" x2="0" y2="1">
+          {stop(0, "700", 0.95)}
+          {stop(1, "800", 0.9)}
+        </linearGradient>
+      </defs>
+      <polygon points={pts("upLeft", "mid", "bottom", "downLeft")} fill={`url(#${id}-left)`} />
+      <polygon points={pts("mid", "upRight", "downRight", "bottom")} fill={`url(#${id}-right)`} />
+      <polygon points={pts("top", "upRight", "mid", "upLeft")} fill={`url(#${id}-top)`} />
+      <g fill="none" stroke="white" strokeOpacity={0.45} strokeWidth={0.75} strokeLinejoin="round">
+        <polygon points={pts("top", "upRight", "downRight", "bottom", "downLeft", "upLeft")} />
+        <polyline points={pts("upLeft", "mid", "upRight")} />
+        <line x1={C} y1={C} x2={C} y2={C + size} />
+      </g>
+    </g>
+  )
+}
+
+// 7.5s a preset, the page's pace for things that change on their own (the flip tiles, Dec 4 review), so the config
+// lines can be read before the shape moves on (design lead, 2026-12-10: 3.2s was too fast).
+const CYCLE = 7500
+
+// The SVG cube's edge as a three.js box: its outline is 2 * 30 tall, and an isometric cube is edge * 2 * sqrt(2/3) tall.
+const CUBE_EDGE = 60 / (2 * Math.sqrt(2 / 3))
+const CUBE_BOX = 100
+
+// `interactive` (design lead, 2026-12-10, tried on Home A only): the cube in three.js, brighter under the pointer, and a
+// click turns it once and sends a light pulse from it out to the frame; the axis labels 0.5px apart; the tabs on the
+// agent prompt's outlined background, so the two line up.
+// `bare` (Home E, design lead, 2026-12-12): no glass cube behind the chart, and the page's pattern passes behind it
+// (data-pattern-through), only its labels kept clear, so it sits in the background rather than on a dark panel. The
+// chart's hexagon, the code window and the selected tab are then one surface, the code window's glass with a lighter
+// blur (web-glass-clear), so the particles show through, moving behind them (design lead, 2026-12-12). The tabs' tray
+// is that glass too, and the selected tab on it the site's selected tab (web-selected), like every other tab set on the
+// page (design lead, 2026-12-14; a brighter glass of its own, from 2026-12-12).
+// `def`: another set of axes and presets (the vector search page's use cases), in place of the shape's own.
+export function ShapeHero({
+  shape = "hexagon",
+  def: given,
+  interactive = false,
+  bare = false,
+}: {
+  shape?: "triangle" | "hexagon"
+  def?: ShapeDef
+  interactive?: boolean
+  bare?: boolean
+}) {
   const def: ShapeDef = given ?? (shape === "triangle" ? TRIANGLE : HEXAGON)
   const n = def.axes.length
-  const { index, pick } = useCycle(def.presets.length, 3200)
+  const { index, pick } = useCycle(def.presets.length, CYCLE)
   const preset = def.presets[index]!
   const values = useTween(preset.values)
   const points = values.map((v, i) => corner(i, n, R * v).join(",")).join(" ")
-  return (
-    <div className="w-[480px] max-w-full font-mono text-xs">
-      {/* Wraps only when the preset names outgrow the row (the vector search page's use cases). */}
-      <div className="flex flex-wrap items-center justify-center gap-3 px-3 py-2">
-        <span className="text-(--web-scene-label) uppercase">Tune for</span>
-        <div role="tablist" className="flex flex-wrap justify-center gap-1">
-          {def.presets.map((p, i) => (
-            <button key={p.name} type="button" role="tab" aria-selected={i === index} onClick={() => pick(i)} className={tabClass(i === index, "px-2 py-1 text-xs")}>
-              {p.name}
-            </button>
-          ))}
-        </div>
-      </div>
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="mx-auto block w-full max-w-[360px]" role="img" aria-label={`A ${shape} of ${def.axes.join(", ")}, reshaped for ${preset.name.toLowerCase()}`}>
-        {[1, 0.66, 0.33].map((k) => (
-          <polygon key={k} points={ring(n, R * k)} fill="none" stroke="var(--web-scene-line)" strokeWidth={1} />
+  const id = `shape${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
+  // The axis labels are 10px on screen whatever the drawing's width (design lead, 2026-12-10; 10px is the kit's size
+  // for small labels in an illustration): the drawing scales with its box, so the font size is set in its own units.
+  // With `interactive`, the chart's lines are the text color at the website's line strength (--web-line-mix, 8% on dark,
+  // 9% on light), translucent, so they read with the polygon objects' lines (design lead, 2026-12-14; the website's
+  // border, --web-line, from 2026-12-10, which the home's solid neutral border made too faint).
+  const line = interactive ? "color-mix(in oklab, var(--foreground) var(--web-line-mix), transparent)" : "var(--web-scene-line)"
+  const [cube3d, setCube3d] = React.useState(false)
+  const [pulse, setPulse] = React.useState(0)
+  const still = useReducedMotion()
+  const svgRef = React.useRef<SVGSVGElement>(null)
+  const [labelSize, setLabelSize] = React.useState(10 * (WIDE / 486))
+  React.useEffect(() => {
+    const el = svgRef.current
+    if (!el) return
+    const fit = () => el.clientWidth && setLabelSize(10 * (WIDE / el.clientWidth))
+    const watch = new ResizeObserver(fit)
+    watch.observe(el)
+    return () => watch.disconnect()
+  }, [])
+
+  const presets = () => (
+    // The tabs in Mona Sans, not the chart's mono (design lead, 2026-12-10). In the agent chip's frame (`interactive`),
+    // a tab's corners are the frame's less its 2px padding, so the two curves run parallel.
+    <div
+      role="tablist"
+      aria-label="Tune for"
+      data-pattern-through={bare ? "all" : undefined}
+      // Wraps, centered, only when the preset names outgrow the row (the vector search page's use cases).
+      className={cn(
+        "flex flex-wrap justify-center gap-1 font-sans",
+        interactive && "rounded-lg border border-(--web-shape-glass-edge) p-0.5",
+        interactive && (bare ? "web-shape-glass web-glass-clear" : "bg-background")
+      )}
+    >
+      {def.presets.map((p, i) => (
+        <button
+          key={p.name}
+          type="button"
+          role="tab"
+          aria-selected={i === index}
+          onClick={() => pick(i)}
+          className={tabClass(
+            i === index,
+            cn("px-2 py-1 text-xs", interactive && "rounded-[calc(var(--radius-lg)-2px)]")
+          )}
+        >
+          {p.name}
+        </button>
+      ))}
+    </div>
+  )
+  const config = (className?: string) => (
+    <div className={cn("flex flex-col gap-1 text-foreground", className)} aria-live="polite">
+      {preset.text && <p className="mb-1 text-center font-sans text-sm text-muted-foreground">{preset.text}</p>}
+      {(preset.config ?? []).map((line, i) =>
+        interactive ? (
+          <ScrambleText key={i} text={line} className="truncate" />
+        ) : (
+          <span key={line} className="truncate">{line}</span>
+        )
+      )}
+    </div>
+  )
+  // With `interactive`, the config in a glass code strip under the chart, a copy button at its right (design lead,
+  // 2026-12-10, Home A: the Card layout's footer, compared earlier), in the secondary text color.
+  const code = (preset.config ?? []).join("\n")
+  const codeWindow = () => (
+    // The code at 10px, under the tabs' 12px, on both homes (design lead, 2026-12-11; 11px earlier that day).
+    // It hugs the text, the copy icon about 14px after the longest line (design lead, 2026-12-10: 8 to 16px; the
+    // button's own padding is 10px of it).
+    <div
+      data-pattern-through={bare ? "all" : undefined}
+      className={cn("web-shape-glass flex w-fit max-w-full items-start gap-1 rounded-lg py-2 pr-2 pl-4", bare && "web-glass-clear")}
+    >
+      {config("min-h-10 min-w-0 overflow-x-auto py-1 text-[10px]/4 text-muted-foreground")}
+      <CopyButton text={code} label="Copy the config" />
+    </div>
+  )
+  // The shape stays still under the pointer (design lead, 2026-12-10); only the small cube answers it.
+  // At most 486px wide, 10% under the 540px it had (design lead, 2026-12-11).
+  const chart = (className?: string) => (
+    <div className={cn("relative mx-auto w-full max-w-[486px]", className)} data-pattern-through={bare ? "" : undefined}>
+      {/* bare: the hexagon in the code window's glass, under the drawing, its outline the chart's outer ring. */}
+      {bare && n === 6 && (
+        <div
+          aria-hidden
+          className="web-shape-glass web-glass-clear absolute inset-0 border-0"
+          style={{
+            clipPath: `polygon(${Array.from({ length: 6 }, (_, i) => {
+              const [x, y] = corner(i, 6, R)
+              return `${((x + PAD) / WIDE) * 100}% ${(y / SIZE) * 100}%`
+            }).join(", ")})`,
+          }}
+        />
+      )}
+      <svg ref={svgRef} viewBox={`${-PAD} 0 ${WIDE} ${SIZE}`} className="relative block w-full" role="img" aria-label={`A ${shape} of ${def.axes.join(", ")}, reshaped for ${preset.name.toLowerCase()}`}>
+        <defs>
+          {/* The moving area: dark at the center, the indigo gathering toward its edges (design lead, 2026-12-10). */}
+          <filter id={`${id}-pulse-blur`} x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation={4} />
+          </filter>
+          <radialGradient id={`${id}-area`} gradientUnits="userSpaceOnUse" cx={C} cy={C} r={R}>
+            <stop offset={0} style={{ stopColor: "var(--web-indigo)", stopOpacity: 0.04 }} />
+            <stop offset={0.5} style={{ stopColor: "var(--web-indigo)", stopOpacity: 0.16 }} />
+            <stop offset={1} style={{ stopColor: "var(--web-indigo)", stopOpacity: 0.6 }} />
+          </radialGradient>
+        </defs>
+        {interactive && !bare && n === 6 && <GlassFrame id={id} />}
+        {/* Two rings: the innermost one sat too close to the cube (design lead, 2026-12-10). With `interactive`, the
+            inner ring sits halfway between the cube's outline (its corners 30 out) and the frame, so the two bands
+            are the same width (design lead, 2026-12-10, Home A). */}
+        {[1, interactive ? (30 + (R - 30) / 2) / R : 0.66].map((k) => (
+          <polygon key={k} points={ring(n, R * k)} fill="none" stroke={line} strokeWidth={1} />
         ))}
         {def.axes.map((_, i) => {
           const [x, y] = corner(i, n, R)
-          return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke="var(--web-scene-line)" strokeWidth={1} />
+          return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke={line} strokeWidth={1} />
         })}
-        <polygon points={points} fill="color-mix(in oklab, var(--web-indigo) 22%, transparent)" stroke="var(--web-indigo)" strokeWidth={1.5} strokeLinejoin="round" />
+        <polygon points={points} fill={`url(#${id}-area)`} stroke="var(--web-indigo)" strokeWidth={1.5} strokeLinejoin="round" />
+        {/* A small neutral square on each corner of the frame (design lead, 2026-12-10). */}
+        {def.axes.map((_, i) => {
+          const [x, y] = corner(i, n, R)
+          return <rect key={i} x={x - 1.5} y={y - 1.5} width={3} height={3} fill="var(--web-scene-label)" />
+        })}
         {values.map((v, i) => {
           const [x, y] = corner(i, n, R * v)
-          return <circle key={i} cx={x} cy={y} r={3.5} fill="var(--web-indigo)" />
+          // The values end in squares, like the corners (design lead, 2026-12-10).
+          return <rect key={i} x={x - 3} y={y - 3} width={6} height={6} fill="var(--web-indigo)" />
         })}
-        <foreignObject x={C - 14} y={C - 14} width={28} height={28}>
-          <BrandMark name="qdrant" size={28} className="text-(--web-scene-star)" title="Qdrant" />
-        </foreignObject>
+        {/* The light pulse: the frame's outline grows from the cube to the corners, amaranth turning indigo as it goes. */}
+        {pulse > 0 && !still && (
+          <g key={pulse} className="web-shape-pulse" fill="none" strokeLinejoin="round">
+            <polygon points={ring(n, R)} strokeWidth={6} vectorEffect="non-scaling-stroke" filter={`url(#${id}-pulse-blur)`} opacity={0.6} />
+            <polygon points={ring(n, R)} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          </g>
+        )}
+        {!cube3d && <GlassCube id={id} />}
         {def.axes.map((a, i) => {
-          const [x, y] = corner(i, n, R + 18)
+          // Labels outside the frame: above and below its top and bottom corners, beside the others.
+          const [cx, cy] = corner(i, n, R)
+          const side = Math.abs(cx - C) < 1 ? 0 : cx > C ? 1 : -1
+          const x = cx + side * 8
+          const y = side ? cy : cy + (cy < C ? -12 : 12)
           return (
-            <text key={a} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fill="var(--web-scene-label)" fontSize={11} style={{ textTransform: "uppercase" }}>
+            // The secondary text color, quieter than the scene's labels on dark (design lead, 2026-12-10: lower contrast);
+            // the lowest that still passes contrast for small text.
+            <text key={a} x={x} y={y} textAnchor={side === 0 ? "middle" : side > 0 ? "start" : "end"} dominantBaseline="middle" fill="var(--muted-foreground)" fontSize={labelSize} letterSpacing={interactive ? labelSize * 0.05 : undefined} style={{ textTransform: "uppercase" }}>
               {a}
             </text>
           )
         })}
       </svg>
-      {(preset.text || preset.config) && (
-        <div className="flex min-h-16 flex-col items-center gap-1 px-3 py-2.5 text-foreground" aria-live="polite">
-          {preset.text && <p className="mb-1 text-center font-sans text-sm text-muted-foreground">{preset.text}</p>}
-          {preset.config?.map((line) => (
-            <span key={line} className="truncate">{line}</span>
-          ))}
-        </div>
+      {interactive && (
+        <GlassCube3D
+          edge={CUBE_EDGE}
+          box={CUBE_BOX}
+          onReady={() => setCube3d(true)}
+          onSpin={() => setPulse((k) => k + 1)}
+          className="absolute"
+          style={{
+            left: `${((C - CUBE_BOX / 2 + PAD) / WIDE) * 100}%`,
+            top: `${((C - CUBE_BOX / 2) / SIZE) * 100}%`,
+            width: `${(CUBE_BOX / WIDE) * 100}%`,
+            height: `${(CUBE_BOX / SIZE) * 100}%`,
+          }}
+        />
       )}
+    </div>
+  )
+
+  return (
+    <div className="w-[560px] max-w-full font-mono text-xs">
+      {chart()}
+      {/* The presets alone, no "Tune for" label on screen (design lead, 2026-12-10); screen readers still hear it. Under
+          the chart, right over the config they change, joined to it by a 16px line in the code window's edge color,
+          ending in a small square on the window's top edge like the chart's corners, so a click reads as changing the
+          code (design lead, 2026-12-11; above the chart before). */}
+      {/* Pulled up into the drawing's empty space under its bottom label, so the tabs sit 24px under it at the chart's
+          full width (design lead, 2026-12-11: 12px, then 16px, then a step more; about 50px before). */}
+      <div className="relative -mt-2.5 flex flex-col items-center">
+        {presets()}
+        <span aria-hidden className="relative h-4 w-px bg-(--web-shape-glass-edge)">
+          <span className="absolute -bottom-[1.5px] left-1/2 size-[3px] -translate-x-1/2 bg-(--web-scene-label)" />
+        </span>
+        {interactive ? codeWindow() : config("min-h-16 items-center rounded-lg border border-(--web-shape-glass-edge) px-3 py-2.5 text-[10px]/4")}
+      </div>
       {def.caption && <p className="px-3 pt-2 text-center font-sans text-xs text-muted-foreground">{def.caption}</p>}
     </div>
   )
@@ -184,14 +457,6 @@ export function ShapeHero({ shape = "hexagon", def: given }: { shape?: "triangle
 // estimate, filterable HNSW with sparse and multivectors, Gridstore since 1.13 with quantization and memory tiers, and
 // the Rust core (blog/vector-space-day-2026-recap). Storage is lit: it is the row this visual sits beside.
 // Exported for the vector search page's stack tabs (feature-tabs layout "stack", Dec 10).
-export const LAYERS = [
-  { icon: "Braces", name: "Query", detail: "Query API: prefetch, fusion, formulas, MMR" },
-  { icon: "Workflow", name: "Execution", detail: "Planner picks the search path by filter cardinality" },
-  { icon: "Network", name: "Indexes", detail: "Filterable HNSW, GPU indexing, sparse vectors, multivectors" },
-  { icon: "HardDrive", name: "Storage", detail: "TurboQuant, Gridstore, memory tiers" },
-  { icon: "Cpu", name: "Rust Core", detail: "The engine, written in Rust" },
-]
-
 export function EngineLayers({ lit = "Storage" }: { lit?: string }) {
   return (
     <ol className="flex w-[480px] max-w-full flex-col gap-1.5 p-4 font-mono text-xs" aria-label="Qdrant's layers, from the query down to the Rust core">
@@ -209,18 +474,24 @@ export function EngineLayers({ lit = "Storage" }: { lit?: string }) {
 // A tile that flips between faces on its own every `ms`, and on click (which stops the flipping).
 // `auto={false}` flips on click only (Neil, Dec 4: the flipping was too much; the calmer option).
 // 7.5 s a face in Auto (Dec 4 review: 6 s too fast, 9 s too slow).
-export function FlipVisual({ faces, ms = 7500, auto = true }: { faces: { label: string; node: React.ReactNode }[]; ms?: number; auto?: boolean }) {
+// `height`: the faces' area in px from lg, each face centered in it, so a set of cards side by side or in rows can share
+// one height (Home A's feature rows, design lead, 2026-12-10). Under lg each card keeps its own height.
+export function FlipVisual({ faces, ms = 7500, auto = true, height }: { faces: { label: string; node: React.ReactNode }[]; ms?: number; auto?: boolean; height?: number }) {
   const { index, pick } = useCycle(faces.length, auto ? ms : 0)
   return (
     <div className="flex w-[552px] max-w-full flex-col">
-      <div role="tablist" className="flex justify-end gap-1 border-b border-(--web-line) px-2 py-1.5">
+      {/* The faces' tabs on the left (design lead, 2026-12-15; on the right before). */}
+      <div role="tablist" className="flex justify-start gap-1 border-b border-(--web-line) px-2 py-1.5">
         {faces.map((f, i) => (
           <button key={f.label} type="button" role="tab" aria-selected={i === index} onClick={() => pick(i)} className={tabClass(i === index, "px-2 py-1 text-xs")}>
             {f.label}
           </button>
         ))}
       </div>
-      <div className="grid">
+      <div
+        className={cn("grid", height && "lg:h-(--flip-height) lg:overflow-hidden")}
+        style={height ? ({ "--flip-height": `${height}px` } as React.CSSProperties) : undefined}
+      >
         {faces.map((f, i) => (
           <div
             key={f.label}
@@ -228,6 +499,7 @@ export function FlipVisual({ faces, ms = 7500, auto = true }: { faces: { label: 
             className={cn(
               // A fade, not a 3D turn: a turned-away face has no area on screen, so a canvas diagram in it never starts.
               "col-start-1 row-start-1 transition-opacity duration-500",
+              height && "lg:flex lg:items-center lg:justify-center",
               i === index ? "opacity-100" : "pointer-events-none opacity-0"
             )}
           >
@@ -284,13 +556,23 @@ export function ResultsDemo({ query, chips, modes, start = modes.length - 1 }: {
   )
 }
 
+// A feature card's code face: a request, 16px around the code and lines at 1.5, so the panel fits the feature rows'
+// 368px cards (design lead, 2026-12-11).
+export function QueryCode({ code, title = "POST /collections/products/points/query" }: { code: string; title?: string }) {
+  return (
+    <CodePanel
+      title={title}
+      language="json"
+      className="w-[552px] max-w-full rounded-none border-0 [&_pre]:p-4 [&_pre]:leading-normal"
+      code={code}
+    />
+  )
+}
+
 // The filter query from the live home page, broken so no line scrolls sideways (Neil, Dec 3).
 export function FilterCode() {
   return (
-    <CodePanel
-      title="POST /collections/products/points/query"
-      language="json"
-      className="w-[552px] max-w-full rounded-none border-0"
+    <QueryCode
       code={`{
   "query": [0.2, 0.1, 0.9, 0.7],
   "filter": {
@@ -691,30 +973,268 @@ export const minicoilDemo = {
 
 // The SSO tile's providers, matching its caption (Dec 4): Microsoft's mark for Active Directory and Azure AD, Okta's,
 // and LDAP, SAML and OIDC as names, since they're protocols with no logo. Docs: cloud-premium (SSO, Premium tier).
+// On a circle (design lead, 2026-12-12: "more circular", balanced rather than raised to a peak; a wide, tall ellipse
+// earlier that day, 350 by 900 each way; the top half of a 140-radius circle before that, and in two centered rows
+// before 2026-12-11), in the rails' 1px line, the chips set on it, Microsoft at its top and two on each side, the line
+// passing behind them. Its top 44 units down a 190-tall box, its sides falling outside the card (the card clips them). Each chip
+// sits where the circle crosses its x, the ones that overlap across at least a chip's height (40) apart, so none touch,
+// and the outer ones about 16px in from the card's edges (design lead, 2026-12-12: tighter chips, 40px tall with 12px
+// sides, the Microsoft mark smaller, and off the card's edges; 48px chips with 16px sides, touching the edges, before).
+// A wider, flatter arc (the home, design lead, 2026-12-14: "more natural"; the 200 circle in the 340 box before): a circle
+// of radius 260, drawn across the card's whole width (a 388 box, the 1200px container's bento card at 1:1, reaching over
+// its 24px padding), so the chips have room along a gentler curve; their sides 10px (12 before), Microsoft a touch left
+// of the top so the four outer chips sit evenly, 7 units apart at the closest and about 17px in from the card's edges.
+const ARC = { w: 388, h: 190, cx: 194, top: 44, r: 260 }
+const ARC_CY = ARC.top + ARC.r
+const ARC_X = [46, 105, 188, 277, 342]
+const CHIP_H = 40
+const ARC_AT = ARC_X.map((x) => {
+  const dx = x - ARC.cx
+  const y = ARC_CY - Math.sqrt(ARC.r * ARC.r - dx * dx)
+  return { left: (x / ARC.w) * 100, top: (y / ARC.h) * 100 }
+})
+// A point on a circle about the arc's center, at an angle from straight up (degrees, clockwise).
+const arcPoint = (deg: number, r: number) => {
+  const a = (deg * Math.PI) / 180
+  return { x: ARC.cx + r * Math.sin(a), y: ARC_CY - r * Math.cos(a) }
+}
+// How far round the bridge runs each side (degrees), past where the circle leaves the card, and where it fades out
+// below the chips (units), so its inner chord doesn't stop short inside the card.
+const BRIDGE_SPAN = 100
+const BRIDGE_DEPTH = 44
+const BRIDGE_FADE = [150, 250]
+// The arc as a bridge (Home A, design lead, 2026-12-12: "a bridge on the background that should follow the path with
+// the polygon style"): a truss along the providers' arc, in the vector globe's mesh style, straight lines only. Its top
+// chord is the arc itself, as straight segments every 8 degrees (28 units); its bottom chord runs 44 units inside it,
+// below the chips; diagonals zigzag between the two, so the truss is a row of triangles, as the globe's mesh is. Its
+// lines are the globe's (visuals/vector-globe.tsx; design lead, 2026-12-12: the arc's hairline color before): 1px in
+// the scene's label color, the chords at 18%, as the globe's nearest lines, the diagonals at 10%, passing behind the
+// chips (design lead, 2026-12-14: 35% lower, as the globe's; 28% and 16% before). The truss sits in the polygon
+// objects' glass, in its outline, as the globe does (design lead, 2026-12-14). It fades out downward toward the card's
+// sides.
+function arcBridge() {
+  const STEP = 8
+  const upper: { x: number; y: number }[] = []
+  for (let a = -BRIDGE_SPAN; a <= BRIDGE_SPAN; a += STEP) upper.push(arcPoint(a, ARC.r))
+  const lower = upper.slice(0, -1).map((_, i) => arcPoint(-BRIDGE_SPAN + i * STEP + STEP / 2, ARC.r - BRIDGE_DEPTH))
+  const line = (pts: { x: number; y: number }[]) => pts.map((q, i) => `${i ? "L" : "M"}${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" ")
+  const zigzag = upper.flatMap((q, i) => (lower[i] ? [q, lower[i]!] : [q]))
+  // The truss's outline, for its glass: along the top chord and back along the bottom one.
+  const outline = `${line(upper)} ${lower
+    .slice()
+    .reverse()
+    .map((q) => `L${q.x.toFixed(1)},${q.y.toFixed(1)}`)
+    .join(" ")} Z`
+  return { lines: [line(upper), line(lower), line(zigzag)], outline }
+}
+
+// The polygon objects' glass (web.css, .web-glass-soft) as an SVG gradient, for a polygon object drawn in SVG: the same
+// tint and fade, top to bottom of the shape (design lead, 2026-12-14).
+const softGlass = (stop: "a" | "b") =>
+  `color-mix(in oklab, var(--web-frame-tint) calc(var(--web-glass-${stop}) * var(--web-glass-soft)), transparent)`
+
+// The arc as a bridge's truss, Home A's polygon style (design lead, 2026-12-12), the only version since 2026-12-14 (a
+// plain hairline arc on the other drafts before).
 export function SsoProviders() {
-  const chip = "web-plate flex h-12 items-center rounded-full border border-(--web-line) px-4"
+  // The chips are laid out in the box's own units and scale with it as one drawing (foreignObject), so on a narrow tile
+  // they shrink together instead of crowding on a smaller arc.
+  // On the elevated surface, neutral (web.css, .web-elevated; design lead, 2026-12-12: the plate with a hairline edge
+  // before, and the icon tiles' indigo, then a color family each, tried that day and reverted).
+  const chip = "web-elevated flex h-10 items-center rounded-full px-2.5"
+  const name = "font-mono text-sm text-foreground"
+  const providers = [
+    { key: "ldap", w: 58, node: <span className={name}>LDAP</span> },
+    { key: "okta", w: 46, node: <MonoImage src={`${ASSETS}/logos/integrations/okta.svg`} label="Okta" className="size-6 text-foreground" /> },
+    { key: "microsoft", w: 106, node: <MonoImage src={`${ASSETS}/logos/customers/microsoft-mono.svg`} label="Microsoft Active Directory and Azure AD" className="h-4 w-[77px] text-foreground" /> },
+    { key: "saml", w: 58, node: <span className={name}>SAML</span> },
+    { key: "oidc", w: 58, node: <span className={name}>OIDC</span> },
+  ]
+  const { w, h } = ARC
+  const fade = `ssofade${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
+  const bridgeShape = arcBridge()
+  const drawing = (
+    <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block w-full max-w-[388px]" overflow="visible" role="list" aria-label="Single sign-on providers">
+      <defs>
+        <linearGradient id={`${fade}g`} gradientUnits="userSpaceOnUse" x1="0" y1={BRIDGE_FADE[0]} x2="0" y2={BRIDGE_FADE[1]}>
+          <stop offset="0" stopColor="white" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <mask id={fade} maskUnits="userSpaceOnUse" x={-100} y={-50} width={w + 200} height={400}>
+          <rect x={-100} y={-50} width={w + 200} height={400} fill={`url(#${fade}g)`} />
+        </mask>
+        <linearGradient id={`${fade}glass`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={{ stopColor: softGlass("a") }} />
+          <stop offset="1" style={{ stopColor: softGlass("b") }} />
+        </linearGradient>
+      </defs>
+      <g mask={`url(#${fade})`}>
+        <path aria-hidden d={bridgeShape.outline} fill={`url(#${fade}glass)`} />
+        {bridgeShape.lines.map((d, i) => (
+          <path
+            key={d}
+            aria-hidden
+            d={d}
+            fill="none"
+            stroke="var(--web-scene-label)"
+            strokeOpacity={i < 2 ? 0.18 : 0.1}
+            strokeWidth={1}
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+      </g>
+      {providers.map((p, i) => {
+        const x = (ARC_AT[i]!.left / 100) * w
+        const y = (ARC_AT[i]!.top / 100) * h
+        return (
+          <foreignObject key={p.key} role="listitem" x={x - p.w / 2} y={y - CHIP_H / 2} width={p.w} height={CHIP_H} overflow="visible">
+            <div className={cn(chip, "w-full justify-center")}>{p.node}</div>
+          </foreignObject>
+        )
+      })}
+    </svg>
+  )
+  // Over the tile's 24px side padding, so the arc spans the card's whole width.
+  return <div className="-mx-6">{drawing}</div>
+}
+
+// The compliance card's badges, all three it names (the home page's ComplianceBadges has no HIPAA): SOC 2, HIPAA and
+// GDPR in the text color (design lead, 2026-12-12: the footer's four for a moment that day, reverted), each 52px on a
+// 76px round tile (20% smaller than 64 on 96, design lead, 2026-12-12) on the monitoring logos' elevated surface
+// (web.css, .web-elevated), round as the badges are (design lead, 2026-12-12; bare at 80px before), centered in the
+// tile. Behind them, one line across the whole card through the badges' middles, 1px in the scene's label color at
+// 28%, the polygon lines' (the SSO bridge, the zone globe), and every 8 seconds a short indigo line runs along it from
+// left to right, behind the badges (web.css, .web-seal-pulse; the home, design lead, 2026-12-14: three lines with a
+// truss of triangles between them, and before that day three plain lines gathering at the middle badge). It fills the
+// tile's 128px visual slot and reaches out over its 20px side padding.
+const SEAL_H = 128
+// The glow: the website's layered indigo light from the tile's top-right corner, faded out before the tile's text
+// (patterns/glow.tsx, design lead, 2026-12-14; Space's horizon there earlier that day, and a plain radial indigo glow before, Home A, 2026-12-12).
+export function ComplianceBadgesAll() {
   return (
-    <ul className="flex max-w-80 flex-wrap items-center justify-center gap-3">
-      <li className={chip}>
-        <MonoImage src={`${ASSETS}/logos/customers/microsoft-mono.svg`} label="Microsoft Active Directory and Azure AD" className="h-5 w-24 text-foreground" />
-      </li>
-      <li className={chip}>
-        <MonoImage src={`${ASSETS}/logos/integrations/okta.svg`} label="Okta" className="size-6 text-foreground" />
-      </li>
-      {["LDAP", "SAML", "OIDC"].map((p) => (
-        <li key={p} className={cn(chip, "font-mono text-sm text-foreground")}>{p}</li>
-      ))}
-    </ul>
+    <div className="relative -mx-5 flex w-[calc(100%+40px)] shrink-0 items-center justify-center" style={{ height: SEAL_H }}>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -top-5 right-0 h-[240px] w-full overflow-hidden rounded-tr-xl [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
+      >
+        <PatternLayers ids={["glow-corner"]} />
+      </span>
+      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-px overflow-hidden">
+        <span className="absolute inset-0 bg-(--web-scene-label) opacity-28" />
+        <span className="web-seal-pulse absolute inset-y-0 w-16" />
+      </span>
+      <ul aria-label="Compliance" className="relative flex items-center gap-4">
+        {[["soc-2", "SOC 2 Type II"], ["hipaa", "HIPAA"], ["gdpr", "GDPR"]].map(([file, label]) => (
+          <li key={file} className="web-elevated grid size-19 place-items-center rounded-full">
+            <MonoImage src={`${ASSETS}/badges/${file}.svg`} label={label!} className="size-13 text-foreground" />
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
-// The compliance card's badges, all three it names (the home page's ComplianceBadges has no HIPAA).
-export function ComplianceBadgesAll() {
+// The observability card's tools as a monitoring graph (design lead, 2026-12-12, on every home, from a sketch, then
+// a reference chart): a value line rising to the right in Home A's polygon style (design lead, 2026-12-12: smooth
+// curves before), straight from point to point like the hero chart's outline, in its indigo at 1.5px, with its 6px
+// indigo squares at the points, over a very subtle indigo gradient that fades out downward, and a faint dotted line,
+// straight too, beside it for comparison, high in the slot,
+// with no background lines (design lead, 2026-12-12: three card-wide hairlines behind it before). The tools are points
+// on the value line, each its brand mark alone in a small tile (the SSO chips' elevated surface, web.css .web-elevated, the mark in the text color; no
+// names, the text under it names them), 56px with the mark at 28px, the size the round chips had (design lead,
+// 2026-12-12; 36px and 20px for a moment that day), toward the middle: Prometheus low at a quarter of the width, Grafana in the
+// middle, Datadog high at three quarters. It fills the tile's 128px visual slot and reaches out over its 20px side
+// padding (sections/bento.tsx, compact), so the lines meet the card's edges.
+const GRAPH_H = 128
+
+// A line straight from point to point, as the hero chart's polygon and the vector globe's mesh are drawn.
+const polyline = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ")
+
+// The graph's points for a width: each tool's tile center, the value line through them, and the comparison line.
+function graphPoints(w: number) {
+  const tools = [
+    { file: "prometheus", name: "Prometheus", at: [w * 0.24, 88] as [number, number] },
+    { file: "grafana", name: "Grafana", at: [w * 0.5, 56] as [number, number] },
+    { file: "datadog", name: "Datadog", at: [w * 0.76, 28] as [number, number] },
+  ]
+  const value: [number, number][] = [
+    [0, 66],
+    [w * 0.11, 80],
+    tools[0]!.at,
+    [w * 0.37, 62],
+    tools[1]!.at,
+    [w * 0.62, 70],
+    tools[2]!.at,
+    [w * 0.89, 20],
+    [w, 32],
+  ]
+  const compare: [number, number][] = [
+    [0, 48],
+    [w * 0.2, 74],
+    [w * 0.44, 58],
+    [w * 0.6, 76],
+    [w * 0.84, 36],
+    [w, 50],
+  ]
+  return { tools, value, compare }
+}
+
+// The fill in the Compliance tile's corner glow's indigo, deeper at the line and blending down (Home A, design lead,
+// 2026-12-12, to balance it with the bento's other indigo; web.css, --web-glow-deep). Drawn for the line: the website's
+// layered glow never goes here (design lead, 2026-12-14).
+export function MonitoringSteps() {
+  const box = React.useRef<HTMLDivElement>(null)
+  const [w, setW] = React.useState(388)
+  const fill = `obs${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
+  React.useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const fit = () => setW(el.clientWidth || 388)
+    fit()
+    const watch = new ResizeObserver(fit)
+    watch.observe(el)
+    return () => watch.disconnect()
+  }, [])
+  const { tools, value, compare } = graphPoints(w)
+  const line = polyline(value)
   return (
-    <div className="flex items-center gap-6">
-      {[["soc-2", "SOC 2 Type II"], ["hipaa", "HIPAA"], ["gdpr", "GDPR"]].map(([file, label]) => (
-        <MonoImage key={file} src={`${ASSETS}/badges/${file}.svg`} label={label!} className="size-20" />
-      ))}
+    <div ref={box} className="relative -mx-5 w-[calc(100%+40px)] shrink-0" style={{ height: GRAPH_H }}>
+      <svg aria-hidden viewBox={`0 0 ${w} ${GRAPH_H}`} className="absolute inset-0 size-full overflow-visible">
+        <defs>
+          <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style={{ stopColor: "var(--web-glow-deep)" }} />
+            <stop offset="0.35" style={{ stopColor: "var(--web-glow-mid)" }} />
+            <stop offset="0.8" stopColor="var(--web-indigo)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d={polyline(compare)}
+          fill="none"
+          stroke="var(--muted-foreground)"
+          strokeOpacity={0.45}
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeDasharray="0 5"
+        />
+        <path d={`${line} L${w},${GRAPH_H} L0,${GRAPH_H} Z`} fill={`url(#${fill})`} />
+        <path d={line} fill="none" stroke="var(--web-indigo)" strokeWidth={1.5} strokeLinejoin="round" />
+        {value
+          .filter(([x], i) => x > 0 && x < w && !tools.some((t) => t.at === value[i]))
+          .map(([x, y]) => (
+            <rect key={x} x={Math.round(x - 3)} y={Math.round(y - 3)} width={6} height={6} fill="var(--web-indigo)" />
+          ))}
+      </svg>
+      <ul aria-label="Monitoring tools: Prometheus, Grafana and Datadog">
+        {tools.map((t) => (
+          <li
+            key={t.file}
+            className="web-elevated absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl"
+            style={{ left: t.at[0], top: t.at[1] }}
+          >
+            <MonoImage src={`${ASSETS}/logos/integrations/${t.file}.svg`} label={t.name} className="size-7 text-foreground" />
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -733,15 +1253,42 @@ export function CloudLogos() {
 }
 
 // The multitenancy card: tenants as a payload field in one collection (docs manage-data/multitenancy).
+// Two rows of tenants' payloads drifting sideways, one left and one right (design lead, 2026-12-12, from a reference,
+// on every home; three still chips stacked before): each tag a tenant's group_id, in mono, on the Observability
+// tiles' elevated surface (web.css, .web-elevated), neutral, its value in the text color (design lead, 2026-12-12: the icon tiles'
+// indigo, then a color family per tenant, were tried that day and reverted), in 10px type, the charts' label size (design lead, 2026-12-12; 14px, then 12px, earlier that day). The rows fill the tile's 128px visual slot and reach out over its 20px side
+// padding (sections/bento.tsx, compact), so the card's edges cut the tags, with no fade. Each row is drawn twice, so a
+// lap ends where it began (web.css, .web-marquee-track), 72s a lap, slow (design lead, 2026-12-12; 36s before); still
+// for reduced motion. Screen readers get one list.
+const TENANT_ROWS = [
+  ["tenant_a", "tenant_b", "tenant_c", "tenant_d"],
+  ["tenant_e", "tenant_f", "tenant_g", "tenant_h"],
+]
 export function TenantKeys() {
+  const tag = "web-elevated flex h-8 shrink-0 items-center rounded-lg px-2.5 font-mono text-[10px] whitespace-nowrap"
   return (
-    <ul className="flex flex-wrap gap-2 font-mono text-xs">
-      {["tenant_a", "tenant_b", "tenant_c"].map((t) => (
-        <li key={t} className="web-plate rounded-md border border-(--web-line) px-2 py-1 text-foreground">
-          <span className="text-muted-foreground">"group_id": </span>"{t}"
-        </li>
+    <div className="relative -mx-5 flex h-32 w-[calc(100%+40px)] shrink-0 flex-col justify-center gap-3 overflow-hidden">
+      <ul className="sr-only" aria-label="Tenants, each by its payload's group_id">
+        {TENANT_ROWS.flat().map((t) => (
+          <li key={t}>{`"group_id": "${t}"`}</li>
+        ))}
+      </ul>
+      {TENANT_ROWS.map((row, r) => (
+        <div
+          key={r}
+          aria-hidden
+          className={cn("web-marquee-track flex w-max gap-3", r === 1 && "web-marquee-reverse")}
+          style={{ animationDuration: "72s" }}
+        >
+          {[...row, ...row].map((t, i) => (
+            <span key={i} className={tag}>
+              <span className="text-muted-foreground">"group_id":&nbsp;</span>
+              <span className="text-foreground">"{t}"</span>
+            </span>
+          ))}
+        </div>
       ))}
-    </ul>
+    </div>
   )
 }
 

@@ -1,201 +1,31 @@
-import { homeBuilders, homeSolutions } from "../content/home"
-import { canvaQuote } from "../content/conversion"
-import {
-  applications,
-  builders,
-  customers,
-  deploy,
-  enterprise,
-  performance,
-  whyQdrant,
-} from "../content/sections"
-import {
-  closingCta,
-  footer,
-  homeHero,
-  menus,
-  navActions,
-} from "../content/site"
-import { CodePanel } from "../lib/code-panel"
-import { Bento } from "../sections/bento"
-import { Cta } from "../sections/cta"
-import { FeatureGrid } from "../sections/feature-grid"
-import { FeatureRows } from "../sections/feature-rows"
-import { FeatureTabs } from "../sections/feature-tabs"
-import { Footer } from "../sections/footer"
-import { Hero } from "../sections/hero"
-import { LogoCloud } from "../sections/logo-cloud"
-import { Navbar } from "../sections/navbar"
-import { Stats } from "../sections/stats"
-import { Testimonials } from "../sections/testimonials"
-import {
-  AgentMemoryDiagram,
-  AnomalyDiagram,
-  BenchmarkDiagram,
-  ComplianceBadges,
-  FilteringDiagram,
-  HeroPlanet,
-  HybridDiagram,
-  IndexingDiagram,
-  InferenceDiagram,
-  MetadataFilterCode,
-  MonitoringLogos,
-  MultivectorDiagram,
-  QuantizationDiagram,
-  RagDiagram,
-  RecommendDiagram,
-  RerankDiagram,
-  SemanticSearchDiagram,
-  SsoLogos,
-  StorageDiagram,
-  WebUi,
-} from "../visuals/home"
 
-// The home page of qdrant.tech (read 2026-11-26), built from the section library (design lead, 2026-11-26): its copy
-// from content/home.ts and the home content the library already had, word for word, and its graphics redrawn as
-// diagrams in the Space signatures' style (web/visuals/home.tsx), with no PNG or JPG. One theme for the whole page,
-// the site's, and the marketing context, so its accent is amaranth.
+import { HomeRelaunchPage } from "./home-relaunch"
+
+// The home page: Home B, the visual direction the team chose for the whole website (2026-12-14), in place of the
+// qdrant.tech home rebuilt from the section library (2026-11-26 to 2026-12-14). It's the relaunch draft
+// (pages/home-relaunch.tsx) with its copy, in the Home B look:
+// - The vector flow in dust in the hero (patterns/explorations/vector-flow.tsx, the Hero's default pattern), and Home A's
+//   polygon vector globe on the call to action's right, whole: 640px, all of it on screen, its bottom behind the
+//   footer's cards (visuals/vector-globe.tsx; design lead, 2026-12-14: the dust planet before).
+// - The footer with no wordmark band: the logo opens its link columns, the social marks under it, in place of the
+//   Follow Us column (design lead, 2026-12-14).
+// - Behind the whole page the stars, and the pointer as a magnet on the dust in its cursor frame, as on every page
+//   (lib/page.tsx, since 2026-12-14).
+// - The hero chart with no glass cube behind it, the dust passing behind it; the Why Qdrant heading a super-heading,
+//   its line and button on its right (FeatureRows' default).
+// - The Enterprise bento in Home A's look (design lead, 2026-12-14): its graphics in the polygon style (the SSO bridge,
+//   the compliance badges' indigo corner glow, the monitoring graph's deep fill, the tenants' tags, the mesh globe),
+//   with the website's layered glow (patterns/glow.tsx, design lead, 2026-12-14) from the top of the Security tile and
+//   from the Compliance tile's top-right corner, and in the monitoring graph's fill.
+// - The results and the Telekom quote as one section, the quote card the cards' gap under the result cards (a lead
+//   quote right after the results joins them).
+// Its look (no lines, cards, the colors, radius, buttons and spacing, the stars) is the website's own since 2026-12-14,
+// and every setting above is HomeRelaunchPage's default or its sections' (design lead, 2026-12-14), so the page passes
+// nothing and has no styles of its own.
 export function HomePage() {
-  const whyVisuals = [
-    <MetadataFilterCode key="filters" />,
-    <HybridDiagram key="hybrid" />,
-    <MultivectorDiagram key="multivector" />,
-    <FilteringDiagram key="filtering" />,
-    <RerankDiagram key="rerank" />,
-  ]
-  const performanceVisuals = [
-    <BenchmarkDiagram key="benchmark" />,
-    <IndexingDiagram key="indexing" />,
-    <StorageDiagram key="storage" />,
-    <QuantizationDiagram key="quantization" />,
-  ]
-  const builderVisuals = [
-    <CodePanel
-      key="code"
-      title={builders.tabs[0]?.file}
-      code={builders.tabs[0]?.code ?? ""}
-      language="python"
-      className="w-[552px] max-w-full rounded-none border-0"
-    />,
-    <WebUi key="web-ui" />,
-    <InferenceDiagram key="inference" />,
-  ]
-  const solutionVisuals = [
-    <RagDiagram key="rag" />,
-    <AgentMemoryDiagram key="agents" />,
-    <SemanticSearchDiagram key="semantic" />,
-    <RecommendDiagram key="recommend" />,
-    <AnomalyDiagram key="anomaly" />,
-  ]
-
-  return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
-      <Navbar menus={menus} {...navActions} />
-      <Hero
-        layout="split"
-        pattern={["space"]}
-        {...homeHero}
-        visual={<HeroPlanet />}
-        visualFrame="none"
-        // 120px above on desktop (the section maximum) and 80px below (the minimum), for more room around the hero
-        // (design lead, 2026-12-01).
-        className="lg:py-0 lg:pt-30 lg:pb-20"
-      />
-      <LogoCloud
-        layout="grid"
-        logos={customers.home}
-      />
-      <FeatureRows
-        header={{
-          kicker: whyQdrant.kicker,
-          title: whyQdrant.title,
-          description: whyQdrant.description,
-          action: whyQdrant.action,
-        }}
-        rows={whyQdrant.rows.map((row, i) => ({
-          ...row,
-          visual: whyVisuals[i] ?? undefined,
-        }))}
-      />
-      <Stats
-        layout="cards"
-        header={{ title: applications.title }}
-        items={applications.cards.map((c) => ({
-          company: c.company,
-          logo: c.logo,
-          value: c.value,
-          text: c.text,
-          href: c.href,
-        }))}
-      />
-      <FeatureGrid
-        header={{ title: deploy.title, action: deploy.action }}
-        items={deploy.items}
-        columns={4}
-        appearance="cards"
-        marker="icon"
-        tones="mixed"
-      />
-      <Bento
-        header={{
-          title: enterprise.title,
-          description: enterprise.description,
-          action: enterprise.action,
-        }}
-        list={{ items: enterprise.list }}
-        tiles={enterprise.tiles.map((title, i) => ({
-          title,
-          visual: [
-            <ComplianceBadges key="compliance" />,
-            <MonitoringLogos key="monitoring" />,
-            <SsoLogos key="sso" />,
-          ][i],
-        }))}
-      />
-      <Testimonials layout="single" quotes={[canvaQuote]} />
-      <FeatureTabs
-        header={{
-          kicker: performance.kicker,
-          title: performance.title,
-          description: performance.description,
-          action: performance.action,
-        }}
-        items={performance.items.map((item, i) => ({
-          ...item,
-          visual: performanceVisuals[i] ?? undefined,
-        }))}
-      />
-      <FeatureTabs
-        layout="top"
-        header={{
-          title: homeBuilders.title,
-          description: homeBuilders.description,
-        }}
-        items={homeBuilders.items.map((item, i) => ({
-          ...item,
-          visual: builderVisuals[i] ?? undefined,
-          // The Web UI has its own browser window.
-          visualFrame: i === 1 ? ("none" as const) : undefined,
-        }))}
-      />
-      <FeatureTabs
-        layout="top"
-        header={{
-          kicker: homeSolutions.kicker,
-          title: homeSolutions.title,
-          description: homeSolutions.description,
-        }}
-        items={homeSolutions.items.map((item, i) => ({
-          ...item,
-          visual: solutionVisuals[i] ?? undefined,
-        }))}
-      />
-      <Cta layout="centered" {...closingCta} />
-      <Footer variant="full" {...footer} />
-    </main>
-  )
+  // The hero is abstract (design lead, 2026-12-15): the vector planet alone, in the hero chart's place, with no tabs,
+  // and no dust pattern behind it: pointing at the planet's ring shows a vector in the page's cursor frame instead.
+  // The closing call to action is the Cta's secondary version, the dust pattern the hero had behind it, on the home
+  // only (design lead, 2026-12-15); every other page closes with the dust planet.
+  return <HomeRelaunchPage heroVisual="planet" heroPattern="" ctaBackdrop="dust" />
 }

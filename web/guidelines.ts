@@ -37,21 +37,39 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Lay out on a 1200px container",
-        text: "A 1440px design width and a 1200px content container, 24px between columns, 80 to 120px of vertical padding per section (never less than 80px), and 40 to 64px between a heading block and its content. Spacing comes from the 4px scale.",
-        decided: "Design lead, 2026-11-21 (the container was 1110px)",
-        source: "primitives/spacing/",
+        text: "A 1440px design width and a 1200px content container, 24px between columns. Space separates sections, not lines: every section is 64px inside at the top and the bottom, so two sections are 128px apart from the last content to the next heading; a section heading is 48px above its content; and a heading over content made of headed blocks (the Engine's feature rows, each with its own heading) is a super-heading, 128px above it, the sections' gap, so the headings under it read as its children (SectionHeader superHeading; the feature rows' heading is one). It was 80 to 120px of padding per section and 40 to 64px under a heading until 2026-12-14. The phone values are still to be decided. Spacing comes from the 4px scale.",
+        decided: "Design lead, 2026-11-21 (the container was 1110px); the spacing 2026-12-14, the home's as the system",
+        source: "web/styles/web.css (the layout values on [data-web], .web-super-heading), primitives/spacing/",
       },
       {
-        title: "Cards sit one step closer than columns",
-        text: "Cards side by side or stacked (bento tiles, card grids, result cards, steps) are 16px apart, one step under the layout's 24px column gap; small stacked option cards are 8px apart. In a wall of quote cards, the gap between cards stacked in a column is the same 16px as between columns (2026-12-03). Columns of a layout, like text beside media, keep 24px (--qd-layout-column-gap). Use --web-card-gap for any new grid of cards.",
-        decided: "Design lead, 2026-11-26; quote walls 2026-12-03",
+        title: "Cards are 8px apart",
+        text: "Cards side by side or stacked (bento tiles, card grids, result cards, steps, small stacked option cards) are 8px apart (16px, one step under the layout's 24px column gap, until 2026-12-14). In a wall of quote cards, the gap between cards stacked in a column is the same as between columns (2026-12-03). Columns of a layout, like text beside media, keep 24px (--qd-layout-column-gap). Use --web-card-gap for any new grid of cards.",
+        decided: "Design lead, 2026-11-26; quote walls 2026-12-03; 8px 2026-12-14",
         source: "web/styles/web.css",
       },
       {
+        title: "Every radius is 4px",
+        text: "Cards, trays, buttons, fields, tags, menus and images on the website are rounded 4px: every shadcn radius name the components read, and --radius, are 4px inside the website. The primitives keep their radii, and a product screen shown on a page (data-context=\"product\") keeps the design system's own. Never set a radius by hand.",
+        decided: "Design lead, 2026-12-14 (from Home E, 2026-12-12)",
+        source: "web/styles/web.css (the radius on [data-web])",
+      },
+      {
+        title: "The page is one canvas, in space",
+        text: "Every page floats in space, the home's, at its two ends: a very sparse field of stars in the Planet ring's dust, moving at half the page's scroll, shows over the hero (or the page header) and over the closing call to action and the footer, and thins out between them, star by star, over 640px, so the middle of the page, where people read and compare, is plain. No layer fades the stars out: there are just fewer of them, the further from those sections. The sections that carry them are marked data-web-stars (Hero, PageHeader, Cta's closing layout, Footer, and on pages that open without a hero, the blog's heading and a blog post's title), and nothing else is. The pointer's cursor frame, which wraps what it can click, stays on the whole page (Page, web/lib/page.tsx, every page's root; the studio's frames show each section as it sits on a page). A section has no background of its own, so the stars and a page pattern run behind every section; a section that sets a theme or a surface (a raised band) keeps its own. The hero's pattern layer reaches half the hero's height below it, so its pattern carries on behind the next sections, under their cards, and fades out over the lower part of that reach, so a pattern that fills its box (Space) never ends on a hard edge.",
+        decided: "Design lead, 2026-12-14 (from Home E, 2026-12-12; the space on every page and the fade 2026-12-14; the stars only at the page's ends 2026-12-14, behind the whole page until then: motion at the edge of sight slows reading, and none of nine peer sites runs an effect behind the whole page)",
+        source: "web/lib/page.tsx, web/visuals/dust-stars.tsx, web/lib/section.tsx, web/styles/web.css",
+      },
+      {
         title: "Two blocks side by side are 64px apart",
-        text: "Wherever two blocks of content sit side by side from lg (a heading beside its steps, list, form, FAQ or tabs; text beside code, a terminal or a visual; a split heading, its title beside its text; a promo's text beside its cover; a group's title beside its cards; a sidebar beside an article), they're 64px apart, the same in every section, instead of the layout's 24px column gap, which read too tight. Under lg they stack with their own gap. Cards keep their 16px. The exceptions are 96px apart: the contact and sign-up forms from the content beside them, and a blog post's or legal page's text from its contents, the two centered on the page (2026-12-05).",
+        text: "Wherever two blocks of content sit side by side from lg (a heading beside its steps, list, form, FAQ or tabs; text beside code, a terminal or a visual; a split heading, its title beside its text; a promo's text beside its cover; a group's title beside its cards; a sidebar beside an article), they're 64px apart, the same in every section, instead of the layout's 24px column gap, which read too tight. Under lg they stack with their own gap. Cards keep their 8px. The exceptions are 96px apart: the contact and sign-up forms from the content beside them, and a blog post's or legal page's text from its contents, the two centered on the page (2026-12-05), and the stack of feature tabs from its active row's content (2026-12-15).",
         decided: "Design lead, 2026-12-03",
         source: "web/styles/web.css (--web-split-gap)",
+      },
+      {
+        title: "Content under a rule starts as far from it as the section ends",
+        text: "Where a rule splits a section (the home page's Filter, Fuse, and Rerank band over its rows of diagrams), what's under it starts as far below the rule as the section's own padding, so the first diagram sits as far from the rule as the last one from the section's bottom line, measured on the diagram cards. 48 and 64px left the first diagram too close to the rule.",
+        decided: "Design lead, 2026-12-11",
+        source: "web/sections/feature-rows.tsx",
       },
       {
         title: "Pages are built from the library",
@@ -197,10 +215,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/article.tsx (Prose), web/sections/changelog.tsx, web/sections/faq.tsx",
       },
       {
-        title: "Amaranth is the accent",
-        text: "For the primary button, highlights and small brand marks. Never a flat fill behind text, and no gradient on text. Red is for errors. The design system's components are indigo by default (they're the product's), so a page's root sets data-context=\"marketing\" next to data-web, and its buttons, focus and checks turn amaranth. Product screens shown on a page keep data-context=\"product\", so they stay indigo.",
-        decided: "Design lead, 2026-11-23",
-        source: "design-system/styles/globals.css",
+        title: "Indigo is the action color, amaranth stays small",
+        text: "The primary button (indigo-600, 700 on hover, 400 disabled), checks and the other controls that take the accent are indigo on every page. Amaranth stays small: the logo, the kicker's cube, the diagrams' Qdrant role and small brand marks; never a flat fill behind text, and no gradient on text. Red is for errors. A page's root still sets data-context=\"marketing\" next to data-web; the website sets that context's accent to indigo. Product screens shown on a page keep data-context=\"product\", indigo too. Amaranth was the accent, for the primary button, from 2026-11-23 to 2026-12-14.",
+        decided: "Design lead, 2026-12-14 (amaranth from 2026-11-23)",
+        source: "web/styles/web.css (the accent on [data-web])",
       },
       {
         title: "Indigo is the second color",
@@ -210,14 +228,14 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Color peaks at the hero and the closing call to action",
-        text: "Neutral carries the page. The hero carries the Space pattern and its indigo light, and the closing call to action is the last peak, in a raised band; the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's surface: rails, seams and nodes separate them, never color bands, and a raised band sets one block apart at most once a page. Amaranth is the navbar's button and one primary button in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no amaranth button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). A button to sign up, contact us or log in is amaranth, one at a time: side by side, sign up outranks contact, and contact outranks log in (design lead, 2026-12-04, below in Actions). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
+        text: "Neutral carries the page. The hero carries the page's stars and its visual, with no band of light (design lead, 2026-12-14; the Space pattern and its indigo light until then), and the closing call to action is the last peak, with its dust planet (its globe's indigo vectors until 2026-12-15); the sections in between stay neutral, with color only in icon tiles, diagrams and code. Sections share the page's space: space separates them, never lines or color bands, and a raised band sets one block apart at most once a page. The primary button is the navbar's and one in a section that asks for an action (the hero and the closing call to action); any other button there is secondary, and the sections in between have no primary button, except where the page on qdrant.tech has one there: Pricing's plan and table buttons, a subscribe band, a promo banner's action keep their primary button (design lead, 2026-12-02). A button to sign up, contact us or log in is the primary button, one at a time: side by side, sign up outranks contact, and contact outranks log in (design lead, 2026-12-04, below in Actions). On a page, about 85% neutral, 8% indigo, 5% supporting colors and 2% amaranth, read by eye.",
         decided: "Design lead, 2026-11-30; primary buttons where qdrant.tech has them mid-page 2026-12-02",
         source: "studio/lib/color-guidelines.ts",
       },
       {
         title:
           "Text on color: small on a tint, labels on a solid, and amaranth apart from red",
-        text: "Titles and body text sit on neutrals. A kicker, chip or tag may sit on its family's soft tint (950 on dark, 100 on light) in that family's text color, and a button label on a 600 solid; never a title or paragraph on a solid amaranth or indigo fill. Errors on a page or form show in red text and icons through the status roles, never next to the amaranth button, so neither reads as the other. The full pairing matrix is on the studio's Color page, Guidelines.",
+        text: "Titles and body text sit on neutrals. A kicker, chip or tag may sit on its family's soft tint (950 on dark, 100 on light) in that family's text color, and a button label on a 600 solid; never a title or paragraph on a solid amaranth or indigo fill. Errors on a page or form show in red text and icons through the status roles, never next to amaranth, so neither reads as the other. The full pairing matrix is on the studio's Color page, Guidelines.",
         decided: "Design lead, 2026-11-30",
         source: "studio/lib/color-guidelines.ts",
       },
@@ -257,6 +275,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "By OKLab distance, through its --qd-color-* variable, never a hex. Fills, borders and dots use the dark theme's value; colored text and icons use the contrast steps above. Give every color a light value.",
         decided: "Design lead, 2026-11-16",
       },
+      {
+        title: "On Hybrid and Private Cloud, Qdrant's parts in diagrams are indigo",
+        text: "On the Hybrid Cloud and Private Cloud pages, the parts Qdrant runs or operates in a diagram (Qdrant Cloud, the Operator, the clusters, the Helm charts, the Qdrant Operates key) are drawn in indigo, like the rest of the diagram, not in amaranth. Only Qdrant's brandmark stays amaranth. The page sets data-web-diagram-accent=\"indigo\" on its root; the diagram kit draws the brandmark in its own brand color.",
+        decided: "Design lead, 2026-12-15 (amaranth, the diagram system's color for Qdrant itself, before)",
+        source: "web/styles/web.css ([data-web-diagram-accent]), web/pages/hybrid-cloud.tsx, web/pages/private-cloud.tsx, diagrams/kit/brands.ts",
+      },
     ],
   },
   {
@@ -266,13 +290,13 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Lucide only",
-        text: "Never draw an icon or use another set. Use the nearest Lucide icon when a design has another one. The one exception is Qdrant's product marks in the Products menu: custom, from simple shapes, drawn in hexagons (design lead, 2026-11-24, exploring; see the menu's special section).",
+        text: "Never draw an icon or use another set. Use the nearest Lucide icon when a design has another one. The one exception is Qdrant's product marks: custom, from simple shapes, drawn in hexagons (design lead, 2026-11-24, exploring; web/lib/hex-icon.tsx, in Docs, Product marks). The Products menu doesn't use them since 2026-12-15: its links have Lucide icons like every menu.",
         source: "brand-assets/icons/",
       },
       {
-        title: "Icons have color, never amaranth",
-        text: "An icon sits on an IconTile: a small tile with a subtle tint of a color family, a soft light from the bottom (transparent at the top, the icon's color at 10% at the bottom) and a hairline in it, a step quiet: the family's 950 at 70% on dark, its 100 on light (2026-12-03; 900 and 200 on a flat tint before). The icon is in the family's solid color (400 on dark, 600 on light). Families: indigo (the default), teal, blue, purple, green, orange and pink (2026-11-30, when pink became a supporting color; cyan left the palette on 2026-12-03). One family for a set, or cycle through them for features of equal weight; a product's page has no color of its own. The changelog and roadmap tell products apart by color with the website's hexagon, not an icon (Nodes, below). Red is the error color, not a family: only for what's wrong or against, like the X before a case against, its icon the design system's --destructive (tone \"error\", 2026-12-02). The one exception is the navbar's menus (below).",
-        decided: "Design lead, 2026-11-21 and 2026-11-30; the error tone 2026-12-02; cyan removed, the light from the bottom and the quieter edge 2026-12-03",
+        title: "Icons are indigo",
+        text: "Every icon on the website is indigo, on every page and in every section: one color, never a mix of families, never amaranth. An icon sits on an IconTile: a small indigo tile with a subtle tint, a soft light from the bottom (transparent at the top, the icon's color at 10% at the bottom) and a hairline in it, a step quiet: indigo 950 at 70% on dark, 100 on light (2026-12-03). The icon is the solid indigo (400 on dark, 600 on light). A number in a tile's place (01, 02…), a bare icon (the bento's cards) and a list's check marks are indigo too. Red is the error color, not a choice: only for what's wrong or against, like the X before a case against (tone \"error\", 2026-12-02). Not icons, so they keep their colors: a product's color on its mark and tag (the changelog and roadmap), the architecture diagram's numbered notes, status colors (the system status, a copied or failed copy) and drawn visuals. Until 2026-12-15 an icon took one of seven color families, and a set of equal features cycled through them. The one exception is the navbar's menus (below).",
+        decided: "Design lead, 2026-12-15 (indigo only); the tile 2026-11-21 and 2026-12-03; the error tone 2026-12-02",
         source: "web/lib/tone.tsx",
       },
       {
@@ -283,15 +307,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Menu icons are bare and neutral",
-        text: "In the navbar's menus, an icon has no tile and no color family: it's bare, 16px, in the muted text color, and turns to the text color when its item is hovered or focused, so the menu reads as a list of words (Cloudflare's menus were the reference). The one exception is a menu's special section (below).",
-        decided: "Design lead, 2026-11-23",
+        text: "In the navbar's menus, every link is the same: a Lucide icon with no tile and no color, bare, 16px, in the muted text color, turning to the text color when its item is hovered or focused, then its label and an optional tag, with no description, so the menu reads as a list of words (Cloudflare's menus were the reference). The Products menu too: from 2026-11-24 to 2026-12-15 it was the menu's special section, each product with its mark drawn in hexagons on a 48px tile in its color family, a larger label and a one-line description.",
+        decided: "Design lead, 2026-11-23; the Products menu like the others 2026-12-15",
         source: "web/sections/navbar.tsx",
-      },
-      {
-        title: "A menu's special section: the products (exploring)",
-        text: "The Products menu is the menu's special section: each product has a 48px tile in its color family with its product mark drawn in hexagons, a 15px label with its tag, and a one-line description in the muted text color, taken word for word from qdrant.tech. Two columns of three, the rows lined up. The product marks are custom and simple, one solid shape each with at most a cut-out, of about the same weight: kept simple so each reads at a glance (2026-11-24): the Vector Search Engine a magnifying glass, Managed Cloud a cloud (a tall dome between two lower lobes), Hybrid Cloud a wireframe globe (a ring, a meridian and the equator), Private Cloud a padlock, Edge a robot head like Qbot's (a helmet with its visor and two eyes), Serverless a lightning bolt. They're measured onto a grid of small upright hexagons, like the brandmark, in one of four styles being compared (Docs, Product marks; the navbar's markStyle): matrix, the menu's (2026-11-24): even hexagons on a coarse grid, 13 across, a little smaller along the edges, in the product's color on its tinted tile with nothing behind it; halftone, four sizes from the center out; tones, a fine grid with solid parts in full hexagons and shaded parts in small ones; and outline, full hexagons along each edge with a light fill (web/lib/hex-icon.tsx).",
-        decided: "Design lead, 2026-11-24",
-        source: "web/sections/navbar.tsx, web/lib/hex-icon.tsx",
       },
       {
         title: "Icon lines are pixel perfect",
@@ -306,7 +324,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A check is teal, for success",
-        text: "Every check mark on the website is teal, the sign of success: bare, like a pricing tier's or a comparison table's included item and a copy button once it has copied, in the teal tone's icon color (--web-success: teal-400 on dark, teal-600 on light), or on a tile, in the teal tone (a bento's checklist, a case for, security's checklist). Never indigo or another family, whatever the set's tone around it. Red stays the X of what's wrong or against.",
+        text: "Every check mark on the website is teal, the sign of success: bare, like a pricing tier's or a comparison table's included item and a copy button once it has copied, in the teal tone's icon color (--web-success: teal-400 on dark, teal-600 on light), or on a tile, in the teal tone (a bento's checklist, a case for, security's checklist). The homes' compact bento keeps its checks bare, at its 14px text's size, with no tile, and its items 4px apart, as its list is a small paragraph (design lead, 2026-12-12). Never indigo or another family, whatever the set's tone around it. Red stays the X of what's wrong or against.",
         decided: "Design lead, 2026-12-04",
         source: "web/styles/web.css (--web-success)",
       },
@@ -319,13 +337,19 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Primary and secondary buttons come from the design system",
-        text: "The primary action is the design system's primary button (amaranth). A secondary action is its secondary button, white on light. Beside a secondary, the primary always comes first: on the left, and on top when the buttons stack on phones, whichever order the page passes them in (design lead, 2026-12-05; ActionGroup). The navbar keeps its own order, its primary ending the bar.",
+        text: "The primary action is the design system's primary button (indigo on the website since 2026-12-14; amaranth before). A secondary action is its secondary button, white on light. Beside a secondary, the primary always comes first: on the left, and on top when the buttons stack on phones, whichever order the page passes them in (design lead, 2026-12-05; ActionGroup). The navbar keeps its own order, its primary ending the bar.",
         decided: "Design lead, 2026-11-21; the primary first, 2026-12-05",
         source: "design-system/styles/components/, web/lib/link-button.tsx (ActionGroup)",
       },
       {
-        title: "Sign up, contact and log in take the brand's color, one at a time",
-        text: "A button that reaches the reader's account or Qdrant's people, to sign up (Start Free, Get Started on Qdrant Cloud), contact us, talk to our team or sales, or log in, is the primary button, in amaranth, wherever it sits on its own: a card, a promo. In a row of plans (pricing tiers, a comparison table's columns) only the highlighted plan's button is primary, whatever the others lead to (design lead, 2026-12-04). Two primary buttons never sit side by side, so where they meet in a group (the navbar, a hero, a call to action, a heading's actions), one is primary by rank and the rest step down to secondary: 1 sign up, 2 contact us or sales, 3 log in. The navbar keeps Start Free primary, Contact Us secondary and Log in ghost; its phone menu makes Contact Us primary. A group with one of them makes it primary over any other action (a case study, the docs, a calculator); a group without one keeps the usual order, one primary and the rest secondary. LinkButton and ActionGroup tell them by where they go, Qdrant Cloud's sign-up, the contact page and the log-in, so a section never sets it by hand.",
+        title: "A button beside text aligns to the bottom",
+        text: "Wherever a button or a group of buttons sits on the right and text on the left, the button aligns to the bottom of the text, on its last line, never centered on it or at its top: a section header with its action on the right, a call to action on one line, a promo strip, a note with its action, a header band with its button on the right. Where they stack, on phones, the button goes under the text as usual.",
+        decided: "Design lead, 2026-12-10",
+        source: "web/lib/section-header.tsx, web/sections/cta.tsx, promo-banner.tsx, with-without.tsx, feature-rows.tsx",
+      },
+      {
+        title: "Sign up, contact and log in take the primary button, one at a time",
+        text: "A button that reaches the reader's account or Qdrant's people, to sign up (Start Free, Get Started on Qdrant Cloud), contact us, talk to our team or sales, or log in, is the primary button wherever it sits on its own: a card, a promo. In a row of plans (pricing tiers, a comparison table's columns) only the highlighted plan's button is primary, whatever the others lead to (design lead, 2026-12-04). Two primary buttons never sit side by side, so where they meet in a group (the navbar, a hero, a call to action, a heading's actions), one is primary by rank and the rest step down to secondary: 1 sign up, 2 contact us or sales, 3 log in. The navbar keeps Start Free primary, Contact Us secondary and Log in ghost; its phone menu makes Contact Us primary. A group with one of them makes it primary over any other action (a case study, the docs, a calculator); a group without one keeps the usual order, one primary and the rest secondary. LinkButton and ActionGroup tell them by where they go, Qdrant Cloud's sign-up, the contact page and the log-in, so a section never sets it by hand.",
         decided: "Design lead, 2026-12-04 (the rank and one primary per group the same day)",
         source: "web/lib/link-button.tsx (brandRank, ActionGroup)",
       },
@@ -358,6 +382,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "Every row of tabs or toggle on the website (pricing's deployment, feature tabs, a code panel's language, a chart's options, integration categories, grid or list) uses one button: Mona Sans at 14px, the selected one with a clear fill and the text color, the others with no fill and muted text. The fill is neutral-850 on dark, a step quieter than the secondary button, and white on light with the secondary button's raised edge and shadow, as the secondary button is on light (2026-12-01; neutral-800 and neutral-100 before). Muted text inside the selected one, like a tab's description, is one step stronger so it keeps AA on the fill: neutral-400 on dark, neutral-700 on light (2026-11-30). Never an underline. A row on its own sits in a tray that hugs it, its corners 12px around the tab's 8px so the two curves run parallel (2026-12-01; 16px around the tray's old 6px until 2026-12-03); a row in a panel's header sits on the header bar. Feature tabs with their tabs on top (kept 2026-12-01) use this row centered above the media, the active tab's line under it, when the media matters more than the list. A long row of tabs, like the filtered search benchmark's 11 datasets, takes the compact size: 12px, the smallest the website sets, still 24px tall, with the same contrast and focus ring (2026-12-09). The anchor nav (an in-page nav, like Managed Cloud's) isn't a row of tabs: it's its own web component, links to the page's sections, and keeps its underline under the current one (2026-12-09).",
         decided: "Design lead, 2026-11-22; one pill for every tab, no underline, and muted text inside the selected one stronger 2026-11-30; the quieter dark fill, the white raised light fill and the tray's corners 2026-12-01; the compact size and the anchor nav kept apart 2026-12-09",
         source: "web/lib/tabs.ts, web/styles/web.css (.web-selected)",
+      },
+      {
+        title: "Every carousel steps with the home's arrow buttons",
+        text: "Wherever a row of items steps left and right (a slider of cards, a carousel of demos, feature tabs with Previous and Next), its two buttons are the home's: square, 40px, on the cards' surface (the plate's fill, edge and shadow, 4px corners), Lucide's left and right arrows, the card gap (8px) apart, each turned off at its end unless the row loops. Never round buttons or chevrons. They sit at the top, never under the row: in the section's heading, on its right, level with its last line (SectionHeader's action layout), and after the heading's own action when it has one, pushed to the right edge; a counter (2 / 6) goes just before them. On phones they follow the heading's text, before the row. Each button's label names what it moves to, for screen readers.",
+        decided: "Design lead, 2026-12-14, the buttons and their place at the top (the home's slider from 2026-12-12; round outline and secondary buttons with chevrons under the Qdrant Edge demos and the feature tabs before)",
+        source: "web/lib/card-slider.tsx (ArrowButtons, SliderButtons, CarouselButtons)",
       },
       {
         title: "A tab keeps its content's heading",
@@ -397,7 +427,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Menus open in the center",
-        text: "The menus sit at the center of the page: from lg the bar is three columns, and the logo's and the actions' are always the same width, whatever each holds. Between 1024 and about 1064px the actions are wider than their column and reach up to 20px into the side margin, inside the rails. A menu's panel always opens centered under the whole navbar, whichever menu opened it, and slides between sizes as the reader moves from menu to menu. Its links have 12px padding (the step after 8 on the spacing scale), so they're easy to hit. A panel grows across, not down: a column holds up to five links, as wide as its longest label, and a group of six or more splits into columns of even length, filled top to bottom. Groups sit side by side, each a mono label over its columns, with a hairline between them, and 12px between a group's links and the line beside them, a hairline or the panel's edge, so a hovered link has the same gap on both sides (2026-11-24, it was 16px). The panel has the tray's double border: the outer frame with its 4px band, then the panel's own line. One item in a menu can be its highlight, the Developers menu's Documentation: a tile at the top of its group's column, above the group's other links, with only its link and an arrow, and the marketing designer's Pixel drift moving slowly on its right, masked toward the label. A plate with a quieter edge, the text color at 6% (2026-11-25, chosen over a feature card, a top band and a hub column).",
+        text: "The menus sit at the center of the page: from lg the bar is three columns, and the logo's and the actions' are always the same width, whatever each holds. Between 1024 and about 1064px the actions are wider than their column and reach up to 20px into the side margin, inside the frame around the container. A menu's panel always opens centered under the whole navbar, whichever menu opened it, and slides between sizes as the reader moves from menu to menu. Its links have 12px padding (the step after 8 on the spacing scale), so they're easy to hit. A panel grows across, not down: a column holds up to five links, as wide as its longest label, and a group of six or more splits into columns of even length, filled top to bottom. Groups sit side by side, each a mono label over its columns, with a hairline between them, and 12px between a group's links and the line beside them, a hairline or the panel's edge, so a hovered link has the same gap on both sides (2026-11-24, it was 16px). The panel has the tray's double border in exactly the tray's material: the outer frame with the tray's line and its 4px band, then the panel, a card with its own line (design lead, 2026-12-15: the tray is the same in every component; the page's line over the menu's color before). Every item in a menu is a plain link: no item is highlighted (design lead, 2026-12-15; the Developers menu's Documentation was a tile at the top of its group's column, with Pixel drift on its right, from 2026-11-24).",
         decided: "Design lead, 2026-11-23",
         source: "web/sections/navbar.tsx",
       },
@@ -419,17 +449,23 @@ export const guidelines: GuidelineGroup[] = [
     id: "lines",
     title: "Lines and material",
     intro:
-      "A shared, subtle structure every section draws on, instead of new borders or fills.",
+      "No lines between sections: space separates them, and cards, trays and their edges are the material every section draws on, instead of new borders or fills.",
     rules: [
       {
-        title: "Rails, seams and nodes",
-        text: "Every page and every section has them, always: they're part of the website, not an option (2026-11-24). A hairline runs down each side of the page, 32px outside the container (the rails; 24px until 2026-12-01), and between sections (the seam). A horizontal line inside a section reaches the rails, so the lines meet. The navbar and the announcement bar have no rails, and no vertical lines; the navbar keeps its bottom line. The anchor nav's background never hides them: the rails run through it, sticky or not, and the nodes on its bottom line are its own, so they stay with it. Nodes are always on top: no background, sticky or not, ever covers one (design lead, 2026-11-23). On phones, under 768px, there's no vertical line on the screen's edges: the rails would sit on them, so they're hidden there with the stars where they meet the seams, and the seams stay (marketing designer, 2026-12-01). Every page built from Section gets it, so a new page needs nothing of its own. A divider inside a section, like the footer's center line, meets the section's other lines with no node: only the external lines, the rails and the seams, mark where lines meet (design lead, 2026-12-05).",
-        decided: "Design lead, 2026-11-21 and 2026-11-24; marketing designer, 2026-12-01 (phones); design lead, 2026-12-05 (dividers)",
-        source: "web/styles/web.css",
+        title: "No rails, seams or rules",
+        text: "The page has no lines of its own: no rails down its sides, no seam between sections, no node or four-point star where they met, no rule across a section and no line under a section's title cell. Space separates sections (Lay out on a 1200px container), and they float in the page's space. The lines left are inside content: a card's, a tray's or a field's edge, a table's rows, a list of rows like a spec sheet or the FAQ, a timeline or a connector with its nodes, and a sticky bar's bottom edge (the navbar, the anchor nav, which covers what scrolls under it with the page's background at 85% and a blur). The frame around the container, --web-rail-gap (24px on phones, 32px from md, 40px on the homes from 1312px), stays as the room a bleed, a marquee or a frame graphic reaches into.",
+        decided: "Design lead, 2026-12-14 (from Home E, 2026-12-12; rails, seams and nodes on every page from 2026-11-21)",
+        source: "web/lib/section.tsx, web/styles/web.css",
+      },
+      {
+        title: "No dot grids",
+        text: "Nothing sits on a grid of dots or small squares: not a diagram (the diagram system's Plated style has a plain field), not a card's drawing (the Qdrant Edge cards), not a placeholder or a cover. A drawing sits on its card's plain fill.",
+        decided: "Design lead, 2026-12-14 (1px squares every 16px behind diagrams from 2026-12-01, round dots before)",
+        source: "diagrams/kit/styles.ts, web/visuals/diagrams/edge-card-parts.tsx, web/lib/media-frame.tsx",
       },
       {
         title: "Nodes are hexagons, like the brandmark",
-        text: "Where lines meet inside a section, and before an item in a vertical list of tabs, a small hexagon (7 by 8px) stands like the logo's brandmark, a point at the top and the bottom. Every node is filled in indigo, with no outline, on timelines, tabs, connectors and diagrams alike (design lead, 2026-12-02; hollow until then), except where a link meets a part in the architecture diagram: the link runs to the tile's edge with no node, since a node says nothing there (2026-12-03); in a list with a current item, like vertical tabs or a changelog, the others are filled in a softer indigo. A changelog entry's node takes its product's color instead, softened the same way (2026-12-05). The changelog and roadmap mark each product with the hexagon in its color, on its filter tab and in a roadmap card's tag (a changelog entry's tag has none, since its node sits beside it), the one place a node sits in a row of tabs and the one place it's amaranth: Qdrant in amaranth, Qdrant Cloud in indigo, Qdrant Private Cloud in purple (design lead, 2026-12-05; a Lucide icon earlier that day). The tag is a pill in the product's color, like qdrant.tech's, on the icon tiles' material: the family's quiet tint, its quiet 1px edge and the soft light from the bottom, the name in its text step, AA on the tint (amaranth is a tone only for this). Where a seam meets the rails, at a section's outer edges, the mark is a four-point star instead (design lead, 2026-11-24): each corner the two lines make is filled with a curve in the lines' own color, tangent to both lines, so the lines widen into a sharp star, 11 by 11px, centered exactly on the crossing. A corner is drawn only where both its lines run: under the navbar, where no rail comes from above, only the two lower corners. The star is still. Never a dot or another shape. Every node is still (design lead, 2026-11-24). A kicker leads with the brandmark's cube instead, and a step in a row or a list with its number's tile in the node's place, on the line (both 2026-12-03). Never in a row of tabs, like tabs on a tray: the active tab's plate marks it (design lead, 2026-11-24).",
+        text: "On a line in the content (a timeline, a connector, steps), and before an item in a vertical list of tabs, a small hexagon (7 by 8px) stands like the logo's brandmark, a point at the top and the bottom. Every node is filled in indigo, with no outline, on timelines, tabs, connectors and diagrams alike (design lead, 2026-12-02; hollow until then), except where a link meets a part in the architecture diagram: the link runs to the tile's edge with no node, since a node says nothing there (2026-12-03); in a list with a current item, like vertical tabs or a changelog, the others are filled in a softer indigo. A changelog entry's node takes its product's color instead, softened the same way (2026-12-05). The changelog and roadmap mark each product with the hexagon in its color, on its filter tab and in a roadmap card's tag (a changelog entry's tag has none, since its node sits beside it), the one place a node sits in a row of tabs and the one place it's amaranth: Qdrant in amaranth, Qdrant Cloud in indigo, Qdrant Private Cloud in purple (design lead, 2026-12-05; a Lucide icon earlier that day). The tag is a pill in the product's color, like qdrant.tech's, on the icon tiles' material: the family's quiet tint, its quiet 1px edge and the soft light from the bottom, the name in its text step, AA on the tint (amaranth is a tone only for this). Never a dot or another shape. Every node is still (design lead, 2026-11-24). A kicker leads with the brandmark's cube instead, and a step in a row or a list with its number's tile in the node's place, on the line (both 2026-12-03). Never in a row of tabs, like tabs on a tray: the active tab's plate marks it (design lead, 2026-11-24).",
         decided: "Design lead, 2026-11-22 and 2026-11-24; every node filled 2026-12-02; none on the architecture diagram's parts 2026-12-03; the products' hexagons 2026-12-05",
         source: "web/lib/node.tsx",
       },
@@ -447,13 +483,13 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Logo grids answer the pointer",
-        text: "In a grid of customer logos, every logo turns to the text color on hover. A logo with a case study is a link: the whole cell is clickable with the hand cursor, and on hover an arrow appears in its top-right corner and a subtle indigo light rises from the bottom (the arrow only on hover, and no label, since 2026-11-26). The wall (kept 2026-12-01) is a denser grid, six across, for a customers page or a long home page: a short heading in the h6 style on the left and See more customers on the right above it, its logos in one muted color that turn to their own colors on hover. The marquee (kept 2026-12-01) shows more logos in the space of one row: it drifts left at 60s a lap, fades into the rails at both ends, and holds still under the pointer and for reduced motion. A logo grid's cells hold only logos, never a link like See more customers, and it never shows an empty cell: its logos fill its rows (the home page shows twelve: six across, three on tablets, two on phones, with Zscaler left out of the site's thirteen), and where a row comes up short at some width, the last cell spans the rest of it (2026-12-01; until then the grid's last cell was See more customers). Private Cloud's grid is two rows of eight from xl (four across below), sixteen of the site's seventeen logos with HRS Group left out, under the wall's short heading with See more customers on its right (2026-12-09). Result cards show the customer's logo, not its name, and link to the case study.",
+        text: "In a grid of customer logos, every logo turns to the text color on hover. A logo with a case study is a link: the whole cell is clickable with the hand cursor, and on hover an arrow appears in its top-right corner and the cell takes the clickable cards' hover, its edge and fill a step up, as every other card; a result card with a case study does the same (design lead, 2026-12-15; a subtle indigo light rose from the bottom until then; the arrow only on hover, and no label, since 2026-11-26). The wall (kept 2026-12-01) is a denser grid, six across, for a customers page or a long home page: a short heading in the h6 style on the left and See more customers on the right above it, its logos in one muted color that turn to their own colors on hover. The marquee (kept 2026-12-01) shows more logos in the space of one row: it drifts left at 60s a lap, fades into the rails at both ends, and holds still under the pointer and for reduced motion. A logo grid's cells hold only logos, never a link like See more customers, and it never shows an empty cell: its logos fill its rows (the home page shows twelve: six across, three on tablets, two on phones, with Zscaler left out of the site's thirteen), and where a row comes up short at some width, the last cell spans the rest of it (2026-12-01; until then the grid's last cell was See more customers). Private Cloud's grid is two rows of eight from xl (four across below), sixteen of the site's seventeen logos with HRS Group left out, under the wall's short heading with See more customers on its right (2026-12-09). Result cards show the customer's logo, not its name, and link to the case study. The customers' results show their logos in the primary text color, in cells, cards and the slider alike, not muted and with no change on hover (2026-12-12).",
         decided: "Design lead, 2026-11-26; Private Cloud's rows of eight 2026-12-09",
         source: "web/sections/logo-cloud.tsx, web/sections/stats.tsx",
       },
       {
         title: "A line to copy is drawn like an input",
-        text: "A one-line snippet to copy (an install command) is drawn like the design system's input, through its tokens: 40px tall like every field on the website (36px until 2026-12-05), 8px radius, the input's border and fill (neutral-925 on dark, neutral-25 on light) and 8px padding, not a raised plate. The text stays mono in its syntax colors, with the copy button 4px inside the right edge. A prompt for agents keeps its own hairline outline.",
+        text: "A one-line snippet to copy (an install command) is drawn like the design system's input, through its tokens: 40px tall like every field on the website (36px until 2026-12-05), the website's 4px radius (8px until 2026-12-14), the input's border and fill (neutral-925 on dark, neutral-25 on light) and 8px padding, not a raised plate. The text stays mono in its syntax colors, with the copy button 4px inside the right edge. A prompt for agents keeps its own hairline outline.",
         decided: "Design lead, 2026-12-03",
         source: "web/lib/copy-snippet.tsx, design-system/styles/components/input.css",
       },
@@ -494,14 +530,20 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/pages/blog.tsx",
       },
       {
-        title: "The blog's posts sit as close to their lines as to the rails",
-        text: "The featured post and the grid of all posts meet at one line, and each sits the rails' gap from it (24px on phones, 32px from md), the same distance as from the rails at their sides, instead of a section's padding: the featured post ends that gap above the line, and the grid, which has no heading, starts that gap under it. The same for any grid of posts without a heading.",
-        decided: "Design lead, 2026-12-09",
+        title: "The blog's posts read as one listing",
+        text: "The featured post and the grid of all posts read as one listing: the featured post ends the frame's gap above its section's bottom (24px on phones, 32px from md), and the grid, which has no heading, starts that gap under its top, instead of a section's padding, so they're 48 to 64px apart. The same for any grid of posts without a heading.",
+        decided: "Design lead, 2026-12-09 (then at one line, each the rails' gap from it; without the line 2026-12-14)",
         source: "web/sections/blog-grid.tsx",
       },
       {
-        title: "The hero has no rails, and its proof row is plain",
-        text: "The hero draws no rails or seams: it opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the primary text color (2026-11-30, for visibility) with an indigo icon, under the hero's visual (centered in a centered hero, from the left in a split one), never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual in a centered hero gets more room around it, 64px above and below (2026-11-26). The home page's hero is split (2026-11-30): its text on the left and the vector planet on the right (its ring tilted toward the viewer and rolled from lower left to upper right; from lg the planet reaches into the page's right margin and the hero's padding, never nearer the text), over the Space pattern (sparse square stars, 2px at most, a few with a small halo and blinking (2026-12-01), and a faint, dark blue light at the bottom, with no grain). On desktop it has 120px above (the section maximum), 96px between the text and planet and the proof row, and 80px below (the minimum), for more room around the hero (2026-12-01). A wide hero (kept 2026-12-01) puts its title on the left and its text and actions on the right, 60% and 40% of the container, 64px apart, from xl (1280px), and stacks them below it, so the title never breaks word by word; its visual then takes the whole container, for a product screen or code people should read.",
+        title: "Every page closes with the home's call to action",
+        text: "The closing call to action (Cta, its default layout, closing) is the home's on every page: the title as a statement, the description and the buttons on the left, in the left half at most, 104px above and below, and the footer's cards right under it. From lg, the dust planet (Home E's) sits in the right corner, so the page closes in the galaxy and stars of the rest of it: the sphere about 390px across, its ring running past the rails' right side, cropped at the screen's sides and the section's top and bottom, never at the rails, its center 167px inside the rails' right side (design lead, 2026-12-15; Home A's polygon vector globe, whole, from 2026-12-14). Its secondary version (backdrop dust) has the dust pattern the hero had, the vector flow in dust, behind the whole section instead of the planet (design lead, 2026-12-15). It never sits centered with room around it (a centered statement until 2026-12-14). It closes the page, right before the footer, so nothing else comes between them; a page whose footer has no cards (a landing page's minimal footer) shows no planet, and on phones the text stands alone.",
+        decided: "Design lead, 2026-12-14 (the home's since 2026-12-10; the dust planet 2026-12-15)",
+        source: "web/sections/cta.tsx (closing, CtaPlanet), web/styles/web.css (.web-cta-full, .web-cta-visual)",
+      },
+      {
+        title: "The hero's proof row is plain",
+        text: "The hero opens the page under the navbar's line. Its proof points (stars, members, compliance) are a plain row of an icon and a label each, in the primary text color (2026-11-30, for visibility) with an indigo icon, under the hero's visual (centered in a centered hero, from the left in a split one), never cells or tiles. The text keeps the hero's default spacing; the prompt for agents reads like an eyebrow, 16px above the title; a bare visual in a centered hero gets more room around it, 64px above and below (2026-11-26). The home page's hero is split (2026-11-30): its text on the left and the vector planet on the right (its ring tilted toward the viewer and rolled from lower left to upper right; from lg the planet reaches into the page's right margin and the hero's padding, never nearer the text), over the Space pattern (sparse square stars, 2px at most, a few with a small halo and blinking (2026-12-01), and a faint, dark blue light at the bottom, with no grain). On desktop it has 120px above (the section maximum), 96px between the text and planet and the proof row, and 80px below (the minimum), for more room around the hero (2026-12-01). A wide hero (kept 2026-12-01) puts its title on the left and its text and actions on the right, 60% and 40% of the container, 64px apart, from xl (1280px), and stacks them below it, so the title never breaks word by word; its visual then takes the whole container, for a product screen or code people should read.",
         decided: "Design lead, 2026-11-26, 2026-11-30 and 2026-12-01",
         source: "web/sections/hero.tsx",
       },
@@ -512,10 +554,22 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/logo-cloud.tsx",
       },
       {
+        title: "Results' logos count their ink",
+        text: "In the customers' results (cells, cards and the slider), each logo covers about the same area, about 2,600 px², and a logo with more ink than most is a little smaller: its ink (how much of its box is filled, measured from its one-color file) counts at half weight, so a solid wordmark like Dust's doesn't look louder than Tripadvisor's or HubSpot's at the same height. The typical wordmark stays about 28px tall, between 16 and 32px, in a 32px slot so the figures under the logos line up. Equal heights (28px) until 2026-12-15; a full ink correction was shown and not chosen, as it shrank the solid logos too far.",
+        decided: "Design lead, 2026-12-15",
+        source: "web/lib/customer-logo.tsx (optical), web/scripts/logo-ink.mjs, web/sections/stats.tsx",
+      },
+      {
         title: "A list's mark is sized to its text",
         text: "A check, an X or another mark before a list item sits on the 24px icon tile with a 14px icon (IconTile size xs), a little taller than a 14px or 16px item's line, so it balances the text instead of outweighing it: the security checklist and the with and without lists alike. The 32px tile and up are for a card's or a feature's lead icon, beside a title.",
         decided: "Design lead, 2026-12-02 (with and without) and 2026-12-03 (the security checklist)",
         source: "web/lib/tone.tsx, web/sections/security-compliance.tsx, web/sections/with-without.tsx",
+      },
+      {
+        title: "A bento tile's link reads as its text's next line",
+        text: "In the compact bento on the home pages, a tile's arrow link is the size of the tile's paragraph or checklist, 14px with the same line height, and sits 8px under it, as one more line, under a paragraph or a checklist alike. It isn't pushed to the tile's bottom or set apart at 16px.",
+        decided: "Design lead, 2026-12-12",
+        source: "web/sections/bento.tsx",
       },
       {
         title: "A tall checklist tile ends in a pattern",
@@ -524,16 +578,22 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/bento.tsx",
       },
       {
-        title: "Cells sit on a section's lines",
-        text: "When a section ends with a horizontal row or grid of cells (a logo grid, a row of facts), the cells sit on the section's bottom line, with no padding under them: an empty band below the cells reads as meaningless. The same at the top: a section that starts with its cells (the home page's logo grid) sets them on its top line. The seams are the cells' lines there, so they don't draw their own. Sections with anything after or before the cells keep their padding (2026-11-26). A cell's text starts at the container's edge, like every heading: since the grid reaches the rails, a cell is padded by the rails' gap (--web-rail-gap, 24px on phones and 32px from 768px), never a fixed 24px that left its text 8px outside the container (2026-12-05).",
-        decided: "Design lead, 2026-11-26",
+        title: "Every group of items is cards",
+        text: "Cards (Plate: the card fill, a 1px edge, the 4px radius) set every group of items, the cards' gap apart: a frame for something drawn or shown (a diagram, an illustration, a product screen, code, a demo with tabs, a quote) and parallel text alike (an icon with a title and a line, a figure, a fact, a customer's result, a logo, a step). What were cells, a hairline grid on the rails' lines with no fill (design lead, 2026-11-22), are cards since 2026-12-14 (Home E's, 2026-12-12): the cells layouts (FeatureGrid appearance=\"cells\", Stats layout=\"cells\", the logo grid, the pricing tiers, the SDKs, the investors) are grids of cards inside the container (.web-grid), so the rule to alternate cards and cells down a page (2026-12-11) no longer applies. A grid of cards never fills its last row with empty cards. A band (a call to action in a row, a pricing note) is a card too.",
+        decided: "Design lead, 2026-12-14 (from Home E, 2026-12-12; cards and cells alternated from 2026-12-11)",
+        source: "web/styles/web.css (.web-grid), web/lib/plate.tsx",
+      },
+      {
+        title: "Cards right under the hero belong to it",
+        text: "A section that opens with its cards and no heading right under the hero (the home's logos) belongs to the hero: its cards sit 40px under the hero's last line, with no padding above them. Any other section keeps its 64px at the top and the bottom, whatever it starts or ends with (cells sat on a section's lines, with no padding, from 2026-11-26).",
+        decided: "Design lead, 2026-12-12 (the home's logos, 40px)",
         source: "web/styles/web.css",
       },
       {
-        title: "A grid's lines are one color, inside and out",
-        text: "In a hairline grid of cells, the outer and inner lines are the same hairline as the rails and seams, and the grid's sides sit on the rails. A cell's background never covers a line. On phones, under 768px, the grid drops its two sides, which would sit on the screen's edges, and keeps its inner lines (marketing designer, 2026-12-01).",
-        decided: "Design lead, 2026-11-22; marketing designer, 2026-12-01 (phones)",
-        source: "web/styles/web.css (.web-grid)",
+        title: "A lead quote after the results joins them",
+        text: "When the lead quote (Testimonials, lead) comes right after the customers' results (Stats, slider), it's part of their section, as on the home: its card sits the cards' gap (8px) under the result cards, with no section space between them. It's a plain card like the result cards, no indigo, so the section stays as quiet as the rest of the page: the company's logo on the left in a box of the page's own color with the card's line, the quote on the right.",
+        decided: "Design lead, 2026-12-14 (the home; the LED wall behind the logo from 2026-12-10); a plain card 2026-12-15 (the indigo card with its light toward the bottom read too loud)",
+        source: "web/sections/stats.tsx, web/sections/testimonials.tsx, web/styles/web.css",
       },
       {
         title: "A window's dots are in the brand's colors",
@@ -546,6 +606,12 @@ export const guidelines: GuidelineGroup[] = [
         text: "A product screen, diagram or image sits in a frame (a plate in a tray) exactly its size, never in a bigger box, and on the outer side of its row when there's room (the right when the visual is on the right). A visual with its own look, like the globe or a product screen in its browser window (below), sits bare. The Resilience page's product screens are set in from the frame's top-left corner and cropped at its right and bottom, so the frame's surface shows around them.",
         decided: "Design lead, 2026-11-22",
         source: "web/visuals/, web/sections/feature-rows.tsx",
+      },
+      {
+        title: "The home's feature cards show the concept and the code",
+        text: "Each feature card on the home page has two faces, its concept diagram and its request in code, its tabs on the card's left, and turns between them on its own every 7.5 seconds; a click on a tab holds it, and with reduced motion it stays on the diagram. No \"In action\" face: the search demos stay on the Vector Search Engine page.",
+        decided: "Design lead, 2026-12-15 (until then a third face, In action, turned only by a click, the tabs on the right)",
+        source: "web/pages/home-relaunch.tsx, web/visuals/home-relaunch.tsx (FlipVisual, QueryCode)",
       },
       {
         title: "Product screens are the whole app in a browser window",
@@ -573,7 +639,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "A row's icon sits with its title, and the row reads from the top",
-        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line. Each row has a hairline under it, except, on phones (under 768px), the list's last row: the next section's seam ends the list there, so the two lines never stack (marketing designer, 2026-12-01). It holds wherever the list is used. The feature grid's index layout (kept 2026-12-01) is this list for a long run of capabilities: the heading held on the left, the rows on the right.",
+        text: "In a row of a list (an icon or a number, a title, then its description beside it), the icon and the title sit side by side, centered on each other, and the description starts at the top of the row, 48px away, never centered against it. On phones the description goes under the title. The title and the description get equal halves, so a title fits on one line. Each row has a hairline under it, except, on phones (under 768px), the list's last row (marketing designer, 2026-12-01). It holds wherever the list is used. The feature grid's index layout (kept 2026-12-01) is this list for a long run of capabilities: the heading held on the left, the rows on the right.",
         decided: "Design lead, 2026-11-24 and 2026-12-01 (the index kept); marketing designer, 2026-12-01 (last row on phones)",
         source: "web/sections/feature-grid.tsx (index)",
       },
@@ -585,9 +651,21 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Cards are plates",
-        text: "Every page has the material, always, not as an option (2026-11-24). Cards and panels are a plain fill in the card color with a 1px edge: no gradient and no inner top light, so every card's top shows one line (2026-12-03; until then a touch lighter at the top, with a 1px highlight inside the edge except on simple cards). On light, a soft shadow. The edge is the page's line, the same color as the rails and seams: the text color at 8% on dark and 9% on light (--web-line, 2026-12-03; 11% and 10% from 2026-11-24). Media sit in a tray, a framed holder 4px inside its line (2026-12-03; 6px until then), what it holds rounded 4px less than the tray, whose outer line is quieter than the page's lines so the frame recedes behind what it holds: the text color at 5% on dark and 6% on light (--web-tray-edge, 2026-12-01); its band, the text color at 1% on dark, close to the cards' color, so the tray and its card read as one container (--web-tray, 2026-12-05; 2.5% until then). Rows of facts sit in a hairline grid.",
-        decided: "Design lead, 2026-11-21, 2026-11-24, 2026-12-01 (the tray's edge) and 2026-12-03 (a plain fill, no top light; the tray's 4px; the edge in the rails' line)",
+        text: "Every page has the material, always, not as an option (2026-11-24). Cards and panels are a plain fill in the card color with a 1px edge: no gradient and no inner top light, so every card's top shows one line (2026-12-03; until then a touch lighter at the top, with a 1px highlight inside the edge except on simple cards). On light, a soft shadow. The edge is the page's line: one solid color from the neutral scale, neutral-900 on dark and neutral-100 on light, the same for the cards, the glass and shadcn's border (--web-line, 2026-12-14; the text color at 8% on dark and 9% on light from 2026-12-03, which read as a gray). A color family's edge (an icon tile, an indigo tag), a selected tab's and a form field's (3:1 for a control) keep theirs. Media sit in a tray, a framed holder 4px inside its line (2026-12-03; 6px until then), between Home B's and the earlier quiet one, so it shows as the holder behind the cards without competing with them: on dark a neutral-900 line at 80% opacity over a neutral-800 band at 12%, on light a neutral-50 line at 80% over a neutral-100 band at 25% (--web-tray-edge and --web-tray, design lead, 2026-12-15: the line quieter than the cards' line, and the band lower than first tried that day; Home B's neutral-800 line over a neutral-800 band at 35%, and neutral-200 over neutral-100 at 70% on light, from 2026-12-14 read too strong; the text color at 5% over 1% on dark and 6% over 2.5% on light, from 2026-12-01 and 2026-12-05, too subtle). The dust cursor's frame is the same material at Home B's strength (a neutral-800 line over a neutral-800 band at 35% on dark, neutral-200 over neutral-100 at 70% on light), so it shows over the page's particles (2026-12-15).",
+        decided: "Design lead, 2026-11-21, 2026-11-24, 2026-12-01 (the tray's edge), 2026-12-03 (a plain fill, no top light; the tray's 4px) and 2026-12-14 (neutral lines, stronger trays)",
         source: "web/lib/plate.tsx",
+      },
+      {
+        title: "Quotation marks take the quote's color",
+        text: "A quote's opening and closing marks are set in the same color as the quote's text, on every quote on the website, never in indigo or another accent.",
+        decided: "Design lead, 2026-12-10",
+        source: "web/sections/testimonials.tsx (Quoted)",
+      },
+      {
+        title: "A clickable card's edge lights on hover",
+        text: "A card that opens something as a whole (a resource, an integration, a demo, a customer's story or result, a logo with a case study, a menu's featured link) answers the pointer with its edge: on hover the 1px edge rises two steps up the neutral scale from the page's line, to neutral-800 on dark and neutral-300 on light, in 150ms (2026-12-14; from the text color at 8% to 18% until then, the secondary text color and then 24% tried and too strong), and its fill steps one level lighter: neutral-925 on dark (the card is a mix just under it), neutral-850 in a raised band; on light the card is already white and stays. The whole card reads as one target. Its title and arrow keep their own hover. A card that only holds a link, like a testimonial with its Read Case Study link, keeps its edge. Plate gives it to every card that is a link, and to a card a link opens as a whole when it's marked interactive.",
+        decided: "Design lead, 2026-12-10",
+        source: "web/lib/plate.tsx, web/styles/web.css (.web-plate-link)",
       },
       {
         title: "What isn't built yet has a dashed edge",
@@ -603,9 +681,15 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "One sign-up at a time, its button secondary",
-        text: "Every newsletter sign-up (the Newsletter band, the footer's) has a secondary Subscribe button, never the primary: the primary is kept for the page's main action. Since every footer has a sign-up, a page sets a Newsletter band only when at least two sections stand between it and the footer; closer, the band goes and the footer's sign-up stays (the Events page has none). The Subscribe page is all sign-up, so its footer drops its own (2026-12-09).",
-        decided: "Design lead, 2026-12-05; confirmed, and the Subscribe page's footer without its sign-up, 2026-12-09",
+        text: "A Newsletter band's sign-up has a secondary Subscribe button, never the primary: the primary is kept for the page's main action. The footer's sign-up takes the primary, as on the home, whose footer is every page's since 2026-12-14 (design lead, 2026-12-10 on the homes; secondary before). Since every footer has a sign-up, a page sets a Newsletter band only when at least two sections stand between it and the footer; closer, the band goes and the footer's sign-up stays (the Events page has none). The Subscribe page is all sign-up, so its footer drops its own (2026-12-09).",
+        decided: "Design lead, 2026-12-05; confirmed, and the Subscribe page's footer without its sign-up, 2026-12-09; the footer's primary 2026-12-10 on the homes, every page's 2026-12-14",
         source: "web/sections/newsletter.tsx, web/sections/footer.tsx, web/pages/ (subscribe.tsx)",
+      },
+      {
+        title: "The footer shows Qdrant's live status",
+        text: "After the copyright, the footer links to the status page (status.qdrant.io) with Qdrant's live status, read when the page loads: the website's hexagon in the state's color, then its label, with no box or line, like the legal links. All systems normal in teal; the status page's own words for the rest, Degraded in orange, Downtime in the error red, Under maintenance in blue. Until the status answers, or if it can't be read, it shows All systems normal. The hexagon pulses very lightly every 6 seconds; still with reduced motion.",
+        decided: "Design lead, 2026-12-12, on the home pages; every page's with the home's footer, 2026-12-14",
+        source: "web/lib/status-link.tsx, web/sections/footer.tsx (status), web/content/site.ts (footer)",
       },
     ],
   },
@@ -617,15 +701,45 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Patterns are added by hand, with intent",
-        text: "A pattern is a background behind a section or a surface inside its cards. The design lead adds them one at a time; never add or set one unless he asks. The first is Depth haze (a surface): slow violet haze with sparse stars, at half strength, behind product screens (the Resilience page's capabilities). Patterns are subtle, in the website's variables.",
-        decided: "Design lead, 2026-11-22",
+        text: "A pattern is a background behind a section or a surface inside its cards. The design lead adds them one at a time; never add or set one unless he asks. The first is Depth haze (a surface): slow violet haze with sparse stars, at half strength, behind product screens (the Resilience page's capabilities). Patterns are subtle, in the website's variables. The Hero's default is the home's vector flow in dust (flow-wave-long-dust); every other page with a hero sets its own dust shape (the next rule).",
+        decided: "Design lead, 2026-11-22; the hero's dust flow 2026-12-14",
         source: "web/patterns/",
       },
       {
-        title: "Subscribe sits on the Space pattern",
-        text: "The Subscribe page's sign-up sits on the Space pattern, the heroes' stars and blue horizon, instead of the site's astronaut image.",
-        decided: "Design lead, 2026-12-09",
+        title: "Only the product pages have a dust shape",
+        text: "Only the product pages (the Products menu) have a dust shape behind their hero, each its own from Visuals, Dust, never two pages the same: Managed Cloud the orbit, Hybrid Cloud the infinity, Private Cloud the corner, Serverless the centered arc, Edge the helix, the Vector Search Engine the organic lanes and its draft the swell. Every other hero has none: the home (its planet), About, Community, Resilience, Observability, Stars and the rest. A shape must show: not hidden behind the hero's visual, and never behind the heading. Every shape's line has the Stream's weight: its thickness and its particles per length, a shape of two or three strands sharing that weight among them. A new product page takes a shape no page uses; any other new page has none.",
+        decided: "Design lead, 2026-12-14; only the product pages 2026-12-15",
+        source: "web/pages (Hero's pattern), studio/lib/dust.ts",
+      },
+      {
+        title: "No light along a hero's horizon",
+        text: "A hero, or a page's opening section, has no band of light across it: no Space pattern with its blue horizon behind it. It sits on the page's stars and its own dust shape, or on the stars alone. The Space pattern stays in the library.",
+        decided: "Design lead, 2026-12-14 (the Space pattern on the centered heroes and the Subscribe sign-up from 2026-11-30)",
+        source: "web/pages (Hero, Contact on Subscribe)",
+      },
+      {
+        title: "Subscribe sits on the page's space",
+        text: "The Subscribe page's sign-up sits on the page's space, as every page's opening does, with no pattern and no horizon light, instead of the site's astronaut image.",
+        decided: "Design lead, 2026-12-14 (on the Space pattern, its stars and blue horizon, from 2026-12-09)",
         source: "web/pages/subscribe.tsx",
+      },
+      {
+        title: "Polygon objects are always whole",
+        text: "A polygon object (the wire-mesh globes, planets and other objects drawn in the polygon style, web/visuals/polygons and visuals/vector-globe.tsx) is never cut off: not by its section's top or bottom, the container or the screen's side. Size and place it so all of it is in view; parts of it may pass behind cards, which cover it as they would anything behind them. The home's closing call to action shows the vector globe whole, 640px, the sphere's right edge 8 to 16px inside the footer card's side, and its middle on the section's bottom, so the footer's top edge crosses it at its half and its lower half is behind the footer's cards, with its vector labels only on its upper half so none shows past the card's side.",
+        decided: "Design lead, 2026-12-14",
+        source: "web/pages/home-relaunch.tsx",
+      },
+      {
+        title: "Polygon objects sit in the hero chart's glass",
+        text: "A polygon object (the vector globes, the Security tile's truss, the objects in web/visuals/polygons) is filled with the hero chart's glass, once, in its outline: never face by face, which doubles the glass where faces overlap and reads gray. Its glass is 63% as strong as the hexagon's (web.css, .web-glass-soft), fading top to bottom of the part in view, and its lines are the scene's label color at 2.5% at the back to 18% at the front. The hero chart's own lines are the text color at the website's line strength (8% on dark, 9% on light), translucent, so the two read together. The page's pattern passes behind both.",
+        decided: "Design lead, 2026-12-14",
+        source: "web/styles/web.css",
+      },
+      {
+        title: "Particles answer only a pointer that's on them",
+        text: "A dust pattern's particles (the Vector flow patterns in their dust look) answer the pointer wherever their layer reaches, even behind the next sections, but not through a graphic on top of them: over a chart, a picture or another canvas (an svg, img, canvas or video, or anything marked data-dust-cover), they act as if the pointer had left. No pull, no picked vector. Over text and the page's background they answer as before.",
+        decided: "Design lead, 2026-12-14",
+        source: "web/patterns/explorations/cosmos.tsx",
       },
       {
         title: "The home planet searches only for the pointer",
@@ -637,6 +751,12 @@ export const guidelines: GuidelineGroup[] = [
         title: "Brand patterns keep their rules",
         text: "A brand pattern bleeds off every edge, violet by default and red only with a yes. Never two patterns, or a pattern with a generated image.",
         source: "brand-assets/patterns/",
+      },
+      {
+        title: "A glow is one light in four layers",
+        text: "A glow on the website is layered, never a single fade: a wide, deep wash of indigo, a smaller body of the accent over it, a bright core right at the edge it comes from, and a thin rim of light along that edge, brightest in the middle and gone at the sides, like light catching a glass edge. It comes from one edge (the top, the bottom) or one corner, in indigo, softer on light. The home's bento (the Security tile from the top, the Compliance tile from its corner) and the hover light on the logo and results cards use it. Never on a graph's fill, which is drawn for its line (Observability's), or on a card's surface (the indigo quote card's tint).",
+        decided: "Design lead, 2026-12-14",
+        source: "web/styles/web.css (.web-glow-*), web/patterns/glow.tsx",
       },
       {
         title: "Effects belong in sections, never in components",
@@ -668,6 +788,12 @@ export const guidelines: GuidelineGroup[] = [
     title: "Content and originality",
     intro: "Real copy, original design.",
     rules: [
+      {
+        title: "The pricing page opens with the calculator",
+        text: "On the pricing page the sizing calculator comes right after the hero, before the tiers: the heading on its left, its inputs and the estimate on its right, and its button to Qdrant Cloud's pricing calculator. The tiers no longer carry the calculator line under them.",
+        decided: "Design lead, 2026-12-15 (a line under the tiers, pointing to cloud.qdrant.io's calculator, before)",
+        source: "web/pages/pricing.tsx, web/sections/pricing-calculator.tsx",
+      },
       {
         title: "Never invent copy, dates, names or links",
         text: "Use the copy you're given, or qdrant.tech's, word for word. A slot with no copy stays empty, and a link with no known target is \"#\".",
@@ -715,7 +841,7 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Graphics are diagrams, true to the docs",
-        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips and every label on a solid background, never see-through, so no line or point shows through their text (design lead, 2026-12-01), icons from Lucide only, drawn by the diagram kit (design lead, 2026-12-01), a label naming a tool that works with Qdrant (Kubernetes, a cloud, a language, a framework) led by that tool's small brandmark in the label's color and Qdrant's own parts by the Qdrant brandmark in amaranth, never a competitor's mark (design lead, 2026-12-01), Qdrant itself in amaranth, the query and every status in the family or a neutral (never amaranth), all in the diagram system's default style, Plated: plates lit from above on a grid of 1px squares every 16px, never round dots, 4px corners, filled chips (design lead, 2026-12-01), connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame, and new ones are drawn with the brand's diagram system (diagrams/).",
+        text: "What the site used to show as an illustration is drawn as a diagram in the Space signatures' style (the hybrid search fusion is the reference): mono 12px uppercase labels (10px for small labels within an illustration, design lead, 2026-11-30), result chips and every label on a solid background, never see-through, so no line or point shows through their text (design lead, 2026-12-01), icons from Lucide only, drawn by the diagram kit (design lead, 2026-12-01), a label naming a tool that works with Qdrant (Kubernetes, a cloud, a language, a framework) led by that tool's small brandmark in the label's color and Qdrant's own parts by the Qdrant brandmark in amaranth, never a competitor's mark (design lead, 2026-12-01), Qdrant itself in amaranth, the query and every status in the family or a neutral (never amaranth), all in the diagram system's default style, Plated: plates lit from above on the card's plain fill, with no grid behind them (design lead, 2026-12-14; a grid of 1px squares every 16px from 2026-12-01, never round dots), 4px corners, filled chips (design lead, 2026-12-01), connectors in indigo, the one key result marked in amaranth or in another ramp of the palette (above, \"Illustrations and shaders use the palette's other ramps\"), the rest quiet, calm motion that builds up, holds and fades, and the finished state for reduced motion. Every diagram shows how Qdrant really works, checked against the current documentation, and fixes what the old graphic got wrong (for example, RRF uses Qdrant's default k = 2, not 60). Ids and scores can be illustrative; named numbers, versions and limits come from the docs. They live in web/visuals/diagrams, sized by DiagramFrame, and new ones are drawn with the brand's diagram system (diagrams/).",
         decided: "Design lead, 2026-11-26, 2026-11-30 and 2026-12-01",
         source: "diagrams/, web/visuals/diagrams, web/visuals/home.tsx",
       },

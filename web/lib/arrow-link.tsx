@@ -31,20 +31,29 @@ export function ArrowLink({
       {head}
       <span className="whitespace-nowrap">
         {last}
-        <svg
-          aria-hidden
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2.75}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="web-arrow ml-1 inline-block size-[1em] overflow-visible align-[-0.15em]"
-        >
-          <path className="web-arrow-shaft" d="M6 12h11.5" />
-          <path className="web-arrow-head" d="m9 18 6-6-6-6" />
-        </svg>
+        <ArrowIcon className="ml-1 inline-block size-[1em] align-[-0.15em]" />
       </span>
     </a>
+  )
+}
+
+// The chevron that turns into an arrow, on its own: the link's, and a clickable card's (the resource cards, design lead,
+// 2026-12-15), which turns when the card does (.web-arrow-card in web.css). Its stroke is the link's 2.75 by default,
+// to match Mona Sans Medium; an icon on its own takes Lucide's 2.
+export function ArrowIcon({ className, strokeWidth = 2.75 }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={cn("web-arrow overflow-visible", className)}
+    >
+      <path className="web-arrow-shaft" d="M6 12h11.5" />
+      <path className="web-arrow-head" d="m9 18 6-6-6-6" />
+    </svg>
   )
 }

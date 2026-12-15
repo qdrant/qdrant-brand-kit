@@ -15,8 +15,8 @@ export const webPageComponents: Record<string, Page> = {
     (m) => m.HomePage
   ),
   "vector-search-engine": lazy(
-    () => import("@qdrant/web/pages/engine"),
-    (m) => m.EnginePage
+    () => import("@qdrant/web/pages/vector-search-relaunch"),
+    (m) => m.VectorSearchRelaunchPage
   ),
   "managed-cloud": lazy(
     () => import("@qdrant/web/pages/cloud"),
@@ -69,6 +69,10 @@ export const webPageComponents: Record<string, Page> = {
   "bug-bounty": lazy(
     () => import("@qdrant/web/pages/bug-bounty"),
     (m) => m.BugBountyPage
+  ),
+  "security-incidents": lazy(
+    () => import("@qdrant/web/pages/security-incidents"),
+    (m) => m.SecurityIncidentsPage
   ),
   community: lazy(
     () => import("@qdrant/web/pages/community"),

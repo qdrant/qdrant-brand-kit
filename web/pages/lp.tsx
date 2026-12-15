@@ -12,6 +12,7 @@ import { Navbar } from "../sections/navbar"
 import { Steps } from "../sections/steps"
 import type { StyledId } from "../visuals/diagrams/styled"
 import { LpDiagram } from "../visuals/lp"
+import { Page } from "../lib/page"
 
 // Each live diagram (a PNG on qdrant.tech) as the kit's diagram that shows the same mechanism, reused from the home
 // page's set (visuals/diagrams/styled, each checked against the docs there). The live figure, by its alt text:
@@ -47,9 +48,10 @@ const lpDiagrams: Record<string, StyledId> = {
 // Copy comes from content/lp.ts, word for word; one ask per page (Start Free).
 export function LpPage({ page }: { page: LpPageContent }) {
   return (
-    <main data-web data-context="marketing" className="bg-background text-foreground">
+    <Page>
       <Navbar login={navActions.login} start={lpStart} />
-      <Hero layout="centered" kicker={page.hero.kicker} title={page.hero.title} description={page.hero.description} primary={lpStart} />
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" kicker={page.hero.kicker} title={page.hero.title} description={page.hero.description} primary={lpStart} />
       {page.sections.map((s) => {
         if (s.kind === "steps")
           return <Steps key={s.title} layout="row" header={{ kicker: s.kicker, title: s.title }} steps={s.steps} />
@@ -107,8 +109,9 @@ export function LpPage({ page }: { page: LpPageContent }) {
         )
       })}
       <Faq layout="split" header={{ title: page.faq.title }} items={page.faq.items} />
-      <Cta layout="centered" title={page.cta.title} description={page.cta.description} primary={lpStart} />
+      {/* No globe: the minimal footer has no cards to hide its lower half (sections/cta.tsx, visual). */}
+      <Cta layout="closing" title={page.cta.title} description={page.cta.description} primary={lpStart} visual={null} />
       <Footer variant="minimal" {...footer} />
-    </main>
+    </Page>
   )
 }

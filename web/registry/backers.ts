@@ -6,7 +6,7 @@ export const backers = defineSection<BackersProps>({
   id: "backers",
   name: "Backers",
   category: "company",
-  summary: "Investor logos in a hairline cell grid, with links to the funding stories under it.",
+  summary: "Investor logos in a grid of cards, with links to the funding stories under it.",
   file: "backers",
   component: Backers,
   variants: [
@@ -32,7 +32,7 @@ export const backers = defineSection<BackersProps>({
     ],
     anatomy: [
       { part: "Heading", note: "Title, with an optional kicker and description." },
-      { part: "Logo grid", note: "Cells that reach the rails, one investor each." },
+      { part: "Logo grid", note: "Cards, one investor each." },
       { part: "Funding line", note: "Text links to each round's story, at the right." },
     ],
     props: [

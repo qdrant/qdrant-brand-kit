@@ -7,7 +7,7 @@ import { SectionHeader } from "../lib/section-header"
 import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { LinkButton } from "../lib/link-button"
-import { IconTile, toneAt } from "../lib/tone"
+import { IconTile } from "../lib/tone"
 
 export type StepsProps = SectionProps & {
   header: HeaderProps
@@ -28,9 +28,9 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
   // 2026-12-03). A label of its own shows under it only when the step has one.
   const number = (i: number, className?: string) =>
     steps[i]?.icon ? (
-      <IconTile name={steps[i]?.icon} tone={toneAt(i)} className={className} />
+      <IconTile name={steps[i]?.icon} className={className} />
     ) : (
-      <IconTile number={String(i + 1).padStart(2, "0")} tone={toneAt(i)} className={className} />
+      <IconTile number={String(i + 1).padStart(2, "0")} className={className} />
     )
   // The heading's action, a button beside or under the text (2026-11-26).
   const actions = header.action ? (

@@ -1,5 +1,6 @@
 "use client"
 
+import { series } from "@qdrant/diagrams/kit/draw"
 import { clamp, rng } from "@qdrant/diagrams/rand"
 import {
   SceneCanvas,
@@ -15,7 +16,9 @@ import { readout } from "./plated"
 // Late interaction: 8 query token vectors against the 20 token vectors of a document, as a dot-matrix
 // heatmap of their cosine similarities (24 dimensions, computed). Each row is scanned for its maximum, the
 // running max boxed as it goes; the row maxima sum to the document's MaxSim score. Three documents are
-// scored in turn and ranked below.
+// scored in turn and ranked below. Color carries information (design lead, 2026-12-11): the documents are a category,
+// each in its own series color, its heading over the matrix and its id in the ranking; the similarities stay in the
+// family's ramp, and the top-ranked document keeps the amaranth mark.
 
 const DIM = 24
 export const NQ = 8
@@ -120,7 +123,7 @@ const scene: CanvasScene<State> = {
       label(ctx, p, `D${j}`, x0 + j * cw + cw / 2, y0 - 14, { align: "center" })
     label(ctx, p, "MAX", mx, y0 - 14)
     label(ctx, p, `DOC ${doc.id}`, Math.max(16, x0 - 34), y0 - 40, {
-      color: p.star,
+      color: series(p, index),
       opacity: fade,
     })
 
@@ -190,7 +193,7 @@ const scene: CanvasScene<State> = {
         p,
         [
           [`${r + 1}`.padEnd(4, " "), p.label],
-          [d.id, r === 0 ? p.star : p.label],
+          [d.id, series(p, s.docs.indexOf(d))],
           [d.score.toFixed(3), r === 0 ? p.star : p.label],
         ],
         x0,

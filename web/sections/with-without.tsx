@@ -35,7 +35,7 @@ function FitColumn({ column, kind }: { column: Column; kind: "use" | "avoid" }) 
           <li key={item.title} className="flex gap-3 border-t border-(--web-line) py-5 last:pb-0">
             {/* A 14px icon on a 24px tile, a little taller than the item's title line (20.8px), so it reads at the
                 title's size; an X in the error color (design lead, 2026-12-02). */}
-            <IconTile name={kind === "use" ? "Check" : "X"} tone={kind === "use" ? "teal" : "error"} size="xs" />
+            <IconTile name={kind === "use" ? "Check" : "X"} tone={kind === "use" ? "indigo" : "error"} size="xs" />
             <div className="flex flex-col gap-1.5">
               <h4 className={heading.item}>{item.title}</h4>
               <p className={type.small}>{item.text}</p>
@@ -79,7 +79,7 @@ export function WithWithout({
         <FitColumn column={avoid} kind="avoid" />
       </div>
       {(note || action) && (
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           {note && (
             <p className={cn(type.small, "flex items-center gap-3")}>
               <IconTile name="Info" size="sm" />

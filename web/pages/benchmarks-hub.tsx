@@ -23,6 +23,7 @@ import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { PageHeader } from "../sections/page-header"
 import { BarPanels, FilterChart, TrafficChart } from "../visuals/benchmarks-hub"
+import { Page } from "../lib/page"
 
 // The benchmarks hub concept (local worktree only), rebuilt 2026-12-07 to the "Benchmarks Page Proposal" doc and
 // reworked 2026-12-08 after the product marketing lead's call with the Head of Growth: one featured benchmark above the fold (its setup, then each
@@ -37,7 +38,7 @@ export function BenchmarksHubPage() {
     <BarPanels key="fresh" panels={freshnessPanels} label="Bar chart at 200 updates/s. Time until a new price is searchable, p99: Qdrant 0.4 s, OpenSearch 2.4 s. Search p99 during updates: Qdrant 107 ms, OpenSearch 608 ms." />,
   ]
   return (
-    <main data-web data-context="marketing" className="bg-background text-foreground">
+    <Page>
       <AnnouncementBar {...conceptNote} />
       <Navbar menus={menus} {...navActions} />
       <PageHeader layout="simple" {...benchmarksHeader} />
@@ -66,8 +67,8 @@ export function BenchmarksHubPage() {
       <FeatureGrid id="datasets" header={datasets.header} items={datasets.items} appearance="listing" />
 
       <Faq id="faq" header={benchmarksFaq.header} items={benchmarksFaq.items} />
-      <Cta layout="centered" {...closingCta} />
+      <Cta layout="closing" {...closingCta} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

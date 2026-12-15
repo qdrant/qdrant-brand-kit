@@ -21,12 +21,14 @@ import { TeamGrid } from "../sections/team-grid"
 import { Testimonials } from "../sections/testimonials"
 import { PhotoStrip } from "../visuals/photo-strip"
 import { TeamPhoto } from "../visuals/team-photo"
+import { Page } from "../lib/page"
 
-// The photos' sizes on qdrant.tech (read 2026-12-05).
+// The photos' sizes on qdrant.tech (read 2026-12-05), and the light line along their edges cropped (design lead,
+// 2026-12-15): the first has one at its bottom (its white top is the photo's mist), the others at their top and bottom.
 const photoSizes = [
-  { width: 1110, height: 484 },
-  { width: 400, height: 361 },
-  { width: 400, height: 362 },
+  { width: 1110, height: 484, crop: { bottom: 2 } },
+  { width: 400, height: 361, crop: { top: 2, bottom: 2 } },
+  { width: 400, height: 362, crop: { top: 2, bottom: 2 } },
 ]
 
 // The About page of qdrant.tech (/about-us/, read 2026-11-21 and 2026-12-02), built from the section library: the story
@@ -37,13 +39,10 @@ const photoSizes = [
 // 2026-12-09); its fifth figure, Built in Rust, isn't shown: a fifth cell would sit alone on its row.
 export function AboutPage() {
   return (
-    <main
-      data-web
-      data-context="marketing"
-      className="bg-background text-foreground"
-    >
+    <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" pattern={["space"]} title={ourStory.title} description={ourStory.description} />
+      {/* No dust behind the hero: only the product pages have a dust shape (design lead, 2026-12-15). */}
+      <Hero pattern={[]} layout="centered" title={ourStory.title} description={ourStory.description} />
       <FeatureRows
         start="media-left"
         rows={ourStory.chapters.map((chapter, i) => ({
@@ -70,6 +69,6 @@ export function AboutPage() {
       <Testimonials layout="wall" header={{ title: engineeringCulture.title }} quotes={engineeringCulture.quotes} />
       <Cta layout="band" {...brandResourcesBand} />
       <Footer variant="full" {...footer} />
-    </main>
+    </Page>
   )
 }

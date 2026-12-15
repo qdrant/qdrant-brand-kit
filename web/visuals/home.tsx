@@ -3,7 +3,6 @@
 import { ProductApp } from "@qdrant/product/app"
 
 import { ASSETS } from "../lib/assets"
-import { CodePanel } from "../lib/code-panel"
 import { MonoImage } from "../lib/mono-image"
 import { AgentMemory } from "./diagrams/agent-memory"
 import { Anomaly } from "./diagrams/anomaly"
@@ -35,37 +34,6 @@ export function HeroPlanet() {
   return <VectorPlanet />
 }
 
-// Expansive metadata filters: a filtered search with the Query API, every condition from the payload docs
-// (keyword match, range, geo radius in meters, full-text match).
-export function MetadataFilterCode() {
-  return (
-    <CodePanel
-      title="POST /collections/products/points/query"
-      language="json"
-      className="w-[552px] max-w-full rounded-none border-0"
-      code={`{
-  "query": [0.2, 0.1, 0.9, 0.7],
-  "filter": {
-    "must": [
-      { "key": "category", "match": { "value": "electronics" } },
-      { "key": "price", "range": { "lte": 500 } },
-      {
-        "key": "store_location",
-        "geo_radius": {
-          "center": { "lon": 13.403683, "lat": 52.520711 },
-          "radius": 1000.0
-        }
-      },
-      { "key": "description", "match": { "text": "wireless noise cancelling" } }
-    ]
-  },
-  "with_payload": true,
-  "limit": 10
-}`}
-    />
-  )
-}
-
 // Native hybrid search: a sparse and a dense result list fused by reciprocal rank fusion.
 export function HybridDiagram() {
   return (
@@ -76,9 +44,10 @@ export function HybridDiagram() {
 }
 
 // Built-in multivector: late interaction (MaxSim) between query and document token vectors.
-export function MultivectorDiagram() {
+// `aspect`: a page can set a shorter frame; the drawing lays itself out in it.
+export function MultivectorDiagram({ aspect = "552 / 400" }: { aspect?: string } = {}) {
   return (
-    <DiagramFrame aspect="552 / 400" className="max-sm:aspect-square!">
+    <DiagramFrame aspect={aspect} className="max-sm:aspect-square!">
       <LateInteraction />
     </DiagramFrame>
   )
@@ -86,9 +55,10 @@ export function MultivectorDiagram() {
 
 // Efficient, one-stage filtering: a search through the graph that checks the filter as it goes, over the extra edges
 // built from the payload index.
-export function FilteringDiagram() {
+// `aspect`: a page can set a shorter frame; the drawing lays itself out in it.
+export function FilteringDiagram({ aspect = "552 / 420" }: { aspect?: string } = {}) {
   return (
-    <DiagramFrame aspect="552 / 420">
+    <DiagramFrame aspect={aspect}>
       <FilteredRoute />
     </DiagramFrame>
   )
@@ -113,9 +83,10 @@ export function SemanticSearchDiagram() {
 }
 
 // Full-spectrum reranking: many candidates from a prefetch, a rerank stage (ColBERT, a formula or MMR), the top results.
-export function RerankDiagram() {
+// `aspect`: a page can set a shorter frame; the drawing lays itself out in it.
+export function RerankDiagram({ aspect = "552 / 400" }: { aspect?: string } = {}) {
   return (
-    <DiagramFrame aspect="552 / 400">
+    <DiagramFrame aspect={aspect}>
       <Rerank />
     </DiagramFrame>
   )
@@ -188,10 +159,7 @@ export function AnomalyDiagram() {
   )
 }
 
-// Enterprise-ready tooling, the three tiles, with the logos the site shows (design lead, 2026-11-26): the compliance
-// badges from web/assets/badges, and the monitoring and sign-in tools as round chips in an arc, their logos taken from
-// qdrant.tech's own tile images (web/assets/logos/integrations) and shown in one color that follows the theme.
-// Microsoft Entra ID and OpenID, the site's other two sign-in logos, are PNGs there, so they wait for vector files.
+// Enterprise-ready tooling's compliance badges, from web/assets/badges (design lead, 2026-11-26).
 export function ComplianceBadges() {
   return (
     <div className="flex items-center gap-8">
@@ -206,53 +174,6 @@ export function ComplianceBadges() {
         className="size-20"
       />
     </div>
-  )
-}
-
-function LogoChips({ logos }: { logos: { file: string; name: string }[] }) {
-  return (
-    <ul className="flex items-end gap-5">
-      {logos.map((logo, i) => (
-        <li
-          key={logo.file}
-          // An arc: the middle chips sit higher, like the site's tiles.
-          className={
-            i === 0 || i === logos.length - 1
-              ? "web-plate grid size-14 place-items-center rounded-full"
-              : "web-plate mb-6 grid size-14 place-items-center rounded-full"
-          }
-        >
-          <MonoImage
-            src={`${ASSETS}/logos/integrations/${logo.file}.svg`}
-            label={logo.name}
-            className="size-7 text-foreground"
-          />
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-export function MonitoringLogos() {
-  return (
-    <LogoChips
-      logos={[
-        { file: "prometheus", name: "Prometheus" },
-        { file: "grafana", name: "Grafana" },
-        { file: "datadog", name: "Datadog" },
-      ]}
-    />
-  )
-}
-
-export function SsoLogos() {
-  return (
-    <LogoChips
-      logos={[
-        { file: "okta", name: "Okta" },
-        { file: "google", name: "Google" },
-      ]}
-    />
   )
 }
 

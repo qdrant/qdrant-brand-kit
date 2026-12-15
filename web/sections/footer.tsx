@@ -5,57 +5,96 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import type { Link } from "../content/site"
 import { ASSETS } from "../lib/assets"
 import { Logo } from "../lib/logo"
+import { StatusLink } from "../lib/status-link"
+import { WordmarkFade } from "../lib/wordmark-fade"
 import { MonoImage } from "../lib/mono-image"
+import { Plate } from "../lib/plate"
+import { SocialIcon } from "../lib/social-icons"
+import { PatternLayers } from "../patterns"
 import { Section, type SectionProps } from "../lib/section"
-import { type } from "../lib/type"
 
-// The social marks in web/assets, each in its own proportions, drawn in the text color. Only GitHub's link is
-// confirmed (the site's menu); the others get theirs when someone gives them.
-const social: { name: string; file: string; href?: string; className: string }[] = [
-  { name: "GitHub", file: "github", href: "https://github.com/qdrant/qdrant", className: "h-[19.5px] w-5" },
-  { name: "LinkedIn", file: "linkedin", className: "size-[18.75px]" },
-  { name: "X", file: "x", className: "h-[17.5px] w-[19.3px]" },
-  { name: "Discord", file: "discord", className: "size-5" },
-  { name: "YouTube", file: "youtube", className: "h-[14.2px] w-5" },
+// The social marks, as outline icons in Lucide's style (lib/social-icons.tsx). Their links are qdrant.tech's (read
+// 2026-12-14): GitHub, LinkedIn, X and Discord from its footer, YouTube from the channel the site lists for Qdrant in
+// its page data.
+const social: { name: string; file: string; href?: string }[] = [
+  { name: "GitHub", file: "github", href: "https://github.com/qdrant/qdrant" },
+  { name: "LinkedIn", file: "linkedin", href: "https://qdrant.to/linkedin" },
+  { name: "X", file: "x", href: "https://qdrant.to/twitter" },
+  { name: "Discord", file: "discord", href: "https://qdrant.to/discord" },
+  { name: "YouTube", file: "youtube", href: "https://www.youtube.com/channel/UC6ftm8PwH1RU_LM1jwG0LQA" },
 ]
 
-// The certifications, under a short mono label (design lead, 2026-12-05).
+// With a wordmark band, the socials are a Follow Us column after Company, their names only (design lead, 2026-12-10).
+const followTitle = "Follow Us"
+
+// The certifications, under a heading like the signup's (design lead, 2026-12-10; "Enterprise-grade security and
+// compliance" the same day, and a short mono label, Compliance, before), 52px each, 24px apart.
 const badgesLabel = "Compliance"
+const badgesTitle = "Security and compliance"
 const badges = [
   { name: "SOC 2", file: "soc-2" },
   { name: "GDPR", file: "gdpr" },
   { name: "HIPAA", file: "hipaa" },
+  // heyData's Seal of Quality, Data Protection (design lead, 2026-12-10), built from gdpr.svg's heyData parts.
+  { name: "heyData Seal of Quality, Data Protection", file: "heydata-seal" },
 ]
 
 export type FooterProps = SectionProps & {
-  // full: the brand block, link columns, newsletter, badges and the legal bar. minimal: the legal bar only, for
-  // landing pages.
+  // full: the home's footer, on every page (design lead, 2026-12-14): the brand and the link columns in one card, the
+  // signup and the badges in cards under it, then the legal bar. minimal: the legal bar only, for landing pages.
   variant?: "full" | "minimal"
-  tagline?: string
+  // A wordmark band, on the Home drafts in Visuals. none (the default): no band, the legal bar right under the cards,
+  // and the brand in the link columns: the logo first, before Product, with the social marks under it (the home, design
+  // lead, 2026-12-14). With a band, a Follow Us column of the socials' names takes the brand's place, and the band sits
+  // between the cards and the legal bar. dots: the LED wall. dust: the wordmark in the Planet ring's dust, still, parting
+  // under the pointer (Home E, design lead, 2026-12-12). fade: the legal bar first, then the logo's wordmark in a faint
+  // neutral gradient at the footer's bottom, cut by it (Home C, design lead, 2026-12-11).
+  wordmark?: "dots" | "fade" | "dust" | "none"
   columns?: { title: string; links: Link[] }[]
   // The signup: its heading over the email field, no paragraph (design lead, 2026-12-05).
   newsletter?: { title: string }
   legal?: string[]
   copyright: string
+  // The status page's link, after the copyright: Qdrant's live status beside the website's hexagon in the state's
+  // color (lib/status-link.tsx), the hexagon pulsing very lightly every 6 seconds, with no box or line, like the legal
+  // links (the homes, design lead, 2026-12-12; in a small box with the cards' line earlier that day).
+  status?: { href: string }
 }
 
 // The site's footer (2026-11-21). It follows the page theme; the link columns stack two by two on phones.
 export function Footer({
   variant = "full",
-  tagline,
+  wordmark = "none",
   columns = [],
   newsletter,
   legal = [],
   copyright,
+  status,
   theme,
-  surface, pattern, cardPattern,
+  surface,
+  pattern,
+  cardPattern,
   id,
   className,
 }: FooterProps) {
   const legalBar = (
-    <div className="flex flex-col gap-4 pt-8 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
-      <p>{copyright}</p>
-      <ul className="flex flex-wrap gap-x-6 gap-y-2">
+    <div
+      className={cn(
+        "flex flex-col gap-4 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between",
+        // 24px above and under it in the full footer (design lead, 2026-12-10); 32px in the minimal one
+        variant === "full" ? "pt-6" : "pt-8"
+      )}
+    >
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <p>{copyright}</p>
+        {status && <StatusLink href={status.href} />}
+      </div>
+      <ul
+        className={cn(
+          "flex flex-wrap gap-y-2",
+          variant === "full" ? "gap-x-8" : "gap-x-6"
+        )}
+      >
         {legal.map((item) => (
           <li key={item}>
             <a className="hover:text-foreground">{item}</a>
@@ -67,84 +106,173 @@ export function Footer({
 
   if (variant === "minimal") {
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="none" id={id} className={className} innerClassName="pb-8">
+      <Section
+        data-web-stars=""
+        theme={theme}
+        surface={surface}
+        pattern={pattern}
+        cardPattern={cardPattern}
+        spacing="none"
+        id={id}
+        className={className}
+        innerClassName="pb-8"
+      >
         {legalBar}
       </Section>
     )
   }
 
+  const brand = wordmark === "none"
+  const cells = [
+    ...columns.map((col) => ({
+      title: col.title,
+      items: col.links.map((link) => (
+        <li key={link.label}>
+          <a href={link.href} className="text-foreground/85 hover:text-foreground">
+            {link.label}
+          </a>
+        </li>
+      )),
+    })),
+    ...(brand
+      ? []
+      : [
+          {
+            title: followTitle,
+            items: social.map((s) => (
+              <li key={s.name}>
+                <a href={s.href} className="text-foreground/85 hover:text-foreground">
+                  {s.name}
+                </a>
+              </li>
+            )),
+          },
+        ]),
+  ]
+  // The link columns' grid from xl. With the brand first, every column hugs its content, the logo's too, and the room
+  // left is shared between them, so the columns spread from the card's left edge to its right one, at least 48px apart
+  // (design lead, 2026-12-14). With a Follow Us column, four equal columns and a 128px one for it, the last, so a short
+  // last column keeps room on its right (design lead, 2026-12-10). The cards under it in five equal columns, or the
+  // same grid as the links.
+  const linksGrid = brand
+    ? "xl:grid-cols-[repeat(5,max-content)] xl:justify-between xl:gap-x-12"
+    : "xl:grid-cols-[1fr_1fr_1fr_1fr_8rem] xl:gap-x-0"
+  const cardsGrid = brand ? "xl:grid-cols-5" : "xl:grid-cols-[1fr_1fr_1fr_1fr_8rem]"
+  // Each card a plate, 40px inside it on every side (design lead, 2026-12-14; 32px above and under, 40px at the sides,
+  // on Home E, 2026-12-12).
+  const card = "rounded-xl p-10"
   return (
     <Section
+      data-web-stars=""
       theme={theme}
       surface={surface}
       pattern={pattern}
       cardPattern={cardPattern}
-      spacing="compact"
+      spacing="none"
       id={id}
-      className={cn("pb-8 lg:pb-8", className)}
-      innerClassName="flex flex-col gap-12"
+      // A section like the others: its cards 64px under its top, so 128px under the section above. After a call to
+      // action with a graphic, whose own 104px under its text holds that room (the home's), right at its top (design
+      // lead, 2026-12-12). 24px under the legal bar; the faded wordmark ends the footer, cut by its bottom edge.
+      className={cn(
+        "web-footer pt-(--qd-layout-section-padding-max)",
+        wordmark === "fade" ? "pb-0" : "pb-6",
+        className
+      )}
+      innerClassName="flex flex-col"
     >
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div className="flex flex-col gap-6">
-          <Logo className="h-8" />
-          {tagline && <p className={type.body}>{tagline}</p>}
-          <ul className="flex items-center gap-4 text-muted-foreground">
-            {social.map((s) => (
-              <li key={s.name}>
-                <a href={s.href} className="flex hover:text-foreground" aria-label={s.name}>
-                  <MonoImage src={`${ASSETS}/social/${s.file}.svg`} label={s.name} className={s.className} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 md:grid-cols-4">
-          {columns.map((col) => (
-            <div key={col.title} className="flex flex-col gap-3">
-              <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">{col.title}</p>
-              <ul className="flex flex-col gap-2.5 text-sm">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href} className="text-foreground/85 hover:text-foreground">
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-      </div>
-
-      {/* The badges and the newsletter, minimal (design lead, 2026-12-05): no card, two halves split by a hairline at
-          the container's very center that runs from the line above to the legal bar's; the badges on the left, the
-          newsletter on the right. */}
-      <div>
-        <div className="web-rule web-bleed grid lg:grid-cols-2">
-          <div className="flex flex-col gap-4 py-10 lg:pr-(--web-rail-gap)">
-            <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">{badgesLabel}</p>
-            <ul className="flex items-center gap-6 text-muted-foreground">
-              {badges.map((b) => (
-                <li key={b.name}>
-                  <MonoImage src={`${ASSETS}/badges/${b.file}.svg`} label={b.name} className="size-12" />
+      {/* The brand and the link columns in one card across the container (design lead, 2026-12-12). At lg spread
+          across the card with equal space between them, each at least 160px wide (wider when its links are); from xl
+          the grid above. On phones two by two, the brand across the row. */}
+      <Plate
+        as="nav"
+        aria-label="Footer"
+        className={cn(card, "grid grid-cols-2 gap-x-6 gap-y-8 lg:flex lg:justify-between xl:grid", linksGrid)}
+      >
+        {/* The brand: the logo at the navbar's size, 28px tall (design lead, 2026-12-14), and the social marks 24px
+            under it, in the text's muted color, as outline icons in Lucide's style (lib/social-icons.tsx; a trial,
+            design lead, 2026-12-14), 20px like the site's Lucide icons, 16px apart. */}
+        {brand && (
+          <div className="col-span-2 flex flex-col gap-6 lg:min-w-40 xl:col-span-1">
+            <Logo className="h-7 self-start" />
+            <ul aria-label={followTitle} className="flex items-center gap-4 text-muted-foreground">
+              {social.map((s) => (
+                <li key={s.name}>
+                  <a href={s.href} className="flex hover:text-foreground" aria-label={s.name}>
+                    <SocialIcon name={s.file} />
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
-          {newsletter && (
-            <form className="-mx-(--web-rail-gap) flex flex-col gap-4 border-t border-(--web-line) px-(--web-rail-gap) py-10 lg:mx-0 lg:border-t-0 lg:border-l lg:pr-0">
-              <p className="font-medium text-foreground">{newsletter.title}</p>
-              <div className="flex max-w-md gap-2">
-                <Input type="email" placeholder="Enter your email" aria-label="Email" />
-                <Button type="submit" variant="secondary" className="h-(--qd-ui-input-height)">
-                  Subscribe
-                </Button>
-              </div>
-            </form>
-          )}
-        </div>
-        <div className="web-rule web-bleed">{legalBar}</div>
+        )}
+        {cells.map((col) => (
+          <div
+            key={col.title}
+            className={cn("flex flex-col gap-5 lg:min-w-40", brand ? "xl:min-w-0" : "xl:min-w-48 lg:last:min-w-32")}
+          >
+            <p className="font-medium text-foreground">{col.title}</p>
+            {/* With the brand first, the links 24px apart (the home, design lead, 2026-12-14); 16px with a band. */}
+            <ul className={cn("flex flex-col text-sm", brand ? "gap-6" : "gap-4")}>{col.items}</ul>
+          </div>
+        ))}
+      </Plate>
+
+      {/* The signup and the badges, each in its own card, the cards' gap under the links (design lead, 2026-12-12):
+          side by side from md, half the row each; from xl the signup across three of the five columns and the badges
+          across two; on phones the badges under the signup. Each heading 20px above what it heads, as in the link
+          columns. The badges 52px, as the Compliance tile's (design lead, 2026-12-12), 24px apart. */}
+      <div className={cn("mt-(--web-card-gap) grid gap-(--web-card-gap) md:grid-cols-2", cardsGrid)}>
+        {newsletter && (
+          <Plate as="form" className={cn(card, "flex flex-col gap-5 xl:col-span-3")}>
+            <p className="font-medium text-foreground">{newsletter.title}</p>
+            <div className="flex w-full max-w-md gap-2">
+              <Input type="email" placeholder="Enter your email" aria-label="Email" />
+              <Button type="submit" className="h-(--qd-ui-input-height)">
+                Subscribe
+              </Button>
+            </div>
+          </Plate>
+        )}
+        <Plate className={cn(card, "flex flex-col gap-5", newsletter ? "xl:col-span-2" : "md:col-span-full")}>
+          <p className="font-medium text-foreground">{badgesTitle}</p>
+          <ul aria-label={badgesLabel} className="flex items-center gap-6 text-muted-foreground">
+            {badges.map((b) => (
+              <li key={b.name}>
+                <MonoImage src={`${ASSETS}/badges/${b.file}.svg`} label={b.name} className="size-13" />
+              </li>
+            ))}
+          </ul>
+        </Plate>
       </div>
+
+      {/* The wordmark band: the Qdrant wordmark from the logo on a faint wall of square LEDs (dots) or in dust, in a band
+          the frame's width, its height following its width (3.7 to 1, at most 320px), so the word keeps the same room
+          above and below on every screen (design lead, 2026-12-11); over the legal bar. Faded, the logo's wordmark as
+          wide as the frame less 32px on each side, 48px under the legal bar and set low, so the footer's bottom edge
+          cuts its bottom 9% (lib/wordmark-fade.tsx; design lead, 2026-12-12). */}
+      {wordmark === "fade" ? (
+        <>
+          <div className="pb-6">{legalBar}</div>
+          <div className="pt-12">
+            <div className="-mx-(--web-rail-gap) px-8">
+              <div role="img" aria-label="Qdrant" className="relative aspect-[211.5/43.6] overflow-hidden">
+                <WordmarkFade className="absolute inset-x-0 top-0 w-full" />
+              </div>
+            </div>
+          </div>
+        </>
+      ) : brand ? (
+        legalBar
+      ) : (
+        <>
+          <div className="relative aspect-[37/10] max-h-80">
+            <div className="absolute -inset-x-(--web-rail-gap) inset-y-0">
+              <PatternLayers ids={wordmark === "dust" ? "wordmark-dust" : "wordmark-dots"} />
+            </div>
+          </div>
+          {legalBar}
+        </>
+      )}
     </Section>
   )
 }
