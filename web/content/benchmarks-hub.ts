@@ -175,7 +175,6 @@ export const benchmarkLog = {
           fact("Date", "December 2 and 3, 2026"),
         ],
         source: { label: "Read the report", href: reportHref },
-        note: "Internal, not yet cleared for publication.",
       },
     },
     {
@@ -215,7 +214,6 @@ export const benchmarkLog = {
           fact("Run by", "Qdrant"),
           fact("Date", "November 2026"),
         ],
-        note: "Internal, not yet cleared for publication. A public release is planned after reruns.",
       },
     },
     {
@@ -235,7 +233,6 @@ export const benchmarkLog = {
           fact("Run by", "Qdrant"),
           fact("Date", "November 2026"),
         ],
-        note: "Internal, not yet published.",
       },
     },
     {
