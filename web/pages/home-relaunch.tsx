@@ -12,7 +12,6 @@ import {
   relaunchWhy,
 } from "../content/home-relaunch"
 import { footer, menus, navActions } from "../content/site"
-import { queryCode } from "../content/vector-search-relaunch"
 import { Bento } from "../sections/bento"
 import { Cta } from "../sections/cta"
 import { FeatureGrid } from "../sections/feature-grid"
@@ -37,9 +36,6 @@ import {
   SsoProviders,
   TenantKeys,
   DownloadsCounter,
-  FilterCode,
-  FlipVisual,
-  QueryCode,
   GitHubStars,
   ShapeHero,
 } from "../visuals/home-relaunch"
@@ -150,29 +146,22 @@ export function HomeRelaunchPage({
 } = {}) {
   // Every diagram card in the feature rows the same height from lg, each centered in it, and the square compression
   // diagram set to that height (design lead, 2026-12-10, Home A; on every home since 2026-12-11, when Home C kept each
-  // card's own height before). 368px under the tabs, and the Filtering, Multivector, Rerank and compression diagrams
+  // card's own height before). 368px tall, and the Filtering, Multivector, Rerank and compression diagrams
   // drawn in a frame that tall, so the rows sit closer to their text's height (design lead, 2026-12-11; 420px, the
   // Filtering diagram's own height, before). The drawings lay themselves out in the shorter frame.
   const DIAGRAM_ASPECT = "552 / 368"
-  const flipHeight = 368
-  // Each feature card shows its concept diagram and its request, and turns between the two on its own; a click holds it
-  // (design lead, 2026-12-15: diagrams and code only, no "In action" face, cycling automatically; until then three faces
-  // on the Filtering card, two on the others, turned only by a click).
-  const whyVisuals = ([
-    ["filter", <FilteringDiagram aspect={DIAGRAM_ASPECT} />, <FilterCode />],
-    ["hybrid", <HybridDiagram />, <QueryCode code={queryCode.hybrid} />],
-    ["multivector", <MultivectorDiagram aspect={DIAGRAM_ASPECT} />, <QueryCode code={queryCode.multivector} />],
-    ["rerank", <RerankDiagram aspect={DIAGRAM_ASPECT} />, <QueryCode code={queryCode.mmr} />],
-    ["compression", <TurboQuantRotate aspect={DIAGRAM_ASPECT} />, <QueryCode code={queryCode.turbo} title="PUT /collections/products" />],
-  ] as const).map(([key, concept, code]) => (
-    <FlipVisual
-      height={flipHeight}
-      key={key}
-      faces={[
-        { label: "Concept", node: concept },
-        { label: "Code", node: code },
-      ]}
-    />
+  // Each feature card shows its concept diagram alone, with no code tab (design lead, 2026-12-15; the diagram and its
+  // request, turning between the two on their own, before that day).
+  const whyVisuals = [
+    <FilteringDiagram key="filter" aspect={DIAGRAM_ASPECT} />,
+    <HybridDiagram key="hybrid" />,
+    <MultivectorDiagram key="multivector" aspect={DIAGRAM_ASPECT} />,
+    <RerankDiagram key="rerank" aspect={DIAGRAM_ASPECT} />,
+    <TurboQuantRotate key="compression" aspect={DIAGRAM_ASPECT} />,
+  ].map((diagram) => (
+    <div key={diagram.key} className="w-[552px] max-w-full lg:flex lg:h-[368px] lg:items-center lg:justify-center">
+      {diagram}
+    </div>
   ))
 
   return (
