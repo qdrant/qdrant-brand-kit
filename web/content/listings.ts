@@ -193,7 +193,7 @@ export type DirectoryItem = {
   // Proposal (PMM 2026-12-08): a summary that opens over the page when the card is clicked, the same fields for
   // every entry, with its source as the way out. Without one the card is a plain link.
   detail?: DirectoryDetail
-  // Proposal (PMM 2026-12-10, Dillon via Daniel): the one result a developer can read at a glance, shown on the card
+  // Proposal (PMM 2026-12-10, a teammate via the product marketing lead): the one result a developer can read at a glance, shown on the card
   // in place of its title and at the top of its summary. Only numbers already in the summary's facts.
   hero?: HeroGraph
 }
@@ -206,7 +206,7 @@ export type DirectoryDetail = {
   note?: string
 }
 
-// A hero graph (2026-12-10): a small chart that is the card's picture (Daniel, after clickhouse.com/benchmarks: a
+// A hero graph (2026-12-10): a small chart that is the card's picture (product marketing lead, after clickhouse.com/benchmarks: a
 // different kind of chart per entry), the headline figure, and one line on what it measures. Qdrant (or the change
 // measured) is amaranth, the rest neutral. An entry with no result of its own gets a `panel`: one fact in type, and
 // no figure, so the card shows its title.

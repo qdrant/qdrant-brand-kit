@@ -89,7 +89,7 @@ export function FilterableIndex({
   }, [items, query, selected])
 
   const shown = results
-  // The open summary steps through the entries the filters show, in their order, and wraps around (Daniel,
+  // The open summary steps through the entries the filters show, in their order, and wraps around (product marketing lead,
   // 2026-12-08).
   const browsable = results.filter((item) => item.detail)
   const at = opened ? browsable.findIndex((item) => item.href === opened.href) : -1
@@ -226,7 +226,7 @@ export function FilterableIndex({
 
       </div>
 
-      {/* An entry's summary over the page (proposal, PMM 2026-12-08: Daniel and Neil): the same fields for every
+      {/* An entry's summary over the page (proposal, PMM 2026-12-08: the product marketing lead and the Head of Growth): the same fields for every
           entry, so results from anywhere read alike, with the source as the way out. */}
       <Dialog open={opened !== null} onOpenChange={(open) => !open && setOpened(null)}>
         <DialogContent
@@ -341,7 +341,7 @@ function CustomerCard({ item, view }: { item: DirectoryItem; view: "grid" | "lis
   )
 }
 
-// A benchmark's card (proposal, PMM 2026-12-10, the benchmarks page: Dillon via Daniel, after clickhouse.com/benchmarks):
+// A benchmark's card (proposal, PMM 2026-12-10, the benchmarks page: a teammate via the product marketing lead, after clickhouse.com/benchmarks):
 // a small chart as the card's picture, the entry's name, then its headline figure and one line on what it measures;
 // the title moves to the summary. A card with a summary is a button that opens it; without one it links to its source.
 // An entry with no figure keeps its title, quieter when the list has charts.

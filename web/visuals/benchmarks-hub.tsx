@@ -19,7 +19,7 @@ const other = "var(--muted-foreground)"
 const nf = (n: number) => n.toLocaleString("en-US")
 
 // Every chart carries its numbers as a table in the HTML too (proposal, PMM 2026-12-08): hidden on screen, read by
-// screen readers and by agents that don't run the chart, the fallback Neil asked for. In production the charts are
+// screen readers and by agents that don't run the chart, the fallback the Head of Growth asked for. In production the charts are
 // DevRel's island charts, with their static image fallback.
 type ChartTable = { head: string[]; rows: (string | number)[][] }
 
@@ -153,7 +153,7 @@ export function TrafficChart() {
           {nf(v)}
         </text>
       ))}
-      {/* Each axis named beside it (2026-12-15, Daniel). */}
+      {/* Each axis named beside it (2026-12-15, the product marketing lead). */}
       <text x={(left + right) / 2} y={h - 6} fill={muted} fontSize={10} textAnchor="middle" style={mono}>
         P99 LATENCY, MS, LOG SCALE
       </text>

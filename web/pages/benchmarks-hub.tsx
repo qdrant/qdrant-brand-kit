@@ -25,7 +25,7 @@ import { PageHeader } from "../sections/page-header"
 import { BarPanels, FilterChart, TrafficChart } from "../visuals/benchmarks-hub"
 
 // The benchmarks hub concept (local worktree only), rebuilt 2026-12-07 to the "Benchmarks Page Proposal" doc and
-// reworked 2026-12-08 after Daniel's call with Neil: one featured benchmark above the fold (its setup, then each
+// reworked 2026-12-08 after the product marketing lead's call with the Head of Growth: one featured benchmark above the fold (its setup, then each
 // headline result as a tab that switches the chart), the log by date right under it (each entry opens the same
 // summary), datasets and tooling as a plain list, the method in the FAQ. No Serverless benchmark for now.
 // Copy in content/benchmarks-hub.ts, charts in visuals/benchmarks-hub.tsx, the report in pages/benchmark-report.tsx.

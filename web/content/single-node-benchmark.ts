@@ -1,4 +1,4 @@
-// Proposal (PMM 2026-12-15): the ANN benchmarks report, kept and moved to the report style after Neil's review (Dec 15
+// Proposal (PMM 2026-12-15): the ANN benchmarks report, kept and moved to the report style after the Head of Growth's review (Dec 15
 // sync: one ANN page that the old single node, 2022 and filtered search pages redirect to). Dense, numbered sections,
 // tables with captions, one figure. Figures come from the published results files (landing_page, static/benchmarks/):
 // results-1-100-thread-2024-06-15.json, for each precision threshold each engine's best configuration on the measure,

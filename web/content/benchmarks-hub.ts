@@ -341,8 +341,8 @@ export const benchmarkLog = {
   ] as DirectoryItem[],
 }
 
-// Open datasets and tooling, as a plain list (Neil, 2026-12-08: factual, like a Hugging Face listing, no strip of
-// figures), datasets and tooling in two columns (Daniel, 2026-12-08). Each row links to its source, named last.
+// Open datasets and tooling, as a plain list (Head of Growth, 2026-12-08: factual, like a Hugging Face listing, no strip of
+// figures), datasets and tooling in two columns (product marketing lead, 2026-12-08). Each row links to its source, named last.
 export const datasets = {
   header: {
     title: "Datasets and Tooling",
@@ -358,8 +358,8 @@ export const datasets = {
   ] as Feature[],
 }
 
-// The method lives in the FAQ (Neil and Daniel, 2026-12-08): there for readers who check, and for LLMs. Titled just
-// "FAQ", and no section on the page has a kicker (Daniel, 2026-12-08).
+// The method lives in the FAQ (the Head of Growth and the product marketing lead, 2026-12-08): there for readers who check, and for LLMs. Titled just
+// "FAQ", and no section on the page has a kicker (product marketing lead, 2026-12-08).
 export const benchmarksFaq = {
   header: { title: "FAQ" },
   items: [
@@ -410,7 +410,7 @@ export const closingCta = {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// The featured benchmark's report, as a page that reads like a paper (Neil, 2026-12-08): dense, text and tables
+// The featured benchmark's report, as a page that reads like a paper (Head of Growth, 2026-12-08): dense, text and tables
 // first, small headline numbers, every result with its setup. Figures with an id get their chart from the page.
 
 const fmt = (n: number) => n.toLocaleString("en-US")

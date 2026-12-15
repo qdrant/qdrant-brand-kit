@@ -8,7 +8,7 @@ import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { FilterChart, FrontierChart, TrafficChart } from "../visuals/benchmarks-hub"
 
-// The featured benchmark's report (proposal, PMM 2026-12-08): what Neil asked to see, a benchmark that reads like a
+// The featured benchmark's report (proposal, PMM 2026-12-08): what the Head of Growth asked to see, a benchmark that reads like a
 // paper rather than a landing page or a blog post. Dense text, numbered sections, tables with captions, the same
 // charts as the hub. Copy in content/benchmarks-hub.ts (`report`).
 // The ANN benchmarks report uses the same page (proposal, PMM 2026-12-15).
