@@ -11,7 +11,10 @@ import { SceneCanvas, type CanvasScene } from "./scene"
 // the Planet ring's dust, painted like every dust pattern (patterns/explorations/dust.ts), so the few heaviest glow. It
 // stays behind the page as one canvas the size of the screen and moves with the page at half its scroll, so it reads
 // as far behind the content. The stars twinkle slowly, and under the pointer they part and settle back, like every
-// dust pattern; they never take the spider (Home B, dust.ts).
+// dust pattern; they never take the spider (Home B, dust.ts). While nothing moves (no scroll, the pointer still, the
+// stars settled), the twinkle pauses and nothing is drawn: the field holds its last frame, and twinkles on from there
+// as soon as the page scrolls or the pointer moves (design lead, 2026-12-15, to keep an idle page from working; the
+// twinkle ran all the time until then).
 // Only at the page's ends (design lead, 2026-12-14; behind the whole page from 2026-12-12): the stars show over the
 // sections marked data-web-stars (the hero or page header, the closing call to action and the footer), and outside
 // them the field thins out, star by star, over FADE px, so the middle of the page is plain. No layer covers them: each
@@ -57,10 +60,11 @@ type Stars = {
   last: number
   hover: number
   still: boolean
-  // What the last drawing showed (2026-12-15: it drew every frame for the whole visit): the canvas is cleared once and
-  // left blank in the middle of the page, and while nothing moves the slow twinkle is drawn 20 times a second.
+  // What the last drawing showed: the canvas is cleared once and left blank in the middle of the page, and while
+  // nothing moves it isn't drawn at all.
   blank: boolean
-  drawn: number
+  // The twinkle's own clock, which runs only while the field is drawn, so it goes on from where it paused.
+  twinkle: number
   scroll: number
   px: number
   py: number
@@ -119,7 +123,7 @@ const scene: CanvasScene<Stars> = {
     hover: 0,
     still: matchMedia("(prefers-reduced-motion: reduce)").matches,
     blank: false,
-    drawn: -1,
+    twinkle: 0,
     scroll: -1,
     px: 0,
     py: 0,
@@ -139,9 +143,9 @@ const scene: CanvasScene<Stars> = {
       return
     }
     const idle = scroll === s.scroll && pointer.x === s.px && pointer.y === s.py && pointer.inside === s.inside && !s.moving
-    if (idle && !s.blank && t - s.drawn < 1 / 20) return
+    if (idle && !s.blank) return
     s.blank = false
-    s.drawn = t
+    s.twinkle += dt
     s.scroll = scroll
     s.px = pointer.x
     s.py = pointer.y
@@ -162,7 +166,7 @@ const scene: CanvasScene<Stars> = {
       if (y > height + 8) continue
       const wgt = s.stars[k + 2]!
       const core = s.stars[k + 3]!
-      const twinkle = 0.7 + 0.3 * Math.sin(t * 0.6 + s.stars[k + 4]!)
+      const twinkle = 0.7 + 0.3 * Math.sin(s.twinkle * 0.6 + s.stars[k + 4]!)
       const threshold = s.stars[k + 5]!
       // The pointer parts them, as every dust pattern (a magnet on Home B, dust.ts).
       const [tx, ty] = dustMove(x - pointer.x, y - pointer.y, s.hover)
