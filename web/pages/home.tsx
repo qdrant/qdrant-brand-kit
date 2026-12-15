@@ -22,6 +22,12 @@ import { HomeRelaunchPage } from "./home-relaunch"
 // Its look (no lines, cards, the colors, radius, buttons and spacing, the stars) is the website's own since 2026-12-14,
 // and every setting above is HomeRelaunchPage's default or its sections' (design lead, 2026-12-14), so the page passes
 // nothing and has no styles of its own.
+// The 2026-12-15 review (Head of Growth; the CTO on the hero), set here so the drafts in the studio's Visuals keep their
+// own: the abstract vector planet in the hero ("Hero should be abstract", "keep it as the abstract saturn"); the
+// Enterprise bento without its indigo glows ("too loud on color compared to rest of page"); and the closing call to
+// action's dust planet (Home E's) in place of the polygon globe ("CTA polygon doesn't match the galaxy/stars visual
+// aesthetic"; the other pages keep the Cta's globe until the design lead decides). For the design lead's review: the
+// settings move into HomeRelaunchPage's defaults if they're kept.
 export function HomePage() {
-  return <HomeRelaunchPage />
+  return <HomeRelaunchPage heroVisual="planet" quietEnterprise ctaVisual="dust-planet" />
 }

@@ -47,6 +47,7 @@ import { type LedPlanetId, PlanetMoment } from "../visuals/moments"
 import { DustPlanet } from "../visuals/dust-planet"
 import { VectorGlobe } from "../visuals/vector-globe"
 import { VectorMorph } from "../visuals/vector-morph"
+import { VectorPlanet } from "../visuals/vector-planet"
 import { HeaderCells } from "../lib/header-cell"
 import { Page } from "../lib/page"
 
@@ -62,30 +63,10 @@ import { Page } from "../lib/page"
 // logos, flips on click), and without the Hex parts pattern behind the Why Qdrant heading; the hero has the Space
 // pattern instead.
 
-// Serverless goes from Waitlist to Beta on Dec 15.
-const relaunchMenus: Menu[] = menus.map((menu) =>
-  menu.groups
-    ? {
-        ...menu,
-        groups: menu.groups.map((g) => ({
-          ...g,
-          items: g.items.map((item) =>
-            item.tag === "Waitlist" ? { ...item, tag: "Beta" } : item
-          ),
-        })),
-      }
-    : menu
-)
-const relaunchFooter = {
-  ...footer,
-  columns: footer.columns.map((c) => ({
-    ...c,
-    links: c.links.map((l) => ({
-      ...l,
-      label: l.label.replace("(Waitlist)", "(Beta)"),
-    })),
-  })),
-}
+// Serverless stays on Waitlist (Head of Growth, 2026-12-15 review: list it as "Waitlist"), so the menus and the footer are the site's own; Beta
+// in place of Waitlist on 2026-12-15 before.
+const relaunchMenus: Menu[] = menus
+const relaunchFooter = footer
 
 // The home page (pages/home.tsx) passes nothing: every default below is the home's (design lead, 2026-12-14). The
 // settings are the Home drafts' in the studio's Visuals (studio/app/visuals/home-*), so each keeps its own look; the
@@ -113,6 +94,7 @@ export function HomeRelaunchPage({
   cellPattern = ledPattern,
   ctaVisual,
   heroVisual = "chart",
+  quietEnterprise = false,
 }: {
   heroPattern?: string
   // The hero chart on its glass cube, the hero's pattern stopping at it (Homes A, C and D); the home's has none, the
@@ -162,7 +144,12 @@ export function HomeRelaunchPage({
   // The hero's visual: the hero chart by default (the home); "morph", the vector morph in its place and frame, the same
   // points as a ringed planet, a cluster map and quantized storage (visuals/vector-morph.tsx; Home B, design lead,
   // 2026-12-15, from the hero lab's Vector Morph).
-  heroVisual?: "chart" | "morph"
+  // "planet": the vector planet and its ring alone, with no query or tag (visuals/vector-planet.tsx, abstract), the
+  // abstract hero (Head of Growth, 2026-12-15 review and CTO: "Hero should be abstract", "keep it as the abstract saturn").
+  heroVisual?: "chart" | "morph" | "planet"
+  // The Enterprise bento without its indigo light: no glow at the Security tile's top or the Compliance tile's corner,
+  // and the monitoring graph's line with no fill (Head of Growth, 2026-12-15 review: "too loud on color compared to rest of page").
+  quietEnterprise?: boolean
 } = {}) {
   // Every diagram card in the feature rows the same height from lg, each centered in it, and the square compression
   // diagram set to that height (design lead, 2026-12-10, Home A; on every home since 2026-12-11, when Home C kept each
@@ -213,7 +200,15 @@ export function HomeRelaunchPage({
           beam="prompt"
           // The interactive chart on both homes: the three.js cube, its pulse, the glass frame, the framed tabs and the
           // code window (design lead, 2026-12-11; Home A only before).
-          visual={heroVisual === "morph" ? <VectorMorph /> : <ShapeHero shape="hexagon" interactive bare={!heroGlass} />}
+          visual={
+            heroVisual === "morph" ? (
+              <VectorMorph />
+            ) : heroVisual === "planet" ? (
+              <VectorPlanet abstract />
+            ) : (
+              <ShapeHero shape="hexagon" interactive bare={!heroGlass} />
+            )
+          }
           visualFrame="none"
           // Home C's spacing on every home (design lead, 2026-12-11): from lg, 40px above the hero's content and 72px under
           // it, so the customer logos under it come up into the first screen, and the proof points from the left, 48px
@@ -252,14 +247,14 @@ export function HomeRelaunchPage({
           // The SSO providers on an arc at the tile's top, its text at the bottom (design lead, 2026-12-11), the arc a
           // bridge's truss in the polygon style (design lead, 2026-12-12). The tiles' graphics are Home A's, the
           // polygon style, on the home and every draft (design lead, 2026-12-14).
-          list={{ ...relaunchEnterprise.security, visual: <SsoProviders />, visualFirst: true, pattern: securityPattern, patternHold: securityPattern === heroPattern || securityPattern === "space-horizon" ? 60 : undefined }}
+          list={{ ...relaunchEnterprise.security, visual: <SsoProviders />, visualFirst: true, pattern: quietEnterprise ? undefined : securityPattern, patternHold: securityPattern === heroPattern || securityPattern === "space-horizon" ? 60 : undefined }}
           tiles={relaunchEnterprise.tiles.map((tile, i) => ({
             ...tile,
             visual: [
               <TenantKeys key="tenants" />,
               // An indigo glow in its top-right corner, to balance the Security tile's (design lead, 2026-12-12).
-              <ComplianceBadgesAll key="compliance" />,
-              <MonitoringSteps key="monitoring" />,
+              <ComplianceBadgesAll key="compliance" glow={!quietEnterprise} />,
+              <MonitoringSteps key="monitoring" fill={!quietEnterprise} />,
               // The zones on a large mesh globe cut by the tile's top and sides (design lead, 2026-12-12).
               <ZoneGlobePolygon key="zones" />,
             ][i],
