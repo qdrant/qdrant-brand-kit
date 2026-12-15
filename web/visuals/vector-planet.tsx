@@ -49,16 +49,24 @@ const NEAR_Y = 1.5
 
 type V3 = [number, number, number]
 
-function orient(x: number, y: number, z: number, yaw: number, tilt: number): V3 {
-  const cy = Math.cos(yaw)
-  const sy = Math.sin(yaw)
-  const x1 = x * cy + z * sy
-  const z1 = -x * sy + z * cy
-  const ct = Math.cos(tilt)
-  const st = Math.sin(tilt)
-  const y2 = y * ct - z1 * st
+// A turn's sines and cosines, worked out once a frame for all its points (2026-12-15: four for every point before).
+type Turn = { cy: number; sy: number; ct: number; st: number }
+const turn = (yaw: number, tilt: number): Turn => ({ cy: Math.cos(yaw), sy: Math.sin(yaw), ct: Math.cos(tilt), st: Math.sin(tilt) })
+
+// Turns a point into `out`, so the frame's thousands of points need no new arrays.
+function orientBy(o: Turn, x: number, y: number, z: number, out: V3): V3 {
+  const x1 = x * o.cy + z * o.sy
+  const z1 = -x * o.sy + z * o.cy
+  const y2 = y * o.ct - z1 * o.st
   // Then the whole system rolls across the view; the light stays where it is.
-  return [x1 * ROLL_C - y2 * ROLL_S, x1 * ROLL_S + y2 * ROLL_C, y * st + z1 * ct]
+  out[0] = x1 * ROLL_C - y2 * ROLL_S
+  out[1] = x1 * ROLL_S + y2 * ROLL_C
+  out[2] = y * o.st + z1 * o.ct
+  return out
+}
+
+function orient(x: number, y: number, z: number, yaw: number, tilt: number): V3 {
+  return orientBy(turn(yaw, tilt), x, y, z, [0, 0, 0])
 }
 
 const smooth = (a: number, b: number, x: number) => {
@@ -223,13 +231,18 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   // The sphere's points, by light step.
   const paths = Array.from({ length: STEPS }, () => new Path2D())
   const n = orient(0, 1, 0, 0, tilt)
+  const sphereTurn = turn(yaw, tilt)
+  const ringTurn = turn(0, tilt)
+  const v: V3 = [0, 0, 0]
   for (let i = 0; i < NS; i++) {
-    const v = orient(s.dirs[i * 3]!, s.dirs[i * 3 + 1]!, s.dirs[i * 3 + 2]!, yaw, tilt)
+    orientBy(sphereTurn, s.dirs[i * 3]!, s.dirs[i * 3 + 1]!, s.dirs[i * 3 + 2]!, v)
     const x = cx + v[0] * R
     const y = cy - v[1] * R
     s.xs[i] = x
     s.ys[i] = y
-    s.vs.set(v, i * 3)
+    s.vs[i * 3] = v[0]
+    s.vs[i * 3 + 1] = v[1]
+    s.vs[i * 3 + 2] = v[2]
     s.ok[i] = v[2] > 0.08 ? 1 : 0
     const front = smooth(-0.02, 0.22, v[2])
     if (front <= 0) continue
@@ -238,7 +251,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     const dn = LIGHT[0] * n[0] + LIGHT[1] * n[1] + LIGHT[2] * n[2]
     const tt = -(v[0] * n[0] + v[1] * n[1] + v[2] * n[2]) / dn
     if (tt > 0) {
-      const rr = Math.hypot(v[0] + tt * LIGHT[0], v[1] + tt * LIGHT[1], v[2] + tt * LIGHT[2])
+      const rr = Math.sqrt((v[0] + tt * LIGHT[0]) ** 2 + (v[1] + tt * LIGHT[1]) ** 2 + (v[2] + tt * LIGHT[2]) ** 2)
       if (rr > RING_IN && rr < RING_OUT && !(rr > GAP_IN && rr < GAP_OUT)) lit *= 0.4
     }
     const hi = s.hi[i]!
@@ -258,20 +271,22 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   for (let j = 0; j < NR; j++) {
     const r = s.ring[j * 4]!
     const a = s.ring[j * 4 + 1]! + (t * 0.2) / Math.pow(r, 1.5) // inner particles orbit faster
-    const v = orient(r * Math.cos(a), s.ring[j * 4 + 2]!, r * Math.sin(a), 0, tilt)
+    orientBy(ringTurn, r * Math.cos(a), s.ring[j * 4 + 2]!, r * Math.sin(a), v)
     const i = NS + j
     const x = cx + v[0] * R
     const y = cy - v[1] * R
     s.xs[i] = x
     s.ys[i] = y
-    const len = Math.hypot(v[0], v[1], v[2])
-    s.vs.set([v[0] / len, v[1] / len, v[2] / len], i * 3)
-    const hidden = v[2] < 0 && Math.hypot(v[0], v[1]) < 1
+    const len = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+    s.vs[i * 3] = v[0] / len
+    s.vs[i * 3 + 1] = v[1] / len
+    s.vs[i * 3 + 2] = v[2] / len
+    const hidden = v[2] < 0 && v[0] * v[0] + v[1] * v[1] < 1
     s.ok[i] = hidden ? 0 : 1
     if (hidden) continue
     const pl = v[0] * LIGHT[0] + v[1] * LIGHT[1] + v[2] * LIGHT[2]
     const shadow =
-      pl < 0 && Math.hypot(v[0] - pl * LIGHT[0], v[1] - pl * LIGHT[1], v[2] - pl * LIGHT[2]) < 1 ? 0.1 : 1
+      pl < 0 && (v[0] - pl * LIGHT[0]) ** 2 + (v[1] - pl * LIGHT[1]) ** 2 + (v[2] - pl * LIGHT[2]) ** 2 < 1 ? 0.1 : 1
     const wgt = s.ring[j * 4 + 3]!
     // The brighter lit particles are vectors the pointer can pick, as the dust's are.
     if (wgt > 0.5 && shadow === 1) s.dust.pick(x, y, j)

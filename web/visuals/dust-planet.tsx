@@ -29,6 +29,7 @@ const ORBIT = 0.1
 const SPHERE_DENSITY = 1 / 26
 const RING_COUNT = 3800
 // The light, from the upper left and a little in front.
+const NO_MOVE: [number, number] = [0, 0]
 const LIGHT = (() => {
   const v = [-0.55, -0.6, 0.58]
   const l = Math.hypot(v[0]!, v[1]!, v[2]!)
@@ -47,6 +48,8 @@ type Planet = {
   ring: Float32Array
   // The pointer's offsets, sphere then ring, x and y.
   off: Float32Array
+  // This frame's ring on screen, worked out once for both its halves (2026-12-15: twice before): x, y and depth.
+  ringNow: Float64Array
   last: number
   hover: number
 }
@@ -87,6 +90,7 @@ function layout(s: Planet, width: number, height: number) {
     s.ring.set([r, rand() * Math.PI * 2, (rand() - 0.5) * 0.03, rand()], i * 4)
   }
   s.off = new Float32Array((n + RING_COUNT) * 2)
+  s.ringNow = new Float64Array(RING_COUNT * 3)
 }
 
 const scene: CanvasScene<Planet> = {
@@ -100,6 +104,7 @@ const scene: CanvasScene<Planet> = {
     sphere: new Float32Array(0),
     ring: new Float32Array(0),
     off: new Float32Array(0),
+    ringNow: new Float64Array(0),
     last: -1,
     hover: 0,
   }),
@@ -117,8 +122,8 @@ const scene: CanvasScene<Planet> = {
     p.begin()
     // Moves a particle by the pointer's push, eased, and paints it.
     const put = (i: number, x: number, y: number, wgt: number, core: number, strength: number, scale: number, shadow: number) => {
-      // The pointer's push, as the vector flows' (a magnet on Home B, dust.ts).
-      const [tx, ty] = dustMove(x - pointer.x, y - pointer.y, s.hover)
+      // The pointer's push, as the vector flows' (a magnet on Home B, dust.ts); none, and no work, once it has left.
+      const [tx, ty] = s.hover < 0.01 ? NO_MOVE : dustMove(x - pointer.x, y - pointer.y, s.hover)
       const ox = (s.off[i * 2] ?? 0) + (tx - (s.off[i * 2] ?? 0)) * ease
       const oy = (s.off[i * 2 + 1] ?? 0) + (ty - (s.off[i * 2 + 1] ?? 0)) * ease
       // Pinned by the pointer (Home B, dust.ts): held at the pointer.
@@ -129,28 +134,32 @@ const scene: CanvasScene<Planet> = {
     }
     // The ring: opened toward the viewer, then rolled across the view; first its far half, behind the sphere.
     const [ct, st, rc, rs] = [Math.cos(TILT), Math.sin(TILT), Math.cos(ROLL), Math.sin(ROLL)]
-    const ringAt = (j: number) => {
+    const now = s.ringNow
+    for (let j = 0; j < RING_COUNT; j += 1) {
       const r = s.ring[j * 4]!
       const a = s.ring[j * 4 + 1]! + (t * ORBIT) / Math.pow(r, 1.5)
       const x = r * Math.cos(a)
       const y0 = s.ring[j * 4 + 2]!
       const z = r * Math.sin(a)
       const y2 = y0 * ct - z * st
-      const depth = y0 * st + z * ct
-      return { x: cx + (x * rc - y2 * rs) * R, y: cy - (x * rs + y2 * rc) * R, depth, r }
+      now[j * 3] = cx + (x * rc - y2 * rs) * R
+      now[j * 3 + 1] = cy - (x * rs + y2 * rc) * R
+      now[j * 3 + 2] = y0 * st + z * ct
     }
     const nSphere = s.sphere.length / 4
     const ring = (front: boolean) => {
       for (let j = 0; j < RING_COUNT; j += 1) {
-        const q = ringAt(j)
-        if (q.depth > 0 !== front) continue
+        const qx = now[j * 3]!
+        const qy = now[j * 3 + 1]!
+        if (now[j * 3 + 2]! > 0 !== front) continue
         // Behind the sphere: hidden where the sphere covers it.
-        if (!front && Math.hypot(q.x - cx, q.y - cy) < R) continue
+        if (!front && (qx - cx) ** 2 + (qy - cy) ** 2 < R * R) continue
+        const r = s.ring[j * 4]!
         const wgt = s.ring[j * 4 + 3]! ** 2.5
         // Brighter at the ring's middle radii; its far half and its outer edge deeper.
-        const core = (1 - Math.abs((q.r - (RING_IN + RING_OUT) / 2) / ((RING_OUT - RING_IN) / 2))) * (front ? 1 : 0.5)
-        const shadow = Math.max(0, Math.min(1, (q.y - cy) / (R * 1.4)))
-        put(nSphere + j, q.x, q.y, wgt, core, dustStrength(wgt, core) * (front ? 1 : 0.6), 1, shadow)
+        const core = (1 - Math.abs((r - (RING_IN + RING_OUT) / 2) / ((RING_OUT - RING_IN) / 2))) * (front ? 1 : 0.5)
+        const shadow = Math.max(0, Math.min(1, (qy - cy) / (R * 1.4)))
+        put(nSphere + j, qx, qy, wgt, core, dustStrength(wgt, core) * (front ? 1 : 0.6), 1, shadow)
       }
     }
     ring(false)
