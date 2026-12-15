@@ -97,6 +97,9 @@ export type DustFocus = {
   // full indigo, not dimmed with them.
   field?: boolean
   still?: boolean
+  // bare: the pick only, for the page's cursor frame and its vector label, with no spider drawn and nothing pinned
+  // (the home hero's vector planet, design lead, 2026-12-15).
+  bare?: boolean
 }
 // A leg: its foot (a particle's id), and how far it has grown out, 0 to 1; out: whether it's growing or letting go.
 type Leg = { id: number; grow: number; out: boolean }
@@ -203,6 +206,17 @@ export class DustPainter {
     if (focus && (this.picking || this.fade > 0)) this.focus(ctx, focus)
   }
 
+  // For a layer that paints its own particles (the home hero's vector planet, its ring; design lead, 2026-12-15): it
+  // offers a particle as a vector the pointer can pick, after begin(), and draws only the spider with spider(), or
+  // nothing with focus.bare (the pick for the cursor frame alone).
+  pick(x: number, y: number, id: number) {
+    if (this.picking) this.picks.push(x, y, id)
+  }
+
+  spider(ctx: CanvasRenderingContext2D, focus: DustFocus) {
+    if (this.picking || this.fade > 0) this.focus(ctx, focus)
+  }
+
   // Where a pattern draws a particle while the pointer has it pinned (Home B): the pointer's place, or null for any
   // other particle. A pattern holds that particle there (its offset set to reach it, so it eases back into its flow
   // when let go) and stops moving it along its flow.
@@ -267,6 +281,11 @@ export class DustPainter {
         this.legs = []
         return
       }
+    }
+    if (f.bare) {
+      this.pinned = false
+      this.fade = 0
+      return
     }
     const on = best >= 0
     const x = this.fx

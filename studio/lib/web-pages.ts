@@ -43,6 +43,7 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/pages/integrations", label: "Integrations", group: "Resources" },
   { href: "/pages/security", label: "Security", group: "Resources" },
   { href: "/pages/bug-bounty", label: "Bug Bounty", group: "Resources" },
+  { href: "/pages/security-incidents", label: "Security Incidents", group: "Resources" },
   { href: "/pages/privacy-policy", label: "Privacy Policy", group: "Legal" },
   { href: "/pages/terms", label: "Terms and Conditions", group: "Legal" },
   { href: "/pages/impressum", label: "Impressum", group: "Legal" },

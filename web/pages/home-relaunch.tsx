@@ -47,6 +47,7 @@ import { type LedPlanetId, PlanetMoment } from "../visuals/moments"
 import { DustPlanet } from "../visuals/dust-planet"
 import { VectorGlobe } from "../visuals/vector-globe"
 import { VectorMorph } from "../visuals/vector-morph"
+import { VectorPlanet } from "../visuals/vector-planet"
 import { HeaderCells } from "../lib/header-cell"
 import { Page } from "../lib/page"
 
@@ -90,7 +91,7 @@ const relaunchFooter = {
 // The home page (pages/home.tsx) passes nothing: every default below is the home's (design lead, 2026-12-14). The
 // settings are the Home drafts' in the studio's Visuals (studio/app/visuals/home-*), so each keeps its own look; the
 // sections' own defaults (the bento's graphics, the lead quote under the results, the plain logo box) are shared.
-// heroPattern: the hero's background, the Hero's own by default (the vector flow in dust); Home A passes Space with the
+// heroPattern: the hero's background, the Hero's own by default (the vector flow in dust), none when ""; Home A passes Space with the
 // indigo horizon (design lead, 2026-12-10), Home C Space with the haze (design lead, 2026-12-10), Home D the twinkling
 // LED wall (twinkle-dots, design lead, 2026-12-11).
 // ctaPattern: the closing call to action's background, none by default. Space with the indigo horizon on Home A, the LED
@@ -112,6 +113,7 @@ export function HomeRelaunchPage({
   securityPattern = "glow-top",
   cellPattern = ledPattern,
   ctaVisual,
+  ctaBackdrop,
   heroVisual = "chart",
 }: {
   heroPattern?: string
@@ -153,16 +155,21 @@ export function HomeRelaunchPage({
   securityPattern?: string
   // The pattern in the section titles' cells (headerCells), the page's LED wall; none on Home E.
   cellPattern?: string
-  // The closing call to action's graphic. By default the Cta's own, the vector globe whole (sections/cta.tsx, CtaGlobe;
-  // the home, design lead, 2026-12-14). "globe": Home A's, the same globe cropped at the section's bottom (design lead,
+  // The closing call to action's graphic. By default the Cta's own, the dust planet (sections/cta.tsx, CtaPlanet; the
+  // home, design lead, 2026-12-15; the vector globe whole from 2026-12-14). "globe": Home A's, the same globe cropped at the section's bottom (design lead,
   // 2026-12-10). "none": no globe or planet, its background the visual (Home E's vector orbit, design lead, 2026-12-12).
   // "dust-planet": the vector planet in the Planet ring's dust where Home A has its vector globe, the text aligned left as
   // on Home A (Home E, design lead, 2026-12-12).
   ctaVisual?: "none" | "dust-planet" | "globe"
+  // The closing call to action's backdrop (sections/cta.tsx): the Cta's own by default; "dust", its secondary version,
+  // the dust pattern the hero had behind it instead of a graphic (the home, design lead, 2026-12-15).
+  ctaBackdrop?: "planet" | "dust"
   // The hero's visual: the hero chart by default (the home); "morph", the vector morph in its place and frame, the same
   // points as a ringed planet, a cluster map and quantized storage (visuals/vector-morph.tsx; Home B, design lead,
   // 2026-12-15, from the hero lab's Vector Morph).
-  heroVisual?: "chart" | "morph"
+  // planet: the vector planet alone, Saturn-like, with no tabs or code window (design lead, 2026-12-15: the hero is
+  // abstract).
+  heroVisual?: "chart" | "morph" | "planet"
 } = {}) {
   // Every diagram card in the feature rows the same height from lg, each centered in it, and the square compression
   // diagram set to that height (design lead, 2026-12-10, Home A; on every home since 2026-12-11, when Home C kept each
@@ -201,7 +208,7 @@ export function HomeRelaunchPage({
         <Navbar sticky menus={relaunchMenus} {...navActions} />
         <Hero
           layout="split"
-          pattern={heroPattern ? [heroPattern] : undefined}
+          pattern={heroPattern === "" ? [] : heroPattern ? [heroPattern] : undefined}
           {...relaunchHero}
           trust={relaunchHero.trust.map((t, i) =>
             i === 0
@@ -213,7 +220,7 @@ export function HomeRelaunchPage({
           beam="prompt"
           // The interactive chart on both homes: the three.js cube, its pulse, the glass frame, the framed tabs and the
           // code window (design lead, 2026-12-11; Home A only before).
-          visual={heroVisual === "morph" ? <VectorMorph /> : <ShapeHero shape="hexagon" interactive bare={!heroGlass} />}
+          visual={heroVisual === "planet" ? <VectorPlanet /> : heroVisual === "morph" ? <VectorMorph /> : <ShapeHero shape="hexagon" interactive bare={!heroGlass} />}
           visualFrame="none"
           // Home C's spacing on every home (design lead, 2026-12-11): from lg, 40px above the hero's content and 72px under
           // it, so the customer logos under it come up into the first screen, and the proof points from the left, 48px
@@ -291,12 +298,13 @@ export function HomeRelaunchPage({
           too, and Home C Space, haze in teal (design lead, 2026-12-11). */}
       <Cta
         layout="closing"
+        backdrop={ctaBackdrop}
         framePattern={ctaPattern}
         // Home E: the planet isn't cropped at the rails, only at the screen's sides and the section's top and bottom, so
         // more of it shows; the section keeps its height (web.css, .web-cta-full; design lead, 2026-12-12).
         className={ctaVisual === "dust-planet" ? "web-cta-full" : undefined}
-        // The CTA's own graphic by default, the vector globe whole (sections/cta.tsx, CtaGlobe; every page's since
-        // 2026-12-14); the drafts keep theirs.
+        // The CTA's own graphic by default, the dust planet (sections/cta.tsx, CtaPlanet; every page's since 2026-12-15);
+        // the drafts keep theirs.
         visual={
           ctaVisual === "none" ? null : ctaVisual === "dust-planet" ? (
             // Home E: the dust planet in the CTA's right corner, where Home A has its globe: the sphere about 390px

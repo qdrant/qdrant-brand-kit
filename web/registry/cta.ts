@@ -13,8 +13,14 @@ export const cta = defineSection<CtaProps>({
     {
       id: "closing",
       name: "Closing",
-      description: "The home's closing call to action: the text and buttons on the left, the vector globe whole on the right, its lower half behind the footer's cards.",
+      description: "The home's closing call to action: the text and buttons on the left, the dust planet in the right corner, its ring running past the rails.",
       props: { layout: "closing", ...closingCta },
+    },
+    {
+      id: "closing-dust",
+      name: "Closing, dust",
+      description: "The secondary closing call to action: the same text and buttons, over the dust pattern the hero had (the vector flow in dust) instead of the planet.",
+      props: { layout: "closing", backdrop: "dust", ...closingCta },
     },
     {
       id: "panel",
@@ -43,21 +49,22 @@ export const cta = defineSection<CtaProps>({
     ],
     rules: [
       "One primary action, never two side by side. A second action is the secondary button. When one of them is to sign up, contact us or log in, it's the primary, ranked sign up, then contact, then log in, and the other steps down to secondary (design lead, 2026-12-04).",
-      "Closing is the home's, on every page (design lead, 2026-12-14; a centered statement until then): the text and buttons on the left, in the left half at most, 104px above and below, and the footer's cards right under it. From lg, Home A's polygon vector globe sits on the right, whole, 640px, its middle on the section's bottom so its lower half stays behind the footer's cards. A page can give its own graphic (visual), or none (visual={null}) when its footer has no cards, like a landing page's minimal footer.",
+      "Closing is the home's, on every page (design lead, 2026-12-14; a centered statement until then): the text and buttons on the left, in the left half at most, 104px above and below, and the footer's cards right under it. From lg, the dust planet sits in the right corner, its ring running past the rails, cropped at the section's top and bottom (design lead, 2026-12-15; Home A's polygon vector globe until then). A page can give its own graphic (visual), or none (visual={null}) when its footer has no cards, like a landing page's minimal footer.",
     ],
     anatomy: [
       { part: "Heading", note: "A statement: 56px from lg in the closing layout, a section title in the panel, a card title in the band." },
       { part: "Description", note: "Optional, one line." },
       { part: "Actions", note: "Primary, then an optional secondary button." },
       { part: "Command", note: "Optional, closing: a line to copy under the buttons, like Edge's install command." },
-      { part: "Graphic", note: "Closing, from lg: the vector globe on the right unless the page gives its own, or none." },
+      { part: "Graphic", note: "Closing, from lg: the dust planet on the right unless the page gives its own, or none; the dust version has the hero's dust pattern behind it instead." },
     ],
     props: [
       { name: "layout", type: '"closing" | "panel" | "band" | "command"', note: "Closing (the default), framed, slim, or a command in a terminal." },
       { name: "title, description", type: "string", note: "title is required." },
       { name: "primary, secondary", type: "{ label, href }", note: "primary is required." },
       { name: "command", type: "string", note: "Closing: a command to run, under the buttons as a line to copy, never a button's label (design lead, 2026-12-09)." },
-      { name: "visual", type: "ReactNode | null", note: "Closing: the graphic on the right. Left out, the vector globe; null for none." },
+      { name: "visual", type: "ReactNode | null", note: "Closing: the graphic on the right. Left out, the dust planet; null for none." },
+      { name: "backdrop", type: '"planet" | "dust"', note: "Closing: planet (the default), or dust, the secondary version: the hero's dust pattern behind the section instead of the planet (design lead, 2026-12-15)." },
     ],
   },
   fields: [

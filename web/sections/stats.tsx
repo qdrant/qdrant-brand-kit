@@ -29,8 +29,9 @@ const RESULT_LOGO = { area: 2600, max: 32 }
 
 // A customer's result as a cell: its logo (or name), result and line, the logo in the primary text color on every
 // layout (design lead, 2026-12-12; muted, turning to the text color on hover, before). With a case study it's a link as
-// a whole: on hover an indigo light rises from the bottom and an arrow shows in the top-right
-// corner, as in the logo grid.
+// a whole: on hover it takes the clickable cards' hover (web-plate-link on its cell, the edge and fill a step up), as
+// every other card, and an arrow shows in the top-right corner, as in the logo grid (design lead, 2026-12-15; an indigo
+// light rose from the bottom before).
 function ResultCell({ item }: { item: StatsProps["items"][number] }) {
   const body = (
     <>
@@ -49,7 +50,6 @@ function ResultCell({ item }: { item: StatsProps["items"][number] }) {
   const cell = "flex h-full flex-col gap-6 px-(--web-rail-gap) py-8"
   return item.href ? (
     <a href={item.href} aria-label={item.company} className={cn(cell, "relative outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) focus-visible:ring-inset")}>
-      <span aria-hidden className="pointer-events-none absolute inset-0 web-glow-bottom opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
       <ArrowUpRight aria-hidden className="absolute top-3 right-3 size-3.5 text-(--web-link) opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
       {body}
     </a>
@@ -78,10 +78,10 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
               <SliderButtons label="results" />
             </div>
           )}
-          {/* Each card the cards' surface (web-plate) at the page's radius, clipping the hover light to its corners. */}
+          {/* Each card the cards' surface (web-plate) at the page's radius. */}
           <SliderTrack>
             {items.map((item) => (
-              <li key={item.value ?? item.company} className="group/cell web-plate relative overflow-hidden rounded-(--radius)">
+              <li key={item.value ?? item.company} className={cn("group/cell web-plate relative overflow-hidden rounded-(--radius)", item.href && "web-plate-link")}>
                 <ResultCell item={item} />
               </li>
             ))}
@@ -110,7 +110,7 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
           )}
         >
           {items.map((item) => (
-            <li key={item.value ?? item.company} className="group/cell relative">
+            <li key={item.value ?? item.company} className={cn("group/cell relative", item.href && "web-plate-link")}>
               <ResultCell item={item} />
             </li>
           ))}

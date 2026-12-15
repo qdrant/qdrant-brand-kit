@@ -23,5 +23,9 @@ import { HomeRelaunchPage } from "./home-relaunch"
 // and every setting above is HomeRelaunchPage's default or its sections' (design lead, 2026-12-14), so the page passes
 // nothing and has no styles of its own.
 export function HomePage() {
-  return <HomeRelaunchPage />
+  // The hero is abstract (design lead, 2026-12-15): the vector planet alone, in the hero chart's place, with no tabs,
+  // and no dust pattern behind it: pointing at the planet's ring shows a vector in the page's cursor frame instead.
+  // The closing call to action is the Cta's secondary version, the dust pattern the hero had behind it, on the home
+  // only (design lead, 2026-12-15); every other page closes with the dust planet.
+  return <HomeRelaunchPage heroVisual="planet" heroPattern="" ctaBackdrop="dust" />
 }

@@ -1789,19 +1789,13 @@ div:has(> [data-web-header-cell]:first-child) {
   color: var(--web-mark-on-light, var(--web-mark-on-dark));
 }
 
-/* A CTA whose graphic runs to the screen's sides (Home E's, design lead, 2026-12-12): not cropped at the rails, only
+/* A CTA whose graphic runs to the screen's sides (Home E's, design lead, 2026-12-12; every page's dust planet since
+   2026-12-15): not cropped at the rails, only
    at the screen's sides (the section clips sideways) and at the section's top and bottom, so the section grows
    sideways only and keeps its height (a full-screen height tried that day). */
 .web-cta-full > .web-frame-pattern {
   overflow-x: visible;
   overflow-y: clip;
-}
-/* A CTA whose polygon object stays whole (the closing CTA's vector globe, every page's, design lead, 2026-12-14: a
-   polygon object is never cut off; parts of it may hide behind cards): nothing clips it, and it runs on below the
-   section, under the footer, whose cards (later on the page) cover its bottom. */
-.web-cta-whole,
-.web-cta-whole > .web-frame-pattern {
-  overflow: visible;
 }
 /* The footer after a call to action with a graphic (sections/footer.tsx): its cards right at its top, the CTA's own 104px
    under its text holding the room (the home, design lead, 2026-12-12). */

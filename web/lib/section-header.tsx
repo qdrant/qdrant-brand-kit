@@ -38,6 +38,7 @@ export function SectionHeader({
   as: Heading = "h2",
   cell = true,
   superHeading = false,
+  size = "lead",
   className: classNameProp,
 }: {
   kicker?: React.ReactNode
@@ -55,6 +56,9 @@ export function SectionHeader({
   // above it, the sections' gap, instead of 48px, so the headings under it read as its children (web.css,
   // .web-super-heading; design lead, 2026-12-14).
   superHeading?: boolean
+  // The description's size: the 18px lead by default, or the 16px body (the page header's split layout, design lead,
+  // 2026-12-15).
+  size?: "lead" | "body"
   className?: string
 }) {
   const className = cn(superHeading && "web-super-heading", classNameProp)
@@ -84,7 +88,7 @@ export function SectionHeader({
     </p>
   ) : null
   // "\n" inside a paragraph starts a new line (2026-12-11).
-  const leadClass = cn(type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)", typeof description === "string" && description.includes("\n") && "whitespace-pre-line")
+  const leadClass = cn(size === "body" ? type.body : type.lead, "text-pretty", centered && "mx-auto max-w-(--web-measure-centered)", typeof description === "string" && description.includes("\n") && "whitespace-pre-line")
   // A string can mark `code`, **bold** and [links](href) (2026-12-02), and hold more than one paragraph, a blank line
   // between them, each its own paragraph 16px apart (the review, 2026-12-09: until then they ran together).
   const paragraphs = typeof description === "string" ? description.split("\n\n") : null

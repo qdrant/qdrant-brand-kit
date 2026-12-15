@@ -15,6 +15,9 @@ export type ResourceCardsProps = SectionProps & {
   // grid: cards in three columns. list: one resource per row, its facts on the right from md.
   layout?: "grid" | "list"
   header?: HeaderProps
+  // compact: the title one step smaller (the feature row's size: 20, 24 and 32px) and 24px above the cards, for a list
+  // under a page header (Security Incidents' "All Advisories", design lead, 2026-12-15).
+  compact?: boolean
   items: Resource[]
 }
 
@@ -27,6 +30,15 @@ const kinds: Record<string, string> = {
 }
 
 function Tag({ item }: { item: Resource }) {
+  // A status chip: the product tags' pill (.web-tone-tag) in its color family, led by a dot of it (design lead,
+  // 2026-12-15).
+  if (item.chip)
+    return (
+      <span className={cn("web-tone-tag inline-flex w-fit items-center gap-2 rounded-full px-2.5 py-0.5 text-sm font-medium", `web-tone-${item.chip}`)}>
+        <span aria-hidden className="size-1.5 rounded-full bg-(--tone-fg)" />
+        {item.type}
+      </span>
+    )
   return (
     <p className={cn(type.xsmall, "flex flex-wrap items-center gap-x-2 font-mono uppercase")}>
       <span className="text-foreground">{item.type}</span>
@@ -56,7 +68,7 @@ function Facts({ item, className }: { item: Resource; className?: string }) {
 
 // Guides, articles and courses to learn from (2026-11-21): each card says what it is (a tag in mono), its title, a
 // line, and its facts (who wrote it when, or how long it takes and what it includes). The whole card is a link.
-export function ResourceCards({ layout = "grid", header, items, theme, surface, pattern, cardPattern, id, className }: ResourceCardsProps) {
+export function ResourceCards({ layout = "grid", header, compact = false, items, theme, surface, pattern, cardPattern, id, className }: ResourceCardsProps) {
   const action = header?.action ? (
     <LinkButton href={header.action.href} variant="secondary">
       {header.action.label}
@@ -71,9 +83,11 @@ export function ResourceCards({ layout = "grid", header, items, theme, surface, 
       cardPattern={cardPattern}
       id={id}
       className={className}
-      innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
+      innerClassName={cn("flex flex-col", compact ? "gap-6" : "gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)")}
     >
-      {header && (
+      {header && compact ? (
+        <h2 className={cn(heading.row, "text-balance")}>{header.title}</h2>
+      ) : header && (
         <SectionHeader
           layout={action ? "action" : "stacked"}
           kicker={header.kicker}

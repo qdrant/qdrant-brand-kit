@@ -135,6 +135,9 @@ export type Resource = {
   icon?: string
   // Its topic, when the site gives one.
   topic?: string
+  // The type as a status chip instead of the mono tag: the product tags' pill in this color family with a dot of it
+  // (an advisory's "Investigation ongoing" in blue, design lead, 2026-12-15).
+  chip?: import("../lib/tone").Tone
   title: string
   text?: string
   // Facts under it: authors and date, or time and format.
