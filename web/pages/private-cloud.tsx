@@ -37,7 +37,8 @@ export function PrivateCloudPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Corner: a quarter circle in the top-right corner, beside the heading and clear of the diagram under it. */}
+      <Hero pattern={["flow-corner-dust"]}
         layout="centered"
         {...privateHero}
         visual={<PrivateCloudHero />}

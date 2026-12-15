@@ -28,18 +28,18 @@ export type FeatureRowsProps = SectionProps & {
   // "band", no card: the header in a band from the section's top to the rows' space, over headerPattern, the
   // heading on the left, its line and button on the right, aligned to the heading's bottom (design lead, 2026-12-11;
   // the line under the heading and the button alone on the right before). Its button marks the center of a ring
-  // pattern (data-ring-center). "cell": the band as the page's title cell (lib/header-cell.tsx, a page with
-  // HeaderCells; Home D, design lead, 2026-12-11): the heading, line and button laid out as in the band, the cell's
-  // own 64px above them. With "card" and "cell" the heading is a super-heading, 128px above
-  // the rows, whose own headings read as its children (SectionHeader superHeading, design lead, 2026-12-14).
-  closingLayout?: "card" | "band" | "cell"
+  // pattern (data-ring-center). "split", the default (the home, design lead, 2026-12-14; first Home D's title cell,
+  // 2026-12-11): no card, the heading on the left, its line and button on the right, as in the band, with the section's
+  // own space above it. With "card" and "split" the heading is a super-heading, 128px above the rows, whose own
+  // headings read as its children (SectionHeader superHeading, design lead, 2026-12-14).
+  closingLayout?: "card" | "band" | "split"
   headerPattern?: string[]
 }
 
 // Features one per row, text beside media, alternating sides (2026-11-21). Each row's media sits on a plate in a
 // tray: the row's `visual` (a product screen or diagram from web/visuals), or a placeholder until a page supplies
 // one. A row can start with its icon on a tile (never a number); it can carry a tag, labeled points and an id to jump to.
-export function FeatureRows({ header, rows, start = "media-right", closing, closingLayout = "card", headerPattern, theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
+export function FeatureRows({ header, rows, start = "media-right", closing, closingLayout = "split", headerPattern, theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
   return (
     <Section
       theme={theme}
@@ -88,7 +88,7 @@ export function FeatureRows({ header, rows, start = "media-right", closing, clos
           />
         </div>
       )}
-      {header && closing && closingLayout === "cell" && (
+      {header && closing && closingLayout === "split" && (
         <SectionHeader
           superHeading
           layout="split"
@@ -102,8 +102,9 @@ export function FeatureRows({ header, rows, start = "media-right", closing, clos
           }
         />
       )}
-      {(header || closing) && closingLayout === "card" && (
-        // The heading block as a super-heading (web.css, .web-super-heading): on its wrapper, which holds the closing card too.
+      {(header || closing) && !(header && closing && closingLayout !== "card") && (
+        // The heading block as a super-heading (web.css, .web-super-heading): on its wrapper, which holds the closing card
+        // too. Also a heading with no closing, or a closing with no heading, whatever the layout.
         <div
           className={cn(
             header && "web-super-heading",

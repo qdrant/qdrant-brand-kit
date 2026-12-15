@@ -22,9 +22,10 @@ export type TestimonialsProps = SectionProps & {
   // The lead layout's first quote: a card (the default), or an indigo card with the company's logo on a square on the
   // left and the quote on the right (design lead, 2026-12-10, Home A).
   lead?: "card" | "indigo"
-  // The LED wall behind the indigo card's logo: twinkle-dots by default, twinkle-dots-color on Home D (design lead,
-  // 2026-12-11).
-  ledPattern?: string
+  // A pattern behind the indigo card's logo: none by default, the logo on the box's plain tint (the home, design lead,
+  // 2026-12-14); the Home drafts in Visuals keep theirs (the LED wall, twinkle-dots, on Home A, twinkle-dots-color on
+  // Home D, design lead, 2026-12-11; Space on Home C).
+  logoPattern?: string
   // The logo box's own fill under that background: the indigo tint one step over the card's, or the page's own dark,
   // as in the hero (Home C on Space, design lead, 2026-12-12).
   logoSurface?: "tint" | "page"
@@ -116,7 +117,7 @@ const largeQuote = cn(
 
 // What customers and the community say (2026-11-21): real quotes only, each with its person or company as the
 // site shows them. Long quotes are cut to their first full sentence, never reworded.
-export function Testimonials({ layout = "single", lead = "card", ledPattern = "twinkle-dots", logoSurface = "tint", contrast = false, header, quotes, metric, theme, surface, pattern, cardPattern, id, className }: TestimonialsProps) {
+export function Testimonials({ layout = "single", lead = "card", logoPattern, logoSurface = "tint", contrast = false, header, quotes, metric, theme, surface, pattern, cardPattern, id, className }: TestimonialsProps) {
   const headerEl = header ? (
     <SectionHeader
       layout={header.action ? "action" : "stacked"}
@@ -153,11 +154,13 @@ export function Testimonials({ layout = "single", lead = "card", ledPattern = "t
   }
 
   // Proposal (PMM, 2026-12-04, the home relaunch mock): kept through the merge of main, where the design lead
-  // discarded the earlier lead quote proposal (2026-12-03). Needs the design lead's decision.
+  // discarded the earlier lead quote proposal (2026-12-03); the home's since the design lead chose its direction
+  // (2026-12-14). Right after the customer results (Stats), it joins them: the indigo card the cards' gap under the
+  // result cards, as one section (web.css, [data-web-results] + [data-web-lead-quote]; the home, design lead, 2026-12-14).
   if (layout === "lead") {
     const [first, ...rest] = quotes
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
+      <Section data-web-lead-quote="" theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         {headerEl}
         <div className="flex flex-col gap-(--web-card-gap)">
           {first && lead === "indigo" && (
@@ -167,7 +170,7 @@ export function Testimonials({ layout = "single", lead = "card", ledPattern = "t
             // from the card's edges (8px, then 24px, before), is 4:3, 309 by 232px from lg, so the card is 264px tall, as
             // tall as the three quote cards under it at 1440; its tint one step stronger than the card's (--web-quote-logo)
             // so the logo stands out, with no edge, and its corners 4px: the card's 16px less the 16px between them would
-            // be square, so a small curve keeps it soft. Behind the logo, the LED wall's twinkling dots (twinkle-dots).
+            // be square, so a small curve keeps it soft. Nothing behind the logo unless the page sets a pattern (logoPattern).
             <figure
               className={cn(
                 "grid gap-8 rounded-2xl p-4 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12",
@@ -181,7 +184,7 @@ export function Testimonials({ layout = "single", lead = "card", ledPattern = "t
                     logoSurface === "page" && "web-quote-logo-space bg-none! [--tone-bg:var(--background)]"
                   )}
                 >
-                  <PatternLayers ids={[ledPattern]} />
+                  <PatternLayers ids={logoPattern} />
                   {/* The logo at about the size of the cards' logos below but a little larger (48px tall, up to 208px wide), centered in the box
                       (design lead, 2026-12-10; it filled the box before). */}
                   <CompanyMark name={first.company} className="relative h-12 w-auto max-w-52 text-foreground" />

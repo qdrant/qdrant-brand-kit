@@ -20,7 +20,8 @@ export function StartupsPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" {...startupsHero} />
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...startupsHero} />
       <SignupForm
         id="form"
         layout="application"

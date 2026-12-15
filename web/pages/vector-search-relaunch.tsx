@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { builders, deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { blendCta, blendDeploy, blendHero, blendHnsw, blendResearch, blendResults, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
+import { LAYERS, blendCta, blendDeploy, blendHero, blendHnsw, blendResearch, blendResults, buildingBlocks, engineCore, engineLayers, queryCode, searchShapes, searchShapeUseCases, engineTabs, eras, pillars, pillarsHero, research, runCommands, timelineHero, vectorBuilders, vectorCta, vectorHero } from "../content/vector-search-relaunch"
 import { CodePanel } from "../lib/code-panel"
 import { tabClass } from "../lib/tabs"
 import { Cta } from "../sections/cta"
@@ -29,7 +29,6 @@ import {
   GridstoreInAction,
   PipnnInAction,
   ResultsDemo,
-  LAYERS,
   ShapeHero,
   filterDemo,
   hybridDemo,
@@ -99,7 +98,8 @@ export function VectorSearchRelaunchPage() {
   return (
     <Page>
       <Navbar sticky menus={menus} {...navActions} />
-      <Hero
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Swell: one low wave along the section's lower third. */}
+      <Hero pattern={["flow-swell-dust"]}
         {...(version === "blend" ? blendHero : version === "pillars" ? pillarsHero : version === "timeline" ? timelineHero : vectorHero)}
         // Dec 10 (Neil): no Docker terminal on Blended, it drives open source over Cloud. Text only: the node-graph hero
         // proposal is off the page (Meina, Dec 10).

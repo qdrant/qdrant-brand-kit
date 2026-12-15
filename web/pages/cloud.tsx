@@ -59,7 +59,8 @@ export function CloudPage() {
     <Page>
       <Navbar menus={menus} {...navActions} />
       {/* Daniel (2026-12-10): no product screen above the fold; the marketplaces lead the proof row instead. */}
-      <Hero
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Orbit: a level ring around the centered heading. */}
+      <Hero pattern={["flow-orbit-dust"]}
         layout="centered"
         {...cloudPageHero}
         trust={[

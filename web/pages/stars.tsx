@@ -27,7 +27,8 @@ export function StarsPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" {...starsHero} />
+      {/* No dust behind the hero: the galaxy (Spiral) it had left the set, and every other shape is another page's (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...starsHero} />
       <Stats layout="cells" items={starsFigures} />
       <ProfileGrid
         header={{

@@ -45,7 +45,10 @@ export function DustCursor() {
     const move = (e: PointerEvent) => {
       pointer.x = e.clientX
       pointer.y = e.clientY
-      pointer.on = e.target instanceof Node && !!root?.contains(e.target)
+      // A visual with a pointer of its own (data-dust-pointer="off", the vector morph's query) takes the pointer: no
+      // frame and no spider over it (2026-12-15).
+      const own = e.target instanceof Element && !!e.target.closest('[data-dust-pointer="off"]')
+      pointer.on = e.target instanceof Node && !!root?.contains(e.target) && !own
       const found =
         e.target instanceof Element
           ? e.target.closest<HTMLElement>(CLICKABLE)
@@ -55,8 +58,8 @@ export function DustCursor() {
         found && root?.contains(found) && !found.closest("[aria-hidden='true']")
           ? found
           : null
-      button = target
-      dustCursor.paused = !!target
+      button = own ? null : target
+      dustCursor.paused = !!target || own
     }
     const leave = () => {
       pointer.on = false

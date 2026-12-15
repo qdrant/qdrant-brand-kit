@@ -26,4 +26,6 @@ export const tabListClass =
   "web-tray inline-flex max-w-full snap-x snap-mandatory scroll-px-9 gap-1 overflow-x-auto overscroll-x-contain rounded-[calc(var(--radius-xl)+4px)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 
 // A row of tabs in a panel's header (a code panel, the benchmark chart, the SDK grid): the header bar with a hairline under it.
-export const tabBarClass = "flex items-center gap-1 overflow-x-auto border-b border-(--web-line) px-2 py-1.5"
+// Where its tabs don't fit (phones) it scrolls sideways with no scrollbar, like a row of tabs on its own.
+export const tabBarClass =
+  "flex items-center gap-1 overflow-x-auto border-b border-(--web-line) px-2 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

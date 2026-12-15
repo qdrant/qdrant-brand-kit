@@ -157,7 +157,7 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, quotes,
             >
               {logo.href ? (
                 <a href={logo.href} aria-label={`${logo.name} case study`} className="absolute inset-0 grid place-items-center px-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) focus-visible:ring-inset">
-                  <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--web-indigo)_16%,transparent),transparent_75%)] opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
+                  <span aria-hidden className="pointer-events-none absolute inset-0 web-glow-bottom opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
                   <ArrowUpRight aria-hidden className="absolute top-3 right-3 size-3.5 text-(--web-link) opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
                   <span className="relative grid place-items-center"><Logo {...logo} /></span>
                 </a>

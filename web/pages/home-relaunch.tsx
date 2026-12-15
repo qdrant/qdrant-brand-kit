@@ -18,7 +18,6 @@ import { FeatureGrid } from "../sections/feature-grid"
 import { FeatureRows } from "../sections/feature-rows"
 import { Footer } from "../sections/footer"
 import { TurboQuantRotate } from "../visuals/diagrams/turboquant-rotate"
-import { ZoneGlobe } from "../visuals/zone-globe"
 import { ZoneGlobePolygon } from "../visuals/zone-globe-polygon"
 import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
@@ -31,7 +30,6 @@ import {
   MultivectorDiagram,
   RerankDiagram,
 } from "../visuals/home"
-import { ComplianceDiagram, MonitoringDiagram, SsoDiagram, TenantsDiagram } from "../visuals/home-bento-diagrams"
 import {
   ComplianceBadgesAll,
   MonitoringSteps,
@@ -52,6 +50,7 @@ import {
 import { type LedPlanetId, PlanetMoment } from "../visuals/moments"
 import { DustPlanet } from "../visuals/dust-planet"
 import { VectorGlobe } from "../visuals/vector-globe"
+import { VectorMorph } from "../visuals/vector-morph"
 import { HeaderCells } from "../lib/header-cell"
 import { Page } from "../lib/page"
 
@@ -92,51 +91,50 @@ const relaunchFooter = {
   })),
 }
 
-// heroPattern: the hero's background, Space with the indigo horizon by default (Home A); Home C passes Space with the
-// haze (design lead, 2026-12-10), Home D the twinkling LED wall (twinkle-dots, design lead, 2026-12-11).
-// heroInteractive: Home A's trials, only there for now: the choices below marked Home A (the proof points were centered
-// under the hero until the design lead put them back on the left, 2026-12-11). The hero chart's interactive version (ShapeHero `interactive`) is on both homes since
-// 2026-12-11.
-// bandPattern, ctaPattern: the backgrounds of the Why band and the closing call to action. Home A and D: the twinkling
-// LED wall in the band; Space with the indigo horizon in the CTA on Home A, the LED wall on Home D. Home C: nothing in
-// the band and its hero's Space, haze in the CTA, in the hero's indigo and inside the rails (design lead, 2026-12-11;
-// teal in the CTA before). No background behind the Enterprise bento on any home (design lead, 2026-12-11; Space, glow
-// under glass cards on Home A and the haze on Home C, tried that day).
+// The home page (pages/home.tsx) passes nothing: every default below is the home's (design lead, 2026-12-14). The
+// settings are the Home drafts' in the studio's Visuals (studio/app/visuals/home-*), so each keeps its own look; the
+// sections' own defaults (the bento's graphics, the lead quote under the results, the plain logo box) are shared.
+// heroPattern: the hero's background, the Hero's own by default (the vector flow in dust); Home A passes Space with the
+// indigo horizon (design lead, 2026-12-10), Home C Space with the haze (design lead, 2026-12-10), Home D the twinkling
+// LED wall (twinkle-dots, design lead, 2026-12-11).
+// ctaPattern: the closing call to action's background, none by default. Space with the indigo horizon on Home A, the LED
+// wall on Home D; Home C: its hero's Space, haze in the CTA, in the hero's indigo (design lead, 2026-12-11; teal in the
+// CTA before). No background behind the Enterprise bento on any home (design lead, 2026-12-11; Space, glow under glass
+// cards on Home A and the haze on Home C, tried that day).
 export function HomeRelaunchPage({
-  heroPattern = "space-horizon",
-  heroInteractive = false,
-  heroChartBare = false,
-  ledPattern = "twinkle-dots",
-  bandPattern = [ledPattern],
-  ctaPattern = heroInteractive ? ["space-horizon"] : undefined,
+  heroPattern,
+  heroGlass = false,
+  ledPattern,
+  ctaPattern,
   footerWordmark,
   headerCells = false,
+  whyBand = false,
   moments,
   ctaPlanet,
   logoPattern = ledPattern,
   quotesContrast = false,
-  securityPattern = heroPattern,
+  securityPattern = "glow-top",
   cellPattern = ledPattern,
   ctaVisual,
-  ctaWhole = false,
-  bentoLook = "polygon",
-  quoteWithResults = false,
+  heroVisual = "chart",
 }: {
   heroPattern?: string
-  heroInteractive?: boolean
-  // The hero chart with no glass cube behind it, the hero's pattern passing behind it (Home E, design lead, 2026-12-12).
-  heroChartBare?: boolean
-  // ledPattern: the page's LED wall, in the band and behind the indigo testimonial's logo; Home D's in the three main
-  // colors (twinkle-dots-color, design lead, 2026-12-11). The footer's wordmark wall keeps its own.
+  // The hero chart on its glass cube, the hero's pattern stopping at it (Homes A, C and D); the home's has none, the
+  // pattern passing behind it (Home E, then the home, design lead, 2026-12-12 and 2026-12-14).
+  heroGlass?: boolean
+  // ledPattern: the page's LED wall, in the title cells and behind the indigo testimonial's logo (Home A's twinkle-dots;
+  // Home D's in the three main colors, twinkle-dots-color, design lead, 2026-12-11). None on the home.
   ledPattern?: string
-  bandPattern?: string[]
   ctaPattern?: string[]
   // footerWordmark: the footer's wordmark band (Footer's wordmark): none on the home; a faint gradient on Home C (design
-  // lead, 2026-12-11).
+  // lead, 2026-12-11), the dust wordmark on Home E.
   footerWordmark?: "dots" | "fade" | "dust" | "none"
-  // headerCells: every section's title in a cell from rail to rail over the page's LED wall, 64px above and under it,
-  // with a line at its bottom (lib/header-cell.tsx; Home D, design lead, 2026-12-11, exploring).
+  // headerCells: every section's title in a cell from rail to rail over the page's LED wall, 64px above and under it
+  // (lib/header-cell.tsx; Home D, design lead, 2026-12-11, exploring; Home E with no pattern).
   headerCells?: boolean
+  // whyBand: the Why Qdrant heading in a band, its rows a section's padding under it (FeatureRows' band; Homes A and C,
+  // design lead, 2026-12-11), in place of the home's super-heading, its rows 128px under it.
+  whyBand?: boolean
   // Visual moments (visuals/moments.tsx, design lead, 2026-12-11): supporting graphics, sparse, never over text or a
   // diagram. Home D: the LED Earth and its satellite in the CTA in place of the vector globe. Its LED planets beside the Why band,
   // Deploy and the results, Home A's polygon objects and Home E's dither characters were taken out (design lead,
@@ -145,35 +143,30 @@ export function HomeRelaunchPage({
   // The planet in the closing call to action, where Home A has the vector globe, in the same place (Home C's haze
   // planet, design lead, 2026-12-12). Home D's LED Earth comes with its moments.
   ctaPlanet?: LedPlanetId
-  // The background behind the lead testimonial's logo: the page's LED wall, or on Home C Space, its star field on the
-  // page's dark, as in its hero, with no haze (design lead, 2026-12-12; Space, haze, its hero's, and Space over the
-  // box's indigo, earlier that day).
+  // The background behind the lead testimonial's logo: none on the home, the page's LED wall on Homes A and D, or on
+  // Home C Space, its star field on the page's dark, as in its hero, with no haze (design lead, 2026-12-12; Space, haze,
+  // its hero's, and Space over the box's indigo, earlier that day).
   logoPattern?: string
   // The lead testimonial flat, in one low-contrast indigo in each theme (Home C, design lead, 2026-12-12).
   quotesContrast?: boolean
   // A pattern at the top of the enterprise bento's Security tile, behind its providers, faded out before its heading:
-  // the hero's own by default, so the hero's background shows again down the page (Homes A, D and E, design lead,
-  // 2026-12-12); Home C passes Depth haze (design lead, 2026-12-12), and Home B "" for none, its providers drawn as a
-  // diagram on the plain card (design lead, 2026-12-12).
+  // the website's layered glow from the top on the home by default (patterns/glow.tsx, design lead, 2026-12-14; Space's
+  // indigo horizon before, which Home A and the Dec 14 draft keep); the hero's own on Homes D and E
+  // (design lead, 2026-12-12), so the hero's background shows again down the page; Home C passes Depth haze (design
+  // lead, 2026-12-12).
   securityPattern?: string
-  // The pattern in the section titles' cells (headerCells), the page's LED wall by default; "" for the cells with no
-  // pattern (Home E, design lead, 2026-12-12). logoPattern "" likewise leaves the testimonial's logo box plain.
+  // The pattern in the section titles' cells (headerCells), the page's LED wall; none on Home E.
   cellPattern?: string
-  // "none": no globe or planet in the closing call to action, its background the visual (Home E's vector orbit,
-  // design lead, 2026-12-12). "dust-planet": the vector planet in the Planet ring's dust where Home A has its vector
-  // globe, the text aligned left as on Home A (Home E, design lead, 2026-12-12).
-  ctaVisual?: "none" | "dust-planet"
-  // The closing call to action's own graphic, the vector globe whole, as every page has it (the home, design lead,
-  // 2026-12-14; sections/cta.tsx, CtaGlobe), in place of the drafts' cropped globe or planets.
-  ctaWhole?: boolean
-  // The Enterprise bento's small visuals: in Home A's polygon style, or drawn with the diagram system (Home B, design
-  // lead, 2026-12-12; in dust, then in the diagrams' colors on the same HTML parts, earlier that day;
-  // visuals/home-bento-diagrams.tsx), where its Resilience globe stays in dust, the particles of the hero flow and the
-  // CTA planet.
-  bentoLook?: "polygon" | "diagram"
-  // The lead quote (the Telekom indigo card) as part of the results section: no space of its own between them, the
-  // cards' gap under the result cards, as one more card under the results heading (the home, design lead, 2026-12-14).
-  quoteWithResults?: boolean
+  // The closing call to action's graphic. By default the Cta's own, the vector globe whole (sections/cta.tsx, CtaGlobe;
+  // the home, design lead, 2026-12-14). "globe": Home A's, the same globe cropped at the section's bottom (design lead,
+  // 2026-12-10). "none": no globe or planet, its background the visual (Home E's vector orbit, design lead, 2026-12-12).
+  // "dust-planet": the vector planet in the Planet ring's dust where Home A has its vector globe, the text aligned left as
+  // on Home A (Home E, design lead, 2026-12-12).
+  ctaVisual?: "none" | "dust-planet" | "globe"
+  // The hero's visual: the hero chart by default (the home); "morph", the vector morph in its place and frame, the same
+  // points as a ringed planet, a cluster map and quantized storage (visuals/vector-morph.tsx; Home B, design lead,
+  // 2026-12-15, from the hero lab's Vector Morph).
+  heroVisual?: "chart" | "morph"
 } = {}) {
   // Every diagram card in the feature rows the same height from lg, each centered in it, and the square compression
   // diagram set to that height (design lead, 2026-12-10, Home A; on every home since 2026-12-11, when Home C kept each
@@ -237,13 +230,11 @@ export function HomeRelaunchPage({
       // 2026-12-10 on Home A, 2026-12-11 on Home C too).
       data-web-rails="wide"
     >
-      <HeaderCells pattern={headerCells ? [cellPattern].filter(Boolean) : undefined}>
+      <HeaderCells pattern={headerCells ? (cellPattern ? [cellPattern] : []) : undefined}>
         <Navbar sticky menus={relaunchMenus} {...navActions} />
         <Hero
           layout="split"
-          // Space with an indigo horizon at the bottom, from the design lead's reference (2026-12-10), so the content
-          // above stays clear; the stars thin out where the content sits. Home C swaps the horizon for the haze.
-          pattern={[heroPattern]}
+          pattern={heroPattern ? [heroPattern] : undefined}
           {...relaunchHero}
           trust={relaunchHero.trust.map((t, i) =>
             i === 0
@@ -255,7 +246,7 @@ export function HomeRelaunchPage({
           beam="prompt"
           // The interactive chart on both homes: the three.js cube, its pulse, the glass frame, the framed tabs and the
           // code window (design lead, 2026-12-11; Home A only before).
-          visual={<ShapeHero shape="hexagon" interactive bare={heroChartBare} />}
+          visual={heroVisual === "morph" ? <VectorMorph /> : <ShapeHero shape="hexagon" interactive bare={!heroGlass} />}
           visualFrame="none"
           // Home C's spacing on every home (design lead, 2026-12-11): from lg, 40px above the hero's content and 72px under
           // it, so the customer logos under it come up into the first screen, and the proof points from the left, 48px
@@ -267,11 +258,9 @@ export function HomeRelaunchPage({
         <FeatureRows
           header={{ title: relaunchWhy.title }}
           closing={relaunchWhy.closing}
-          // No card: the heading on the left, its line and button on the right, over the LED wall with LEDs twinkling at
-          // random (design lead, 2026-12-10, Home A; Home D too; Home C with none since 2026-12-11, the vector planet's
-          // own ring before).
-          closingLayout={headerCells ? "cell" : "band"}
-          headerPattern={bandPattern}
+          // The heading on the left, its line and button on the right, as a super-heading (FeatureRows' split, its
+          // default; design lead, 2026-12-14); Homes A and C keep their band (design lead, 2026-12-11).
+          closingLayout={whyBand ? "band" : undefined}
           rows={relaunchWhy.rows.map((row, i) => ({
             ...row,
             visual: whyVisuals[i],
@@ -294,33 +283,19 @@ export function HomeRelaunchPage({
             description: relaunchEnterprise.description,
             action: relaunchEnterprise.action,
           }}
-          // The SSO providers on an arc at the tile's top, its text at the bottom (design lead, 2026-12-11); on Home A
-          // the arc is a bridge's truss in the polygon style (design lead, 2026-12-12).
-          list={{ ...relaunchEnterprise.security, visual: bentoLook === "diagram" ? <SsoDiagram /> : <SsoProviders bridge={heroInteractive} />, visualFirst: true, pattern: securityPattern, patternHold: securityPattern === heroPattern || securityPattern === "space-horizon" ? 60 : undefined }}
+          // The SSO providers on an arc at the tile's top, its text at the bottom (design lead, 2026-12-11), the arc a
+          // bridge's truss in the polygon style (design lead, 2026-12-12). The tiles' graphics are Home A's, the
+          // polygon style, on the home and every draft (design lead, 2026-12-14).
+          list={{ ...relaunchEnterprise.security, visual: <SsoProviders />, visualFirst: true, pattern: securityPattern, patternHold: securityPattern === heroPattern || securityPattern === "space-horizon" ? 60 : undefined }}
           tiles={relaunchEnterprise.tiles.map((tile, i) => ({
             ...tile,
             visual: [
-              bentoLook === "diagram" ? <TenantsDiagram key="tenants" /> : <TenantKeys key="tenants" />,
-              // Home A: an indigo glow in its top-right corner, to balance the Security tile's (design lead, 2026-12-12).
-              bentoLook === "diagram" ? (
-                <ComplianceDiagram key="compliance" />
-              ) : (
-                <ComplianceBadgesAll key="compliance" glow={heroInteractive} />
-              ),
-              bentoLook === "diagram" ? (
-                <MonitoringDiagram key="monitoring" />
-              ) : (
-                <MonitoringSteps key="monitoring" deep={heroInteractive} />
-              ),
-              // Home A's polygon style (heroInteractive, Home A's trials): the zones on a large mesh globe cut by the
-              // tile's top and sides (design lead, 2026-12-12); the dotted globe on the other homes.
-              heroInteractive ? (
-                <ZoneGlobePolygon key="zones" look={bentoLook === "diagram" ? "dust" : "mesh"} />
-              ) : (
-                <div key="zones" className="mx-auto w-32 max-w-full">
-                  <ZoneGlobe />
-                </div>
-              ),
+              <TenantKeys key="tenants" />,
+              // An indigo glow in its top-right corner, to balance the Security tile's (design lead, 2026-12-12).
+              <ComplianceBadgesAll key="compliance" />,
+              <MonitoringSteps key="monitoring" />,
+              // The zones on a large mesh globe cut by the tile's top and sides (design lead, 2026-12-12).
+              <ZoneGlobePolygon key="zones" />,
             ][i],
           }))}
         />
@@ -331,14 +306,15 @@ export function HomeRelaunchPage({
           layout="slider"
           header={{ title: relaunchResults.title }}
           items={relaunchResults.cards}
-          className={quoteWithResults ? "web-quote-with-results" : undefined}
         />
         {/* The lead quote in the indigo card, on every home (design lead, 2026-12-12: Home C like Home A and D; a plain
-            card on Home C before), the logo on the LED wall, or on Home C on Space's star field. */}
+            card on Home C before), right under the result cards (Testimonials joins the results before it; the home,
+            design lead, 2026-12-14). Its logo on the box's plain tint, on the LED wall on Homes A and D, or on Home C on
+            Space's star field. */}
         <Testimonials
           layout="lead"
           lead="indigo"
-          ledPattern={logoPattern}
+          logoPattern={logoPattern}
           logoSurface={logoPattern === "space" ? "page" : "tint"}
           contrast={quotesContrast}
           quotes={relaunchQuotes}
@@ -353,10 +329,10 @@ export function HomeRelaunchPage({
         // Home E: the planet isn't cropped at the rails, only at the screen's sides and the section's top and bottom, so
         // more of it shows; the section keeps its height (web.css, .web-cta-full; design lead, 2026-12-12).
         className={ctaVisual === "dust-planet" ? "web-cta-full" : undefined}
-        // The home (ctaWhole) takes the CTA's own graphic, the vector globe whole (sections/cta.tsx, CtaGlobe; every
-        // page's since 2026-12-14); the drafts keep theirs.
+        // The CTA's own graphic by default, the vector globe whole (sections/cta.tsx, CtaGlobe; every page's since
+        // 2026-12-14); the drafts keep theirs.
         visual={
-          ctaVisual === "none" ? null : ctaWhole ? undefined : ctaVisual === "dust-planet" ? (
+          ctaVisual === "none" ? null : ctaVisual === "dust-planet" ? (
             // Home E: the dust planet in the CTA's right corner, where Home A has its globe: the sphere about 390px
             // across, its ring running past the rails' right side, in a 1000px by 700px box. 25% larger than first
             // placed, grown toward the bottom right with its top-left edge where it was (its center 39px under the
@@ -386,8 +362,8 @@ export function HomeRelaunchPage({
                     : "top-1 h-[800px] w-[1200px]"
               )}
             />
-          ) : heroInteractive ? (
-            // 800px across (the canvas; the sphere 744px, with 28px around it for the labels), its center 74px inside
+          ) : ctaVisual === "globe" ? (
+            // Home A: 800px across (the canvas; the sphere 744px, with 28px around it for the labels), its center 74px inside
             // the rails' right side, a fifth of its radius, so a little more than its left half shows, the curve of its
             // edge in view; its top 32px under the section's top line, the rest cropped at the bottom (design lead,
             // 2026-12-10; its center 100px past the rails before).

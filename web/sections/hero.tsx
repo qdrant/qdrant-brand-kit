@@ -49,7 +49,9 @@ export type HeroProps = SectionProps & {
 }
 
 // The opening section of a page (2026-11-21): the page's H1 and its main actions, and optionally a media slot,
-// a line to copy, pills and a row of proof points.
+// a line to copy, pills and a row of proof points. Behind it, the home's vector flow in dust (flow-wave-long-dust) unless
+// the page sets its own pattern (the home, design lead, 2026-12-14: dust is the website's pattern family; each page's
+// hero is decided in the page pass).
 export function Hero({
   layout = "centered",
   kicker,
@@ -67,7 +69,7 @@ export function Hero({
   note,
   beam,
   theme,
-  surface, pattern, cardPattern,
+  surface, pattern = ["flow-wave-long-dust"], cardPattern,
   id,
   className,
 }: HeroProps) {

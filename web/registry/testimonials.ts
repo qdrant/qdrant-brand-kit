@@ -1,5 +1,6 @@
 import { Testimonials, type TestimonialsProps } from "../sections/testimonials"
 import { canvaQuote, communityQuotes, telekomResult } from "../content/conversion"
+import { relaunchQuotes } from "../content/home-relaunch"
 import { defineSection } from "./types"
 
 export const testimonials = defineSection<TestimonialsProps>({
@@ -11,9 +12,16 @@ export const testimonials = defineSection<TestimonialsProps>({
   component: Testimonials,
   variants: [
     {
+      id: "lead",
+      name: "Lead quote",
+      description:
+        "The home page: the first quote in the indigo card, its company's logo on the left, the other quotes as cards under it. Right after the results slider it joins it, the cards' gap under the result cards.",
+      props: { layout: "lead", lead: "indigo", quotes: relaunchQuotes },
+    },
+    {
       id: "single",
       name: "Single quote",
-      description: "One large quote, centered, with the company as a text logo (Canva, home).",
+      description: "One large quote, centered, with the company as a text logo (Canva, the qdrant.tech home until 2026-12-14).",
       props: { layout: "single", quotes: [canvaQuote] },
     },
     {
@@ -53,7 +61,9 @@ export const testimonials = defineSection<TestimonialsProps>({
       { part: "Result", note: "Quote and result only: the figure in mono, its label, its line and a link." },
     ],
     props: [
-      { name: "layout", type: '"single" | "wall" | "metric"', note: "The arrangement." },
+      { name: "layout", type: '"lead" | "single" | "wall" | "metric"', note: "The arrangement." },
+      { name: "lead", type: '"card" | "indigo"', note: "Lead only: the first quote on a card, or in the indigo card with the logo." },
+      { name: "logoPattern", type: "string", note: "Lead only: a pattern behind the indigo card's logo; none by default." },
       { name: "quotes", type: "{ quote, name?, role?, company?, handle? }[]", note: "Single and result use the first." },
       { name: "metric", type: "{ value, label, text?, link? }", note: "The result beside the quote." },
       { name: "header", type: "{ kicker?, title, description?, action? }", note: "Optional." },
@@ -65,6 +75,7 @@ export const testimonials = defineSection<TestimonialsProps>({
       label: "Layout",
       kind: "select",
       options: [
+        { value: "lead", label: "Lead quote" },
         { value: "single", label: "Single quote" },
         { value: "wall", label: "Quote wall" },
         { value: "metric", label: "Quote and result" },

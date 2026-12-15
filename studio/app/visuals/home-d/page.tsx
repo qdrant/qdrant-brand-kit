@@ -30,9 +30,10 @@ export default function HomeD() {
       <WebBody />
       {/* The hero chart's three.js cube, pulse and framed tabs, tried here first (design lead, 2026-12-10). */}
       <HomeRelaunchPage
-        heroInteractive
+        heroGlass
         ledPattern="twinkle-dots-color"
         heroPattern="twinkle-dots-color"
+        securityPattern="twinkle-dots-color"
         ctaPattern={["twinkle-dots-color"]}
         moments="planets"
         headerCells

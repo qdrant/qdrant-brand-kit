@@ -324,6 +324,23 @@
   border-color: var(--web-line-hover);
   background-color: var(--web-card-hover);
 }
+/* And it lights from its bottom, as the home's logo and results cards do: the website's glow (.web-glow-bottom, its
+   layers below), faded in under the card's content over 300ms (every clickable card, 2026-12-15, from the home's).
+   Plate isolates the card, so the light sits over its fill and under what it holds. */
+.web-plate-link:not(.web-plate-dashed)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.web-plate-link:not(.web-plate-dashed):hover::before,
+.web-plate-link:not(.web-plate-dashed):focus-visible::before,
+.web-plate-link:not(.web-plate-dashed):focus-within::before {
+  opacity: 1;
+}
 /* A plate for what isn't real yet (a roadmap's planned work, design lead, 2026-12-05): its edge dashed, in the stronger
    line so the dashes read: 4px dashes 8px apart, the spacing scale's steps (a step wider than the browser's dashed
    border, 3px apart, at the design lead's ask that day). A border can't set its gap, so the edge is drawn: the border
@@ -442,13 +459,13 @@ div:has(> [data-web-header-cell]:first-child) {
 [data-web-header-cell] + * {
   margin-top: 0;
 }
-/* The results and the lead quote as one section on the home (design lead, 2026-12-14; pages/home-relaunch.tsx,
-   quoteWithResults): the results section ends at its cards, with no padding under them, and the quote's section starts
+/* The results and a lead quote right after them as one section (the home, design lead, 2026-12-14; Stats slider,
+   Testimonials lead): the results section ends at its cards, with no padding under them, and the quote's section starts
    the cards' gap down, so the quote card sits right under them. */
-section.web-quote-with-results {
+[data-web-results]:has(+ [data-web-lead-quote]) {
   padding-bottom: 0;
 }
-section.web-quote-with-results + section {
+[data-web-results] + [data-web-lead-quote] {
   padding-top: var(--web-card-gap);
 }
 /* Tones (design lead, 2026-11-21): color for icons, in a subtle way. An icon sits on a small tile tinted with its color
@@ -653,7 +670,8 @@ section.web-quote-with-results + section {
 }
 /* The indigo quote card (Testimonials, lead="indigo"): the icon tile's tint at the top, rising evenly to one step of
    indigo above it at the bottom, the logo box's step (--web-quote-logo: 950 on dark, 100 on light), so the light is
-   balanced (design lead, 2026-12-10; the family's color at 22% from a third down, earlier the same day). */
+   balanced (design lead, 2026-12-10; the family's color at 22% from a third down, earlier the same day). A card's
+   surface, not a light: the glow (.web-glow-*) never goes on it (design lead, 2026-12-14). */
 .web-quote-card {
   background-image: linear-gradient(to bottom, transparent, var(--web-quote-logo));
 }
@@ -1059,7 +1077,8 @@ section.web-quote-with-results + section {
   --web-horizon-below: 40;
 }
 /* The indigo fills under Home A's monitoring graph (visuals/home-relaunch.tsx, MonitoringSteps deep; design lead,
-   2026-12-12): the hero's and the CTA's indigo, deeper at the line and blending into the card. Softer on light. */
+   2026-12-12): the hero's and the CTA's indigo, deeper at the line and blending into the card. Softer on light. Drawn
+   for the graph's line, not the glow below (design lead, 2026-12-14). */
 [data-web],
 [data-web] [data-theme="dark"] {
   --web-glow-deep: color-mix(in oklab, var(--qd-color-indigo-600) 40%, transparent);
@@ -1070,6 +1089,52 @@ section.web-quote-with-results + section {
 [data-theme="light"] [data-web] {
   --web-glow-deep: color-mix(in oklab, var(--qd-color-indigo-200) 70%, transparent);
   --web-glow-mid: color-mix(in oklab, var(--qd-color-indigo-100) 35%, transparent);
+}
+/* The glow (design lead, 2026-12-14, after references of rich, layered light: "the gradients feel too basic"): one
+   light in four layers instead of a single fade, so it reads with depth. A wide, deep wash; a smaller body of the
+   accent over it; a bright core right at the edge it comes from; and a thin light rim along that edge, brightest in
+   the middle and gone at the sides, like light catching a glass edge. In the website's indigo; softer on light, where
+   it's pale indigo on the card. The home's bento (the Security tile from the top, the Compliance tile from its
+   corner) and the hover light on the logo and results cards (.web-glow, patterns/glow.tsx). Never on the monitoring
+   graph's fill, drawn for its line (--web-glow-deep), or on the indigo quote card, a card's surface (design lead,
+   2026-12-14). */
+[data-web],
+[data-web] [data-theme="dark"] {
+  --web-glow-wash: color-mix(in oklab, var(--qd-color-indigo-900) 60%, transparent);
+  --web-glow-body: color-mix(in oklab, var(--qd-color-indigo-600) 42%, transparent);
+  --web-glow-core: color-mix(in oklab, var(--qd-color-indigo-400) 55%, transparent);
+  --web-glow-rim: color-mix(in oklab, var(--qd-color-indigo-200) 85%, transparent);
+}
+[data-web][data-theme="light"],
+[data-web] [data-theme="light"],
+[data-theme="light"] [data-web] {
+  --web-glow-wash: color-mix(in oklab, var(--qd-color-indigo-50) 90%, transparent);
+  --web-glow-body: color-mix(in oklab, var(--qd-color-indigo-100) 75%, transparent);
+  --web-glow-core: color-mix(in oklab, var(--qd-color-indigo-200) 70%, transparent);
+  --web-glow-rim: color-mix(in oklab, var(--qd-color-indigo-400) 70%, transparent);
+}
+.web-glow-bottom,
+.web-plate-link:not(.web-plate-dashed)::before {
+  background:
+    linear-gradient(90deg, transparent 8%, var(--web-glow-rim) 50%, transparent 92%) 50% 100% / 100% 1px no-repeat,
+    radial-gradient(36% 18% at 50% 100%, var(--web-glow-core), transparent),
+    radial-gradient(72% 46% at 50% 100%, var(--web-glow-body), transparent),
+    radial-gradient(130% 95% at 50% 100%, var(--web-glow-wash), transparent);
+}
+.web-glow-top {
+  background:
+    linear-gradient(90deg, transparent 8%, var(--web-glow-rim) 50%, transparent 92%) 50% 0 / 100% 1px no-repeat,
+    radial-gradient(36% 18% at 50% 0, var(--web-glow-core), transparent),
+    radial-gradient(72% 46% at 50% 0, var(--web-glow-body), transparent),
+    radial-gradient(130% 95% at 50% 0, var(--web-glow-wash), transparent);
+}
+/* From a corner: the top-right, the rim along the top edge growing toward the corner. */
+.web-glow-corner {
+  background:
+    linear-gradient(90deg, transparent 35%, var(--web-glow-rim)) 0 0 / 100% 1px no-repeat,
+    radial-gradient(28% 34% at 100% 0, var(--web-glow-core), transparent),
+    radial-gradient(60% 70% at 100% 0, var(--web-glow-body), transparent),
+    radial-gradient(110% 120% at 100% 0, var(--web-glow-wash), transparent);
 }
 /* Patterns being explored (web/patterns/explorations, 2026-11-23, not approved): the Pattern Studio looks, at a
    low strength over the card's fill like the depth haze, softer on light. */
@@ -1666,6 +1731,32 @@ section.web-quote-with-results + section {
   background: var(--web-indigo);
   transform-origin: left;
   animation: web-tab-progress linear forwards;
+}
+/* A progress line laid exactly over a hairline (the feature-tabs stack's rows, design lead, 2026-12-15): the line's
+   own 1px, with no margin above it. */
+.web-tab-progress.web-tab-progress--line {
+  height: 1px;
+  margin-top: 0;
+  border-radius: 0;
+}
+/* The feature-tabs stack's axis (its arrow, dashed line and label; design lead, 2026-12-15: "even less contrast"
+   than the secondary text): the label at the faintest gray that still passes AA for its 12px text on the page, 4.7:1 on
+   dark and 4.75:1 on light (the secondary text is 5.9 and 5.4), and the arrow and line, graphics, at 3:1 or more:
+   neutral-600 on dark (3.9:1), neutral-500 on light (3.2:1). */
+[data-web] .web-axis {
+  --web-axis-label: color-mix(in srgb, var(--qd-color-neutral-500) 40%, var(--qd-color-neutral-600));
+  --web-axis-line: var(--qd-color-neutral-600);
+}
+[data-theme="light"] [data-web] .web-axis,
+[data-web][data-theme="light"] .web-axis,
+[data-web] [data-theme="light"] .web-axis {
+  --web-axis-label: color-mix(in srgb, var(--qd-color-neutral-600) 80%, var(--qd-color-neutral-500));
+  --web-axis-line: var(--qd-color-neutral-500);
+}
+/* The axis's dashed line: 4px dashes 6px apart, wider than a dashed border's (design lead, 2026-12-15). */
+.web-axis-dash {
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, var(--web-axis-line) 0 4px, transparent 4px 10px);
 }
 /* (Neil, Dec 11): a countdown, the bar shrinking as the tab's time runs out (FeatureTabs `countdown`). */
 .web-tab-progress--shrink {

@@ -27,7 +27,8 @@ export function RagEvaluationGuidePage() {
   return (
     <Page>
       <Navbar login={navActions.login} start={ragGuideAsk} />
-      <Hero layout="centered" {...ragGuideHero} primary={ragGuideAsk} />
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...ragGuideHero} primary={ragGuideAsk} />
       <SignupForm
         id="form"
         header={{ title: ragGuideForm.title }}

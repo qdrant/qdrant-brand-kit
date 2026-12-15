@@ -26,9 +26,11 @@ export type FeatureTabsProps = SectionProps & {
   // vertical: the list on the left, the media on the right.
   // top (kept 2026-12-01): the titles as a row of tabs on a tray above the media, the active one's text
   // beside them. The app window layout was dropped (design lead, 2026-11-30).
-  // stack (proposal, PMM 2026-12-10, Meina: the engine's layers): the items as a stack of rows on the left (icon, tag in
-  // mono capitals, detail line), the stack itself the tabs; the active row lit in indigo, and its title, text and links
-  // on the right.
+  // stack (proposal, PMM 2026-12-10: the engine's layers): the items as a stack of rows on the left, the stack itself
+  // the tabs, and the active row's title, text and links on the right. Each row is its icon and tag in Mona Sans, with a
+  // hairline above it: the others in the secondary text color, the active one in the text color with its detail line
+  // under it and the progress line along its hairline (design lead, 2026-12-15, from a reference; boxed rows with the
+  // tags in mono capitals before).
   layout?: "vertical" | "top" | "stack"
   // visual (proposal, PMM 2026-12-10, Neil: HNSW at the core, the features built on it): the section's own visual,
   // beside the header from lg, under it on phones. With tabs on top it's the stage: the tags as tabs, then the active
@@ -161,18 +163,21 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
         {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
-                <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
+        {/* The rows 96px from the active row's content, the wider of the side-by-side gaps (design lead, 2026-12-15). */}
+        <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-(--qd-spacing-96)">
           {/* axis (proposal, Neil, Dec 11): an arrow up the stack's side with its label, in the foreground color (Neil, Dec 11 polish: "could be white"), bottom row to top row. */}
-          <div className={cn(axis && "flex items-stretch gap-3")}>
+          <div className={cn(axis && "flex items-stretch gap-6")}>
           {axis && (
-            <div className="flex shrink-0 flex-col items-center gap-1.5 font-mono text-xs uppercase text-foreground">
-              <Icon name="ArrowUp" className="size-4 shrink-0 text-foreground" />
-              <span aria-hidden className="w-px flex-1 bg-foreground" />
-              <span className="rotate-180 whitespace-nowrap [writing-mode:vertical-rl]">{axis}</span>
-              <span aria-hidden className="w-px flex-1 bg-foreground" />
+            <div className="web-axis flex shrink-0 flex-col items-center gap-1.5 font-mono text-xs uppercase">
+              {/* A dashed line, 24px from the rows, all of it faint: the label at the faintest gray that passes AA, the
+                  arrow and line fainter (.web-axis in web.css; design lead, 2026-12-15). */}
+              <Icon name="ArrowUp" className="size-4 shrink-0 text-(--web-axis-line)" />
+              <span aria-hidden className="web-axis-dash flex-1" />
+              <span className="rotate-180 whitespace-nowrap text-(--web-axis-label) [writing-mode:vertical-rl]">{axis}</span>
+              <span aria-hidden className="web-axis-dash flex-1" />
             </div>
           )}
-          <div role="tablist" aria-orientation="vertical" aria-label={header.title} onKeyDown={onArrows} className="flex min-w-0 flex-1 flex-col gap-1.5 font-mono text-xs">
+          <div role="tablist" aria-orientation="vertical" aria-label={header.title} onKeyDown={onArrows} className="flex min-w-0 flex-1 flex-col">
             {items.map((item, i) => {
               const on = i === active
               return (
@@ -184,22 +189,30 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                   aria-controls={panelId}
                   tabIndex={on ? 0 : -1}
                   onClick={() => setActive(i)}
-                  className={cn(
-                    "relative flex w-full items-center gap-3 overflow-hidden rounded-md border px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--web-indigo)",
-                    on ? "border-(--web-indigo) bg-[color-mix(in_oklab,var(--web-indigo)_12%,transparent)]" : "border-(--web-line) hover:border-(--web-indigo)"
-                  )}
+                  className="group relative flex w-full flex-col items-start gap-1.5 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-(--web-indigo)"
                 >
-                  {item.icon && <Icon name={item.icon} className={cn("size-4 shrink-0", on ? "text-(--web-indigo-text)" : "text-muted-foreground")} />}
-                  <span className="w-20 shrink-0 text-foreground uppercase">{item.tag ?? item.title}</span>
-                  {item.detail && <span className="text-muted-foreground">{item.detail}</span>}
-                  {on && playing && <span key={active} aria-hidden className={cn(bar, "absolute inset-x-0 bottom-0 mt-0")} style={{ animationDuration: `${autoplay}ms` }} />}
+                  {/* The row's hairline, and on it, exactly over it, the active row's progress line, full once a row is
+                      picked (design lead, 2026-12-15). */}
+                  <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-(--web-line)" />
+                  {on &&
+                    (playing ? (
+                      <span key={active} aria-hidden className={cn(bar, "web-tab-progress--line absolute inset-x-0 top-0")} style={{ animationDuration: `${autoplay}ms` }} />
+                    ) : (
+                      <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-(--web-indigo)" />
+                    ))}
+                  <span className={cn("flex items-center gap-3 text-base font-medium transition-colors", on ? "text-foreground" : "text-muted-foreground group-hover:text-foreground")}>
+                    {item.icon && <Icon name={item.icon} className={cn("size-4 shrink-0", on ? "text-(--web-indigo-text)" : "text-muted-foreground")} />}
+                    {item.tag ?? item.title}
+                  </span>
+                  {on && item.detail && <span className={cn("text-sm text-muted-foreground", item.icon && "pl-7")}>{item.detail}</span>}
                 </button>
               )
             })}
           </div>
           </div>
           <div id={panelId} role="tabpanel" className="flex flex-col items-start gap-3">
-            <h3 className={heading.card}>{current?.title}</h3>
+            {/* One level over a card title's 20px: 24px, the website's H5 (design lead, 2026-12-15). */}
+            <h3 className={type.h5}>{current?.title}</h3>
             {current?.text && <p className={type.body}>{current.text}</p>}
             {current?.link && (
               <ArrowLink href={current.link.href} className="text-sm">

@@ -28,7 +28,8 @@ export function ObservabilityPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" {...observabilityHero} />
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Lanes, symmetric: three concentric arcs low in the section, under the centered heading. */}
+      <Hero pattern={["flow-lanes-symmetric-dust"]} layout="centered" {...observabilityHero} />
       <FeatureGrid
         header={observabilityWhy.header}
         items={observabilityWhy.items}

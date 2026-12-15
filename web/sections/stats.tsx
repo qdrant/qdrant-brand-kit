@@ -46,7 +46,7 @@ function ResultCell({ item }: { item: StatsProps["items"][number] }) {
   const cell = "flex h-full flex-col gap-6 px-(--web-rail-gap) py-8"
   return item.href ? (
     <a href={item.href} aria-label={item.company} className={cn(cell, "relative outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) focus-visible:ring-inset")}>
-      <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--web-indigo)_16%,transparent),transparent_75%)] opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 web-glow-bottom opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
       <ArrowUpRight aria-hidden className="absolute top-3 right-3 size-3.5 text-(--web-link) opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100" />
       {body}
     </a>
@@ -56,9 +56,11 @@ function ResultCell({ item }: { item: StatsProps["items"][number] }) {
 }
 
 export function Stats({ layout = "cells", header, items, theme, surface, pattern, cardPattern, id, className }: StatsProps) {
+  // The slider's results take a lead quote (Testimonials, lead) right after them into their section (web.css,
+  // [data-web-results]; the home, design lead, 2026-12-14).
   if (layout === "slider")
     return (
-      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min)">
+      <Section data-web-results="" theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min)">
         <Slider>
           {header ? (
             <SectionHeader
@@ -166,6 +168,8 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
               <Plate as="li" key={item.value ?? item.company} interactive={Boolean(item.href)} className="group/card rounded-xl">
                 {item.href ? (
                   <a href={item.href} aria-label={item.company} className="flex h-full flex-col gap-6 p-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)">
+                    {/* The arrow the home's result cards show on hover (ResultCell); Plate gives the light. */}
+                    <ArrowUpRight aria-hidden className="absolute top-3 right-3 size-3.5 text-(--web-link) opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" />
                     {body}
                   </a>
                 ) : (

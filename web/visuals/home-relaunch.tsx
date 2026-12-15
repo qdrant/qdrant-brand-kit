@@ -14,6 +14,7 @@ import { PatternLayers } from "../patterns"
 import { threeVisual } from "../patterns/explorations/three"
 import { MonoImage } from "../lib/mono-image"
 import { ScrambleText } from "../lib/scramble-text"
+import { LAYERS } from "../content/vector-search-relaunch"
 import { tabClass } from "../lib/tabs"
 import { useReducedMotion } from "../lib/use-reduced-motion"
 import { GlassCube3D } from "./glass-cube-3d"
@@ -29,8 +30,8 @@ import { GlassCube3D } from "./glass-cube-3d"
 // - ResultsDemo: search results "in action", one e-commerce thread (electronics) through every row (Daniel's
 //   Composable Homepage Results). Products and stores are made up, for illustration.
 
-// Steps through `count` options every `ms` until the reader picks one.
-function useCycle(count: number, ms: number) {
+// Steps through `count` options every `ms` until the reader picks one. Also the vector morph's views (vector-morph.tsx).
+export function useCycle(count: number, ms: number) {
   const still = useReducedMotion()
   const [index, setIndex] = React.useState(0)
   // A click holds the cycle, but only for the timing it was clicked under: switching Flips back to Auto (a new ms)
@@ -456,14 +457,6 @@ export function ShapeHero({
 // estimate, filterable HNSW with sparse and multivectors, Gridstore since 1.13 with quantization and memory tiers, and
 // the Rust core (blog/vector-space-day-2026-recap). Storage is lit: it is the row this visual sits beside.
 // Exported for the vector search page's stack tabs (feature-tabs layout "stack", Dec 10).
-export const LAYERS = [
-  { icon: "Braces", name: "Query", detail: "Query API: prefetch, fusion, formulas, MMR" },
-  { icon: "Workflow", name: "Execution", detail: "Planner picks the search path by filter cardinality" },
-  { icon: "Network", name: "Indexes", detail: "Filterable HNSW, GPU indexing, sparse vectors, multivectors" },
-  { icon: "HardDrive", name: "Storage", detail: "TurboQuant, Gridstore, memory tiers" },
-  { icon: "Cpu", name: "Rust Core", detail: "The engine, written in Rust" },
-]
-
 export function EngineLayers({ lit = "Storage" }: { lit?: string }) {
   return (
     <ol className="flex w-[480px] max-w-full flex-col gap-1.5 p-4 font-mono text-xs" aria-label="Qdrant's layers, from the query down to the Rust core">
@@ -1030,8 +1023,9 @@ function arcBridge() {
 const softGlass = (stop: "a" | "b") =>
   `color-mix(in oklab, var(--web-frame-tint) calc(var(--web-glass-${stop}) * var(--web-glass-soft)), transparent)`
 
-// bridge: the arc as a bridge's truss, Home A's polygon style (design lead, 2026-12-12).
-export function SsoProviders({ bridge = false }: { bridge?: boolean }) {
+// The arc as a bridge's truss, Home A's polygon style (design lead, 2026-12-12), the only version since 2026-12-14 (a
+// plain hairline arc on the other drafts before).
+export function SsoProviders() {
   // The chips are laid out in the box's own units and scale with it as one drawing (foreignObject), so on a narrow tile
   // they shrink together instead of crowding on a smaller arc.
   // On the elevated surface, neutral (web.css, .web-elevated; design lead, 2026-12-12: the plate with a hairline edge
@@ -1045,27 +1039,25 @@ export function SsoProviders({ bridge = false }: { bridge?: boolean }) {
     { key: "saml", w: 58, node: <span className={name}>SAML</span> },
     { key: "oidc", w: 58, node: <span className={name}>OIDC</span> },
   ]
-  const { w, h, cx, r } = ARC
+  const { w, h } = ARC
   const fade = `ssofade${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
   const bridgeShape = arcBridge()
   const drawing = (
     <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block w-full max-w-[388px]" overflow="visible" role="list" aria-label="Single sign-on providers">
-      {bridge ? (
-        <>
-          <defs>
-            <linearGradient id={`${fade}g`} gradientUnits="userSpaceOnUse" x1="0" y1={BRIDGE_FADE[0]} x2="0" y2={BRIDGE_FADE[1]}>
-              <stop offset="0" stopColor="white" />
-              <stop offset="1" stopColor="white" stopOpacity="0" />
-            </linearGradient>
-            <mask id={fade} maskUnits="userSpaceOnUse" x={-100} y={-50} width={w + 200} height={400}>
-              <rect x={-100} y={-50} width={w + 200} height={400} fill={`url(#${fade}g)`} />
-            </mask>
-            <linearGradient id={`${fade}glass`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" style={{ stopColor: softGlass("a") }} />
-              <stop offset="1" style={{ stopColor: softGlass("b") }} />
-            </linearGradient>
-          </defs>
-          <g mask={`url(#${fade})`}>
+      <defs>
+        <linearGradient id={`${fade}g`} gradientUnits="userSpaceOnUse" x1="0" y1={BRIDGE_FADE[0]} x2="0" y2={BRIDGE_FADE[1]}>
+          <stop offset="0" stopColor="white" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <mask id={fade} maskUnits="userSpaceOnUse" x={-100} y={-50} width={w + 200} height={400}>
+          <rect x={-100} y={-50} width={w + 200} height={400} fill={`url(#${fade}g)`} />
+        </mask>
+        <linearGradient id={`${fade}glass`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={{ stopColor: softGlass("a") }} />
+          <stop offset="1" style={{ stopColor: softGlass("b") }} />
+        </linearGradient>
+      </defs>
+      <g mask={`url(#${fade})`}>
         <path aria-hidden d={bridgeShape.outline} fill={`url(#${fade}glass)`} />
         {bridgeShape.lines.map((d, i) => (
           <path
@@ -1080,18 +1072,7 @@ export function SsoProviders({ bridge = false }: { bridge?: boolean }) {
             vectorEffect="non-scaling-stroke"
           />
         ))}
-          </g>
-        </>
-      ) : (
-        <path
-          aria-hidden
-          d={`M ${cx - r} ${ARC_CY} A ${r} ${r} 0 0 1 ${cx + r} ${ARC_CY}`}
-          fill="none"
-          stroke="var(--web-line)"
-          strokeWidth={1}
-          vectorEffect="non-scaling-stroke"
-        />
-      )}
+      </g>
       {providers.map((p, i) => {
         const x = (ARC_AT[i]!.left / 100) * w
         const y = (ARC_AT[i]!.top / 100) * h
@@ -1117,20 +1098,17 @@ export function SsoProviders({ bridge = false }: { bridge?: boolean }) {
 // truss of triangles between them, and before that day three plain lines gathering at the middle badge). It fills the
 // tile's 128px visual slot and reaches out over its 20px side padding.
 const SEAL_H = 128
-// glow: the Security tile's indigo, Space's horizon coming down from the tile's top, kept to the tile's top-right
-// corner and faded out toward the left and down, under the line (the home, design lead, 2026-12-14: like Security's;
-// a plain radial indigo glow before, Home A, 2026-12-12).
-export function ComplianceBadgesAll({ glow = false }: { glow?: boolean }) {
+// The glow: the website's layered indigo light from the tile's top-right corner, faded out before the tile's text
+// (patterns/glow.tsx, design lead, 2026-12-14; Space's horizon there earlier that day, and a plain radial indigo glow before, Home A, 2026-12-12).
+export function ComplianceBadgesAll() {
   return (
     <div className="relative -mx-5 flex w-[calc(100%+40px)] shrink-0 items-center justify-center" style={{ height: SEAL_H }}>
-      {glow && (
-        <span
-          aria-hidden
-          className="web-tile-pattern pointer-events-none absolute -top-5 right-0 h-[240px] w-full overflow-hidden rounded-tr-xl [mask-image:radial-gradient(70%_90%_at_100%_0%,black_10%,transparent_70%)]"
-        >
-          <PatternLayers ids={["space-horizon"]} />
-        </span>
-      )}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -top-5 right-0 h-[240px] w-full overflow-hidden rounded-tr-xl [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
+      >
+        <PatternLayers ids={["glow-corner"]} />
+      </span>
       <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-px overflow-hidden">
         <span className="absolute inset-0 bg-(--web-scene-label) opacity-28" />
         <span className="web-seal-pulse absolute inset-y-0 w-16" />
@@ -1191,9 +1169,10 @@ function graphPoints(w: number) {
   return { tools, value, compare }
 }
 
-// deep: the fill in the Compliance tile's corner glow's indigo, deeper at the line and blending down (Home A, design
-// lead, 2026-12-12, to balance it with the bento's other indigo; web.css, --web-glow-deep).
-export function MonitoringSteps({ deep = false }: { deep?: boolean }) {
+// The fill in the Compliance tile's corner glow's indigo, deeper at the line and blending down (Home A, design lead,
+// 2026-12-12, to balance it with the bento's other indigo; web.css, --web-glow-deep). Drawn for the line: the website's
+// layered glow never goes here (design lead, 2026-12-14).
+export function MonitoringSteps() {
   const box = React.useRef<HTMLDivElement>(null)
   const [w, setW] = React.useState(388)
   const fill = `obs${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
@@ -1213,18 +1192,9 @@ export function MonitoringSteps({ deep = false }: { deep?: boolean }) {
       <svg aria-hidden viewBox={`0 0 ${w} ${GRAPH_H}`} className="absolute inset-0 size-full overflow-visible">
         <defs>
           <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
-            {deep ? (
-              <>
-                <stop offset="0" style={{ stopColor: "var(--web-glow-deep)" }} />
-                <stop offset="0.35" style={{ stopColor: "var(--web-glow-mid)" }} />
-                <stop offset="0.8" stopColor="var(--web-indigo)" stopOpacity="0" />
-              </>
-            ) : (
-              <>
-                <stop offset="0" stopColor="var(--web-indigo)" stopOpacity="0.14" />
-                <stop offset="1" stopColor="var(--web-indigo)" stopOpacity="0" />
-              </>
-            )}
+            <stop offset="0" style={{ stopColor: "var(--web-glow-deep)" }} />
+            <stop offset="0.35" style={{ stopColor: "var(--web-glow-mid)" }} />
+            <stop offset="0.8" stopColor="var(--web-indigo)" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path

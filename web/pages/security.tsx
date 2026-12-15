@@ -29,7 +29,8 @@ export function SecurityPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" {...securityHero} />
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...securityHero} />
       <ComparisonTable
         layout="matrix"
         header={{ title: securityMatrix.title }}

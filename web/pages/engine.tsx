@@ -33,7 +33,8 @@ export function EnginePage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Lanes, organic: three lanes in one soft wave, showing beside the graph under the heading. */}
+      <Hero pattern={["flow-lanes-dust"]}
         layout="centered"
         {...engineHero}
         visual={<EngineHero />}

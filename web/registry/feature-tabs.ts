@@ -1,5 +1,6 @@
 import { FeatureTabs, type FeatureTabsProps } from "../sections/feature-tabs"
 import { performance } from "../content/sections"
+import { LAYERS, engineCore, engineLayers } from "../content/vector-search-relaunch"
 import { defineSection } from "./types"
 
 export const featureTabs = defineSection<FeatureTabsProps>({
@@ -27,7 +28,17 @@ export const featureTabs = defineSection<FeatureTabsProps>({
       name: "Stack",
       description: "The items as a stack of rows on the left that is itself the tabs, the active one lit; its title, text and links on the right.",
       proposal: "PMM, 2026-12-10 (Meina): the vector search page's engine layers, Query to Rust Core, as a clickable stack that advances on its own (autoplay) until clicked. Each row takes the item's icon, tag and detail.",
-      props: { header: { title: performance.title }, items: performance.items.map((item) => ({ ...item, tag: item.title })), layout: "stack", autoplay: 7500 },
+      // The vector search page's own stack (its draft), since the rows are short tags with an icon and a detail line.
+      props: {
+        header: { title: engineCore.title, description: engineCore.description },
+        axis: engineCore.axis,
+        items: engineLayers.map((layer) => {
+          const row = LAYERS.find((l) => l.name === layer.title)
+          return { tag: layer.title, icon: row?.icon, detail: row?.detail, title: layer.heading, text: layer.text, link: layer.link }
+        }),
+        layout: "stack",
+        autoplay: 7500,
+      },
     },
   ],
   docs: {

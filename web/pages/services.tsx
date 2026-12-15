@@ -22,7 +22,8 @@ export function ServicesPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" {...servicesHero} />
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...servicesHero} />
       <LogoCloud layout="grid" {...servicesPartners} />
       <FeatureGrid
         header={{

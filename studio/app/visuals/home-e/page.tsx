@@ -30,13 +30,8 @@ export default function HomeE() {
       <WebBody />
       {/* The hero chart's three.js cube, pulse and framed tabs, tried here first (design lead, 2026-12-10). */}
       <HomeRelaunchPage
-        heroInteractive
-        heroChartBare
         heroPattern="flow-wave-long-dust"
-        bandPattern={[]}
-        cellPattern=""
-        logoPattern=""
-        ctaPattern={[]}
+        securityPattern="flow-wave-long-dust"
         ctaVisual="dust-planet"
         footerWordmark="dust"
         headerCells

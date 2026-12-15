@@ -78,7 +78,8 @@ export function EdgePage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Helix: two strands twisting across the section, behind the text and the code. */}
+      <Hero pattern={["flow-helix-dust"]}
         layout="split"
         kicker={edgeHero.kicker}
         title={edgeHero.title}

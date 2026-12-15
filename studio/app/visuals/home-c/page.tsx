@@ -21,7 +21,7 @@ export default function HomeC() {
   return (
     <div style={{ "--web-sticky-top": "3rem" } as React.CSSProperties}>
       <WebBody />
-      <HomeRelaunchPage heroPattern="space-haze" bandPattern={[]} ctaPattern={["space-haze"]} ctaPlanet="mars" logoPattern="space" quotesContrast securityPattern="depth-haze" footerWordmark="fade" />
+      <HomeRelaunchPage heroPattern="space-haze" heroGlass whyBand ctaPattern={["space-haze"]} ctaPlanet="mars" logoPattern="space" quotesContrast securityPattern="depth-haze" footerWordmark="fade" />
     </div>
   )
 }

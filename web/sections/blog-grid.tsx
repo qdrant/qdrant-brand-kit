@@ -171,15 +171,19 @@ export function BlogGrid({
       )}
       innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)"
     >
+      {/* A heading that opens the page (the blog's H1) carries the page's stars (data-web-stars), as a hero does; they
+          thin out before the posts (design lead, 2026-12-14). */}
       {header && (
-        <SectionHeader
-          layout={action ? "action" : "stacked"}
-          kicker={header.kicker}
-          title={header.title}
-          description={header.description}
-          actions={action}
-          as={titleAs}
-        />
+        <div data-web-stars={titleAs === "h1" ? "" : undefined}>
+          <SectionHeader
+            layout={action ? "action" : "stacked"}
+            kicker={header.kicker}
+            title={header.title}
+            description={header.description}
+            actions={action}
+            as={titleAs}
+          />
+        </div>
       )}
       {layout === "featured" && featured ? (
         // The newest post beside the next ones, those one under another between hairlines (2026-12-05).

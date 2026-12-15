@@ -40,7 +40,8 @@ export function AboutPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" title={ourStory.title} description={ourStory.description} />
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Cradle: a bowl under the centered heading. */}
+      <Hero pattern={["flow-cradle-dust"]} layout="centered" title={ourStory.title} description={ourStory.description} />
       <FeatureRows
         start="media-left"
         rows={ourStory.chapters.map((chapter, i) => ({

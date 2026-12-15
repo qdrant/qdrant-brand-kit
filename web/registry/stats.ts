@@ -1,5 +1,6 @@
 import { Stats, type StatsProps } from "../sections/stats"
 import { aboutStats } from "../content/about"
+import { relaunchResults } from "../content/home-relaunch"
 import { applications } from "../content/sections"
 import { defineSection } from "./types"
 
@@ -11,11 +12,18 @@ export const stats = defineSection<StatsProps>({
   file: "stats",
   component: Stats,
   variants: [
+    {
+      id: "slider",
+      name: "Results slider",
+      description:
+        "The home page: each customer's result on a card, three in view, sliding with the arrow buttons on the heading's right. A lead quote right after it joins it, the cards' gap under the cards.",
+      props: { layout: "slider", header: { title: relaunchResults.title }, items: relaunchResults.cards },
+    },
     { id: "cells", name: "Cells", description: "The company's figures in a grid of cards (About).", props: { layout: "cells", items: aboutStats } },
     {
       id: "results",
       name: "Customer results",
-      description: "Each customer's result on a plate: company, figure and the line it comes from (home).",
+      description: "Each customer's result on a plate: company, figure and the line it comes from (the qdrant.tech home until 2026-12-14).",
       props: {
         layout: "cards",
         header: { title: applications.title },

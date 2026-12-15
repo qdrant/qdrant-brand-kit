@@ -55,13 +55,13 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "The page is one canvas, in space",
-        text: "Every page floats in space, the home's, at its two ends: a very sparse field of stars in the Planet ring's dust, moving at half the page's scroll, shows over the hero (or the page header) and over the closing call to action and the footer, and thins out between them, star by star, over 640px, so the middle of the page, where people read and compare, is plain. No layer fades the stars out: there are just fewer of them, the further from those sections. The sections that carry them are marked data-web-stars (Hero, PageHeader, Cta's closing layout, Footer), and nothing else is. The pointer's cursor frame, which wraps what it can click, stays on the whole page (Page, web/lib/page.tsx, every page's root; the studio's frames show each section as it sits on a page). A section has no background of its own, so the stars and a page pattern run behind every section; a section that sets a theme or a surface (a raised band) keeps its own. The hero's pattern layer reaches half the hero's height below it, so its pattern carries on behind the next sections, under their cards, and fades out over the lower part of that reach, so a pattern that fills its box (Space) never ends on a hard edge.",
+        text: "Every page floats in space, the home's, at its two ends: a very sparse field of stars in the Planet ring's dust, moving at half the page's scroll, shows over the hero (or the page header) and over the closing call to action and the footer, and thins out between them, star by star, over 640px, so the middle of the page, where people read and compare, is plain. No layer fades the stars out: there are just fewer of them, the further from those sections. The sections that carry them are marked data-web-stars (Hero, PageHeader, Cta's closing layout, Footer, and on pages that open without a hero, the blog's heading and a blog post's title), and nothing else is. The pointer's cursor frame, which wraps what it can click, stays on the whole page (Page, web/lib/page.tsx, every page's root; the studio's frames show each section as it sits on a page). A section has no background of its own, so the stars and a page pattern run behind every section; a section that sets a theme or a surface (a raised band) keeps its own. The hero's pattern layer reaches half the hero's height below it, so its pattern carries on behind the next sections, under their cards, and fades out over the lower part of that reach, so a pattern that fills its box (Space) never ends on a hard edge.",
         decided: "Design lead, 2026-12-14 (from Home E, 2026-12-12; the space on every page and the fade 2026-12-14; the stars only at the page's ends 2026-12-14, behind the whole page until then: motion at the edge of sight slows reading, and none of nine peer sites runs an effect behind the whole page)",
         source: "web/lib/page.tsx, web/visuals/dust-stars.tsx, web/lib/section.tsx, web/styles/web.css",
       },
       {
         title: "Two blocks side by side are 64px apart",
-        text: "Wherever two blocks of content sit side by side from lg (a heading beside its steps, list, form, FAQ or tabs; text beside code, a terminal or a visual; a split heading, its title beside its text; a promo's text beside its cover; a group's title beside its cards; a sidebar beside an article), they're 64px apart, the same in every section, instead of the layout's 24px column gap, which read too tight. Under lg they stack with their own gap. Cards keep their 8px. The exceptions are 96px apart: the contact and sign-up forms from the content beside them, and a blog post's or legal page's text from its contents, the two centered on the page (2026-12-05).",
+        text: "Wherever two blocks of content sit side by side from lg (a heading beside its steps, list, form, FAQ or tabs; text beside code, a terminal or a visual; a split heading, its title beside its text; a promo's text beside its cover; a group's title beside its cards; a sidebar beside an article), they're 64px apart, the same in every section, instead of the layout's 24px column gap, which read too tight. Under lg they stack with their own gap. Cards keep their 8px. The exceptions are 96px apart: the contact and sign-up forms from the content beside them, and a blog post's or legal page's text from its contents, the two centered on the page (2026-12-05), and the stack of feature tabs from its active row's content (2026-12-15).",
         decided: "Design lead, 2026-12-03",
         source: "web/styles/web.css (--web-split-gap)",
       },
@@ -584,6 +584,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/styles/web.css",
       },
       {
+        title: "A lead quote after the results joins them",
+        text: "When the lead quote (Testimonials, lead) comes right after the customers' results (Stats, slider), it's part of their section, as on the home: its indigo card sits the cards' gap (8px) under the result cards, with no section space between them. Its logo sits on the box's plain tint, with no pattern behind it unless the design lead adds one.",
+        decided: "Design lead, 2026-12-14 (the home; the LED wall behind the logo from 2026-12-10)",
+        source: "web/sections/stats.tsx, web/sections/testimonials.tsx, web/styles/web.css",
+      },
+      {
         title: "A window's dots are in the brand's colors",
         text: "The three dots in a window's top bar (code panels, terminals, the browser window) are colored like a Mac's, in the brand's colors: amaranth-500 on the left, the neutral in the middle (neutral-800 on dark, neutral-200 on light) and teal-500 on the right (2026-12-03; all neutral until then). They have a subtle glass, a bit stronger since 2026-12-03: lighter at the top and a hairline highlight.",
         decided: "Design lead, 2026-12-03 (the glass 2026-11-22)",
@@ -683,13 +689,19 @@ export const guidelines: GuidelineGroup[] = [
     rules: [
       {
         title: "Patterns are added by hand, with intent",
-        text: "A pattern is a background behind a section or a surface inside its cards. The design lead adds them one at a time; never add or set one unless he asks. The first is Depth haze (a surface): slow violet haze with sparse stars, at half strength, behind product screens (the Resilience page's capabilities). Patterns are subtle, in the website's variables.",
-        decided: "Design lead, 2026-11-22",
+        text: "A pattern is a background behind a section or a surface inside its cards. The design lead adds them one at a time; never add or set one unless he asks. The first is Depth haze (a surface): slow violet haze with sparse stars, at half strength, behind product screens (the Resilience page's capabilities). Patterns are subtle, in the website's variables. The Hero's default is the home's vector flow in dust (flow-wave-long-dust); every other page with a hero sets its own dust shape (the next rule).",
+        decided: "Design lead, 2026-11-22; the hero's dust flow 2026-12-14",
         source: "web/patterns/",
       },
       {
+        title: "Each page has its own dust shape, task pages none",
+        text: "Every page with a hero has its own dust shape from Visuals, Dust, never two pages the same: the home the stream, Managed Cloud the orbit, Hybrid Cloud the infinity, Private Cloud the corner, Serverless the centered arc, Edge the helix, Resilience the arc, Observability the symmetric lanes, the Vector Search Engine the organic lanes, its draft the swell, About the cradle and Community the planet at its right edge. The Stars hero has none, since the galaxy left the set. A shape must show: not hidden behind the hero's visual, and never behind the heading. Every shape's line has the Stream's weight: its thickness and its particles per length, a shape of two or three strands sharing that weight among them. Pages people come to for a task stay plain, with no dust: Pricing, Security, Services, Partners, the Startup Program, the ad landing pages and the RAG guide, the blog and its posts, contact and every form, the changelog and roadmap, events, customers, integrations, legal pages and the other page-header pages. A new page takes a shape no page uses, or none.",
+        decided: "Design lead, 2026-12-14",
+        source: "web/pages (Hero's pattern), studio/lib/dust.ts",
+      },
+      {
         title: "No light along a hero's horizon",
-        text: "A hero, or a page's opening section, has no band of light across it: no Space pattern with its blue horizon behind it. It sits on the page's stars, as the home's does. The Space pattern stays in the library.",
+        text: "A hero, or a page's opening section, has no band of light across it: no Space pattern with its blue horizon behind it. It sits on the page's stars and its own dust shape, or on the stars alone. The Space pattern stays in the library.",
         decided: "Design lead, 2026-12-14 (the Space pattern on the centered heroes and the Subscribe sign-up from 2026-11-30)",
         source: "web/pages (Hero, Contact on Subscribe)",
       },
@@ -727,6 +739,12 @@ export const guidelines: GuidelineGroup[] = [
         title: "Brand patterns keep their rules",
         text: "A brand pattern bleeds off every edge, violet by default and red only with a yes. Never two patterns, or a pattern with a generated image.",
         source: "brand-assets/patterns/",
+      },
+      {
+        title: "A glow is one light in four layers",
+        text: "A glow on the website is layered, never a single fade: a wide, deep wash of indigo, a smaller body of the accent over it, a bright core right at the edge it comes from, and a thin rim of light along that edge, brightest in the middle and gone at the sides, like light catching a glass edge. It comes from one edge (the top, the bottom) or one corner, in indigo, softer on light. The home's bento (the Security tile from the top, the Compliance tile from its corner) and the hover light on the logo and results cards use it. Never on a graph's fill, which is drawn for its line (Observability's), or on a card's surface (the indigo quote card's tint).",
+        decided: "Design lead, 2026-12-14",
+        source: "web/styles/web.css (.web-glow-*), web/patterns/glow.tsx",
       },
       {
         title: "Effects belong in sections, never in components",

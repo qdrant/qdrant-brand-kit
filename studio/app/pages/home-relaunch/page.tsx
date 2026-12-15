@@ -11,7 +11,7 @@ export default function HomeRelaunch() {
   return (
     <div style={{ "--web-sticky-top": "3rem" } as React.CSSProperties}>
       <WebBody />
-      <HomeRelaunchPage />
+      <HomeRelaunchPage securityPattern="space-horizon" />
     </div>
   )
 }

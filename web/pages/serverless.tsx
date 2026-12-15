@@ -23,7 +23,8 @@ export function ServerlessPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Arc, centered: an arch over the heading, its ends showing beside the tenants under it. */}
+      <Hero pattern={["flow-arc-centered-dust"]}
         layout="centered"
         {...serverlessHero}
         visual={<ServerlessHero />}

@@ -1,5 +1,8 @@
 import { Bento, type BentoProps } from "../sections/bento"
+import { relaunchEnterprise } from "../content/home-relaunch"
 import { composableSearch, enterprise } from "../content/sections"
+import { ComplianceBadgesAll, MonitoringSteps, SsoProviders, TenantKeys } from "../visuals/home-relaunch"
+import { ZoneGlobePolygon } from "../visuals/zone-globe-polygon"
 import { defineSection } from "./types"
 
 export const bento = defineSection<BentoProps>({
@@ -11,9 +14,24 @@ export const bento = defineSection<BentoProps>({
   component: Bento,
   variants: [
     {
+      id: "enterprise",
+      name: "Security and tiles",
+      description:
+        "The home page: the Security tile, its SSO providers on a bridge under Space's indigo horizon, beside four tiles, each with its graphic in Home A's polygon style.",
+      props: {
+        compact: true,
+        header: { title: relaunchEnterprise.title, description: relaunchEnterprise.description, action: relaunchEnterprise.action },
+        list: { ...relaunchEnterprise.security, visual: <SsoProviders />, visualFirst: true, pattern: "space-horizon", patternHold: 60 },
+        tiles: relaunchEnterprise.tiles.map((tile, i) => ({
+          ...tile,
+          visual: [<TenantKeys key="tenants" />, <ComplianceBadgesAll key="compliance" />, <MonitoringSteps key="monitoring" />, <ZoneGlobePolygon key="zones" />][i],
+        })),
+      },
+    },
+    {
       id: "checklist",
       name: "Checklist and tiles",
-      description: "A list of capabilities with three proof tiles (home, Enterprise-ready tooling).",
+      description: "A list of capabilities with three proof tiles (the qdrant.tech home until 2026-12-14, Enterprise-ready tooling).",
       props: {
         header: { title: enterprise.title, description: enterprise.description, action: enterprise.action },
         list: { items: enterprise.list },

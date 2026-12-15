@@ -36,7 +36,8 @@ export function HybridCloudPage() {
       <Navbar menus={menus} {...navActions} />
       {/* Daniel (2026-12-10): the console screen was a lot to take in above the fold, so the hero is text only, and the
           sections follow his order: why, how it connects, what you get, getting started, customers, FAQ. */}
-      <Hero layout="centered" {...hybridHero} />
+      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Infinity: two loops joined, your environment and Qdrant's. */}
+      <Hero pattern={["flow-infinity-dust"]} layout="centered" {...hybridHero} />
       <FeatureGrid
         header={{
           kicker: hybridFeatures.kicker,

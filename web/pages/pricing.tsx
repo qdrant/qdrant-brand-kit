@@ -19,7 +19,8 @@ export function PricingPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <Hero layout="centered" {...pricingHero} />
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" {...pricingHero} />
       <PricingTiers
         layout="grid"
         groups={pricingTiers.groups}

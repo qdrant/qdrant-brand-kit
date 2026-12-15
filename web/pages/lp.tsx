@@ -50,7 +50,8 @@ export function LpPage({ page }: { page: LpPageContent }) {
   return (
     <Page>
       <Navbar login={navActions.login} start={lpStart} />
-      <Hero layout="centered" kicker={page.hero.kicker} title={page.hero.title} description={page.hero.description} primary={lpStart} />
+      {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
+      <Hero pattern={[]} layout="centered" kicker={page.hero.kicker} title={page.hero.title} description={page.hero.description} primary={lpStart} />
       {page.sections.map((s) => {
         if (s.kind === "steps")
           return <Steps key={s.title} layout="row" header={{ kicker: s.kicker, title: s.title }} steps={s.steps} />

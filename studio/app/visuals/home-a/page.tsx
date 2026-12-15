@@ -29,7 +29,7 @@ export default function HomeA() {
     >
       <WebBody />
       {/* The hero chart's three.js cube, pulse and framed tabs, tried here first (design lead, 2026-12-10). */}
-      <HomeRelaunchPage heroInteractive bandPattern={[]} />
+      <HomeRelaunchPage heroPattern="space-horizon" securityPattern="space-horizon" heroGlass ledPattern="twinkle-dots" ctaPattern={["space-horizon"]} ctaVisual="globe" whyBand />
     </div>
   )
 }
