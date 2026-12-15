@@ -58,6 +58,12 @@ export type FeatureTabsProps = SectionProps & {
   // stack layout only. An indigo hairline with an arrowhead runs up beside the stack, from the last row to the first,
   // with this label in mono capitals along it.
   axis?: string
+  // facts (proposal, PMM 2026-12-08, the benchmarks page's featured benchmark): facts in a row of hairline cells
+  // between the heading and the tabs, like a report's setup. Vertical layout only.
+  facts?: Feature[]
+  // spacing (proposal, PMM 2026-12-08): compact is 80px above and below instead of 120px, for a section that opens a
+  // dense page.
+  spacing?: "default" | "compact"
 }
 
 // The active item's media: its visual (a product screen or diagram from web/visuals) on a plate in a tray that hugs
@@ -84,7 +90,7 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // Features as a list on the left that switches the media on the right (2026-11-21). The active item shows its
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
-export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, countdown, stage, next, axis, theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, countdown, stage, next, axis, facts, spacing = "default", theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
   const tabRow = useTabRow()
   const panelId = React.useId()
   const [active, setTab] = React.useState(0)
@@ -306,8 +312,20 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
   }
 
   return (
-    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
+    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing={spacing} id={id} className={className} innerClassName={cn("flex flex-col gap-(--qd-layout-heading-to-content-min)", spacing === "default" && "lg:gap-(--qd-layout-heading-to-content-max)")}>
       {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerAction} layout={headerAction ? "split" : undefined} />)}
+      {/* With facts (the benchmarks page's featured benchmark), phones put the chart first (proposal, PMM 2026-12-15,
+          a benchmark engineer's review: the result shows on landing): the header, the media, the tabs, then the facts, two to a row. */}
+      {facts && facts.length > 0 && (
+        <dl className="web-grid order-last grid-cols-2 lg:order-none lg:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.title} className="flex flex-col gap-1 px-4 py-3 sm:px-6 sm:py-4">
+              <dt className={cn(type.xsmall, "font-mono uppercase")}>{f.title}</dt>
+              <dd className={cn(type.small, "text-foreground")}>{f.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
               <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className={cn("grid grid-cols-1 items-start gap-10 lg:gap-x-(--web-split-gap)", stage ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")}>
         <ul role="tablist" aria-orientation="vertical" className="flex flex-col border-l border-(--web-line)">
           {items.map((item, i) => {
@@ -347,7 +365,9 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
             )
           })}
         </ul>
-        <TabMedia item={stage ? { title: header.title, visual: stage(active) } : items[active]} end />
+        <div className={cn("min-w-0", facts && facts.length > 0 && "order-first lg:order-none")}>
+          <TabMedia item={stage ? { title: header.title, visual: stage(active) } : items[active]} end />
+        </div>
       </div>
       {stepper}
     </Section>
