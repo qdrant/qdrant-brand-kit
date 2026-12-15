@@ -9,7 +9,7 @@ import type { Link } from "./site"
 
 export const conceptNote = {
   tag: "Concept",
-  text: "Benchmarks page concept for the proposal. The OpenSearch and Elasticsearch results are internal and not yet cleared for publication.",
+  text: "Benchmarks page concept for the proposal.",
 }
 
 export const benchmarksHeader = {
@@ -25,9 +25,42 @@ export const benchmarksAnchors: Link[] = [
 
 export const reportHref = "#report/opensearch"
 
-// Featured: Qdrant vs OpenSearch for product search. One section: the setup, then each headline result as a tab that
-// switches the chart beside it.
+// Featured, for launch: the ANN benchmarks (proposal, PMM 2026-12-15). The OpenSearch benchmark and the two
+// Elasticsearch and hybrid search reports aren't cleared yet, so the page features the ANN report until they are
+// (`heldFeatured` and `heldLogItems`, wired back in pages/benchmarks-hub.tsx and pages/benchmarks-site.tsx). One
+// section: the setup under the charts, each headline result a tab that switches the chart beside it. Figures from
+// content/single-node-benchmark.ts, Tables 1, 3 and 5.
 export const featured = {
+  header: {
+    title: "ANN benchmarks: five engines on one server",
+    layout: "stacked" as const,
+    action: { label: "Read the report", href: singleNodeHref } as Link,
+  },
+  facts: [
+    { title: "Datasets", text: "Four public sets, 1M to 10M vectors, 96 to 1,536 dimensions" },
+    { title: "Server", text: "8 vCPU, 32 GiB memory (Azure Standard D8s v3), client on a separate machine" },
+    { title: "Compared with", text: "Elasticsearch, Milvus, Redis, and Weaviate" },
+    { title: "Run", text: "June 15, 2024, with the engine versions of that date" },
+  ] as Feature[],
+  results: [
+    {
+      title: "Most requests per second at 0.95 precision on all four datasets",
+      text: "710 to 1,502 requests per second with 100 parallel clients, 1.1 to 1.6x the next engine. Each engine ran several configurations; the chart joins each one's best at every precision.",
+    },
+    {
+      title: "Lowest single-client latency on two of four datasets",
+      text: "Mean latency at precision 0.95 or higher: 1.64 ms on dbpedia-openai-1M and 5.36 ms on gist-960, the lowest of the five. Redis was lowest on deep-image-96 and glove-100.",
+    },
+    {
+      title: "10M vectors indexed in 11 minutes, against 5.1 hours for Elasticsearch",
+      text: "Upload and indexing time for the fastest configuration that reaches precision 0.95. Qdrant indexed fastest on deep-image-96 and gist-960, and Milvus on dbpedia-openai-1M and glove-100.",
+    },
+  ] as Feature[],
+}
+
+// Held until cleared (PMM 2026-12-15): Qdrant vs OpenSearch for product search, the featured benchmark once it's
+// cleared. One section: the setup, then each headline result as a tab that switches the chart beside it.
+export const heldFeatured = {
   header: {
     title: "Qdrant vs OpenSearch for filtered search",
     // The report button under the title, not pinned beside it (product marketing lead, 2026-12-15).
@@ -160,27 +193,6 @@ export const benchmarkLog = {
   },
   items: [
     {
-      name: "Qdrant vs OpenSearch",
-      // Leads with the featured section's first result and chart, QPS vs p99 (2026-12-15, product marketing lead).
-      hero: { stat: "1.7x", label: "the QPS of OpenSearch with p99 latency under 150 ms", caption: "QPS served vs p99 latency", chart: { kind: "curves", xLabel: "p99 ms, log", yLabel: "QPS", logX: true, xTicks: [10, 100, 1000], yTicks: [0, 600, 1200], series: ["Qdrant", "OpenSearch"].map((e) => ({ name: e, qdrant: e === "Qdrant", points: trafficRows.filter((r) => r.engine === e).map((r) => ({ x: r.p99, y: r.served, hollow: r.served < r.sent * 0.98 })) })) } },
-      title: "Filtered product search on 10M products: 1.7x the QPS of OpenSearch with p99 under 150 ms, and 13x lower p99 at the slowest filter",
-      meta: "Report · 12/26",
-      href: reportHref,
-      facets: { industry: ["Filtered search"], comparison: ["Other engines"], source: ["Qdrant"], format: ["Report"] },
-      detail: {
-        summary: "Qdrant and OpenSearch on product search with real shopping queries, both tuned to 95% recall@10 and run one at a time on the same server. Covers filtered latency, throughput, cost, freshness under price updates, hybrid search quality and indexing, including where OpenSearch comes out ahead.",
-        facts: [
-          fact("Result", "1,000 vs 600 QPS under 150 ms p99; p99 4.8 to 17 ms vs 25 to 225 ms across 12 filters"),
-          fact("Compared with", "OpenSearch 3.10.1"),
-          fact("Dataset", "10M Amazon products, Amazon ESCI queries"),
-          fact("Setup", "Qdrant 1.20.3, Hetzner CCX43 (16 vCPU, 64 GB RAM)"),
-          fact("Run by", "Qdrant"),
-          fact("Date", "December 2 and 3, 2026"),
-        ],
-        source: { label: "Read the report", href: reportHref },
-      },
-    },
-    {
       name: "Sparse query cutting",
       hero: { stat: "1.5 to 2.6x", label: "faster p99 sparse search, with recall@10 at 95% or more", caption: "p99 speedup, recall@10", chart: { kind: "hbars", better: "higher", marker: { value: 1, label: "full query" }, bars: [{ label: "Granite-30M", value: 2.6, display: "2.6x · 96.0%", qdrant: true }, { label: "SparseUp v1", value: 2.5, display: "2.5x · 95.2%", qdrant: true }, { label: "SlideOn", value: 1.7, display: "1.7x · 96.2%", qdrant: true }, { label: "SPLADE", value: 1.5, display: "1.5x · 98.6%", qdrant: true }] } },
       title: "Faster sparse search by cutting low-weight query dimensions, at little cost to relevance",
@@ -199,44 +211,6 @@ export const benchmarkLog = {
         ],
         source: { label: "Read the article", href: "https://qdrant.tech/articles/sparse-query-cutting/" },
       },
-    },
-    {
-      name: "E-commerce search vs Elasticsearch",
-      hero: { stat: "33x", label: "lower p99 latency than Elasticsearch, with higher recall@10", caption: "1.8M products, defaults", chart: { kind: "pairs", series: ["Qdrant", "Elasticsearch"], rows: [{ metric: "p99 latency", better: "lower", a: { value: 3.5, display: "3.5 ms" }, b: { value: 117, display: "117 ms" } }, { metric: "Recall@10", better: "higher", a: { value: 94, display: "94%" }, b: { value: 78, display: "78%" } }] } },
-      title: "1.8M Amazon products: p99 latency 3.5 ms vs 117 ms, and recall@10 94% vs 78% with default settings",
-      meta: "Report · 11/26",
-      href: "#esci-benchmark",
-      facets: { industry: ["Filtered search"], comparison: ["Other engines"], source: ["Qdrant"], format: ["Report"] },
-      detail: {
-        summary: "Qdrant and Elasticsearch on e-commerce search over Amazon products with ESCI queries: latency, filtered search, recall with default settings, and memory.",
-        facts: [
-          fact("Result", "p99 3.5 vs 117 ms; filtered search up to 6x faster; recall@10 94% vs 78% by default; 10 GB vs 16 to 24 GB memory"),
-          fact("Compared with", "Elasticsearch"),
-          fact("Dataset", "1.8M Amazon products, Amazon ESCI queries"),
-          fact("Setup", "In the report"),
-          fact("Run by", "Qdrant"),
-          fact("Date", "November 2026"),
-        ],
-      },
-    },
-    {
-      name: "Hybrid vs dense vs keyword",
-      hero: { stat: "+3.1", label: "nDCG@10 for hybrid over dense search, with no filter", caption: "nDCG@10, no filter", chart: { kind: "hbars", better: "higher", note: "Amazon ESCI, 1.8M products", bars: [{ label: "Hybrid (RRF)", value: 37.27, display: "37.27", qdrant: true }, { label: "BM25", value: 34.25, display: "34.25" }, { label: "Dense", value: 34.17, display: "34.17" }] } },
-      title: "On the same Amazon catalog, hybrid search scores 37.3 nDCG@10 against 34.3 for BM25 and 34.2 for dense, with no filter",
-      meta: "Report · 11/26",
-      href: "#hybrid-esci",
-      facets: { industry: ["Search quality"], comparison: ["Qdrant only"], source: ["Qdrant"], format: ["Report"] },
-      detail: {
-        summary: "Result quality of hybrid, dense and BM25 keyword search on the same Amazon product catalog, with no filter and with brand and color filters.",
-        facts: [
-          fact("Result", "nDCG@10 with no filter: hybrid 37.27, BM25 34.25, dense 34.17; hybrid +3.11 over dense (CI 2.94 to 3.28)"),
-          fact("Compared with", "Qdrant only: BM25 (stemmed), dense (Qwen3), and hybrid with reciprocal rank fusion"),
-          fact("Dataset", "1.8M Amazon products, Amazon ESCI queries"),
-          fact("Setup", "In the report"),
-          fact("Run by", "Qdrant"),
-          fact("Date", "November 2026"),
-        ],
-      }
     },
     {
       name: "arXiv 2611.09501",
@@ -342,6 +316,70 @@ export const benchmarkLog = {
     },
   ] as DirectoryItem[],
 }
+
+// Held until cleared (PMM 2026-12-15): log entries for the OpenSearch benchmark and the two reports on the same
+// Amazon catalog. They go back at the top of benchmarkLog.items, in this order, once they're cleared.
+export const heldLogItems = [
+  {
+    name: "Qdrant vs OpenSearch",
+    // Leads with the featured section's first result and chart, QPS vs p99 (2026-12-15, product marketing lead).
+    hero: { stat: "1.7x", label: "the QPS of OpenSearch with p99 latency under 150 ms", caption: "QPS served vs p99 latency", chart: { kind: "curves", xLabel: "p99 ms, log", yLabel: "QPS", logX: true, xTicks: [10, 100, 1000], yTicks: [0, 600, 1200], series: ["Qdrant", "OpenSearch"].map((e) => ({ name: e, qdrant: e === "Qdrant", points: trafficRows.filter((r) => r.engine === e).map((r) => ({ x: r.p99, y: r.served, hollow: r.served < r.sent * 0.98 })) })) } },
+    title: "Filtered product search on 10M products: 1.7x the QPS of OpenSearch with p99 under 150 ms, and 13x lower p99 at the slowest filter",
+    meta: "Report · 12/26",
+    href: reportHref,
+    facets: { industry: ["Filtered search"], comparison: ["Other engines"], source: ["Qdrant"], format: ["Report"] },
+    detail: {
+      summary: "Qdrant and OpenSearch on product search with real shopping queries, both tuned to 95% recall@10 and run one at a time on the same server. Covers filtered latency, throughput, cost, freshness under price updates, hybrid search quality and indexing, including where OpenSearch comes out ahead.",
+      facts: [
+        fact("Result", "1,000 vs 600 QPS under 150 ms p99; p99 4.8 to 17 ms vs 25 to 225 ms across 12 filters"),
+        fact("Compared with", "OpenSearch 3.10.1"),
+        fact("Dataset", "10M Amazon products, Amazon ESCI queries"),
+        fact("Setup", "Qdrant 1.20.3, Hetzner CCX43 (16 vCPU, 64 GB RAM)"),
+        fact("Run by", "Qdrant"),
+        fact("Date", "December 2 and 3, 2026"),
+      ],
+      source: { label: "Read the report", href: reportHref },
+    },
+  },
+  {
+    name: "E-commerce search vs Elasticsearch",
+    hero: { stat: "33x", label: "lower p99 latency than Elasticsearch, with higher recall@10", caption: "1.8M products, defaults", chart: { kind: "pairs", series: ["Qdrant", "Elasticsearch"], rows: [{ metric: "p99 latency", better: "lower", a: { value: 3.5, display: "3.5 ms" }, b: { value: 117, display: "117 ms" } }, { metric: "Recall@10", better: "higher", a: { value: 94, display: "94%" }, b: { value: 78, display: "78%" } }] } },
+    title: "1.8M Amazon products: p99 latency 3.5 ms vs 117 ms, and recall@10 94% vs 78% with default settings",
+    meta: "Report · 11/26",
+    href: "#esci-benchmark",
+    facets: { industry: ["Filtered search"], comparison: ["Other engines"], source: ["Qdrant"], format: ["Report"] },
+    detail: {
+      summary: "Qdrant and Elasticsearch on e-commerce search over Amazon products with ESCI queries: latency, filtered search, recall with default settings, and memory.",
+      facts: [
+        fact("Result", "p99 3.5 vs 117 ms; filtered search up to 6x faster; recall@10 94% vs 78% by default; 10 GB vs 16 to 24 GB memory"),
+        fact("Compared with", "Elasticsearch"),
+        fact("Dataset", "1.8M Amazon products, Amazon ESCI queries"),
+        fact("Setup", "In the report"),
+        fact("Run by", "Qdrant"),
+        fact("Date", "November 2026"),
+      ],
+    },
+  },
+  {
+    name: "Hybrid vs dense vs keyword",
+    hero: { stat: "+3.1", label: "nDCG@10 for hybrid over dense search, with no filter", caption: "nDCG@10, no filter", chart: { kind: "hbars", better: "higher", note: "Amazon ESCI, 1.8M products", bars: [{ label: "Hybrid (RRF)", value: 37.27, display: "37.27", qdrant: true }, { label: "BM25", value: 34.25, display: "34.25" }, { label: "Dense", value: 34.17, display: "34.17" }] } },
+    title: "On the same Amazon catalog, hybrid search scores 37.3 nDCG@10 against 34.3 for BM25 and 34.2 for dense, with no filter",
+    meta: "Report · 11/26",
+    href: "#hybrid-esci",
+    facets: { industry: ["Search quality"], comparison: ["Qdrant only"], source: ["Qdrant"], format: ["Report"] },
+    detail: {
+      summary: "Result quality of hybrid, dense and BM25 keyword search on the same Amazon product catalog, with no filter and with brand and color filters.",
+      facts: [
+        fact("Result", "nDCG@10 with no filter: hybrid 37.27, BM25 34.25, dense 34.17; hybrid +3.11 over dense (CI 2.94 to 3.28)"),
+        fact("Compared with", "Qdrant only: BM25 (stemmed), dense (Qwen3), and hybrid with reciprocal rank fusion"),
+        fact("Dataset", "1.8M Amazon products, Amazon ESCI queries"),
+        fact("Setup", "In the report"),
+        fact("Run by", "Qdrant"),
+        fact("Date", "November 2026"),
+      ],
+    }
+  },
+] as DirectoryItem[]
 
 // Open datasets and tooling, as a plain list (Head of Growth, 2026-12-08: factual, like a Hugging Face listing, no strip of
 // figures), datasets and tooling in two columns (product marketing lead, 2026-12-08). Each row links to its source, named last.

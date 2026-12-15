@@ -5,12 +5,11 @@ import {
   benchmarksHeader,
   closingCta,
   conceptNote,
-  costPanels,
   datasets,
   featured,
-  freshnessPanels,
   logGroups,
 } from "../content/benchmarks-hub"
+import { singleNodeIndexing, singleNodeLatency } from "../content/single-node-benchmark"
 import { footer, menus, navActions } from "../content/site"
 import { AnchorNav } from "../sections/anchor-nav"
 import { AnnouncementBar } from "../sections/announcement-bar"
@@ -22,7 +21,7 @@ import { FilterableIndex } from "../sections/filterable-index"
 import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { PageHeader } from "../sections/page-header"
-import { BarPanels, FilterChart, TrafficChart } from "../visuals/benchmarks-hub"
+import { DatasetBars, FrontierChart } from "../visuals/benchmarks-hub"
 
 // The benchmarks hub concept (local worktree only), rebuilt 2026-12-07 to the "Benchmarks Page Proposal" doc and
 // reworked 2026-12-08 after the product marketing lead's call with the Head of Growth: one featured benchmark above the fold (its setup, then each
@@ -30,11 +29,12 @@ import { BarPanels, FilterChart, TrafficChart } from "../visuals/benchmarks-hub"
 // summary), datasets and tooling as a plain list, the method in the FAQ. No Serverless benchmark for now.
 // Copy in content/benchmarks-hub.ts, charts in visuals/benchmarks-hub.tsx, the report in pages/benchmark-report.tsx.
 export function BenchmarksHubPage() {
+  // For launch the featured benchmark is the ANN report (proposal, PMM 2026-12-15). The OpenSearch benchmark comes back
+  // when it's cleared: heldFeatured, with TrafficChart, FilterChart, and BarPanels over costPanels and freshnessPanels.
   const visuals = [
-    <TrafficChart key="traffic" />,
-    <FilterChart key="filter" />,
-    <BarPanels key="cost" panels={costPanels} label="Bar chart of monthly cost per 1,000 QPS. Under 150 ms p99: Qdrant €276, OpenSearch €460. Under 50 ms p99: Qdrant €460, OpenSearch can't reach it." />,
-    <BarPanels key="fresh" panels={freshnessPanels} label="Bar chart at 200 updates/s. Time until a new price is searchable, p99: Qdrant 0.4 s, OpenSearch 2.4 s. Search p99 during updates: Qdrant 107 ms, OpenSearch 608 ms." />,
+    <FrontierChart key="throughput" />,
+    <DatasetBars key="latency" data={singleNodeLatency} unit="ms" decimals={2} label="Bar charts, one per dataset, of mean latency in ms with one client at precision 0.95 or higher. Qdrant is lowest on dbpedia-openai-1M (1.64) and gist-960 (5.36), Redis on deep-image-96 (2.57) and glove-100 (5.18)." />,
+    <DatasetBars key="indexing" data={singleNodeIndexing} unit="Minutes" decimals={1} flag={{ engine: "Weaviate", note: "Weaviate's time is recorded the same on every dataset, likely an error" }} label="Bar charts, one per dataset, of upload and indexing time in minutes at precision 0.95. On deep-image-96's 10M vectors Qdrant took 11.0 minutes and Elasticsearch 308.4. Milvus was fastest on dbpedia-openai-1M and glove-100." />,
   ]
   return (
     <main data-web data-context="marketing" className="bg-background text-foreground">
