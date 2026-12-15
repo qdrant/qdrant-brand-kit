@@ -7,12 +7,11 @@ import { SceneCanvas, alpha, label, type CanvasScene, type Palette } from "./sce
 import { box, lathe, merge, panel, path, place, sphere, type Part, type V } from "./polygons/kit"
 
 // Hero options for the home page (proposal, PMM 2026-12-14), for the design lead and the reviewers to pick from.
-// Why: Andrey's note on the visual direction thread (#proj-brand-website-refresh, Dec 14), "I don't like that our hero
-// image is a diagram of a compromise": the radar chart reads as a trade-off, one axis up means another down. Each option
+// Why: the CTO's note on the visual direction (2026-12-14): the hero's radar chart reads as a trade-off, one axis up means another down. Each option
 // here shows composable search as something you add to, never trade, in the polygon collection's Lines look
 // (visuals/polygons, design lead 2026-12-11): label-color lines at most 28%, indigo 6px squares for vectors, vector
-// labels in 10px mono. Daniel asked for the original triangle as one of the options; the page passes ShapeHero for it.
-// ponytail: illustrative scenes, not measured; no numbers on them, so nothing to source beyond the stage names (docs:
+// labels in 10px mono. The product marketing lead asked for the original triangle as one of the options; the page passes ShapeHero for it.
+// Illustrative scenes, not measured; no numbers on them, so nothing to source beyond the stage names (docs:
 // hybrid queries, filtering, multivectors, quantization, reranking).
 
 export type HeroOption = "triangle" | "constellation" | "orbits" | "station" | "probe" | "collapse"

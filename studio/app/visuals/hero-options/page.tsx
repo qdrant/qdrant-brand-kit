@@ -5,10 +5,10 @@ import { WebBody } from "@/components/web/web-body"
 
 export const metadata = { title: "Hero options · Visuals · Qdrant Studio" }
 
-// The home hero's options side by side (proposal, PMM 2026-12-14), for review: Daniel's original
-// triangle, and five that show composable search as something you add to rather than trade (Andrey, Dec 14: "a diagram
-// of a compromise"). Not in the Visuals bar; opened by its link. The scenes are in web/visuals/hero-options.tsx.
-// The live hexagon is left out so the six options read as one grid (Meina, Dec 14).
+// The home hero's options side by side (proposal, PMM 2026-12-14), for review: the product marketing lead's original
+// triangle, and five that show composable search as something you add to rather than trade (CTO, 2026-12-14: the
+// radar chart read as a trade-off). Not in the Visuals bar; opened by its link. The scenes are in web/visuals/hero-options.tsx.
+// The live hexagon is left out so the six options read as one grid (a teammate, 2026-12-14).
 // Listed here: a server page can't read data from the client module the scenes live in.
 const HERO_OPTIONS: { id: HeroOption; label: string }[] = [
   { id: "triangle", label: "Triangle" },
