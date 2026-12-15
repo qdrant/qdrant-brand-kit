@@ -31,6 +31,10 @@ export type ArticleProps = SectionProps & {
   tocTitle?: string
   blocks: ProseBlock[]
   share?: Link[]
+  // Proposal (PMM 2026-12-08): paper, for a benchmark report: denser than a post (16px text in a wider column, for
+  // tables and charts), with a way back above the title. A post stays "post".
+  density?: "post" | "paper"
+  back?: Link
 }
 
 // Long-form text from blocks: headings (with ids for the contents), paragraphs, lists, code, a quote and a figure.
@@ -142,6 +146,44 @@ export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock
                 {block.caption && <figcaption className={cn(type.small, "mx-auto text-center")}>{block.caption}</figcaption>}
               </figure>
             )
+          case "table":
+            // Proposal (PMM 2026-12-08): a table of results, its caption above it as in a paper, numbers in mono.
+            return (
+              <figure key={i} className="my-2 flex flex-col gap-3">
+                {block.caption && <figcaption className={type.small}>{block.caption}</figcaption>}
+                <div className="web-plate overflow-x-auto rounded-xl">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-(--web-line)">
+                        {block.head.map((h) => (
+                          <th key={h} scope="col" className="px-4 py-2.5 font-mono text-xs font-normal text-muted-foreground uppercase">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {block.rows.map((row, r) => (
+                        <tr key={r} className="border-b border-(--web-line) last:border-b-0">
+                          {row.map((cell, c) =>
+                            c === 0 ? (
+                              <th key={c} scope="row" className="px-4 py-2.5 font-normal text-foreground">
+                                {cell}
+                              </th>
+                            ) : (
+                              // Figures in mono; a cell that's a sentence stays in the text face.
+                              <td key={c} className={cn("px-4 py-2.5 text-foreground tabular-nums", cell.length <= 24 && "font-mono text-[13px]")}>
+                                {cell}
+                              </td>
+                            )
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </figure>
+            )
         }
       })}
     </div>
@@ -224,6 +266,8 @@ export function Article({
   tocTitle = "On this page",
   blocks,
   share,
+  density = "post",
+  back,
   theme,
   surface,
   pattern,
@@ -246,7 +290,12 @@ export function Article({
       {/* The post's title is a page's H1, so it takes the whole container; text-balance keeps its lines even
           (design lead, 2026-12-02). The prose under it keeps the reading measure. */}
       <header className="flex flex-col gap-6">
-        <h1 className={cn(heading.page, "text-balance")}>
+        {back && (
+          <ArrowLink href={back.href} className="text-sm">
+            {back.label}
+          </ArrowLink>
+        )}
+        <h1 className={cn(density === "paper" ? heading.section : heading.page, "text-balance")}>
           {title}
         </h1>
         {(authors || date) && (
@@ -278,10 +327,10 @@ export function Article({
             lead, 2026-12-02; 600px since 2026-12-03: 680px ran to 86, 640px to 83), and its prose fills the column like its
             code and figures, instead of stopping at the reading measure. */}
         <article
-          className="flex max-w-[600px] min-w-0 flex-col gap-10"
+          className={cn("flex min-w-0 flex-col gap-10", density === "paper" ? "max-w-[760px]" : "max-w-[600px]")}
           style={{ "--web-measure": "none" } as React.CSSProperties}
         >
-          <Prose blocks={blocks} size="lead" />
+          <Prose blocks={blocks} size={density === "paper" ? "body" : "lead"} />
           {share && share.length > 0 && <Share links={share} className="web-rule pt-6" />}
         </article>
         {entries.length > 0 && (

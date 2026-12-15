@@ -22,6 +22,9 @@ export type ProseBlock =
   | { type: "note"; text: string; items?: string[] }
   // A figure: its visual (a diagram from web/visuals, given by the page) or a placeholder; `alt` describes it.
   | { type: "figure"; id?: string; label?: string; caption?: string; alt?: string; visual?: ReactNode }
+  // A table of results (proposal, PMM 2026-12-08: the benchmark report): a header row, then rows of cells; the first
+  // cell of each row is its label. The caption sits above it, as in a paper.
+  | { type: "table"; caption?: string; head: string[]; rows: string[][] }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Page headers
@@ -187,7 +190,45 @@ export type DirectoryItem = {
   text?: string
   tag?: string
   github?: string
+  // Proposal (PMM 2026-12-08): a summary that opens over the page when the card is clicked, the same fields for
+  // every entry, with its source as the way out. Without one the card is a plain link.
+  detail?: DirectoryDetail
+  // Proposal (PMM 2026-12-10, Dillon via Daniel): the one result a developer can read at a glance, shown on the card
+  // in place of its title and at the top of its summary. Only numbers already in the summary's facts.
+  hero?: HeroGraph
 }
+
+export type DirectoryDetail = {
+  summary: string
+  facts: { label: string; value: string }[]
+  // The entry's source; left out while it has no public link yet (`note` says why).
+  source?: Link
+  note?: string
+}
+
+// A hero graph (2026-12-10): a small chart that is the card's picture (Daniel, after clickhouse.com/benchmarks: a
+// different kind of chart per entry), the headline figure, and one line on what it measures. Qdrant (or the change
+// measured) is amaranth, the rest neutral. An entry with no result of its own gets a `panel`: one fact in type, and
+// no figure, so the card shows its title.
+export type HeroGraph = {
+  stat?: string
+  label?: string
+  // The chart's caption, in the tray over it: what it plots and in what unit.
+  caption: string
+  chart: HeroChart
+}
+type Bar = { label: string; value: number; display: string; qdrant?: boolean }
+export type HeroChart =
+  | { kind: "hbars"; better?: "lower" | "higher"; note?: string; log?: boolean; bars: Bar[]; marker?: { value: number; label: string } }
+  | { kind: "vbars"; better: "lower" | "higher"; note?: string; series: { name: string; qdrant?: boolean }[]; groups: { label: string; values: { value: number; display: string }[] }[] }
+  | { kind: "lines"; log?: boolean; unit: string; xFirst: string; xLast: string; ticks: number[]; series: { name: string; qdrant?: boolean; values: number[] }[] }
+  | { kind: "slope"; log?: boolean; before: string; after: string; items: { label: string; before: number; after: number; beforeDisplay: string; afterDisplay: string }[] }
+  | { kind: "pairs"; series: [string, string]; rows: { metric: string; better: "lower" | "higher"; a: { value: number; display: string }; b: { value: number; display: string } }[] }
+  | { kind: "interval"; value: number; low: number; high: number; min: number; max: number; ticks: number[]; valueLabel: string; baseline: string; note: string }
+  | { kind: "waffle"; total: number; columns: number; highlight: number; highlightLabel: string; restLabel: string }
+  | { kind: "blocks"; rows: { label: string; units: number; display: string; qdrant?: boolean }[] }
+  | { kind: "scatter"; xLabel: string; yLabel: string; logX?: boolean; xTicks: number[]; yTicks: number[]; points: { label: string; x: number; y: number; qdrant?: boolean; pos?: "above" | "below" | "left" | "right" }[] }
+  | { kind: "panel"; value: string; note: string }
 
 // ---------------------------------------------------------------------------------------------------------------
 // The integrations directory (/integrations/): its tabs, search field, empty state and every card, with the line the

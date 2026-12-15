@@ -3,6 +3,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 import type { Feature } from "../content/sections"
 import { ArrowLink } from "../lib/arrow-link"
 import { FeaturePoint, FeaturePoints, FeatureTag } from "../lib/feature-parts"
+import { Icon } from "../lib/icon"
 import { Inline } from "../lib/inline"
 import { Plate } from "../lib/plate"
 import { IconTile, toneAt, type Tone } from "../lib/tone"
@@ -18,9 +19,12 @@ export type FeatureGridProps = SectionProps & {
   items: Feature[]
   columns?: 2 | 3 | 4
   // cards: each feature on a plate. cells: features in a hairline grid, no cards.
+  // listing (proposal, PMM 2026-12-08: the benchmarks page's datasets and tooling, "like a list from Hugging Face"):
+  // the features grouped by their tag into columns, each a list of compact rows: a small icon, the name, and one line
+  // of facts (its points, joined by dots). The whole row links to the feature's href.
   // index (kept 2026-12-01): the heading held on the left while the features run down the right as rows of a
   // hairline list, each with its marker, title, text and link on one line, like a spec sheet.
-  appearance?: "cards" | "cells" | "index"
+  appearance?: "cards" | "cells" | "index" | "listing"
   // icon: a Lucide icon on a tinted tile. number: 01, 02… in mono, 40px and light indigo in cards and cells (14px
   // and muted in the index's rows). none: the title alone.
   marker?: "icon" | "number" | "none"
@@ -47,6 +51,59 @@ export function FeatureGrid({
   // An item's title is one step under the section's heading: an H3 under the header, an H2 when the section has
   // none, so the page's headings never skip a level (About's vision and mission, the review, 2026-12-09).
   const ItemHeading = header ? "h3" : "h2"
+  if (appearance === "listing") {
+    const groups = items.reduce<{ tag: string; items: Feature[] }[]>((acc, item) => {
+      const tag = item.tag ?? ""
+      const group = acc.find((g) => g.tag === tag)
+      if (group) group.items.push(item)
+      else acc.push({ tag, items: [item] })
+      return acc
+    }, [])
+    return (
+      <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min)">
+        {header && <SectionHeader layout="stacked" kicker={header.kicker} title={header.title} description={header.description} />}
+        <div className={cn("grid grid-cols-1 gap-10 lg:gap-12", groups.length > 1 && "md:grid-cols-2")}>
+          {groups.map((group) => (
+            <div key={group.tag} className="flex min-w-0 flex-col gap-3">
+              {group.tag && (
+                <ItemHeading className={cn(type.small, "flex items-baseline gap-2 font-medium text-foreground")}>
+                  {group.tag}
+                  <span className="font-mono text-xs font-normal text-muted-foreground tabular-nums">{group.items.length}</span>
+                </ItemHeading>
+              )}
+              <ul className="flex flex-col gap-2">
+                {group.items.map((item) => (
+                  <li key={item.title} className="flex">
+                    <Plate
+                      as={item.href ? "a" : "div"}
+                      href={item.href}
+                      className="group flex flex-1 items-start gap-3 rounded-lg px-4 py-3 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)"
+                    >
+                      <Icon name={item.icon} className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                      <span className="flex min-w-0 flex-col gap-1">
+                        <span className="truncate font-mono text-sm text-foreground group-hover:text-(--web-link)">{item.title}</span>
+                        {item.points && (
+                          <span className={cn(type.xsmall, "flex flex-wrap gap-x-1.5 gap-y-0.5")}>
+                            {item.points.map((pt, i) => (
+                              <span key={pt.text} className="inline-flex gap-1.5">
+                                {i > 0 && <span aria-hidden>·</span>}
+                                {pt.text}
+                              </span>
+                            ))}
+                          </span>
+                        )}
+                      </span>
+                    </Plate>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
   if (appearance === "index") {
     return (
       <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)">

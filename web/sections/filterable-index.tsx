@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { LayoutGrid, List, Search } from "lucide-react"
+import { ChevronLeft, ChevronRight, Info, LayoutGrid, List, Search } from "lucide-react"
 
 import { Button } from "@qdrant/design-system/components/ui/button"
 import { Checkbox } from "@qdrant/design-system/components/ui/checkbox"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@qdrant/design-system/components/ui/dialog"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@qdrant/design-system/components/ui/input-group"
 import { cn } from "@qdrant/design-system/lib/utils"
 
@@ -12,9 +13,13 @@ import { customerLogos } from "../content/customer-logos"
 import type { DirectoryItem, FacetGroup } from "../content/listings"
 import { ASSETS } from "../lib/assets"
 import { CustomerLogo } from "../lib/customer-logo"
+import { HeroChart, HeroStat } from "../lib/hero-graph"
+import { LinkButton } from "../lib/link-button"
 import { MonoImage } from "../lib/mono-image"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
+import { SectionHeader } from "../lib/section-header"
+import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { tabClass, tabListClass } from "../lib/tabs"
 import { useTabRow } from "../lib/use-tab-row"
@@ -30,6 +35,8 @@ function logoHeight(id: string) {
 export type FilterableIndexProps = SectionProps & {
   // grid: the results start as cards; the reader can switch to a list.
   layout?: "grid"
+  // Optional (proposal, PMM 2026-12-07): a heading block over the filters and results, for a directory inside a longer page.
+  header?: HeaderProps
   // The sidebar's title, the filter groups and their options.
   filterTitle?: string
   groups: FacetGroup[]
@@ -49,6 +56,7 @@ type Selection = Record<string, string[]>
 // 2026-11-24). Filtering runs in the browser over the items given:
 // options in one group widen the results (any of them), groups narrow them (all groups).
 export function FilterableIndex({
+  header,
   filterTitle = "Filters",
   groups,
   searchPlaceholder = "Search",
@@ -67,6 +75,8 @@ export function FilterableIndex({
   const [selected, setSelected] = React.useState<Selection>({})
   const [query, setQuery] = React.useState("")
   const [view, setView] = React.useState<"grid" | "list">("grid")
+  // The entry whose summary is open (proposal, PMM 2026-12-08).
+  const [opened, setOpened] = React.useState<DirectoryItem | null>(null)
 
   const results = React.useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -79,6 +89,14 @@ export function FilterableIndex({
   }, [items, query, selected])
 
   const shown = results
+  // The open summary steps through the entries the filters show, in their order, and wraps around (Daniel,
+  // 2026-12-08).
+  const browsable = results.filter((item) => item.detail)
+  const at = opened ? browsable.findIndex((item) => item.href === opened.href) : -1
+  const step = (by: number) => {
+    if (at < 0 || browsable.length < 2) return
+    setOpened(browsable[(at + by + browsable.length) % browsable.length] ?? null)
+  }
   const active = Object.values(selected).reduce((n, v) => n + v.length, 0)
 
   const toggle = (group: string, option: string, on: boolean) => {
@@ -102,6 +120,11 @@ export function FilterableIndex({
       className={cn("overflow-visible", className)}
       innerClassName="grid grid-cols-1 items-start gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12"
     >
+      {header && (
+        <div className="lg:col-span-2">
+          <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />
+        </div>
+      )}
       <aside className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-6">
         <div className="flex items-center justify-between gap-4">
           <h2 className={type.kicker}>{filterTitle}</h2>
@@ -189,13 +212,88 @@ export function FilterableIndex({
           <ul className={cn(view === "grid" ? "grid gap-4 sm:grid-cols-2 xl:grid-cols-3" : "flex flex-col gap-3")}>
             {shown.map((item) => (
               <li key={item.href} className="flex">
-                {item.image ? <DemoCard item={item} view={view} /> : <CustomerCard item={item} view={view} />}
+                {item.detail || item.hero ? (
+                  <BenchmarkCard item={item} view={view} anyHero={items.some((i) => i.hero)} onOpen={() => setOpened(item)} />
+                ) : item.image ? (
+                  <DemoCard item={item} view={view} />
+                ) : (
+                  <CustomerCard item={item} view={view} />
+                )}
               </li>
             ))}
           </ul>
         )}
 
       </div>
+
+      {/* An entry's summary over the page (proposal, PMM 2026-12-08: Daniel and Neil): the same fields for every
+          entry, so results from anywhere read alike, with the source as the way out. */}
+      <Dialog open={opened !== null} onOpenChange={(open) => !open && setOpened(null)}>
+        <DialogContent
+          className="max-h-[calc(100dvh-2rem)] gap-6 overflow-y-auto p-6 text-left sm:max-w-2xl md:p-8"
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") step(1)
+            if (e.key === "ArrowLeft") step(-1)
+          }}
+        >
+          {opened?.detail && (
+            <>
+              <DialogHeader className="gap-3 pr-8">
+                <p className={cn(type.xsmall, "font-mono uppercase")}>
+                  {[opened.facets.industry?.[0], opened.meta].filter(Boolean).join(" · ")}
+                </p>
+                <DialogTitle className={cn(heading.card, "text-xl")}>{opened.name}</DialogTitle>
+                <DialogDescription className={cn(type.body, "text-foreground")}>{opened.title}</DialogDescription>
+              </DialogHeader>
+              {opened.hero && (
+                <div className="grid gap-5 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:items-center">
+                  <HeroChart hero={opened.hero} />
+                  <HeroStat hero={opened.hero} size="dialog" />
+                </div>
+              )}
+              <p className={cn(type.body, "text-foreground/85")}>{opened.detail.summary}</p>
+              <dl className="grid grid-cols-1 border-t border-l border-(--web-line) sm:grid-cols-2">
+                {opened.detail.facts.map((f) => (
+                  <div key={f.label} className="flex flex-col gap-1 border-r border-b border-(--web-line) px-4 py-3">
+                    <dt className={cn(type.xsmall, "font-mono uppercase")}>{f.label}</dt>
+                    <dd className={cn(type.small, "text-foreground")}>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {opened.detail.note && (
+                <p className={cn(type.small, "flex items-start gap-2")}>
+                  <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-(--web-indigo)" />
+                  {opened.detail.note}
+                </p>
+              )}
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-(--web-line) pt-5">
+                {browsable.length > 1 ? (
+                  <div className="flex items-center gap-2">
+                    <Button variant="ghost" size="icon-sm" aria-label="Previous benchmark" onClick={() => step(-1)}>
+                      <ChevronLeft />
+                    </Button>
+                    <span className={cn(type.xsmall, "min-w-14 text-center font-mono tabular-nums")} aria-live="polite">
+                      {at + 1} of {browsable.length}
+                    </span>
+                    <Button variant="ghost" size="icon-sm" aria-label="Next benchmark" onClick={() => step(1)}>
+                      <ChevronRight />
+                    </Button>
+                  </div>
+                ) : (
+                  <span />
+                )}
+                {opened.detail.source ? (
+                  <LinkButton href={opened.detail.source.href} variant="secondary" className="shrink-0" onClick={() => setOpened(null)}>
+                    {opened.detail.source.label}
+                  </LinkButton>
+                ) : (
+                  <span className={type.xsmall}>No public link yet</span>
+                )}
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </Section>
   )
 }
@@ -237,6 +335,47 @@ function CustomerCard({ item, view }: { item: DirectoryItem; view: "grid" | "lis
       </h3>
       <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>
         {tag && <span className="font-mono uppercase">{tag}</span>}
+        {item.meta && <span className="ml-auto">{item.meta}</span>}
+      </div>
+    </Plate>
+  )
+}
+
+// A benchmark's card (proposal, PMM 2026-12-10, the benchmarks page: Dillon via Daniel, after clickhouse.com/benchmarks):
+// a small chart as the card's picture, the entry's name, then its headline figure and one line on what it measures;
+// the title moves to the summary. A card with a summary is a button that opens it; without one it links to its source.
+// An entry with no figure keeps its title, quieter when the list has charts.
+function BenchmarkCard({ item, view, anyHero, onOpen }: { item: DirectoryItem; view: "grid" | "list"; anyHero: boolean; onOpen: () => void }) {
+  return (
+    <Plate
+      {...(item.detail
+        ? { as: "button" as const, type: "button" as const, "aria-haspopup": "dialog" as const, onClick: onOpen }
+        : { as: "a" as const, href: item.href })}
+      className={cn(
+        "group flex flex-1 rounded-xl text-left outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color)",
+        view === "grid" ? "flex-col gap-4 p-5" : "flex-col gap-2 p-5 md:flex-row md:items-center md:gap-6"
+      )}
+    >
+      {item.hero && view === "grid" && <HeroChart hero={item.hero} />}
+      <span className={cn("font-display font-medium tracking-tight text-foreground", item.hero && view === "grid" ? "text-base" : "text-lg", view === "list" && "md:w-44 md:shrink-0")}>
+        {item.name}
+      </span>
+      {/* With a hero graph (proposal, PMM 2026-12-10) the card leads with its chart, then the figure and its
+          line; the title moves to the summary. An entry with no figure keeps its title, quieter. */}
+      {item.hero?.stat && view === "grid" ? (
+        <HeroStat hero={item.hero} className="flex-1" />
+      ) : item.hero?.stat ? (
+        <p className="flex flex-1 items-baseline gap-3">
+          <span className="font-display text-2xl font-medium tracking-tight text-foreground group-hover:text-(--web-link)">{item.hero.stat}</span>
+          <span className={cn(type.small, "text-foreground/85")}>{item.hero.label}</span>
+        </p>
+      ) : (
+        <h3 className={cn(heading.card, "flex-1 text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", (view === "list" || anyHero) && "text-(length:--qd-font-size-16) text-muted-foreground")}>
+          {item.title}
+        </h3>
+      )}
+      <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, "text-foreground/70", view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>
+        {item.facets.industry?.[0] && <span className="font-mono uppercase">{item.facets.industry[0]}</span>}
         {item.meta && <span className="ml-auto">{item.meta}</span>}
       </div>
     </Plate>
