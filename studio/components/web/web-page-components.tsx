@@ -11,12 +11,12 @@ const lazy = <M,>(load: () => Promise<M>, pick: (m: M) => React.ComponentType): 
 
 export const webPageComponents: Record<string, Page> = {
   home: lazy(
-    () => import("@qdrant/web/pages/home"),
-    (m) => m.HomePage
+    () => import("@qdrant/web/pages/home-relaunch"),
+    (m) => m.HomeRelaunchPage
   ),
   "vector-search-engine": lazy(
-    () => import("@qdrant/web/pages/engine"),
-    (m) => m.EnginePage
+    () => import("@qdrant/web/pages/vector-search-relaunch"),
+    (m) => m.VectorSearchRelaunchPage
   ),
   "managed-cloud": lazy(
     () => import("@qdrant/web/pages/cloud"),
