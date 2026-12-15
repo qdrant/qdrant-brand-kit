@@ -22,7 +22,7 @@ const charts: Record<string, React.ReactNode> = {
 const reports = { opensearch: opensearchReport, "single-node": singleNodeReport }
 export type ReportId = keyof typeof reports
 
-export function BenchmarkReportPage({ id = "opensearch" }: { id?: ReportId }) {
+export function BenchmarkReportPage({ id = "single-node" }: { id?: ReportId }) {
   const report = reports[id]
   const blocks = report.blocks.map((b): ProseBlock => (b.type === "figure" && b.id && charts[b.id] ? { ...b, visual: charts[b.id] } : b))
   return (

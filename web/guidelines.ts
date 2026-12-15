@@ -789,10 +789,10 @@ export const guidelines: GuidelineGroup[] = [
     intro: "Real copy, original design.",
     rules: [
       {
-        title: "The pricing page opens with the calculator",
-        text: "On the pricing page the sizing calculator comes right after the hero, before the tiers: the heading on its left, its inputs and the estimate on its right, and its button to Qdrant Cloud's pricing calculator. The tiers no longer carry the calculator line under them.",
-        decided: "Design lead, 2026-12-15 (a line under the tiers, pointing to cloud.qdrant.io's calculator, before)",
-        source: "web/pages/pricing.tsx, web/sections/pricing-calculator.tsx",
+        title: "The pricing page links to the calculator from its hero",
+        text: "On the pricing page the hero's buttons carry a link to Qdrant Cloud's pricing calculator in the line under them, as on the live site, and the tiers come right after the hero. No sizing calculator on the page: a sizing question belongs to capacity planning, not to pricing.",
+        decided: "Head of Growth, 2026-12-15 website check-in (the sizing calculator right after the hero, design lead, 2026-12-15, before that; a line under the tiers before that)",
+        source: "web/pages/pricing.tsx, web/content/site.ts (pricingHero)",
       },
       {
         title: "Never invent copy, dates, names or links",

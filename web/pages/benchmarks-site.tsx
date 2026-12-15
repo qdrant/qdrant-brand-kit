@@ -6,10 +6,11 @@ import { BenchmarkReportPage, type ReportId } from "./benchmark-report"
 import { BenchmarksHubPage } from "./benchmarks-hub"
 
 // The benchmarks page and its reports in one place (proposal, PMM 2026-12-15): the hub, and a report at
-// #report/opensearch or #report/single-node. Only a report's own address or one of the hub's anchors switches pages;
+// #report/single-node (and #report/opensearch once it's cleared). Only a report's own address or one of the hub's anchors switches pages;
 // a report's own contents (#abstract, …) keep it open. On the website each report has its own URL.
 const hubAnchors = ["", "#featured", "#log", "#datasets", "#faq"]
-const reportIds: ReportId[] = ["opensearch", "single-node"]
+// The OpenSearch report is held until it's cleared (PMM 2026-12-15): add "opensearch" back here to open it.
+const reportIds: ReportId[] = ["single-node"]
 
 function reportFrom(hash: string): ReportId | null {
   const id = hash.startsWith("#report/") ? hash.slice("#report/".length) : ""
