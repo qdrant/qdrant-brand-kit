@@ -169,6 +169,7 @@ export type Tier = {
 export type TierGroup = { label: string; tiers: Tier[] }
 
 // Pricing: the tier cards under the hero, in the page's two tabs, Managed and On-Premise.
+// Copy as in the website repo's pricing copy refresh (landing_page PR 3368; PMM, 2026-12-15).
 export const pricingTiers = {
   title: "Qdrant Cloud Pricing",
   description:
@@ -418,6 +419,7 @@ export const securityMatrix = {
 export type Faq = { question: string; answer?: string; list?: string[] }
 
 // Pricing: "FAQs".
+// Copy as in the website repo's pricing copy refresh (landing_page PR 3368; PMM, 2026-12-15).
 export const pricingFaq = {
   title: "FAQs",
   items: [

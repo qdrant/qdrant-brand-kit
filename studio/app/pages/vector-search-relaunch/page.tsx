@@ -1,17 +1,6 @@
-import type * as React from "react"
+import { redirect } from "next/navigation"
 
-import { VectorSearchRelaunchPage } from "@qdrant/web/pages/vector-search-relaunch"
-
-import { WebBody } from "@/components/web/web-body"
-
-export const metadata = { title: "Vector Search Engine (Dec 14 draft) · Qdrant Studio" }
-
-// The relaunch draft of /qdrant-vector-database/, for review (PMM, 2026-12-04).
-export default function VectorSearchRelaunch() {
-  return (
-    <div style={{ "--web-sticky-top": "3rem" } as React.CSSProperties}>
-      <WebBody />
-      <VectorSearchRelaunchPage />
-    </div>
-  )
+// The relaunch draft is the page itself since 2026-12-15 (PMM): links to the draft open it.
+export default function Page() {
+  redirect("/pages/vector-search-engine")
 }

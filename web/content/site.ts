@@ -151,6 +151,7 @@ export const cloudHero = {
   pills: ["Predictable P99 Latency", "Native Hybrid + Multimodal", "SOC 2 + HIPAA + GDPR"],
 }
 
+// Copy as in the website repo's pricing copy refresh (landing_page PR 3368; PMM, 2026-12-15).
 export const pricingHero = {
   title: "Qdrant Cloud Pricing",
   description:
