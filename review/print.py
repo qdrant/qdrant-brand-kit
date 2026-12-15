@@ -12,9 +12,9 @@ The format preset comes from guidelines/print/print.tokens.json. Everything the 
 It writes, in OUT_DIR:
   <name>.pdf          the print file: trim + bleed + crop marks, all text outlined, converted to the printer's
                       CMYK profile (PDF/X as the vendor asks, --pdfx). Only with --icc (booths: or --profile)
-                      and Ghostscript. Booths: the solid background is the look's family at 800, converted by
-                      the profile (booths.tokens.json background.base); the rich black (background.richBlack)
-                      only for a dark neutral base
+                      and Ghostscript. Booths: the background is the look's gradient (950, 800, 600), one image
+                      with grain, converted by the profile (booths.tokens.json background.base); the rich black
+                      (background.richBlack) only for a dark neutral base
   <name>-rgb.pdf      the same before CMYK conversion (screen colors), for review. Not for the printer
   <name>-proof.png    what the printed piece looks like after cutting, folds dashed, for review
   <name>-full.png     the full render with bleed, and <name>-full.json, its measurements for review/check.py
@@ -511,7 +511,7 @@ def main():
                          "Booths: the vendor's dpi, capped at 100 (guidelines/print/booths.tokens.json background.maxDpi)")
     ap.add_argument("--paint-dpi", type=float, default=None,
                     help="paint the background at this dpi, then enlarge it smoothly to --pattern-dpi. Booths: about 25 "
-                         "(background.paintDpi); a booth's background is one solid color, with no detail")
+                         "(background.paintDpi); a booth's background is a smooth gradient, with no detail")
     a = ap.parse_args()
     global DPI, PX_PER_MM, PT_PER_PX
     if a.dpi:
@@ -520,10 +520,10 @@ def main():
         PT_PER_PX = 72 / DPI
 
     defaults, fmt = load_format(a.format)
-    # Booths (guidelines/print/booths.md section 6, visual designer, 2026-11-27 and 2026-12-09): the background
-    # is one solid color and the look is vector (review/booth/booth.js), so the PDF has no images. If a page
-    # ever has a raster (canvas) background layer, it's capped at background.maxDpi (100), painted small at
-    # background.paintDpi (25) and enlarged, and exempt from the vendor's dpi.
+    # Booths (guidelines/print/booths.md section 6, visual designer, 2026-11-27, 2026-12-09 and 2026-12-15): the
+    # background is the look's gradient on a canvas (review/booth/booth.js), the PDF's one image, and the look is
+    # vector. The gradient is capped at background.maxDpi (100), painted small at background.paintDpi (25),
+    # enlarged, given its grain, and exempt from the vendor's dpi.
     booth = None
     if a.format == "booth":
         booth = json.load(open(os.path.join(REPO, "guidelines", "print", "booths.tokens.json")))
@@ -674,8 +674,16 @@ def main():
     rgb_pdf = os.path.join(a.out, f"{name}-rgb.pdf")
     backdrop = Image.open(backdrop_png).convert("RGB")
     # Grain on image fades, print only, so large fades don't band in CMYK (guidelines/print/ section 3).
-    # Booths have no grain (booths.md section 3: a solid color can't band), and other prints keep main's grain on
-    # image fades only (2026-12-09).
+    # Booths: grain on the whole base gradient instead (booths.md section 3, visual designer, 2026-12-15), at the
+    # delivered dpi, background.base.grain % of full scale, Gaussian and the same on R, G and B, so its 8-bit steps
+    # dither instead of banding. Other prints keep main's grain on image fades only (2026-12-09).
+    base = (booth or {}).get("background", {}).get("base", {})
+    if booth and base.get("stops") and pinfo["canvases"]:
+        sigma = base["grain"]["$value"] / 100 * 255
+        for y0 in range(0, backdrop.height, 1024):   # in strips, so a 10 ft wall at 100 dpi stays light on memory
+            box = (0, y0, backdrop.width, min(backdrop.height, y0 + 1024))
+            noise = Image.effect_noise((box[2], box[3] - y0), sigma).convert("RGB")
+            backdrop.paste(ImageChops.add(backdrop.crop(box), noise, 1.0, -128), box)
     for f in pinfo.get("fades", []):
         box = (max(0, int(f["x"] * s_bg)), max(0, int(f["y"] * s_bg)), min(W_bg, int((f["x"] + f["w"]) * s_bg)), min(H_bg, int((f["y"] + f["h"]) * s_bg)))
         if box[2] > box[0] and box[3] > box[1]:
@@ -715,7 +723,7 @@ def main():
         color_note = GS_INSTALL
     else:
         gs_in = rgb_pdf
-        # A colored base (the look's family at 800, booths.md section 3, 2026-12-10) is converted by the profile like
+        # A colored base (the look's gradient, booths.md section 3, 2026-12-15) is converted by the profile like
         # every other color: no rich black (background.base.richBlack false).
         if booth and booth["background"].get("base", {}).get("richBlack", True) is not False:
             # Rich black (booths.md section 6, visual designer, 2026-12-09): the solid background goes in as the
@@ -867,8 +875,14 @@ def main():
         row("Logo size", False, "no logo")
     pat = []
     if pinfo["masks"]: pat.append(f"{pinfo['masks']} pattern mask")
-    if pinfo["canvases"]: pat.append(f"{pinfo['canvases']} pattern canvas")
+    # A booth's base gradient (canvas.qd-booth-base, booths.md section 3) isn't a pattern: it's reported on its own.
+    pat_canvases = pinfo["canvases"] - pinfo.get("boothBase", 0)
+    if pat_canvases: pat.append(f"{pat_canvases} pattern canvas")
     if pinfo["patternFiles"] and not pat: pat.append("files from brand-assets/patterns/")
+    if booth and pinfo.get("boothBase"):
+        g = booth["background"]["base"]
+        row("Background", True, f"the look's gradient, one image at {a.pattern_dpi:g} dpi with {g['grain']['$value']:g}% grain "
+            "so it doesn't band (guidelines/print/booths.md section 3)")
     row("Patterns", True if not pat else "look", "no pattern" if not pat else
         ", ".join(pat) + ": allowed in print (visual designer, 2026-11-26). Check the proof for fringing on fine lines and moiré on dithered patterns; ask before using the pattern mask (guidelines/print/ section 3)")
     row("No button", not meas["buttons"], "no button" if not meas["buttons"] else

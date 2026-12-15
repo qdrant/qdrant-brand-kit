@@ -69,7 +69,7 @@
       var r = el.getBoundingClientRect();
       return { x: r.left, y: r.top, w: r.width, h: r.height };
     });
-    var info = { masks: cv.querySelectorAll(".qd-pattern-mask").length, canvases: cv.querySelectorAll("canvas").length, boxes: boxes,
+    var info = { masks: cv.querySelectorAll(".qd-pattern-mask").length, canvases: cv.querySelectorAll("canvas").length, boothBase: cv.querySelectorAll("canvas.qd-booth-base").length, boxes: boxes,
                  patternFiles: loaded.slice(0, 5), qr: qr, fades: fades };
     var tag = document.getElementById("qd-print-measure");
     if (!tag) { tag = document.createElement("script"); tag.type = "application/json"; tag.id = "qd-print-measure"; document.body.appendChild(tag); }

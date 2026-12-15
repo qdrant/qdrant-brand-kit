@@ -12,15 +12,47 @@
 // <script type="application/json" id="qd-booth">{ "stands": true, "zones": [{ "name", "x", "y", "w", "h" }] }:
 // print.py reads it to draw the guides and run the booth checks (review/README.md, Booths).
 //
-// The base is one solid color, the 800 of the look's own family (booths.tokens.json background.base, 2026-12-10),
-// set on the .qd-canvas: no gradient and no Motion Streaks (2026-12-09). The look has sharp edges, so it's vector and stays sharp at any
-// size. Nothing here paints a full-size high-resolution image, so a 10 ft wall renders in seconds.
+// The base is Gradient 1 in the look's own family: its 950 at the top, 800 in the middle, 600 at the bottom, top to
+// bottom (booths.tokens.json background.base, visual designer, 2026-12-15; was one solid 800, 2026-12-10). It's drawn
+// on a <canvas class="qd-booth-base">, the piece's one raster layer: print.py paints it small, enlarges it to the
+// background's dpi and adds the grain there, so the gradient doesn't band. The look has sharp edges, so it's vector
+// and stays sharp at any size. Nothing here paints a full-size high-resolution image, so a 10 ft wall renders in seconds.
 
 const REPO = "/repo/brand-assets/patterns";
 const BOOTH_TOKENS = "/repo/guidelines/print/booths.tokens.json";
 
 // A rule broken in the page stops the build: the message goes on <html data-qd-booth-error>, where print.py
 // reads it and stops, so a wrong color never ships as an empty or silently changed wall.
+// OKLab, so the blend stays clean between stops, with no grey dip (booths.tokens.json background.base.blend).
+const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4), gam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+function toOklab(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
+    s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+}
+function fromOklab([L, A, B]) {
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193665 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s]
+    .map((c) => Math.round(255 * gam(Math.max(0, Math.min(1, c)))));
+}
+// The base gradient on a canvas covering the piece (bleed included): evenly spaced stops, top to bottom, eased with
+// smoothstep, no grain (print.py adds it at the delivered resolution).
+function paintBase(cv, W, H, hexes) {
+  const c = document.createElement("canvas");
+  c.className = "qd-booth-base"; c.width = W; c.height = H;
+  Object.assign(c.style, { position: "absolute", left: 0, top: 0, width: W + "px", height: H + "px", zIndex: 0 });
+  const ctx = c.getContext("2d"), stops = hexes.map(toOklab), seg = stops.length - 1;
+  for (let y = 0; y < H; y++) {
+    let t = H > 1 ? y / (H - 1) : 0; t = t * t * (3 - 2 * t);
+    const k = Math.min(seg - 1, Math.floor(t * seg)), f = t * seg - k, a = stops[k], b = stops[k + 1];
+    const [r, g, bl] = fromOklab([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]);
+    ctx.fillStyle = `rgb(${r},${g},${bl})`; ctx.fillRect(0, y, W, 1);
+  }
+  cv.prepend(c);
+  return c;
+}
+
 function fail(msg) {
   document.documentElement.setAttribute("data-qd-booth-error", msg);
   throw new Error(msg);
@@ -54,14 +86,22 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
   const inch = (P.pxPerMm || W / (booth.trim[0] * 25.4)) * 25.4, B = P.bleedPx || 0;
   const cv = document.querySelector(".qd-canvas");
 
-  // 1. Base: one solid color (booths.tokens.json background.base), no gradient, no streaks: the 800 of the look's
-  //    own family, set by its colorway (visual designer, 2026-12-10; was the dark page color). The page can't pick
-  //    another base: any base.color is an error, never drawn.
-  if (base.color) fail(`booth: the base follows the look's colorway (booths.md section 3); don't pass base.color`);
+  // 1. Base: Gradient 1 in the look's own family (booths.tokens.json background.base), set by its colorway: 950 at
+  //    the top, 800 in the middle, 600 at the bottom (visual designer, 2026-12-15; was one solid 800, 2026-12-10).
+  //    The page can't pick another base: any base.color or base.stops is an error, never drawn.
+  if (base.color || base.stops) fail(`booth: the base follows the look's colorway (booths.md section 3); don't pass base colors`);
   const baseFamily = look.preset === null ? "Indigo" : (look.colorway || "Indigo");
-  const baseToken = (await (await fetch(BOOTH_TOKENS)).json()).background.base.color[baseFamily];
-  if (!baseToken) fail(`booth: no base color for "${baseFamily}" in booths.tokens.json background.base`);
-  cv.style.background = `var(--qd-color-${baseToken.replace(/[{}]/g, "").replace(/^color\./, "").replace(/\./g, "-")})`;
+  const baseTokens = (await (await fetch(BOOTH_TOKENS)).json()).background.base.stops[baseFamily];
+  if (!baseTokens) fail(`booth: no base gradient for "${baseFamily}" in booths.tokens.json background.base.stops`);
+  const cssVar = (t) => `--qd-color-${t.replace(/[{}]/g, "").replace(/^color\./, "").replace(/\./g, "-")}`;
+  const rootStyle = getComputedStyle(document.documentElement);
+  const hexes = baseTokens.map((t) => {
+    const v = rootStyle.getPropertyValue(cssVar(t)).trim();
+    if (!/^#[0-9a-f]{6}$/i.test(v)) fail(`booth: ${t} isn't a color in colors.css (${cssVar(t)})`);
+    return v;
+  });
+  cv.style.background = `var(${cssVar(baseTokens[Math.floor(baseTokens.length / 2)])})`;   // under the canvas, the middle stop
+  paintBase(cv, W, H, hexes);
 
   // 2. Look: one of the six fixed booth looks, vector, as a layer with no background. Its values, colors and
   //    placement are fixed in its preset (booths.md section 3, 2026-12-10): it's centred at the preset's
