@@ -22,8 +22,8 @@ export function CommunityPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Planet: the dust planet at the section's right edge, clear of the centered heading. */}
-      <Hero pattern={["dust-planet-side"]} layout="centered" {...communityHero} />
+      {/* No dust behind the hero: only the product pages have a dust shape (design lead, 2026-12-15). */}
+      <Hero pattern={[]} layout="centered" {...communityHero} />
       <FeatureGrid
         header={{ title: communityPrograms.title }}
         items={communityPrograms.items}

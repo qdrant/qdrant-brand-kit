@@ -1,9 +1,9 @@
 // Visuals, Dust (design lead, 2026-12-14): the dust shapes as one set, the home's stream first. Each is a vector flow
 // in the Planet ring's particles (web/patterns/explorations/vector-flow.tsx, one engine: thousands of tiny squares
 // flowing along a path, in fine bands, most of them faint and a few brighter), except the planet, Home E's closing
-// call to action's dust planet (web/visuals/dust-planet.tsx, a pattern too). Each page with a hero has its own shape,
-// never two pages the same; pricing, security, forms, directories and reading pages have none (design lead,
-// 2026-12-14). Every line at the Stream's weight (2026-12-14). Simple shapes, calm enough for a hero, each reading apart from the
+// call to action's dust planet (web/visuals/dust-planet.tsx, a pattern too). Each product page's hero has its own shape,
+// never two pages the same, and no other page's hero has one (design lead, 2026-12-14; only the product pages
+// 2026-12-15). Every line at the Stream's weight (2026-12-14). Simple shapes, calm enough for a hero, each reading apart from the
 // others (design lead, 2026-12-14: the wave, the rings, the braid, the thread and the swirl left out as too close to the
 // stream, the orbit and the helix, the swirl staying for small tiles; the arc also centered, for centered headings; the
 // planet in the place of a nebula).
@@ -23,13 +23,13 @@ export const dustShapes: DustShape[] = [
     pattern: "flow-wave-long-dust",
     name: "Stream",
     idea: "An S-curve rising from the section's bottom left to its top right, its tail carried on below the section and off the page's left edge, so the page reads as one canvas.",
-    used: "The home's hero, and the Hero's default",
+    used: "The Hero's default and the closing call to action's dust version, on the home (the home's hero until 2026-12-15)",
   },
   {
     pattern: "flow-arc-dust",
     name: "Arc",
     idea: "A wide arc on the section's right, its center past the right edge, for a heading on the left.",
-    used: "The Resilience hero",
+    used: "No page (the Resilience hero until 2026-12-15)",
   },
   {
     pattern: "flow-arc-centered-dust",
@@ -68,7 +68,7 @@ export const dustShapes: DustShape[] = [
     pattern: "flow-cradle-dust",
     name: "Cradle",
     idea: "A wide, shallow curve dipping under the section's middle, its two ends rising off the sides, like a bowl under a centered heading.",
-    used: "The About hero",
+    used: "No page (the About hero until 2026-12-15)",
     added: true,
   },
   {
@@ -82,7 +82,7 @@ export const dustShapes: DustShape[] = [
     pattern: "dust-planet",
     name: "Planet",
     idea: "A sphere of dust turning slowly, lit from the upper left, with a tilted ring around it like Saturn's, its inner particles orbiting faster.",
-    used: "The Community hero (at its right edge, dust-planet-side), and Home E's closing call to action",
+    used: "Home E's closing call to action (the Community hero, at its right edge, until 2026-12-15)",
   },
   {
     pattern: "flow-lanes-dust",
@@ -95,7 +95,7 @@ export const dustShapes: DustShape[] = [
     pattern: "flow-lanes-symmetric-dust",
     name: "Lanes, symmetric",
     idea: "Three concentric, shallow arcs low in the section, cresting at its center and falling evenly to both sides, their ends past the left and right edges. One of two versions to compare.",
-    used: "The Observability hero",
+    used: "No page (the Observability hero until 2026-12-15)",
     added: true,
   },
 ]

@@ -32,8 +32,8 @@ export function ResiliencePage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Arc: a wide arc on the right, for the heading on the left. */}
-      <Hero pattern={["flow-arc-dust"]} layout="split" {...resilienceHero} visual={<ConsoleClusterSetup />} />
+      {/* No dust behind the hero: only the product pages have a dust shape (design lead, 2026-12-15). */}
+      <Hero pattern={[]} layout="split" {...resilienceHero} visual={<ConsoleClusterSetup />} />
       <FeatureGrid
         header={resilienceHowItWorks.header}
         items={resilienceHowItWorks.items}

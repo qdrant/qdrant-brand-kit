@@ -706,9 +706,9 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/patterns/",
       },
       {
-        title: "Each page has its own dust shape, task pages none",
-        text: "Every page with a hero has its own dust shape from Visuals, Dust, never two pages the same: the home the stream, Managed Cloud the orbit, Hybrid Cloud the infinity, Private Cloud the corner, Serverless the centered arc, Edge the helix, Resilience the arc, Observability the symmetric lanes, the Vector Search Engine the organic lanes, its draft the swell, About the cradle and Community the planet at its right edge. The Stars hero has none, since the galaxy left the set. A shape must show: not hidden behind the hero's visual, and never behind the heading. Every shape's line has the Stream's weight: its thickness and its particles per length, a shape of two or three strands sharing that weight among them. Pages people come to for a task stay plain, with no dust: Pricing, Security, Services, Partners, the Startup Program, the ad landing pages and the RAG guide, the blog and its posts, contact and every form, the changelog and roadmap, events, customers, integrations, legal pages and the other page-header pages. A new page takes a shape no page uses, or none.",
-        decided: "Design lead, 2026-12-14",
+        title: "Only the product pages have a dust shape",
+        text: "Only the product pages (the Products menu) have a dust shape behind their hero, each its own from Visuals, Dust, never two pages the same: Managed Cloud the orbit, Hybrid Cloud the infinity, Private Cloud the corner, Serverless the centered arc, Edge the helix, the Vector Search Engine the organic lanes and its draft the swell. Every other hero has none: the home (its planet), About, Community, Resilience, Observability, Stars and the rest. A shape must show: not hidden behind the hero's visual, and never behind the heading. Every shape's line has the Stream's weight: its thickness and its particles per length, a shape of two or three strands sharing that weight among them. A new product page takes a shape no page uses; any other new page has none.",
+        decided: "Design lead, 2026-12-14; only the product pages 2026-12-15",
         source: "web/pages (Hero's pattern), studio/lib/dust.ts",
       },
       {
