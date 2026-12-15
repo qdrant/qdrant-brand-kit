@@ -696,7 +696,8 @@ def main():
     # banding check passes in the printer's CMYK (or RGB with no profile yet), at most grainMax (4%). Still banded
     # at grainMax: the Banding row fails and the file isn't for the printer.
     band = None
-    if painted_backdrop and not rgb_only:
+    draft = bool(booth) and DPI < 20   # booth drafts (drafts.dpi, 10): previews only, the final runs the check
+    if painted_backdrop and not rgb_only and not draft:
         if banding is None:
             sys.exit("The banding check needs numpy: pip install numpy (guidelines/print/ section 3)")
         base = (booth or {}).get("background", {}).get("base", {})
@@ -739,7 +740,10 @@ def main():
                 gs_in = os.path.join(layer_dir, "rich-black.pdf")
                 rich_black["marked"] = mark_rich_black(rgb_pdf, gs_in, css_hex(
                     "--qd-color-background-default", os.path.join(REPO, "primitives", "colors", "colors.css")), rb)
-        cmd = [gs, "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pdfwrite", "-dPDFSETTINGS=/prepress",
+        # -dSAFER blocks reading files it isn't told about, the printer's profile included (Ghostscript 9.50 and later):
+        # without the permit the conversion fails with "Permission denied".
+        cmd = [gs, "-dSAFER", f"--permit-file-read={os.path.dirname(os.path.abspath(icc))}/", "-dBATCH", "-dNOPAUSE",
+               "-sDEVICE=pdfwrite", "-dPDFSETTINGS=/prepress",
                "-sColorConversionStrategy=CMYK", "-sProcessColorModel=DeviceCMYK",
                f"-sOutputICCProfile={os.path.abspath(icc)}",
                "-dNoOutputFonts",  # outline all text: the design system's fonts, unchanged, as shapes (visual designer, 2026-11-26)
@@ -886,6 +890,8 @@ def main():
     if pinfo["patternFiles"] and not pat: pat.append("files from brand-assets/patterns/")
     if booth and pinfo.get("boothBase"):
         row("Background", True, f"the look's gradient, one image at {a.pattern_dpi:g} dpi (guidelines/print/booths.md section 3)")
+    if draft and painted_backdrop:
+        row("Banding", "look", "draft: grain and the banding check run on the final file only")
     if band:
         where = f"in the printer's CMYK ({icc_name})" if icc else "in RGB (no printer's profile yet: run again with it)"
         row("Banding", band["pass"],
