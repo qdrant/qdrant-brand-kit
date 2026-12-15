@@ -53,6 +53,41 @@ function paintBase(cv, W, H, hexes) {
   return c;
 }
 
+// Motion Streaks on the gradient (booths.md section 3, visual designer, 2026-12-15): Motion-Streaks-Pattern-A's
+// streaks, at its approved values, in the family's `background.streaks.step` (400), composited onto the base canvas,
+// so they're part of the one raster image and get the grain and the banding check with it. They fade out softly
+// around the content (smoothstep over `fadeShare` of the piece's short side), with no hard edge, so text, the logo
+// and the QR code always sit on the calm gradient.
+async function paintStreaks(base, family, conf, contentEls, cv) {
+  const ms = await import(REPO + "/patterns/motion-streaks-pattern.js");
+  const { makeFrame } = await import(REPO + "/patterns/effects.js");
+  const preset = await (await fetch(`${REPO}/presets/${conf.preset.$value}.json`)).json();
+  const W = base.width, H = base.height;
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(`--qd-color-${family.toLowerCase()}-${conf.step.$value}`).trim();
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) fail(`booth: no streak color ${family} ${conf.step.$value} in colors.css`);
+  // The recipe paints streaks over a flat color; on black and on white it gives each pixel's streak alpha and color.
+  const draw = (bg) => { const c = document.createElement("canvas"); ms.render(c, {}, preset, { from: bg, to: bg, streak: hex }, makeFrame(W, H));
+    return c.getContext("2d").getImageData(0, 0, W, H).data; };
+  const k0 = draw("#000000"), k1 = draw("#ffffff");
+  const cr = cv.getBoundingClientRect(), sx = W / cr.width, sy = H / cr.height;
+  const boxes = contentEls.map((e) => e.getBoundingClientRect())
+    .map((r) => [(r.left - cr.left) * sx, (r.top - cr.top) * sy, (r.right - cr.left) * sx, (r.bottom - cr.top) * sy]);
+  const R = conf.fadeShare.$value * Math.min(W, H);
+  const ctx = base.getContext("2d"), img = ctx.getImageData(0, 0, W, H), g = img.data;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let d = Infinity;
+    for (const [x0, y0, x1, y1] of boxes) d = Math.min(d, Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1)));
+    const t = Math.min(1, d / R), f = t * t * (3 - 2 * t), i = (y * W + x) * 4;
+    if (f <= 0) continue;
+    for (let c = 0; c < 3; c++) {
+      const a0 = 1 - (k1[i + c] - k0[i + c]) / 255; if (a0 <= 0) continue;
+      const top = k0[i + c] / a0, a = a0 * f;
+      g[i + c] = Math.round(g[i + c] * (1 - a) + top * a);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
 function fail(msg) {
   document.documentElement.setAttribute("data-qd-booth-error", msg);
   throw new Error(msg);
@@ -138,7 +173,10 @@ export async function boothBackground({ booth, base = {}, look = {}, content = [
     return v;
   });
   cv.style.background = `var(${cssVar(baseTokens[Math.floor(baseTokens.length / 2)])})`;   // under the canvas, the middle stop
-  paintBase(cv, W, H, hexes);
+  const baseCanvas = paintBase(cv, W, H, hexes);
+  // 1b. Motion Streaks on the gradient, faded softly around the content (booths.tokens.json background.streaks).
+  const streakConf = (await (await fetch(BOOTH_TOKENS)).json()).background.streaks;
+  await paintStreaks(baseCanvas, baseFamily, streakConf, content.map((id) => document.getElementById(id)).filter(Boolean), cv);
 
   // 2. Look: one of the six fixed booth looks, vector, as a layer with no background. Its values, colors and
   //    placement are fixed in its preset (booths.md section 3, 2026-12-10): it's centred at the preset's
