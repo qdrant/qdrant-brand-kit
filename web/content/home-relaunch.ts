@@ -75,12 +75,14 @@ export const relaunchDeploy = {
   // Dec 4 1:1: "Deploy Qdrant anywhere" ("where your data lives" read as marketing).
   title: "Deploy Qdrant Anywhere",
   items: [
-    { icon: "GitBranch", title: "Open Source", text: "Run the Apache 2.0 engine yourself with Docker, Kubernetes, or a single binary.", link: { label: "Explore the Vector Search Engine", href: "/qdrant-vector-database/" } },
+    // Order (Head of Growth, 2026-12-15 review): Managed, Hybrid and Private on the top row, then Open Source, Edge and Serverless, with
+    // Serverless listed as Waitlist; the menu's order (design lead, 2026-12-15).
     { icon: "Cloud", title: "Managed Cloud", text: "Qdrant hosts and manages your clusters on AWS, GCP, or Azure.", link: { label: "Explore Managed Cloud", href: "/cloud/" } },
     { icon: "Layers", title: "Hybrid Cloud", text: "Run clusters in your own Kubernetes while Qdrant Cloud manages them.", link: { label: "Explore Hybrid Cloud", href: "/hybrid-cloud/" } },
     { icon: "ShieldCheck", title: "Private Cloud", text: "Run and manage Qdrant entirely inside your own infrastructure, including air-gapped environments.", link: { label: "Explore Private Cloud", href: "/private-cloud/" } },
+    { icon: "GitBranch", title: "Open Source", text: "Run the Apache 2.0 engine yourself with Docker, Kubernetes, or a single binary.", link: { label: "Explore the Vector Search Engine", href: "/qdrant-vector-database/" } },
     { icon: "Cpu", title: "Edge (Beta)", text: "Embed Qdrant in your app for in-process search on robots, kiosks, and phones.", link: { label: "Explore Qdrant Edge", href: "/edge/" } },
-    { icon: "Zap", title: "Serverless (Beta)", text: "Create collections and search on capacity Qdrant manages, built for multitenant apps.", link: { label: "Explore Qdrant Serverless", href: "/serverless/" } },
+    { icon: "Zap", title: "Serverless (Waitlist)", text: "Create collections and search on capacity Qdrant manages, built for multitenant apps.", link: { label: "Explore Qdrant Serverless", href: "/serverless/" } },
   ] as Feature[],
 }
 

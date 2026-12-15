@@ -103,6 +103,8 @@ type State = {
   still: boolean
   // No hover, or a phone's width: no query, no crosshair and no tag (2026-12-01).
   noTag: boolean
+  // The abstract planet: no query at all, even holding still for reduced motion (2026-12-15 review).
+  bare?: boolean
   // The tag's count (0 at rest, 1 showing a found point) and the last point it showed, so it counts back down.
   count: number
   counted: { i: number; score: number }
@@ -363,7 +365,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   // the query searches nothing, so nothing changes on its own as the planet turns under it (2026-12-01). With reduced
   // motion the planet holds still, so the query at rest shows a found point, its lines, lit neighbors and tag: a tag
   // that never leaves its zeros reads as broken (design lead, 2026-12-09).
-  const searching = near || s.still
+  const searching = near || (s.still && !s.bare)
   const reach = (R * 0.9) ** 2
   const best: [number, number][] = []
   for (let i = 0; searching && i < NS + NR; i++) {
@@ -447,12 +449,19 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
 }
 
 const scene: CanvasScene<State> = { setup, draw, animate: true }
+// The planet and its ring alone, with no query, crosshair or tag on any screen, as a phone shows it: the abstract hero
+// (Head of Growth and CTO, 2026-12-15 review: an abstract hero, "the abstract saturn").
+const abstractScene: CanvasScene<State> = { setup: (size, p) => ({ ...setup(size, p), noTag: true, bare: true }), draw, animate: true }
 
-export function VectorPlanet({ className }: { className?: string }) {
+export function VectorPlanet({ className, abstract = false }: { className?: string; abstract?: boolean }) {
   return (
     <div
       role="img"
-      aria-label="A planet of vectors in a ring of points: a query finds its five nearest points and shows the nearest one's id, score and vector"
+      aria-label={
+        abstract
+          ? "A planet of vectors in a ring of points"
+          : "A planet of vectors in a ring of points: a query finds its five nearest points and shows the nearest one's id, score and vector"
+      }
       // From lg the planet takes the right column and reaches into the page's margin on the right (up to 112px) and
       // into the hero's padding above and below (48px each), so it's larger without coming nearer the text.
       className={
@@ -460,7 +469,7 @@ export function VectorPlanet({ className }: { className?: string }) {
         "relative aspect-[4/3] w-[37rem] max-w-full [--web-scene-bg:transparent] lg:-my-12 lg:w-[calc(100%+clamp(0px,(100vw-1200px)/2-24px,112px))] lg:max-w-none"
       }
     >
-      <SceneCanvas scene={scene} />
+      <SceneCanvas scene={abstract ? abstractScene : scene} />
     </div>
   )
 }
