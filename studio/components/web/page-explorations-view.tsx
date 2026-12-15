@@ -36,7 +36,7 @@ import {
   DropdownMenuTrigger,
 } from "@qdrant/design-system/components/ui/dropdown-menu"
 import { cn } from "@qdrant/design-system/lib/utils"
-import { getPattern } from "@qdrant/web/patterns"
+import { getPattern } from "@qdrant/web/patterns/registry"
 
 import { StarButton } from "./favorites"
 import { FrameView, frameSrc, useFrameHeight, useFrameKey } from "./frame-view"

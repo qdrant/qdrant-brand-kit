@@ -6,13 +6,13 @@ import type { ComponentType } from "react"
 // Patterns are how the site's space, data and vector themes come in, one layer at a time, each set on a
 // section by hand.
 //
-// To add one: write web/patterns/<id>.tsx exporting a PatternDefinition, and list it in web/patterns/index.tsx. It
+// To add one: write web/patterns/<id>.tsx exporting a PatternDefinition, and list it in web/patterns/registry.tsx. It
 // then shows in the studio's Patterns tab, in the builder's pattern pickers, and on any section through its
 // `pattern` (background) or `cardPattern` (surface) prop. A pattern still being explored goes in
 // web/patterns/explorations/ instead: it shows only in the Patterns tab, marked Exploring, until the design lead says yes.
 export type PatternKind = "background" | "surface"
 
-// Approved (in web/patterns/index.tsx, the design lead's yes) or exploring (web/patterns/explorations/).
+// Approved (in web/patterns/registry.tsx, the design lead's yes) or exploring (web/patterns/explorations/).
 export type PatternStatus = "approved" | "exploring"
 
 // Where a pattern stretches or breaks a written rule, so it's raised before the design lead sees it.

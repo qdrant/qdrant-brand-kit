@@ -17,22 +17,18 @@ import { vectorFlows } from "./vector-flow"
 import { signaturePatterns } from "./signature"
 import { hexParts, hexPartsBand, hexPartsTrail, hexPartsTrailBand } from "./hex-parts"
 import { spacePatterns } from "./space"
+import { LOOPS, pixelDriftLook } from "./pixel-drift"
+
+export { pixelDriftOpen } from "./pixel-drift"
 
 // Patterns being explored, not approved: they show only in the studio's Patterns tab, marked Exploring, and not in
 // the Builder's pickers. When the design lead says yes to one, move it to web/patterns/<id>.tsx, list it in
-// web/patterns/index.tsx, and add its rule to web/guidelines.ts and a dated row to design-system/DESIGN.md.
+// web/patterns/registry.tsx, and add its rule to web/guidelines.ts and a dated row to design-system/DESIGN.md.
 //
 // The Pattern Studio looks (2026-11-23) are from the Deploy Card page (Figma node 21705:27762): its own pattern
 // ("Your pattern", the hex rings pasted into it) and 1, 5, 6, 7, 8 and 10 of its ten variations (7, Terminal,
 // and "Your pattern" added later the same day). 2 (Orbit), 3 (Vector graph) and 4 (Bloom) were left out, and
 // 9 (Contours) was removed on 2026-11-24.
-
-// Every look loops every 6 seconds, as on the Deploy Card page.
-const LOOPS: PatternNote = {
-  rule: "Slow or still, and subtle",
-  source: "web/AGENTS.md, Adding a pattern",
-  text: "It moves all the time, on a 6-second loop. Depth haze, the one approved pattern, drifts far more slowly.",
-}
 
 const STEPPED: PatternNote = {
   rule: "Alive motion is stepped",
@@ -90,49 +86,6 @@ const HORIZON_FIELD = {
   seed: 7,
 } as const
 
-// Pixel drift's look, shared with its open version below.
-const pixelDriftLook = {
-  id: "pixel-drift",
-  name: "Pixel drift",
-  kind: "surface",
-  description: "Dithered hexagons along a 40° gradient, thinning out as it drifts.",
-  // From: Pattern Studio, Deploy Card, 6.
-  notes: [
-    LOOPS,
-    {
-      rule: "No twinkling stars behind data",
-      source: "design-system/DESIGN.md, References: Space, subtly",
-      text: "Its dither turns single hexagons on and off as the noise drifts, which can read as twinkling.",
-    },
-  ],
-  params: {
-    layout: "grid",
-    cell: 10,
-    shape: "gradient",
-    rotation: 40,
-    size: 1,
-    shaping: "fill",
-    softness: 1.2,
-    noiseAmount: 0.45,
-    blend: "add",
-    noiseScale: 4,
-    octaves: 2,
-    warp: 0,
-    element: "hexagon",
-    orientation: "fixed",
-    elementRotation: 30,
-    scale: 0.7,
-    sizeByValue: false,
-    density: "stochastic",
-    threshold: 0,
-    seed: 7,
-  },
-} satisfies Parameters<typeof generativePattern>[0]
-
-// Pixel drift without its own fade (design lead, 2026-12-01): for a tile whose text sits above the pattern (the
-// bento's checklist), which fades the pattern up into the text itself and leaves the empty edge unshaded. Not
-// listed, so it isn't offered as a pattern of its own.
-export const pixelDriftOpen = generativePattern({ ...pixelDriftLook, id: "pixel-drift-open", fade: false })
 
 export const explorations: PatternDefinition[] = [
   // Recreated from a screenshot (2026-11-23) with what the repo already has: Hex pulse's rings of hexagons on a hex

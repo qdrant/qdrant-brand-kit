@@ -139,7 +139,7 @@ Conflicts happen when two branches change the same lines. Stay in your own files
 ## How patterns work
 
 - **Two kinds.** A pattern is one file in `web/patterns/` exporting `definePattern({ id, name, kind, description, Layer })`. A `"background"` pattern sits behind a section's content, and a `"surface"` pattern sits inside each card of a section.
-- **Registering one.** List it in `web/patterns/index.tsx`. It then shows in the studio's Patterns tab and in the Builder's pattern pickers, and any section can use it through its `pattern` or `cardPattern` prop.
+- **Registering one.** List it in `web/patterns/registry.tsx`. It then shows in the studio's Patterns tab and in the Builder's pattern pickers, and any section can use it through its `pattern` or `cardPattern` prop.
 - **What a Layer is.** It fills its parent (absolute, inset 0) and is purely decorative: `aria-hidden`, no pointer events, never text.
 - **The engine.** Canvas and WebGL scenes run on `web/visuals/scene.tsx`:
   - `SceneCanvas` for 2D canvas scenes;
@@ -150,7 +150,7 @@ Conflicts happen when two branches change the same lines. Stay in your own files
 - **The first pattern** is Depth haze (`web/patterns/depth-haze.tsx`): violet noise lit from above, with sparse stars on the 8px grid, drifting slowly. It's at 50% opacity on dark and 40% on light, behind the Console screens on the Resilience page's Capabilities rows. Use it as the model for the next ones.
 - **The source of the options.** The Visuals page (`/visuals`) holds about 80 explorations (backgrounds, signature visuals, card surfaces and WebGL shaders), each with a code like BG-07 or SH-12. They use their own `--sp-*` colors. To bring one to the website:
   1. Port it to `web/` on the scene engine with the `--web-scene-*` colors.
-  2. Register it in `web/patterns/index.tsx`.
+  2. Register it in `web/patterns/registry.tsx`.
   3. Add a dated line to `DESIGN.md` and a rule to `web/guidelines.ts`.
 
   Never put one inside a design-system component.
@@ -160,7 +160,7 @@ Conflicts happen when two branches change the same lines. Stay in your own files
 
 The design lead decided these. They're in `web/guidelines.ts` and `design-system/DESIGN.md`:
 
-- **Added by hand, with intent** (design lead, 2026-11-22). The design lead removed the first batch of patterns so they come back one at a time, each for a reason. Propose patterns to the design lead with a rendered example; one goes into `web/patterns/index.tsx` and onto a section only with his yes.
+- **Added by hand, with intent** (design lead, 2026-11-22). The design lead removed the first batch of patterns so they come back one at a time, each for a reason. Propose patterns to the design lead with a rendered example; one goes into `web/patterns/registry.tsx` and onto a section only with his yes.
 - **Subtle, and slow or still.** A pattern supports the content and never competes with it.
 - **Both themes.** Each pattern is checked in dark and light, at desktop and phone width.
 - **Space comes from light, type and motion, never glow** (`DESIGN.md`, Space theme). Light comes from above. Avoid glows, colored shadows, nebula gradients, literal rockets and planets, and twinkling stars behind data.

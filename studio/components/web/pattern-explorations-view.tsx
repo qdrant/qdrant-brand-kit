@@ -12,7 +12,7 @@ import {
   DialogTitle,
 } from "@qdrant/design-system/components/ui/dialog"
 import { NativeSelect, NativeSelectOption } from "@qdrant/design-system/components/ui/native-select"
-import { allPatterns, getPattern } from "@qdrant/web/patterns"
+import { allPatterns, getPattern } from "@qdrant/web/patterns/registry"
 import { getHeroVisual } from "@qdrant/web/patterns/explorations/hero-visuals"
 import { getSection, sections } from "@qdrant/web/registry"
 
