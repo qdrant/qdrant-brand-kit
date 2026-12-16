@@ -351,21 +351,21 @@ const scene: CanvasScene<State> = {
     ctx.beginPath()
     ctx.arc(32, y, 2.2, 0, TAU)
     ctx.fill()
-    label(ctx, p, "MATCHES", 42, y - 6)
+    label(ctx, p, "MATCHES", 42, y)
     ctx.strokeStyle = p.dim
     ctx.beginPath()
     ctx.arc(118, y, 2.4, 0, TAU)
     ctx.stroke()
-    label(ctx, p, "NO MATCH", 128, y - 6)
+    label(ctx, p, "NO MATCH", 128, y)
     ctx.strokeStyle = alpha(p["series-1"], 0.6)
     ctx.beginPath()
     ctx.moveTo(210, y)
     ctx.lineTo(228, y)
     ctx.stroke()
-    label(ctx, p, "PAYLOAD EDGE", 236, y - 6)
+    label(ctx, p, "PAYLOAD EDGE", 236, y)
     if (w >= 520 && done > 0) {
       const count = `${s.search.evals} CHECKED  ${s.search.skipped} SKIPPED`
-      label(ctx, p, count, w - 28 - textWidth(ctx, p, count), y - 6, {
+      label(ctx, p, count, w - 28 - textWidth(ctx, p, count), y, {
         opacity: done,
       })
     }
