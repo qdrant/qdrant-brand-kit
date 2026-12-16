@@ -84,9 +84,9 @@ The website's `IconTile` ([`web/lib/tone.tsx`](../../web/lib/tone.tsx)), brought
 | Use | When |
 | --- | --- |
 | **A tile** | The icon **leads an item**: a feature or benefit with its own heading, in a set of 2 to 4 equal items, on cards (`.qd-box--card`) or straight on the canvas. The default for feature and benefit sets on a pattern-only creative, where the features carry the piece. |
-| **No tile (bare)** | The icon **labels a line of text**: the date, time and place lines, the info list on the light card, a single detail line. Also feature cards when the creative already has a hero (Qbot, a product screen, a generated image), so the tiles don't compete with it, and on small display ads (ultrawide, 300×250, 336×280, 300×600), where there's no room. |
+| **No tile (bare)** | The icon **labels a detail**: the date, time, place and address lines, the info list on the light card, any single detail line. Always bare, on every creative (visual designer, 2026-12-16). **When there's no room for tiles**: on small display ads (ultrawide, 300×250, 336×280, 300×600), and on any size where the tiles would push text, the logo or the button out of the margins, or force the text below its sizes: use the bare icons there instead (visual designer, 2026-12-16). Also feature cards when the creative already has a hero (Qbot, a product screen, a generated image), so the tiles don't compete with it. |
 
-- **One set, one way.** Every item in a set uses tiles, or none does. Detail lines (date, time, place) stay bare even when the features above them have tiles.
+- **One set, one way.** Every item in a set uses tiles, or none does. Detail lines (date, time, place, address) stay bare even when the features above them have tiles. When one size of a set has no room for tiles, only that size goes bare.
 - **The person can ask for the other one.** Then make it, no off-brand label: both are approved.
 
 ### How a tile looks
