@@ -41,7 +41,12 @@ def icon_colors():
     dark = {k: v for k, v in dark.items() if k.split("-")[0] in ("neutral", "amaranth", "indigo") or k.startswith("text-primary")}
     light = {k: v for k, v in keep(pick("600"), (255, 255, 255)).items()
              if k.rsplit("-", 1)[0] in ("neutral", "amaranth", "indigo", "blue", "purple", "red", "teal")}
-    return {"dark": dark, "light": light}
+    # Icon tiles: their own families (README "Icon tiles", 2026-12-16), without the 3:1-on-plain filter: the tile is the background.
+    return {"dark": dark, "light": light, "tile-dark": pick("400"), "tile-light": pick("600")}
+
+
+TILE_FAMILIES = {"dark": ("indigo", "teal", "blue", "purple", "green", "orange"),
+                 "light": ("indigo", "teal", "blue", "purple")}
 
 
 def load_rules():
@@ -57,6 +62,7 @@ def load_rules():
             "mb": px(s["margin"]["bottom"]["$value"]),
             "cols": int(s["grid"]["columns"]["$value"]), "col": px(s["grid"]["column"]["$value"]),
             "gut": px(s["grid"]["gutter"]["$value"]),
+            "group": px(s["gap"]["group"]["$value"]), "section": px(s["gap"]["section"]["$value"]),
         }
     typo = json.load(open(os.path.join(REPO, "primitives/typography/typography.tokens.json")))
     cr = typo.get("semantic", {}).get("creative")
@@ -153,6 +159,76 @@ def check_one(m, rules):
         "all inside" if not out else "; ".join(out[:4]) + f" (margins {round(L)}/{round(T)}/{round(W-R)}/{round(H-B)})",
         "checks.md, Inside margins")
 
+    # Gaps between groups (guidelines section 11, rules 7, 9 and 11; check added 2026-12-16): groups sit 2 x section
+    # apart, one gap the same everywhere. A gap wider than the largest gap inside a group (group) is between groups.
+    # It may drop toward 1 x section only when the content doesn't fit: so a tighter gap fails when there's still
+    # room under the last group, and anything under 1 x section always fails. Crowded groups read as busy.
+    # Not for the book layout, print, booths or ultrawide display ads, which have their own spacing.
+    if not booth and not pr and not m.get("books") and shape != "ultrawide":
+        items = [l["rect"] for l in m["logos"] if not l.get("inBook")] + [b["rect"] for b in m["buttons"]] + \
+                [t["box"] for t in texts if t["role"] == "text" and not t.get("inBox")] + \
+                [b["rect"] for b in m.get("boxes", [])] + [c["rect"] for c in m["cards"]] + \
+                [c["rect"] for c in m.get("circles", [])] + [k["rect"] for k in code] + \
+                [i["tile"]["rect"] for i in m.get("icons", []) if i.get("tile") and not i.get("inCard")]
+        # Drop anything inside another item (text in a card, a tile in a card).
+        inside = lambda a, b: a is not b and a["x"] >= b["x"] - 1 and a["y"] >= b["y"] - 1 and \
+            a["x"] + a["w"] <= b["x"] + b["w"] + 1 and a["y"] + a["h"] <= b["y"] + b["h"] + 1
+        items = [a for a in items if not any(inside(a, b) for b in items)]
+        # One row is one piece: a tile and its heading, side by side, share the row's height.
+        near = S["gut"] * u * 2 + 2
+        merged = True
+        while merged:
+            merged = False
+            for i, a in enumerate(items):
+                for b in items[i + 1:]:
+                    vo = min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"]) > 1
+                    hd = max(a["x"], b["x"]) - min(a["x"] + a["w"], b["x"] + b["w"])
+                    if vo and hd <= near:
+                        x, y = min(a["x"], b["x"]), min(a["y"], b["y"])
+                        r = {"x": x, "y": y, "w": max(a["x"] + a["w"], b["x"] + b["w"]) - x, "h": max(a["y"] + a["h"], b["y"] + b["h"]) - y}
+                        items = [c for c in items if c is not a and c is not b] + [r]
+                        merged = True
+                        break
+                if merged:
+                    break
+        hov = lambda a, b: min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"]) > 1
+        sec, grp, step = S["section"] * u, S["group"] * u, 8 * u
+        between = []
+        for a in items:
+            below = [b for b in items if hov(a, b) and b["y"] >= a["y"] + a["h"] - 1]
+            if below:
+                b = min(below, key=lambda r: r["y"])
+                g = b["y"] - (a["y"] + a["h"])
+                if g > grp + 2:
+                    between.append((round(g), round(a["y"] + a["h"])))
+        between = sorted(set(between), key=lambda x: x[1])
+        spare = B - max(r["y"] + r["h"] for r in items) if items else 0
+        probs = []
+        for g, y in between:
+            if g < sec - 2:
+                probs.append(f"{g} px at y {y}, under 1 × section ({sec:.0f})")
+            elif g < 2 * sec - 2 and spare > step + 2:
+                probs.append(f"{g} px at y {y}, under 2 × section ({2 * sec:.0f}) with {spare:.0f} px free below")
+        gs = [g for g, _ in between]
+        # The last group on the bottom margin (rule 7, 2026-12-16): the gap under the header may be the larger one
+        # (the header on the top margin, the other groups together on the bottom margin), the rest stay even.
+        even = gs[1:] if spare <= step + 2 and len(gs) > 1 and gs[0] >= max(gs[1:]) - step - 2 else gs
+        if len(even) > 1 and max(even) - min(even) > step + 2:
+            probs.append(f"uneven: {', '.join(str(g) for g in gs)} px")
+        add("Gaps between groups", not probs,
+            "; ".join(probs[:4]) if probs else (f"{', '.join(str(g) for g in gs)} px (2 × section = {2 * sec:.0f})" if gs else "one group"),
+            "guidelines section 11, rule 9")
+
+        # Equal space top and bottom (guidelines section 11, rule 7, visual designer, 2026-12-16): the last group sits
+        # on the bottom margin, so the space under it matches the space above the logo. Not when a visual fills the
+        # space below the text on square, portrait and story (Qbot, an image, speakers, code): the text stays on top.
+        visual = any(not i.get("inLockup") and not i.get("inQr") and not i.get("inBook") and "qd-logo" not in (i.get("cls") or "")
+                     for i in m["images"]) or m["cards"] or m.get("circles") or code
+        if items and not (shape in ("square", "portrait", "story") and visual):
+            add("Equal space top and bottom", spare <= step + 2,
+                f"{spare:.0f} px free under the last group: spread the groups or put them on the bottom margin (size-up.js)"
+                if spare > step + 2 else "the last group is on the bottom margin", "guidelines section 11, rule 7")
+
     # The columns share the width inside the margins, as layout.css's 1fr grid does. S["col"] * u only holds at
     # the shape's reference ratio: at 1200x627 it left the right margin off the grid (visual designer, 2026-12-11).
     col = (R - L - (S["cols"] - 1) * S["gut"] * u) / S["cols"]
@@ -163,7 +239,9 @@ def check_one(m, rules):
     lefts = [("text", t["box"]) for t in main if not t.get("inBox")] + [("logo", l["rect"]) for l in m["logos"] if not l.get("inBook")] + \
             [("card", c["rect"]) for c in m["cards"]] + [("code block", k["rect"]) for k in code]
     # Text after an icon on the same row starts after the icon and a tight gap; the icon is what sits on the grid.
-    icon_ends = [(i["rect"]["x"] + i["rect"]["w"], i["rect"]["y"], i["rect"]["h"]) for i in m.get("icons", [])]
+    # An icon on a tile (2026-12-16): the tile is what the text follows.
+    icon_ends = [((i.get("tile") or i)["rect"]["x"] + (i.get("tile") or i)["rect"]["w"], (i.get("tile") or i)["rect"]["y"],
+                  (i.get("tile") or i)["rect"]["h"]) for i in m.get("icons", [])]
     def after_icon(r):
         return any(0 <= r["x"] - ex <= S["gut"] * u + 2 and abs((r["y"] + r["h"] / 2) - (iy + ih / 2)) <= ih
                    for ex, iy, ih in icon_ends)
@@ -451,12 +529,26 @@ def check_one(m, rules):
                 probs.append(f"{where}: stroke doesn't scale")
             if ic["transform"] not in ("none", "") or ic["filter"] not in ("none", "") or ic["boxShadow"] not in ("none", ""):
                 probs.append(f"{where}: rotated or with effects")
-            if ic["textSize"] and abs(r["h"] - ic["textSize"]) > 1.5:
-                probs.append(f"{where}: {r['h']:.0f} px, its text is {ic['textSize']:.0f} px")
             col = rgb(ic["stroke"] if ic["stroke"].startswith("rgb") else ic["color"])
-            name = next((k for k, v in allowed.items() if v == col), None)
-            if not name:
-                probs.append(f"{where}: color rgb{col} isn't an allowed {'600' if light else '400'}")
+            tile = ic.get("tile")
+            if tile:
+                # On a tile (brand-assets/icons README "Icon tiles", 2026-12-16): the tile 1.75 × the card heading,
+                # the icon half the tile, a family from the tile list.
+                t = tile["rect"]
+                if ic["textSize"] and abs(t["h"] - 1.75 * ic["textSize"]) > 2:
+                    probs.append(f"{where}: tile {t['h']:.0f} px, should be 1.75 × its heading ({1.75 * ic['textSize']:.0f} px)")
+                if abs(r["h"] - t["h"] / 2) > 1.5:
+                    probs.append(f"{where}: icon {r['h']:.0f} px, should be half its tile ({t['h'] / 2:.0f} px)")
+                fams = TILE_FAMILIES["light" if light else "dark"]
+                ok = palettes["tile-light" if light else "tile-dark"]
+                if not any(v == col for k, v in ok.items() if k.rsplit("-", 1)[0] in fams):
+                    probs.append(f"{where}: tile icon color rgb{col} isn't the {'600' if light else '400'} of {', '.join(fams)}")
+            else:
+                if ic["textSize"] and abs(r["h"] - ic["textSize"]) > 1.5:
+                    probs.append(f"{where}: {r['h']:.0f} px, its text is {ic['textSize']:.0f} px")
+                name = next((k for k, v in allowed.items() if v == col), None)
+                if not name:
+                    probs.append(f"{where}: color rgb{col} isn't an allowed {'600' if light else '400'}")
             if bg is not None:
                 box = (max(0, int(r["x"])), max(0, int(r["y"])), min(W, int(r["x"] + r["w"])), min(H, int(r["y"] + r["h"])))
                 if box[2] > box[0] and box[3] > box[1]:
@@ -464,6 +556,10 @@ def check_one(m, rules):
                     c5 = cs_[int(len(cs_) * 0.05)]
                     if c5 < 3:
                         probs.append(f"{where}: contrast {c5:.2f} < 3")
+        # One set, one way: feature icons (not the date, time and place rows) are all on tiles or all bare.
+        feats = [ic for ic in m["icons"] if not ic.get("inCode") and not ic.get("inRow") and ic.get("inCard")]
+        if feats and 0 < sum(1 for ic in feats if ic.get("tile")) < len(feats):
+            probs.append("a set mixes icons on tiles and bare icons")
         add("Icons", not probs, "; ".join(probs[:4]) or f"{len(m['icons'])} icon(s) OK", "brand-assets/icons README")
 
     missing = [os.path.basename(i["src"]) for i in m["images"] if not i["loaded"]]
@@ -474,7 +570,7 @@ def check_one(m, rules):
 
 
 LOOK = ["Hierarchy: one clear title, calm supporting text, nothing competing",
-        "Stack: text groups stacked from the top, 2 x section apart, spare space at the bottom (guidelines section 11 rule 7, 2026-12-10)",
+        "Stack: the logo on the top margin and the last group on the bottom margin, groups 2 x section apart (spread up to 3 x when nearly full); with a visual below on square, portrait and story, the text at the top (guidelines section 11 rule 7, 2026-12-16)",
         "Crops: heads and shoulders as in the headshot rules, nothing cut badly",
         "Text sits on a calm area of any pattern",
         "Right logo version for the background (Dark / White / Light)",

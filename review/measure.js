@@ -104,9 +104,11 @@
             var f = getComputedStyle(p).fill; return f && f !== "none" && !/rgba\(.*,\s*0\)$/.test(f);
           });
           var nonScaling = Array.prototype.some.call(shapes, function (p) { return getComputedStyle(p).vectorEffect === "non-scaling-stroke"; });
-          var row = el.parentElement, near = null;
+          // An icon on a tile (.qd-icon-tile, 2026-12-16): its text is the card heading next to the tile, not inside it.
+          var tile = el.closest(".qd-icon-tile");
+          var row = tile ? tile.parentElement : el.parentElement, near = null;
           if (row) Array.prototype.forEach.call(row.querySelectorAll("*"), function (t) {
-            if (near || t === el || el.contains(t)) return;
+            if (near || t === el || el.contains(t) || (tile && tile.contains(t))) return;
             if (Array.prototype.some.call(t.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); }))
               near = parseFloat(getComputedStyle(t).fontSize);
           });
@@ -116,13 +118,17 @@
             stroke: s2.stroke, color: s2.color, filled: filled, nonScaling: nonScaling,
             transform: s2.transform, filter: s2.filter, boxShadow: s2.boxShadow,
             inButton: !!el.closest(".qd-button"), onLightCard: !!el.closest(".qd-box--light-card"), textSize: near,
-            inCode: !!el.closest(".qd-code-block")
+            inCode: !!el.closest(".qd-code-block"),
+            tile: tile ? { rect: rect(tile), cls: tile.getAttribute("class") || "" } : null,
+            inCard: !!el.closest(".qd-box--card"), inRow: !!el.closest(".qd-icon-row")
           });
         }
         // A code window, or a code block outside one: the piece checked for margins and the grid.
         if (el.classList.contains("qd-code-window") || (el.classList.contains("qd-code-block") && !el.closest(".qd-code-window")))
           out.code.push({ rect: rect(el), window: el.classList.contains("qd-code-window"), clip: rect(el.closest(".qd-code-window") ? el.closest(".qd-code-window") : el) });
         if (el.classList.contains("qd-headshot-card__photo")) out.cards.push({ rect: rect(el) });
+        if ((el.classList.contains("qd-box--card") || el.classList.contains("qd-box--outline")) && !el.parentElement.closest(".qd-box--card, .qd-box--outline"))
+          (out.boxes = out.boxes || []).push({ rect: rect(el) });
         if (el.classList.contains("qd-headshot-circle__photo")) out.circles.push({ rect: rect(el) });
       });
       Array.prototype.forEach.call(canvas.children, function (el) {
