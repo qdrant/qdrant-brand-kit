@@ -62,6 +62,7 @@ def load_rules():
             "mb": px(s["margin"]["bottom"]["$value"]),
             "cols": int(s["grid"]["columns"]["$value"]), "col": px(s["grid"]["column"]["$value"]),
             "gut": px(s["grid"]["gutter"]["$value"]),
+            "group": px(s["gap"]["group"]["$value"]), "section": px(s["gap"]["section"]["$value"]),
         }
     typo = json.load(open(os.path.join(REPO, "primitives/typography/typography.tokens.json")))
     cr = typo.get("semantic", {}).get("creative")
@@ -157,6 +158,63 @@ def check_one(m, rules):
     add("Inside margins and safe zones", not out,
         "all inside" if not out else "; ".join(out[:4]) + f" (margins {round(L)}/{round(T)}/{round(W-R)}/{round(H-B)})",
         "checks.md, Inside margins")
+
+    # Gaps between groups (guidelines section 11, rules 7, 9 and 11; check added 2026-12-16): groups sit 2 x section
+    # apart, one gap the same everywhere. A gap wider than the largest gap inside a group (group) is between groups.
+    # It may drop toward 1 x section only when the content doesn't fit: so a tighter gap fails when there's still
+    # room under the last group, and anything under 1 x section always fails. Crowded groups read as busy.
+    # Not for the book layout, print, booths or ultrawide display ads, which have their own spacing.
+    if not booth and not pr and not m.get("books") and shape != "ultrawide":
+        items = [l["rect"] for l in m["logos"] if not l.get("inBook")] + [b["rect"] for b in m["buttons"]] + \
+                [t["box"] for t in texts if t["role"] == "text" and not t.get("inBox")] + \
+                [b["rect"] for b in m.get("boxes", [])] + [c["rect"] for c in m["cards"]] + \
+                [c["rect"] for c in m.get("circles", [])] + [k["rect"] for k in code] + \
+                [i["tile"]["rect"] for i in m.get("icons", []) if i.get("tile") and not i.get("inCard")]
+        # Drop anything inside another item (text in a card, a tile in a card).
+        inside = lambda a, b: a is not b and a["x"] >= b["x"] - 1 and a["y"] >= b["y"] - 1 and \
+            a["x"] + a["w"] <= b["x"] + b["w"] + 1 and a["y"] + a["h"] <= b["y"] + b["h"] + 1
+        items = [a for a in items if not any(inside(a, b) for b in items)]
+        # One row is one piece: a tile and its heading, side by side, share the row's height.
+        near = S["gut"] * u * 2 + 2
+        merged = True
+        while merged:
+            merged = False
+            for i, a in enumerate(items):
+                for b in items[i + 1:]:
+                    vo = min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"]) > 1
+                    hd = max(a["x"], b["x"]) - min(a["x"] + a["w"], b["x"] + b["w"])
+                    if vo and hd <= near:
+                        x, y = min(a["x"], b["x"]), min(a["y"], b["y"])
+                        r = {"x": x, "y": y, "w": max(a["x"] + a["w"], b["x"] + b["w"]) - x, "h": max(a["y"] + a["h"], b["y"] + b["h"]) - y}
+                        items = [c for c in items if c is not a and c is not b] + [r]
+                        merged = True
+                        break
+                if merged:
+                    break
+        hov = lambda a, b: min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"]) > 1
+        sec, grp, step = S["section"] * u, S["group"] * u, 8 * u
+        between = []
+        for a in items:
+            below = [b for b in items if hov(a, b) and b["y"] >= a["y"] + a["h"] - 1]
+            if below:
+                b = min(below, key=lambda r: r["y"])
+                g = b["y"] - (a["y"] + a["h"])
+                if g > grp + 2:
+                    between.append((round(g), round(a["y"] + a["h"])))
+        between = sorted(set(between), key=lambda x: x[1])
+        spare = B - max(r["y"] + r["h"] for r in items) if items else 0
+        probs = []
+        for g, y in between:
+            if g < sec - 2:
+                probs.append(f"{g} px at y {y}, under 1 × section ({sec:.0f})")
+            elif g < 2 * sec - 2 and spare > step + 2:
+                probs.append(f"{g} px at y {y}, under 2 × section ({2 * sec:.0f}) with {spare:.0f} px free below")
+        gs = [g for g, _ in between]
+        if len(gs) > 1 and max(gs) - min(gs) > step + 2:
+            probs.append(f"uneven: {', '.join(str(g) for g in gs)} px")
+        add("Gaps between groups", not probs,
+            "; ".join(probs[:4]) if probs else (f"{', '.join(str(g) for g in gs)} px (2 × section = {2 * sec:.0f})" if gs else "one group"),
+            "guidelines section 11, rule 9")
 
     # The columns share the width inside the margins, as layout.css's 1fr grid does. S["col"] * u only holds at
     # the shape's reference ratio: at 1200x627 it left the right margin off the grid (visual designer, 2026-12-11).

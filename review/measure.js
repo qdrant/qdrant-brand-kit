@@ -127,6 +127,8 @@
         if (el.classList.contains("qd-code-window") || (el.classList.contains("qd-code-block") && !el.closest(".qd-code-window")))
           out.code.push({ rect: rect(el), window: el.classList.contains("qd-code-window"), clip: rect(el.closest(".qd-code-window") ? el.closest(".qd-code-window") : el) });
         if (el.classList.contains("qd-headshot-card__photo")) out.cards.push({ rect: rect(el) });
+        if ((el.classList.contains("qd-box--card") || el.classList.contains("qd-box--outline")) && !el.parentElement.closest(".qd-box--card, .qd-box--outline"))
+          (out.boxes = out.boxes || []).push({ rect: rect(el) });
         if (el.classList.contains("qd-headshot-circle__photo")) out.circles.push({ rect: rect(el) });
       });
       Array.prototype.forEach.call(canvas.children, function (el) {

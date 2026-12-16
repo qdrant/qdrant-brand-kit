@@ -10,6 +10,7 @@ Run these on every creative before it's shown. Render it at the exact size and l
 | Inside margins | **Hard stop.** Any text, logo, button or headshot crosses the margins, including the story safe zones (192 px top, 256 px bottom). Backgrounds, images and Qbot's cut body may bleed to the edge. |
 | On the grid | A block's left or right edge isn't on a column line. Blocks of the same kind have different spans. |
 | Gap roles | A gap isn't one of the shape's tight, group or section values, or the role doesn't match (e.g. `section` between name and role). |
+| Gaps between groups | Groups (header, heading, body, features, button) sit closer than 2 × `section`, or the gaps between them differ. A gap may drop toward 1 × `section` only when the content doesn't fit, so a tighter gap with room left under the last group fails, and one under 1 × `section` always fails. Crowded groups make a creative look busy ([guidelines/](../) section 11, rules 9 and 11; checked by `review/check.py` since 2026-12-16, not on the book layout, print or ultrawide). |
 | Balanced margins | Content looks heavier on one side: the right-hand item doesn't reach the right margin while the left one sits on the left margin. |
 | No overlaps | Two slots overlap, unless one is a background or image meant to sit behind. |
 | Parts | A piece isn't one of the approved parts in [brand-components/](../../brand-components/), or a part is redrawn or changed. |
