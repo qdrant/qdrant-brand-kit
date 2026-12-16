@@ -8,22 +8,32 @@ import { DustPainter, dustStrength, dustWeight } from "../patterns/explorations/
 import { sampleMask, textMask, type Mask } from "../patterns/explorations/engine"
 import { SceneCanvas, type CanvasScene } from "./scene"
 
-// The 404 in dust, with a rocket (design lead, 2026-12-16; "Fly through", picked from five small games): the code
+// The 404 in dust, with a starship (design lead, 2026-12-16; "Fly through", picked from five small games): the code
 // drawn in the dust pattern (patterns/explorations/dust.ts, painted like the footer's dust wordmark), its shape from
-// the site's sans, heavy (the mono's slashed zero read as a 6 in dust), and a small rocket, Lucide's rocket icon, that
-// follows the pointer; the dust parts around it and settles back. With no pointer it flies a figure of eight through
+// the site's sans, heavy (the mono's slashed zero read as a 6 in dust), and a small starship that follows the pointer;
+// the dust parts around it and settles back. With no pointer it flies a figure of eight through
 // the 404. No library and one canvas: the particles are typed arrays on a spring to their place in the digits, with
-// no per-frame allocation. Reduced motion: the 404 still and the rocket parked beside it.
+// no per-frame allocation. Reduced motion: the 404 still and the ship parked beside it.
 
-// Lucide's rocket (lucide-react's rocket icon, 24px grid): a fin, the exhaust, the body, the other fin.
-const ROCKET = [
-  "M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5",
-  "M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09",
-  "M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z",
-  "M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05",
+// The starship, "Interceptor": our own drawing, after the design lead asked for a more modern ship than Lucide's rocket
+// (2026-12-16; the recommended one of three, Dart, Interceptor and Rocket): a solid silhouette with swept wings and twin engines, its canopy cut out in the page's
+// color and its engines glowing indigo. Drawn nose to +x, in units of its length, one side of the hull, mirrored.
+const HULL: [number, number][] = [
+  [0.52, 0], [0.3, 0.05], [0.06, 0.075], [-0.24, 0.4], [-0.33, 0.4], [-0.22, 0.16],
+  [-0.44, 0.15], [-0.47, 0.1], [-0.47, 0.035], [-0.39, 0],
 ]
-let rocketPaths: Path2D[] | null = null
-const rocketPath = () => (rocketPaths ??= ROCKET.map((d) => new Path2D(d)))
+const CANOPY = { x: 0.24, rx: 0.1, ry: 0.03 }
+const ENGINES = [0.07, -0.07]
+const TAIL = -0.47
+let hullPath: Path2D | null = null
+const hull = () => {
+  if (hullPath) return hullPath
+  const p = new Path2D()
+  const points = [...HULL, ...HULL.slice().reverse().map(([x, y]) => [x, -y] as const)]
+  points.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y)))
+  p.closePath()
+  return (hullPath = p)
+}
 
 // The 404's share of the box, wide and tall.
 const FIT_W = 0.92
@@ -39,10 +49,12 @@ const MAX = 8000
 // The spring that holds a particle in its place, and its damping.
 const K = 70
 const DAMP = 11
-// The rocket's wake: how far it reaches and how hard it pushes; its top speed, in px a second.
+// The ship's wake: how far it reaches and how hard it pushes; its top speed, in px a second; its length, in px.
 const WAKE = 40
 const PUSH = 1500
 const SPEED = 480
+const SIZE = 38
+const SIZE_SMALL = 30
 const EXHAUST = 160
 
 function mulberry(seed: number) {
@@ -78,6 +90,7 @@ type State = {
   bright: string
   ink: string
   bg: string
+  indigo: string
   key: string
   n: number
   // Each particle: its place in the digits, where it is, its velocity and its look.
@@ -90,12 +103,13 @@ type State = {
   wgt: Float32Array
   core: Float32Array
   shadow: Float32Array
-  // The rocket: place, velocity, heading.
+  // The ship: place, velocity, heading, length.
   rx: number
   ry: number
   rvx: number
   rvy: number
   rh: number
+  size: number
   // The exhaust: a ring of short-lived particles.
   ex: Float32Array
   ey: Float32Array
@@ -163,13 +177,15 @@ function layout(s: State, code: string, W: number, H: number) {
   s.ry = H * 0.5
 }
 
+// One exhaust particle, from one of the engines.
 function emit(s: State) {
   const c = Math.cos(s.rh)
   const sn = Math.sin(s.rh)
   const i = s.ei++ % EXHAUST
-  const j = (s.rand() - 0.5) * 6
-  s.ex[i] = s.rx - c * 13 - sn * j
-  s.ey[i] = s.ry - sn * 13 + c * j
+  const j = ((ENGINES[i % ENGINES.length] ?? 0) + (s.rand() - 0.5) * 0.04) * s.size
+  const back = -TAIL * s.size
+  s.ex[i] = s.rx - c * back - sn * j
+  s.ey[i] = s.ry - sn * back + c * j
   const v = 70 + s.rand() * 70
   s.evx[i] = -c * v + s.rvx * 0.3 + (s.rand() - 0.5) * 40
   s.evy[i] = -sn * v + s.rvy * 0.3 + (s.rand() - 0.5) * 40
@@ -177,7 +193,7 @@ function emit(s: State) {
 }
 
 function step(s: State, dt: number, tx: number, ty: number) {
-  // The rocket: toward the target, at most at its top speed, its heading following its way, the exhaust behind it.
+  // The ship: toward the target, at most at its top speed, its heading following its way, the exhaust behind it.
   let vx = (tx - s.rx) * 3
   let vy = (ty - s.ry) * 3
   const v = Math.hypot(vx, vy)
@@ -192,7 +208,7 @@ function step(s: State, dt: number, tx: number, ty: number) {
   const speed = Math.hypot(s.rvx, s.rvy)
   if (speed > 12) s.rh = turnTo(s.rh, Math.atan2(s.rvy, s.rvx), dt * 8)
   if (speed > 50 && s.rand() < speed / 300) emit(s)
-  // The particles: pushed out of the rocket's way, then back to their places on their springs.
+  // The particles: pushed out of the ship's way, then back to their places on their springs.
   const push = PUSH * dt
   for (let i = 0; i < s.n; i += 1) {
     const x = s.x[i] ?? 0
@@ -223,22 +239,24 @@ function step(s: State, dt: number, tx: number, ty: number) {
   }
 }
 
-function drawRocket(ctx: CanvasRenderingContext2D, s: State, size: number) {
-  const k = size / 24
+function drawShip(ctx: CanvasRenderingContext2D, s: State) {
   ctx.save()
   ctx.translate(s.rx, s.ry)
-  ctx.rotate(s.rh + Math.PI / 4)
-  ctx.scale(k, k)
-  ctx.translate(-12, -12)
-  const [finA, flame, body, finB] = rocketPath()
-  // Filled with the page's color, so the dust doesn't show through it.
+  ctx.rotate(s.rh)
+  ctx.scale(s.size, s.size)
+  ctx.fillStyle = s.ink
+  ctx.fill(hull())
+  // The canopy, cut out in the page's color, and the engines, glowing.
   ctx.fillStyle = s.bg
-  for (const path of [finA, body, finB]) if (path) ctx.fill(path)
-  ctx.strokeStyle = s.ink
-  ctx.lineWidth = 1.75 / k
-  ctx.lineCap = "round"
-  ctx.lineJoin = "round"
-  for (const path of [finA, flame, body, finB]) if (path) ctx.stroke(path)
+  ctx.beginPath()
+  ctx.ellipse(CANOPY.x, 0, CANOPY.rx, CANOPY.ry, 0, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = s.indigo
+  for (const y of ENGINES) {
+    ctx.beginPath()
+    ctx.arc(TAIL - 0.02, y, 0.035, 0, Math.PI * 2)
+    ctx.fill()
+  }
   ctx.restore()
 }
 
@@ -249,6 +267,7 @@ const makeScene = (code: string): CanvasScene<State> => ({
     bright: p.bright,
     ink: p.star,
     bg: p.bg,
+    indigo: p["series-1"],
     key: "",
     n: 0,
     hx: new Float32Array(0),
@@ -265,6 +284,7 @@ const makeScene = (code: string): CanvasScene<State> => ({
     rvx: 0,
     rvy: 0,
     rh: 0,
+    size: SIZE,
     ex: new Float32Array(EXHAUST),
     ey: new Float32Array(EXHAUST),
     evx: new Float32Array(EXHAUST),
@@ -276,6 +296,7 @@ const makeScene = (code: string): CanvasScene<State> => ({
   }),
   draw(ctx, s, t, pointer, { width: W, height: H }) {
     layout(s, code, W, H)
+    s.size = W < 480 ? SIZE_SMALL : SIZE
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches
     const dt = s.last < 0 || still ? 0 : Math.min(Math.max(t - s.last, 0), 0.05)
     s.last = t
@@ -302,14 +323,14 @@ const makeScene = (code: string): CanvasScene<State> => ({
       if (l > 0) p.add(s.ex[i] ?? 0, s.ey[i] ?? 0, 0.3 + l, Math.min(1, l * 1.5), Math.min(1, l * 1.6), 1, 0, -1)
     }
     p.end(ctx, s.glow, s.bright)
-    drawRocket(ctx, s, W < 480 ? 26 : 34)
+    drawShip(ctx, s)
   },
   animate: true,
 })
 
-// The code (404 by default) in dust with its rocket, filling its parent's width, and how to fly it under it. The box takes the pointer;
+// The code (404 by default) in dust with its ship, filling its parent's width, and how to fly it under it. The box takes the pointer;
 // the page's dust cursor stays off it (data-dust-pointer="off"), as over the vector morph's query. On a phone the
-// rocket follows a finger dragged over the box, which doesn't scroll the page.
+// ship follows a finger dragged over the box, which doesn't scroll the page.
 export function Dust404({ code = "404", hint, className }: { code?: string; hint?: string; className?: string }) {
   const scene = React.useMemo(() => makeScene(code), [code])
   return (
