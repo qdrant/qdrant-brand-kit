@@ -13,7 +13,7 @@ import {
   relaunchResults,
   relaunchWhy,
 } from "../content/home-relaunch"
-import { footer, menus, navActions } from "../content/site"
+import { announcement, footer, menus, navActions } from "../content/site"
 import { Bento } from "../sections/bento"
 import { Cta } from "../sections/cta"
 import { FeatureGrid } from "../sections/feature-grid"
@@ -24,6 +24,7 @@ import { ZoneGlobePolygon } from "../visuals/zone-globe-polygon"
 import { Hero } from "../sections/hero"
 import { LogoCloud } from "../sections/logo-cloud"
 import { Navbar } from "../sections/navbar"
+import { AnnouncementBar } from "../sections/announcement-bar"
 import { Stats } from "../sections/stats"
 import { Testimonials } from "../sections/testimonials"
 import {
@@ -115,7 +116,11 @@ export function HomeRelaunchPage({
   ctaVisual,
   ctaBackdrop,
   heroVisual = "chart",
+  announcementBar = false,
 }: {
+  // The announcement bar above the navbar (sections/announcement-bar.tsx), with the news in content/site.ts. On the home
+  // to show the team (design lead, 2026-12-16): the new design had no top banner, the old header's time-boxed one.
+  announcementBar?: boolean
   heroPattern?: string
   // The hero chart on its glass cube, the hero's pattern stopping at it (Homes A, C and D); the home's has none, the
   // pattern passing behind it (Home E, then the home, design lead, 2026-12-12 and 2026-12-14).
@@ -198,6 +203,7 @@ export function HomeRelaunchPage({
       data-web-rails="wide"
     >
       <HeaderCells pattern={headerCells ? (cellPattern ? [cellPattern] : []) : undefined}>
+        {announcementBar && <AnnouncementBar {...announcement} />}
         <Navbar sticky menus={menus} {...navActions} />
         <Hero
           layout="split"
