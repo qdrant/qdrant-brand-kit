@@ -28,6 +28,9 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.1", date: "2026-11-22", changes: ["When sticky, it can stop under a bar above it (--web-sticky-top) instead of at the very top.", "A click on a tab scrolls to its part with an ease, stopping just under the nav, and the tabs don't follow the scroll on the way."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
+  "cookie-consent": [
+    { version: "1.0", date: "2026-12-16", changes: ["New: the cookie consent banner and its preference center, with the site's OneTrust copy. The kit's design for what OneTrust shows on qdrant.tech."] },
+  ],
   "announcement-bar": [
     { version: "1.3", date: "2026-12-01", changes: ["The announcement bar's tag takes the version's place in its text, so the number shows once."] },
     { version: "1.2", date: "2026-11-30", changes: ["The tag in Mona Sans instead of mono."] },

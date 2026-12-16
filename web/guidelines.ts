@@ -697,6 +697,12 @@ export const guidelines: GuidelineGroup[] = [
         decided: "Design lead, 2026-12-12, on the home pages; every page's with the home's footer, 2026-12-14",
         source: "web/lib/status-link.tsx, web/sections/footer.tsx (status), web/content/site.ts (footer)",
       },
+      {
+        title: "Cookie consent is a bar along the bottom and a dialog",
+        text: "The cookie consent banner is the popover surface along the window's bottom edge, a line on top, its content in the 1200px container: the title and the text with its Learn more link on the left, the buttons on the right from lg. Cookies Settings is the outline button, Reject All the secondary and Accept All Cookies the primary; there's no close X, so it closes through a choice. On phones it stays short so the page shows: the title is for screen readers only, the text is 12px and the small buttons share a row. Cookies Settings opens the preference center, a dialog on the same surface: the intro, More information and Allow All, then each category with its description folded under a plus and its switch (Strictly Necessary is Always Active), and Reject All and Confirm My Choices at the foot. The copy is the site's OneTrust settings, word for word; on qdrant.tech OneTrust shows them, restyled to this.",
+        decided: "Design lead, 2026-12-16",
+        source: "web/sections/cookie-consent.tsx, web/content/site.ts (cookieConsent)",
+      },
     ],
   },
   {

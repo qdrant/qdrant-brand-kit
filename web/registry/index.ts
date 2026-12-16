@@ -36,6 +36,7 @@ import { profileGrid } from "./profile-grid"
 import { teamGrid } from "./team-grid"
 import { values } from "./values"
 import { announcementBar } from "./announcement-bar"
+import { cookieConsentSection } from "./cookie-consent"
 import { bento } from "./bento"
 import { codeShowcase } from "./code-showcase"
 import { cta } from "./cta"
@@ -103,6 +104,7 @@ export const sections = [
   eventAgenda,
   sponsorTiers,
   notFound,
+  cookieConsentSection,
   footer,
 ] as unknown as SectionDefinition[]
 
