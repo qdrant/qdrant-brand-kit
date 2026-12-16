@@ -87,9 +87,9 @@ export const pillarsHero = {
     "Qdrant is an open source vector search engine for teams that tune speed, accuracy, and cost. The same engine, written in Rust, runs on Qdrant Cloud, your own servers, and Qdrant Edge.",
 }
 export const pillars = {
-  speed: { kicker: "Speed", title: "Keep Search and Index Builds Fast as Data Grows", description: "Filter during the search, store vectors at the bit depth you pick, and build indexes 5 to 8 times faster with PiPNN (preview).", stages: [0, 4, 5] },
-  accuracy: { kicker: "Accuracy", title: "Tune Relevance at Every Stage of Retrieval", description: "Combine keyword and semantic search, score documents on their best-matching parts, and rerank the top results.", stages: [1, 2, 3] },
-  deployment: { kicker: "Deployment Flexibility" },
+  speed: { title: "Keep Search and Index Builds Fast as Data Grows", description: "Filter during the search, store vectors at the bit depth you pick, and build indexes 5 to 8 times faster with PiPNN (preview).", stages: [0, 4, 5] },
+  accuracy: { title: "Tune Relevance at Every Stage of Retrieval", description: "Combine keyword and semantic search, score documents on their best-matching parts, and rerank the top results.", stages: [1, 2, 3] },
+  deployment: {},
 }
 
 // Timeline: search teams, agents, agent harnesses (PMM, 2026-12-09, second draft after the pmm-toolkit chain). The
@@ -115,8 +115,8 @@ export const eras = {
   // for them (indexes into engineTabs.items). The harness stage has no section of its own yet: the page has no visual
   // of the agent skills.
   sections: [
-    { kicker: "Then: Search Teams", title: "Bring Semantic Results Into Your Keyword Search and Filter During the Search", description: "Combine keyword and semantic search, and filter across any metadata during the search.", stages: [1, 0] },
-    { kicker: "Now: Agents", title: "Tune Relevance and Memory for the Searches Your Agents Run", description: "Rerank and diversify the top results, score documents on their best-matching parts, and store vectors at the bit depth you pick.", stages: [3, 2, 4] },
+    { title: "Bring Semantic Results Into Your Keyword Search and Filter During the Search", description: "Combine keyword and semantic search, and filter across any metadata during the search.", stages: [1, 0] },
+    { title: "Tune Relevance and Memory for the Searches Your Agents Run", description: "Rerank and diversify the top results, score documents on their best-matching parts, and store vectors at the bit depth you pick.", stages: [3, 2, 4] },
   ],
   steps: [
     { label: "Then: Search Teams", icon: "Search", title: "Add Meaning to the Keyword Search You Already Run", text: "Teams running keyword search wanted semantic results in the same pipeline. Score BM25 on a full-text index, fuse it with dense results by rank or score, and filter during the search.", link: { label: "Read the Hybrid Search Docs", href: "/documentation/search/hybrid-queries/" } },
@@ -160,7 +160,6 @@ export const blendHero = {
 // different questions); less pitch. One viewport: the workload radial (searchShapeUseCases below). The items' text and
 // query lines aren't shown on this page.
 export const searchShapes = {
-  tag: "Search Workloads",
   title: "Search Comes in Every Shape and Size",
   description:
     "Users and agents ask their data different kinds of questions. Each kind needs its own retrieval. Qdrant is vector-first because vectors cover every kind: sparse vectors for keywords, dense vectors for meaning, and multimodal vectors for images and text.",
@@ -333,7 +332,6 @@ export const engineLayers = [
 // Score boosting from search/search-relevance: formulas over payload values, conditions and prefetch scores; "Available
 // decay functions are linear, exponential, and gaussian"; geo distance is "Haversine distance between two geographic points".
 export const blendHnsw = {
-  tag: "The Graph Index",
   // (Neil, Dec 11 Slack): "change 'HNSW Keeps Search Fast…' with 'Qdrant Keeps Search Fast…' now that we are not using it above": subject swapped, rest of the title kept.
   title: "Qdrant Keeps Search Fast as Data Grows",
   text: "Qdrant indexes dense vectors with HNSW, a graph in layers. It walks the graph from the sparse top layer down to the dense bottom layer, where the nearest neighbors are. Filtered search, score boosting, result diversity, and the dense half of hybrid search all run on that graph.",
@@ -416,7 +414,6 @@ export const buildingBlocks = {
 // (follow-up copy pass, Dec 10): intro "it runs in your own Kubernetes" → "the cluster runs…" (write-clearly, pronoun).
 export const blendDeploy = {
   header: {
-    kicker: "Platform Engineering",
     // (Neil, Dec 11, via Meina): the old heading "Qdrant Cloud Runs on Qdrant's Infrastructure or Yours" was "too loaded";
     // "Our" matches the engine heading's "We". The subline says "lives" so "runs" isn't repeated (line-edits 7).
     // (Neil, Dec 11 Slack, last round): first "Cloud" removed, so the heading covers Serverless and says "Cloud" once.

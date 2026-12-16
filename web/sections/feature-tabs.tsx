@@ -215,7 +215,8 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
             })}
           </div>
           </div>
-          <div id={panelId} role="tabpanel" className="flex flex-col items-start gap-3">
+          {/* The active layer's heading, text and links in a card (design lead, 2026-12-15). */}
+          <Plate id={panelId} role="tabpanel" className="flex flex-col items-start gap-3 rounded-xl p-6 lg:p-8">
             {/* One level over a card title's 20px: 24px, the website's H5 (design lead, 2026-12-15). */}
             <h3 className={type.h5}>{current?.title}</h3>
             {current?.text && <p className={type.body}>{current.text}</p>}
@@ -229,7 +230,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                 {l.label}
               </ArrowLink>
             ))}
-          </div>
+          </Plate>
         </div>
       </Section>
     )

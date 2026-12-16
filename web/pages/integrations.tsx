@@ -15,7 +15,8 @@ export function IntegrationsPage() {
   return (
     <Page>
       <Navbar menus={menus} {...navActions} />
-      <PageHeader {...integrationsHeader} />
+      {/* Centered (design lead, 2026-12-15). */}
+      <PageHeader align="center" {...integrationsHeader} />
       <IntegrationsDirectory {...integrationDirectory} />
       <Contact id="request-integration" titleAs="h2" {...integrationsRequest} />
       <Footer variant="full" {...footer} />

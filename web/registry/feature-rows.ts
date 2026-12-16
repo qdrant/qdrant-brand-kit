@@ -22,13 +22,13 @@ export const featureRows = defineSection<FeatureRowsProps>({
       id: "alternating",
       name: "Alternating",
       description: "Features that each need a visual to explain them (the qdrant.tech home until 2026-12-14).",
-      props: { header: { kicker: whyQdrant.kicker, title: whyQdrant.title, description: whyQdrant.description }, rows: whyQdrant.rows },
+      props: { header: { title: whyQdrant.title, description: whyQdrant.description }, rows: whyQdrant.rows },
     },
     {
       id: "media-left",
       name: "Alternating, media first",
       description: "The same, starting with the media on the left.",
-      props: { header: { kicker: whyQdrant.kicker, title: whyQdrant.title, description: whyQdrant.description }, rows: whyQdrant.rows, start: "media-left" },
+      props: { header: { title: whyQdrant.title, description: whyQdrant.description }, rows: whyQdrant.rows, start: "media-left" },
     },
   ],
   docs: {

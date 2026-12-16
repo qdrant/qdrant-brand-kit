@@ -81,7 +81,6 @@ export function EdgePage() {
       {/* The hero's dust shape, its own on the website (design lead, 2026-12-14). Helix: two strands twisting across the section, behind the text and the code. */}
       <Hero pattern={["flow-helix-dust"]}
         layout="split"
-        kicker={edgeHero.kicker}
         title={edgeHero.title}
         description={edgeHero.description}
         primary={edgeHero.primary}
@@ -102,7 +101,6 @@ export function EdgePage() {
         {/* The heading sits inside the carousel so its arrows can sit in it, on its right (design lead, 2026-12-14). */}
         <Carousel opts={{ loop: true }} className="flex flex-col gap-12">
           <SectionHeader
-            kicker={edgeDemos.kicker}
             title={edgeDemos.title}
             description={edgeDemos.description}
             layout="action"
@@ -140,7 +138,6 @@ export function EdgePage() {
       />
       <FeatureGrid
         header={{
-          kicker: edgeSync.kicker,
           title: edgeSync.title,
           description: edgeSync.description,
         }}
@@ -155,7 +152,6 @@ export function EdgePage() {
       <Steps
         layout="row"
         header={{
-          kicker: edgeSteps.kicker,
           title: edgeSteps.title,
           description: edgeSteps.description,
           action: edgeSteps.action,
@@ -165,7 +161,6 @@ export function EdgePage() {
       />
       <FeatureTabs
         header={{
-          kicker: edgeOnDevice.kicker,
           title: edgeOnDevice.title,
           description: edgeOnDevice.description,
         }}
@@ -177,7 +172,6 @@ export function EdgePage() {
       <FeatureRows
         rows={[
           {
-            tag: edgeHardware.kicker,
             title: edgeHardware.title,
             points: edgeHardware.items.map((item) => ({
               label: item.title,

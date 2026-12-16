@@ -42,7 +42,6 @@ export function HybridCloudPage() {
       <Hero pattern={["flow-infinity-dust"]} layout="centered" {...hybridHero} />
       <FeatureGrid
         header={{
-          kicker: hybridFeatures.kicker,
           title: hybridFeatures.title,
           description: hybridFeatures.description,
           // The paragraph on the right of the heading (design lead, 2026-12-15).
@@ -82,7 +81,6 @@ export function HybridCloudPage() {
       <Steps
         layout="row"
         header={{
-          kicker: hybridSteps.kicker,
           title: hybridSteps.title,
           description: hybridSetup.description,
           action: hybridSetup.secondary,

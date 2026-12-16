@@ -45,7 +45,6 @@ export const hero = defineSection<HeroProps>({
       description: "A product page: kicker, heading, one action and pills on the left, a product screenshot on the right.",
       props: {
         layout: "split",
-        kicker: cloudHero.kicker,
         title: cloudHero.title,
         primary: cloudHero.primary,
         pills: cloudHero.pills,

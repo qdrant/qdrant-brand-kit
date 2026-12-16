@@ -34,7 +34,6 @@ export type BenchmarkData = {
 
 export const benchmark = {
   header: {
-    kicker: "Benchmarking Vector Search",
     title: "Single node benchmarks",
     description:
       "We benchmarked several vector search engines using various configurations of them on different datasets to check how the results may vary.",
@@ -89,7 +88,6 @@ export type TerminalLine = { comment?: string; command: string }
 
 export const installCommand = {
   header: {
-    kicker: "Download and run",
     title: "How to Get Started with Qdrant Locally",
     description: "Before you start, please make sure Docker is installed and running on your system.",
   },
@@ -125,7 +123,6 @@ export type Sdk = { name: string; marks?: BrandName[]; install?: string; repo: L
 
 export const sdks = {
   header: {
-    kicker: "Interfaces",
     title: "Client Libraries",
     description: "Qdrant supports these “official” clients.",
     action: { label: "Documentation", href: "https://qdrant.tech/documentation/interfaces/" } as Link,
@@ -192,7 +189,6 @@ export type ArchitectureRow = {
 
 export const hybridArchitecture = {
   header: {
-    kicker: "Qdrant Hybrid Cloud",
     title: "Know Which Parts You Own and Which Parts Qdrant Operates",
     description: "Manage every cluster from the central Qdrant Cloud control plane.",
     action: { label: "See the Quickstart", href: "https://qdrant.tech/documentation/hybrid-cloud/hybrid-cloud-setup/" } as Link,
@@ -303,7 +299,6 @@ export type FitItem = { title: string; text: string }
 
 export const serverlessFit = {
   header: {
-    kicker: "Qdrant Serverless",
     title: "What Is Qdrant Serverless?",
     description: "Qdrant Serverless is built for multitenant applications, with no capacity to plan.",
   },
@@ -385,7 +380,6 @@ export const vectorSpaceDay = {
   ] as EventFact[],
   action: { label: "Watch the Recap", href: "https://qdrant.tech/vector-space-day-sf-26-recap/" } as Link,
   agenda: {
-    kicker: "Agenda",
     title: "Why Attend Vector Space Day",
     description: "A single-track, full-day conference for engineers and researchers building with vector search and AI",
     tracks: [
@@ -396,7 +390,6 @@ export const vectorSpaceDay = {
     ],
   },
   speakers: {
-    kicker: "Speakers",
     title: "Meet the Speakers",
     description:
       "We've built a handpicked lineup of technical talks across 3 agenda tracks: Search & AI Retrieval, Agents & Memory, and Edge & Robotics AI.",
@@ -419,7 +412,6 @@ export const vectorSpaceDay = {
   // "Sponsorship": the tiers as the page groups them (the community sponsor's name is its logo file's), and the
   // FAQ's answer on becoming one.
   sponsorship: {
-    kicker: "Sponsorship",
     title: "How do I become a sponsor?",
     description:
       "Sponsorship packages range from $5,000 to $30,000 and include booth space, brand presence, and direct access to the audience.",

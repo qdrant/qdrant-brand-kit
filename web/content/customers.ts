@@ -8,7 +8,6 @@ import type { DirectoryItem, FacetGroup } from "./listings"
 import type { Link } from "./site"
 
 export const customersHeader = {
-  kicker: "Customer Case Studies",
   title: "Explore What Leading Teams Build with Qdrant",
   primary: { label: "Talk to Sales", href: "/contact-us/" } as Link,
 }

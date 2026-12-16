@@ -15,6 +15,8 @@ import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
 import { PageHeader } from "../sections/page-header"
 import { Page } from "../lib/page"
+import { ArrowLink } from "../lib/arrow-link"
+import { PngDownload } from "../lib/png-download"
 
 // The kit's logo files, served to the studio from brand-assets/logo (content/brand-resources.ts).
 const LOGOS = "/repo/brand-assets/logo"
@@ -44,7 +46,17 @@ const logoItem = (logo: BrandLogo) => ({
   title: logo.name,
   text: logo.text,
   cover: <LogoPreview logo={logo} />,
-  link: { label: brandLogos.download, href: `${LOGOS}/${logo.file}` },
+  // The SVG and, drawn from it, a PNG (design lead, 2026-12-15).
+  actions: (
+    <>
+      <ArrowLink href={`${LOGOS}/${logo.file}`} download className="text-sm">
+        {brandLogos.download}
+      </ArrowLink>
+      <PngDownload src={`${LOGOS}/${logo.file}`} filename={logo.file.replace(/\.svg$/, ".png")} className="text-sm">
+        {brandLogos.downloadPng}
+      </PngDownload>
+    </>
+  ),
 })
 
 // The Brand Resources page of qdrant.tech (/brand-resources/), rewritten from the brand kit (design lead, 2026-12-02;

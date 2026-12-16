@@ -11,6 +11,9 @@ export type PageHeaderProps = SectionProps & {
   // split: the title on the left and the text on the right in the body's 16px, from lg (Security Incidents, design
   // lead, 2026-12-15).
   layout?: "simple" | "search" | "split"
+  // center: the simple layout's heading, text and actions centered, like search's (Integrations, design lead,
+  // 2026-12-15). The search layout is always centered; split is always left.
+  align?: "left" | "center"
   kicker?: string
   title: string
   description?: string
@@ -24,6 +27,7 @@ export type PageHeaderProps = SectionProps & {
 // field or actions. Smaller than a hero: it names the page and gets out of the way.
 export function PageHeader({
   layout = "simple",
+  align = "left",
   kicker,
   title,
   description,
@@ -37,7 +41,7 @@ export function PageHeader({
   id,
   className,
 }: PageHeaderProps) {
-  const centered = layout === "search"
+  const centered = layout === "search" || (layout === "simple" && align === "center")
   const actions =
     primary || secondary ? (
       <>

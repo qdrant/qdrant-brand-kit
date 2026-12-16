@@ -176,10 +176,10 @@ function GlassFrame({ id }: { id: string }) {
 const PAD = 40
 const WIDE = SIZE + PAD * 2
 
-// A glass cube in amaranth at the center, in place of the Qdrant mark (design lead, 2026-12-10): an isometric cube whose
-// three faces are short amaranth gradients around the brandmark's own faces, the top 500, the left 600 and the right
-// 700, nearly solid (design lead, 2026-12-14: closer to the brandmark's cube, after a white cube was tried that day),
-// with hairline edges and a light along the top face. The three.js cube (glass-cube-3d.tsx) takes its place once loaded.
+// A glass cube at the center, in place of the Qdrant mark (design lead, 2026-12-10): an isometric cube whose three faces
+// are gradients in the neutrals, near white and see-through (design lead, 2026-12-15: "transparent white-y"; amaranth
+// from 2026-12-14, after this white cube was first tried that day), in light grays on light (.web-cube in web.css), with
+// hairline edges and a light along the top face. The three.js cube (glass-cube-3d.tsx) takes its place once loaded.
 function GlassCube({ id, size = 30 }: { id: string; size?: number }) {
   const w = size * Math.cos(Math.PI / 6)
   const h = size / 2
@@ -194,28 +194,28 @@ function GlassCube({ id, size = 30 }: { id: string; size?: number }) {
   }
   const pts = (...k: (keyof typeof P)[]) => k.map((key) => P[key].join(",")).join(" ")
   const stop = (offset: number, color: string, opacity: number) => (
-    <stop offset={offset} style={{ stopColor: `var(--qd-color-amaranth-${color})`, stopOpacity: opacity }} />
+    <stop offset={offset} style={{ stopColor: `var(--web-cube-${color})`, stopOpacity: opacity }} />
   )
   return (
-    <g>
+    <g className="web-cube">
       <defs>
         <linearGradient id={`${id}-top`} x1="0" y1="0" x2="0" y2="1">
-          {stop(0, "400", 0.95)}
-          {stop(1, "500", 0.9)}
+          {stop(0, "top-from", 0.6)}
+          {stop(1, "top-to", 0.45)}
         </linearGradient>
         <linearGradient id={`${id}-left`} x1="0" y1="0" x2="1" y2="1">
-          {stop(0, "600", 0.95)}
-          {stop(1, "700", 0.9)}
+          {stop(0, "left-from", 0.5)}
+          {stop(1, "left-to", 0.3)}
         </linearGradient>
         <linearGradient id={`${id}-right`} x1="1" y1="0" x2="0" y2="1">
-          {stop(0, "700", 0.95)}
-          {stop(1, "800", 0.9)}
+          {stop(0, "right-from", 0.45)}
+          {stop(1, "right-to", 0.25)}
         </linearGradient>
       </defs>
       <polygon points={pts("upLeft", "mid", "bottom", "downLeft")} fill={`url(#${id}-left)`} />
       <polygon points={pts("mid", "upRight", "downRight", "bottom")} fill={`url(#${id}-right)`} />
       <polygon points={pts("top", "upRight", "mid", "upLeft")} fill={`url(#${id}-top)`} />
-      <g fill="none" stroke="white" strokeOpacity={0.45} strokeWidth={0.75} strokeLinejoin="round">
+      <g fill="none" stroke="var(--web-cube-edge)" strokeWidth={0.75} strokeLinejoin="round" style={{ strokeOpacity: "var(--web-cube-edge-opacity)" }}>
         <polygon points={pts("top", "upRight", "downRight", "bottom", "downLeft", "upLeft")} />
         <polyline points={pts("upLeft", "mid", "upRight")} />
         <line x1={C} y1={C} x2={C} y2={C + size} />

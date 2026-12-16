@@ -230,7 +230,9 @@ export function FeatureGrid({
                   )}
             </div>
           )
-          const linkEl = item.links?.length ? (
+          const linkEl = item.actions ? (
+            <div className="flex flex-wrap gap-x-6 gap-y-2">{item.actions}</div>
+          ) : item.links?.length ? (
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               {item.links.map((l) => (
                 <ArrowLink key={l.href} href={l.href} className="text-sm">

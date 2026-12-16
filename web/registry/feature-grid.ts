@@ -21,7 +21,7 @@ export const featureGrid = defineSection<FeatureGridProps>({
       name: "Icon cells, 4 columns",
       description: "Eight capabilities in a grid of cards, for a dense list (Cloud).",
       props: {
-        header: { kicker: composableSearch.kicker, title: composableSearch.title, description: composableSearch.description },
+        header: { title: composableSearch.title, description: composableSearch.description },
         items: composableSearch.items,
         columns: 4,
         appearance: "cells",
@@ -33,7 +33,7 @@ export const featureGrid = defineSection<FeatureGridProps>({
       name: "Index",
       description: "The heading held on the left, the capabilities as rows of a hairline list on the right (Cloud).",
       props: {
-        header: { kicker: composableSearch.kicker, title: composableSearch.title, description: composableSearch.description },
+        header: { title: composableSearch.title, description: composableSearch.description },
         items: composableSearch.items,
         appearance: "index",
         marker: "icon",

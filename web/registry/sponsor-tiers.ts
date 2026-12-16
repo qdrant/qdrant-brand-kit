@@ -19,7 +19,7 @@ export const sponsorTiers = defineSection<SponsorTiersProps>({
         "Vector Space Day San Francisco's sponsors and community sponsor with their logos, open slots in the rows' empty cells, and how to become one.",
       props: {
         layout: "tiers",
-        header: { kicker: s.kicker, title: s.title, description: s.description, action: s.action },
+        header: { title: s.title, description: s.description, action: s.action },
         tiers: s.tiers,
       },
     },

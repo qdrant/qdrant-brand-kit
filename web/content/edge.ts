@@ -8,7 +8,6 @@ import type { Link } from "./site"
 import type { Feature } from "./sections"
 
 export const edgeHero = {
-  kicker: "Edge Vector Search",
   title: "Run Vector Search on Device",
   description:
     "Qdrant Edge is an embedded vector search engine that runs in your application process. Ship it on robots, kiosks, home assistants, and phones, search offline, and sync with a Qdrant server when a connection is available.",
@@ -45,7 +44,6 @@ results = shard.query(
 
 // "Same Qdrant, Device Or Cluster": the four demos, each with its links and where it runs.
 export const edgeDemos = {
-  kicker: "Demos",
   title: "Run the Same Qdrant Queries on a Device or a Cluster",
   description:
     "Run the filters, hybrid queries, and sync you know from a Qdrant server on robots, wearables, cameras, and field hardware. Each demo runs on real footage: open one, search it, then read the code.",
@@ -140,7 +138,6 @@ export const edgeWhy = {
 
 // "Search Locally, Sync Centrally": the four cards, each with its drawing (web/visuals/edge.tsx).
 export const edgeSync = {
-  kicker: "What You Get",
   title: "Search on the Device and Sync With a Central Qdrant Server",
   description:
     "Each Edge Shard is self-contained: it manages its own vector and payload storage and runs search locally. Sync it with a collection on a central Qdrant server when you choose.",
@@ -166,7 +163,6 @@ export const edgeSync = {
 
 // "From Install To First Query": the steps, and the banner under them as the section's line and link.
 export const edgeSteps = {
-  kicker: "How to Get Started",
   title: "Install Qdrant Edge and Query a Shard From Your Application",
   description:
     "Install a library and open a file on disk. Qdrant Edge runs only while your application calls it.",
@@ -192,7 +188,6 @@ export const edgeSteps = {
 
 // "Everything Runs On The Device": three tabs, two with the site's code, one with a drawing.
 export const edgeOnDevice = {
-  kicker: "On-Device Inference",
   title: "Embed, Search, and Filter in Your Process on the Device",
   description:
     "Run dense, sparse, and multivector search, hybrid queries, and payload filtering in your process on the device, with the same query primitives as Qdrant server.",
@@ -254,7 +249,6 @@ shard = EdgeShard.create(SHARD_DIRECTORY, config)`,
 
 // "Built For Constrained Devices": the cards, the code in two languages, and the link.
 export const edgeHardware = {
-  kicker: "Hardware Fit",
   title: "Fit Vector Search Into Devices With Limited CPU and Memory",
   action: {
     label: "Read the Qdrant Edge Quickstart",

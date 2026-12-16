@@ -34,7 +34,6 @@ export function PricingPage() {
       <ComparisonTable
         layout="plans"
         header={{
-          kicker: supportPlans.kicker,
           title: supportPlans.title,
           action: supportPlans.action,
         }}

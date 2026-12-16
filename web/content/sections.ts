@@ -29,6 +29,9 @@ export type Feature = {
   href?: string
   // More than one link, in a row under the text (a demo's Live Demo, GitHub and post, 2026-11-26).
   links?: Link[]
+  // Its own row of links in place of `links`, for links that do more than go somewhere (Brand Resources' SVG and PNG
+  // downloads, 2026-12-15).
+  actions?: ReactNode
   // The link as a button instead of an arrow link: for a card that ends in a call to action (sign up, contact), which
   // then takes the brand's color (2026-12-10, Resilience's Multi-AZ Placement).
   button?: boolean
@@ -107,7 +110,6 @@ export const deploy = {
 
 // Cloud: "Composable Search for the Whole Retrieval Pipeline", from the capabilities hub.
 export const composableSearch = {
-  kicker: "Capabilities Included with Every Cloud Cluster",
   title: "Composable Search for the Whole Retrieval Pipeline",
   description: "You choose how each query is ranked, filtered, and scored.",
   items: [
@@ -124,7 +126,6 @@ export const composableSearch = {
 
 // Cloud: "Offload Operations to Qdrant Cloud".
 export const offload = {
-  kicker: "Why Qdrant Cloud",
   title: "Offload Operations to Qdrant Cloud",
   description: "Get the same predictably fast and accurate vector search engine. Qdrant Cloud handles the infrastructure.",
   items: [
@@ -137,7 +138,6 @@ export const offload = {
 // Home: "Why Qdrant?", the feature rows, all five with their links (read again 2026-11-26). "Maximal Marginal
 // Relevance" is the docs' name; the site says "Maximum" (corrected, design lead, 2026-11-26).
 export const whyQdrant = {
-  kicker: "Why Qdrant?",
   title: "Build for Production-Grade AI Search",
   description: "Engineered for real-time retrieval with the speed, accuracy, and scale that modern AI demands.",
   action: { label: "Start Free in Qdrant Cloud", href: "https://cloud.qdrant.io/signup" },
@@ -170,7 +170,6 @@ export const enterprise = {
 // background, not "indexed instantly" (docs: ops-optimization/optimizer); and quantization saves up to 32x, binary's
 // ratio, since the site's 64x is product quantization's, which the heading doesn't name (docs: manage-data/quantization).
 export const performance = {
-  kicker: "Architecture for the AI - Not Keyword - Era",
   title: "Performance by Design",
   description:
     "We research, engineer, and optimize each component from first principles for the fastest, most scalable, and most customizable AI retrieval and search engine.",
@@ -185,7 +184,6 @@ export const performance = {
 
 // Hybrid Cloud: "Set Up Your Hybrid Cluster in a Few Steps From the Console".
 export const hybridSteps = {
-  kicker: "Getting Started",
   title: "Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console",
   description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console.",
   steps: [

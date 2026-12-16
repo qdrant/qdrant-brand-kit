@@ -14,6 +14,8 @@ import { CopyButton } from "../lib/copy-button"
 import { Inline } from "../lib/inline"
 import { MediaFrame } from "../lib/media-frame"
 import { Section, type SectionProps } from "../lib/section"
+import { StatusChip } from "../lib/status-chip"
+import type { Tone } from "../lib/tone"
 import { heading, type } from "../lib/type"
 
 export type TocEntry = { id: string; label: string; level?: 2 | 3 | number }
@@ -35,6 +37,10 @@ export type ArticleProps = SectionProps & {
   // tables and charts), with a way back above the title. A post stays "post".
   density?: "post" | "paper"
   back?: Link
+  // A status over the title, as a chip, and facts under it, a label and a value each (a security advisory: its status,
+  // Detected and Last updated; design lead, 2026-12-15).
+  status?: { label: string; tone: Tone }
+  facts?: { label: string; value: string }[]
 }
 
 // Long-form text from blocks: headings (with ids for the contents), paragraphs, lists, code, a quote and a figure.
@@ -268,6 +274,8 @@ export function Article({
   share,
   density = "post",
   back,
+  status,
+  facts,
   theme,
   surface,
   pattern,
@@ -296,9 +304,21 @@ export function Article({
             {back.label}
           </ArrowLink>
         )}
+        {status && <StatusChip tone={status.tone}>{status.label}</StatusChip>}
         <h1 className={cn(density === "paper" ? heading.section : heading.page, "text-balance")}>
           {title}
         </h1>
+        {/* As a resource row's facts: the label in mono capitals, the value beside it, in the secondary text. */}
+        {facts && facts.length > 0 && (
+          <dl className="flex flex-wrap gap-x-8 gap-y-2">
+            {facts.map((f) => (
+              <div key={f.label} className={cn(type.small, "flex flex-wrap gap-x-2")}>
+                <dt className="font-mono uppercase">{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {(authors || date) && (
           <div className={cn(type.small, "flex flex-wrap items-center gap-x-3 gap-y-1")}>
             {authors && <Authors authors={authors} size="default" />}

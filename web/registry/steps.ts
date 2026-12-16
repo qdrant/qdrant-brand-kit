@@ -2,7 +2,7 @@ import { Steps, type StepsProps } from "../sections/steps"
 import { hybridSteps } from "../content/sections"
 import { defineSection } from "./types"
 
-const header = { kicker: hybridSteps.kicker, title: hybridSteps.title, description: hybridSteps.description }
+const header = { title: hybridSteps.title, description: hybridSteps.description }
 
 export const steps = defineSection<StepsProps>({
   id: "steps",

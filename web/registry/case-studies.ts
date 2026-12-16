@@ -16,7 +16,7 @@ export const caseStudies = defineSection<CaseStudiesProps>({
       description: "Three customers, each with the figure they reached, its line and a link (Cloud).",
       props: {
         layout: "cards",
-        header: { kicker: cloudCustomers.kicker, title: cloudCustomers.title },
+        header: { title: cloudCustomers.title },
         items: cloudCustomers.items,
       },
     },
@@ -26,7 +26,7 @@ export const caseStudies = defineSection<CaseStudiesProps>({
       description: "One story at full width: media, then the logo and summary at the top and the figures and a link at the bottom (Deutsche Telekom, Customers).",
       props: {
         layout: "featured",
-        header: { kicker: featuredStory.kicker, title: featuredStory.title, action: featuredStory.action },
+        header: { title: featuredStory.title, action: featuredStory.action },
         story: featuredStory.story,
       },
     },

@@ -51,15 +51,15 @@ export function LpPage({ page }: { page: LpPageContent }) {
     <Page>
       <Navbar login={navActions.login} start={lpStart} />
       {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
-      <Hero pattern={[]} layout="centered" kicker={page.hero.kicker} title={page.hero.title} description={page.hero.description} primary={lpStart} />
+      <Hero pattern={[]} layout="centered" title={page.hero.title} description={page.hero.description} primary={lpStart} />
       {page.sections.map((s) => {
         if (s.kind === "steps")
-          return <Steps key={s.title} layout="row" header={{ kicker: s.kicker, title: s.title }} steps={s.steps} />
+          return <Steps key={s.title} layout="row" header={{ title: s.title }} steps={s.steps} />
         if (s.kind === "results")
           return (
             <FeatureGrid
               key={s.title}
-              header={{ kicker: s.kicker, title: s.title }}
+              header={{ title: s.title }}
               items={s.items}
               columns={s.items.length >= 3 ? 3 : 2}
               appearance="cards"
@@ -74,7 +74,6 @@ export function LpPage({ page }: { page: LpPageContent }) {
               <FeatureRows
                 rows={[
                   {
-                    tag: s.kicker,
                     title: s.title,
                     text: s.description,
                     points: s.items.map((i) => ({ label: i.title, text: i.text, icon: i.icon })),
@@ -100,7 +99,7 @@ export function LpPage({ page }: { page: LpPageContent }) {
         return (
           <FeatureGrid
             key={s.id}
-            header={{ kicker: s.kicker, title: s.title, description: s.description }}
+            header={{ title: s.title, description: s.description }}
             items={items}
             columns={s.items.length === 4 ? 4 : s.items.length === 3 ? 3 : 2}
             appearance="cards"

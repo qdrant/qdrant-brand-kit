@@ -11,7 +11,6 @@ import type { Feature } from "./sections"
 import type { Link } from "./site"
 
 export const resilienceHero = {
-  kicker: "Qdrant Cloud",
   title: "Production-Ready Resilience, Managed on Qdrant Cloud",
   description:
     "Go from single-node to fully replicated high availability in the Console. Add Multi-AZ on the Premium tier for zone-level resilience and an uptime SLA of up to 99.95%, and the cluster stays available through a full availability-zone outage.",
@@ -43,7 +42,6 @@ export const resilienceHowItWorks = {
 // The three properties, each with its diagram's data; the page draws the diagrams.
 export const resilienceConfiguration = {
   header: {
-    kicker: "Cluster Configuration",
     title: "Configure the Right Resilience for Your Workload",
     description:
       "Replication and node count give you high availability. Multi-AZ is the zone-resilience upgrade on top, for teams that need to survive a full availability-zone outage. These three properties define your cluster's resilience on Qdrant Cloud:",
@@ -118,7 +116,6 @@ export const resilienceConfiguration = {
 // Console screen beside them; support and Multi-AZ placement follow as two cards.
 export const resilienceCapabilities = {
   header: {
-    kicker: "Capabilities",
     title: "What Qdrant Cloud Manages, By Tier",
     description:
       "These capabilities apply to replicated collections. See cluster configuration above for the node count and replication factor requirements.",
@@ -229,7 +226,6 @@ export const resilienceCapabilities = {
 
 export const resilienceDeployment = {
   header: {
-    kicker: "Deployment Models",
     title: "What Resilience You Get on Each Deployment Model",
     description:
       "The capabilities above apply to Qdrant Cloud. The same resilience primitives run across every deployment model.",
@@ -270,7 +266,7 @@ export const resilienceDeployment = {
 }
 
 export const resilienceCaseStudy = {
-  header: { kicker: "Resilience in Production", title: "How Teams Maintain Uptime at Scale" },
+  header: { title: "How Teams Maintain Uptime at Scale" },
   story: {
     company: "Sapu Bioscience",
     logo: "sapu",

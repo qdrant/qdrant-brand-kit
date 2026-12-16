@@ -20,9 +20,9 @@ export const pageHeader = defineSection<PageHeaderProps>({
     },
     {
       id: "simple-actions",
-      name: "Simple, two actions",
-      description: "Left-aligned, with a line and two actions (Integrations).",
-      props: { layout: "simple", ...integrationsHeader },
+      name: "Simple, two actions, centered",
+      description: "Centered, with a line and two actions (Integrations).",
+      props: { layout: "simple", align: "center", ...integrationsHeader },
     },
     {
       id: "search",
@@ -55,6 +55,7 @@ export const pageHeader = defineSection<PageHeaderProps>({
     ],
     props: [
       { name: "layout", type: '"simple" | "search" | "split"', note: "Left-aligned, centered with search, or the title left and its text right in 16px from lg." },
+      { name: "align", type: '"left" | "center"', note: "The simple layout centered, its heading, text and actions (Integrations). Search is always centered, split always left." },
       { name: "kicker, title, description", type: "string", note: "The heading block." },
       { name: "search", type: "{ placeholder, action? }", note: "The field sends ?q= to action." },
       { name: "primary, secondary", type: "{ label, href }", note: "The actions." },
@@ -62,6 +63,7 @@ export const pageHeader = defineSection<PageHeaderProps>({
   },
   fields: [
     { prop: "layout", label: "Layout", kind: "select", options: [{ value: "simple", label: "Simple" }, { value: "search", label: "Search" }, { value: "split", label: "Split" }] },
+    { prop: "align", label: "Align", kind: "select", options: [{ value: "left", label: "Left" }, { value: "center", label: "Center" }] },
     { prop: "kicker", label: "Kicker", kind: "text" },
     { prop: "title", label: "Title", kind: "text" },
     { prop: "description", label: "Description", kind: "textarea" },

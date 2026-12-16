@@ -114,7 +114,7 @@ export function CloudPage() {
       </div>
       <FeatureTabs
         layout="top"
-        header={{ kicker: cloudStack.kicker, title: cloudStack.title }}
+        header={{ title: cloudStack.title }}
         items={cloudStack.tabs.map((tab, i) => ({
           title: tab.title,
           text: `${tab.heading} ${tab.text}`,
@@ -131,7 +131,7 @@ export function CloudPage() {
       />
       <Cta layout="band" {...cloudPricing} />
       <FeatureGrid
-        header={{ kicker: cloudStart.kicker, title: cloudStart.title }}
+        header={{ title: cloudStart.title }}
         items={cloudStart.items}
         columns={3}
         appearance="cards"
@@ -140,7 +140,7 @@ export function CloudPage() {
       {/* Daniel (2026-12-10): the logo row carries proof up top; the customer stories sit near the end. */}
       <CaseStudies
         layout="cards"
-        header={{ kicker: cloudCustomers.kicker, title: cloudCustomers.title }}
+        header={{ title: cloudCustomers.title }}
         items={cloudCustomers.items}
       />
       <Faq

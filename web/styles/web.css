@@ -1796,6 +1796,33 @@ div:has(> [data-web-header-cell]:first-child) {
   --web-axis-label: color-mix(in srgb, var(--qd-color-neutral-600) 80%, var(--qd-color-neutral-500));
   --web-axis-line: var(--qd-color-neutral-500);
 }
+/* The radar chart's glass cube (web/visuals/home-relaunch.tsx, glass-cube-3d.tsx; design lead, 2026-12-15): white and
+   see-through on dark; on light, the same glass in light grays, so it doesn't vanish into a white card. Each face a
+   gradient from one step to the next, the top lightest, the right darkest, and the edges in a hairline. */
+[data-web] .web-cube {
+  --web-cube-light: 0;
+  --web-cube-top-from: var(--qd-color-neutral-0);
+  --web-cube-top-to: var(--qd-color-neutral-50);
+  --web-cube-left-from: var(--qd-color-neutral-50);
+  --web-cube-left-to: var(--qd-color-neutral-200);
+  --web-cube-right-from: var(--qd-color-neutral-200);
+  --web-cube-right-to: var(--qd-color-neutral-400);
+  --web-cube-edge: var(--qd-color-neutral-0);
+  --web-cube-edge-opacity: 0.45;
+}
+[data-theme="light"] [data-web] .web-cube,
+[data-web][data-theme="light"] .web-cube,
+[data-web] [data-theme="light"] .web-cube {
+  --web-cube-light: 1;
+  --web-cube-top-from: var(--qd-color-neutral-100);
+  --web-cube-top-to: var(--qd-color-neutral-200);
+  --web-cube-left-from: var(--qd-color-neutral-200);
+  --web-cube-left-to: var(--qd-color-neutral-300);
+  --web-cube-right-from: var(--qd-color-neutral-300);
+  --web-cube-right-to: var(--qd-color-neutral-500);
+  --web-cube-edge: var(--qd-color-neutral-500);
+  --web-cube-edge-opacity: 0.5;
+}
 /* The axis's dashed line: 4px dashes 6px apart, wider than a dashed border's (design lead, 2026-12-15). */
 .web-axis-dash {
   width: 1px;

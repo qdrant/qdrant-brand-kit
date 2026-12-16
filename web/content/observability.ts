@@ -10,7 +10,6 @@ import type { Feature } from "./sections"
 import type { Link } from "./site"
 
 export const observabilityHero = {
-  kicker: "Qdrant Cloud Observability",
   title: "See Exactly What Your Cluster Is Doing",
   description:
     "Qdrant Cloud exposes query latency, throughput, and infrastructure metrics in OpenMetrics format. Point Prometheus, Grafana, Datadog, or another observability tool at these endpoints to track performance against your RPS targets and catch degradation early, or view baseline CPU, memory, and disk usage directly in the Qdrant Cloud Console.",
@@ -20,7 +19,6 @@ export const observabilityHero = {
 
 export const observabilityWhy = {
   header: {
-    kicker: "Why It Matters",
     title: "Ship Retrieval You Can Measure and Tune",
     description: "Tune cluster performance with real-time visibility into query latency and throughput.",
     action: {
@@ -60,7 +58,7 @@ export const observabilityStack = {
 // What you can see: the first card beside the chart (the page shows the Console's metrics there), with the link
 // under the chart, then the other three.
 export const observabilityVisibility = {
-  header: { kicker: "What You Can See", title: "Full Visibility Into Your Cluster" },
+  header: { title: "Full Visibility Into Your Cluster" },
   lead: {
     icon: "FolderSearch",
     title: "Per-collection visibility.",

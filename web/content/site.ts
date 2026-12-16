@@ -35,6 +35,14 @@ export const menus: Menu[] = [
           { label: "Qdrant Serverless", href: "/serverless/", tag: "Waitlist", icon: "Zap" },
         ],
       },
+      {
+        // The Products menu's Updates (design lead, 2026-12-02), in the menu since 2026-12-15.
+        title: "Updates",
+        items: [
+          { label: "Changelog", href: "/changelog/", icon: "ScrollText" },
+          { label: "Roadmap", href: "/roadmap/", icon: "Route" },
+        ],
+      },
     ],
   },
   {
@@ -145,7 +153,6 @@ export const homeHero = {
 }
 
 export const cloudHero = {
-  kicker: "Qdrant Cloud",
   title: "Build Fast, Accurate Vector Search at Scale with Qdrant Cloud",
   primary: { label: "Start Free", href: "https://cloud.qdrant.io/signup" },
   pills: ["Predictable P99 Latency", "Native Hybrid + Multimodal", "SOC 2 + HIPAA + GDPR"],

@@ -162,7 +162,6 @@ export const recentArticles = {
 
 // /course/: "Available Now", the three courses with their time and what they include.
 export const courses = {
-  kicker: "Qdrant Academy",
   title: "Available Now",
   description:
     "Qdrant Academy is your step-by-step learning hub for mastering vector search, hybrid retrieval, and real-world AI applications with structured, free, online courses.",

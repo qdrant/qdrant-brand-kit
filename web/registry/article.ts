@@ -50,6 +50,9 @@ export const article = defineSection<ArticleProps>({
       { name: "share", type: "{ label, href }[]", note: "Share links." },
       { name: "heroImage", type: "boolean", note: "Show the hero slot. On by default." },
       { name: "hero", type: "string", note: "The hero image: the post's JPG thumbnail (web/assets/blog)." },
+      { name: "back", type: "{ label, href }", note: "A way back, above the title." },
+      { name: "status", type: "{ label, tone }", note: "A status chip over the title (a security advisory's)." },
+      { name: "facts", type: "{ label, value }[]", note: "Facts under the title, a mono label and its value each (Detected, Last updated)." },
     ],
   },
   fields: [
