@@ -32,17 +32,20 @@ export type CustomerLogoData = {
   color?: { width: number; height: number; bytes: number }
   colorFrom?: { kind: "Press kit" | "Brand page" | "GitHub" | "Company site" | "Wikimedia Commons"; url: string }
   rebrand?: boolean
+  // A hand trim on the optical size (design lead, 2026-12-16), for a wordmark that still reads louder than the rest at
+  // its measured size: all capitals or tall, heavy letters that fill their box, which the ink measure can't see.
+  scale?: number
 }
 
 export const customerLogos: CustomerLogoData[] = [
   { id: "agrivero", name: "Agrivero", width: 44, height: 44, bytes: 2528, source: "qdrant.tech" },
-  { id: "and-ai", name: "&AI", width: 68.01, height: 32.39, bytes: 1068, source: "Figma", color: { width: 68, height: 32.38, bytes: 1049 } },
+  { id: "and-ai", name: "&AI", width: 68.01, height: 32.39, bytes: 1068, source: "Figma", color: { width: 68, height: 32.38, bytes: 1049 }, scale: 0.7 },
   { id: "aleph-alpha", name: "Aleph Alpha", width: 234.28, height: 56, bytes: 1966, source: "Figma", color: { width: 234.28, height: 56, bytes: 1966 } },
   { id: "alhena", name: "Alhena", width: 176, height: 48.58, bytes: 2975, source: "Figma", color: { width: 176, height: 48.58, bytes: 2986 } },
   { id: "alphasense", name: "AlphaSense", width: 132.41, height: 22.61, bytes: 3401, source: "qdrant.tech", color: { width: 132.41, height: 22.61, bytes: 3431 }, colorFrom: { kind: "Brand page", url: "https://www.alpha-sense.com/brand/" }, rebrand: true },
   { id: "anima-health", name: "Anima", width: 157.2, height: 40.9, bytes: 2810, source: "Figma", color: { width: 157.2, height: 40.9, bytes: 3047 } },
   { id: "apple", name: "Apple", width: 93.56, height: 32.01, bytes: 1571, source: "qdrant.tech" },
-  { id: "aracor", name: "Aracor", width: 143.27, height: 31.87, bytes: 1736, source: "Figma", color: { width: 143.27, height: 31.87, bytes: 1769 } },
+  { id: "aracor", name: "Aracor", width: 143.27, height: 31.87, bytes: 1736, source: "Figma", color: { width: 143.27, height: 31.87, bytes: 1769 }, scale: 0.8 },
   { id: "bayer", name: "Bayer", width: 62.01, height: 62, bytes: 1967, source: "Figma", color: { width: 62.01, height: 62, bytes: 2000 } },
   { id: "bazaarvoice", name: "Bazaarvoice", width: 76, height: 61.84, bytes: 2684, source: "Figma", color: { width: 76, height: 61.84, bytes: 2687 } },
   { id: "bcg-x", name: "BCG X", width: 75.76, height: 20.01, bytes: 1354, source: "qdrant.tech" },
@@ -85,8 +88,8 @@ export const customerLogos: CustomerLogoData[] = [
   { id: "hugging-face", name: "Hugging Face", width: 152.01, height: 33.6, bytes: 7790, source: "qdrant.tech", color: { width: 865.11, height: 191.2, bytes: 16785 }, colorFrom: { kind: "Press kit", url: "https://huggingface.co/brand" } },
   { id: "iris-agent", name: "IrisAgent", width: 172.01, height: 39.51, bytes: 3092, source: "Figma", color: { width: 172.01, height: 39.51, bytes: 3310 } },
   { id: "johnson-and-johnson", name: "Johnson & Johnson", width: 96.8, height: 36.01, bytes: 3429, source: "qdrant.tech" },
-  { id: "kairos", name: "Kairos", width: 166.01, height: 30.16, bytes: 1980, source: "Figma", color: { width: 166.01, height: 30.16, bytes: 2097 } },
-  { id: "kakao", name: "Kakao", width: 132.01, height: 40.26, bytes: 919, source: "Figma", color: { width: 132.01, height: 40.26, bytes: 922 } },
+  { id: "kairos", name: "Kairos", width: 166.01, height: 30.16, bytes: 1980, source: "Figma", color: { width: 166.01, height: 30.16, bytes: 2097 }, scale: 0.8 },
+  { id: "kakao", name: "Kakao", width: 132.01, height: 40.26, bytes: 919, source: "Figma", color: { width: 132.01, height: 40.26, bytes: 922 }, scale: 0.75 },
   { id: "kaufland", name: "Kaufland", width: 315.69, height: 87.11, bytes: 1800, source: "qdrant.tech", color: { width: 315.69, height: 87.11, bytes: 1810 }, colorFrom: { kind: "Brand page", url: "https://unternehmen.kaufland.de/presse" }, rebrand: true },
   { id: "kern-ai", name: "Kern AI", width: 172, height: 46.18, bytes: 1417, source: "Figma", color: { width: 172, height: 46.18, bytes: 1853 } },
   { id: "langchain", name: "LangChain", width: 2999.96, height: 553.28, bytes: 3100, source: "qdrant.tech", color: { width: 2999.96, height: 553.28, bytes: 3100 }, colorFrom: { kind: "Press kit", url: "https://www.langchain.com/brand-assets" }, rebrand: true },
@@ -105,7 +108,7 @@ export const customerLogos: CustomerLogoData[] = [
   { id: "my-askai", name: "My AskAI", width: 163.01, height: 32.01, bytes: 3244, source: "Figma", color: { width: 163.01, height: 32.01, bytes: 3251 } },
   { id: "n8n", name: "n8n", width: 480, height: 96, bytes: 1975, source: "qdrant.tech", color: { width: 480, height: 96, bytes: 1984 }, colorFrom: { kind: "Brand page", url: "https://guidelines.n8n.design/logo" }, rebrand: true },
   { id: "neo4j", name: "Neo4j", width: 92.01, height: 29.88, bytes: 1675, source: "qdrant.tech", color: { width: 648.96, height: 210.7, bytes: 1745 }, colorFrom: { kind: "Company site", url: "https://neo4j.com/newsroom/" } },
-  { id: "nyris", name: "nyris", width: 152, height: 39.37, bytes: 1769, source: "Figma", color: { width: 152, height: 39.37, bytes: 1772 } },
+  { id: "nyris", name: "nyris", width: 152, height: 39.37, bytes: 1769, source: "Figma", color: { width: 152, height: 39.37, bytes: 1772 }, scale: 0.8 },
   { id: "openai", name: "OpenAI", width: 88, height: 23.68, bytes: 1021, source: "qdrant.tech", color: { width: 269.66, height: 72.52, bytes: 1117 }, colorFrom: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(wordmark).svg" } },
   { id: "opentable", name: "OpenTable", width: 239, height: 53.41, bytes: 3470, source: "Figma", color: { width: 239, height: 53.41, bytes: 3504 } },
   { id: "pariti", name: "Pariti", width: 152, height: 44.08, bytes: 2735, source: "Figma", color: { width: 152, height: 44.08, bytes: 3606 } },
@@ -115,12 +118,12 @@ export const customerLogos: CustomerLogoData[] = [
   { id: "pienso", name: "Pienso", width: 230.5, height: 52.91, bytes: 2681, source: "qdrant.tech", color: { width: 230.5, height: 52.91, bytes: 2689 } },
   { id: "poliscope", name: "Poliscope", width: 252.31, height: 53.6, bytes: 503, source: "qdrant.tech", color: { width: 252.31, height: 53.6, bytes: 887 } },
   { id: "poshmark", name: "Poshmark", width: 105.71, height: 13, bytes: 1632, source: "Company", color: { width: 105.71, height: 13, bytes: 1635 }, colorFrom: { kind: "Company site", url: "https://poshmark.com" } },
-  { id: "qa-tech", name: "QA.tech", width: 148.01, height: 35.24, bytes: 4072, source: "Figma", color: { width: 148.01, height: 35.24, bytes: 4075 } },
+  { id: "qa-tech", name: "QA.tech", width: 148.01, height: 35.24, bytes: 4072, source: "Figma", color: { width: 148.01, height: 35.24, bytes: 4075 }, scale: 0.8 },
   { id: "qovery", name: "Qovery", width: 205, height: 55.69, bytes: 1789, source: "Figma", color: { width: 205, height: 55.69, bytes: 2284 } },
   { id: "quora", name: "Quora", width: 86.72, height: 24.01, bytes: 1726, source: "qdrant.tech", color: { width: 200, height: 55.36, bytes: 1863 }, colorFrom: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Quora_logo_2015.svg" } },
   { id: "roche", name: "Roche", width: 118.15, height: 64, bytes: 2290, source: "Figma", color: { width: 118.15, height: 64, bytes: 2293 } },
   { id: "sapu", name: "SAPU Bioscience", width: 164.18, height: 40, bytes: 3052, source: "Figma", color: { width: 164.18, height: 40, bytes: 3063 } },
-  { id: "sayone", name: "SayOne", width: 176.01, height: 29.88, bytes: 2738, source: "Figma", color: { width: 176.02, height: 29.88, bytes: 4428 } },
+  { id: "sayone", name: "SayOne", width: 176.01, height: 29.88, bytes: 2738, source: "Figma", color: { width: 176.02, height: 29.88, bytes: 4428 }, scale: 0.8 },
   { id: "servicenow", name: "ServiceNow", width: 216, height: 31.54, bytes: 2487, source: "Figma", color: { width: 216, height: 31.54, bytes: 2722 } },
   { id: "shakudo", name: "Shakudo", width: 212.79, height: 54.1, bytes: 2065, source: "qdrant.tech", color: { width: 212.79, height: 54.1, bytes: 2053 } },
   { id: "softbank", name: "SoftBank", width: 120, height: 17.58, bytes: 3520, source: "qdrant.tech", color: { width: 137.95, height: 20.36, bytes: 3426 }, colorFrom: { kind: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Softbank_logo.svg" } },
@@ -139,7 +142,7 @@ export const customerLogos: CustomerLogoData[] = [
   { id: "voiceflow", name: "Voiceflow", width: 200, height: 36.41, bytes: 3548, source: "Figma", color: { width: 200, height: 36.41, bytes: 3548 } },
   { id: "workato", name: "Workato", width: 143.81, height: 22.01, bytes: 1745, source: "qdrant.tech" },
   { id: "x", name: "X", width: 31.02, height: 28.01, bytes: 249, source: "qdrant.tech", color: { width: 1200, height: 1226.37, bytes: 338 }, colorFrom: { kind: "Press kit", url: "https://about.x.com/en/who-we-are/brand-toolkit" } },
-  { id: "xaver", name: "Xaver", width: 136, height: 29.86, bytes: 1360, source: "Figma", color: { width: 136, height: 29.86, bytes: 1363 } },
+  { id: "xaver", name: "Xaver", width: 136, height: 29.86, bytes: 1360, source: "Figma", color: { width: 136, height: 29.86, bytes: 1363 }, scale: 0.8 },
   { id: "zepto", name: "Zepto", width: 122.78, height: 40.02, bytes: 1589, source: "Figma", color: { width: 122.78, height: 40.02, bytes: 1592 } },
   { id: "zscaler", name: "Zscaler", width: 191.43, height: 40, bytes: 2394, source: "Figma", color: { width: 191.43, height: 40, bytes: 2397 } },
 ]

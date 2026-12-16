@@ -30,7 +30,8 @@ export function opticalHeight(id: string, { area, max }: { area: number; max: nu
   const logo = byId.get(id)
   if (!logo) return max
   const density = Math.sqrt((customerLogoInk[id] ?? 0.35) / 0.35)
-  return Math.round(Math.min(max, Math.max(16, Math.sqrt(area / ((logo.width / logo.height) * density)))))
+  // A logo's hand trim (`scale`) applies before the limits, so a logo past the slot still comes down.
+  return Math.round(Math.min(max, Math.max(16, Math.sqrt(area / ((logo.width / logo.height) * density)) * (logo.scale ?? 1))))
 }
 
 export type CustomerLogoVersion = "color" | "light" | "dark" | "mono"

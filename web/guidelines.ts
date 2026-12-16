@@ -567,9 +567,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Results' logos count their ink",
-        text: "In the customers' results (cells, cards and the slider) and the customer stories' cards (Customers, from 2026-12-16; area only at 1,000 px² until then), each logo covers about the same area, about 2,600 px², and a logo with more ink than most is a little smaller: its ink (how much of its box is filled, measured from its one-color file) counts at half weight, so a solid wordmark like Dust's doesn't look louder than Tripadvisor's or HubSpot's at the same height. The typical wordmark stays about 28px tall, between 16 and 32px, in a 32px slot so the figures under the logos line up. Equal heights (28px) until 2026-12-15; a full ink correction was shown and not chosen, as it shrank the solid logos too far.",
+        text: "In the customers' results (cells, cards and the slider) and the customer stories' cards (Customers, from 2026-12-16; area only at 1,000 px² until then), each logo covers about the same area, about 2,600 px², and a logo with more ink than most is a little smaller: its ink (how much of its box is filled, measured from its one-color file) counts at half weight, so a solid wordmark like Dust's doesn't look louder than Tripadvisor's or HubSpot's at the same height. The typical wordmark stays about 28px tall, between 16 and 32px, in a 32px slot so the figures under the logos line up. A wordmark that still reads louder, all capitals or tall, heavy letters that fill their box, which the ink measure can't see, gets a hand trim in the logo library (`scale`, design lead, 2026-12-16): &AI 70%, Kakao 75%, and Aracor, Kairos, nyris, QA.tech, SayOne and Xaver 80%. Equal heights (28px) until 2026-12-15; a full ink correction was shown and not chosen, as it shrank the solid logos too far.",
         decided: "Design lead, 2026-12-15",
-        source: "web/lib/customer-logo.tsx (optical, CARD_LOGO), web/scripts/logo-ink.mjs, web/sections/stats.tsx, web/sections/filterable-index.tsx",
+        source: "web/lib/customer-logo.tsx (optical, CARD_LOGO), web/content/customer-logos.ts (scale), web/scripts/logo-ink.mjs, web/sections/stats.tsx, web/sections/filterable-index.tsx",
       },
       {
         title: "A list's mark is sized to its text",
