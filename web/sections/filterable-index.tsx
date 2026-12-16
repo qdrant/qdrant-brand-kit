@@ -445,10 +445,10 @@ function CustomerCard({ item, view }: { item: DirectoryItem; view: "grid" | "lis
           <span className="font-display text-lg font-normal tracking-tight text-foreground">{item.name}</span>
         )}
       </span>
-      {/* The title one weight under the website's headings, regular instead of medium, so the logo above it
-          leads (design lead, 2026-12-05), at 18px, a size off the heading scale the design lead keeps (2026-12-09);
-          data-heading-scale tells review:web. */}
-      <h3 data-heading-scale="kept" className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
+      {/* The title set like a paragraph, so the logo above it leads: regular instead of medium (design lead,
+          2026-12-05), 16px at the paragraph's line height and in its color, indigo on hover (2026-12-16; 18px in the
+          text color until then), a size off the heading scale the design lead keeps; data-heading-scale tells review:web. */}
+      <h3 data-heading-scale="kept" className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-16) leading-(--qd-line-height-150) text-muted-foreground group-hover:text-(--web-link)")}>
         {item.title}
       </h3>
       <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>

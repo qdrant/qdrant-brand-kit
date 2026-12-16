@@ -125,9 +125,9 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/type.tsx",
       },
       {
-        title: "A customer story's title keeps 18px",
-        text: "On the Customers page, a story card's title is 18px in Regular, one step off the heading scale and one weight under the headings, so the customer's logo above it leads; 16px in the list view. It's the website's one heading off the scale, marked data-heading-scale=\"kept\" so review:web lets it through.",
-        decided: "Design lead, 2026-12-05 (Regular) and 2026-12-09 (kept at 18px)",
+        title: "A customer story's title reads as a paragraph",
+        text: "On the Customers page, a story card's title is set like a paragraph: 16px in Regular, at the paragraph's line height and in its color (text.secondary, muted-foreground), turning indigo on hover, so the customer's logo above it leads; the same in the list view. It's the website's one heading off the scale, marked data-heading-scale=\"kept\" so review:web lets it through. 18px in the text color until 2026-12-16.",
+        decided: "Design lead, 2026-12-05 (Regular), 2026-12-09 (kept at 18px) and 2026-12-16 (16px in the paragraph color)",
         source: "web/sections/filterable-index.tsx, review/web/review.mjs",
       },
       {
