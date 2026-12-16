@@ -20,7 +20,7 @@ export const notFound = defineSection<NotFoundProps>({
   docs: {
     use: ["The 404 page, alone between the navbar and the footer. The same layout works for other error pages with their own copy."],
     rules: [
-      "The code is drawn in the dust pattern, with a rocket that follows the pointer and parts the dust; with no pointer it flies a figure of eight through the code. The message is the page's H1.",
+      "The code is drawn in the dust pattern, with a rocket that follows the pointer and parts the dust; with no pointer it flies a figure of eight through the code. The message is the page's H1, at a section heading's size, so the 404 leads.",
       "Space behind the whole section: it's marked for the page's stars, as a hero is.",
       "Two actions: home as the primary, support as the secondary.",
     ],

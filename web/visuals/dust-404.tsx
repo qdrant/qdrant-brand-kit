@@ -26,8 +26,8 @@ let rocketPaths: Path2D[] | null = null
 const rocketPath = () => (rocketPaths ??= ROCKET.map((d) => new Path2D(d)))
 
 // The 404's share of the box, wide and tall.
-const FIT_W = 0.84
-const FIT_H = 0.74
+const FIT_W = 0.92
+const FIT_H = 0.84
 // As the footer's dust wordmark (wordmark-dust.tsx): particles per px² at a stroke's middle (the share kept, KEEP),
 // the share scattered just outside, a stroke's core and how far past the edges the strokes are filled, in mask units.
 const DENSITY = 0.038
