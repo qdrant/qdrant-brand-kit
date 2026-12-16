@@ -2,8 +2,7 @@
 
 import * as React from "react"
 
-import { ProductPart } from "@qdrant/product/app"
-import { RamChart } from "@qdrant/product/console/metrics"
+import { ProductPart } from "@qdrant/product/part"
 import { prefersStill } from "@qdrant/diagrams/lib"
 import { clamp, ease } from "@qdrant/diagrams/rand"
 import {
@@ -244,6 +243,11 @@ const BASE =
 
 // The stage for FeatureTabs' `stage` prop: one canvas that stays mounted and takes the active tab, with the Console's
 // RAM chart laid over the metrics view.
+// The Console's RAM chart, loaded only when the stage draws (2026-12-15): it brings the charting library (recharts, about
+// 100 KB compressed), which nothing else on the Vector Search Engine page needs up front. It shows on the last tab only,
+// after a fade, so it's loaded long before it's seen.
+const RamChart = React.lazy(() => import("@qdrant/product/console/metrics").then((m) => ({ default: m.RamChart })))
+
 export function DeployStage({ active }: { active: number }) {
   // The scene reads the active tab from a box it shares with this component, set after each render.
   const [{ scene, setMode }] = React.useState(() => {
@@ -281,7 +285,9 @@ export function DeployStage({ active }: { active: number }) {
         >
           <div data-context="product" style={{ width: 880, transform: `scale(${scale})`, transformOrigin: "top left" }}>
             <ProductPart>
-              <RamChart />
+              <React.Suspense fallback={null}>
+                <RamChart />
+              </React.Suspense>
             </ProductPart>
           </div>
         </div>

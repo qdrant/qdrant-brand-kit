@@ -14,7 +14,6 @@ import {
 } from "../content/private-cloud"
 import { deployChooser } from "../content/sections"
 import { footer, menus, navActions } from "../content/site"
-import { Bento } from "../sections/bento"
 import { Cta } from "../sections/cta"
 import { FeatureGrid } from "../sections/feature-grid"
 import { FeatureRows } from "../sections/feature-rows"
@@ -49,7 +48,15 @@ export function PrivateCloudPage() {
       <FeatureRows
         rows={[{ ...privateAbout, visual: <DataPrivacyDiagram /> }]}
       />
-      <Bento layout="cards" media={false} header={{ title: privateIncluded.title, description: privateIncluded.description, action: privateIncluded.action }} cards={privateIncluded.cards} />
+      {/* Six cards in two full rows of three, no bento (it left empty space), and the paragraph with its button under
+          it on the right of the heading (design lead, 2026-12-15). */}
+      <FeatureGrid
+        header={{ title: privateIncluded.title, description: privateIncluded.description, action: privateIncluded.action, layout: "split" }}
+        items={privateIncluded.cards}
+        columns={3}
+        appearance="cards"
+        marker="icon"
+      />
       <Stats layout="cards" header={{ title: privateUseCases.title }} items={privateUseCases.cards} />
       <FeatureRows rows={[{ ...privateFit, visual: <PrivateOps />, visualFrame: "none" }]} />
       {chooser && (

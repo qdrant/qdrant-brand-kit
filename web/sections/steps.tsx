@@ -67,7 +67,9 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
 
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
-      <SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={actions} />
+      {/* With the text and its button on the right (split), the steps start 80px under the heading from lg instead of
+          48px: the steps' row of icons and lines read as part of the button's column at 48px (design lead, 2026-12-15). */}
+      <SectionHeader layout={header.layout} kicker={header.kicker} title={header.title} description={header.description} actions={actions} className={header.layout?.startsWith("split") ? "lg:mb-[calc(var(--qd-spacing-80)-var(--qd-layout-heading-to-content-max))]" : undefined} />
       <ol className={cn("grid gap-10 md:gap-0", steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3")}>
         {/* One line across the steps, each number's tile 8px clear of it on both sides; each step's text keeps 48px
             clear on its right, so the texts sit 48px apart (design lead, 2026-12-03; 40px from 2026-12-01). */}

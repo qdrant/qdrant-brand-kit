@@ -8,14 +8,14 @@ import type { Link } from "./site"
 // One ask per page (paid spec): Start Free in the header, the hero and the closing band; the live in-section buttons
 // repeat it and are left out. imageAlt marks a section whose live page has a diagram, redrawn in visuals/lp.tsx.
 // Customer proof gate, 2026-12-10: every customer named on these pages passed.
-export type LpGrid = { kind: "grid"; id: string; kicker?: string; title: string; description?: string; items: { title: string; text: string; icon?: string }[]; imageAlt?: string; callout?: { company: string; text: string; link: Link } }
-export type LpResults = { kind: "results"; kicker?: string; title: string; items: { title: string; text: string; link: Link }[] }
-export type LpSteps = { kind: "steps"; kicker?: string; title: string; steps: { title?: string; text: string; icon?: string }[] }
+export type LpGrid = { kind: "grid"; id: string; title: string; description?: string; items: { title: string; text: string; icon?: string }[]; imageAlt?: string; callout?: { company: string; text: string; link: Link } }
+export type LpResults = { kind: "results"; title: string; items: { title: string; text: string; link: Link }[] }
+export type LpSteps = { kind: "steps"; title: string; steps: { title?: string; text: string; icon?: string }[] }
 export type LpPageContent = {
   slug: string
   url: string
   seoTitle: string
-  hero: { kicker?: string; title: string; description?: string }
+  hero: { title: string; description?: string }
   sections: (LpGrid | LpResults | LpSteps)[]
   faq: { title: string; items: Faq[] }
   cta: { title: string; description?: string }
@@ -29,7 +29,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/ai/",
     "seoTitle": "Fast Filtered Retrieval for AI Workflow Orchestration | Qdrant",
     "hero": {
-      "kicker": "Open-source AI search engine",
       "title": "Fast Filtered Retrieval for AI Workflow Orchestration",
       "description": "Call Qdrant, the open-source AI search engine built in Rust, for real-time retrieval at any step of your workflow. Start free on Qdrant Cloud."
     },
@@ -58,7 +57,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "ai-system-design",
-        "kicker": "AI system design",
         "title": "Better Retrieval Gives Your AI App Better Answers",
         "description": "Answer quality starts with retrieval. When the AI data layer returns the right context, the LLM has what it needs to answer well. Good AI system design treats retrieval as a first-class part of the architecture.",
         "items": [
@@ -91,7 +89,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "workflow-orchestration",
-        "kicker": "Workflow orchestration",
         "title": "Add Ingestion and Search Steps to Your Workflows",
         "description": "Your AI data pipeline already runs on a scheduler or a workflow builder. Add Qdrant as a step, and the run that generates new embeddings can also upsert and search them.",
         "items": [
@@ -110,7 +107,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "deployment",
-        "kicker": "Deployment",
         "title": "Retrieval That Fits Your Stack",
         "description": "Qdrant is AI and ML infrastructure you can deploy where your data lives and plug into the tools your team uses.",
         "items": [
@@ -129,7 +125,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "build-ai-applications",
-        "kicker": "Build AI applications",
         "title": "Ground Your AI App in an AI Search Engine Open Source and Built in Rust",
         "description": "Build AI applications on Qdrant and give retrieval its own layer in your AI application architecture. Call that layer from any step that needs context. Retrieve context passages for RAG and agents. Give each customer their own results by filtering on the tenant ID in each point's payload.",
         "items": []
@@ -141,7 +136,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/ai-agents/",
     "seoTitle": "AI Agent Memory and Retrieval | Qdrant",
     "hero": {
-      "kicker": "Memory and retrieval for AI agents",
       "title": "Build AI Agents With Memory That Scales",
       "description": "Give every AI agent fast, filtered long-term memory, whether it works alone or alongside other agents. Start free on Qdrant Cloud."
     },
@@ -170,7 +164,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "memory-for-intelligent-agents",
-        "kicker": "Memory for intelligent agents",
         "title": "Give Your AI Agents Accurate Memory Across Every Session",
         "description": "A memory layer lets an agent pick up where its last session ended and reason over the right context at every step. Qdrant gives you long-term memory for AI agents with fast, accurate retrieval even under heavy filters, so memory keeps up with the agent.",
         "items": [
@@ -195,7 +188,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "agentic-retrieval",
-        "kicker": "Agentic retrieval",
         "title": "Let Autonomous AI Systems Adapt Retrieval at Query Time",
         "description": "In agentic RAG, the agent decides what to retrieve at each step. It might start with dense search, switch to hybrid search, tighten a filter, or re-weight scores based on what the last step returned. Qdrant exposes each retrieval primitive so a retrieval agent can combine them per query.",
         "items": [
@@ -214,7 +206,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "multi-agent-systems",
-        "kicker": "Multi-agent systems",
         "title": "One Memory Layer for Multi-Agent Systems",
         "description": "In multi-agent systems, AI agents run in parallel and in series, and each one sends its own retrieval requests. In autonomous AI systems, a single workflow can run thousands of retrieval steps, so latency compounds and one slow result slows the whole chain.",
         "items": [
@@ -241,7 +232,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "deployment",
-        "kicker": "Deployment",
         "title": "Run Agent Memory Anywhere",
         "description": "Run agent memory where your data lives.",
         "items": [
@@ -279,7 +269,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "Build an AI Agent With Long-Term Memory",
         "steps": [
           {
@@ -306,7 +295,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/ai-retrieval/",
     "seoTitle": "Retrieval Augmented Generation on Qdrant Cloud | Qdrant",
     "hero": {
-      "kicker": "Qdrant Cloud for RAG",
       "title": "Retrieval Augmented Generation That Finds the Right Context",
       "description": "Qdrant, the vector search engine, filters and ranks your LLM's context in a single query. Start free on Qdrant Cloud."
     },
@@ -335,7 +323,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "ai-retrieval",
-        "kicker": "AI retrieval",
         "title": "Better Answers Start With Better Retrieval",
         "description": "To turn a promising RAG demo into reliable answers, start with retrieval. When the search returns the right chunks, the LLM has what it needs to answer well. Qdrant gives the retrieval step of your RAG pipeline architecture the controls to get context right.",
         "items": [
@@ -368,7 +355,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "managed-by-qdrant-cloud",
-        "kicker": "Managed by Qdrant Cloud",
         "title": "Managed RAG Infrastructure That Grows With Your App",
         "description": "Qdrant Cloud runs the cluster in your RAG infrastructure, so your team can spend its time on retrieval quality.",
         "items": [
@@ -400,7 +386,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "frameworks-and-tenants",
-        "kicker": "Frameworks and tenants",
         "title": "Keep the RAG Framework You Already Use",
         "description": "Qdrant integrates with more than 40 AI agent and RAG frameworks, including LangChain, LlamaIndex, Haystack, CrewAI, and AutoGen. Point your retriever at a Qdrant collection and keep the rest of your chain.",
         "items": [
@@ -418,7 +403,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "Set Up RAG on Qdrant Cloud",
         "steps": [
           {
@@ -445,7 +429,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/general-search/",
     "seoTitle": "Choosing a Search Database? Try Hybrid Search on Qdrant",
     "hero": {
-      "kicker": "Qdrant Vector Search Engine",
       "title": "Choosing a Search Database? Run Hybrid Search Across Keywords and Vectors",
       "description": "Combine keyword search, vector search, and filters in one query and get one ranked list back. Start free on Qdrant Cloud."
     },
@@ -474,7 +457,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "hybrid-search",
-        "kicker": "Hybrid search",
         "title": "Rank Keyword and Vector Matches in One Query",
         "description": "Some queries need exact terms, like a part number or a legal phrase. Others need meaning. Run both in one hybrid search query and get a single ranked list back.",
         "items": [
@@ -507,7 +489,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "search-api",
-        "kicker": "Search API",
         "title": "Run Every Query Type Through One Search API",
         "description": "Run dense, sparse, hybrid, and multi-stage queries through one Query API. Call it over REST or gRPC, or from the official Python, TypeScript, Rust, Go, .NET, or Java client. Use it as your search results API and get one ranked list per query.",
         "items": [
@@ -534,7 +515,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "high-performance-search-at-scale",
-        "kicker": "High-performance search at scale",
         "title": "From Prototype to Billions of Vectors",
         "description": "Qdrant is a vector search engine built entirely in-house, from the search algorithms to the storage engine. It's written in Rust.",
         "items": [
@@ -565,7 +545,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "results",
-        "kicker": "Results",
         "title": "Measured Gains in Production",
         "items": [
           {
@@ -596,7 +575,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "From Collection to Live Search",
         "steps": [
           {
@@ -623,7 +601,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/open-source/",
     "seoTitle": "Choosing an Open Source Vector Database? Start Free on Qdrant Cloud",
     "hero": {
-      "kicker": "Qdrant Vector Search Engine",
       "title": "Choosing an Open Source Vector Database? Start Free on Qdrant Cloud",
       "description": "Qdrant is an open source vector search engine under Apache 2.0 that keeps results complete under tight filters. Start a free cluster on Qdrant Cloud."
     },
@@ -660,7 +637,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "open-source-vector-search",
-        "kicker": "Open source vector search",
         "title": "Why Teams Choose Qdrant for Open Source Vector Search",
         "description": "Every capability below ships in the open source engine and on Qdrant Cloud.",
         "items": [
@@ -689,7 +665,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "qdrant-cloud",
-        "kicker": "Deployment",
         "title": "Run the Same Engine on Your Servers or on Qdrant Cloud",
         "description": "The engine behind Qdrant Cloud is the open source engine you can download. Pick where it runs today, and move your collections later as your needs change.",
         "items": [
@@ -722,7 +697,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "migration",
-        "kicker": "Migration",
         "title": "Bring Your Self-Hosted Collections to Qdrant Cloud",
         "description": "Start on self-hosted Qdrant and move to Qdrant Cloud when you want managed operations. The Qdrant migration tool copies a collection from one Qdrant instance to another and creates the target collection from the source's configuration.",
         "items": [
@@ -753,7 +727,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "Your First Query on Qdrant Cloud",
         "steps": [
           {
@@ -780,7 +753,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/semantic/",
     "seoTitle": "Semantic Search Tools on Qdrant Cloud | Qdrant",
     "hero": {
-      "kicker": "Qdrant Vector Search Engine",
       "title": "Build Semantic Search Tools on Qdrant Cloud",
       "description": "Send raw text or images to Qdrant Cloud, let Qdrant create the embeddings, and search by meaning in one API call. Start free."
     },
@@ -809,7 +781,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "search-by-meaning",
-        "kicker": "Search by meaning",
         "title": "Match Queries by Meaning When the Words Differ",
         "description": "Semantic search compares embeddings, numeric representations of meaning, so a query finds documents that say the same thing in different words.",
         "items": [
@@ -829,7 +800,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "cloud-inference",
-        "kicker": "Cloud Inference",
         "title": "Let Qdrant Cloud Create Embeddings for Your Semantic Search Engine",
         "description": "On Qdrant Cloud, Cloud Inference generates embeddings inside your cluster, so one system creates your vectors, stores them, and searches them.",
         "items": [
@@ -853,7 +823,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "filtered-search",
-        "kicker": "Filtered search",
         "title": "Filter by Price or Date and Still Rank by Meaning",
         "description": "Most apps need to filter and rank at once. Qdrant applies payload filters, such as in stock or this year, while it searches the vectors.",
         "items": [
@@ -872,7 +841,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "semantic-code-search",
-        "kicker": "Semantic code search",
         "title": "Search a Large Codebase in Natural Language",
         "description": "Index your codebase as vectors and search it by what the code does, such as \"the code that retries a failed upload.\"",
         "items": [
@@ -890,7 +858,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "results",
-        "kicker": "Results",
         "title": "What Teams Measured After Moving Search to Qdrant",
         "items": [
           {
@@ -921,7 +888,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "Go From Sign-Up to First Semantic Query",
         "steps": [
           {
@@ -948,7 +914,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/benchmarks-comparison/",
     "seoTitle": "Vector Database Comparison: Benchmark Qdrant on Your Data | Qdrant",
     "hero": {
-      "kicker": "Qdrant Vector Search Engine",
       "title": "Running a Vector Database Comparison? Benchmark Qdrant on Your Own Data",
       "description": "Measure recall, latency, and throughput on your own vectors and filters. Start a free Qdrant Cloud cluster and run your first test today."
     },
@@ -977,7 +942,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "vector-database-benchmark",
-        "kicker": "Vector database benchmark",
         "title": "Run an Open Source Vector Database Benchmark on Your Vectors",
         "description": "A published vector db comparison describes someone else's machine and dataset. The numbers that decide your project come from your vectors, your filters, and your latency budget.",
         "items": [
@@ -1002,7 +966,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "filtered-search",
-        "kicker": "Filtered search",
         "title": "Keep Recall When Filters Tighten",
         "description": "Most production queries carry a filter. Qdrant adds filter-aware links to its graph index and plans each query, so filtered search keeps its recall as the filter narrows.",
         "items": [
@@ -1021,7 +984,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "vector-database-performance-comparison",
-        "kicker": "Vector database performance comparison",
         "title": "Read Latency and Throughput Separately",
         "description": "A vector database performance comparison needs two numbers, because one user waiting and many users at once are different loads.",
         "items": [
@@ -1044,7 +1006,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "results",
-        "kicker": "Results",
         "title": "What Teams Measured After Their Own Comparison",
         "items": [
           {
@@ -1075,7 +1036,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "From Sign-Up to Your First Benchmark Run",
         "steps": [
           {
@@ -1102,7 +1062,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/rust/",
     "seoTitle": "Looking for a Rust Database? Qdrant Is Written in Rust | Qdrant",
     "hero": {
-      "kicker": "Qdrant Vector Search Engine",
       "title": "Looking for a Rust Database? Qdrant Is Written in Rust",
       "description": "Qdrant is a vector search engine written in Rust from storage to API, with an official Rust client. Start a free cluster on Qdrant Cloud."
     },
@@ -1135,7 +1094,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "written-in-rust",
-        "kicker": "Written in Rust",
         "title": "Need a Database Written in Rust? Qdrant Is Rust From Storage to API",
         "description": "Qdrant is a vector search engine. Rust gives it memory safety and precise control of memory, so it stays fast and reliable under high load.",
         "items": [
@@ -1160,7 +1118,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "rust-client",
-        "kicker": "Rust client",
         "title": "Call It From Rust With the Official Client",
         "description": "Qdrant ships an official Rust client crate alongside Python, Go, Java, .NET, and JavaScript clients, over gRPC or REST.",
         "items": [
@@ -1184,7 +1141,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "deployment",
-        "kicker": "Deployment",
         "title": "Deploy the Rust Engine Yourself or Let Qdrant Cloud Run It",
         "items": [
           {
@@ -1206,7 +1162,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "results",
-        "kicker": "Results",
         "title": "Why Enterprise Teams Picked the Rust Engine",
         "items": [
           {
@@ -1229,7 +1184,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "From Sign-Up to Your First Query in Rust",
         "steps": [
           {
@@ -1256,7 +1210,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/similarity/",
     "seoTitle": "Similarity Search Engine on Qdrant Cloud | Qdrant",
     "hero": {
-      "kicker": "Qdrant Vector Search Engine",
       "title": "Build a Similarity Search Engine on Qdrant Cloud",
       "description": "Store embeddings, pick a distance metric, and get the nearest vectors back in milliseconds with filters applied during the search. Start free on Qdrant Cloud."
     },
@@ -1289,7 +1242,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "approximate-nearest-neighbor",
-        "kicker": "Approximate nearest neighbor",
         "title": "Find the Nearest Vectors Fast With Approximate Nearest Neighbor Search",
         "description": "Qdrant indexes vectors in an HNSW graph, a graph-based approximate nearest neighbor index that makes large-scale search fast at a small, measurable recall cost.",
         "items": [
@@ -1314,7 +1266,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "similarity-search",
-        "kicker": "Similarity search",
         "title": "Run Similarity Search in the Metric Your Model Expects",
         "description": "Qdrant supports cosine similarity, dot product, Euclidean distance, and Manhattan distance for dense vectors, set per collection.",
         "items": [
@@ -1338,7 +1289,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "vector-similarity-search",
-        "kicker": "Vector similarity search",
         "title": "Filter and Rank in One Vector Similarity Search",
         "description": "Most apps filter and rank at once. Qdrant applies payload filters while it searches the vectors, so every result is both close and in scope.",
         "items": [
@@ -1356,7 +1306,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "results",
-        "kicker": "Results",
         "title": "What Teams Measured After Moving Similarity Search to Qdrant",
         "items": [
           {
@@ -1387,7 +1336,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "From Sign-Up to Your First Similarity Query",
         "steps": [
           {
@@ -1414,7 +1362,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/indexing/",
     "seoTitle": "Vector Indexing on Qdrant Cloud | Qdrant",
     "hero": {
-      "kicker": "Qdrant Vector Search Engine",
       "title": "Get Filter-Aware Vector Indexing on Qdrant Cloud",
       "description": "Qdrant indexes your vectors with HNSW and your metadata with payload indexes, so filtered search stays accurate and fast. Start free."
     },
@@ -1443,7 +1390,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "hnsw-index",
-        "kicker": "HNSW index",
         "title": "Tune One HNSW Index for Speed and Recall",
         "description": "Qdrant indexes dense vectors with HNSW, the graph behind fast similarity search at scale. It finds nearest neighbors in a fraction of the comparisons a full scan takes.",
         "items": [
@@ -1468,7 +1414,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "payload-indexes",
-        "kicker": "Payload indexes",
         "title": "Index Your Metadata Next to Your Vectors",
         "description": "Qdrant combines its vector index with payload indexes on the fields you filter on, so the vector index reads payload values during the search.",
         "items": [
@@ -1492,7 +1437,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "llm-infrastructure",
-        "kicker": "LLM infrastructure",
         "title": "Fit Qdrant Into Your LLM Infrastructure",
         "description": "In LLM application architecture, Qdrant is the retrieval layer. It finds the context each prompt needs, which puts LLM context management inside the query.",
         "items": [
@@ -1515,7 +1459,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "results",
-        "kicker": "Results",
         "title": "Indexes Serving Production Search on Qdrant",
         "items": [
           {
@@ -1546,7 +1489,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "From Sign-Up to Your First Indexed Collection",
         "steps": [
           {
@@ -1573,7 +1515,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/generative/",
     "seoTitle": "Generative Search on Qdrant Cloud | Qdrant",
     "hero": {
-      "kicker": "Qdrant Vector Search Engine",
       "title": "Give Your Generative Search the Right Results to Answer From",
       "description": "Qdrant finds the passages your LLM answers from, by meaning, keywords, and filters in one query. Start free on Qdrant Cloud."
     },
@@ -1602,7 +1543,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "generative-search-engine",
-        "kicker": "Generative search engine",
         "title": "Retrieve the Right Context for Every Generated Answer",
         "description": "A generative search engine writes its answer from the results retrieval hands it. When the search returns the right passages, the LLM has what it needs to answer well. Qdrant, an open source vector search engine written in Rust, runs that retrieval step.",
         "items": [
@@ -1627,7 +1567,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "embeddings-and-ranking",
-        "kicker": "Embeddings and ranking",
         "title": "Let Qdrant Cloud Create the Embeddings",
         "description": "Qdrant Cloud Inference generates dense, sparse, and multimodal embeddings inside Qdrant Cloud, or proxies requests to OpenAI, Cohere, and Jina.",
         "items": [
@@ -1651,7 +1590,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "fresh-answers",
-        "kicker": "Fresh answers",
         "title": "Keep Answers Current as Your Content Changes",
         "description": "Fresh content in the collection means fresh answers. Qdrant takes writes and queries at the same time.",
         "items": [
@@ -1674,7 +1612,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "results",
-        "kicker": "Results",
         "title": "Generative Experiences Built on Qdrant",
         "items": [
           {
@@ -1705,7 +1642,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "From Sign-Up to Your First Generated Answer",
         "steps": [
           {
@@ -1732,7 +1668,6 @@ export const lpPages: LpPageContent[] = [
     "url": "/lp/general-vector-database/",
     "seoTitle": "Looking for a Free Vector Database? Start Free on Qdrant Cloud | Qdrant",
     "hero": {
-      "kicker": "Qdrant Vector Search Engine",
       "title": "Looking for a Free Vector Database? Start Free on Qdrant Cloud",
       "description": "Store your embeddings and search them with filters on a free Qdrant Cloud cluster with 1 GB RAM and room for about 1 M vectors."
     },
@@ -1761,7 +1696,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "vector-database",
-        "kicker": "Vector database",
         "title": "What to Test When You Choose a Vector Database",
         "description": "Whether you searched for a vector database, a vectordb, or a db vector, the same questions decide the pick. Qdrant is an open source vector search engine, written in Rust under Apache 2.0.",
         "items": [
@@ -1786,7 +1720,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "vector-embedding-database",
-        "kicker": "Vector embedding database",
         "title": "Keep Each Embedding Next to the Data You Filter On",
         "description": "In a vector embedding database setup, each Qdrant point holds its vectors and a JSON payload, so you filter and rank in the same place you store.",
         "items": [
@@ -1810,7 +1743,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "managed-vector-database",
-        "kicker": "Managed vector database",
         "title": "Let Qdrant Cloud Run the Cluster for You",
         "description": "Qdrant Cloud runs the same engine as a managed service on AWS, GCP, or Azure, and handles operations like scaling and upgrades for you.",
         "items": [
@@ -1833,7 +1765,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "results",
-        "kicker": "Results",
         "title": "What Teams Run on Qdrant Cloud",
         "items": [
           {
@@ -1864,7 +1795,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Getting started",
         "title": "From Sign-Up to Your First Vector Search",
         "steps": [
           {
@@ -1923,7 +1853,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "why-qdrant",
-        "kicker": "Why Qdrant",
         "title": "Run Full Text BM25 Queries and Pass Candidates Into Hybrid Search",
         "items": [
           {
@@ -1947,7 +1876,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "what-you-get",
-        "kicker": "What you get",
         "title": "Prove Results Across Your Full Search Pipeline",
         "items": [
           {
@@ -1969,7 +1897,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Get started",
         "title": "Getting Started",
         "steps": [
           {
@@ -2003,7 +1930,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "keep-vector-search-in-memory-as-the-index-grows",
-        "kicker": "Why Qdrant",
         "title": "Keep Vector Search in Memory as the Index Grows",
         "items": [
           {
@@ -2026,7 +1952,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "filter-inside-the-graph-search-and-fuse-keyword-matches-with-vectors",
-        "kicker": "Filtered hybrid search",
         "title": "Filter Inside the Graph Search and Fuse Keyword Matches With Vectors",
         "items": [
           {
@@ -2049,7 +1974,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "results",
-        "kicker": "Proof",
         "title": "Results Teams Measured After Moving From Elasticsearch",
         "items": [
           {
@@ -2072,7 +1996,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Get started",
         "title": "Getting Started",
         "steps": [
           {
@@ -2127,7 +2050,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "filter-exactly-and-keep-selective-filters-on-the-graph",
-        "kicker": "Why Qdrant",
         "title": "Filter Exactly and Keep Selective Filters on the Graph",
         "items": [
           {
@@ -2151,7 +2073,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "run-vector-search-as-a-served-engine-with-hybrid-search-built-in",
-        "kicker": "Hybrid search",
         "title": "Run Vector Search as a Served Engine With Hybrid Search Built In",
         "items": [
           {
@@ -2174,7 +2095,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "embed-and-retrieve-at-scale-for-rag-and-llms",
-        "kicker": "Embeddings and retrieval",
         "title": "Embed and Retrieve at Scale for RAG and LLMs",
         "items": [
           {
@@ -2196,7 +2116,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Get started",
         "title": "Getting Started",
         "steps": [
           {
@@ -2251,7 +2170,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "answer-the-first-query-as-fast-as-the-thousandth",
-        "kicker": "Why Qdrant",
         "title": "Answer the First Query as Fast as the Thousandth",
         "items": [
           {
@@ -2274,7 +2192,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "filter-with-metadata-inside-the-graph-walk-and-fuse-keyword-matches-with-vectors",
-        "kicker": "Hybrid search",
         "title": "Filter With Metadata Inside the Graph Walk and Fuse Keyword Matches With Vectors",
         "items": [
           {
@@ -2298,7 +2215,6 @@ export const lpPages: LpPageContent[] = [
       {
         "kind": "grid",
         "id": "embed-and-retrieve-at-scale-for-rag-and-llms",
-        "kicker": "Embeddings and retrieval",
         "title": "Embed and Retrieve at Scale for RAG and LLMs",
         "items": [
           {
@@ -2320,7 +2236,6 @@ export const lpPages: LpPageContent[] = [
       },
       {
         "kind": "steps",
-        "kicker": "Get started",
         "title": "Getting Started",
         "steps": [
           {

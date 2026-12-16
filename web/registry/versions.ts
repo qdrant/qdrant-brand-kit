@@ -42,6 +42,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
+    { version: "1.12", date: "2026-12-15", changes: ["A status chip over the title and facts under it (`status`, `facts`), for a security advisory's own page."] },
     { version: "1.11", date: "2026-12-14", changes: ["Proposal (PMM, the benchmarks page): a `paper` density for a benchmark report: body-size text in a 760px column for tables and charts, and the title at the section heading size.", "Proposal (PMM): a `back` link above the title.", "Proposal (PMM): a `table` block: a table of results with its caption above it, figures in mono."] },
     { version: "1.10", date: "2026-12-09", changes: ["When the copy falls back to a hidden field, keyboard focus goes back to the copy button (the review, 2026-12-09).", "The post's image has 4px corners instead of 8px, its tray 8px, like the blog's thumbnails (design lead, 2026-12-09)."] },
     { version: "1.9", date: "2026-12-05", changes: ["A tray's band at the text color's 1% on dark instead of 2.5%, about the cards' color, so the tray and what it holds read as one container (design lead, 2026-12-05).", "Post: from lg the text column and the contents sit together at the center of the page, 96px apart, instead of the text at the left and the contents at the right edge (design lead, 2026-12-05).", "Bullets in their text's color instead of indigo or a line color (design lead, 2026-12-05).", "Code shows every character as typed, with no ligatures: `--version` reads as two hyphens (design lead, 2026-12-05)."] },
@@ -298,6 +299,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "logo-cloud": [
+    { version: "1.8", date: "2026-12-15", changes: ["A split layout: the short heading with its link under it on the left, and a few logos in small cards on the right (design lead, 2026-12-15, the Pricing page's cloud marketplaces)."] },
     { version: "1.7", date: "2026-12-05", changes: ["Proposal, off by default: in the grid, quotes marks the logos that have a customer quote with an indigo dot and shows the quote under the grid on hover or focus."] },
     { version: "1.6", date: "2026-12-09", changes: ["The grid takes 16 logos in rows of eight from xl, four across below (design lead, 2026-12-09)."] },
     { version: "1.5", date: "2026-12-05", changes: ["Logos are at least 16px tall, the logo rule's floor, instead of 14px (design lead, 2026-12-05)."] },
@@ -330,6 +332,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "page-header": [
+    { version: "1.5", date: "2026-12-15", changes: ["An align option: the simple layout centered, its heading, text and actions, as on Integrations."] },
     { version: "1.4", date: "2026-12-03", changes: ["The kicker leads with the brandmark's cube, its faces in amaranth 400, 500 and 700 on light and 500, 700 and 900 on dark, instead of the hexagon node, and no longer blinks."] },
     { version: "1.3", date: "2026-12-02", changes: ["Centered, its description wraps at 56ch, about 77 characters, instead of 768px, and its title at 34ch of its own size, about 45 characters, instead of 1024px."] },
     { version: "1.2", date: "2026-11-24", changes: ["No breadcrumbs above the kicker and title."] },

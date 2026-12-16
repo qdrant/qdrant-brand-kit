@@ -171,7 +171,7 @@ export function FeatureGrid({
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min) lg:gap-(--qd-layout-heading-to-content-max)">
       {header && (
         <SectionHeader
-          layout={header.action ? "action" : "stacked"}
+          layout={header.layout ?? (header.action ? "action" : "stacked")}
           kicker={header.kicker}
           title={header.title}
           description={header.description}
@@ -230,7 +230,9 @@ export function FeatureGrid({
                   )}
             </div>
           )
-          const linkEl = item.links?.length ? (
+          const linkEl = item.actions ? (
+            <div className="flex flex-wrap gap-x-6 gap-y-2">{item.actions}</div>
+          ) : item.links?.length ? (
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               {item.links.map((l) => (
                 <ArrowLink key={l.href} href={l.href} className="text-sm">
@@ -290,7 +292,11 @@ export function FeatureGrid({
               </div>
             ) : item.wide && item.visual ? (
               <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
-                <div className="flex flex-col items-start gap-4">
+                {/* The text is one box as wide as its paragraph's reading measure (the rule "Running text keeps a
+                    reading measure"), so the title wraps at the same edge as the text under it (design lead,
+                    2026-12-15: it ran the column's full width), a little narrower than the measure (44ch) and the
+                    title balanced, so its last line is never one word alone (design lead, 2026-12-15). */}
+                <div className="flex max-w-[44ch] flex-col items-start gap-4 text-(length:--qd-font-size-14) [&_h2]:text-balance [&_h3]:text-balance">
                   {markerEl}
                   {textEl}
                   <FeaturePoints points={item.points} className="w-full" />
@@ -308,7 +314,13 @@ export function FeatureGrid({
                 {linkEl}
               </>
             )
-          return appearance === "cards" ? (
+          // A plain item sits on the page, no card, its edges on the container's, with the heading-to-content gap
+          // under it before the cards (design lead, 2026-12-15).
+          return item.plain ? (
+            <li key={item.id ?? `${item.title}-${i}`} id={item.id} className={cn("flex scroll-mt-24 flex-col gap-4 pb-(--qd-layout-heading-to-content-min)", item.wide && "col-span-full")}>
+              {body}
+            </li>
+          ) : appearance === "cards" ? (
             <Plate as="li" key={item.id ?? `${item.title}-${i}`} id={item.id} className={cn("flex scroll-mt-24 flex-col gap-4 rounded-xl p-6", item.wide && "col-span-full")}>
               {body}
             </Plate>

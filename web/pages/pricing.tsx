@@ -23,7 +23,7 @@ export function PricingPage() {
       {/* No dust behind the hero: a page people come to for a task (pricing, security, forms, directories) stays plain (design lead, 2026-12-14). */}
       <Hero pattern={[]} layout="centered" {...pricingHero} />
       <PricingTiers layout="grid" groups={pricingTiers.groups} />
-      <LogoCloud layout="row" {...pricingMarketplace} />
+      <LogoCloud layout="split" {...pricingMarketplace} />
       <ComparisonTable
         layout="plans"
         header={{ title: featuresByTier.title, action: featuresByTier.action }}
@@ -34,7 +34,6 @@ export function PricingPage() {
       <ComparisonTable
         layout="plans"
         header={{
-          kicker: supportPlans.kicker,
           title: supportPlans.title,
           action: supportPlans.action,
         }}

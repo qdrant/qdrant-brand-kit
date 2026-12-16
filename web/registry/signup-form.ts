@@ -28,7 +28,7 @@ export const signupForm = defineSection<SignupFormProps>({
       description: "Numbered reasons to join beside the waitlist form (Qdrant Serverless).",
       props: {
         layout: "waitlist",
-        header: { kicker: serverless.kicker, title: serverless.title, description: serverless.description },
+        header: { title: serverless.title, description: serverless.description },
         benefitsTitle: serverless.benefitsTitle,
         benefitsDescription: serverless.benefitsDescription,
         benefits: serverless.benefits,

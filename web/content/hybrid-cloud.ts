@@ -7,7 +7,6 @@ import type { Link } from "./site"
 import type { Feature } from "./sections"
 
 export const hybridHero = {
-  kicker: "Hybrid Cloud Deployment",
   title: "Managed Qdrant, Running in Your Own Infrastructure",
   description:
     "Your data stays in your own Kubernetes cluster, on AWS, GCP, Azure, or your own servers, so you can meet data residency and compliance rules. Qdrant manages the clusters for you.",
@@ -40,7 +39,6 @@ export const hybridResults = {
 }
 
 export const hybridFeatures = {
-  kicker: "Why Teams Choose Hybrid Cloud",
   title: "Let Qdrant Manage the Clusters While Your Data Stays in Your Environment",
   description:
     "Run the data plane in your own cloud account or on-premises data center and let Qdrant Cloud manage the clusters.",
@@ -87,7 +85,6 @@ export const hybridSetup = {
 
 // "Hybrid Cloud Puts Kubernetes Operations in Your Hands": one row, its two paragraphs as its text and a point.
 export const hybridFit: Feature = {
-  tag: "What You Get",
   title: "Hybrid Cloud Puts Kubernetes Operations in Your Hands",
   text: "Hybrid Cloud fits when data residency or compliance requires vectors to stay in your infrastructure and a platform team operates your Kubernetes environment. You run and pay for the underlying infrastructure.",
   points: [

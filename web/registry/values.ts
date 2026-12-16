@@ -21,7 +21,7 @@ export const values = defineSection<ValuesProps>({
       name: "Icon cards",
       description: "The Stars program's four benefits on cards with icon tiles (Stars).",
       props: {
-        header: { kicker: starsBenefits.kicker, title: starsBenefits.title, action: starsBenefits.action },
+        header: { title: starsBenefits.title, action: starsBenefits.action },
         items: starsBenefits.items,
         layout: "icons",
       },

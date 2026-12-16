@@ -437,12 +437,15 @@ export function ClusterPickCard({ className }: { className?: string }) {
         <div
           key={row.name}
           onMouseEnter={() => setLifted(row.name)}
+          // Every row keeps the same border and the lifted one pads out as far as it reaches out, so picking a row up
+          // never changes the card's height or moves a row's text (2026-12-15: the lifted row's full border made the
+          // card a pixel taller, and the page around it jumped as the pointer moved between rows).
           className={cn(
             cardColumns,
-            "px-6 py-4 transition-[margin,box-shadow,background-color] duration-200",
-            i > 0 && "border-t",
+            "border border-transparent px-6 py-4 transition-[margin,padding,box-shadow,background-color] duration-200",
+            i > 0 && "border-t-border",
             lifted === row.name &&
-              "relative z-10 -mx-3 rounded-lg border bg-popover px-6 shadow-xl max-sm:-mx-1.5"
+              "relative z-10 -mx-3 rounded-lg border-border bg-popover px-9 shadow-xl max-sm:-mx-1.5 max-sm:px-7.5"
           )}
         >
           <div className="flex min-w-0 flex-col gap-1">

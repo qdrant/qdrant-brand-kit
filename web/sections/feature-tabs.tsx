@@ -44,9 +44,6 @@ export type FeatureTabsProps = SectionProps & {
   // first tab lights up and the autoplay starts. No tab is current until then, or until the reader picks one. Vertical
   // layout only; no wait for reduced motion.
   autoplayDelay?: number
-  // countdown (proposal, PMM 2026-12-11, Neil: a slow timer "animated via shrinking purple bar"): the progress line
-  // starts full and shrinks, in place of filling.
-  countdown?: boolean
   // stage (proposal, PMM 2026-12-10, Meina: the deploy story): one visual for the whole vertical list that stays
   // mounted and takes the active tab's index, in place of each item's own visual, at its own width beside the list.
   stage?: (active: number) => React.ReactNode
@@ -91,7 +88,7 @@ function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
 // Features as a list on the left that switches the media on the right (2026-11-21). The active item shows its
 // text, its link and a node on the rail beside the list; the others show their title only. On phones the list
 // stacks above the media.
-export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, countdown, stage, next, axis, facts, spacing = "default", theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
+export function FeatureTabs({ header, items, layout = "vertical", visual, autoplay, autoplayDelay, stage, next, axis, facts, spacing = "default", theme, surface, pattern, cardPattern, id, className }: FeatureTabsProps) {
   const tabRow = useTabRow()
   const panelId = React.useId()
   const [active, setTab] = React.useState(0)
@@ -115,7 +112,9 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
     setHeld(true)
     setTab(i)
   }
-  const bar = cn("web-tab-progress", countdown && "web-tab-progress--shrink")
+  // The progress line always fills from left to right, 1px (design lead, 2026-12-15; a countdown that shrank was an
+  // option from 2026-12-11).
+  const bar = "web-tab-progress"
   const progress = playing ? (
     <span key={active} aria-hidden className={bar} style={{ animationDuration: `${autoplay}ms` }} />
   ) : null
@@ -216,7 +215,8 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
             })}
           </div>
           </div>
-          <div id={panelId} role="tabpanel" className="flex flex-col items-start gap-3">
+          {/* The active layer's heading, text and links in a card (design lead, 2026-12-15). */}
+          <Plate id={panelId} role="tabpanel" className="flex flex-col items-start gap-3 rounded-xl p-6 lg:p-8">
             {/* One level over a card title's 20px: 24px, the website's H5 (design lead, 2026-12-15). */}
             <h3 className={type.h5}>{current?.title}</h3>
             {current?.text && <p className={type.body}>{current.text}</p>}
@@ -230,7 +230,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                 {l.label}
               </ArrowLink>
             ))}
-          </div>
+          </Plate>
         </div>
       </Section>
     )

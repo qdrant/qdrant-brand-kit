@@ -28,12 +28,16 @@ export function HybridHero() {
 }
 
 // Provision, scale, and monitor from one console: the Console's cluster list with one row picked up, as the site's
-// card shows it (hybrid-cloud-card-visual.png).
+// card shows it (hybrid-cloud-card-visual.png). It sits on the page, not in a card (design lead, 2026-12-15), so it
+// drops ProductCard's own inset: its edges are the content's, and on phones it scales to the column instead of
+// running past it.
 export function HybridConsoleCard() {
   return (
     <ProductCard
       label="Qdrant Cloud Console: the cluster list, with clusters in Hybrid Cloud environments and on Azure, one picked up from the list"
       width={576}
+      minScale={0.5}
+      className="px-0 py-0 max-sm:px-0"
     >
       <ProductPart>
         <ClusterPickCard className="shadow-none" />

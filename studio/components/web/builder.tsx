@@ -11,7 +11,7 @@ import { Switch } from "@qdrant/design-system/components/ui/switch"
 import { Textarea } from "@qdrant/design-system/components/ui/textarea"
 import { cn } from "@qdrant/design-system/lib/utils"
 import { getSection, sectionsByCategory, type EditableField } from "@qdrant/web/registry"
-import { backgroundPatterns, surfacePatterns } from "@qdrant/web/patterns"
+import { backgroundPatterns, surfacePatterns } from "@qdrant/web/patterns/registry"
 
 import { styleSwitches, uid, variantOf, type Block, type WebPage } from "./blocks"
 import { useFrameHeight, useFrameKey } from "./frame-view"

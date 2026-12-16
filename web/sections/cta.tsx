@@ -35,7 +35,8 @@ export type CtaProps = SectionProps & {
   visual?: React.ReactNode
   // closing: what sits behind it. planet (the default): the dust planet on the right (or the page's visual). dust: the
   // secondary version, the dust pattern the hero had (the vector flow in dust, flow-wave-long-dust) across the whole
-  // section instead, with no graphic (design lead, 2026-12-15). A pattern the page passes takes its place.
+  // section instead, with no graphic, and the text and actions centered (design lead, 2026-12-15). A pattern the page
+  // passes takes its place.
   backdrop?: "planet" | "dust"
 }
 
@@ -137,12 +138,13 @@ export function Cta({ layout = "closing", title, description, primary, secondary
           (design lead, 2026-12-10), the footer's cards right under it (web.css, .web-cta-visual + .web-footer). The
           section's content lets the pointer through to the graphic, which can answer it (Home C's Mars lifts its
           points, design lead, 2026-12-12); only the text and actions take it. */}
-      <div className="pointer-events-auto flex flex-col items-start gap-8 lg:max-w-1/2">
+      {/* With the dust backdrop there's no graphic beside them, so they're centered (design lead, 2026-12-15). */}
+      <div className={cn("pointer-events-auto flex flex-col gap-8", dust ? "mx-auto items-center text-center" : "items-start lg:max-w-1/2")}>
         {/* proposal (Head of Growth, 2026-12-11): the prompt for agents reads like an eyebrow, 16px above the title, as in the hero. */}
         {prompt && <div className="-mb-4 flex">{beam ? <span className="web-beam web-beam--prompt">{prompt}</span> : prompt}</div>}
         <h2 className={cn(heading.statement, "max-w-(--web-measure-title) text-balance")}>{title}</h2>
         {description && <p className={cn(type.lead, "max-w-(--web-measure)")}>{description}</p>}
-        {actions}
+        {dust ? <div className="flex justify-center">{actions}</div> : actions}
         {command && <CopySnippet text={command} language="shell" className="w-full max-w-sm" />}
       </div>
     </Section>

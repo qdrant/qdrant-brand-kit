@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation"
 import { cn } from "@qdrant/design-system/lib/utils"
 import { Plate } from "@qdrant/web/lib/plate"
 import { Section } from "@qdrant/web/lib/section"
-import { getPattern } from "@qdrant/web/patterns"
+import { getPattern } from "@qdrant/web/patterns/registry"
 import { DustStars } from "@qdrant/web/visuals/dust-stars"
 
 import { decodeMix, getPageExploration, getWorld, renderedKeys, worldPage, worlds } from "./page-explorations"

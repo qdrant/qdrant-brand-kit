@@ -42,19 +42,19 @@ export const bento = defineSection<BentoProps>({
       id: "cards-4",
       name: "Four cards",
       description: "Wide and narrow, then narrow and wide; the wide cards hold media (Cloud capabilities).",
-      props: { layout: "cards", header: { kicker: composableSearch.kicker, title: composableSearch.title, description: composableSearch.description }, cards: composableSearch.items.slice(0, 4) },
+      props: { layout: "cards", header: { title: composableSearch.title, description: composableSearch.description }, cards: composableSearch.items.slice(0, 4) },
     },
     {
       id: "cards-5",
       name: "Five cards",
       description: "Two halves with media, then three thirds (Cloud capabilities).",
-      props: { layout: "cards", header: { kicker: composableSearch.kicker, title: composableSearch.title, description: composableSearch.description }, cards: composableSearch.items.slice(0, 5) },
+      props: { layout: "cards", header: { title: composableSearch.title, description: composableSearch.description }, cards: composableSearch.items.slice(0, 5) },
     },
     {
       id: "cards-6",
       name: "Six cards",
       description: "A tall card, a wide one beside it over two small ones, then a wide card and a small one; every card has media (Cloud capabilities, design lead, 2026-12-02).",
-      props: { layout: "cards", header: { kicker: composableSearch.kicker, title: composableSearch.title, description: composableSearch.description }, cards: composableSearch.items.slice(0, 6) },
+      props: { layout: "cards", header: { title: composableSearch.title, description: composableSearch.description }, cards: composableSearch.items.slice(0, 6) },
     },
   ],
   docs: {

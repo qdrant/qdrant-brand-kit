@@ -97,16 +97,14 @@ export type DustFocus = {
   // full indigo, not dimmed with them.
   field?: boolean
   still?: boolean
-  // bare: the pick only, for the page's cursor frame and its vector label, with no spider drawn and nothing pinned
-  // (the home hero's vector planet, design lead, 2026-12-15).
-  bare?: boolean
 }
 // A leg: its foot (a particle's id), and how far it has grown out, 0 to 1; out: whether it's growing or letting go.
 type Leg = { id: number; grow: number; out: boolean }
 // Shared with the page's cursor frame (visuals/dust-cursor.tsx): spider, when any dust layer last had a vector
 // pinned under the pointer (performance.now()); paused, set by the frame while the pointer is on a button, so no
 // spider shows there; vector, the pinned particle's vector, for the frame's label.
-export const dustCursor = { spider: -1e9, paused: false, vector: "" }
+// wake: the cursor frame (visuals/dust-cursor.tsx) sleeps once it has settled; a picked vector wakes it.
+export const dustCursor: { spider: number; paused: boolean; vector: string; wake?: () => void } = { spider: -1e9, paused: false, vector: "" }
 
 // A particle's vector, as the docs and the footer CTA's globe write one (visuals/vector-globe.tsx): three values from
 // -1 to 1 to one decimal, [-0.5, 0.9, 0.0], the same for a particle every time (from its id).
@@ -206,17 +204,6 @@ export class DustPainter {
     if (focus && (this.picking || this.fade > 0)) this.focus(ctx, focus)
   }
 
-  // For a layer that paints its own particles (the home hero's vector planet, its ring; design lead, 2026-12-15): it
-  // offers a particle as a vector the pointer can pick, after begin(), and draws only the spider with spider(), or
-  // nothing with focus.bare (the pick for the cursor frame alone).
-  pick(x: number, y: number, id: number) {
-    if (this.picking) this.picks.push(x, y, id)
-  }
-
-  spider(ctx: CanvasRenderingContext2D, focus: DustFocus) {
-    if (this.picking || this.fade > 0) this.focus(ctx, focus)
-  }
-
   // Where a pattern draws a particle while the pointer has it pinned (Home B): the pointer's place, or null for any
   // other particle. A pattern holds that particle there (its offset set to reach it, so it eases back into its flow
   // when let go) and stops moving it along its flow.
@@ -264,6 +251,7 @@ export class DustPainter {
     if (best >= 0) {
       dustCursor.spider = performance.now()
       dustCursor.vector = vectorOf(best)
+      dustCursor.wake?.()
     }
     if (best >= 0) {
       // Pinned: it eases onto the pointer and follows it.
@@ -281,11 +269,6 @@ export class DustPainter {
         this.legs = []
         return
       }
-    }
-    if (f.bare) {
-      this.pinned = false
-      this.fade = 0
-      return
     }
     const on = best >= 0
     const x = this.fx

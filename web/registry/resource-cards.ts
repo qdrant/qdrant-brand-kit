@@ -24,7 +24,7 @@ export const resourceCards = defineSection<ResourceCardsProps>({
       id: "list",
       name: "List",
       description: "Courses, one per row, with the time they take and what they include (/course/).",
-      props: { layout: "list", header: { kicker: courses.kicker, title: courses.title, description: courses.description }, items: courses.items },
+      props: { layout: "list", header: { title: courses.title, description: courses.description }, items: courses.items },
     },
   ],
   docs: {

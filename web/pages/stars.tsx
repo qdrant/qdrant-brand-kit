@@ -42,7 +42,6 @@ export function StarsPage() {
       <ResourceCards
         layout="list"
         header={{
-          kicker: starsProjects.kicker,
           title: starsProjects.title,
           description: starsProjects.description,
         }}
@@ -60,7 +59,7 @@ export function StarsPage() {
       />
       <Steps
         layout="row"
-        header={{ kicker: starsSteps.kicker, title: starsSteps.title }}
+        header={{ title: starsSteps.title }}
         steps={starsSteps.steps}
       />
       <Cta layout="closing" {...starsCta} />

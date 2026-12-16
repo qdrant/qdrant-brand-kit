@@ -21,7 +21,6 @@ export const privateAbout: Feature = {
 // the FPO engine bound on run 3. Each line states what this deployment includes; the Console, CLI, and API belong to
 // the managed deployments, which the chooser below this section lists.
 export const privateFit: Feature = {
-  tag: "What You Operate",
   title: "Private Cloud Puts Every Operation in Your Team's Hands",
   text: "Your team runs every operation as a Kubernetes resource. The Qdrant Cloud Console, CLI, and API come with Managed Cloud and Hybrid Cloud.",
   points: [

@@ -10,7 +10,6 @@ import type { Feature } from "./sections"
 import type { Link } from "./site"
 
 export const starsHero = {
-  kicker: "Qdrant Stars · Ambassador Program",
   title: "The Developers Building And Sharing Great Things With Qdrant.",
   description:
     "Qdrant Stars is our ambassador program for the developers teaching everyone else. Talks, tutorials, workshops, and open‑source: recognized, rewarded, and amplified.",
@@ -222,7 +221,6 @@ export const starsMembers = {
 }
 
 export const starsProjects = {
-  kicker: "Built by Stars",
   title: "Projects The Community Is Building",
   description:
     "Products, open-source tools, courses, and community programs, all built on Qdrant by the people in the cohort.",
@@ -333,7 +331,6 @@ export const starsPerks = {
 }
 
 export const starsSteps = {
-  kicker: "How to Join",
   title: "Joining Is Simple",
   steps: [
     {

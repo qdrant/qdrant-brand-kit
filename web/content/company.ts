@@ -137,7 +137,6 @@ export const startupBenefits = {
 
 // Stars: "About the Program", the four benefits under its heading.
 export const starsBenefits = {
-  kicker: "About the Program",
   title: "Everything you need to extend your current reach to be the voice of the developer community and represent Qdrant",
   action: { label: "Become a Star", href: "https://forms.gle/vTuy8Fe9RFdt4SiB9" },
   items: [

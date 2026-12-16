@@ -8,12 +8,15 @@ export function TeamPhoto({
   width,
   height,
   crop = {},
+  priority = false,
 }: {
   src: string
   alt: string
   width: number
   height: number
   crop?: { top?: number; bottom?: number }
+  // The first photo, in the first screen: loaded at once and first, not lazily (2026-12-15).
+  priority?: boolean
 }) {
   const top = crop.top ?? 0
   const bottom = crop.bottom ?? 0
@@ -24,7 +27,8 @@ export function TeamPhoto({
         alt={alt}
         width={width}
         height={height}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         decoding="async"
         // A vertical margin in % is a share of the width, so the photo moves up by its top rows at any size.
         className="block h-auto w-full max-w-none"

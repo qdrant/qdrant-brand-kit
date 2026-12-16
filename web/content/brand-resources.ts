@@ -27,6 +27,7 @@ export const brandLogos = {
   description:
     "Use the logo exactly as it comes: don't redraw, recolor, stretch, or rotate it, and don't add outlines, shadows, or effects. Keep clear space around it equal to the brandmark's inner cube, and keep it at least 24 px tall on screen.",
   download: "Download SVG",
+  downloadPng: "Download PNG",
   logos: [
     { name: "Logo for Dark Backgrounds", file: "qdrant-logo-dark.svg", text: "Red brandmark, white wordmark.", background: "dark" },
     { name: "Logo for Light Backgrounds", file: "qdrant-logo-light.svg", text: "Red brandmark, dark wordmark.", background: "light" },

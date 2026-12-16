@@ -55,10 +55,17 @@ function Meta({ post }: { post: Post }) {
 function PostItem({ post, images, size = "md", className }: { post: Post; images: boolean; size?: "md" | "lg" | "row"; className?: string }) {
   const row = size === "row"
   // A post's own thumbnail (a JPG, the one raster image the website allows, 2026-11-26) or visual, else a placeholder
-  // while images are on.
-  const media = post.visual ?? (post.image ? <img src={post.image} alt="" loading="lazy" className="size-full object-cover" /> : null)
-  // A post's image has 4px corners, a step under the site's 8px plates (design lead, 2026-12-09).
-  const frame = cn("rounded-sm", row ? "aspect-[4/3]" : "aspect-[16/9]")
+  // while images are on. The featured post's is in the first screen, so it loads at once and first (2026-12-15); the
+  // others load as they come near. Their frame sets their size, so none moves the page as it loads.
+  const lead = size === "lg"
+  const media =
+    post.visual ??
+    (post.image ? (
+      <img src={post.image} alt="" width={1440} height={720} loading={lead ? "eager" : "lazy"} fetchPriority={lead ? "high" : undefined} decoding="async" className="size-full object-cover" />
+    ) : null)
+  // A post's image has 4px corners, a step under the site's 8px plates (design lead, 2026-12-09), and is 2:1, as on
+  // qdrant.tech's blog, in a row too (design lead, 2026-12-15; 16:9, and 4:3 in a row, until then).
+  const frame = cn("rounded-sm aspect-[2/1]")
   return (
     <article className={cn("group relative flex", row ? "flex-row gap-5" : "flex-col gap-5", className)}>
       {(media || images) && (

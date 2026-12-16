@@ -11,7 +11,10 @@ import { SceneCanvas, type CanvasScene } from "./scene"
 // the Planet ring's dust, painted like every dust pattern (patterns/explorations/dust.ts), so the few heaviest glow. It
 // stays behind the page as one canvas the size of the screen and moves with the page at half its scroll, so it reads
 // as far behind the content. The stars twinkle slowly, and under the pointer they part and settle back, like every
-// dust pattern; they never take the spider (Home B, dust.ts).
+// dust pattern; they never take the spider (Home B, dust.ts). While nothing moves (no scroll, the pointer still, the
+// stars settled), the twinkle pauses and nothing is drawn: the field holds its last frame, and twinkles on from there
+// as soon as the page scrolls or the pointer moves (design lead, 2026-12-15, to keep an idle page from working; the
+// twinkle ran all the time until then).
 // Only at the page's ends (design lead, 2026-12-14; behind the whole page from 2026-12-12): the stars show over the
 // sections marked data-web-stars (the hero or page header, the closing call to action and the footer), and outside
 // them the field thins out, star by star, over FADE px, so the middle of the page is plain. No layer covers them: each
@@ -57,6 +60,16 @@ type Stars = {
   last: number
   hover: number
   still: boolean
+  // What the last drawing showed: the canvas is cleared once and left blank in the middle of the page, and while
+  // nothing moves it isn't drawn at all.
+  blank: boolean
+  // The twinkle's own clock, which runs only while the field is drawn, so it goes on from where it paused.
+  twinkle: number
+  scroll: number
+  px: number
+  py: number
+  inside: boolean
+  moving: boolean
 }
 
 function mulberry(seed: number) {
@@ -109,16 +122,36 @@ const scene: CanvasScene<Stars> = {
     last: -1,
     hover: 0,
     still: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    blank: false,
+    twinkle: 0,
+    scroll: -1,
+    px: 0,
+    py: 0,
+    inside: false,
+    moving: true,
   }),
   draw(ctx, s, t, pointer, { width, height }) {
     layout(s, width)
-    ctx.clearRect(0, 0, width, height)
     const dt = s.last < 0 ? 0 : Math.min(Math.max(t - s.last, 0), 0.1)
     s.last = t
     const scroll = window.scrollY
     measure(s)
-    // In the middle of a page, far from every marked section, there's nothing to draw.
-    if (!s.zones.some((z) => z.bottom + FADE > scroll && z.top - FADE < scroll + height)) return
+    // In the middle of a page, far from every marked section, there's nothing to draw: clear it once.
+    if (!s.zones.some((z) => z.bottom + FADE > scroll && z.top - FADE < scroll + height)) {
+      if (!s.blank) ctx.clearRect(0, 0, width, height)
+      s.blank = true
+      return
+    }
+    const idle = scroll === s.scroll && pointer.x === s.px && pointer.y === s.py && pointer.inside === s.inside && !s.moving
+    if (idle && !s.blank) return
+    s.blank = false
+    s.twinkle += dt
+    s.scroll = scroll
+    s.px = pointer.x
+    s.py = pointer.y
+    s.inside = pointer.inside
+    ctx.clearRect(0, 0, width, height)
+    let moving = Math.abs((pointer.inside ? 1 : 0) - s.hover) > 0.001
     s.hover += ((pointer.inside ? 1 : 0) - s.hover) * (1 - Math.exp(-dt * 4))
     const ease = Math.min(1, dt * 6)
     const shift = scroll * (s.still ? 1 : DEPTH)
@@ -133,12 +166,13 @@ const scene: CanvasScene<Stars> = {
       if (y > height + 8) continue
       const wgt = s.stars[k + 2]!
       const core = s.stars[k + 3]!
-      const twinkle = 0.7 + 0.3 * Math.sin(t * 0.6 + s.stars[k + 4]!)
+      const twinkle = 0.7 + 0.3 * Math.sin(s.twinkle * 0.6 + s.stars[k + 4]!)
       const threshold = s.stars[k + 5]!
       // The pointer parts them, as every dust pattern (a magnet on Home B, dust.ts).
       const [tx, ty] = dustMove(x - pointer.x, y - pointer.y, s.hover)
       const ox = (s.off[i * 2] ?? 0) + (tx - (s.off[i * 2] ?? 0)) * ease
       const oy = (s.off[i * 2 + 1] ?? 0) + (ty - (s.off[i * 2 + 1] ?? 0)) * ease
+      if (Math.abs(ox - (s.off[i * 2] ?? 0)) > 0.01 || Math.abs(oy - (s.off[i * 2 + 1] ?? 0)) > 0.01) moving = true
       s.off[i * 2] = ox
       s.off[i * 2 + 1] = oy
       for (; y < height + 8; y += FIELD) {
@@ -149,6 +183,7 @@ const scene: CanvasScene<Stars> = {
       }
     }
     painter.end(ctx, s.glow, s.bright)
+    s.moving = moving
   },
   animate: true,
 }

@@ -7,7 +7,6 @@ import type { Feature } from "./sections"
 import type { Link } from "./site"
 
 export const servicesHero = {
-  kicker: "Services",
   title: "Implementation Services for Vector Search and AI",
   description:
     "Need help building with Qdrant? Tell us about your project and we'll match you with a certified implementation partner, selected by use case, industry, and region.",

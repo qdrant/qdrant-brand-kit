@@ -20,7 +20,7 @@ import { CaseStudies } from "../sections/case-studies"
 import { Steps } from "../sections/steps"
 import { DeployStage } from "../visuals/diagrams/deploy-stage"
 import { SearchStage } from "../visuals/diagrams/search-stage"
-import { InferenceDiagram, WebUi } from "../visuals/home"
+import { InferenceDiagram } from "../visuals/home"
 import {
   CompressionInAction,
   FilterCode,
@@ -49,6 +49,17 @@ function QueryCode({ code, title = "POST /collections/products/points/query" }: 
 // releases), each retrieval stage one level deeper than the home rows that link here, plus PiPNN index builds, then
 // the API tools and a start. Cut from the first draft: the how-it-works cards, Deploy, and Stats, which the home page
 // carries. Copy in content/vector-search-relaunch.ts.
+
+// The Web UI shows only in the versions under review (the builders' tabs), and it brings the whole product library, so
+// it loads only when one of them draws it (2026-12-15).
+const WebUiLayer = React.lazy(() => import("../visuals/web-ui").then((m) => ({ default: m.WebUi })))
+function WebUi() {
+  return (
+    <React.Suspense fallback={null}>
+      <WebUiLayer />
+    </React.Suspense>
+  )
+}
 
 const versions = [
   { id: "research", label: "As of Dec 4" },
@@ -112,7 +123,7 @@ export function VectorSearchRelaunchPage() {
         const tabs = (p: (typeof secs)[number]) => (
           <FeatureTabs
             key={p.title}
-            header={{ kicker: p.kicker, title: p.title, description: p.description }}
+            header={{ title: p.title, description: p.description }}
             items={p.stages.map((i) => ({ ...engineTabs.items[i]!, visual: tabVisuals[i] }))}
           />
         )
@@ -120,7 +131,7 @@ export function VectorSearchRelaunchPage() {
           <>
             {secs.map(tabs)}
             <FeatureGrid
-              header={{ kicker: pillars.deployment.kicker, title: deployChooser.title, description: deployChooser.description }}
+              header={{ title: deployChooser.title, description: deployChooser.description }}
               items={deployChooser.items}
               columns={3}
               appearance="cards"
@@ -133,7 +144,7 @@ export function VectorSearchRelaunchPage() {
         <>
           {/* Dec 10, 3pm review (Neil): viewport by viewport. The shapes, the engine, the features on its index, where it
               runs, research, then customers and a start. */}
-          <FeatureRows rows={[{ tag: searchShapes.tag, title: searchShapes.title, text: searchShapes.description, link: searchShapes.link, visual: <ShapeHero def={searchShapeUseCases} /> }]} />
+          <FeatureRows rows={[{ title: searchShapes.title, text: searchShapes.description, link: searchShapes.link, visual: <ShapeHero def={searchShapeUseCases} /> }]} />
           {/* (Meina, Dec 10): the engine's layer stack on the left is the navigation, lit on the current layer and
               advancing on its own until clicked; the layer's heading, text and links on the right. */}
           <FeatureTabs
@@ -153,15 +164,14 @@ export function VectorSearchRelaunchPage() {
               no view toggle and no Code view; the Filtered frame plays the pre- and post-filtering concept, then the walk. */}
           {/* (Neil, Dec 11): HNSW on its own before the tabs, its stage opening on the HNSW frame; the tabs are the
               features built on it, with no autoplay and a Next link (proposal), the stage one frame on from the HNSW. */}
-          <FeatureRows rows={[{ tag: blendHnsw.tag, title: blendHnsw.title, text: blendHnsw.text, link: blendHnsw.link, visual: <SearchStage active={0} /> }]} />
+          <FeatureRows rows={[{ title: blendHnsw.title, text: blendHnsw.text, link: blendHnsw.link, visual: <SearchStage active={0} /> }]} />
           <FeatureTabs
             layout="top"
             header={{ title: buildingBlocks.title, description: buildingBlocks.description, layout: "split-top" }}
             items={buildingBlocks.items}
             // (Neil, Dec 11 Slack, last round): autoplay again now that HNSW is its own section, "with a very slow
-            // timer" and a shrinking bar. 14 s a tab; it pauses on hover and stops once the reader picks a tab.
+            // timer". 14 s a tab, its progress line filling like every tab's; it pauses on hover and stops once the reader picks a tab.
             autoplay={14000}
-            countdown
             stage={(active) => <SearchStage active={active + 1} />}
           />
           {/* (Neil, Dec 10): deployment in one viewport for the platform team. (Meina, Dec 10): its points as vertical
@@ -181,7 +191,7 @@ export function VectorSearchRelaunchPage() {
               the active item's text on the left, its visual on the right. No autoplay. */}
           {(() => {
             const items = blendResearch.rows.map((row) => ({ ...row, visual: researchVisuals[row.id!] }))
-            return <FeatureTabs layout="top" autoplay={14000} countdown visual={items[1]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
+            return <FeatureTabs layout="top" autoplay={14000} visual={items[1]?.visual} header={{ title: blendResearch.title, description: blendResearch.description, action: blendResearch.action, layout: "action-top" }} items={items} />
           })()}
           {/* (Neil, Dec 11 Slack): "maybe point to 'Read all case studies' at the bottom": the link right of the title. */}
           <CaseStudies header={{ title: blendResults.title, action: blendResults.action, layout: blendResults.layout }} items={blendResults.items} />
@@ -192,8 +202,8 @@ export function VectorSearchRelaunchPage() {
           <Steps layout="row" header={{ title: eras.title, description: eras.description }} steps={eras.steps} />
           {eras.sections.map((p) => (
             <FeatureTabs
-              key={p.kicker}
-              header={{ kicker: p.kicker, title: p.title, description: p.description }}
+              key={p.title}
+              header={{ title: p.title, description: p.description }}
               items={p.stages.map((i) => ({ ...engineTabs.items[i]!, visual: tabVisuals[i] }))}
             />
           ))}

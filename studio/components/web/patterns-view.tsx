@@ -14,7 +14,8 @@ import {
 } from "@qdrant/design-system/components/ui/dialog"
 import { ToggleGroup, ToggleGroupItem } from "@qdrant/design-system/components/ui/toggle-group"
 import { Plate } from "@qdrant/web/lib/plate"
-import { allPatterns, getPattern, type PatternDefinition } from "@qdrant/web/patterns"
+import type { PatternDefinition } from "@qdrant/web/patterns"
+import { allPatterns, getPattern } from "@qdrant/web/patterns/registry"
 
 import { StarButton, useFavorites } from "./favorites"
 import { FrameView, frameSrc, useFrameKey } from "./frame-view"

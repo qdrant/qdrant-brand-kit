@@ -7,7 +7,6 @@ import type { Link } from "./site"
 import type { Feature } from "./sections"
 
 export const cloudPageHero = {
-  kicker: "Qdrant Cloud",
   title: "Build Fast, Accurate Vector Search at Scale with Qdrant Cloud",
   description:
     "Qdrant Cloud is a managed service for running Qdrant vector search. You get the same open-source Rust engine with secure, predictable performance at scale. Move between self-hosted and managed without changing your code or data.",
@@ -49,7 +48,6 @@ export const cloudLogos = {
 
 // "Offload Operations to Qdrant Cloud", in full (content/sections.ts's `offload` keeps only first sentences).
 export const cloudOffload: Feature = {
-  tag: "Why Qdrant Cloud",
   title: "Offload Operations to Qdrant Cloud",
   text: "Get the same predictably fast and accurate vector search engine. Qdrant Cloud handles the infrastructure.",
   points: [
@@ -307,7 +305,6 @@ export const cloudCapabilities = {
 // "Qdrant Cloud Across Your Stack": the three tabs and the four links beside them (the site shows each link as a
 // small illustration; here, an icon).
 export const cloudStack = {
-  kicker: "Getting Started",
   title: "Qdrant Cloud Across Your Stack",
   links: [
     {
@@ -441,7 +438,6 @@ export const cloudPricing = {
 
 // "Spin Up a Qdrant Cluster".
 export const cloudStart = {
-  kicker: "Try Qdrant Cloud",
   title: "Spin Up a Qdrant Cluster",
   items: [
     {

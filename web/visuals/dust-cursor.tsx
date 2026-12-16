@@ -66,10 +66,28 @@ export function DustCursor() {
       button = null
       dustCursor.paused = false
     }
-    window.addEventListener("pointermove", move, { passive: true })
-    document.documentElement.addEventListener("pointerleave", leave)
     let last = performance.now()
     let raf = 0
+    // It draws only while something changes (2026-12-15: it ran every frame for the whole visit, about a tenth of an
+    // idle page's work): it sleeps once it has reached the pointer or faded out, and the pointer, a scroll or a picked
+    // vector wakes it.
+    const wake = () => {
+      if (raf) return
+      last = performance.now()
+      raf = requestAnimationFrame(tick)
+    }
+    const moved = (e: PointerEvent) => {
+      move(e)
+      wake()
+    }
+    const left = () => {
+      leave()
+      wake()
+    }
+    window.addEventListener("pointermove", moved, { passive: true })
+    window.addEventListener("scroll", wake, { passive: true })
+    document.documentElement.addEventListener("pointerleave", left)
+    dustCursor.wake = wake
     const tick = (t: number) => {
       const dt = Math.min(0.1, (t - last) / 1000)
       last = t
@@ -114,13 +132,26 @@ export function DustCursor() {
         tag.style.opacity = `${button || !spider ? 0 : now.o}`
       }
       if (spider && !button && dustCursor.vector) setVector(dustCursor.vector)
-      raf = requestAnimationFrame(tick)
+      // Around something clickable it keeps following it (it can move as the page scrolls or the element changes size).
+      const settled =
+        !button &&
+        !spider &&
+        Math.abs(target.x - now.x) < 0.05 &&
+        Math.abs(target.y - now.y) < 0.05 &&
+        Math.abs(target.w - now.w) < 0.05 &&
+        Math.abs(target.h - now.h) < 0.05 &&
+        Math.abs(target.r - now.r) < 0.05 &&
+        Math.abs((show ? 1 : 0) - now.o) < 0.005
+      raf = settled ? 0 : requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener("pointermove", move)
-      document.documentElement.removeEventListener("pointerleave", leave)
+      raf = 0
+      window.removeEventListener("pointermove", moved)
+      window.removeEventListener("scroll", wake)
+      document.documentElement.removeEventListener("pointerleave", left)
+      if (dustCursor.wake === wake) dustCursor.wake = undefined
       dustCursor.paused = false
     }
   }, [])

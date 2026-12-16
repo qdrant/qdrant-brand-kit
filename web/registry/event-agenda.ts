@@ -16,7 +16,7 @@ export const eventAgenda = defineSection<EventAgendaProps>({
       description: "Vector Space Day San Francisco: the hero's facts, then the agenda's four tracks as numbered tiles.",
       props: {
         layout: "tracks",
-        header: { kicker: e.agenda.kicker, title: e.agenda.title, description: e.agenda.description },
+        header: { title: e.agenda.title, description: e.agenda.description },
         facts: e.facts,
         action: e.action,
         tracks: e.agenda.tracks,
@@ -29,7 +29,7 @@ export const eventAgenda = defineSection<EventAgendaProps>({
         "The event's talks as rows: company, title and speakers. The page gives no session times or tracks, so the time column stays out until they're added.",
       props: {
         layout: "schedule",
-        header: { kicker: e.speakers.kicker, title: e.speakers.title, description: e.speakers.description },
+        header: { title: e.speakers.title, description: e.speakers.description },
         facts: e.facts,
         action: e.action,
         sessions: e.speakers.sessions,

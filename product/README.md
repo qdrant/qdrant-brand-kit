@@ -6,7 +6,8 @@ Agents: read [`AGENTS.md`](AGENTS.md).
 
 | Path | What it is |
 | --- | --- |
-| `app.tsx` | `ProductApp` (a product started on a screen) and `ProductPart` (one part on its own) |
+| `app.tsx` | `ProductApp` (a product started on a screen), and `ProductPart` re-exported |
+| `part.tsx` | `ProductPart` (one part on its own), without the apps, for a page that shows only a part |
 | `screens.tsx` | Every screen and part, with its sources and how to start it |
 | `console/` | The Cloud Console: shell, clusters, cluster (overview, metrics, API keys), create cluster, Hybrid Cloud environment, backup schedule, serverless space (preview) |
 | `web-ui/` | The Web UI: collections, a collection's graph and a point |

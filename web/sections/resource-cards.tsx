@@ -7,6 +7,7 @@ import { LinkButton } from "../lib/link-button"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
+import { StatusChip } from "../lib/status-chip"
 import type { HeaderProps } from "../lib/section-props"
 import { IconTile } from "../lib/tone"
 import { heading, type } from "../lib/type"
@@ -30,15 +31,8 @@ const kinds: Record<string, string> = {
 }
 
 function Tag({ item }: { item: Resource }) {
-  // A status chip: the product tags' pill (.web-tone-tag) in its color family, led by a dot of it (design lead,
-  // 2026-12-15).
-  if (item.chip)
-    return (
-      <span className={cn("web-tone-tag inline-flex w-fit items-center gap-2 rounded-full px-2.5 py-0.5 text-sm font-medium", `web-tone-${item.chip}`)}>
-        <span aria-hidden className="size-1.5 rounded-full bg-(--tone-fg)" />
-        {item.type}
-      </span>
-    )
+  // A status chip (lib/status-chip.tsx; design lead, 2026-12-15).
+  if (item.chip) return <StatusChip tone={item.chip}>{item.type}</StatusChip>
   return (
     <p className={cn(type.xsmall, "flex flex-wrap items-center gap-x-2 font-mono uppercase")}>
       <span className="text-foreground">{item.type}</span>

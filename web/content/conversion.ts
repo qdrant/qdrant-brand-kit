@@ -95,7 +95,6 @@ export type CaseStudy = {
 
 // Cloud: "Customers Building with Qdrant Cloud".
 export const cloudCustomers = {
-  kicker: "In Production",
   title: "Customers Building with Qdrant Cloud",
   items: [
     {
@@ -134,7 +133,6 @@ export const cloudCustomers = {
 // Customers: the page's heading, with Deutsche Telekom's story as the featured one (its line from the Customers
 // hero, the figures from the Cloud page's card; no quote, design lead, 2026-12-03).
 export const featuredStory = {
-  kicker: "Customer Case Studies",
   title: "Explore What Leading Teams Build with Qdrant",
   action: { label: "Talk to Sales", href: "/contact-us/" },
   story: {
@@ -282,7 +280,6 @@ export type TableGroup = { title?: string; rows: { label: string; values: Cell[]
 
 // Pricing: "Support & Reliability", grouped rows per plan.
 export const supportPlans = {
-  kicker: "Enterprise Support",
   title: "Support & Reliability",
   action: { label: "Talk to Our Team", href: "/contact-us/" },
   columns: [{ label: "Community" }, { label: "Standard" }, { label: "Premium" }, { label: "Enterprise" }] as TableColumn[],
@@ -774,7 +771,6 @@ export const startups = {
 
 // Qdrant Serverless: the intro, "When to Use It" and the waitlist form ("Join the Waitlist").
 export const serverless = {
-  kicker: "Qdrant Serverless",
   title: "Join the Waitlist",
   description:
     "Give every tenant its own collection, and Qdrant manages the capacity. Create collections, load vectors, and search with the same Query API you use on Qdrant Cloud. Tell us about your workload to join early access.",

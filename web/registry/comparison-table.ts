@@ -16,7 +16,7 @@ export const comparisonTable = defineSection<ComparisonTableProps>({
       description: "Support plans with grouped rows of checks and dashes; the header row sticks on desktop (Pricing, Support & Reliability).",
       props: {
         layout: "plans",
-        header: { kicker: supportPlans.kicker, title: supportPlans.title, action: supportPlans.action },
+        header: { title: supportPlans.title, action: supportPlans.action },
         columns: supportPlans.columns,
         groups: supportPlans.groups,
       },

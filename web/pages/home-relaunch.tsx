@@ -1,5 +1,7 @@
 "use client"
 
+import * as React from "react"
+
 import { cn } from "@qdrant/design-system/lib/utils"
 import {
   relaunchCta,
@@ -39,13 +41,38 @@ import {
   GitHubStars,
   ShapeHero,
 } from "../visuals/home-relaunch"
-import { type LedPlanetId, PlanetMoment } from "../visuals/moments"
+import type { LedPlanetId } from "../visuals/moments"
 import { DustPlanet } from "../visuals/dust-planet"
-import { VectorGlobe } from "../visuals/vector-globe"
-import { VectorMorph } from "../visuals/vector-morph"
 import { VectorPlanet } from "../visuals/vector-planet"
 import { HeaderCells } from "../lib/header-cell"
 import { Page } from "../lib/page"
+
+// Visuals only the drafts draw (Visuals, Home A to E: the morph hero, the LED planets and the polygon globe behind the
+// closing call to action), loaded only when one is drawn, so the home doesn't carry them (2026-12-15).
+const VectorMorphLayer = React.lazy(() => import("../visuals/vector-morph").then((m) => ({ default: m.VectorMorph })))
+const PlanetMomentLayer = React.lazy(() => import("../visuals/moments").then((m) => ({ default: m.PlanetMoment })))
+const VectorGlobeLayer = React.lazy(() => import("../visuals/vector-globe").then((m) => ({ default: m.VectorGlobe })))
+function VectorMorph() {
+  return (
+    <React.Suspense fallback={null}>
+      <VectorMorphLayer />
+    </React.Suspense>
+  )
+}
+function PlanetMoment(props: React.ComponentProps<typeof PlanetMomentLayer>) {
+  return (
+    <React.Suspense fallback={null}>
+      <PlanetMomentLayer {...props} />
+    </React.Suspense>
+  )
+}
+function VectorGlobe(props: React.ComponentProps<typeof VectorGlobeLayer>) {
+  return (
+    <React.Suspense fallback={null}>
+      <VectorGlobeLayer {...props} />
+    </React.Suspense>
+  )
+}
 
 // DRAFT for review (PMM, 2026-12-04): the home page for the Dec 14 relaunch, remocked from the Homepage Brief review
 // (Neil, Daniel, Meina, Dec 3) and Meina and Daniel's 1:1 (Dec 3). Copy from content/home-relaunch.ts (not site copy).

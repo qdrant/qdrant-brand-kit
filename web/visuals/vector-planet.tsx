@@ -1,7 +1,6 @@
 "use client"
 
 import { SceneCanvas, alpha, rgb, type CanvasScene, type Palette, type Pointer } from "./scene"
-import { DustPainter } from "../patterns/explorations/dust"
 import { rng } from "@qdrant/diagrams/rand"
 import { TAU, isDark, prefersStill } from "@qdrant/diagrams/lib"
 
@@ -10,14 +9,12 @@ import { TAU, isDark, prefersStill } from "@qdrant/diagrams/lib"
 // A planet of points spread evenly over a sphere, lit from the upper left, smaller and darker toward the night side,
 // in a ring of particles with a gap, tilted toward the viewer and rolled across the view, inner ones orbiting faster; the planet hides the ring behind it, and the
 // ring's shadow crosses the planet. The planet turns slowly and leans toward the pointer.
-// A query rests on the front of the ring, or follows the pointer around the planet, unseen: no crosshair since
-// 2026-12-15, the page's cursor frame marks the pointer. Its 5 nearest points light up and connect to it. On the ring the pointer picks a particle as a vector, as on the dust patterns
-// (patterns/explorations/dust.ts), and the page's cursor frame shows its vector beside it, with no spider drawn
-// (design lead, 2026-12-15). The nearest point's tag, its id, score and vector in a dark box, is gone that day too.
-// At rest (no pointer around the planet), the query stays still on the ring and searches nothing: no lines and no lit
-// points (marketing designer, 2026-12-01); with reduced motion it shows the points it finds there instead (design
-// lead, 2026-12-09). With no hover (a touch screen) or at a phone's width, there's no query at all, as
-// a phone would show it: the planet and its ring alone.
+// Under the pointer, the planet's 5 nearest hexagons grow a little and brighten, and settle back when it moves on or
+// leaves; that's the only hover effect (design lead, 2026-12-15). The page's cursor frame marks the pointer. Until that
+// day a query searched around the pointer: lines out to the nearest points with rings around them (and their tag, the
+// nearest one's id, score and vector, until earlier that day), and the dust ring's particles were found too, but they
+// orbit under a still pointer, so what was found there changed without end. The ring has no hover effect.
+// With no hover (a touch screen) or at a phone's width, nothing answers the pointer: the planet and its ring alone.
 
 const NS = 1000 // points on the sphere
 const NR = 3400 // particles in the ring
@@ -31,7 +28,9 @@ const TILT = 0.42
 const ROLL = 0.3
 const ROLL_C = Math.cos(ROLL)
 const ROLL_S = Math.sin(ROLL)
+// The hexagons that grow under the pointer: its nearest few, within this reach (in radii).
 const K = 5
+const REACH = 0.9
 const LIGHT = (() => {
   const l = [-0.5, 0.62, 0.6]
   const n = Math.hypot(...l)
@@ -39,26 +38,30 @@ const LIGHT = (() => {
 })()
 // The planet's lit points, in this many steps of light, each drawn as one path.
 const STEPS = 10
-// Where the query rests on the ring, and how long it takes to glide back there.
-const REST_A = Math.PI / 2 - 0.85
-const REST_R = 2.02
-const RETURN = 1.1
-// The pointer works only inside this ellipse around the planet (in radii), so no line crosses the hero.
+// The planet leans toward the pointer only inside this ellipse around it (in radii).
 const NEAR_X = 2.6
 const NEAR_Y = 1.5
 
 type V3 = [number, number, number]
 
-function orient(x: number, y: number, z: number, yaw: number, tilt: number): V3 {
-  const cy = Math.cos(yaw)
-  const sy = Math.sin(yaw)
-  const x1 = x * cy + z * sy
-  const z1 = -x * sy + z * cy
-  const ct = Math.cos(tilt)
-  const st = Math.sin(tilt)
-  const y2 = y * ct - z1 * st
+// A turn's sines and cosines, worked out once a frame for all its points (2026-12-15: four for every point before).
+type Turn = { cy: number; sy: number; ct: number; st: number }
+const turn = (yaw: number, tilt: number): Turn => ({ cy: Math.cos(yaw), sy: Math.sin(yaw), ct: Math.cos(tilt), st: Math.sin(tilt) })
+
+// Turns a point into `out`, so the frame's thousands of points need no new arrays.
+function orientBy(o: Turn, x: number, y: number, z: number, out: V3): V3 {
+  const x1 = x * o.cy + z * o.sy
+  const z1 = -x * o.sy + z * o.cy
+  const y2 = y * o.ct - z1 * o.st
   // Then the whole system rolls across the view; the light stays where it is.
-  return [x1 * ROLL_C - y2 * ROLL_S, x1 * ROLL_S + y2 * ROLL_C, y * st + z1 * ct]
+  out[0] = x1 * ROLL_C - y2 * ROLL_S
+  out[1] = x1 * ROLL_S + y2 * ROLL_C
+  out[2] = y * o.st + z1 * o.ct
+  return out
+}
+
+function orient(x: number, y: number, z: number, yaw: number, tilt: number): V3 {
+  return orientBy(turn(yaw, tilt), x, y, z, [0, 0, 0])
 }
 
 const smooth = (a: number, b: number, x: number) => {
@@ -67,7 +70,6 @@ const smooth = (a: number, b: number, x: number) => {
 }
 const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + ((b[i] ?? 0) - v) * t)
 const css = ([r = 0, g = 0, b = 0]: number[], a = 1) => `rgb(${Math.round(r)} ${Math.round(g)} ${Math.round(b)} / ${a})`
-const inOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2)
 
 type State = {
   p: Palette
@@ -80,10 +82,9 @@ type State = {
   dot: number
   dirs: Float32Array
   ring: Float32Array
-  // Screen positions and 3D directions of every point this frame (sphere first, then ring), and which can be found.
+  // The sphere's points on screen this frame, which face the viewer, and how far each has grown under the pointer.
   xs: Float32Array
   ys: Float32Array
-  vs: Float32Array
   ok: Uint8Array
   hi: Float32Array
   // The light steps' colors, and the ring's two colors.
@@ -91,16 +92,11 @@ type State = {
   ringMain: number[]
   ringHot: number[]
   look: { yaw: number; tilt: number }
-  query: { x: number; y: number; ready: boolean; near: boolean; fromX: number; fromY: number; since: number }
-  shown: Map<number, number>
   last: number
   // Reduced motion: one finished frame.
   still: boolean
-  // The dust's pick on the ring's particles, for the cursor frame's vector (patterns/explorations/dust.ts; design lead,
-  // 2026-12-15).
-  dust: DustPainter
-  // No hover, or a phone's width: no query (2026-12-01).
-  noQuery: boolean
+  // No hover, or a phone's width: nothing answers the pointer (2026-12-01).
+  noHover: boolean
 }
 
 function setup({ width: w, height: h }: { width: number; height: number }, p: Palette): State {
@@ -134,7 +130,7 @@ function setup({ width: w, height: h }: { width: number; height: number }, p: Pa
     const c = mix(mix(deep, main, smooth(0.04, 0.45, lit)), hot, smooth(0.5, 1, lit) * 0.8)
     return css(c, 0.12 + 0.88 * lit)
   })
-  const N = NS + NR
+  const N = NS
   return {
     p,
     dark,
@@ -146,21 +142,17 @@ function setup({ width: w, height: h }: { width: number; height: number }, p: Pa
     dot: R * Math.sqrt((4 * Math.PI) / NS) * 0.42,
     dirs,
     ring,
-    dust: new DustPainter(),
     xs: new Float32Array(N),
     ys: new Float32Array(N),
-    vs: new Float32Array(N * 3),
     ok: new Uint8Array(N),
     hi: new Float32Array(N),
     steps,
     ringMain: main,
     ringHot: hot,
     look: { yaw: 0, tilt: TILT },
-    query: { x: 0, y: 0, ready: false, near: false, fromX: 0, fromY: 0, since: 0 },
-    shown: new Map(),
     last: -1,
     still: prefersStill(),
-    noQuery: typeof window !== "undefined" && window.matchMedia("(hover: none), (max-width: 767px)").matches,
+    noHover: typeof window !== "undefined" && window.matchMedia("(hover: none), (max-width: 767px)").matches,
   }
 }
 
@@ -188,7 +180,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
 
   // The planet turns slowly, and leans toward the pointer while it's around the planet.
   const near =
-    !s.noQuery &&
+    !s.noHover &&
     pointer.inside &&
     ((pointer.x - cx) / (R * NEAR_X)) ** 2 + ((pointer.y - cy) / (R * NEAR_Y)) ** 2 < 1
   const k = 1 - Math.exp(-dt * 2)
@@ -223,13 +215,15 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   // The sphere's points, by light step.
   const paths = Array.from({ length: STEPS }, () => new Path2D())
   const n = orient(0, 1, 0, 0, tilt)
+  const sphereTurn = turn(yaw, tilt)
+  const ringTurn = turn(0, tilt)
+  const v: V3 = [0, 0, 0]
   for (let i = 0; i < NS; i++) {
-    const v = orient(s.dirs[i * 3]!, s.dirs[i * 3 + 1]!, s.dirs[i * 3 + 2]!, yaw, tilt)
+    orientBy(sphereTurn, s.dirs[i * 3]!, s.dirs[i * 3 + 1]!, s.dirs[i * 3 + 2]!, v)
     const x = cx + v[0] * R
     const y = cy - v[1] * R
     s.xs[i] = x
     s.ys[i] = y
-    s.vs.set(v, i * 3)
     s.ok[i] = v[2] > 0.08 ? 1 : 0
     const front = smooth(-0.02, 0.22, v[2])
     if (front <= 0) continue
@@ -238,7 +232,7 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     const dn = LIGHT[0] * n[0] + LIGHT[1] * n[1] + LIGHT[2] * n[2]
     const tt = -(v[0] * n[0] + v[1] * n[1] + v[2] * n[2]) / dn
     if (tt > 0) {
-      const rr = Math.hypot(v[0] + tt * LIGHT[0], v[1] + tt * LIGHT[1], v[2] + tt * LIGHT[2])
+      const rr = Math.sqrt((v[0] + tt * LIGHT[0]) ** 2 + (v[1] + tt * LIGHT[1]) ** 2 + (v[2] + tt * LIGHT[2]) ** 2)
       if (rr > RING_IN && rr < RING_OUT && !(rr > GAP_IN && rr < GAP_OUT)) lit *= 0.4
     }
     const hi = s.hi[i]!
@@ -254,31 +248,20 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   // The ring's particles, in a few shades: hidden behind the planet, dark in its shadow.
   const shades = 6
   const ringPaths = Array.from({ length: shades * 2 }, () => new Path2D())
-  s.dust.begin()
   for (let j = 0; j < NR; j++) {
     const r = s.ring[j * 4]!
     const a = s.ring[j * 4 + 1]! + (t * 0.2) / Math.pow(r, 1.5) // inner particles orbit faster
-    const v = orient(r * Math.cos(a), s.ring[j * 4 + 2]!, r * Math.sin(a), 0, tilt)
-    const i = NS + j
+    orientBy(ringTurn, r * Math.cos(a), s.ring[j * 4 + 2]!, r * Math.sin(a), v)
     const x = cx + v[0] * R
     const y = cy - v[1] * R
-    s.xs[i] = x
-    s.ys[i] = y
-    const len = Math.hypot(v[0], v[1], v[2])
-    s.vs.set([v[0] / len, v[1] / len, v[2] / len], i * 3)
-    const hidden = v[2] < 0 && Math.hypot(v[0], v[1]) < 1
-    s.ok[i] = hidden ? 0 : 1
-    if (hidden) continue
+    if (v[2] < 0 && v[0] * v[0] + v[1] * v[1] < 1) continue
     const pl = v[0] * LIGHT[0] + v[1] * LIGHT[1] + v[2] * LIGHT[2]
     const shadow =
-      pl < 0 && Math.hypot(v[0] - pl * LIGHT[0], v[1] - pl * LIGHT[1], v[2] - pl * LIGHT[2]) < 1 ? 0.1 : 1
+      pl < 0 && (v[0] - pl * LIGHT[0]) ** 2 + (v[1] - pl * LIGHT[1]) ** 2 + (v[2] - pl * LIGHT[2]) ** 2 < 1 ? 0.1 : 1
     const wgt = s.ring[j * 4 + 3]!
-    // The brighter lit particles are vectors the pointer can pick, as the dust's are.
-    if (wgt > 0.5 && shadow === 1) s.dust.pick(x, y, j)
-    const hi = s.hi[i]!
-    const strength = Math.min(1, shadow * (0.32 + 0.68 * wgt) + hi)
+    const strength = Math.min(1, shadow * (0.32 + 0.68 * wgt))
     const shade = Math.min(shades - 1, Math.floor(strength * shades))
-    const size = (1.3 + 1.6 * wgt + hi * 3) / 2
+    const size = (1.3 + 1.6 * wgt) / 2
     ringPaths[shade + (wgt > 0.5 ? shades : 0)]!.rect(x - size / 2, y - size / 2, size, size)
   }
   ringPaths.forEach((path, idx) => {
@@ -287,41 +270,15 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     ctx.fillStyle = css(color, (shade + 0.5) / shades)
     ctx.fill(path)
   })
-  // The pointer picks a ring particle as a vector for the page's cursor frame, with no spider drawn (bare).
-  s.dust.spider(ctx, { x: pointer.x, y: pointer.y, inside: pointer.inside && !s.noQuery, t, ink: p.star, indigo: p["series-1"], still: s.still, bare: true })
 
-  // The query: the pointer while it's around the planet, or its rest spot on the front of the ring.
-  const q = s.query
-  const rest = orient(REST_R * Math.cos(REST_A), 0, REST_R * Math.sin(REST_A), 0, TILT)
-  const restX = cx + rest[0] * R
-  const restY = cy - rest[1] * R
-  if (near) {
-    const qk = q.ready ? 1 - Math.exp(-dt * 7) : 1
-    q.x += (pointer.x - q.x) * qk
-    q.y += (pointer.y - q.y) * qk
-  } else {
-    if (q.near || !q.ready) {
-      q.fromX = q.ready ? q.x : restX
-      q.fromY = q.ready ? q.y : restY
-      q.since = t
-    }
-    const back = inOut(Math.min(1, (t - q.since) / RETURN))
-    q.x = q.fromX + (restX - q.fromX) * back
-    q.y = q.fromY + (restY - q.fromY) * back
-  }
-  q.near = near
-  q.ready = true
-
-  // Its nearest points, within reach (0.9 radii), nearest first: only while the pointer is around the planet. At rest
-  // the query searches nothing, so nothing changes on its own as the planet turns under it (2026-12-01). With reduced
-  // motion the planet holds still, so the query at rest shows a found point, its lines and lit neighbors
-  // (design lead, 2026-12-09: a tag that never left its zeros read as broken; the tag is gone since 2026-12-15).
-  const searching = near || s.still
-  const reach = (R * 0.9) ** 2
+  // The hexagons under the pointer: its nearest few, only while it's over the planet itself (not its ring). They grow
+  // and brighten as they're found, and settle back when they're not (drawn with the next frame's points).
+  const over = near && (pointer.x - cx) ** 2 + (pointer.y - cy) ** 2 < R * R
+  const reach = (R * REACH) ** 2
   const best: [number, number][] = []
-  for (let i = 0; searching && i < NS + NR; i++) {
+  for (let i = 0; over && i < NS; i++) {
     if (!s.ok[i]) continue
-    const d2 = (s.xs[i]! - q.x) ** 2 + (s.ys[i]! - q.y) ** 2
+    const d2 = (s.xs[i]! - pointer.x) ** 2 + (s.ys[i]! - pointer.y) ** 2
     if (d2 > reach) continue
     if (best.length < K || d2 < best[best.length - 1]![0]) {
       best.push([d2, i])
@@ -330,35 +287,11 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     }
   }
   const ids = new Set(best.map(([, i]) => i))
-  for (const i of [...s.shown.keys()]) if (!ids.has(i)) s.shown.delete(i)
-  for (const i of ids) if (!s.shown.has(i)) s.shown.set(i, t)
   const e = s.still ? 1 : 1 - Math.exp(-dt * 10)
-  for (let i = 0; i < NS + NR; i++) {
+  for (let i = 0; i < NS; i++) {
     const target = ids.has(i) ? 1 : 0
     if (s.hi[i] !== target) s.hi[i] = Math.abs(target - s.hi[i]!) < 0.01 ? target : s.hi[i]! + (target - s.hi[i]!) * e
   }
-
-  // Lines draw out to each neighbor, and rings settle around them.
-  ctx.save()
-  ctx.lineWidth = 1
-  best.forEach(([, i], rank) => {
-    const prog = s.still ? 1 : Math.min(1, (t - (s.shown.get(i) ?? t)) / 0.28)
-    const ease = 1 - (1 - prog) ** 3
-    const x = q.x + (s.xs[i]! - q.x) * ease
-    const y = q.y + (s.ys[i]! - q.y) * ease
-    ctx.strokeStyle = rank === 0 ? p.bright : p.glow
-    ctx.globalAlpha = 0.75 - rank * 0.1
-    ctx.beginPath()
-    ctx.moveTo(q.x, q.y)
-    ctx.lineTo(x, y)
-    ctx.stroke()
-    ctx.globalAlpha = (0.8 - rank * 0.1) * ease
-    ctx.strokeStyle = p.bright
-    ctx.beginPath()
-    ctx.arc(s.xs[i]!, s.ys[i]!, 4 + 6 * (1 - ease) + (rank === 0 ? 1.5 : 0), 0, TAU)
-    ctx.stroke()
-  })
-  ctx.restore()
 }
 
 const scene: CanvasScene<State> = { setup, draw, animate: true }
@@ -367,7 +300,7 @@ export function VectorPlanet({ className }: { className?: string }) {
   return (
     <div
       role="img"
-      aria-label="A planet of vectors in a ring of points: a query finds its five nearest points"
+      aria-label="A planet of vectors in a ring of points"
       // From lg the planet takes the right column and reaches into the page's margin on the right (up to 112px) and
       // into the hero's padding above and below (48px each), so it's larger without coming nearer the text.
       className={

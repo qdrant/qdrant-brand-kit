@@ -22,7 +22,6 @@ export function FilteredSearchBenchmarkPage() {
       <Navbar menus={menus} {...navActions} />
       <PageHeader
         layout="simple"
-        kicker={filteredSearchHeader.breadcrumbs.at(-1)?.label}
         title={filteredSearchHeader.title}
         description={filteredSearchHeader.date}
       />
