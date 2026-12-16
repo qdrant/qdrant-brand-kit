@@ -15,94 +15,63 @@ import { SceneCanvas, type CanvasScene } from "./scene"
 // the 404. No library and one canvas: the particles are typed arrays on a spring to their place in the digits, with
 // no per-frame allocation. Reduced motion: the 404 still and the ship parked beside it.
 
-// The ship: a graphite delta wing, drawn as code after a reference the design lead picked (2026-12-16, in place of
-// Lucide's rocket, then of the brand's RKT-01 rocket): two facets a side, lit on one side and shaded on the other, a
-// rim light on the leading edges, the spine with its canopy, two canted tail fins, red lights along the wings and two
-// engines glowing indigo. Graphite in both themes. Drawn nose to +x, length 1 (nose 0.5, tail -0.5), y across.
-const ENGINES = [0.075, -0.075]
-const TAIL = -0.42
-const HULL = {
-  facetLit: "#555b69", facetDark: "#353943", outerLit: "#474c59", outerDark: "#2b2e37",
-  rim: "#d6dbea", rimDim: "#7a8090", edge: "rgba(8, 10, 18, 0.7)", line: "rgba(10, 12, 20, 0.45)",
-  spineLit: "#8a909f", spine: "#5d6371", spineDark: "#30333c", glass: "#07080d", fin: "#3c404b", finLit: "#6a7080",
+// The ship: a graphite delta wing, drawn as code after a reference the design lead picked, then simplified (2026-12-16,
+// in place of Lucide's rocket): two flat halves, one lit and one shaded, a rim light on the leading edges, the canopy,
+// a red light at each wingtip and two engines glowing indigo. Every color comes from the kit (design lead,
+// 2026-12-16): the hull from the neutral scale, read from its --qd-color-neutral-* variables, the same in both themes;
+// the red (brand) and the indigo (series-1) from the canvas palette. Drawn nose to +x, length 1 (nose 0.5, tail
+// -0.5), y across.
+const ENGINES = [0.08, -0.08]
+const TAIL = -0.4
+const HULL_STEPS = { lit: 600, shaded: 800, rim: 200, rimDim: 500, edge: 950, glass: 975 } as const
+type Hull = Record<keyof typeof HULL_STEPS, string>
+function readHull(): Hull {
+  const style = getComputedStyle(document.documentElement)
+  const hull = {} as Hull
+  for (const [k, step] of Object.entries(HULL_STEPS))
+    hull[k as keyof Hull] = style.getPropertyValue(`--qd-color-neutral-${step}`).trim()
+  return hull
 }
 
-function ship(ctx: CanvasRenderingContext2D, size: number, red: string, glow: string) {
+function ship(ctx: CanvasRenderingContext2D, size: number, HULL: Hull, red: string, glow: string) {
   const lw = (px: number) => px / size
-  const poly = (pts: [number, number][]) => {
-    ctx.beginPath()
-    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
-    ctx.closePath()
-  }
-  const line = (pts: [number, number][], width: number, color: string) => {
-    ctx.beginPath()
-    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
-    ctx.lineWidth = lw(width)
-    ctx.strokeStyle = color
-    ctx.stroke()
-  }
-  const sides = [1, -1]
-  // The wing, a side at a time: the whole half in the outer facet's tone, the inner facet along the spine over it.
-  for (const s of sides) {
+  for (const s of [1, -1]) {
     const lit = s < 0
-    poly([[0.5, 0], [-0.34, 0.44 * s], [-0.25, 0.3 * s], [-0.44, 0.17 * s], [-0.36, 0.06 * s], [-0.43, 0]])
-    ctx.fillStyle = lit ? HULL.outerLit : HULL.outerDark
-    ctx.fill()
-    line([[-0.34, 0.44 * s], [-0.25, 0.3 * s], [-0.44, 0.17 * s], [-0.36, 0.06 * s], [-0.43, 0]], 0.8, HULL.edge)
-    poly([[0.5, 0], [-0.326, 0.248 * s], [-0.44, 0.17 * s], [-0.36, 0.06 * s], [-0.43, 0]])
-    ctx.fillStyle = lit ? HULL.facetLit : HULL.facetDark
-    ctx.fill()
-    line([[0.3, 0.035 * s], [-0.326, 0.248 * s]], 0.6, HULL.line)
-    line([[0.5, 0], [-0.34, 0.44 * s]], 1.2, lit ? HULL.rim : HULL.rimDim)
-  }
-  // The engines, glowing.
-  ctx.fillStyle = glow
-  for (const s of sides) {
+    // The half: nose, wingtip, one notch in the trailing edge, the tail.
     ctx.beginPath()
-    ctx.ellipse(TAIL + 0.01, ENGINES[0]! * s, 0.018, 0.022, 0, 0, Math.PI * 2)
+    ctx.moveTo(0.5, 0)
+    ctx.lineTo(-0.36, 0.42 * s)
+    ctx.lineTo(-0.26, 0.24 * s)
+    ctx.lineTo(-0.42, 0.1 * s)
+    ctx.lineTo(-0.34, 0)
+    ctx.closePath()
+    ctx.fillStyle = lit ? HULL.lit : HULL.shaded
+    ctx.fill()
+    ctx.lineWidth = lw(0.8)
+    ctx.strokeStyle = HULL.edge
+    ctx.stroke()
+    // The rim light on the leading edge.
+    ctx.beginPath()
+    ctx.moveTo(0.5, 0)
+    ctx.lineTo(-0.36, 0.42 * s)
+    ctx.lineWidth = lw(1.2)
+    ctx.strokeStyle = lit ? HULL.rim : HULL.rimDim
+    ctx.stroke()
+    // The wingtip's red light and the engine.
+    ctx.beginPath()
+    ctx.arc(-0.31, 0.36 * s, 0.022, 0, Math.PI * 2)
+    ctx.fillStyle = red
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(TAIL, ENGINES[0]! * s, 0.024, 0, Math.PI * 2)
+    ctx.fillStyle = glow
     ctx.fill()
   }
-  // The spine.
+  // The canopy.
   ctx.beginPath()
-  ctx.moveTo(0.46, 0)
-  ctx.quadraticCurveTo(0.2, 0.05, -0.1, 0.052)
-  ctx.lineTo(-0.45, 0.04)
-  ctx.lineTo(-0.45, -0.04)
-  ctx.lineTo(-0.1, -0.052)
-  ctx.quadraticCurveTo(0.2, -0.05, 0.46, 0)
-  ctx.closePath()
-  const g = ctx.createLinearGradient(0, -0.052, 0, 0.052)
-  g.addColorStop(0, HULL.spineLit)
-  g.addColorStop(0.45, HULL.spine)
-  g.addColorStop(1, HULL.spineDark)
-  ctx.fillStyle = g
-  ctx.fill()
-  ctx.lineWidth = lw(0.6)
-  ctx.strokeStyle = HULL.edge
-  ctx.stroke()
-  // The canopy, with a glint.
-  ctx.beginPath()
-  ctx.ellipse(0.22, 0, 0.09, 0.02, 0, 0, Math.PI * 2)
+  ctx.ellipse(0.2, 0, 0.09, 0.022, 0, 0, Math.PI * 2)
   ctx.fillStyle = HULL.glass
   ctx.fill()
-  line([[0.28, -0.009], [0.17, -0.012]], 0.9, "rgba(255, 255, 255, 0.45)")
-  // The tail fins, canted out: slivers with a lit edge.
-  for (const s of sides) {
-    poly([[-0.06, 0.15 * s], [-0.37, 0.2 * s], [-0.4, 0.165 * s], [-0.16, 0.135 * s]])
-    ctx.fillStyle = s < 0 ? HULL.finLit : HULL.fin
-    ctx.fill()
-    line([[-0.06, 0.15 * s], [-0.37, 0.2 * s]], 1, s < 0 ? HULL.rim : HULL.rimDim)
-  }
-  // The red lights: dashes just inside the leading edges, and one at each tip.
-  ctx.lineCap = "round"
-  for (const s of sides) {
-    for (const t of [0.3, 0.5, 0.7]) {
-      const x = 0.5 - t * 0.84 - 0.008
-      const y = (t * 0.44 - 0.02) * s
-      line([[x, y], [x - 0.038, y + 0.02 * s]], 1.6, red)
-    }
-    line([[-0.3, 0.39 * s], [-0.27, 0.33 * s]], 1.6, red)
-  }
 }
 
 // The 404's share of the box, wide and tall.
@@ -123,8 +92,8 @@ const DAMP = 11
 const WAKE = 44
 const PUSH = 1500
 const SPEED = 480
-const SIZE = 56
-const SIZE_SMALL = 42
+const SIZE = 45
+const SIZE_SMALL = 34
 const EXHAUST = 160
 
 function mulberry(seed: number) {
@@ -160,6 +129,7 @@ type State = {
   bright: string
   ink: string
   bg: string
+  hull: Hull
   red: string
   engine: string
   key: string
@@ -315,7 +285,7 @@ function drawShip(ctx: CanvasRenderingContext2D, s: State) {
   ctx.translate(s.rx, s.ry)
   ctx.rotate(s.rh)
   ctx.scale(s.size, s.size)
-  ship(ctx, s.size, s.red, s.engine)
+  ship(ctx, s.size, s.hull, s.red, s.engine)
   ctx.restore()
 }
 
@@ -326,6 +296,7 @@ const makeScene = (code: string): CanvasScene<State> => ({
     bright: p.bright,
     ink: p.star,
     bg: p.bg,
+    hull: readHull(),
     red: p.brand,
     engine: p["series-1"],
     key: "",
