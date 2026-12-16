@@ -49,10 +49,13 @@ export function DustCursor() {
       // frame and no spider over it (2026-12-15).
       const own = e.target instanceof Element && !!e.target.closest('[data-dust-pointer="off"]')
       pointer.on = e.target instanceof Node && !!root?.contains(e.target) && !own
-      const found =
+      const hit =
         e.target instanceof Element
           ? e.target.closest<HTMLElement>(CLICKABLE)
           : null
+      // A link stretched over its card (data-stretched) opens the whole card, so the frame wraps the card, as it does a
+      // card that is a link (2026-12-15).
+      const found = hit?.matches("[data-stretched]") ? (hit.closest<HTMLElement>(".web-plate-link") ?? hit) : hit
       // Only the page's own elements.
       const target =
         found && root?.contains(found) && !found.closest("[aria-hidden='true']")
