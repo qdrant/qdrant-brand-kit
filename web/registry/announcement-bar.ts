@@ -13,7 +13,7 @@ export const announcementBar = defineSection<AnnouncementBarProps>({
     {
       id: "release",
       name: "Release",
-      description: "The news with its version as a mono tag, and a link. The whole bar is the link.",
+      description: "The news with its version as a mono tag, and a link. The line is the link, as wide as its words.",
       props: announcement,
     },
     {
@@ -42,7 +42,7 @@ export const announcementBar = defineSection<AnnouncementBarProps>({
     props: [
       { name: "tag", type: "string", note: "Short mono label before the text." },
       { name: "text", type: "string", note: "The news. Required." },
-      { name: "link", type: "{ label, href }", note: "Makes the whole bar a link." },
+      { name: "link", type: "{ label, href }", note: "Makes the line a link, as wide as its words." },
     ],
   },
   fields: [

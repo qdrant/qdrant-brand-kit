@@ -29,6 +29,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "announcement-bar": [
+    { version: "1.4", date: "2026-12-16", changes: ["The link is as wide as its words instead of the whole bar, so the cursor frame wraps the text on hover."] },
     { version: "1.3", date: "2026-12-01", changes: ["The announcement bar's tag takes the version's place in its text, so the number shows once."] },
     { version: "1.2", date: "2026-11-30", changes: ["The tag in Mona Sans instead of mono."] },
     { version: "1.1", date: "2026-11-22", changes: ["The link in indigo, the website's link color, instead of the primary color."] },
