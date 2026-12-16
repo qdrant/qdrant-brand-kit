@@ -10,6 +10,7 @@ import { getPattern } from "@qdrant/web/patterns/registry"
 import { DustStars } from "@qdrant/web/visuals/dust-stars"
 
 import { decodeMix, getPageExploration, getWorld, renderedKeys, worldPage, worlds } from "./page-explorations"
+import { SiteLinks } from "./site-links"
 import { webPageComponents } from "./web-page-components"
 import { SiteHomeProvider } from "@qdrant/web/lib/site-home"
 import { getHeroVisual } from "@qdrant/web/patterns/explorations/hero-visuals"
@@ -260,9 +261,13 @@ function FrameContent() {
         className="bg-background text-foreground"
         style={{ "--web-sticky-top": "0px" } as React.CSSProperties}
       >
-        <React.Suspense fallback={null}>
-          <WebPageView />
-        </React.Suspense>
+        {/* Its links open the studio's pages, in the whole window (site-links.tsx); the logo too, at the site's "/". */}
+        <SiteLinks top />
+        <SiteHomeProvider href="/">
+          <React.Suspense fallback={null}>
+            <WebPageView />
+          </React.Suspense>
+        </SiteHomeProvider>
       </div>
     )
   }

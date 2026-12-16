@@ -53,7 +53,8 @@ export type FooterProps = SectionProps & {
   columns?: { title: string; links: Link[] }[]
   // The signup: its heading over the email field, no paragraph (design lead, 2026-12-05).
   newsletter?: { title: string }
-  legal?: string[]
+  // Each link at its page; one without an href (Cookie Consent) is plain text here.
+  legal?: { label: string; href?: string }[]
   copyright: string
   // The status page's link, after the copyright: Qdrant's live status beside the website's hexagon in the state's
   // color (lib/status-link.tsx), the hexagon pulsing very lightly every 6 seconds, with no box or line, like the legal
@@ -96,8 +97,14 @@ export function Footer({
         )}
       >
         {legal.map((item) => (
-          <li key={item}>
-            <a className="hover:text-foreground">{item}</a>
+          <li key={item.label}>
+            {item.href ? (
+              <a href={item.href} className="hover:text-foreground">
+                {item.label}
+              </a>
+            ) : (
+              <span>{item.label}</span>
+            )}
           </li>
         ))}
       </ul>
@@ -160,7 +167,8 @@ export function Footer({
   const cardsGrid = brand ? "xl:grid-cols-5" : "xl:grid-cols-[1fr_1fr_1fr_1fr_8rem]"
   // Each card a plate, 40px inside it on every side (design lead, 2026-12-14; 32px above and under, 40px at the sides,
   // on Home E, 2026-12-12).
-  const card = "rounded-xl p-10"
+  // On phones 24px inside, so two link columns keep room for their longest names (responsiveness check).
+  const card = "rounded-xl p-6 sm:p-10"
   return (
     <Section
       data-web-stars=""
@@ -218,10 +226,11 @@ export function Footer({
       </Plate>
 
       {/* The signup and the badges, each in its own card, the cards' gap under the links (design lead, 2026-12-12):
-          side by side from md, half the row each; from xl the signup across three of the five columns and the badges
+          side by side from lg, half the row each; from xl the signup across three of the five columns and the badges
           across two; on phones the badges under the signup. Each heading 20px above what it heads, as in the link
           columns. The badges 52px, as the Compliance tile's (design lead, 2026-12-12), 24px apart. */}
-      <div className={cn("mt-(--web-card-gap) grid gap-(--web-card-gap) md:grid-cols-2", cardsGrid)}>
+      {/* Side by side from lg: at md a half-width card was too narrow for the four badges (responsiveness check). */}
+      <div className={cn("mt-(--web-card-gap) grid gap-(--web-card-gap) lg:grid-cols-2", cardsGrid)}>
         {newsletter && (
           <Plate as="form" className={cn(card, "flex flex-col gap-5 xl:col-span-3")}>
             <p className="font-medium text-foreground">{newsletter.title}</p>
@@ -233,12 +242,14 @@ export function Footer({
             </div>
           </Plate>
         )}
-        <Plate className={cn(card, "flex flex-col gap-5", newsletter ? "xl:col-span-2" : "md:col-span-full")}>
+        <Plate className={cn(card, "flex flex-col gap-5", newsletter ? "xl:col-span-2" : "lg:col-span-full")}>
           <p className="font-medium text-foreground">{badgesTitle}</p>
-          <ul aria-label={badgesLabel} className="flex items-center gap-6 text-muted-foreground">
+          {/* Below lg the badges 16px apart, and 44px on phones, so the four fit a half-width card at md and a phone's
+              card (responsiveness check); they wrap rather than run past the card's edge. */}
+          <ul aria-label={badgesLabel} className="flex flex-wrap items-center gap-3 text-muted-foreground sm:gap-4 lg:gap-6">
             {badges.map((b) => (
               <li key={b.name}>
-                <MonoImage src={`${ASSETS}/badges/${b.file}.svg`} label={b.name} className="size-13" />
+                <MonoImage src={`${ASSETS}/badges/${b.file}.svg`} label={b.name} className="size-11 sm:size-13" />
               </li>
             ))}
           </ul>

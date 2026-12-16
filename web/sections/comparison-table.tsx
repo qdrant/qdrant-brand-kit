@@ -115,7 +115,9 @@ export function ComparisonTable({ layout = "plans", header, rowHeader, columns, 
   const sticky = layout === "plans"
   const span = columns.length + 1
   // versus tables hold text in every cell, so they need a laptop's width; the others fit from a tablet's.
-  const wide = layout === "versus"
+  // The full table from lg when it's a versus table or has three columns or more; at 768 those kept every column and
+  // their row labels ran to 3 to 6 lines, so the phone view (a column at a time) holds until lg (responsiveness check).
+  const wide = layout === "versus" || columns.length > 2
   // The section clips instead of hiding its overflow, so the plans' header row can stick to the page.
   return (
     <Section

@@ -92,14 +92,16 @@ export function Navbar({
       )}
       // From lg the bar is three columns, the logo's and the actions' always the same width, so the menus sit at
       // the center of the page (design lead, 2026-11-23). Every link and button in the bar is 14px.
-      innerClassName="flex h-16 items-center gap-6 lg:h-18 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+      // Under 360px the logo a step smaller and the gap 12px, so a long call to action ("Download the Guide") still
+      // fits beside it (responsiveness check: the guide page scrolled sideways at 320px).
+      innerClassName="flex h-16 items-center gap-6 max-[359px]:gap-3 lg:h-18 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
     >
       <a
         href={home}
         className="flex shrink-0 items-center justify-self-start"
         aria-label="Qdrant home"
       >
-        <Logo className="h-7" />
+        <Logo className="h-7 max-[359px]:h-6" />
       </a>
 
       <NavigationMenu
@@ -142,7 +144,7 @@ export function Navbar({
         </NavigationMenuList>
       </NavigationMenu>
 
-      <div className="ml-auto flex items-center gap-2 justify-self-end">
+      <div className="ml-auto flex items-center gap-2 justify-self-end max-[359px]:gap-1">
         <ActionGroup className="contents" primaryFirst={false}>
         {login && (
           <LinkButton
@@ -197,7 +199,8 @@ function MegaPanel({
   featured?: NavbarProps["featured"]
 }) {
   return (
-    <div className="flex h-full gap-2 rounded-xl border border-(--web-line) bg-card p-2">
+    // data-web-menu: the panel opens in a portal on <body>, outside the page; the studio finds its links by it.
+    <div data-web-menu="" className="flex h-full gap-2 rounded-xl border border-(--web-line) bg-card p-2">
       <div className="flex gap-2">
         <div className="flex divide-x divide-(--web-line,var(--border))">
           {groups.map((group, i) => (

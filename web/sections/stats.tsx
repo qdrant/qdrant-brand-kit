@@ -1,4 +1,5 @@
 import { cn } from "@qdrant/design-system/lib/utils"
+import type * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { Slider, SliderButtons, SliderTrack } from "../lib/card-slider"
@@ -124,12 +125,19 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
           {items.map((item) => {
             const inner = (
               <>
-                <span className="font-mono text-4xl tracking-tight text-foreground tabular-nums md:text-5xl">{item.value}</span>
+                {/* The figure at 36px, 48px from md, smaller only when it's wider than its cell (a mono character is
+                    about 0.62em): "10,000+" ran past its card below 1100px (responsiveness check). */}
+                <span
+                  style={{ "--n": (item.value ?? "").length } as React.CSSProperties}
+                  className="font-mono text-[min(2.25rem,calc(100cqi/var(--n)/0.62))] leading-[1.1111] tracking-tight text-foreground tabular-nums md:text-[min(3rem,calc(100cqi/var(--n)/0.62))] md:leading-none"
+                >
+                  {item.value}
+                </span>
                 {item.label && <span className={type.small}>{item.label}</span>}
               </>
             )
             return (
-              <li key={`${item.value}${item.label}`} className="flex flex-col gap-2 px-(--web-rail-gap) py-8">
+              <li key={`${item.value}${item.label}`} className="@container flex flex-col gap-2 px-(--web-rail-gap) py-8">
                 {item.href ? (
                   <a href={item.href} className="flex flex-col gap-2 hover:opacity-80">
                     {inner}

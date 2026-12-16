@@ -9,11 +9,15 @@ import type { Person } from "./company"
 import type { Quote } from "./conversion"
 import type { Link } from "./site"
 
-// About: the stats row.
+// About: the stats row. Updated 2026-12-15 (responsiveness check PR): qdrant.tech/about-us/ still showed 250+ million
+// downloads, 29K stars and 9k members, older than the live home. Downloads: 440+ million, the sum of the public
+// registries on Dec 4, 2026 that the home's counter starts from (visuals/home-relaunch.tsx, DownloadsCounter), rounded
+// down. Stars: 36,054 on the GitHub API on Dec 15, 2026, rounded down. Members: the live home's "60k+ Community Members"
+// (content/site.ts, still marked to check there). Employees unchanged: no newer source.
 export const aboutStats = [
-  { value: "250+", label: "Million Downloads" },
-  { value: "29K", label: "GitHub Stars", href: "https://github.com/qdrant/qdrant" },
-  { value: "9k", label: "Members", href: "/community/" },
+  { value: "440+", label: "Million Downloads" },
+  { value: "36K+", label: "GitHub Stars", href: "https://github.com/qdrant/qdrant" },
+  { value: "60k+", label: "Community Members", href: "/community/" },
   { value: "100+", label: "employees" },
 ]
 

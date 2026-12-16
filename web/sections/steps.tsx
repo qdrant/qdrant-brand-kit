@@ -8,6 +8,7 @@ import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { LinkButton } from "../lib/link-button"
 import { IconTile } from "../lib/tone"
+import { Inline } from "../lib/inline"
 
 export type StepsProps = SectionProps & {
   header: HeaderProps
@@ -56,7 +57,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
               {number(i, "web-tile-clear absolute top-0 -left-[20.5px]")}
               {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
               {s.title && <h3 className={heading.card}>{s.title}</h3>}
-              <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
+              <p className={cn(type.body, "break-words", !s.title && "text-foreground")}><Inline text={s.text} /></p>
             {s.link && <ArrowLink href={s.link.href}>{s.link.label}</ArrowLink>}
             </li>
           ))}
@@ -70,7 +71,9 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
       {/* With the text and its button on the right (split), the steps start 80px under the heading from lg instead of
           48px: the steps' row of icons and lines read as part of the button's column at 48px (design lead, 2026-12-15). */}
       <SectionHeader layout={header.layout} kicker={header.kicker} title={header.title} description={header.description} actions={actions} className={header.layout?.startsWith("split") ? "lg:mb-[calc(var(--qd-spacing-80)-var(--qd-layout-heading-to-content-max))]" : undefined} />
-      <ol className={cn("grid gap-10 md:gap-0", steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3")}>
+      {/* Four steps two by two at md, four across from lg: four across left about 120px for each text at 768px
+          (responsiveness check). */}
+      <ol className={cn("grid gap-10 md:gap-0", steps.length === 4 ? "md:grid-cols-2 md:gap-y-14 lg:grid-cols-4 lg:gap-y-0" : "md:grid-cols-3")}>
         {/* One line across the steps, each number's tile 8px clear of it on both sides; each step's text keeps 48px
             clear on its right, so the texts sit 48px apart (design lead, 2026-12-03; 40px from 2026-12-01). */}
         {steps.map((s, i) => (
@@ -80,7 +83,7 @@ export function Steps({ header, steps, layout = "row", theme, surface, pattern, 
             {number(i, "web-tile-clear absolute -top-[20.5px] left-0")}
             {s.label && <span className="font-mono text-xs text-(--web-indigo-text) uppercase">{s.label}</span>}
             {s.title && <h3 className={heading.card}>{s.title}</h3>}
-            <p className={cn(type.body, !s.title && "text-foreground")}>{s.text}</p>
+            <p className={cn(type.body, "break-words", !s.title && "text-foreground")}><Inline text={s.text} /></p>
             {s.link && <ArrowLink href={s.link.href}>{s.link.label}</ArrowLink>}
           </li>
         ))}
