@@ -28,7 +28,9 @@ export function AnnouncementBar({ tag, text, link, theme, surface = "raised", pa
         ) : (
           <>
             {text.slice(0, at)}
-            <span className="mr-0.5 inline-flex align-middle">{badge}</span>
+            {/* The tag fills the line's box (20px, like the text's line), so its number sits on the text's center and
+                the line keeps its height, level with the link beside it (design lead, 2026-12-16). */}
+            <span className="mr-0.5 inline-flex align-top">{badge}</span>
             {text.slice(at + tag!.length)}
           </>
         )}
