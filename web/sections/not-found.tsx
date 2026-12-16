@@ -21,7 +21,7 @@ export type NotFoundProps = SectionProps & {
 }
 
 // The 404 page (2026-11-21): the code, what happened, where to look instead, and two ways out. It fills most of the
-// screen. The code is drawn in the dust pattern, with a starship that follows the pointer through it
+// screen. The code is drawn in the dust pattern, with a ship that follows the pointer through it
 // (visuals/dust-404.tsx; design lead, 2026-12-16, "Fly through" of five games; a big "404" in mono before), and the
 // page's stars show behind the whole section (data-web-stars), so the page is in space from top to bottom. The help
 // line is 16px and the title a section heading's size, under the code, which spans up to 1024px of the content
