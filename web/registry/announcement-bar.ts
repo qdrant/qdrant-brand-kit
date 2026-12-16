@@ -35,7 +35,7 @@ export const announcementBar = defineSection<AnnouncementBarProps>({
       "The version shows once: when the text names the tag (Qdrant 1.20), the tag takes its place in the line; otherwise it leads it (design lead, 2026-12-01).",
     ],
     anatomy: [
-      { part: "Tag", note: "Optional. Mono, in an outline badge: a version number or a one-word label. In the text where the text names it, before it otherwise." },
+      { part: "Tag", note: "Optional. A version number or a one-word label, in a badge on the icon tile's indigo tint so it stands out. In the text where the text names it, before it otherwise." },
       { part: "Text", note: "The news, in the text color." },
       { part: "Link", note: "In primary/text with an arrow that nudges on hover." },
     ],

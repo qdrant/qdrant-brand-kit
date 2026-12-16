@@ -17,7 +17,13 @@ export type AnnouncementBarProps = SectionProps & {
 // as its words, so the cursor frame wraps the text, not the whole bar (design lead, 2026-12-16; the whole bar until
 // then). Keep the text to one line on desktop; on phones it wraps.
 export function AnnouncementBar({ tag, text, link, theme, surface = "raised", pattern, cardPattern, id, className }: AnnouncementBarProps) {
-  const badge = tag && <Badge variant="outline">{tag}</Badge>
+  // The tag on the icon tile's indigo tint, edge and light, its text in indigo's text step (.web-tone-tag, 6.2:1 on dark,
+  // 7.2:1 on light), so the version stands out more than an outline badge did (design lead, 2026-12-16).
+  const badge = tag && (
+    <Badge variant="outline" className="web-tone-tag web-tone-indigo border-transparent">
+      {tag}
+    </Badge>
+  )
   const at = tag ? text.indexOf(tag) : -1
   const content = (
     <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm">
