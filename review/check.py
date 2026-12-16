@@ -41,7 +41,12 @@ def icon_colors():
     dark = {k: v for k, v in dark.items() if k.split("-")[0] in ("neutral", "amaranth", "indigo") or k.startswith("text-primary")}
     light = {k: v for k, v in keep(pick("600"), (255, 255, 255)).items()
              if k.rsplit("-", 1)[0] in ("neutral", "amaranth", "indigo", "blue", "purple", "red", "teal")}
-    return {"dark": dark, "light": light}
+    # Icon tiles: their own families (README "Icon tiles", 2026-12-16), without the 3:1-on-plain filter: the tile is the background.
+    return {"dark": dark, "light": light, "tile-dark": pick("400"), "tile-light": pick("600")}
+
+
+TILE_FAMILIES = {"dark": ("indigo", "teal", "blue", "purple", "green", "orange"),
+                 "light": ("indigo", "teal", "blue", "purple")}
 
 
 def load_rules():
@@ -451,12 +456,26 @@ def check_one(m, rules):
                 probs.append(f"{where}: stroke doesn't scale")
             if ic["transform"] not in ("none", "") or ic["filter"] not in ("none", "") or ic["boxShadow"] not in ("none", ""):
                 probs.append(f"{where}: rotated or with effects")
-            if ic["textSize"] and abs(r["h"] - ic["textSize"]) > 1.5:
-                probs.append(f"{where}: {r['h']:.0f} px, its text is {ic['textSize']:.0f} px")
             col = rgb(ic["stroke"] if ic["stroke"].startswith("rgb") else ic["color"])
-            name = next((k for k, v in allowed.items() if v == col), None)
-            if not name:
-                probs.append(f"{where}: color rgb{col} isn't an allowed {'600' if light else '400'}")
+            tile = ic.get("tile")
+            if tile:
+                # On a tile (brand-assets/icons README "Icon tiles", 2026-12-16): the tile 1.75 × the card heading,
+                # the icon half the tile, a family from the tile list.
+                t = tile["rect"]
+                if ic["textSize"] and abs(t["h"] - 1.75 * ic["textSize"]) > 2:
+                    probs.append(f"{where}: tile {t['h']:.0f} px, should be 1.75 × its heading ({1.75 * ic['textSize']:.0f} px)")
+                if abs(r["h"] - t["h"] / 2) > 1.5:
+                    probs.append(f"{where}: icon {r['h']:.0f} px, should be half its tile ({t['h'] / 2:.0f} px)")
+                fams = TILE_FAMILIES["light" if light else "dark"]
+                ok = palettes["tile-light" if light else "tile-dark"]
+                if not any(v == col for k, v in ok.items() if k.rsplit("-", 1)[0] in fams):
+                    probs.append(f"{where}: tile icon color rgb{col} isn't the {'600' if light else '400'} of {', '.join(fams)}")
+            else:
+                if ic["textSize"] and abs(r["h"] - ic["textSize"]) > 1.5:
+                    probs.append(f"{where}: {r['h']:.0f} px, its text is {ic['textSize']:.0f} px")
+                name = next((k for k, v in allowed.items() if v == col), None)
+                if not name:
+                    probs.append(f"{where}: color rgb{col} isn't an allowed {'600' if light else '400'}")
             if bg is not None:
                 box = (max(0, int(r["x"])), max(0, int(r["y"])), min(W, int(r["x"] + r["w"])), min(H, int(r["y"] + r["h"])))
                 if box[2] > box[0] and box[3] > box[1]:
@@ -464,6 +483,10 @@ def check_one(m, rules):
                     c5 = cs_[int(len(cs_) * 0.05)]
                     if c5 < 3:
                         probs.append(f"{where}: contrast {c5:.2f} < 3")
+        # One set, one way: feature icons (not the date, time and place rows) are all on tiles or all bare.
+        feats = [ic for ic in m["icons"] if not ic.get("inCode") and not ic.get("inRow") and ic.get("inCard")]
+        if feats and 0 < sum(1 for ic in feats if ic.get("tile")) < len(feats):
+            probs.append("a set mixes icons on tiles and bare icons")
         add("Icons", not probs, "; ".join(probs[:4]) or f"{len(m['icons'])} icon(s) OK", "brand-assets/icons README")
 
     missing = [os.path.basename(i["src"]) for i in m["images"] if not i["loaded"]]

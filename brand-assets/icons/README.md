@@ -58,9 +58,10 @@ Qdrant uses one icon set: **[Lucide](https://lucide.dev/icons/)** (open source, 
 ## In creatives
 
 - **Where:** next to supporting text, mostly the date / time / place row ([`guidelines/`](../../guidelines/) section 11, rule 12). One icon per line, before the text.
-- **In a card** (visual designer, 2026-12-11): one icon per card, on its own line above the card heading, at the heading's height (the supporting size), indigo or amaranth on dark. Never bigger than the heading.
+- **In a card** (visual designer, 2026-12-11): one icon per card, on its own line above the card heading, at the heading's height (the supporting size), indigo or amaranth on dark. Never bigger than the heading. Or on a tile ([Icon tiles](#icon-tiles-icons-in-a-container), visual designer, 2026-12-16).
 - **Never in a creative's button.** It's text only ([`brand-components/button/`](../../brand-components/button/)). Web and product buttons, from the design system, may have one Lucide icon ([`design-system/AGENTS.md`](../../design-system/AGENTS.md), 2026-11-18).
 - **Icons aren't a text size.** They don't count toward the two text sizes.
+- **Two ways to show an icon:** bare, as above, or on a tile (a container), as on the website. Both are approved; the next section says which one to use (visual designer, 2026-12-16).
 
 ```html
 <link rel="stylesheet" href="brand-assets/icons/icons.css">
@@ -73,6 +74,52 @@ Qdrant uses one icon set: **[Lucide](https://lucide.dev/icons/)** (open source, 
   <p class="qd-supporting">Thursday, 4 December 2026</p>
 </div>
 ```
+
+## Icon tiles (icons in a container)
+
+The website's `IconTile` ([`web/lib/tone.tsx`](../../web/lib/tone.tsx)), brought to creatives (visual designer, 2026-12-16). Tested on the agentic product search posts: tiles on cards and without cards, in indigo and with the families cycled.
+
+### With a tile or without: which one
+
+| Use | When |
+| --- | --- |
+| **A tile** | The icon **leads an item**: a feature or benefit with its own heading, in a set of 2 to 4 equal items, on cards (`.qd-box--card`) or straight on the canvas. The default for feature and benefit sets on a pattern-only creative, where the features carry the piece. |
+| **No tile (bare)** | The icon **labels a line of text**: the date, time and place lines, the info list on the light card, a single detail line. Also feature cards when the creative already has a hero (Qbot, a product screen, a generated image), so the tiles don't compete with it, and on small display ads (ultrawide, 300×250, 336×280, 300×600), where there's no room. |
+
+- **One set, one way.** Every item in a set uses tiles, or none does. Detail lines (date, time, place) stay bare even when the features above them have tiles.
+- **The person can ask for the other one.** Then make it, no off-brand label: both are approved.
+
+### How a tile looks
+
+The same material as the website's icon tiles, scaled to the canvas:
+
+| | Dark | Light (a light creative, `data-theme="light"`) |
+| --- | --- | --- |
+| Fill | The family's 975 at 70% over what's behind (the card, or neutral 950 on the canvas) | The family's 50 |
+| Edge | A hairline in the family's 950 at 70% | A hairline in the family's 100 |
+| Light | From the bottom: clear at the top, the family's 400 at 10% at the bottom | The family's 600 at 10% |
+| Icon | The family's 400 | The family's 600 |
+
+- **Size:** the tile is **1.75 ×** the card heading's size (the supporting size: 84 px on square, 98 on wide at the reference canvas); the icon is **half the tile**, its stroke scaling with it. Corners 0.2 × the tile, the hairline 1/40 of the tile.
+- **Where:** in a card, the tile sits **above the card heading**, a `group` gap away; when the cards are stacked in one column (wide), it sits **beside** the heading and its body, centered, a `group` gap away. Without cards, the same, with the tile's left edge on the text's left edge.
+- **Colors:** **indigo by default**, for the whole set. A set of equal features may cycle the families in this order: **indigo, teal, blue, purple, green, orange** on dark; **indigo, teal, blue, purple** on light (orange and green fall under 3:1 on light). Never amaranth, pink or red: red is the error color.
+- **Only on a calm background:** on a card, the masked part of a pattern, or a plain background. Never on a busy part of a pattern.
+- **Never** a tile in a button, a tile around the logo, or a tile with a number or a letter in a creative (the website's number tiles are web only).
+
+```html
+<div class="qd-box--card qd-stack qd-stack--group">
+  <span class="qd-icon-tile qd-icon-tile--indigo">
+    <svg class="qd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Lucide "layers", pasted from lucide.dev -->
+    </svg>
+  </span>
+  <p class="qd-supporting qd-card-heading">Hybrid retrieval</p>
+  <p class="qd-supporting qd-card-body">Dense, sparse and fusion in one query</p>
+</div>
+```
+
+`.qd-icon-tile` is in [`icons.css`](icons.css), with `--indigo`, `--teal`, `--blue`, `--purple`, `--green` and `--orange`. `review/check.py` checks the tile's size, the icon at half of it, the color and 3:1.
 
 ## Do and don't (slide 39)
 
