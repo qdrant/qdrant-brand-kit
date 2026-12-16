@@ -262,6 +262,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   hero: [
+    { version: "1.13", date: "2026-12-16", changes: ["The home planet's dust ring takes the dust patterns' spider: the pointer picks a bright particle, holds it, and walks three legs out to the particles around it, with its vector in the cursor frame (design lead, 2026-12-16)."] },
     { version: "1.12", date: "2026-12-14", changes: ["The home's vector flow in dust (flow-wave-long-dust) is the default pattern behind every layout, until a page sets its own (design lead, 2026-12-14).", "The home's hero as the first variant, Split with the hero chart."] },
     { version: "1.11", date: "2026-12-11", changes: ["Proposal: a line break in the description (\"\\n\") starts a new line, so the problem and the answer can sit on lines of their own (PMM, Daniel and Meina, 2026-12-11: the vector search hero)."] },
     { version: "1.10", date: "2026-12-09", changes: ["The home planet, with reduced motion, shows the point its query finds at rest, with its lines, lit neighbors and tag, instead of a tag at 0 (design lead, 2026-12-09)."] },

@@ -204,6 +204,16 @@ export class DustPainter {
     if (focus && (this.picking || this.fade > 0)) this.focus(ctx, focus)
   }
 
+  // For a layer that paints its own particles (the home hero's vector planet, its ring; design lead, 2026-12-16): it
+  // offers a particle as a vector the pointer can pick, after begin(), and draws only the spider with spider().
+  pick(x: number, y: number, id: number) {
+    if (this.picking) this.picks.push(x, y, id)
+  }
+
+  spider(ctx: CanvasRenderingContext2D, focus: DustFocus) {
+    if (this.picking || this.fade > 0) this.focus(ctx, focus)
+  }
+
   // Where a pattern draws a particle while the pointer has it pinned (Home B): the pointer's place, or null for any
   // other particle. A pattern holds that particle there (its offset set to reach it, so it eases back into its flow
   // when let go) and stops moving it along its flow.

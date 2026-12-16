@@ -748,10 +748,10 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/patterns/explorations/cosmos.tsx",
       },
       {
-        title: "The home planet's hexagons grow under the pointer",
-        text: "The only hover effect on the home hero's planet: the few hexagons nearest the pointer, while it's over the planet itself, grow a little and brighten, and settle back when it moves on or leaves. No lines and no rings, and nothing on the dust ring: its particles orbit under a still pointer, so anything found or picked there would change without end, and the cursor frame shows no vector label over it. At rest nothing changes. Until 2026-12-15 the pointer searched around the planet, drawing lines out to the five nearest points with rings around them, the ring's particles included (with a tag for the nearest one's id, score and vector until earlier that day); at rest it searched nothing (2026-12-01), and with reduced motion it showed a found point (2026-12-09).",
-        decided: "Design lead, 2026-12-15",
-        source: "web/visuals/vector-planet.tsx",
+        title: "The home planet's hexagons grow, and its ring takes the spider",
+        text: "On the home hero's planet, the few hexagons nearest the pointer, while it's over the planet itself, grow a little and brighten, and settle back when it moves on or leaves. No lines and no rings around them. Its dust ring takes the dust patterns' spider (design lead, 2026-12-16): the brighter lit particle nearest the pointer is picked and held at the pointer, three legs reach out from it to particles around it and step to new ones as the ring orbits, and the cursor frame shows its vector. From 2026-12-15 until then nothing answered on the ring, since its particles orbit under a still pointer. At rest nothing changes. Until 2026-12-15 the pointer searched around the planet, drawing lines out to the five nearest points with rings around them, the ring's particles included (with a tag for the nearest one's id, score and vector until earlier that day); at rest it searched nothing (2026-12-01), and with reduced motion it showed a found point (2026-12-09).",
+        decided: "Design lead, 2026-12-15 (the hexagons) and 2026-12-16 (the ring's spider)",
+        source: "web/visuals/vector-planet.tsx, web/patterns/explorations/dust.ts (DustPainter.pick, spider)",
       },
       {
         title: "Brand patterns keep their rules",
