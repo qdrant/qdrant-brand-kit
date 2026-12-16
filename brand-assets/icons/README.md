@@ -102,7 +102,11 @@ The same material as the website's icon tiles, scaled to the canvas:
 
 - **Size:** the tile is **1.75 ×** the card heading's size (the supporting size: 84 px on square, 98 on wide at the reference canvas); the icon is **half the tile**, its stroke scaling with it. Corners 0.2 × the tile, the hairline 1/40 of the tile.
 - **Where:** in a card, the tile sits **above the card heading**, a `group` gap away; when the cards are stacked in one column (wide), it sits **beside** the heading and its body, centered, a `group` gap away. Without cards, the same, with the tile's left edge on the text's left edge.
-- **Colors:** **indigo by default**, for the whole set. A set of equal features may cycle the families in this order: **indigo, teal, blue, purple, green, orange** on dark; **indigo, teal, blue, purple** on light (orange and green fall under 3:1 on light). Never amaranth, pink or red: red is the error color.
+- **Colors** (visual designer, 2026-12-16):
+  - **Dark creatives: indigo by default**, every tile in the set.
+  - **Light creatives: colored by default**, one family per item in this order: **indigo, teal, blue, purple**. Orange and green stay out on light: their icons fall under 3:1.
+  - **The person can ask for the other one.** Colored on dark cycles **indigo, teal, blue, purple, green, orange**; indigo on light is every tile indigo.
+  - The order is fixed: the first item is always indigo. Never pick a family by meaning, and never amaranth, pink or red (red is the error color).
 - **Only on a calm background:** on a card, the masked part of a pattern, or a plain background. Never on a busy part of a pattern.
 - **Never** a tile in a button, a tile around the logo, or a tile with a number or a letter in a creative (the website's number tiles are web only).
 

@@ -97,8 +97,8 @@
   box-shadow: inset 0 0 0 calc(var(--qd-tile-size) / 40) var(--qd-tile-100);
 }
 [data-theme="light"] .qd-icon-tile .qd-icon { --qd-icon-color: var(--qd-tile-600); }
-/* Families: indigo by default; a set of equal features may cycle indigo, teal, blue, purple, green, orange (dark),
-   indigo, teal, blue, purple (light). Never amaranth, pink or red. */
+/* Families (2026-12-16): indigo on dark by default; colored on light by default, cycling indigo, teal, blue, purple.
+   Colored on dark, when asked, cycles indigo, teal, blue, purple, green, orange. Never amaranth, pink or red. */
 .qd-icon-tile--indigo { --qd-tile-975: var(--qd-color-indigo-975); --qd-tile-950: var(--qd-color-indigo-950); --qd-tile-400: var(--qd-color-indigo-400); --qd-tile-600: var(--qd-color-indigo-600); --qd-tile-100: var(--qd-color-indigo-100); --qd-tile-50: var(--qd-color-indigo-50); }
 .qd-icon-tile--teal { --qd-tile-975: var(--qd-color-teal-975); --qd-tile-950: var(--qd-color-teal-950); --qd-tile-400: var(--qd-color-teal-400); --qd-tile-600: var(--qd-color-teal-600); --qd-tile-100: var(--qd-color-teal-100); --qd-tile-50: var(--qd-color-teal-50); }
 .qd-icon-tile--blue { --qd-tile-975: var(--qd-color-blue-975); --qd-tile-950: var(--qd-color-blue-950); --qd-tile-400: var(--qd-color-blue-400); --qd-tile-600: var(--qd-color-blue-600); --qd-tile-100: var(--qd-color-blue-100); --qd-tile-50: var(--qd-color-blue-50); }
