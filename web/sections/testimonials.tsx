@@ -55,8 +55,10 @@ function Author({ quote, size = "default", bare = false }: { quote: Quote; size?
       <figcaption className="flex flex-col">
         <span className="text-sm font-medium text-foreground">{quote.name}</span>
         {quote.role && <span className={type.xsmall}>{quote.role}</span>}
+        {/* The case study link stretched over its card, so the whole card opens it, its label still the link's name (the
+            home, design lead, 2026-12-15). The card is its positioned ancestor; the cursor frame wraps the card (data-stretched). */}
         {quote.link && (
-          <ArrowLink href={quote.link.href} className="mt-1 text-sm">
+          <ArrowLink href={quote.link.href} data-stretched="" className="mt-1 text-sm after:absolute after:inset-0 after:content-['']">
             {quote.link.label}
           </ArrowLink>
         )}
@@ -119,13 +121,14 @@ const largeQuote = cn(
 // What customers and the community say (2026-11-21): real quotes only, each with its person or company as the
 // site shows them. Long quotes are cut to their first full sentence, never reworded.
 // The lead quote's frame: a plate for the plain "logo" lead, the indigo card's own figure otherwise.
-function LeadFrame({ plain, className, children }: { plain: boolean; className?: string; children: React.ReactNode }) {
+// A card with a link takes a clickable card's hover (interactive).
+function LeadFrame({ plain, interactive, className, children }: { plain: boolean; interactive?: boolean; className?: string; children: React.ReactNode }) {
   return plain ? (
-    <Plate as="figure" className={className}>
+    <Plate as="figure" interactive={interactive} className={className}>
       {children}
     </Plate>
   ) : (
-    <figure className={className}>{children}</figure>
+    <figure className={cn("relative", className)}>{children}</figure>
   )
 }
 
@@ -186,6 +189,7 @@ export function Testimonials({ layout = "single", lead = "card", logoPattern, lo
             // "logo": the same layout as a plain card (a plate), its logo's box the page's own color with the card's line.
             <LeadFrame
               plain={lead === "logo"}
+              interactive={Boolean(first.link)}
               className={cn(
                 "grid gap-8 rounded-2xl p-4 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12",
                 lead === "indigo" && (contrast ? "web-quote-solid web-tone-indigo" : "web-icon-tile web-quote-card web-tone-indigo")
@@ -216,7 +220,7 @@ export function Testimonials({ layout = "single", lead = "card", logoPattern, lo
             </LeadFrame>
           )}
           {first && lead === "card" && (
-            <Plate as="figure" className="flex flex-col gap-10 rounded-2xl p-8 md:p-12">
+            <Plate as="figure" interactive={Boolean(first.link)} className="flex flex-col gap-10 rounded-2xl p-8 md:p-12">
               {first.company && <CompanyMark name={first.company} className="h-10 max-w-48 text-foreground" />}
               <blockquote className={cn(largeQuote, "max-w-4xl text-pretty")}>
                 <Quoted text={first.quote} />
@@ -227,7 +231,7 @@ export function Testimonials({ layout = "single", lead = "card", logoPattern, lo
           {rest.length > 0 && (
             <ul className="grid gap-(--web-card-gap) md:grid-cols-3">
               {rest.slice(0, 3).map((q) => (
-                <Plate as="li" key={q.quote} className="rounded-xl p-6">
+                <Plate as="li" key={q.quote} interactive={Boolean(q.link)} className="rounded-xl p-6">
                   <figure className="flex h-full flex-col gap-6">
                     {q.company && <CompanyMark name={q.company} className="h-8 max-w-36 text-foreground" />}
                     <blockquote className={cn(type.body, "grow text-foreground")}>
