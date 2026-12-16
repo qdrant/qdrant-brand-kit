@@ -101,7 +101,7 @@ Decided by the visual designer on 2026-11-04, from the Campaigns ads (Figma `EXD
 
 Decided by the visual designer on 2026-12-10, from the design lead's feedback that the text was too small on phones (Proposal B on the Creative Tests Library's "Text & Components Size" page). **Square, portrait and story, pattern-only creatives** (no Qbot, speakers or image: not yet tested with a visual). Wide and ultrawide never step up.
 
-1. **Lay it out with the base sizes:** the title by word count and the supporting text at 48 (H3 Regular), stacked from the top with 2 × `section` between groups (guidelines section 11, rule 7).
+1. **Lay it out with the base sizes:** the title by word count and the supporting text at 48 (H3 Regular), 2 × `section` between groups (guidelines section 11, rule 7). After sizing up, `size-up.js` places the groups so the top and bottom space are equal (rule 7, 2026-12-16).
 2. **Try the title one step up:** 104 → 128 (Display 3), 80 → 104 (Display 2), 64 → 80 (Display 1).
 3. **Then try the supporting text at 64 (H1 Regular), then 56 (H2 Regular).** The date / time / place icons grow with it.
 4. **Keep a step only if all of these hold:**

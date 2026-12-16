@@ -18,7 +18,7 @@ Covers image canvases only. Web page layout stays in [`spacing/`](../../primitiv
 2. **Pick the shape** from width ÷ height (table below). It sets the reference canvas, margins, columns and gaps.
 3. **Compose it** from the content you're given, following [`guidelines/`](../) section 11 (Composition) and using only the approved parts in [`brand-components/`](../../brand-components/). There are no fixed post templates.
 4. **Build it** with the four pieces below. Load `primitives/colors/colors.css`, `primitives/typography/typography.css` and `guidelines/layout/layout.css`. Colors come from [`colors/`](../../primitives/colors/), type from [`typography/`](../../primitives/typography/), images from [`imagery/`](../../brand-assets/imagery/) in the Sci-Fi style ([`imagery-scifi/`](../../brand-assets/imagery-scifi/)), backgrounds from [`patterns/`](../../brand-assets/patterns/), the mascot from [`mascot/`](../../brand-assets/mascot/).
-5. **Size the text to the room:** load `guidelines/layout/size-up.js` after `canvas.js` (every creative). On a pattern-only creative, add `data-size-up="on"` to the canvas so the title and supporting text step up on square, portrait and story when there's room ([`typography/`](../../primitives/typography/), "Size up when there's room", 2026-12-10).
+5. **Size the text to the room:** load `guidelines/layout/size-up.js` after `canvas.js` (every creative). On a pattern-only creative, add `data-size-up="on"` to the canvas so the title and supporting text step up on square, portrait and story when there's room ([`typography/`](../../primitives/typography/), "Size up when there's room", 2026-12-10). It also gives the top and bottom equal space: the groups spread, or sit on the bottom margin under the logo, unless a visual fills the space below ([`guidelines/`](../) section 11, rule 7, 2026-12-16; `data-balance="off"` on the canvas keeps them at the top).
 6. **Run the checks** in [`checks.md`](checks.md), with [`review/check.py`](../../review/) for the measurable ones. Fix and check again before showing it.
 
 ## Shapes
@@ -134,7 +134,7 @@ The gap is a role, never a px value:
 
 | `.qd-stack--between` | The groups of a creative: header, heading, body, button. 2 × `section` (guidelines section 11, rules 7 and 9) |
 
-`.qd-stack--row` makes it a row. `.qd-stack--push` sends it to the bottom of its column or the canvas: for the visual or speakers below the text, never to split the text groups (guidelines section 11, rule 7, 2026-12-10).
+`.qd-stack--row` makes it a row. `.qd-stack--push` sends it to the bottom of its column or the canvas: for the visual or speakers below the text, never to split the text groups: `size-up.js` places them (guidelines section 11, rule 7, 2026-12-16).
 
 ## Box
 

@@ -210,11 +210,24 @@ def check_one(m, rules):
             elif g < 2 * sec - 2 and spare > step + 2:
                 probs.append(f"{g} px at y {y}, under 2 × section ({2 * sec:.0f}) with {spare:.0f} px free below")
         gs = [g for g, _ in between]
-        if len(gs) > 1 and max(gs) - min(gs) > step + 2:
+        # The last group on the bottom margin (rule 7, 2026-12-16): the gap under the header may be the larger one
+        # (the header on the top margin, the other groups together on the bottom margin), the rest stay even.
+        even = gs[1:] if spare <= step + 2 and len(gs) > 1 and gs[0] >= max(gs[1:]) - step - 2 else gs
+        if len(even) > 1 and max(even) - min(even) > step + 2:
             probs.append(f"uneven: {', '.join(str(g) for g in gs)} px")
         add("Gaps between groups", not probs,
             "; ".join(probs[:4]) if probs else (f"{', '.join(str(g) for g in gs)} px (2 × section = {2 * sec:.0f})" if gs else "one group"),
             "guidelines section 11, rule 9")
+
+        # Equal space top and bottom (guidelines section 11, rule 7, visual designer, 2026-12-16): the last group sits
+        # on the bottom margin, so the space under it matches the space above the logo. Not when a visual fills the
+        # space below the text on square, portrait and story (Qbot, an image, speakers, code): the text stays on top.
+        visual = any(not i.get("inLockup") and not i.get("inQr") and not i.get("inBook") and "qd-logo" not in (i.get("cls") or "")
+                     for i in m["images"]) or m["cards"] or m.get("circles") or code
+        if items and not (shape in ("square", "portrait", "story") and visual):
+            add("Equal space top and bottom", spare <= step + 2,
+                f"{spare:.0f} px free under the last group: spread the groups or put them on the bottom margin (size-up.js)"
+                if spare > step + 2 else "the last group is on the bottom margin", "guidelines section 11, rule 7")
 
     # The columns share the width inside the margins, as layout.css's 1fr grid does. S["col"] * u only holds at
     # the shape's reference ratio: at 1200x627 it left the right margin off the grid (visual designer, 2026-12-11).
@@ -557,7 +570,7 @@ def check_one(m, rules):
 
 
 LOOK = ["Hierarchy: one clear title, calm supporting text, nothing competing",
-        "Stack: text groups stacked from the top, 2 x section apart, spare space at the bottom (guidelines section 11 rule 7, 2026-12-10)",
+        "Stack: the logo on the top margin and the last group on the bottom margin, groups 2 x section apart (spread up to 3 x when nearly full); with a visual below on square, portrait and story, the text at the top (guidelines section 11 rule 7, 2026-12-16)",
         "Crops: heads and shoulders as in the headshot rules, nothing cut badly",
         "Text sits on a calm area of any pattern",
         "Right logo version for the background (Dark / White / Light)",

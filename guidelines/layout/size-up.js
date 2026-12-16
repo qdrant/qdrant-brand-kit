@@ -1,4 +1,4 @@
-// Fit and size up (guidelines section 11, rules 7, 10 and 11; primitives/typography/README.md, "Size up when
+// Fit, size up and balance (guidelines section 11, rules 7, 10 and 11; primitives/typography/README.md, "Size up when
 // there's room"; visual designer, 2026-12-10). Load it after canvas.js, at the end of the page. For every .qd-canvas:
 //   1. Fit: when anything crosses the margins or safe zones, the gaps between groups (.qd-stack--between) tighten
 //      from 2 x section toward 1 x section, then the button moves top-right beside the logo (rule 10; add
@@ -12,6 +12,16 @@
 //      A step is kept only if: nothing crosses the margins or safe zones; the title gains no line (story may gain
 //      one); no title or paragraph ends with one word on its own line; the title stays at least 1.6 x the
 //      supporting size. Never more than one title step.
+//   4. Equal space top and bottom (rule 7, visual designer, 2026-12-16): when the groups end above the bottom margin
+//      and nothing fills the space below them, the last group moves onto the bottom margin:
+//      a. spread: the spare space is shared equally between the groups, when each gap grows by 1 x section or less
+//         (so at most 3 x section), or when the gaps were tightened;
+//      b. bottom: otherwise the header (logo) stays on the top margin and the other groups sit together on the
+//         bottom margin, still 2 x section apart.
+//      Not when a visual fills the space below the text on square, portrait and story (Qbot, space imagery, speakers,
+//      a code window or product screen): the text stays at the top. Not for ultrawide, the book layout or print.
+//      The groups are the children of .qd-stack--between, the header first. data-balance="off" on the canvas
+//      keeps the stack at the top. It writes data-qd-balance on the stack ("spread" or "bottom").
 // It writes the result on the canvas (data-title-step, data-supporting, --qd-between-k), so the sizes stay in
 // typography.css and layout.css, and sets data-qd-layout on <html> ("pending", then "done") for review/measure.js.
 // Re-run it after changing the content: window.qdSizeUp().
@@ -112,8 +122,49 @@
     delete canvas.dataset.supporting;
   }
 
+  // A visual that fills the space below the text: Qbot, a generated image, speakers, code, a product screen.
+  function visualBelow(canvas) {
+    var imgs = canvas.querySelectorAll("img, picture, video");
+    for (var i = 0; i < imgs.length; i++) {
+      if (!imgs[i].closest(".qd-logo, .qd-button, .qd-icon, .qd-icon-tile, .qd-partner-lockup, .qd-qr")) return true;
+    }
+    return !!canvas.querySelector(".qd-mascot, .qd-image-fade, .qd-headshot-card, .qd-headshot-circle, .qd-code, [data-qd-visual]");
+  }
+  function balance(canvas) {
+    var stack = canvas.querySelector(".qd-stack--between");
+    if (!stack) return;
+    var groups = [].slice.call(stack.children).filter(function (g) { return g.getBoundingClientRect().height > 0; });
+    function reset() {
+      delete stack.dataset.qdBalance; stack.style.removeProperty("--qd-between-extra");
+      stack.style.removeProperty("min-height");
+      if (groups[1]) groups[1].style.removeProperty("margin-top");
+    }
+    reset();
+    var shape = canvas.dataset.shape;
+    if (canvas.dataset.balance === "off" || shape === "ultrawide" || /[?&]qd-print=/.test(location.search)) return;
+    if (canvas.querySelector(".qd-book")) return;
+    if (TALL[shape] && visualBelow(canvas)) return;
+    var n = groups.length - 1;
+    if (n < 1) return;
+    var c = canvas.getBoundingClientRect(), bottom = c.bottom - parseFloat(getComputedStyle(canvas).paddingBottom);
+    var spare = bottom - stack.getBoundingClientRect().bottom;
+    if (spare < 1) return;
+    var section = parseFloat(getComputedStyle(stack).rowGap) / parseFloat(getComputedStyle(canvas).getPropertyValue("--qd-between-k") || 2);
+    var tightened = canvas.style.getPropertyValue("--qd-between-k").trim() !== "" && +canvas.style.getPropertyValue("--qd-between-k") < 2;
+    if (tightened || spare / n <= section + 0.5) {
+      stack.dataset.qdBalance = "spread";
+      stack.style.setProperty("--qd-between-extra", (spare / n) + "px");
+    } else {
+      stack.dataset.qdBalance = "bottom";
+      stack.style.minHeight = (stack.getBoundingClientRect().height + spare) + "px";
+      groups[1].style.marginTop = "auto";
+    }
+    if (!inside(canvas)) reset();
+  }
+
   function run() {
     document.querySelectorAll(".qd-canvas").forEach(sizeUp);
+    document.querySelectorAll(".qd-canvas").forEach(balance);
     document.documentElement.dataset.qdLayout = "done";
   }
   window.qdSizeUp = run;
