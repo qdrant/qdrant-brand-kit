@@ -17,6 +17,10 @@
 // Added 2026-12-07 for the home relaunch logo refresh (Manuel, via Neil): Poshmark's wordmark from its own site's
 // header SVG, Chewy's from the public-domain file on Wikimedia Commons (its blue box dropped, the wordmark kept in its
 // blue). `source: "Company"` marks one-color files cut from those, not from the Figma or qdrant.tech.
+//
+// Added 2026-12-16 for the customer stories' cards: Bloop's logo (its mark and wordmark) from its own GitHub, the
+// one-color LogoFull component in github.com/BloopAI/bloop (client/src/icons/LogoFull.tsx, Apache-2.0), its paths
+// taken as they are and trimmed to the artwork. qdrant.tech shows it only as a PNG, and Bloop has no vector in color.
 
 export type CustomerLogoData = {
   id: string
@@ -42,6 +46,7 @@ export const customerLogos: CustomerLogoData[] = [
   { id: "bayer", name: "Bayer", width: 62.01, height: 62, bytes: 1967, source: "Figma", color: { width: 62.01, height: 62, bytes: 2000 } },
   { id: "bazaarvoice", name: "Bazaarvoice", width: 76, height: 61.84, bytes: 2684, source: "Figma", color: { width: 76, height: 61.84, bytes: 2687 } },
   { id: "bcg-x", name: "BCG X", width: 75.76, height: 20.01, bytes: 1354, source: "qdrant.tech" },
+  { id: "bloop", name: "Bloop", width: 82.47, height: 28, bytes: 932, source: "Company" },
   { id: "bosch-digital", name: "Bosch Digital", width: 168.01, height: 39.04, bytes: 1687, source: "Figma", color: { width: 168.01, height: 39.04, bytes: 1707 } },
   { id: "camel-ai", name: "CAMEL-AI", width: 148, height: 23.58, bytes: 3244, source: "qdrant.tech", color: { width: 432, height: 68, bytes: 3510 }, colorFrom: { kind: "Brand page", url: "https://www.camel-ai.org/branding" } },
   { id: "canva", name: "Canva", width: 149.65, height: 48, bytes: 2310, source: "Figma", color: { width: 149.65, height: 48, bytes: 2310 } },

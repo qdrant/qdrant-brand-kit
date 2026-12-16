@@ -12,6 +12,7 @@ export const customerLogoInk: Record<string, number> = {
   "bayer": 0.282,
   "bazaarvoice": 0.387,
   "bcg-x": 0.498,
+  "bloop": 0.408,
   "bosch-digital": 0.348,
   "camel-ai": 0.276,
   "canva": 0.312,

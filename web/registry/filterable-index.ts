@@ -22,6 +22,8 @@ export const filterableIndex = defineSection<FilterableIndexProps>({
         groups: customerDirectory.groups,
         searchPlaceholder: customerDirectory.searchPlaceholder,
         clearLabel: customerDirectory.clearLabel,
+        sortLabel: customerDirectory.sortLabel,
+        sorts: customerDirectory.sorts,
         countLabel: ["story", "stories"],
         emptyText: "No results",
         items: customerDirectory.items,

@@ -3,7 +3,7 @@ import type * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { Slider, SliderButtons, SliderTrack } from "../lib/card-slider"
-import { CustomerLogo } from "../lib/customer-logo"
+import { CARD_LOGO, CustomerLogo } from "../lib/customer-logo"
 import { Plate } from "../lib/plate"
 import { Section, type SectionProps } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
@@ -25,8 +25,7 @@ export type StatsProps = SectionProps & {
 // in the primary text color, like every large number on the site (design lead, 2026-12-04; indigo from 2026-12-03).
 // Only real figures, with a source; never a round number made up for the layout.
 // The results' logos (design lead, 2026-12-15): each about 2,600 px² with its ink counted at half weight
-// (CustomerLogo's optical), so the typical wordmark is about 28px tall, as they were, and up to the 32px slot.
-const RESULT_LOGO = { area: 2600, max: 32 }
+// (CustomerLogo's optical, CARD_LOGO), so the typical wordmark is about 28px tall, as they were, and up to the 32px slot.
 
 // A customer's result as a cell: its logo (or name), result and line, the logo in the primary text color on every
 // layout (design lead, 2026-12-12; muted, turning to the text color on hover, before). With a case study it's a link as
@@ -39,7 +38,7 @@ function ResultCell({ item }: { item: StatsProps["items"][number] }) {
       {item.logo ? (
         // Sized optically, by area and ink, in a 32px slot so the figures under them line up (design lead, 2026-12-15).
         <span className="relative flex h-8 items-center self-start">
-          <CustomerLogo id={item.logo} version="mono" optical={RESULT_LOGO} className="w-auto text-foreground" />
+          <CustomerLogo id={item.logo} version="mono" optical={CARD_LOGO} className="w-auto text-foreground" />
         </span>
       ) : (
         item.company && <p className={cn(type.small, "relative font-mono uppercase")}>{item.company}</p>
@@ -171,7 +170,7 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
               <>
                 {item.logo ? (
                   <span className="flex h-8 items-center self-start">
-                    <CustomerLogo id={item.logo} version="mono" optical={RESULT_LOGO} className="w-auto text-foreground" />
+                    <CustomerLogo id={item.logo} version="mono" optical={CARD_LOGO} className="w-auto text-foreground" />
                   </span>
                 ) : (
                   item.company && <p className={cn(type.small, "font-mono uppercase")}>{item.company}</p>
