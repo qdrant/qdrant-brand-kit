@@ -15,63 +15,104 @@ import { SceneCanvas, type CanvasScene } from "./scene"
 // the 404. No library and one canvas: the particles are typed arrays on a spring to their place in the digits, with
 // no per-frame allocation. Reduced motion: the 404 still and the ship parked beside it.
 
-// The ship: a graphite delta wing, drawn as code after a reference the design lead picked, then simplified (2026-12-16,
-// in place of Lucide's rocket): two flat halves, one lit and one shaded, a rim light on the leading edges, the canopy,
-// a red light at each wingtip and two engines glowing indigo. Every color comes from the kit (design lead,
-// 2026-12-16): the hull from the neutral scale, read from its --qd-color-neutral-* variables, the same in both themes;
-// the red (brand) and the indigo (series-1) from the canvas palette. Drawn nose to +x, length 1 (nose 0.5, tail
-// -0.5), y across.
+// The ship: a delta wing drawn as code (design lead, 2026-12-16, in place of Lucide's rocket), made of the website's
+// card surfaces so it sits with the page: the card's fill (--web-surface-card, one half a step lighter with the
+// clickable card's hover fill), a 1px edge one step higher in contrast than the hovered card's (neutral-700 on dark,
+// 400 on light; design lead, 2026-12-16), a seam down the spine in the hovered card's edge (--web-line-hover), the
+// bento's deep indigo glow (--web-glow-deep) rising from the engines inside the hull, and
+// two engines in indigo (series-1). Every color is read from the page, so it follows the theme. Drawn nose to +x,
+// length 1 (nose 0.5, tail -0.5), y across.
 const ENGINES = [0.08, -0.08]
 const TAIL = -0.4
-const HULL_STEPS = { lit: 600, shaded: 800, rim: 200, rimDim: 500, edge: 950, glass: 975 } as const
-type Hull = Record<keyof typeof HULL_STEPS, string>
-function readHull(): Hull {
-  const style = getComputedStyle(document.documentElement)
-  const hull = {} as Hull
-  for (const [k, step] of Object.entries(HULL_STEPS))
-    hull[k as keyof Hull] = style.getPropertyValue(`--qd-color-neutral-${step}`).trim()
-  return hull
+type Hull = { card: string; cardLit: string; edge: string; seam: string; glow: string; glowClear: string }
+// A color at no opacity, keeping its hue: a gradient to "transparent" (black at none) passes through grey on light.
+function clear(color: string): string {
+  const ctx = document.createElement("canvas").getContext("2d")
+  if (!ctx) return "transparent"
+  ctx.fillStyle = color
+  const c = ctx.fillStyle
+  if (c.startsWith("#")) return `${c.slice(0, 7)}00`
+  return c.replace(/\s*\/\s*[\d.]+\)$/, ")").replace(/\)$/, " / 0)")
+}
+function readHull(el: Element): Hull {
+  const style = getComputedStyle(el)
+  const v = (name: string) => style.getPropertyValue(name).trim() || "transparent"
+  const dark = el.closest("[data-theme]")?.getAttribute("data-theme") !== "light"
+  return {
+    card: v("--web-surface-card"),
+    cardLit: v("--web-surface-card-hover"),
+    edge: v(dark ? "--qd-color-neutral-700" : "--qd-color-neutral-400"),
+    seam: v("--web-line-hover"),
+    glow: v("--web-glow-deep"),
+    glowClear: clear(v("--web-glow-deep")),
+  }
 }
 
-function ship(ctx: CanvasRenderingContext2D, size: number, HULL: Hull, red: string, glow: string) {
+function hullPath(ctx: CanvasRenderingContext2D, s: number) {
+  ctx.moveTo(0.5, 0)
+  ctx.lineTo(-0.36, 0.42 * s)
+  ctx.lineTo(-0.26, 0.24 * s)
+  ctx.lineTo(-0.42, 0.1 * s)
+  ctx.lineTo(-0.34, 0)
+}
+
+function ship(ctx: CanvasRenderingContext2D, size: number, hull: Hull, engine: string) {
   const lw = (px: number) => px / size
+  // The two halves in the card's fills.
   for (const s of [1, -1]) {
-    const lit = s < 0
-    // The half: nose, wingtip, one notch in the trailing edge, the tail.
     ctx.beginPath()
-    ctx.moveTo(0.5, 0)
-    ctx.lineTo(-0.36, 0.42 * s)
-    ctx.lineTo(-0.26, 0.24 * s)
-    ctx.lineTo(-0.42, 0.1 * s)
-    ctx.lineTo(-0.34, 0)
+    hullPath(ctx, s)
     ctx.closePath()
-    ctx.fillStyle = lit ? HULL.lit : HULL.shaded
-    ctx.fill()
-    ctx.lineWidth = lw(0.8)
-    ctx.strokeStyle = HULL.edge
-    ctx.stroke()
-    // The rim light on the leading edge.
-    ctx.beginPath()
-    ctx.moveTo(0.5, 0)
-    ctx.lineTo(-0.36, 0.42 * s)
-    ctx.lineWidth = lw(1.2)
-    ctx.strokeStyle = lit ? HULL.rim : HULL.rimDim
-    ctx.stroke()
-    // The wingtip's red light and the engine.
-    ctx.beginPath()
-    ctx.arc(-0.31, 0.36 * s, 0.022, 0, Math.PI * 2)
-    ctx.fillStyle = red
-    ctx.fill()
-    ctx.beginPath()
-    ctx.arc(TAIL, ENGINES[0]! * s, 0.024, 0, Math.PI * 2)
-    ctx.fillStyle = glow
+    ctx.fillStyle = s < 0 ? hull.cardLit : hull.card
     ctx.fill()
   }
-  // The canopy.
+  // The deep glow from the engines, inside the hull.
+  ctx.save()
   ctx.beginPath()
-  ctx.ellipse(0.2, 0, 0.09, 0.022, 0, 0, Math.PI * 2)
-  ctx.fillStyle = HULL.glass
+  hullPath(ctx, 1)
+  ctx.closePath()
+  hullPath(ctx, -1)
+  ctx.closePath()
+  ctx.clip()
+  const g = ctx.createRadialGradient(TAIL, 0, 0, TAIL, 0, 0.36)
+  g.addColorStop(0, hull.glow)
+  g.addColorStop(1, hull.glowClear)
+  ctx.fillStyle = g
+  ctx.fillRect(-0.5, -0.5, 1, 1)
+  ctx.restore()
+  // The seam down the spine and the canopy, in the card's edge.
+  ctx.beginPath()
+  ctx.moveTo(0.5, 0)
+  ctx.lineTo(-0.34, 0)
+  ctx.lineWidth = lw(1)
+  ctx.strokeStyle = hull.seam
+  ctx.stroke()
+  ctx.beginPath()
+  ctx.ellipse(0.2, 0, 0.09, 0.024, 0, 0, Math.PI * 2)
+  ctx.fillStyle = hull.seam
   ctx.fill()
+  // The 1px edge all round.
+  ctx.beginPath()
+  ctx.moveTo(0.5, 0)
+  ctx.lineTo(-0.36, 0.42)
+  ctx.lineTo(-0.26, 0.24)
+  ctx.lineTo(-0.42, 0.1)
+  ctx.lineTo(-0.34, 0)
+  ctx.lineTo(-0.42, -0.1)
+  ctx.lineTo(-0.26, -0.24)
+  ctx.lineTo(-0.36, -0.42)
+  ctx.closePath()
+  ctx.lineJoin = "round"
+  ctx.lineWidth = lw(1)
+  ctx.strokeStyle = hull.edge
+  ctx.stroke()
+  // The engines.
+  ctx.fillStyle = engine
+  for (const y of ENGINES) {
+    ctx.beginPath()
+    ctx.arc(TAIL, y, 0.024, 0, Math.PI * 2)
+    ctx.fill()
+  }
 }
 
 // The 404's share of the box, wide and tall.
@@ -130,7 +171,6 @@ type State = {
   ink: string
   bg: string
   hull: Hull
-  red: string
   engine: string
   key: string
   n: number
@@ -285,19 +325,18 @@ function drawShip(ctx: CanvasRenderingContext2D, s: State) {
   ctx.translate(s.rx, s.ry)
   ctx.rotate(s.rh)
   ctx.scale(s.size, s.size)
-  ship(ctx, s.size, s.hull, s.red, s.engine)
+  ship(ctx, s.size, s.hull, s.engine)
   ctx.restore()
 }
 
 const makeScene = (code: string): CanvasScene<State> => ({
-  setup: (_size, p) => ({
+  setup: (_size, p, canvas) => ({
     painter: new DustPainter(),
     glow: p.glow,
     bright: p.bright,
     ink: p.star,
     bg: p.bg,
-    hull: readHull(),
-    red: p.brand,
+    hull: readHull(canvas),
     engine: p["series-1"],
     key: "",
     n: 0,
