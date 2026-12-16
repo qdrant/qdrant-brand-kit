@@ -224,6 +224,14 @@ export const footer = {
   newsletter: {
     title: "Sign up for Qdrant updates",
   },
-  legal: ["Terms", "Privacy Policy", "Impressum", "Recruitment Privacy Policy", "Cookie Consent"],
+  // The legal bar's links, at qdrant.tech's paths (content/legal.ts). Cookie Consent opens the site's consent settings,
+  // so it has no page (responsiveness check PR: the links had no href).
+  legal: [
+    { label: "Terms", href: "/legal/terms_and_conditions/" },
+    { label: "Privacy Policy", href: "/legal/privacy-policy/" },
+    { label: "Impressum", href: "/legal/impressum/" },
+    { label: "Recruitment Privacy Policy", href: "/legal/recruitment-privacy-policy/" },
+    { label: "Cookie Consent" },
+  ],
   copyright: "© 2026 Qdrant.",
 }

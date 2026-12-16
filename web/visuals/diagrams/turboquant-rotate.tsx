@@ -84,7 +84,9 @@ const scene: CanvasScene<State> = {
     const x0 = wide ? 128 : 24
     const pitch = Math.max(8, Math.min(14, Math.floor((w - x0 - (wide ? 150 : 24)) / D)))
     const width = pitch * D
-    const A = Math.min(40, h * 0.09)
+    // Narrow, each row's labels sit under it, so the bars are shorter: the labels and the next row's value readout
+    // (12px each, 6px apart) fit in the gap between rows (responsiveness check, 2026-12-15).
+    const A = wide ? Math.min(40, h * 0.09) : Math.max(8, Math.min(40, h * 0.09, (h * 0.29 - 44) / 2))
     const rows: [number, number, number] = [h * 0.22, h * 0.52, h * 0.8]
     const col = (j: number) => x0 + j * pitch + pitch / 2
     const xs = x0 + width + 28
@@ -188,7 +190,14 @@ const scene: CanvasScene<State> = {
     steps.forEach((step, r) => {
       const on = clamp((e - appear[r]!) / 0.4) * fade
       const y = rows[r]!
-      if (!wide) return
+      if (!wide) {
+        // Narrow (under 520px: phones, and the home's feature row at 1024): the step's name and layout on the left
+        // and its size on the right, under its row, instead of no labels at all (responsiveness check, 2026-12-15).
+        const ly = y + A + 12
+        labelRow(ctx, p, [[step.name, stage[r]!], [step.each, p.label]], 24, ly, { opacity: on })
+        labelRow(ctx, p, [[`${step.bytes} B`, p.star], [step.bytes === 128 ? "" : `${128 / step.bytes}× SMALLER`, p.label]], w - 24, ly, { align: "right", opacity: on })
+        return
+      }
       label(ctx, p, step.name, 24, y - 9, { color: stage[r], opacity: on })
       label(ctx, p, step.each, 24, y + 9, { opacity: on })
       labelRow(ctx, p, [[`${step.bytes} B`, p.star], [step.bytes === 128 ? "" : `${128 / step.bytes}× SMALLER`, p.label]], xs, y - 18, { opacity: on })

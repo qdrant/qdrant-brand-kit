@@ -79,7 +79,8 @@ export function FeatureGrid({
                     >
                       <Icon name={item.icon} className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                       <span className="flex min-w-0 flex-col gap-1">
-                        <span className="truncate font-mono text-sm text-foreground group-hover:text-(--web-link)">{item.title}</span>
+                        {/* A repo or dataset name wraps rather than losing its end in a narrow card (responsiveness check). */}
+                        <span className="font-mono text-sm [overflow-wrap:anywhere] text-foreground group-hover:text-(--web-link)">{item.title}</span>
                         {item.points && (
                           <span className={cn(type.xsmall, "flex flex-wrap gap-x-1.5 gap-y-0.5")}>
                             {item.points.map((pt, i) => (
@@ -190,7 +191,9 @@ export function FeatureGrid({
       <ul
         className={cn(
           appearance === "cells" ? "web-grid grid-cols-1" : "grid grid-cols-1 gap-(--web-card-gap)",
-          cols[columns]
+          // Four cards with drawings sit two across until xl: at 1024 a quarter of the row shrank each drawing to about
+          // 100px (Edge's sync cards; responsiveness check, 2026-12-15). Text-only cards keep four from lg.
+          columns === 4 && items.some((item) => item.cover) ? "md:grid-cols-2 xl:grid-cols-4" : cols[columns]
         )}
       >
         {items.map((item, i) => {

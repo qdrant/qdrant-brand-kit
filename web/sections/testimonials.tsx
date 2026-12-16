@@ -198,7 +198,9 @@ export function Testimonials({ layout = "single", lead = "card", logoPattern, lo
               {first.company && (
                 <div
                   className={cn(
-                    "relative flex aspect-[4/3] h-28 items-center justify-center overflow-hidden rounded-sm p-5 md:h-56 lg:h-58",
+                    // Below md the box spans the card, 112px tall: at 4:3 it was 149px wide and cut a wide logo (Deutsche
+                    // Telekom) on phones (responsiveness check).
+                    "relative flex h-28 items-center justify-center overflow-hidden rounded-sm p-5 md:aspect-[4/3] md:h-56 lg:h-58",
                     lead === "indigo"
                       ? "web-icon-tile [--tone-bg:var(--web-quote-logo)] [--tone-edge:transparent] [--tone-fg:var(--web-tone-indigo-fg)]"
                       : "border border-(--web-line) bg-background",

@@ -105,7 +105,9 @@ export function BrandResourcesPage() {
           title: f.name,
           text: f.use,
           cover: (
-            <div className={cn("flex aspect-[2/1] flex-col justify-center gap-2 overflow-hidden px-6 text-foreground", fonts[f.font])}>
+            // 2:1, taller when a narrow card's specimen needs it: clipped, its lines ran into each other at 768 to
+            // 1100px (responsiveness check). Each line still ends in an ellipsis.
+            <div className={cn("flex aspect-[2/1] flex-col justify-center gap-2 px-6 py-4 text-foreground", fonts[f.font])}>
               <span className="text-5xl leading-none">{brandTypography.specimen[0]}</span>
               <span className="truncate text-sm text-muted-foreground">{brandTypography.specimen[1]}</span>
               <span className="truncate text-sm text-muted-foreground">{brandTypography.specimen[2]}</span>

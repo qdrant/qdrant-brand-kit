@@ -95,13 +95,14 @@ function Logo({ name, logo, brand, src, hoverColor, small }: { name: string; log
   )
 }
 
-// The grid's columns on phones, tablets (md) and desktops (lg), from its number of cells.
+// The grid's columns on phones, tablets (md), small desktops (lg) and desktops (xl), from its number of cells.
 function gridColumns(cells: number) {
   // Eight across only from xl: at 1024 an eighth of the row is too narrow for a wide wordmark.
-  if (cells % 8 === 0) return { md: 4, lg: 4, className: "md:grid-cols-4 xl:grid-cols-8" }
-  if (cells % 6 === 0) return { md: 3, lg: 6, className: "md:grid-cols-3 lg:grid-cols-6" }
-  if (cells % 5 === 0) return { md: 5, lg: 5, className: "md:grid-cols-5" }
-  return { md: 4, lg: 7, className: "md:grid-cols-4 lg:grid-cols-7" }
+  if (cells % 8 === 0) return { md: 4, lg: 4, xl: 8, className: "md:grid-cols-4 xl:grid-cols-8" }
+  if (cells % 6 === 0) return { md: 3, lg: 6, xl: 6, className: "md:grid-cols-3 lg:grid-cols-6" }
+  if (cells % 5 === 0) return { md: 5, lg: 5, xl: 5, className: "md:grid-cols-5" }
+  // Seven across only from xl too: at 1024 a seventh of the row cut the Tripadvisor wordmark (responsiveness check).
+  return { md: 4, lg: 4, xl: 7, className: "md:grid-cols-4 xl:grid-cols-7" }
 }
 
 // Spans, written out so Tailwind finds them: index n is a span of n + 1 columns.
@@ -109,12 +110,13 @@ const SPAN = {
   base: ["", "col-span-2"],
   md: ["md:col-span-1", "md:col-span-2", "md:col-span-3", "md:col-span-4", "md:col-span-5", "md:col-span-6"],
   lg: ["lg:col-span-1", "lg:col-span-2", "lg:col-span-3", "lg:col-span-4", "lg:col-span-5", "lg:col-span-6", "lg:col-span-7"],
+  xl: ["xl:col-span-1", "xl:col-span-2", "xl:col-span-3", "xl:col-span-4", "xl:col-span-5", "xl:col-span-6", "xl:col-span-7", "xl:col-span-8"],
 }
 
 // A grid never shows an empty cell (design lead, 2026-12-01): the last cell spans what its row has left, at each width.
-function lastCellSpan(cells: number, columns: { md: number; lg: number }) {
+function lastCellSpan(cells: number, columns: { md: number; lg: number; xl: number }) {
   const left = (cols: number) => (cols - (cells % cols)) % cols
-  return cn(SPAN.base[left(2)], SPAN.md[left(columns.md)], SPAN.lg[left(columns.lg)])
+  return cn(SPAN.base[left(2)], SPAN.md[left(columns.md)], SPAN.lg[left(columns.lg)], SPAN.xl[left(columns.xl)])
 }
 
 // Customer or partner logos (2026-11-21). A logo is never redrawn; it's shown in one color (the customer logo

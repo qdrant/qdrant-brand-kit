@@ -312,13 +312,15 @@ export function ShapeHero({
     </div>
   )
   const config = (className?: string) => (
-    <div className={cn("flex flex-col gap-1 text-foreground", className)} aria-live="polite">
+    // max-w-full on the strip and its lines: centered, a line wider than a phone was cut at both ends; now it ends in
+    // an ellipsis inside the strip (responsiveness check).
+    <div className={cn("flex max-w-full flex-col gap-1 text-foreground", className)} aria-live="polite">
       {preset.text && <p className="mb-1 text-center font-sans text-sm text-muted-foreground">{preset.text}</p>}
       {(preset.config ?? []).map((line, i) =>
         interactive ? (
-          <ScrambleText key={i} text={line} className="truncate" />
+          <ScrambleText key={i} text={line} className="max-w-full truncate" />
         ) : (
-          <span key={line} className="truncate">{line}</span>
+          <span key={line} className="max-w-full truncate">{line}</span>
         )
       )}
     </div>

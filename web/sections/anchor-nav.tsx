@@ -74,6 +74,23 @@ export function AnchorNav({
     return () => observer.disconnect()
   }, [items])
 
+  // Whether more links sit past the list's right edge: then it fades there, the cue that it scrolls (its scrollbar is
+  // hidden; responsiveness check, 2026-12-15).
+  const [more, setMore] = React.useState(false)
+  React.useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const check = () => setMore(list.scrollLeft + list.clientWidth < list.scrollWidth - 1)
+    check()
+    const observer = new ResizeObserver(check)
+    observer.observe(list)
+    list.addEventListener("scroll", check, { passive: true })
+    return () => {
+      observer.disconnect()
+      list.removeEventListener("scroll", check)
+    }
+  }, [])
+
   // Keep the active tab in view when the list scrolls sideways.
   React.useEffect(() => {
     const list = listRef.current
@@ -99,15 +116,24 @@ export function AnchorNav({
         className
       )}
     >
-      <nav ref={navRef} aria-label={label ?? "On this page"} className="flex items-center gap-8">
+      {/* From lg to xl the label sits on its own line above the links, which take the full width: beside it at 1024px
+          the links ran past the edge, cut mid-word (Managed Cloud; responsiveness check, 2026-12-15). From xl, one row. */}
+      <nav ref={navRef} aria-label={label ?? "On this page"} className="flex flex-col xl:flex-row xl:items-center xl:gap-8">
         {label && (
-          <span className="hidden shrink-0 font-mono text-xs text-muted-foreground uppercase lg:block">{label}</span>
+          <span className="hidden shrink-0 font-mono text-xs text-muted-foreground uppercase lg:block lg:max-xl:pt-5">{label}</span>
         )}
-        <ul ref={listRef} className="relative -mx-6 flex min-w-0 flex-1 overflow-x-auto px-6 md:mx-0 md:px-0">
+        <ul
+          ref={listRef}
+          className={cn(
+            "relative -mx-6 flex min-w-0 flex-1 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden",
+            label && "lg:max-xl:-ml-4",
+            more && "[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]"
+          )}
+        >
           {items.map((item, i) => {
             const on = item.href === active
             return (
-              <li key={item.href} className={cn("shrink-0", i === 0 && "lg:ml-auto")}>
+              <li key={item.href} className={cn("shrink-0", i === 0 && "xl:ml-auto")}>
                 <a
                   href={item.href}
                   aria-current={on ? "location" : undefined}

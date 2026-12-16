@@ -68,12 +68,13 @@ export type FeatureTabsProps = SectionProps & {
 // it, bare for a visual with its own look (visualFrame "none"), or a placeholder until a page supplies one, like
 // feature rows (2026-11-26: the home page's tabs).
 // `end`: from lg the visual sits at the end of its column, on the container's right edge like the header's right
-// column above it, as a feature row's media does (2026-11-30). Otherwise it's centered.
-function TabMedia({ item, end = false }: { item?: Feature; end?: boolean }) {
-  if (item?.visual && item.visualFrame === "none") return <div className={cn("flex w-full min-w-0 justify-center", end && "lg:justify-end")}>{item.visual}</div>
+// column above it, as a feature row's media does (2026-11-30). Otherwise it's centered. `wide`: the media is a stage
+// that keeps its own width, so it sits beside the text only from xl and centers under it below (responsiveness check).
+function TabMedia({ item, end = false, wide = false }: { item?: Feature; end?: boolean; wide?: boolean }) {
+  if (item?.visual && item.visualFrame === "none") return <div className={cn("flex w-full min-w-0 justify-center", end && (wide ? "xl:justify-end" : "lg:justify-end"))}>{item.visual}</div>
   if (item?.visual) {
     return (
-      <div className={cn("web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+4px)]", end && "lg:mr-0")}>
+      <div className={cn("web-tray mx-auto w-fit max-w-full min-w-0 rounded-[calc(var(--radius-xl)+4px)]", end && (wide ? "xl:mr-0" : "lg:mr-0"))}>
         <Plate className="overflow-hidden rounded-xl">{item.visual}</Plate>
       </div>
     )
@@ -258,7 +259,9 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
               )
             })}
           </div>
-          <div id={panelId} role="tabpanel" className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-(--web-split-gap)">
+          {/* A stage keeps its own width, so below xl the text column beside it shrank to a word a line (responsiveness
+              check): with a stage, the text sits beside it from xl and above it below. */}
+          <div id={panelId} role="tabpanel" className={cn("grid grid-cols-1 items-start gap-8", stage ? "xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-(--web-split-gap)" : "lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-(--web-split-gap)")}>
             <div className="flex flex-col items-start gap-3">
               <h3 className={heading.card}>{current?.title}</h3>
               {current?.text && <p className={type.body}>{current.text}</p>}
@@ -273,7 +276,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                 </ArrowLink>
               ))}
             </div>
-            <TabMedia item={stage ? { title: header.title, visual: stage(active) } : current?.visual ? current : { title: header.title, visual }} end />
+            <TabMedia item={stage ? { title: header.title, visual: stage(active) } : current?.visual ? current : { title: header.title, visual }} end wide={!!stage} />
           </div>
         </div>
       </Section>
@@ -326,7 +329,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
   return (
     <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing={spacing} id={id} className={className} innerClassName={cn("flex flex-col gap-(--qd-layout-heading-to-content-min)", spacing === "default" && "lg:gap-(--qd-layout-heading-to-content-max)")}>
       {withVisual(<SectionHeader kicker={header.kicker} title={header.title} description={header.description} actions={headerActions} layout={header.layout ?? headerShape} />)}
-              <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className={cn("grid grid-cols-1 items-start gap-10 lg:gap-x-(--web-split-gap)", stage ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")}>
+              <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className={cn("grid grid-cols-1 items-start gap-10", stage ? "xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-(--web-split-gap)" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-(--web-split-gap)")}>
         <ul role="tablist" aria-orientation="vertical" className="flex flex-col border-l border-(--web-line)">
           {items.map((item, i) => {
             const on = i === active && !waiting
@@ -366,7 +369,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
           })}
         </ul>
         <div className={cn("min-w-0", facts && facts.length > 0 && "order-first lg:order-none")}>
-          <TabMedia item={stage ? { title: header.title, visual: stage(active) } : items[active]} end />
+          <TabMedia item={stage ? { title: header.title, visual: stage(active) } : items[active]} end wide={!!stage} />
         </div>
       </div>
       {/* With facts (the benchmarks page's featured benchmark), the facts sit under the tabs and the media on every

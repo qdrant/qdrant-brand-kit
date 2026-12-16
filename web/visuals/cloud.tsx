@@ -48,7 +48,7 @@ export function CloudConsoleTab() {
 // operator action (instead of infrastructure.png). Checked against /documentation/cloud/ and its cluster-monitoring page.
 export function InfrastructureDiagram() {
   return (
-    <DiagramFrame aspect="552 / 400" className="max-sm:aspect-[3/4]!">
+    <DiagramFrame aspect="552 / 400" className="max-[599px]:aspect-square!">
       <CloudOperations />
     </DiagramFrame>
   )

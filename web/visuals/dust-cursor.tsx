@@ -29,7 +29,22 @@ const BAND = 4 + 1
 const CLICKABLE =
   'a[href], button, [role="button"], [role="tab"], [role="link"], input, select, textarea, summary, label[for]'
 
+// Only with a mouse or trackpad and room for it: a device that hovers with a fine pointer, at least 640px wide. Touch
+// devices and phone widths never mount it, so a tap never leaves a frame behind, and neither does the studio's Mobile
+// view frame (design lead, 2026-12-16).
+const FINE_POINTER = "(hover: hover) and (pointer: fine) and (min-width: 640px)"
+const subscribe = (change: () => void) => {
+  const query = window.matchMedia(FINE_POINTER)
+  query.addEventListener("change", change)
+  return () => query.removeEventListener("change", change)
+}
+
 export function DustCursor() {
+  const fine = React.useSyncExternalStore(subscribe, () => window.matchMedia(FINE_POINTER).matches, () => false)
+  return fine ? <CursorFrame /> : null
+}
+
+function CursorFrame() {
   const frame = React.useRef<HTMLDivElement>(null)
   const label = React.useRef<HTMLDivElement>(null)
   const [vector, setVector] = React.useState("")

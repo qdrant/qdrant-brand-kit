@@ -50,7 +50,9 @@ export function HybridConsoleCard() {
 // outbound-only connections on 443 (instead of hybrid-cloud-agentic.png). Checked against /documentation/hybrid-cloud/.
 export function HybridAgenticDiagram() {
   return (
-    <DiagramFrame aspect="552 / 400" className="max-sm:aspect-[2/3]!">
+    // Square from lg to xl: beside the text its column is under 460px, the scene's narrow layout, and at 552:400 its
+    // rows piled on each other at 1024px (responsiveness check). From xl it has its full width.
+    <DiagramFrame aspect="552 / 400" className="max-[479px]:aspect-[2/3]! min-[480px]:max-[599px]:aspect-square! lg:max-xl:aspect-square!">
       <HybridResponsibility />
     </DiagramFrame>
   )

@@ -236,6 +236,20 @@
 .web-super-heading {
   margin-bottom: calc(var(--web-super-heading-gap) - var(--qd-layout-heading-to-content-max));
 }
+/* Under lg (phones and tablets) the same spacing, tighter (design lead, 2026-12-16; the desktop values until then):
+   sections 40px inside at the top and bottom, so two sections are 80px apart; a heading 32px above its content; a
+   super-heading 64px above its blocks. Set here, under lg only, because some sections use the -min values at every
+   width; from lg they keep the values above. */
+@media (width < 64rem) {
+  [data-web] {
+    --qd-layout-section-padding-min: var(--qd-spacing-40);
+    --qd-layout-heading-to-content-min: var(--qd-spacing-32);
+    --web-super-heading-gap: var(--qd-spacing-64);
+  }
+  .web-super-heading {
+    margin-bottom: calc(var(--web-super-heading-gap) - var(--qd-layout-heading-to-content-min));
+  }
+}
 
 /* The gap between cards side by side or stacked (bento tiles, card grids, result cards): 8px (design lead, 2026-12-14,
    from Home B; 16px, one step under the layout's 24px column gap, from 2026-11-26).
