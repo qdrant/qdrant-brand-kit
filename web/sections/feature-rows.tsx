@@ -34,12 +34,15 @@ export type FeatureRowsProps = SectionProps & {
   // headings read as its children (SectionHeader superHeading, design lead, 2026-12-14).
   closingLayout?: "card" | "band" | "split"
   headerPattern?: string[]
+  // The rows' columns from lg: "even", half and half (the default); "form", the signup form's 5:7 with its 96px gap,
+  // the media in the wide column, so a row under a form lines its visual up with the form (the RAG guide, 2026-12-15).
+  split?: "even" | "form"
 }
 
 // Features one per row, text beside media, alternating sides (2026-11-21). Each row's media sits on a plate in a
 // tray: the row's `visual` (a product screen or diagram from web/visuals), or a placeholder until a page supplies
 // one. A row can start with its icon on a tile (never a number); it can carry a tag, labeled points and an id to jump to.
-export function FeatureRows({ header, rows, start = "media-right", closing, closingLayout = "split", headerPattern, theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
+export function FeatureRows({ header, rows, start = "media-right", closing, closingLayout = "split", headerPattern, split = "even", theme, surface, pattern, cardPattern, id, className }: FeatureRowsProps) {
   return (
     <Section
       theme={theme}
@@ -148,7 +151,16 @@ export function FeatureRows({ header, rows, start = "media-right", closing, clos
           const mediaLeft = (i % 2 === 0) === (start === "media-left")
           const single = !header && rows.length === 1
           return (
-            <div key={row.title || i} id={row.id} className="grid scroll-mt-24 grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
+            <div
+              key={row.title || i}
+              id={row.id}
+              className={cn(
+                "grid scroll-mt-24 grid-cols-1 items-center gap-8",
+                split === "form"
+                  ? cn("lg:gap-x-(--qd-spacing-96)", mediaLeft ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")
+                  : "lg:grid-cols-2 lg:gap-x-(--web-split-gap)"
+              )}
+            >
               {single ? (
                 <div className={cn("flex flex-col items-start gap-8 lg:max-w-lg", mediaLeft ? "lg:order-2 lg:justify-self-end" : "")}>
                   {/* Its paragraph is 16px, the size of the paragraphs under it (its points), so the row reads in one

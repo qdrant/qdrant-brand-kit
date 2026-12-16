@@ -23,12 +23,24 @@ const nf = (n: number) => n.toLocaleString("en-US")
 // DevRel's island charts, with their static image fallback.
 type ChartTable = { head: string[]; rows: (string | number)[][] }
 
-function ChartBox({ height, label, children, legend, table }: { height: number; label: string; children: React.ReactNode; legend?: React.ReactNode; table?: ChartTable }) {
+// Phones get their own drawing (responsiveness check, 2026-12-15: phone layout; labels 8–10px allowed on phones): a
+// chart that reflows draws a second SVG, PW wide and stacked in one column, shown under 640px only, while the desktop
+// SVG, unchanged, shows from 640px up. PW is about the SVG's width on a 390px phone, so its labels, 10 or more, draw
+// near their own size there: about 9.4px on the Benchmarks page and 8.3px in a report's narrower column.
+const PW = 300
+type PhoneChart = { height: number; children: React.ReactNode }
+
+function ChartBox({ height, label, children, legend, table, phone }: { height: number; label: string; children: React.ReactNode; legend?: React.ReactNode; table?: ChartTable; phone?: PhoneChart }) {
   return (
     <figure className="m-0 flex max-w-full flex-col gap-3 p-6" style={{ width: W }}>
-      <svg viewBox={`0 0 ${W - 48} ${height}`} role="img" aria-label={label} className="block h-auto w-full">
+      <svg viewBox={`0 0 ${W - 48} ${height}`} role="img" aria-label={label} className={phone ? "block h-auto w-full max-sm:hidden" : "block h-auto w-full"}>
         {children}
       </svg>
+      {phone && (
+        <svg viewBox={`0 0 ${PW} ${phone.height}`} role="img" aria-label={label} className="block h-auto w-full sm:hidden">
+          {phone.children}
+        </svg>
+      )}
       {legend && <figcaption className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-muted-foreground">{legend}</figcaption>}
       {table && (
         <table className="sr-only">
@@ -261,14 +273,16 @@ function LineKey({ color, label, dash, thick }: { color: string; label: string; 
   )
 }
 
-function FrontierPanel({ title, series, ox, oy, pw, ph }: { title: string; series: FrontierSeries[]; ox: number; oy: number; pw: number; ph: number }) {
+// The defaults are the desktop panel's; the phone panel passes larger type, a wider left margin and its own PRECISION
+// line under each panel, since its four panels stack (responsiveness check, 2026-12-15: phone layout; labels 8–10px allowed on phones).
+function FrontierPanel({ title, series, ox, oy, pw, ph, fs = 9, titleFs = 11, padL = 52, xLabel = false }: { title: string; series: FrontierSeries[]; ox: number; oy: number; pw: number; ph: number; fs?: number; titleFs?: number; padL?: number; xLabel?: boolean }) {
   const all = series.flatMap((s) => s.points)
   const xMin = Math.floor(Math.min(...all.map((p) => p[0])) * 50) / 50
   const yMax = Math.ceil(Math.max(...all.map((p) => p[1])) / 500) * 500
-  const left = ox + 52
+  const left = ox + padL
   const right = ox + pw - 6
   const top = oy + 22
-  const bottom = oy + ph - 22
+  const bottom = oy + ph - 22 - (xLabel ? 16 : 0)
   const x = (v: number) => left + ((v - xMin) / (1 - xMin)) * (right - left)
   const y = (v: number) => bottom - (v / yMax) * (bottom - top)
   const yTicks = Array.from({ length: yMax / 500 + 1 }, (_, i) => i * 500).filter((v, _, a) => a.length <= 6 || v % 1000 === 0)
@@ -276,25 +290,30 @@ function FrontierPanel({ title, series, ox, oy, pw, ph }: { title: string; serie
   const ordered = [...series].sort((a) => (a.qdrant ? 1 : -1))
   return (
     <g>
-      <text x={ox} y={oy + 10} fill={text} fontSize={11} style={mono}>
+      <text x={ox} y={oy + 10} fill={text} fontSize={titleFs} style={mono}>
         {title}
       </text>
       {yTicks.map((v) => (
         <g key={v}>
           <line x1={left} x2={right} y1={y(v)} y2={y(v)} stroke={v === 0 ? axis : grid} />
-          <text x={left - 6} y={y(v) + 3} fill={muted} fontSize={9} textAnchor="end" style={mono}>
+          <text x={left - 6} y={y(v) + fs / 3} fill={muted} fontSize={fs} textAnchor="end" style={mono}>
             {nf(v)}
           </text>
         </g>
       ))}
-      <text transform={`translate(${ox + 8} ${(top + bottom) / 2}) rotate(-90)`} fill={muted} fontSize={9} textAnchor="middle" style={mono}>
+      <text transform={`translate(${ox + 8} ${(top + bottom) / 2}) rotate(-90)`} fill={muted} fontSize={fs} textAnchor="middle" style={mono}>
         REQUESTS/S
       </text>
       {xTicks.map((v) => (
-        <text key={v} x={x(v)} y={bottom + 14} fill={muted} fontSize={9} textAnchor={v === 1 ? "end" : v === xMin ? "start" : "middle"} style={mono}>
+        <text key={v} x={x(v)} y={bottom + fs + 5} fill={muted} fontSize={fs} textAnchor={v === 1 ? "end" : v === xMin ? "start" : "middle"} style={mono}>
           {v.toFixed(2)}
         </text>
       ))}
+      {xLabel && (
+        <text x={(left + right) / 2} y={bottom + 2 * fs + 12} fill={muted} fontSize={fs} textAnchor="middle" style={mono}>
+          PRECISION
+        </text>
+      )}
       {ordered.map((s) => {
         const color = s.qdrant ? qdrant : other
         return (
@@ -321,9 +340,18 @@ export function FrontierChart() {
   const h = ph * 2 + 30
   const names = Object.keys(singleNodeFrontier)
   const at95 = (s: FrontierSeries) => Math.max(0, ...s.points.filter((p) => p[0] >= 0.95).map((p) => p[1]))
+  // Phones: the four panels in one column, each the full width, with its own PRECISION line (responsiveness check,
+  // 2026-12-15: phone layout; labels 8–10px allowed on phones).
+  const phH = 196
+  const phGap = 18
+  const phone = {
+    height: names.length * (phH + phGap) - phGap,
+    children: names.map((n, i) => <FrontierPanel key={n} title={n} series={singleNodeFrontier[n] ?? []} ox={0} oy={i * (phH + phGap)} pw={PW} ph={phH} fs={10} titleFs={12} padL={56} xLabel />),
+  }
   return (
     <ChartBox
       height={h}
+      phone={phone}
       label="Four line charts, one per dataset, of requests per second against precision with 100 parallel clients. At precision 0.95 Qdrant serves the most requests per second on every dataset: 1,261 on dbpedia-openai-1M, 1,502 on deep-image-96, 710 on gist-960, and 873 on glove-100."
       legend={[
         <LineKey key="q" color={qdrant} label="Qdrant" thick />,
@@ -358,9 +386,45 @@ export function DatasetBars({ data, unit, decimals, label, flag }: { data: Recor
   const h = Math.ceil(names.length / 2) * (ph + 14) - 14
   const fmt = (v: number) => v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
   const engineNames = data[names[0] ?? ""]?.map((e) => e.engine) ?? []
+  const panel = (n: string, ox: number, oy: number, width: number) => {
+    const values = data[n] ?? []
+    const max = Math.max(...values.map((e) => e.value))
+    const left = ox + labelW + 6
+    const right = ox + width - 46
+    return (
+      <g key={n}>
+        <text x={ox} y={oy + 10} fill={text} fontSize={11} style={mono}>
+          {n}
+        </text>
+        {values.map((e, j) => {
+          const y = oy + 22 + j * step
+          const isQ = e.engine === "Qdrant"
+          const bw = Math.max(2, (e.value / max) * (right - left))
+          const flagged = flag?.engine === e.engine
+          return (
+            <g key={e.engine}>
+              <text x={ox + labelW} y={y + 10} fill={isQ ? text : muted} fontSize={10} textAnchor="end">
+                {e.engine}
+              </text>
+              <rect x={left} y={y} width={bw} height={barH} rx={2} fill={isQ ? qdrant : other} opacity={isQ ? 1 : 0.55}>
+                <title>{`${e.engine}: ${fmt(e.value)} ${unit}`}</title>
+              </rect>
+              <text x={left + bw + 5} y={y + 10} fill={text} fontSize={10} style={mono}>
+                {fmt(e.value) + (flagged ? "*" : "")}
+              </text>
+            </g>
+          )
+        })}
+      </g>
+    )
+  }
+  // Phones: the four panels in one column, each the full width (responsiveness check, 2026-12-15: phone layout; labels
+  // 8–10px allowed on phones).
+  const phone = { height: names.length * (ph + 14) - 14, children: names.map((n, i) => panel(n, 0, i * (ph + 14), PW)) }
   return (
     <ChartBox
       height={h}
+      phone={phone}
       label={label}
       legend={[
         <Key key="q" color={qdrant} label="Qdrant" />,
@@ -370,40 +434,7 @@ export function DatasetBars({ data, unit, decimals, label, flag }: { data: Recor
       ]}
       table={{ head: ["Dataset", ...engineNames], rows: names.map((n) => [n, ...(data[n] ?? []).map((e) => fmt(e.value))]) }}
     >
-      {names.map((n, i) => {
-        const ox = (i % 2) * (pw + gap)
-        const oy = Math.floor(i / 2) * (ph + 14)
-        const values = data[n] ?? []
-        const max = Math.max(...values.map((e) => e.value))
-        const left = ox + labelW + 6
-        const right = ox + pw - 46
-        return (
-          <g key={n}>
-            <text x={ox} y={oy + 10} fill={text} fontSize={11} style={mono}>
-              {n}
-            </text>
-            {values.map((e, j) => {
-              const y = oy + 22 + j * step
-              const isQ = e.engine === "Qdrant"
-              const bw = Math.max(2, (e.value / max) * (right - left))
-              const flagged = flag?.engine === e.engine
-              return (
-                <g key={e.engine}>
-                  <text x={ox + labelW} y={y + 10} fill={isQ ? text : muted} fontSize={10} textAnchor="end">
-                    {e.engine}
-                  </text>
-                  <rect x={left} y={y} width={bw} height={barH} rx={2} fill={isQ ? qdrant : other} opacity={isQ ? 1 : 0.55}>
-                    <title>{`${e.engine}: ${fmt(e.value)} ${unit}`}</title>
-                  </rect>
-                  <text x={left + bw + 5} y={y + 10} fill={text} fontSize={10} style={mono}>
-                    {fmt(e.value) + (flagged ? "*" : "")}
-                  </text>
-                </g>
-              )
-            })}
-          </g>
-        )
-      })}
+      {names.map((n, i) => panel(n, (i % 2) * (pw + gap), Math.floor(i / 2) * (ph + 14), pw))}
     </ChartBox>
   )
 }

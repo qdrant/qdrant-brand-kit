@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Info, LayoutGrid, List, Search } from "lucid
 import { Button } from "@qdrant/design-system/components/ui/button"
 import { Checkbox } from "@qdrant/design-system/components/ui/checkbox"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@qdrant/design-system/components/ui/dialog"
+import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@qdrant/design-system/components/ui/sheet"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@qdrant/design-system/components/ui/input-group"
 import { cn } from "@qdrant/design-system/lib/utils"
 
@@ -110,6 +111,30 @@ export function FilterableIndex({
     setQuery("")
   }
 
+  // The filter groups: in the column beside the results from lg, and in the Filters sheet below it.
+  const filterGroups = groups.map((group) => (
+    <fieldset key={group.id} className="flex flex-col gap-3 border-t border-(--web-line) py-5">
+      <legend className="contents">
+        <span className={cn(type.small, "font-medium text-foreground")}>{group.label}</span>
+      </legend>
+      <ul className="flex flex-col gap-2.5">
+        {group.options.map((option) => {
+          const checked = selected[group.id]?.includes(option) ?? false
+          const count = items.filter((item) => item.facets[group.id]?.includes(option)).length
+          return (
+            <li key={option}>
+              <label className={cn(type.small, "flex cursor-pointer items-center gap-2.5 hover:text-foreground", checked && "text-foreground")}>
+                <Checkbox checked={checked} onCheckedChange={(on) => toggle(group.id, option, on === true)} />
+                <span className="flex-1">{option}</span>
+                <span className="font-mono text-xs tabular-nums">{count}</span>
+              </label>
+            </li>
+          )
+        })}
+      </ul>
+    </fieldset>
+  ))
+
   return (
     <Section
       theme={theme}
@@ -125,7 +150,9 @@ export function FilterableIndex({
           <SectionHeader kicker={header.kicker} title={header.title} description={header.description} />
         </div>
       )}
-      <aside className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-6">
+      {/* Below lg the filters open in a sheet from the Filters button (responsiveness check, 2026-12-15: on phones and
+          tablets the groups were a row that scrolled sideways with no cue, cutting Size, Geography and Use case). */}
+      <aside className="hidden min-w-0 flex-col gap-6 lg:sticky lg:top-6 lg:flex">
         <div className="flex items-center justify-between gap-4">
           <h2 className={type.kicker}>{filterTitle}</h2>
           {active > 0 && (
@@ -134,31 +161,8 @@ export function FilterableIndex({
             </Button>
           )}
         </div>
-        {/* On phones the groups sit in a scrolling row of columns, so the results stay near the top. */}
-        <div className="-mx-6 flex gap-8 overflow-x-auto px-6 pb-2 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0">
-          {groups.map((group) => (
-            <fieldset key={group.id} className="flex min-w-44 flex-col gap-3 lg:border-t lg:border-(--web-line) lg:py-5">
-              <legend className="contents">
-                <span className={cn(type.small, "font-medium text-foreground")}>{group.label}</span>
-              </legend>
-              <ul className="flex flex-col gap-2.5">
-                {group.options.map((option) => {
-                  const checked = selected[group.id]?.includes(option) ?? false
-                  const count = items.filter((item) => item.facets[group.id]?.includes(option)).length
-                  return (
-                    <li key={option}>
-                      <label className={cn(type.small, "flex cursor-pointer items-center gap-2.5 hover:text-foreground", checked && "text-foreground")}>
-                        <Checkbox checked={checked} onCheckedChange={(on) => toggle(group.id, option, on === true)} />
-                        <span className="flex-1">{option}</span>
-                        <span className="font-mono text-xs tabular-nums">{count}</span>
-                      </label>
-                    </li>
-                  )
-                })}
-              </ul>
-            </fieldset>
-          ))}
-        </div>
+        {/* The groups in a column, each under a line (from lg; below lg they open in the Filters sheet). */}
+        <div className="flex flex-col">{filterGroups}</div>
       </aside>
 
       <div className="flex min-w-0 flex-col gap-6">
@@ -178,7 +182,28 @@ export function FilterableIndex({
             />
           </InputGroup>
           <div className="flex items-center justify-between gap-4 sm:ml-auto">
-            <p className={type.small} aria-live="polite">
+            {/* Below lg: the Filters button, with how many are on, opening the groups in a sheet from the bottom, its
+                own part scrolling, with Clear and the results' count to close it pinned under them. */}
+            <Sheet>
+              <SheetTrigger render={<Button variant="secondary" size="sm" className="lg:hidden" />}>
+                {active > 0 ? `${filterTitle} (${active})` : filterTitle}
+              </SheetTrigger>
+              <SheetContent side="bottom" className="max-h-[85dvh] gap-0 p-0 text-sm">
+                <SheetHeader className="px-6 pt-6 pb-4">
+                  <SheetTitle>{filterTitle}</SheetTitle>
+                </SheetHeader>
+                <div className="flex min-h-0 flex-col overflow-y-auto px-6">{filterGroups}</div>
+                <SheetFooter className="flex-row items-center justify-between gap-4 border-t border-(--web-line) px-6 py-4">
+                  <Button variant="ghost" size="sm" onClick={clear} disabled={active === 0 && !query}>
+                    {clearLabel}
+                  </Button>
+                  <SheetClose render={<Button size="sm" />}>
+                    Show {results.length} {countLabel[results.length === 1 ? 0 : 1]}
+                  </SheetClose>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+            <p className={cn(type.small, "max-lg:ml-auto")} aria-live="polite">
               <span className="font-mono text-foreground tabular-nums">{results.length}</span> {countLabel[results.length === 1 ? 0 : 1]}
             </p>
             <div role="group" aria-label="View" ref={tabRow} className={tabListClass}>

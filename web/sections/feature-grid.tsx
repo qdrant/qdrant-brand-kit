@@ -191,7 +191,9 @@ export function FeatureGrid({
       <ul
         className={cn(
           appearance === "cells" ? "web-grid grid-cols-1" : "grid grid-cols-1 gap-(--web-card-gap)",
-          cols[columns]
+          // Four cards with drawings sit two across until xl: at 1024 a quarter of the row shrank each drawing to about
+          // 100px (Edge's sync cards; responsiveness check, 2026-12-15). Text-only cards keep four from lg.
+          columns === 4 && items.some((item) => item.cover) ? "md:grid-cols-2 xl:grid-cols-4" : cols[columns]
         )}
       >
         {items.map((item, i) => {

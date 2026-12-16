@@ -140,23 +140,140 @@ const QUERY = ["winter", "hiking", "boots"]
 const BEST = [7, 1, 2]
 const cell = (a: number, b: number) => rng(a * 31 + b * 7 + 3)()
 
-// Where each layer's plane sits in a frame, and how strongly it shows.
-const full = (l: number): Box => ({ x: 104, y: 24 + l * 124, w: 400, h: 84 })
-const zoomed: Box = { x: 24, y: 34, w: 420, h: 150 }
-// Hybrid: two equal panels, meaning (the dense bottom layer) and exact words (the sparse vectors' own index).
-const meaning: Box = { x: 24, y: 40, w: 346, h: 136 }
-const half: Box = { x: 44, y: 70, w: 306, h: 96 }
-const words: Box = { x: 390, y: 40, w: 346, h: 136 }
-const thumb = (l: number): Box => ({ x: 24, y: 70 + l * 52, w: 150, h: 30 })
-function plane(m: number, l: number): [Box, number] {
-  if (m === 0) return [full(l), 1]
-  if (m === 1) return l === 2 ? [half, 1] : [full(l), 0]
-  if (m === 2) return l === 2 ? [zoomed, 1] : [full(l), 0]
-  return [thumb(l), m === 5 ? 0 : DIM]
+// Where every part sits: the desktop layout, in the 760 x 380 box, and the phone layout. (responsiveness check,
+// 2026-12-15: phone layout; labels 8–10px allowed on phones): scaled to a 330px phone frame, the desktop box shrank to
+// about 0.43 and its labels to about 5px, so below sm the frame turns portrait (2:3) and the scene draws in a box 400
+// wide (scale about 0.83 on a 390px phone, labels 8–10px) with each frame's parts stacked: the layers above their chips,
+// hybrid's two panels one above the other, the candidate list full width, the query above the document's tokens' column.
+// Same parts, labels, numbers and steps; tablets and desktops keep the desktop layout. Offsets inside a box (a card's
+// text and chips) are the desktop's, so both layouts share them.
+const desktop = {
+  phone: false,
+  W,
+  // HNSW: each layer's plane, and the chips beside them.
+  full: (l: number): Box => ({ x: 104, y: 24 + l * 124, w: 400, h: 84 }),
+  hops: { x: 560, y: 60 } as Pt,
+  entry: { x: 560, y: 92 } as Pt,
+  topTitle: { x: 560, y: 262 } as Pt,
+  topRow: (r: number): Pt => ({ x: 560, y: 290 + r * 30 }),
+  // Hybrid: two equal panels, meaning (the dense bottom layer) and exact words (the sparse vectors' own index), each
+  // side's top 3 below, RRF between them, and the fused top 3 in a row.
+  query: { x: 24, y: 18 } as Pt,
+  meaning: { x: 24, y: 40, w: 346, h: 136 } as Box,
+  half: { x: 44, y: 70, w: 306, h: 96 } as Box,
+  words: { x: 390, y: 40, w: 346, h: 136 } as Box,
+  wordsEnd: 744,
+  termY: (r: number) => 84 + r * 30,
+  lists: [24, 450] as [number, number],
+  listTitle: 198,
+  listRow: (r: number) => 224 + r * 28,
+  rrf: { x: 300, y: 252 } as Pt,
+  rrfIn: [
+    [{ x: 96, y: 252 }, { x: 272, y: 252 }],
+    [{ x: 446, y: 252 }, { x: 328, y: 252 }],
+  ] as [Pt, Pt][],
+  rrfOut: [{ x: 300, y: 266 }, { x: 300, y: 316 }] as [Pt, Pt],
+  fusedTitle: { x: 24, y: 334 } as Pt,
+  fused: (r: number, x: number): Pt => ({ x, y: 334 }),
+  fusedX: 140,
+  // Filtered: the zoomed bottom layer, the filter, the two concept cards and Qdrant's way beside it, the sparse index under it.
+  zoomed: { x: 24, y: 34, w: 420, h: 150 } as Box,
+  filter: { x: 24, y: 203 } as Pt,
+  post: { x: 466, y: 24, w: 274, h: 100 } as Box,
+  pre: { x: 466, y: 136, w: 274, h: 74 } as Box,
+  during: { x: 466, y: 226 } as Pt,
+  links: { x: 466, y: 252 } as Pt,
+  filteredTitle: { x: 466, y: 282 } as Pt,
+  filteredRow: ((r: number): Pt => ({ x: 466 + (r % 2) * 140, y: 306 + Math.floor(r / 2) * 28 })) as (r: number, x: number) => Pt,
+  sparse: { x: 24, y: 222, w: 420, h: 132 } as Box,
+  sparseTerm: ((r: number): Pt => ({ x: 40, y: 262 + r * 30 })) as (r: number, x: number) => Pt,
+  // Score boosting and MMR: the dimmed layers, a guide to the candidate list, its rows, and its chip and note.
+  thumb: (l: number): Box => ({ x: 24, y: 70 + l * 52, w: 150, h: 30 }),
+  guide: [{ x: 176, y: 150 }, { x: 208, y: 150 }] as [Pt, Pt],
+  guideAxis: "x" as "x" | "y",
+  list: { x: 210, y: 24, w: 530, h: 330 } as Box,
+  rowX: 236,
+  rowY: (r: number) => 92 + r * 40,
+  // MMR's top 3: a dashed box around the first three rows.
+  topH: 116,
+  note: { x: 420, y: 92 } as Pt,
+  noteText: { x: 420, y: 124 } as Pt,
+  mmrTop: 420,
+  // Multivectors: the query beside the document, which grows from the top row to the list's place (the list stays
+  // under it, dimmed and covered).
+  docBox: { x: 210, y: 24, w: 530, h: 330 } as Box,
+  listUnderDoc: DIM,
+  queryBox: { x: 24, y: 24, w: 160, h: 330 } as Box,
+  qx: (k: number): Pt => ({ x: 104, y: 110 + k * 80 }),
+  dx: (k: number): Pt => ({ x: 262 + k * 60, y: 150 }),
+  maxSim: { x: 236, y: 320 } as Pt,
 }
-const list: Box = { x: 210, y: 24, w: 530, h: 330 }
-const rowY = (r: number) => 92 + r * 40
-const docBox: Box = { x: 210, y: 24, w: 530, h: 330 }
+type Layout = typeof desktop
+const phone: Layout = {
+  phone: true,
+  W: 400,
+  full: (l) => ({ x: 76, y: 16 + l * 116, w: 312, h: 96 }),
+  hops: { x: 12, y: 372 },
+  entry: { x: 12, y: 402 },
+  topTitle: { x: 12, y: 442 },
+  topRow: (r) => ({ x: 12, y: 468 + r * 30 }),
+  query: { x: 12, y: 18 },
+  meaning: { x: 12, y: 40, w: 376, h: 150 },
+  half: { x: 32, y: 70, w: 336, h: 108 },
+  words: { x: 12, y: 202, w: 376, h: 128 },
+  wordsEnd: 388,
+  termY: (r) => 246 + r * 30,
+  lists: [12, 292],
+  listTitle: 352,
+  listRow: (r) => 378 + r * 28,
+  rrf: { x: 200, y: 406 },
+  rrfIn: [
+    [{ x: 84, y: 406 }, { x: 172, y: 406 }],
+    [{ x: 288, y: 406 }, { x: 228, y: 406 }],
+  ],
+  rrfOut: [{ x: 200, y: 420 }, { x: 200, y: 462 }],
+  // The fused top 3 one under another, centered under RRF.
+  fusedTitle: { x: 200, y: 478 },
+  fused: (r) => ({ x: 200, y: 504 + r * 28 }),
+  fusedX: 0,
+  zoomed: { x: 12, y: 12, w: 376, h: 116 },
+  filter: { x: 12, y: 146 },
+  post: { x: 12, y: 166, w: 376, h: 100 },
+  pre: { x: 12, y: 276, w: 376, h: 74 },
+  during: { x: 12, y: 368 },
+  links: { x: 12, y: 392 },
+  filteredTitle: { x: 12, y: 420 },
+  // The filtered top 3 in one row, and the sparse index's terms two to a row.
+  filteredRow: (r, x) => ({ x, y: 444 }),
+  sparse: { x: 12, y: 470, w: 376, h: 98 },
+  sparseTerm: (r, x) => ({ x: r === 1 ? x : 28, y: 510 + (r === 2 ? 30 : 0) }),
+  // The three layers side by side above the list.
+  thumb: (l) => ({ x: 12 + l * 128, y: 20, w: 120, h: 26 }),
+  guide: [{ x: 200, y: 50 }, { x: 200, y: 70 }],
+  guideAxis: "y",
+  list: { x: 12, y: 72, w: 376, h: 440 },
+  rowX: 36,
+  rowY: (r) => 204 + r * 52,
+  topH: 140,
+  note: { x: 36, y: 122 },
+  noteText: { x: 36, y: 150 },
+  mmrTop: 220,
+  // The query and the document side by side; the document's tokens one under another. The list fades out under the
+  // document, which doesn't cover all of it here.
+  docBox: { x: 176, y: 16, w: 212, h: 480 },
+  listUnderDoc: 0,
+  queryBox: { x: 12, y: 16, w: 150, h: 480 },
+  qx: (k) => ({ x: 87, y: 124 + k * 130 }),
+  dx: (k) => ({ x: 236, y: 84 + k * 50 }),
+  maxSim: { x: 12, y: 528 },
+}
+// Where each layer's plane sits in a frame, and how strongly it shows.
+function plane(L: Layout, m: number, l: number): [Box, number] {
+  if (m === 0) return [L.full(l), 1]
+  if (m === 1) return l === 2 ? [L.half, 1] : [L.full(l), 0]
+  if (m === 2) return l === 2 ? [L.zoomed, 1] : [L.full(l), 0]
+  return [L.thumb(l), m === 5 ? 0 : DIM]
+}
 // (Neil, Dec 11 Slack): "Can the animation repeat?" Each frame's last mark lands at END[mode] seconds after its zoom
 // (from the timings in draw below); the frame holds there HOLD seconds, then replays.
 const HOLD = 3
@@ -197,19 +314,21 @@ function makeScene(mode: Mode): CanvasScene<State> {
       // Time since the zoom landed.
       const after = s.still ? 99 : s.prev === m ? e : e - Z
       const show = (from: number, dur = 0.4) => clamp((after - from) / dur)
+      // A portrait canvas is a phone's (the frame turns 2:3 below sm): the phone layout, in a box L.W wide.
+      const L = s.h > s.w ? phone : desktop
       ctx.save()
-      ctx.scale(s.w / W, s.w / W)
+      ctx.scale(s.w / L.W, s.w / L.W)
 
       // Hybrid's meaning panel and query, under the layer they frame.
       const hyb = m === 1 ? z : m === 2 && s.prev === 1 ? 1 - z : 0
       if (hyb > 0) {
-        chip(ctx, p, st, ["QUERY", ["waterproof boots sku-4471", p.label]], 24, 18, { opacity: hyb })
-        container(ctx, p, st, meaning, { title: "MEANING: DENSE VECTORS", opacity: hyb })
+        chip(ctx, p, st, ["QUERY", ["waterproof boots sku-4471", p.label]], L.query.x, L.query.y, { opacity: hyb })
+        container(ctx, p, st, L.meaning, { title: "MEANING: DENSE VECTORS", opacity: hyb })
       }
       // The layers: each plane between its place in the last frame and in this one.
       const boxes = [0, 1, 2].map((l) => {
-        const [a, oa] = plane(s.prev, l)
-        const [b, ob] = plane(m, l)
+        const [a, oa] = plane(L, s.prev, l)
+        const [b, ob] = plane(L, m, l)
         return [lerpBox(a, b, z), lerp(oa, ob, z)] as const
       })
       const filterOn = m === 2 ? show(0) : s.prev === 2 ? 1 - z : 0
@@ -312,29 +431,29 @@ function makeScene(mode: Mode): CanvasScene<State> {
         })
 
         if (m === 0) {
-          chip(ctx, p, st, ["HNSW", [`${walk.filter((mv) => !mv.drop).length} HOPS`, p.label]], 560, 60, { opacity: show(0.6) })
-          chip(ctx, p, st, ["ENTRY POINT", ["TOP LAYER", p.label]], 560, 92, { opacity: show(0.6) })
-          text(ctx, p, st, "TOP 3", 560, 262, { opacity: show(done) })
-          top.forEach((i, r) => chip(ctx, p, st, [names[i]!, [scoreOf(i).toFixed(3), p.label]], 560, 290 + r * 30, { mark: r === 0 ? p.accent : undefined, opacity: clamp((after - done - r * 0.1) / 0.3) }))
+          chip(ctx, p, st, ["HNSW", [`${walk.filter((mv) => !mv.drop).length} HOPS`, p.label]], L.hops.x, L.hops.y, { opacity: show(0.6) })
+          chip(ctx, p, st, ["ENTRY POINT", ["TOP LAYER", p.label]], L.entry.x, L.entry.y, { opacity: show(0.6) })
+          text(ctx, p, st, "TOP 3", L.topTitle.x, L.topTitle.y, { opacity: show(done) })
+          top.forEach((i, r) => chip(ctx, p, st, [names[i]!, [scoreOf(i).toFixed(3), p.label]], L.topRow(r).x, L.topRow(r).y, { mark: r === 0 ? p.accent : undefined, opacity: clamp((after - done - r * 0.1) / 0.3) }))
         }
         if (m === 2) {
           // search-design/vector-search-filtering: post-filtering searches first and drops the results that fail, so
           // fewer come back than asked for; pre-filtering compares the query with every matching point; Qdrant filters
           // during the search, and filterable HNSW's extra links keep the matching points connected.
-          chip(ctx, p, st, ["FILTER", ['city: "London"', p.label]], 24, 203, { opacity: show(0) })
+          chip(ctx, p, st, ["FILTER", ['city: "London"', p.label]], L.filter.x, L.filter.y, { opacity: show(0) })
           const cards = 1 - (1 - DIM) * show(3, 0.5)
           const post = near.slice(0, 3)
           const kept3 = post.filter((i) => pass[i]).length
-          container(ctx, p, st, { x: 466, y: 24, w: 274, h: 100 }, { title: "POST-FILTERING", opacity: show(0.2) * cards })
-          text(ctx, p, st, "SEARCH, THEN APPLY THE FILTER", 480, 52, { opacity: show(0.2) * cards })
+          container(ctx, p, st, L.post, { title: "POST-FILTERING", opacity: show(0.2) * cards })
+          text(ctx, p, st, "SEARCH, THEN APPLY THE FILTER", L.post.x + 14, L.post.y + 28, { opacity: show(0.2) * cards })
           post.forEach((i, r) => {
             const out = !pass[i] && show(1) > 0
-            chip(ctx, p, st, [names[i]!], 480 + r * 84, 80, { opacity: show(0.4 + r * 0.1) * cards * (out ? 0.35 : 1) })
+            chip(ctx, p, st, [names[i]!], L.post.x + 14 + r * 84, L.post.y + 56, { opacity: show(0.4 + r * 0.1) * cards * (out ? 0.35 : 1) })
           })
-          chip(ctx, p, st, [`${kept3} OF 3 RESULTS`], 480, 106, { opacity: show(1.2) * cards })
-          container(ctx, p, st, { x: 466, y: 136, w: 274, h: 74 }, { title: "PRE-FILTERING", opacity: show(1.6) * cards })
-          text(ctx, p, st, "FILTER, THEN SCORE EVERY MATCH", 480, 164, { opacity: show(1.6) * cards })
-          chip(ctx, p, st, [`${kept.length} MATCHES SCORED`], 480, 190, { opacity: show(2.6) * cards })
+          chip(ctx, p, st, [`${kept3} OF 3 RESULTS`], L.post.x + 14, L.post.y + 82, { opacity: show(1.2) * cards })
+          container(ctx, p, st, L.pre, { title: "PRE-FILTERING", opacity: show(1.6) * cards })
+          text(ctx, p, st, "FILTER, THEN SCORE EVERY MATCH", L.pre.x + 14, L.pre.y + 28, { opacity: show(1.6) * cards })
+          chip(ctx, p, st, [`${kept.length} MATCHES SCORED`], L.pre.x + 14, L.pre.y + 54, { opacity: show(2.6) * cards })
           // Pre-filtering's pass over every match, lit in turn on the layer.
           const sweep = after - 1.8
           if (sweep > 0 && sweep < 1.4)
@@ -350,94 +469,106 @@ function makeScene(mode: Mode): CanvasScene<State> {
               ctx.stroke()
               ctx.restore()
             })
-          text(ctx, p, st, "QDRANT: FILTER DURING THE SEARCH", 466, 226, { opacity: show(3) })
-          chip(ctx, p, st, ["EXTRA LINKS", ["SAME PAYLOAD VALUE", p.glow]], 466, 252, { opacity: show(3) })
-          text(ctx, p, st, "FILTERED TOP 3", 466, 282, { opacity: show(done) })
-          top.forEach((i, r) => chip(ctx, p, st, [names[i]!, [scoreOf(i).toFixed(3), p.label]], 466 + (r % 2) * 140, 306 + Math.floor(r / 2) * 28, { mark: r === 0 ? p.accent : undefined, opacity: clamp((after - done - r * 0.1) / 0.3) }))
+          text(ctx, p, st, "QDRANT: FILTER DURING THE SEARCH", L.during.x, L.during.y, { opacity: show(3) })
+          chip(ctx, p, st, ["EXTRA LINKS", ["SAME PAYLOAD VALUE", p.glow]], L.links.x, L.links.y, { opacity: show(3) })
+          text(ctx, p, st, "FILTERED TOP 3", L.filteredTitle.x, L.filteredTitle.y, { opacity: show(done) })
+          // On phones the three sit in one row, each after the last (filteredRow takes the running x).
+          let fx = L.filteredTitle.x
+          top.forEach((i, r) => {
+            const pos = L.filteredRow(r, fx)
+            fx += chip(ctx, p, st, [names[i]!, [scoreOf(i).toFixed(3), p.label]], pos.x, pos.y, { mark: r === 0 ? p.accent : undefined, opacity: clamp((after - done - r * 0.1) / 0.3) }) + 8
+          })
         }
       }
 
       // The sparse index, dimmed under Filtered.
       const sparseOp = m === 2 ? DIM * (s.prev === 1 ? z : 1) : s.prev === 2 ? DIM * (1 - z) : 0
       if (sparseOp > 0) {
-        container(ctx, p, st, { x: 24, y: 222, w: 420, h: 132 }, { title: "SPARSE VECTORS, OWN INDEX", opacity: sparseOp })
-        TERMS.forEach(([term, n], r) => chip(ctx, p, st, [term, [n, p.label]], 40, 262 + r * 30, { opacity: sparseOp }))
+        container(ctx, p, st, L.sparse, { title: "SPARSE VECTORS, OWN INDEX", opacity: sparseOp })
+        // On phones two terms to a row (sparseTerm takes the running x).
+        let tx = 0
+        TERMS.forEach(([term, n], r) => {
+          const pos = L.sparseTerm(r, tx)
+          tx = pos.x + chip(ctx, p, st, [term, [n, p.label]], pos.x, pos.y, { opacity: sparseOp }) + 8
+        })
       }
       // Hybrid: meaning beside exact words, then each side's top 3, RRF, and the fused top 3 with the exact match in it.
       // Into Filtered, the exact-words panel collapses and the layer grows back to the full zoom.
       if (hyb > 0) {
-        const wb = m === 1 ? words : lerpBox(words, { x: 744, y: words.y, w: 0, h: words.h }, z)
+        const wb = m === 1 ? L.words : lerpBox(L.words, { x: L.wordsEnd, y: L.words.y, w: 0, h: L.words.h }, z)
         if (wb.w > 40) {
           container(ctx, p, st, wb, { title: "EXACT WORDS: SPARSE VECTORS", opacity: hyb })
-          TERMS.forEach(([term, n], r) => chip(ctx, p, st, [term, [n, p.label]], wb.x + 16, 84 + r * 30, { mark: r === 2 ? p.accent : undefined, opacity: hyb * (m === 1 ? show(0.2 + r * 0.15) : 1) }))
+          TERMS.forEach(([term, n], r) => chip(ctx, p, st, [term, [n, p.label]], wb.x + 16, L.termY(r), { mark: r === 2 ? p.accent : undefined, opacity: hyb * (m === 1 ? show(0.2 + r * 0.15) : 1) }))
         }
       }
       if (m === 1) {
         const lists: [string, number[], number][] = [
-          ["DENSE TOP 3", dense, 24],
-          ["SPARSE TOP 3", sparse, 450],
+          ["DENSE TOP 3", dense, L.lists[0]],
+          ["SPARSE TOP 3", sparse, L.lists[1]],
         ]
         lists.forEach(([title, ranked, x], k) => {
           const op = show(0.8 + k * 0.3)
-          text(ctx, p, st, title, x, 198, { opacity: op })
-          ranked.forEach((i, r) => chip(ctx, p, st, [names[i]!], x, 224 + r * 28, { mark: i === exact ? p.accent : undefined, opacity: op }))
+          text(ctx, p, st, title, x, L.listTitle, { opacity: op })
+          ranked.forEach((i, r) => chip(ctx, p, st, [names[i]!], x, L.listRow(r), { mark: i === exact ? p.accent : undefined, opacity: op }))
         })
         const f = show(1.5)
-        connector(ctx, p, st, { x: 96, y: 252 }, { x: 272, y: 252 }, { progress: f, opacity: f })
-        connector(ctx, p, st, { x: 446, y: 252 }, { x: 328, y: 252 }, { progress: f, opacity: f })
-        chip(ctx, p, st, ["RRF"], 300, 252, { align: "center", opacity: f })
-        connector(ctx, p, st, { x: 300, y: 266 }, { x: 300, y: 316 }, { axis: "y", progress: show(1.8), opacity: show(1.8) })
-        text(ctx, p, st, "FUSED TOP 3", 24, 334, { opacity: show(2) })
-        let x = 140
+        for (const [a, b] of L.rrfIn) connector(ctx, p, st, a, b, { progress: f, opacity: f })
+        chip(ctx, p, st, ["RRF"], L.rrf.x, L.rrf.y, { align: "center", opacity: f })
+        connector(ctx, p, st, L.rrfOut[0], L.rrfOut[1], { axis: "y", progress: show(1.8), opacity: show(1.8) })
+        // On phones the fused top 3 stack, centered under RRF; on desktop they run in a row after the title.
+        const align = L.phone ? "center" : undefined
+        text(ctx, p, st, "FUSED TOP 3", L.fusedTitle.x, L.fusedTitle.y, { align, opacity: show(2) })
+        let x = L.fusedX
         fused.forEach(([i, v], r) => {
           const parts: (string | [string, string])[] = [names[i]!, [v.toFixed(4), p.label]]
           if (i === exact) parts.push(["EXACT MATCH", p.glow])
-          x += chip(ctx, p, st, parts, x, 334, { mark: i === exact ? p.accent : undefined, opacity: show(2 + r * 0.1) }) + 8
+          const pos = L.fused(r, x)
+          x += chip(ctx, p, st, parts, pos.x, pos.y, { align, mark: i === exact ? p.accent : undefined, opacity: show(2 + r * 0.1) }) + 8
         })
       }
 
       const ident = cand.map((_, r) => r)
       const order = (n: number) => (n === 3 ? boosted : n === 4 ? mmr : ident)
       // The candidate list: Score boosting reorders it, MMR spreads its near-duplicates; dimmed under the document.
-      const listOp = m === 3 || m === 4 ? (s.prev < 3 ? z : 1) : m === 5 ? lerp(1, DIM, z) : 0
+      const listOp = m === 3 || m === 4 ? (s.prev < 3 ? z : 1) : m === 5 ? lerp(1, L.listUnderDoc, z) : 0
       if (listOp > 0) {
-        container(ctx, p, st, list, { title: "PREFETCH CANDIDATES", opacity: listOp })
+        container(ctx, p, st, L.list, { title: "PREFETCH CANDIDATES", opacity: listOp })
         const from = m === 4 && s.prev === 3 ? boosted : ident
         const to = m === 5 ? order(s.prev) : order(m)
         const go = m === 5 ? 1 : ease(show(m === 3 ? 1.4 : 1.6, 0.8))
         const kindsOn = m === 4 ? show(0.4) : m === 5 && s.prev === 4 ? 1 : 0
         cand.forEach((i, r) => {
-          const y = lerp(rowY(from.indexOf(r)), rowY(to.indexOf(r)), go)
+          const y = lerp(L.rowY(from.indexOf(r)), L.rowY(to.indexOf(r)), go)
           const up = m === 3 && go > 0.5 && boosted.indexOf(r) < r
           const v = m === 3 && go > 0.5 ? scoreOf(i) + boost[r]! : scoreOf(i)
-          chip(ctx, p, st, [names[i]!, [up ? `${v.toFixed(3)} ↑` : v.toFixed(3), p.label]], 236, y, { mark: kindsOn > 0.5 ? series(p, kinds[r]!) : undefined, opacity: listOp * (m === 5 && to.indexOf(r) === 0 ? 1 - z : 1) })
+          chip(ctx, p, st, [names[i]!, [up ? `${v.toFixed(3)} ↑` : v.toFixed(3), p.label]], L.rowX, y, { mark: kindsOn > 0.5 ? series(p, kinds[r]!) : undefined, opacity: listOp * (m === 5 && to.indexOf(r) === 0 ? 1 - z : 1) })
         })
         if (m === 3) {
-          chip(ctx, p, st, ["FORMULA", ["$score + exp_decay(updated_at)", p.label]], 420, 92, { opacity: show(0.8) })
-          text(ctx, p, st, "RECENT POINTS MOVE UP", 420, 124, { opacity: show(2.2) })
+          chip(ctx, p, st, ["FORMULA", ["$score + exp_decay(updated_at)", p.label]], L.note.x, L.note.y, { opacity: show(0.8) })
+          text(ctx, p, st, "RECENT POINTS MOVE UP", L.noteText.x, L.noteText.y, { opacity: show(2.2) })
         }
         if (m === 4) {
-          chip(ctx, p, st, ["MMR", ["DIVERSITY 0.5", p.label]], 420, 92, { opacity: show(1) })
-          text(ctx, p, st, "SAME COLOR: NEAR-DUPLICATES", 420, 124, { opacity: show(0.4) })
+          chip(ctx, p, st, ["MMR", ["DIVERSITY 0.5", p.label]], L.note.x, L.note.y, { opacity: show(1) })
+          text(ctx, p, st, "SAME COLOR: NEAR-DUPLICATES", L.noteText.x, L.noteText.y, { opacity: show(0.4) })
           const b = show(2.4)
           if (b > 0) {
             ctx.save()
             ctx.globalAlpha = b
             ctx.strokeStyle = p.bright
             ctx.setLineDash([3, 3])
-            ctx.strokeRect(228, rowY(0) - 18, 170, 116)
+            ctx.strokeRect(L.rowX - 8, L.rowY(0) - 18, 170, L.topH)
             ctx.restore()
-            text(ctx, p, st, "TOP 3", 420, rowY(1), { opacity: b })
+            text(ctx, p, st, "TOP 3", L.mmrTop, L.rowY(1), { opacity: b })
           }
         }
         // From the index to the list: a guide from the dimmed layers.
-        if (m >= 3) connector(ctx, p, st, { x: 176, y: 150 }, { x: 208, y: 150 }, { emphasis: "quiet", head: false, opacity: listOp * (m === 5 ? 0 : DIM) })
+        if (m >= 3) connector(ctx, p, st, L.guide[0], L.guide[1], { axis: L.guideAxis, emphasis: "quiet", head: false, opacity: listOp * (m === 5 ? 0 : DIM) })
       }
 
       // One document: the top candidate opens into its token vectors; each query token keeps its best match (max_sim).
       if (m === 5) {
-        const row: Box = { x: 230, y: rowY(0) - 12, w: 140, h: 24 }
-        const b = lerpBox(row, docBox, z)
+        const row: Box = { x: L.rowX - 6, y: L.rowY(0) - 12, w: 140, h: 24 }
+        const b = lerpBox(row, L.docBox, z)
         ctx.save()
         ctx.fillStyle = p.surface
         ctx.fillRect(b.x, b.y, b.w, b.h)
@@ -445,9 +576,8 @@ function makeScene(mode: Mode): CanvasScene<State> {
         container(ctx, p, st, b, { title: z > 0.9 ? `DOCUMENT ${names[cand[order(s.prev)[0]!]!]!}` : undefined })
         const tok = show(0)
         if (tok > 0) {
-          container(ctx, p, st, { x: 24, y: 24, w: 160, h: 330 }, { title: "QUERY", opacity: tok })
-          const qx = (k: number): Pt => ({ x: 104, y: 110 + k * 80 })
-          const dx = (k: number): Pt => ({ x: 262 + k * 60, y: 150 })
+          container(ctx, p, st, L.queryBox, { title: "QUERY", opacity: tok })
+          const { qx, dx } = L
           const vec = (c: Pt, a: number, op: number, vertical: boolean) => {
             for (let d = 0; d < 6; d++) {
               ctx.save()
@@ -457,9 +587,12 @@ function makeScene(mode: Mode): CanvasScene<State> {
               ctx.restore()
             }
           }
+          // Desktop: the document's tokens in a row, upright, their words under them in two staggered lines. Phones:
+          // one under another, lying down like the query's, each word after its vector.
           DOC.forEach((word, k) => {
-            vec(dx(k), k + 1, tok, true)
-            text(ctx, p, st, word.toUpperCase(), dx(k).x, 200 + (k % 2) * 16, { size: 10, align: "center", opacity: tok })
+            vec(dx(k), k + 1, tok, !L.phone)
+            if (L.phone) text(ctx, p, st, word.toUpperCase(), dx(k).x + 36, dx(k).y, { size: 10, opacity: tok })
+            else text(ctx, p, st, word.toUpperCase(), dx(k).x, 200 + (k % 2) * 16, { size: 10, align: "center", opacity: tok })
           })
           QUERY.forEach((word, k) => {
             vec(qx(k), BEST[k]! + 1, tok, false)
@@ -468,13 +601,15 @@ function makeScene(mode: Mode): CanvasScene<State> {
           QUERY.forEach((_, k) => {
             const a = qx(k)
             const d = dx(BEST[k]!)
-            connector(ctx, p, st, { x: a.x + 36, y: a.y }, { x: d.x, y: d.y + 36 }, { emphasis: "path", progress: show(0.6 + k * 0.4, 0.4), opacity: tok })
+            const end = L.phone ? { x: d.x - 36, y: d.y } : { x: d.x, y: d.y + 36 }
+            connector(ctx, p, st, { x: a.x + 36, y: a.y }, end, { emphasis: "path", progress: show(0.6 + k * 0.4, 0.4), opacity: tok })
           })
-          chip(ctx, p, st, ["MAX_SIM", ["SUM OF EACH QUERY TOKEN'S BEST MATCH", p.label]], 236, 320, { opacity: show(2) })
+          chip(ctx, p, st, ["MAX_SIM", ["SUM OF EACH QUERY TOKEN'S BEST MATCH", p.label]], L.maxSim.x, L.maxSim.y, { opacity: show(2) })
         }
       }
 
-      text(ctx, p, st, "VALUES ARE ILLUSTRATIVE", W - 8, H - 8, { size: 10, align: "right", opacity: 0.8 })
+      // The phone layout's height follows the frame's shape.
+      text(ctx, p, st, "VALUES ARE ILLUSTRATIVE", L.W - 8, (L.phone ? (L.W * s.h) / s.w : H) - 8, { size: 10, align: "right", opacity: 0.8 })
       ctx.restore()
     },
   }
@@ -501,7 +636,8 @@ export function SearchStage({ active }: { active: number }) {
   }, [setMode, active])
   return (
     <div role="img" aria-label={`${LABELS[active] ?? ""} Values are illustrative.`} className="w-[760px] max-w-full">
-      <DiagramFrame width={760} aspect="2 / 1">
+      {/* Portrait on phones, for the phone layout (responsiveness check, 2026-12-15: phone layout; labels 8–10px allowed on phones). */}
+      <DiagramFrame width={760} aspect="2 / 1" className="max-sm:aspect-[2/3]!">
         {/* Reduced motion draws one frame, so each tab gets its own canvas then. */}
         <SceneCanvas key={still ? active : "live"} scene={scene} />
       </DiagramFrame>

@@ -51,8 +51,6 @@ import { DiagramFrame } from "./frame"
 // (full copy pass, Dec 10): the alert chip carries the docs' condition, "MEMORY > 80%" then "> 5 MIN" (cluster-alerts, Memory
 // Overutilized: "above 80% of the allocation for more than 5 minutes"), and the metrics tab's label says the same.
 
-const W = 760
-const H = 380
 // (Meina, Dec 10, approved): the rest frame holds about 4 s on load; FeatureTabs' autoplayDelay on the page matches it,
 // so the first tab lights up as its layer builds.
 const REST = 3 // (Meina, Dec 10: a touch faster than 4 s) the rest frame's hold on first load, before the first tab's layer
@@ -66,24 +64,164 @@ type State = { w: number; h: number; p: Palette; still: boolean; mode: number; p
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
 const lerpBox = (a: Box, b: Box, k: number): Box => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: lerp(a.w, b.w, k), h: lerp(a.h, b.h, k) })
 
-// The infrastructure row.
-const infra = [0, 1, 2].map((i) => ({ x: 16 + i * 246, y: 272, w: 234, h: 96 }))
-// The cluster, its nodes and their zones.
-const cluster: Box = { x: 16, y: 96, w: 726, h: 136 }
-const nodeX = [300, 468, 636]
-const node = (i: number): Box => ({ x: nodeX[i]! - 70, y: 140, w: 140, h: 80 })
-const zoneBox = (i: number): Box => ({ x: nodeX[i]! - 82, y: 106, w: 164, h: 120 })
-// Shards A, B, C (0, 1, 2): each on its own node, its replica on another (N1: A, B; N2: B, C; N3: C, A).
-const slot = (n: number, k: number): Pt => ({ x: nodeX[n]! - 30 + k * 40, y: 182 })
-const primary = (sh: number) => slot(sh, 0)
-const replica = (sh: number) => slot((sh + 2) % 3, 1)
+// Where every part sits, in the layout's own box (W x H), scaled to the frame's width. Two layouts: the wide one, and a
+// portrait one for phones (responsiveness check, 2026-12-15: phone layout; labels 8–10px allowed on phones). The scene
+// picks the phone layout when its canvas is portrait, which the frame is below sm.
+type Layout = {
+  W: number
+  H: number
+  // The infrastructure row, and in each the owner's line, the first row of chips and the Qdrant Operator's chip (x is
+  // where the row of chips ended).
+  infra: Box[]
+  owner: (b: Box) => Pt
+  chips: (b: Box) => Pt
+  operator: (b: Box, i: number, x: number) => Pt
+  // The control plane's chip, and its links to Managed and Hybrid Cloud.
+  cp: Pt
+  cpLinks: [Pt, Pt][]
+  cpAxis: "x" | "y"
+  // The cluster, its nodes and their zones.
+  cluster: Box
+  nodeX: number[]
+  node: (i: number) => Box
+  zoneBox: (i: number) => Box
+  // Shards A, B, C (0, 1, 2): each on its own node, its replica on another (N1: A, B; N2: B, C; N3: C, A).
+  slot: (n: number, k: number) => Pt
+  // The collection's chips: the replication factor's after the collection's chip when replicationAfter (its x then
+  // comes from the collection chip's width), and where the shards leave from.
+  collection: Pt
+  replication: Pt
+  replicationAfter: boolean
+  zonesChip: Pt
+  shardsFrom: (collectionWidth: number) => Pt
+  // The zoom into shard A: the panel, the fallback shard, the payload chip, the tenants' row, the dedicated shard
+  // and the promotion's arrow.
+  panel: Box
+  fallback: Box
+  payload: Pt
+  tenantsRow: Pt
+  dedicated: Box
+  promote: [Pt, Pt]
+  // The metrics row: the Console, the chart's place in it, the nodes' lines to it, the alert's arrow and chips, and
+  // the endpoints' chip. The email chip follows the memory chip when emailAfter (its x then comes from that width).
+  dashboard: Box
+  inset: Box
+  metricFrom: (i: number) => Pt
+  metricTo: (i: number) => Pt
+  alertLink: [Pt, Pt]
+  memory: Pt
+  email: Pt
+  emailAfter: boolean
+  endpoints: Pt
+}
+
+// The wide layout: 760 x 380, the infrastructure along the bottom, the cluster above it, the metrics on top.
+const wideNodeX = [300, 468, 636]
+const wideCollection: Pt = { x: 28, y: 132 }
+const widePanel: Box = { x: 210, y: 10, w: 330, h: 218 }
+const wideDedicated: Box = { x: 600, y: 52, w: 140, h: 112 }
+const wideDashboard: Box = { x: 300, y: 6, w: 260, h: 84 }
+const wideCp: Pt = { x: 256, y: 246 }
+const wideInfra = [0, 1, 2].map((i) => ({ x: 16 + i * 246, y: 272, w: 234, h: 96 }))
+const wide: Layout = {
+  W: 760,
+  H: 380,
+  infra: wideInfra,
+  owner: (b) => ({ x: b.x + 12, y: b.y + 34 }),
+  chips: (b) => ({ x: b.x + 12, y: b.y + 58 }),
+  operator: (b) => ({ x: b.x + 12, y: b.y + 82 }),
+  cp: wideCp,
+  cpLinks: [wideInfra[0]!, wideInfra[1]!].map((to, i): [Pt, Pt] => [{ x: wideCp.x + (i === 0 ? -60 : 60), y: wideCp.y }, { x: to.x + to.w / 2, y: to.y }]),
+  cpAxis: "x",
+  cluster: { x: 16, y: 96, w: 726, h: 136 },
+  nodeX: wideNodeX,
+  node: (i) => ({ x: wideNodeX[i]! - 70, y: 140, w: 140, h: 80 }),
+  zoneBox: (i) => ({ x: wideNodeX[i]! - 82, y: 106, w: 164, h: 120 }),
+  slot: (n, k) => ({ x: wideNodeX[n]! - 30 + k * 40, y: 182 }),
+  collection: wideCollection,
+  replication: { x: wideCollection.x, y: 172 },
+  replicationAfter: false,
+  zonesChip: { x: wideCollection.x, y: 200 },
+  shardsFrom: () => ({ x: wideCollection.x + 4, y: wideCollection.y + 18 }),
+  panel: widePanel,
+  fallback: { x: 228, y: 52, w: 294, h: 112 },
+  payload: { x: 528, y: 30 },
+  tenantsRow: { x: 228, y: 190 },
+  dedicated: wideDedicated,
+  promote: [{ x: widePanel.x + widePanel.w, y: 108 }, { x: wideDedicated.x, y: 108 }],
+  dashboard: wideDashboard,
+  inset: { x: 312, y: 28, w: 236, h: 56 },
+  metricFrom: (i) => ({ x: wideNodeX[i]!, y: 140 }),
+  metricTo: (i) => ({ x: wideDashboard.x + 60 + i * 70, y: wideDashboard.y + wideDashboard.h }),
+  alertLink: [{ x: wideDashboard.x + wideDashboard.w, y: 48 }, { x: 582, y: 48 }],
+  memory: { x: 584, y: 34 },
+  email: { x: 584, y: 62 },
+  emailAfter: false,
+  endpoints: { x: wideCollection.x, y: 48 },
+}
+
+// The phone layout (responsiveness check, 2026-12-15: phone layout; labels 8–10px allowed on phones): 360 wide, so the
+// kit's labels draw at about 11px on a 390px phone, the same parts restacked top to bottom. The alert's chips, then
+// the Console, the endpoints' chip in the gap under it, the cluster (its chips under the nodes, so the metrics lines
+// leave the nodes' tops clear of every label), then Managed Cloud, the control plane's chip, Hybrid and Private Cloud,
+// one under the other, each owner on its title's line. The zoom into shard A covers the cluster, with the dedicated
+// shard above it.
+const phoneNodeX = [68, 180, 292]
+const phoneCollection: Pt = { x: 20, y: 362 }
+const phonePanel: Box = { x: 8, y: 160, w: 344, h: 186 }
+const phoneDedicated: Box = { x: 110, y: 10, w: 140, h: 104 }
+const phoneDashboard: Box = { x: 8, y: 50, w: 344, h: 104 }
+const phoneInfra = [
+  { x: 8, y: 422, w: 344, h: 90 },
+  { x: 8, y: 564, w: 344, h: 62 },
+  { x: 8, y: 634, w: 344, h: 62 },
+]
+const phoneCp: Pt = { x: 180, y: 538 }
+const phone: Layout = {
+  W: 360,
+  H: 704,
+  infra: phoneInfra,
+  owner: (b) => ({ x: b.x + 136, y: b.y + 14.5 }),
+  chips: (b) => ({ x: b.x + 12, y: b.y + 42 }),
+  // Managed Cloud's three clouds fill its first row, so its operator takes a second; Hybrid and Private Cloud's
+  // operator follows Kubernetes.
+  operator: (b, i, x) => (i === 0 ? { x: b.x + 12, y: b.y + 70 } : { x, y: b.y + 42 }),
+  cp: phoneCp,
+  cpLinks: [
+    [{ x: phoneCp.x - 50, y: phoneCp.y - 12 }, { x: phoneCp.x - 50, y: phoneInfra[0]!.y + phoneInfra[0]!.h }],
+    [{ x: phoneCp.x + 50, y: phoneCp.y + 12 }, { x: phoneCp.x + 50, y: phoneInfra[1]!.y }],
+  ],
+  cpAxis: "y",
+  cluster: { x: 8, y: 194, w: 344, h: 216 },
+  nodeX: phoneNodeX,
+  node: (i) => ({ x: phoneNodeX[i]! - 48, y: 256, w: 96, h: 80 }),
+  zoneBox: (i) => ({ x: phoneNodeX[i]! - 54, y: 222, w: 108, h: 120 }),
+  slot: (n, k) => ({ x: phoneNodeX[n]! - 30 + k * 40, y: 298 }),
+  collection: phoneCollection,
+  replication: { x: 0, y: phoneCollection.y },
+  replicationAfter: true,
+  zonesChip: { x: phoneCollection.x, y: 390 },
+  // From where the replication factor's chip shows later, beside the collection's.
+  shardsFrom: (cw) => ({ x: phoneCollection.x + cw + 6, y: phoneCollection.y - 9 }),
+  panel: phonePanel,
+  fallback: { x: phonePanel.x + 18, y: phonePanel.y + 40, w: 308, h: 100 },
+  payload: { x: phonePanel.x + phonePanel.w - 12, y: phonePanel.y + 20 },
+  tenantsRow: { x: phonePanel.x + 18, y: phonePanel.y + 162 },
+  dedicated: phoneDedicated,
+  promote: [{ x: 180, y: phonePanel.y }, { x: 180, y: phoneDedicated.y + phoneDedicated.h }],
+  dashboard: phoneDashboard,
+  inset: { x: 20, y: 72, w: 320, h: 76 },
+  // From each node's top, right of the zone's name, curving right of the cluster's name to the Console's bottom.
+  metricFrom: (i) => ({ x: phoneNodeX[i]! + 36, y: 256 }),
+  metricTo: (i) => ({ x: [250, 292, 334][i]!, y: phoneDashboard.y + phoneDashboard.h }),
+  alertLink: [{ x: 90, y: phoneDashboard.y }, { x: 90, y: 31 }],
+  memory: { x: 8, y: 18 },
+  email: { x: 0, y: 18 },
+  emailAfter: true,
+  endpoints: { x: 8, y: 174 },
+}
+export const inset: Box = wide.inset
 const LETTERS = ["A", "B", "C"]
-const collection: Pt = { x: 28, y: 132 }
-// The zoom into shard A, and the metrics row.
-const panel: Box = { x: 210, y: 10, w: 330, h: 218 }
-const dedicated: Box = { x: 600, y: 52, w: 140, h: 112 }
-export const inset: Box = { x: 312, y: 28, w: 236, h: 56 }
-const dashboard: Box = { x: 300, y: 6, w: 260, h: 84 }
 
 // Tenants in the fallback shard: tenant A (0) is the large one, mixed in with B, C and D.
 const tenants: number[] = Array.from({ length: 36 }, (_, i) => (i % 5 < 2 ? 0 : (i % 5) - 1))
@@ -109,7 +247,12 @@ function makeScene(mode: Mode): CanvasScene<State> {
       const show = (at: number, dur = 0.5) => clamp((e - at) / dur)
       // A layer's opacity: built in while it's the active tab's, dimmed once a later tab is.
       const layer = (l: number, at = 0) => (l < m ? DIM : l === m ? show(at) : 0)
-      const k = s.w / W
+      // The phone layout when the canvas is portrait (below sm), else the wide one.
+      const L = s.h > s.w ? phone : wide
+      const { infra, cluster, collection, panel, dedicated, dashboard } = L
+      const primary = (sh: number) => L.slot(sh, 0)
+      const replica = (sh: number) => L.slot((sh + 2) % 3, 1)
+      const k = s.w / L.W
       ctx.save()
       ctx.scale(k, k)
 
@@ -117,16 +260,18 @@ function makeScene(mode: Mode): CanvasScene<State> {
       const restOp = s.still || !s.first ? DIM + 0.2 : lerp(1, DIM + 0.2, clamp((t - REST) / 0.6))
       const titles = ["MANAGED CLOUD", "HYBRID CLOUD", "PRIVATE CLOUD"]
       const owners = ["QDRANT'S CLOUD ACCOUNT", "YOUR INFRASTRUCTURE", "YOUR INFRASTRUCTURE"]
-      const cp = { x: 256, y: 246 }
-      for (const to of [infra[0]!, infra[1]!])
-        connector(ctx, p, st, { x: cp.x + (to === infra[0] ? -60 : 60), y: cp.y }, { x: to.x + to.w / 2, y: to.y }, { axis: "x", dashed: true, head: false, opacity: restOp })
+      const cp = L.cp
+      for (const [a, b] of L.cpLinks) connector(ctx, p, st, a, b, { axis: L.cpAxis, dashed: true, head: false, opacity: restOp })
       chip(ctx, p, st, ["QDRANT CLOUD CONTROL PLANE"], cp.x, cp.y, { align: "center", opacity: restOp })
       infra.forEach((b, i) => {
         container(ctx, p, st, b, { title: titles[i], qdrant: i === 0, opacity: restOp })
-        text(ctx, p, st, owners[i]!, b.x + 12, b.y + 34, { color: p.label, opacity: restOp })
-        let x = b.x + 12
-        for (const name of i === 0 ? ["AWS", "GCP", "AZURE"] : ["KUBERNETES"]) x += chip(ctx, p, st, [name], x, b.y + 58, { opacity: restOp }) + 6
-        chip(ctx, p, st, ["QDRANT OPERATOR"], b.x + 12, b.y + 82, { opacity: restOp })
+        const owner = L.owner(b)
+        text(ctx, p, st, owners[i]!, owner.x, owner.y, { color: p.label, opacity: restOp })
+        const row = L.chips(b)
+        let x = row.x
+        for (const name of i === 0 ? ["AWS", "GCP", "AZURE"] : ["KUBERNETES"]) x += chip(ctx, p, st, [name], x, row.y, { opacity: restOp }) + 6
+        const op = L.operator(b, i, x)
+        chip(ctx, p, st, ["QDRANT OPERATOR"], op.x, op.y, { opacity: restOp })
       })
       container(ctx, p, st, cluster, { title: "QDRANT CLUSTER", opacity: m === 2 ? DIM : 1 })
 
@@ -134,8 +279,8 @@ function makeScene(mode: Mode): CanvasScene<State> {
       const zoneOp = layer(1)
       const zoneDown = m === 1 && e > 3
       if (zoneOp > 0) {
-        ;[0, 1, 2].forEach((i) => zone(ctx, p, st, zoneBox(i), `ZONE ${LETTERS[i]}`, zoneOp * (i === 1 && zoneDown ? 0.45 : 1)))
-        chip(ctx, p, st, ["ZONES IN ONE REGION"], collection.x, 200, { opacity: zoneOp })
+        ;[0, 1, 2].forEach((i) => zone(ctx, p, st, L.zoneBox(i), `ZONE ${LETTERS[i]}`, zoneOp * (i === 1 && zoneDown ? 0.45 : 1)))
+        chip(ctx, p, st, ["ZONES IN ONE REGION"], L.zonesChip.x, L.zonesChip.y, { opacity: zoneOp })
       }
 
       // Sharding and replication (0): the nodes, then shards A, B and C leaving the collection for their nodes, then a
@@ -144,19 +289,23 @@ function makeScene(mode: Mode): CanvasScene<State> {
       const nodesOp = m === 0 ? show(0) : m === 2 ? DIM : m > 0 ? 1 : 0
       const down = (m === 0 && e > 3.4) || zoneDown
       const collOp = layer(0)
+      // The collection chip's width, measured by drawing it: the phone layout places the next chip and the shards by it.
+      let collW = 0
       if (collOp > 0) {
-        chip(ctx, p, st, ["COLLECTION"], collection.x, collection.y, { opacity: collOp })
-        chip(ctx, p, st, ["REPLICATION FACTOR 2"], collection.x, 172, { opacity: layer(0, 1.6) })
+        collW = chip(ctx, p, st, ["COLLECTION"], collection.x, collection.y, { opacity: collOp })
+        const rx = L.replicationAfter ? collection.x + collW + 6 : L.replication.x
+        chip(ctx, p, st, ["REPLICATION FACTOR 2"], rx, L.replication.y, { opacity: layer(0, 1.6) })
       }
       if (nodesOp > 0) {
         ;[0, 1, 2].forEach((i) => {
           const off = i === 1 && down
-          container(ctx, p, st, node(i), { title: `NODE ${i + 1}`, opacity: nodesOp * (off ? 0.4 : 1) })
-          if (off) icon(ctx, p, "cross", node(i).x + node(i).w - 14, node(i).y + 14, { size: 14, color: p.dim, opacity: nodesOp })
+          const nb = L.node(i)
+          container(ctx, p, st, nb, { title: `NODE ${i + 1}`, opacity: nodesOp * (off ? 0.4 : 1) })
+          if (off) icon(ctx, p, "cross", nb.x + nb.w - 14, nb.y + 14, { size: 14, color: p.dim, opacity: nodesOp })
         })
         const go = m === 0 ? ease(show(0.4, 1)) : 1
         const copy = m === 0 ? ease(show(1.6, 1)) : 1
-        const from = { x: collection.x + 4, y: collection.y + 18 }
+        const from = L.shardsFrom(collW)
         for (let sh = 0; sh < 3; sh++) {
           const a = primary(sh)
           const onDown = (n: number) => down && n === 1
@@ -192,12 +341,12 @@ function makeScene(mode: Mode): CanvasScene<State> {
           const moved = Math.round(largeCount * ease(show(2.6, 1.4)))
           let left = moved
           const shared: PointBar[] = tenants.filter((tn) => tn !== 0 || left-- <= 0)
-          segment(ctx, p, st, { x: 228, y: 52, w: 294, h: 112 }, shared, { title: "FALLBACK SHARD", perRow: 12, opacity: inner })
-          chip(ctx, p, st, ["PAYLOAD: group_id"], 528, 30, { align: "right", opacity: inner })
-          let x = 228
+          segment(ctx, p, st, L.fallback, shared, { title: "FALLBACK SHARD", perRow: 12, opacity: inner })
+          chip(ctx, p, st, ["PAYLOAD: group_id"], L.payload.x, L.payload.y, { align: "right", opacity: inner })
+          let x = L.tenantsRow.x
           for (const [i, name] of ["TENANTS", "A", "B", "C", "D"].entries())
-            x += chip(ctx, p, st, [name], x, 190, { mark: i ? series(p, i - 1) : undefined, opacity: inner }) + 6
-          // The dedicated shard the large tenant is promoted to, beside the zoomed shard.
+            x += chip(ctx, p, st, [name], x, L.tenantsRow.y, { mark: i ? series(p, i - 1) : undefined, opacity: inner }) + 6
+          // The dedicated shard the large tenant is promoted to, beside the zoomed shard (above it on phones).
           const dOp = inner * show(2.2)
           if (dOp > 0) {
             ctx.save()
@@ -207,7 +356,7 @@ function makeScene(mode: Mode): CanvasScene<State> {
             ctx.fill()
             ctx.restore()
             segment(ctx, p, st, dedicated, Array<PointBar>(moved).fill(0), { title: "DEDICATED SHARD", perRow: 6, opacity: dOp })
-            const pts = connector(ctx, p, st, { x: panel.x + panel.w, y: 108 }, { x: dedicated.x, y: 108 }, { emphasis: "path", progress: show(2.4, 0.4), opacity: dOp })
+            const pts = connector(ctx, p, st, L.promote[0], L.promote[1], { emphasis: "path", progress: show(2.4, 0.4), opacity: dOp })
             if (show(2.6) > 0) edgeLabel(ctx, p, st, pts, "PROMOTE", { opacity: dOp * show(2.6) })
           }
         }
@@ -218,14 +367,12 @@ function makeScene(mode: Mode): CanvasScene<State> {
       const metOp = m === 3 ? show(s.prev === 2 ? 0.4 : 0) : 0
       if (metOp > 0) {
         const lines = show(s.prev === 2 ? 0.6 : 0.2, 0.8)
-        nodeX.forEach((cx, i) =>
-          connector(ctx, p, st, { x: cx, y: 140 }, { x: dashboard.x + 60 + i * 70, y: dashboard.y + dashboard.h }, { axis: "y", progress: lines, opacity: metOp, t })
-        )
+        L.nodeX.forEach((_, i) => connector(ctx, p, st, L.metricFrom(i), L.metricTo(i), { axis: "y", progress: lines, opacity: metOp, t }))
         container(ctx, p, st, dashboard, { title: "QDRANT CLOUD CONSOLE", opacity: metOp })
-        connector(ctx, p, st, { x: dashboard.x + dashboard.w, y: 48 }, { x: 582, y: 48 }, { opacity: metOp * show(1.2) })
-        chip(ctx, p, st, ["MEMORY > 80%", ["> 5 MIN", p.label]], 584, 34, { opacity: metOp * show(1.2) })
-        chip(ctx, p, st, ["EMAIL: ACCOUNT OWNER"], 584, 62, { opacity: metOp * show(1.4) })
-        chip(ctx, p, st, ["OPENMETRICS ENDPOINTS"], collection.x, 48, { opacity: metOp })
+        connector(ctx, p, st, L.alertLink[0], L.alertLink[1], { opacity: metOp * show(1.2) })
+        const memW = chip(ctx, p, st, ["MEMORY > 80%", ["> 5 MIN", p.label]], L.memory.x, L.memory.y, { opacity: metOp * show(1.2) })
+        chip(ctx, p, st, ["EMAIL: ACCOUNT OWNER"], L.emailAfter ? L.memory.x + memW + 6 : L.email.x, L.email.y, { opacity: metOp * show(1.4) })
+        chip(ctx, p, st, ["OPENMETRICS ENDPOINTS"], L.endpoints.x, L.endpoints.y, { opacity: metOp })
       }
       ctx.restore()
     },
@@ -257,13 +404,19 @@ export function DeployStage({ active }: { active: number }) {
   const still = useReducedMotion()
   const frame = React.useRef<HTMLDivElement>(null)
   const [scale, setScale] = React.useState(inset.w / 880)
+  // The phone layout when the frame is portrait (below sm), as the scene picks it; the chart follows its place.
+  const [L, setLayout] = React.useState<Layout>(wide)
   React.useEffect(() => {
     setMode(active)
   }, [setMode, active])
   React.useLayoutEffect(() => {
     const el = frame.current
     if (!el) return
-    const fit = () => setScale((el.clientWidth / W) * (inset.w / 880))
+    const fit = () => {
+      const next = el.clientHeight > el.clientWidth ? phone : wide
+      setLayout(next)
+      setScale((el.clientWidth / next.W) * (next.inset.w / 880))
+    }
     fit()
     const observer = new ResizeObserver(fit)
     observer.observe(el)
@@ -274,14 +427,16 @@ export function DeployStage({ active }: { active: number }) {
     // (Neil, Dec 11, proposal for the design lead): "use red sparingly", red to teal on this stage. Qdrant's parts keep the
     // key-mark role (the kit's accent), drawn in the themed teal (--web-tone-teal-fg: 400 on dark, 600 on light) here only.
     <div ref={frame} role="img" aria-label={`${LABELS[active] ?? ""} ${BASE}`} className="w-[760px] max-w-full" style={{ "--web-scene-accent": "var(--web-tone-teal-fg)" } as React.CSSProperties}>
-      <DiagramFrame width={760} aspect="2 / 1">
+      {/* Portrait on phones, for the phone layout (responsiveness check, 2026-12-15: phone layout; labels 8–10px allowed
+          on phones). */}
+      <DiagramFrame width={760} aspect="2 / 1" className="max-sm:aspect-[360/704]!">
         {/* Reduced motion draws one frame, so each tab gets its own canvas then. */}
         <SceneCanvas key={still ? active : "live"} scene={scene} />
         <div
           aria-hidden
           inert
           className="absolute overflow-hidden transition-opacity duration-500 motion-reduce:transition-none"
-          style={{ left: pct(inset.x, W), top: pct(inset.y, H), width: pct(inset.w, W), height: pct(inset.h, H), opacity: active === 3 ? 1 : 0, transitionDelay: active === 3 ? "600ms" : "0ms" }}
+          style={{ left: pct(L.inset.x, L.W), top: pct(L.inset.y, L.H), width: pct(L.inset.w, L.W), height: pct(L.inset.h, L.H), opacity: active === 3 ? 1 : 0, transitionDelay: active === 3 ? "600ms" : "0ms" }}
         >
           <div data-context="product" style={{ width: 880, transform: `scale(${scale})`, transformOrigin: "top left" }}>
             <ProductPart>

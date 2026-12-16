@@ -36,7 +36,9 @@ export function RagEvaluationGuidePage() {
         benefits={ragGuideForm.benefits}
         form={ragGuideForm.form}
       />
+      {/* The diagram as wide as the form above it, on the form's columns (2026-12-15). */}
       <FeatureRows
+        split="form"
         rows={[
           {
             title: ragGuideAbout.title,

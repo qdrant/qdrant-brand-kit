@@ -60,7 +60,11 @@ const scene: CanvasScene<State> = {
   draw: (ctx, s, t, _pointer, { width, height }) => {
     ctx.clearRect(0, 0, width, height)
     const { p } = s
-    const R = Math.min(width * 0.62, 300)
+    // At most as big as keeps the client's label 16px inside the top edge: the globe sits on the bottom, so on a wide
+    // card (one column, about 600px) it rose until the card's top cut CLIENT REQUEST (responsiveness check,
+    // 2026-12-15). The client is 35 degrees south, so it sits R * (1 - sin 35) above the globe's center line.
+    const clientLift = 1 - Math.sin((35 * Math.PI) / 180)
+    const R = Math.min(width * 0.62, 300, (height - LIFT - 12 - 16) / clientLift)
     const cx = width / 2
     const cy = height - LIFT - R
     const yaw = Math.sin(t * 0.18) * 0.22
