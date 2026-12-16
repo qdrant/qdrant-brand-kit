@@ -20,6 +20,7 @@
   },
   "exports": {
     "./app": "./app.tsx",
+    "./part": "./part.tsx",
     "./screens": "./screens.tsx",
     "./console/*": "./console/*.tsx",
     "./web-ui/*": "./web-ui/*.tsx",
