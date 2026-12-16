@@ -151,7 +151,9 @@ export function FeatureRows({ header, rows, start = "media-right", closing, clos
             <div key={row.title || i} id={row.id} className="grid scroll-mt-24 grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-(--web-split-gap)">
               {single ? (
                 <div className={cn("flex flex-col items-start gap-8 lg:max-w-lg", mediaLeft ? "lg:order-2 lg:justify-self-end" : "")}>
-                  <SectionHeader kicker={row.tag} title={row.title} description={row.text} cell={false} />
+                  {/* Its paragraph is 16px, the size of the paragraphs under it (its points), so the row reads in one
+                      text size (design lead, 2026-12-15; the 18px lead until then). */}
+                  <SectionHeader kicker={row.tag} title={row.title} description={row.text} cell={false} size="body" />
                   <FeaturePoints points={row.points} className="w-full" />
                   {row.link && (
                     <LinkButton href={row.link.href} variant="secondary">

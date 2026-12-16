@@ -22,6 +22,9 @@ export type Feature = {
   points?: { label?: string; text: string; icon?: string }[]
   // In a grid, take the whole row (a closing card under the others).
   wide?: boolean
+  // In a grid of cards, sit on the page instead of a card, its text aligned with the section's heading (design lead,
+  // 2026-12-15, Hybrid Cloud's Cloud Console row over its three cards).
+  plain?: boolean
   // The title itself links here, for a card the site links by its title alone, with no link text (2026-11-26).
   href?: string
   // More than one link, in a row under the text (a demo's Live Demo, GitHub and post, 2026-11-26).

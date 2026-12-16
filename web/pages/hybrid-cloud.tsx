@@ -45,11 +45,15 @@ export function HybridCloudPage() {
           kicker: hybridFeatures.kicker,
           title: hybridFeatures.title,
           description: hybridFeatures.description,
+          // The paragraph on the right of the heading (design lead, 2026-12-15).
+          layout: "split",
         }}
         items={[
           {
             ...hybridFeatures.large,
             wide: true,
+            // On the page, not a card (design lead, 2026-12-15).
+            plain: true,
             visual: <HybridConsoleCard />,
           },
           ...hybridFeatures.small,
@@ -82,6 +86,8 @@ export function HybridCloudPage() {
           title: hybridSteps.title,
           description: hybridSetup.description,
           action: hybridSetup.secondary,
+          // The paragraph and the button on the right of the heading (design lead, 2026-12-15).
+          layout: "split",
         }}
         // Proposal (PMM, 2026-12-09): icons in place of 01, 02, 03, as the FPO design registry's icon flow does.
         steps={hybridSteps.steps.map((step, i) => ({ ...step, icon: ["MonitorCog", "Terminal", "Boxes"][i] }))}

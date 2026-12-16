@@ -89,8 +89,12 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
         </Slider>
       </Section>
     )
+  // Two cards sit beside the heading from lg, the heading in the left half and the cards in the right, their tops
+  // aligned, so the section balances instead of leaving the right half empty (design lead, 2026-12-15, Hybrid Cloud's
+  // customers).
+  const beside = layout === "cards" && items.length === 2 && Boolean(header)
   return (
-    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className} innerClassName="flex flex-col gap-(--qd-layout-heading-to-content-min)">
+    <Section theme={theme} surface={surface} pattern={pattern} cardPattern={cardPattern} spacing="compact" id={id} className={className} innerClassName={beside ? "grid items-start gap-(--qd-layout-heading-to-content-min) lg:grid-cols-2 lg:gap-x-(--web-split-gap)" : "flex flex-col gap-(--qd-layout-heading-to-content-min)"}>
       {header && (
         <SectionHeader kicker={header.kicker} title={header.title} description={header.description} layout="stacked" />
       )}
@@ -148,7 +152,10 @@ export function Stats({ layout = "cells", header, items, theme, surface, pattern
               : // Proposal (PMM, 2026-12-09): three cards fill the row instead of leaving a fourth column empty.
                 items.length === 3
                 ? "lg:grid-cols-3"
-                : "lg:grid-cols-4"
+                : // Two cards, beside the heading: two across.
+                  items.length === 2
+                  ? "lg:grid-cols-2"
+                  : "lg:grid-cols-4"
           )}
         >
           {items.map((item) => {
