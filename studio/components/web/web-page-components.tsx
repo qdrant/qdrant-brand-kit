@@ -74,6 +74,10 @@ export const webPageComponents: Record<string, Page> = {
     () => import("@qdrant/web/pages/security-incidents"),
     (m) => m.SecurityIncidentsPage
   ),
+  "not-found": lazy(
+    () => import("@qdrant/web/pages/not-found"),
+    (m) => m.NotFoundPage
+  ),
   "security-incident": lazy(
     () => import("@qdrant/web/pages/security-incident"),
     (m) => m.SecurityIncidentPage

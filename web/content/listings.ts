@@ -423,6 +423,8 @@ export const releasePost = {
 
 export const notFoundPage = {
   code: "404",
+  // How to fly the dust 404's rocket (2026-12-16; new copy, to be checked).
+  hint: "Move the pointer to fly.",
   title: "Oops! We can't find the page you were looking for.",
   help: [
     "Looking for documentation? Start at the ",

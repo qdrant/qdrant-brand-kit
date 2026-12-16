@@ -336,6 +336,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "not-found": [
+    { version: "1.3", date: "2026-12-16", changes: ["The 404 is drawn in the dust pattern, with a rocket (Lucide's) that follows the pointer and parts the dust; with no pointer it flies through the 404 on its own. Picked by the design lead from five small games.", "A hint under it, how to fly.", "The page's stars show behind the whole section.", "The help line at 16px, the body size (18px before)."] },
     { version: "1.2", date: "2026-11-26", changes: ["The title at the page heading's size, like every page's H1, instead of the section heading's."] },
     { version: "1.1", date: "2026-11-22", changes: ["The 404 no longer sits over the starfield.", "Links in the help line are indigo instead of the text color."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
