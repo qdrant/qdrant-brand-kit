@@ -7,11 +7,6 @@ import type { Feature } from "./sections"
 import { singleNodeHref } from "./single-node-benchmark"
 import type { Link } from "./site"
 
-export const conceptNote = {
-  tag: "Concept",
-  text: "Benchmarks page concept for the proposal.",
-}
-
 export const benchmarksHeader = {
   title: "Vector Search Benchmarks",
 }

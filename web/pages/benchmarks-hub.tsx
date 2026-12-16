@@ -4,7 +4,6 @@ import {
   benchmarksFaq,
   benchmarksHeader,
   closingCta,
-  conceptNote,
   datasets,
   featured,
   logGroups,
@@ -12,7 +11,6 @@ import {
 import { singleNodeIndexing, singleNodeLatency } from "../content/single-node-benchmark"
 import { footer, menus, navActions } from "../content/site"
 import { AnchorNav } from "../sections/anchor-nav"
-import { AnnouncementBar } from "../sections/announcement-bar"
 import { Cta } from "../sections/cta"
 import { Faq } from "../sections/faq"
 import { FeatureGrid } from "../sections/feature-grid"
@@ -28,6 +26,7 @@ import { Page } from "../lib/page"
 // reworked 2026-12-08 after the product marketing lead's call with the Head of Growth: one featured benchmark above the fold (its setup, then each
 // headline result as a tab that switches the chart), the log by date right under it (each entry opens the same
 // summary), datasets and tooling as a plain list, the method in the FAQ. No Serverless benchmark for now.
+// No "Concept" bar above the menu, here or on the report (design lead, 2026-12-15).
 // Copy in content/benchmarks-hub.ts, charts in visuals/benchmarks-hub.tsx, the report in pages/benchmark-report.tsx.
 export function BenchmarksHubPage() {
   // For launch the featured benchmark is the ANN report (proposal, PMM 2026-12-15). The OpenSearch benchmark comes back
@@ -39,7 +38,6 @@ export function BenchmarksHubPage() {
   ]
   return (
     <Page>
-      <AnnouncementBar {...conceptNote} />
       <Navbar menus={menus} {...navActions} />
       <PageHeader layout="simple" {...benchmarksHeader} />
       {/* Phones skip the anchor nav so the featured chart shows on landing (proposal, PMM 2026-12-15, a benchmark engineer's review). */}

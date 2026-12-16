@@ -1,8 +1,7 @@
-import { conceptNote, report as opensearchReport } from "../content/benchmarks-hub"
+import { report as opensearchReport } from "../content/benchmarks-hub"
 import type { ProseBlock } from "../content/listings"
 import { singleNodeReport } from "../content/single-node-benchmark"
 import { footer, menus, navActions } from "../content/site"
-import { AnnouncementBar } from "../sections/announcement-bar"
 import { Article } from "../sections/article"
 import { Footer } from "../sections/footer"
 import { Navbar } from "../sections/navbar"
@@ -27,7 +26,6 @@ export function BenchmarkReportPage({ id = "single-node" }: { id?: ReportId }) {
   const blocks = report.blocks.map((b): ProseBlock => (b.type === "figure" && b.id && charts[b.id] ? { ...b, visual: charts[b.id] } : b))
   return (
     <Page>
-      <AnnouncementBar {...conceptNote} />
       <Navbar menus={menus} {...navActions} />
       <Article
         title={report.title}
