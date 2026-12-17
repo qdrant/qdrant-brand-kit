@@ -111,6 +111,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "code-showcase": [
+    { version: "1.9", date: "2026-12-17", changes: ["Code in Rust, Go, Java and C# takes the syntax colors (web/lib/code.tsx), picked from the tab's label or file name, like Python and TypeScript; plain text until then."] },
     { version: "1.8", date: "2026-12-09", changes: ["When the copy falls back to a hidden field, keyboard focus goes back to the copy button (the review, 2026-12-09)."] },
     { version: "1.7", date: "2026-12-05", changes: ["A tray's band at the text color's 1% on dark instead of 2.5%, about the cards' color, so the tray and what it holds read as one container (design lead, 2026-12-05).", "Code shows every character as typed, with no ligatures (design lead, 2026-12-05)."] },
     { version: "1.6", date: "2026-12-04", changes: ["Once copied, the copy button's check is teal, the sign of success, like every check on the site (design lead, 2026-12-04)."] },

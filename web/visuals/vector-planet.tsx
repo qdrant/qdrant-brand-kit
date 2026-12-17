@@ -308,7 +308,8 @@ export function VectorPlanet({ className }: { className?: string }) {
         "relative aspect-[4/3] w-[37rem] max-w-full [--web-scene-bg:transparent] lg:-my-12 lg:w-[calc(100%+clamp(0px,(100vw-1200px)/2-24px,112px))] lg:max-w-none"
       }
     >
-      <SceneCanvas scene={scene} />
+      {/* It's the hero's main visual, in view as the page opens: it starts at once (eager, 2026-12-17). */}
+      <SceneCanvas scene={scene} eager />
     </div>
   )
 }

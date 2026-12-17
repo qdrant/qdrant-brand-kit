@@ -245,7 +245,8 @@ export function runLoop(
 // Scenes on a website page start once the page has loaded and the browser is idle, so their setup and first frames
 // don't compete with loading the page, and fade in when they do (qdrant.tech's port: about 15% less script time
 // while loading its home on a slowed phone, 2026-12-16). A slow third-party script holding the load event back makes
-// them wait 4s at most. runLoop still decides when a started scene draws: only on screen, in a visible tab.
+// them wait 4s at most. runLoop still decides when a started scene draws: only on screen, in a visible tab. A page's
+// main visual in view as it opens doesn't wait (SceneCanvas's eager, the home hero's planet, 2026-12-17).
 let loaded: Promise<void> | null = null
 const pageLoaded = () =>
   (loaded ??= new Promise<void>((resolve) => {
