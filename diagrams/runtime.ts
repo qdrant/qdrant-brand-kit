@@ -135,10 +135,23 @@ export function runLoop(
   let visible = false
   let raf = 0
 
+  // The scene's clock stops while it doesn't draw (off screen, a hidden tab): any gap between frames over 250ms is
+  // taken out of the time it sees, so it carries on where it stopped. Counting that time, a scene easing toward a
+  // time-based target raced to catch up on its return: the home planet spun several times after a scroll back up
+  // (qdrant.tech's port, KIT-PENDING, 2026-12-16).
+  let paused = 0
+  let last = -1
+  const clock = (now: number) => {
+    const t = (now - start) / 1000
+    if (last >= 0 && t - last > 0.25) paused += t - last - 1 / 60
+    last = t
+    return t - paused
+  }
+
   const draw = (now: number) => {
     raf = 0
     if (!ready) return
-    loop.frame(reduce ? 12 : (now - start) / 1000, pointer)
+    loop.frame(reduce ? 12 : clock(now), pointer)
     if (loop.animate && !reduce && visible && !document.hidden)
       raf = requestAnimationFrame(draw)
   }
@@ -226,6 +239,46 @@ export function runLoop(
     host.removeEventListener("pointerleave", leave)
     host.removeEventListener("click", click)
     document.removeEventListener("visibilitychange", request)
+  }
+}
+
+// Scenes on a website page start once the page has loaded and the browser is idle, so their setup and first frames
+// don't compete with loading the page, and fade in when they do (qdrant.tech's port: about 15% less script time
+// while loading its home on a slowed phone, 2026-12-16). A slow third-party script holding the load event back makes
+// them wait 4s at most. runLoop still decides when a started scene draws: only on screen, in a visible tab.
+let loaded: Promise<void> | null = null
+const pageLoaded = () =>
+  (loaded ??= new Promise<void>((resolve) => {
+    const idle = () =>
+      "requestIdleCallback" in window
+        ? requestIdleCallback(() => resolve(), { timeout: 1000 })
+        : setTimeout(resolve, 200)
+    if (document.readyState === "complete") idle()
+    else {
+      addEventListener("load", idle, { once: true })
+      setTimeout(resolve, 4000)
+    }
+  }))
+
+// Calls start() once the page has loaded (pageLoaded), fading the canvas in from there (at once for reduced motion),
+// and marks it data-live. Returns the cleanup, which also cancels a start still waiting.
+export function afterLoad(canvas: HTMLCanvasElement, start: () => () => void) {
+  let stop: (() => void) | null = null
+  let cancelled = false
+  const fade = !matchMedia("(prefers-reduced-motion: reduce)").matches
+  if (fade && !canvas.dataset.live) canvas.style.opacity = "0"
+  void pageLoaded().then(() => {
+    if (cancelled) return
+    stop = start()
+    canvas.dataset.live = ""
+    if (fade) {
+      canvas.style.transition = "opacity 400ms ease-out"
+      requestAnimationFrame(() => (canvas.style.opacity = ""))
+    }
+  })
+  return () => {
+    cancelled = true
+    stop?.()
   }
 }
 

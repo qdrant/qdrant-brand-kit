@@ -70,7 +70,11 @@ function CursorFrame() {
           : null
       // A link stretched over its card (data-stretched) opens the whole card, so the frame wraps the card, as it does a
       // card that is a link (2026-12-15).
-      const found = hit?.matches("[data-stretched]") ? (hit.closest<HTMLElement>(".web-plate-link") ?? hit) : hit
+      // A field drawn around its input (an input group: the border on the wrapper, an icon beside the input) is wrapped
+      // whole, so the frame doesn't sit inside the field's border (qdrant.tech's port, KIT-PENDING, 2026-12-16; it
+      // marks its own fields data-field).
+      const field = hit?.matches("input, select, textarea") ? hit.closest<HTMLElement>('[data-slot="input-group"], [data-field]') : null
+      const found = field ?? (hit?.matches("[data-stretched]") ? (hit.closest<HTMLElement>(".web-plate-link") ?? hit) : hit)
       // Only the page's own elements.
       const target =
         found && root?.contains(found) && !found.closest("[aria-hidden='true']")

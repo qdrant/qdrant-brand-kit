@@ -230,6 +230,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "feature-tabs": [
+    { version: "1.15", date: "2026-12-16", changes: ["An item's id is its tab's anchor: a link to it (/qdrant-vector-database/#filtering) opens that tab and scrolls to the section, on load and when the hash changes. The home's links to the engine page's tabs went nowhere."] },
     { version: "1.14", date: "2026-12-15", changes: ["With a stage (a visual that keeps its own width), the active tab's text sits beside it from xl instead of lg, and above it below: at 1024px the text column shrank to a word a line. From 1280px nothing changes."] },
     { version: "1.13", date: "2026-12-15", changes: ["Proposal (PMM, the benchmarks page): `facts` sit under the tabs and the media on every width instead of between the heading and the tabs, so the chart is the first thing under the heading.", "The vertical and stack layouts honor the header's own `layout`, so a header button can sit under the title instead of beside it."] },
     { version: "1.12", date: "2026-12-14", changes: ["Proposal (PMM, the benchmarks page): `facts`, a row of hairline cells between the heading and the tabs, like a report's setup. Vertical layout only.", "Proposal (PMM): `spacing=\"compact\"`, 80px above and below, for a section that opens a dense page."] },

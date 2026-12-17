@@ -113,6 +113,24 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
     setHeld(true)
     setTab(i)
   }
+  // A link to an item's id (/qdrant-vector-database/#filtering) opens its tab and scrolls to the section, on load and
+  // when the address's hash changes. The id is on the tab as data-anchor, not as a DOM id, so the browser doesn't jump
+  // to the tab itself (KIT-PENDING in qdrant.tech's port, 2026-12-16).
+  React.useEffect(() => {
+    const open = (smooth: boolean) => {
+      const hash = decodeURIComponent(window.location.hash.slice(1))
+      const i = hash ? items.findIndex((item) => item.id === hash) : -1
+      if (i < 0) return
+      setHeld(true)
+      setTab(i)
+      const tab = document.querySelector(`[data-anchor="${CSS.escape(hash)}"]`)
+      tab?.closest("section")?.scrollIntoView({ block: "start", behavior: smooth && !still ? "smooth" : "auto" })
+    }
+    open(false)
+    const changed = () => open(true)
+    window.addEventListener("hashchange", changed)
+    return () => window.removeEventListener("hashchange", changed)
+  }, [items, still])
   // The progress line always fills from left to right, 1px (design lead, 2026-12-15; a countdown that shrank was an
   // option from 2026-12-11).
   const bar = "web-tab-progress"
@@ -191,6 +209,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                   key={item.title}
                   type="button"
                   role="tab"
+                  data-anchor={item.id}
                   aria-selected={on}
                   aria-controls={panelId}
                   tabIndex={on ? 0 : -1}
@@ -252,7 +271,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
             {items.map((item, i) => {
               const on = i === active
               return (
-                <button key={item.title} type="button" role="tab" aria-selected={on} aria-controls={panelId} tabIndex={on ? 0 : -1} onClick={() => setActive(i)} className={cn(tabClass(on), "relative overflow-hidden")}>
+                <button key={item.title} type="button" role="tab" data-anchor={item.id} aria-selected={on} aria-controls={panelId} tabIndex={on ? 0 : -1} onClick={() => setActive(i)} className={cn(tabClass(on), "relative overflow-hidden")}>
                   {item.tag ?? item.title}
                   {on && playing && <span key={active} aria-hidden className={cn(bar, "absolute inset-x-0 bottom-0 mt-0")} style={{ animationDuration: `${autoplay}ms` }} />}
                 </button>
@@ -296,6 +315,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                   key={item.title}
                   type="button"
                   role="tab"
+                  data-anchor={item.id}
                   aria-selected={on}
                   onClick={() => setActive(i)}
                   className={tabClass(on)}
@@ -339,6 +359,7 @@ export function FeatureTabs({ header, items, layout = "vertical", visual, autopl
                 <button
                   type="button"
                   role="tab"
+                  data-anchor={item.id}
                   aria-selected={on}
                   onClick={() => setActive(i)}
                   className="flex w-full flex-col gap-2 py-3.5 pl-6 text-left outline-none focus-visible:underline"
