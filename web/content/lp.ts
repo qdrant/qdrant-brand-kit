@@ -1924,7 +1924,7 @@ export const lpPages: LpPageContent[] = [
     "seoTitle": "Run Hybrid Search Beyond Elasticsearch Limits | Qdrant",
     "hero": {
       "title": "Run Hybrid Search Beyond Elasticsearch Limits",
-      "description": "Qdrant fuses vector, keyword and filtered search inside the query, in Rust, with vectors compressed in RAM. Start with a free cluster, no credit card."
+      "description": "Qdrant fuses vector, keyword and filtered search inside the query, in Rust, with vectors compressed in RAM. Start with a free cluster."
     },
     "sections": [
       {
@@ -2018,7 +2018,7 @@ export const lpPages: LpPageContent[] = [
       "items": [
         {
           "question": "How do I get started with Qdrant Cloud?",
-          "answer": "A free cluster has one node with 1 GB of RAM and needs no credit card."
+          "answer": "Sign up, add a credit card on the Billing Details screen, and create a free cluster with one node and 1 GB of RAM. Free clusters stay free."
         },
         {
           "question": "Does Qdrant support keyword search on metadata fields, the way Elasticsearch does?",
@@ -2044,7 +2044,7 @@ export const lpPages: LpPageContent[] = [
     "seoTitle": "Rust-Powered Vector Database Beyond LanceDB | Qdrant",
     "hero": {
       "title": "Rust-Powered Vector Database Beyond LanceDB",
-      "description": "Hybrid search fully integrated, filters applied inside the graph, and vector search you deploy anywhere as a served engine. Start with a free cluster, no credit card."
+      "description": "Hybrid search fully integrated, filters applied inside the graph, and vector search you deploy anywhere as a served engine. Start with a free cluster."
     },
     "sections": [
       {
@@ -2138,7 +2138,7 @@ export const lpPages: LpPageContent[] = [
       "items": [
         {
           "question": "How do I get started with Qdrant Cloud?",
-          "answer": "A free cluster has one node with 1 GB of RAM and needs no credit card."
+          "answer": "Sign up, add a credit card on the Billing Details screen, and create a free cluster with one node and 1 GB of RAM. Free clusters stay free."
         },
         {
           "question": "How do I move my Lance tables over?",
@@ -2164,7 +2164,7 @@ export const lpPages: LpPageContent[] = [
     "seoTitle": "Qdrant vs Turbopuffer | Qdrant",
     "hero": {
       "title": "Qdrant vs Turbopuffer",
-      "description": "Low-latency vector search and AI retrieval with metadata filtering inside the query, on a cluster that stays warm. Start with a free cluster, no credit card."
+      "description": "Low-latency vector search and AI retrieval with metadata filtering inside the query, on a cluster that stays warm. Start with a free cluster."
     },
     "sections": [
       {
@@ -2258,7 +2258,7 @@ export const lpPages: LpPageContent[] = [
       "items": [
         {
           "question": "How do I get started with Qdrant Cloud?",
-          "answer": "A free cluster has one node with 1 GB of RAM and needs no credit card."
+          "answer": "Sign up, add a credit card on the Billing Details screen, and create a free cluster with one node and 1 GB of RAM. Free clusters stay free."
         },
         {
           "question": "Does latency change after a collection sits idle?",
