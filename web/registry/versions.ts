@@ -28,6 +28,9 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.1", date: "2026-11-22", changes: ["When sticky, it can stop under a bar above it (--web-sticky-top) instead of at the very top.", "A click on a tab scrolls to its part with an ease, stopping just under the nav, and the tabs don't follow the scroll on the way."] },
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
+  "cookie-consent": [
+    { version: "1.0", date: "2026-12-16", changes: ["New: the cookie consent banner and its preference center, with the site's OneTrust copy. The kit's design for what OneTrust shows on qdrant.tech."] },
+  ],
   "announcement-bar": [
     { version: "1.4", date: "2026-12-16", changes: ["The link is as wide as its words instead of the whole bar, so the cursor frame wraps the text on hover.", "The tag fills the line's box, so its number sits on the text's center and the text and the link share one baseline (the tag sat 1px low, pushing the text below the link's line).", "The tag on the icon tile's indigo tint, edge and light instead of an outline badge, its text in indigo's text step, so the version stands out."] },
     { version: "1.3", date: "2026-12-01", changes: ["The announcement bar's tag takes the version's place in its text, so the number shows once."] },
