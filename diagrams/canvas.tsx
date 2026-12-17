@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 
 import {
+  afterLoad,
   readPalette,
   runLoop,
   type CanvasScene,
@@ -33,7 +34,8 @@ export function SceneCanvas<S>({
     if (!canvas || !ctx) return
     let state: S | null = null
     let size: Size = { width: 0, height: 0, dpr: 1 }
-    return runLoop(
+    // It starts once the page has loaded (afterLoad), fading in.
+    return afterLoad(canvas, () => runLoop(
       canvas,
       {
         animate: scene.animate ?? true,
@@ -48,7 +50,7 @@ export function SceneCanvas<S>({
         },
       },
       read
-    )
+    ))
   }, [scene, read])
 
   return (

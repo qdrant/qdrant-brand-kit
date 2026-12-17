@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react"
 import { cn } from "@qdrant/design-system/lib/utils"
 import {
   SceneCanvas as DiagramCanvas,
+  afterLoad,
   alpha,
   readPalette as readDiagramPalette,
   rgb,
@@ -133,61 +134,8 @@ export function SceneShader({
   useEffect(() => {
     const canvas = ref.current
     if (!canvas) return
-    let live: (() => void) | null = null
-    let wanted = false
-
-    const start = () => {
-      if (live || !wanted) return
-      const gl =
-        contexts.get(canvas) ??
-        canvas.getContext("webgl2", { antialias: false, alpha: false })
-      if (!gl) return
-      contexts.set(canvas, gl)
-      if (gl.isContextLost()) {
-        // It continues on webglcontextrestored.
-        try {
-          loseContext.get(canvas)?.restoreContext()
-        } catch {
-          // Lost by the browser, not by us: it can't be restored here.
-        }
-        return
-      }
-      if (!loseContext.has(canvas)) {
-        const ext = gl.getExtension("WEBGL_lose_context")
-        if (ext) loseContext.set(canvas, ext)
-      }
-      live = mount(gl, canvas, fragment, colors)
-    }
-    const end = () => {
-      live?.()
-      live = null
-      // Only a context this canvas already has: asking for one here would create it.
-      const gl = contexts.get(canvas)
-      if (gl && !gl.isContextLost()) loseContext.get(canvas)?.loseContext()
-    }
-    const lost = (event: Event) => {
-      event.preventDefault() // so the context can be restored later
-      live?.()
-      live = null
-    }
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        wanted = entry?.isIntersecting ?? false
-        if (wanted) start()
-        else end()
-      },
-      { rootMargin: "200px" }
-    )
-    canvas.addEventListener("webglcontextlost", lost)
-    canvas.addEventListener("webglcontextrestored", start)
-    near.observe(canvas)
-    return () => {
-      near.disconnect()
-      wanted = false
-      end()
-      canvas.removeEventListener("webglcontextlost", lost)
-      canvas.removeEventListener("webglcontextrestored", start)
-    }
+    // It starts once the page has loaded (afterLoad), fading in.
+    return afterLoad(canvas, () => watchShader(canvas, fragment, colors))
   }, [fragment, colors])
 
   return (
@@ -200,6 +148,65 @@ export function SceneShader({
       )}
     />
   )
+}
+
+// Holds a context while the canvas is on screen or near it, and gives it back when it scrolls away.
+function watchShader(canvas: HTMLCanvasElement, fragment: string, colors: readonly PaletteKey[]) {
+  let live: (() => void) | null = null
+  let wanted = false
+
+  const start = () => {
+    if (live || !wanted) return
+    const gl =
+      contexts.get(canvas) ??
+      canvas.getContext("webgl2", { antialias: false, alpha: false })
+    if (!gl) return
+    contexts.set(canvas, gl)
+    if (gl.isContextLost()) {
+      // It continues on webglcontextrestored.
+      try {
+        loseContext.get(canvas)?.restoreContext()
+      } catch {
+        // Lost by the browser, not by us: it can't be restored here.
+      }
+      return
+    }
+    if (!loseContext.has(canvas)) {
+      const ext = gl.getExtension("WEBGL_lose_context")
+      if (ext) loseContext.set(canvas, ext)
+    }
+    live = mount(gl, canvas, fragment, colors)
+  }
+  const end = () => {
+    live?.()
+    live = null
+    // Only a context this canvas already has: asking for one here would create it.
+    const gl = contexts.get(canvas)
+    if (gl && !gl.isContextLost()) loseContext.get(canvas)?.loseContext()
+  }
+  const lost = (event: Event) => {
+    event.preventDefault() // so the context can be restored later
+    live?.()
+    live = null
+  }
+  const near = new IntersectionObserver(
+    ([entry]) => {
+      wanted = entry?.isIntersecting ?? false
+      if (wanted) start()
+      else end()
+    },
+    { rootMargin: "200px" }
+  )
+  canvas.addEventListener("webglcontextlost", lost)
+  canvas.addEventListener("webglcontextrestored", start)
+  near.observe(canvas)
+  return () => {
+    near.disconnect()
+    wanted = false
+    end()
+    canvas.removeEventListener("webglcontextlost", lost)
+    canvas.removeEventListener("webglcontextrestored", start)
+  }
 }
 
 const contexts = new WeakMap<HTMLCanvasElement, WebGL2RenderingContext>()
