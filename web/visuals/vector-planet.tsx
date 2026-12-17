@@ -1,6 +1,7 @@
 "use client"
 
 import { SceneCanvas, alpha, rgb, type CanvasScene, type Palette, type Pointer } from "./scene"
+import { DustPainter } from "../patterns/explorations/dust"
 import { rng } from "@qdrant/diagrams/rand"
 import { TAU, isDark, prefersStill } from "@qdrant/diagrams/lib"
 
@@ -10,10 +11,12 @@ import { TAU, isDark, prefersStill } from "@qdrant/diagrams/lib"
 // in a ring of particles with a gap, tilted toward the viewer and rolled across the view, inner ones orbiting faster; the planet hides the ring behind it, and the
 // ring's shadow crosses the planet. The planet turns slowly and leans toward the pointer.
 // Under the pointer, the planet's 5 nearest hexagons grow a little and brighten, and settle back when it moves on or
-// leaves; that's the only hover effect (design lead, 2026-12-15). The page's cursor frame marks the pointer. Until that
-// day a query searched around the pointer: lines out to the nearest points with rings around them (and their tag, the
-// nearest one's id, score and vector, until earlier that day), and the dust ring's particles were found too, but they
-// orbit under a still pointer, so what was found there changed without end. The ring has no hover effect.
+// leaves (design lead, 2026-12-15). The page's cursor frame marks the pointer. Until that day a query searched around
+// the pointer: lines out to the nearest points with rings around them (and their tag, the nearest one's id, score and
+// vector, until earlier that day).
+// The ring takes the dust patterns' spider (patterns/explorations/dust.ts; design lead, 2026-12-16; no hover effect on
+// the ring 2026-12-15): its brighter lit particles are vectors the pointer can pick, the picked one held at the pointer
+// with three legs out to particles around it, and the cursor frame shows its vector.
 // With no hover (a touch screen) or at a phone's width, nothing answers the pointer: the planet and its ring alone.
 
 const NS = 1000 // points on the sphere
@@ -97,6 +100,8 @@ type State = {
   still: boolean
   // No hover, or a phone's width: nothing answers the pointer (2026-12-01).
   noHover: boolean
+  // The spider on the ring's particles (patterns/explorations/dust.ts; design lead, 2026-12-16).
+  dust: DustPainter
 }
 
 function setup({ width: w, height: h }: { width: number; height: number }, p: Palette): State {
@@ -153,6 +158,7 @@ function setup({ width: w, height: h }: { width: number; height: number }, p: Pa
     last: -1,
     still: prefersStill(),
     noHover: typeof window !== "undefined" && window.matchMedia("(hover: none), (max-width: 767px)").matches,
+    dust: new DustPainter(),
   }
 }
 
@@ -248,17 +254,22 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
   // The ring's particles, in a few shades: hidden behind the planet, dark in its shadow.
   const shades = 6
   const ringPaths = Array.from({ length: shades * 2 }, () => new Path2D())
+  s.dust.begin()
   for (let j = 0; j < NR; j++) {
     const r = s.ring[j * 4]!
     const a = s.ring[j * 4 + 1]! + (t * 0.2) / Math.pow(r, 1.5) // inner particles orbit faster
     orientBy(ringTurn, r * Math.cos(a), s.ring[j * 4 + 2]!, r * Math.sin(a), v)
-    const x = cx + v[0] * R
-    const y = cy - v[1] * R
-    if (v[2] < 0 && v[0] * v[0] + v[1] * v[1] < 1) continue
+    // Pinned by the pointer (dust.ts): held at the pointer instead of orbiting on.
+    const pin = s.dust.pin(j)
+    const x = pin ? pin[0] : cx + v[0] * R
+    const y = pin ? pin[1] : cy - v[1] * R
+    if (!pin && v[2] < 0 && v[0] * v[0] + v[1] * v[1] < 1) continue
     const pl = v[0] * LIGHT[0] + v[1] * LIGHT[1] + v[2] * LIGHT[2]
     const shadow =
       pl < 0 && (v[0] - pl * LIGHT[0]) ** 2 + (v[1] - pl * LIGHT[1]) ** 2 + (v[2] - pl * LIGHT[2]) ** 2 < 1 ? 0.1 : 1
     const wgt = s.ring[j * 4 + 3]!
+    // The brighter lit particles are vectors the pointer can pick, as the dust's are.
+    if (wgt > 0.5 && shadow === 1) s.dust.pick(x, y, j)
     const strength = Math.min(1, shadow * (0.32 + 0.68 * wgt))
     const shade = Math.min(shades - 1, Math.floor(strength * shades))
     const size = (1.3 + 1.6 * wgt) / 2
@@ -270,6 +281,8 @@ function draw(ctx: CanvasRenderingContext2D, s: State, t: number, pointer: Point
     ctx.fillStyle = css(color, (shade + 0.5) / shades)
     ctx.fill(path)
   })
+  // The spider: the pointer picks a ring particle and walks its legs out to the particles around it.
+  s.dust.spider(ctx, { x: pointer.x, y: pointer.y, inside: pointer.inside && !s.noHover, t, ink: p.star, indigo: p["series-1"], still: s.still })
 
   // The hexagons under the pointer: its nearest few, only while it's over the planet itself (not its ring). They grow
   // and brighten as they're found, and settle back when they're not (drawn with the next frame's points).
