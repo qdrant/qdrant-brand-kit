@@ -13,6 +13,8 @@
     "tokens:check": "node primitives/build.mjs --check",
     "diagrams": "node diagrams/build.mjs",
     "diagrams:check": "node diagrams/build.mjs --check",
+    "code-block": "node brand-components/code-block/build.mjs",
+    "code-block:check": "node brand-components/code-block/build.mjs --check",
     "review:web": "node review/web/review.mjs",
     "logo-ink": "node web/scripts/logo-ink.mjs",
     "logo-ink:check": "node web/scripts/logo-ink.mjs --check",
