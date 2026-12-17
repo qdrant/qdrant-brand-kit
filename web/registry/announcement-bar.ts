@@ -13,7 +13,7 @@ export const announcementBar = defineSection<AnnouncementBarProps>({
     {
       id: "release",
       name: "Release",
-      description: "The news with its version as a mono tag, and a link. The whole bar is the link.",
+      description: "The news with its version as a mono tag, and a link. The line is the link, as wide as its words.",
       props: announcement,
     },
     {
@@ -35,14 +35,14 @@ export const announcementBar = defineSection<AnnouncementBarProps>({
       "The version shows once: when the text names the tag (Qdrant 1.20), the tag takes its place in the line; otherwise it leads it (design lead, 2026-12-01).",
     ],
     anatomy: [
-      { part: "Tag", note: "Optional. Mono, in an outline badge: a version number or a one-word label. In the text where the text names it, before it otherwise." },
+      { part: "Tag", note: "Optional. A version number or a one-word label, in a badge on the icon tile's indigo tint so it stands out. In the text where the text names it, before it otherwise." },
       { part: "Text", note: "The news, in the text color." },
       { part: "Link", note: "In primary/text with an arrow that nudges on hover." },
     ],
     props: [
       { name: "tag", type: "string", note: "Short mono label before the text." },
       { name: "text", type: "string", note: "The news. Required." },
-      { name: "link", type: "{ label, href }", note: "Makes the whole bar a link." },
+      { name: "link", type: "{ label, href }", note: "Makes the line a link, as wide as its words." },
     ],
   },
   fields: [

@@ -122,6 +122,9 @@ export const menus: Menu[] = [
           { label: "Security", href: "/security/", icon: "Lock" },
           { label: "Trust Center", href: "https://qdrant.to/trust-center", icon: "BadgeCheck" },
           { label: "Bug Bounty", href: "/security/bug-bounty-program/", icon: "Bug" },
+          // The security advisories, linked from the new design's menu so the page isn't orphaned (design lead,
+          // 2026-12-16; the old design's header linked it).
+          { label: "Security Incidents", href: "/security/incidents/", icon: "ShieldExclamationPoint" },
         ],
       },
     ],

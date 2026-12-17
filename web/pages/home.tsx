@@ -27,5 +27,6 @@ export function HomePage() {
   // and no dust pattern behind it: pointing at the planet's ring shows a vector in the page's cursor frame instead.
   // The closing call to action is the Cta's secondary version, the dust pattern the hero had behind it, on the home
   // only (design lead, 2026-12-15); every other page closes with the dust planet.
-  return <HomeRelaunchPage heroVisual="planet" heroPattern="" ctaBackdrop="dust" />
+  // The announcement bar above the navbar, to show the team (design lead, 2026-12-16).
+  return <HomeRelaunchPage heroVisual="planet" heroPattern="" ctaBackdrop="dust" announcementBar />
 }
