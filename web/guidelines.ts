@@ -125,9 +125,9 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/lib/type.tsx",
       },
       {
-        title: "A customer story's title keeps 18px",
-        text: "On the Customers page, a story card's title is 18px in Regular, one step off the heading scale and one weight under the headings, so the customer's logo above it leads; 16px in the list view. It's the website's one heading off the scale, marked data-heading-scale=\"kept\" so review:web lets it through.",
-        decided: "Design lead, 2026-12-05 (Regular) and 2026-12-09 (kept at 18px)",
+        title: "A customer story's title reads as a paragraph",
+        text: "On the Customers page, a story card's title is set like a paragraph: 16px in Regular, at the paragraph's line height and in its color (text.secondary, muted-foreground), turning indigo on hover, so the customer's logo above it leads; the same in the list view. It's the website's one heading off the scale, marked data-heading-scale=\"kept\" so review:web lets it through. 18px in the text color until 2026-12-16.",
+        decided: "Design lead, 2026-12-05 (Regular), 2026-12-09 (kept at 18px) and 2026-12-16 (16px in the paragraph color)",
         source: "web/sections/filterable-index.tsx, review/web/review.mjs",
       },
       {
@@ -408,6 +408,12 @@ export const guidelines: GuidelineGroup[] = [
         source: "web/sections/changelog.tsx",
       },
       {
+        title: "A directory's filters fold, and its sort sits by the count",
+        text: "A directory's filter groups start folded, each one row with its name and a chevron, so the filters stay out of the way until a reader opens one; a group with options on shows how many beside its name. A directory that can be sorted names the sort in use in a small menu in the results' toolbar, right of the count, and a choice closes it (the pattern on most directories, and easier to find than qdrant.tech's select in the filter column under \"-- Select Sort --\"). The first sort is the default; sorting by a filter group follows that group's option order, so sizes run small to large, with items that lack it last. Below lg the sort leads the Filters sheet, folded like a group with the one in use beside its name.",
+        decided: "Design lead, 2026-12-16",
+        source: "web/sections/filterable-index.tsx, web/content/customers.ts (sorts)",
+      },
+      {
         title: "A count names what it counts",
         text: "A result count says what it counts, in the page's word: 50 stories on Customers, demos on Demo, results where nothing better fits. A field keeps its short label (Email), a switch its own (Metric).",
         decided: "Design lead, 2026-12-09",
@@ -561,9 +567,9 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Results' logos count their ink",
-        text: "In the customers' results (cells, cards and the slider), each logo covers about the same area, about 2,600 px², and a logo with more ink than most is a little smaller: its ink (how much of its box is filled, measured from its one-color file) counts at half weight, so a solid wordmark like Dust's doesn't look louder than Tripadvisor's or HubSpot's at the same height. The typical wordmark stays about 28px tall, between 16 and 32px, in a 32px slot so the figures under the logos line up. Equal heights (28px) until 2026-12-15; a full ink correction was shown and not chosen, as it shrank the solid logos too far.",
+        text: "In the customers' results (cells, cards and the slider) and the customer stories' cards (Customers, from 2026-12-16; area only at 1,000 px² until then), each logo covers about the same area, about 2,600 px², and a logo with more ink than most is a little smaller: its ink (how much of its box is filled, measured from its one-color file) counts at half weight, so a solid wordmark like Dust's doesn't look louder than Tripadvisor's or HubSpot's at the same height. The typical wordmark stays about 28px tall, between 16 and 32px, in a 32px slot so the figures under the logos line up. A wordmark that still reads louder, all capitals or tall, heavy letters that fill their box, which the ink measure can't see, gets a hand trim in the logo library (`scale`, design lead, 2026-12-16): &AI 70%, Kakao 75%, and Aracor, Kairos, nyris, QA.tech, SayOne and Xaver 80%. Equal heights (28px) until 2026-12-15; a full ink correction was shown and not chosen, as it shrank the solid logos too far.",
         decided: "Design lead, 2026-12-15",
-        source: "web/lib/customer-logo.tsx (optical), web/scripts/logo-ink.mjs, web/sections/stats.tsx",
+        source: "web/lib/customer-logo.tsx (optical, CARD_LOGO), web/content/customer-logos.ts (scale), web/scripts/logo-ink.mjs, web/sections/stats.tsx, web/sections/filterable-index.tsx",
       },
       {
         title: "A list's mark is sized to its text",

@@ -40,6 +40,8 @@ export function CustomersPage() {
         groups={customerDirectory.groups}
         searchPlaceholder={customerDirectory.searchPlaceholder}
         clearLabel={customerDirectory.clearLabel}
+        sortLabel={customerDirectory.sortLabel}
+        sorts={customerDirectory.sorts}
         countLabel={["story", "stories"]}
         items={customerDirectory.items}
       />

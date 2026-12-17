@@ -22,11 +22,16 @@ import { ASSETS } from "./assets"
 // sqrt(area / (ratio x sqrt(ink / 0.35))): ink is how much of the logo's box is filled (customer-logo-ink.ts, measured
 // by web/scripts/logo-ink.mjs), 0.35 a typical wordmark's, and its square root counts half its weight, as a full
 // correction shrinks a solid logo too far. Between 16px (the logo rule's floor) and `max`.
+// A customer's logo on a card (the results and the customer stories): about 2,600 px² with its ink at half weight, so
+// the typical wordmark is about 28px tall, in a 32px slot (design lead, 2026-12-15; the stories' cards from 2026-12-16).
+export const CARD_LOGO = { area: 2600, max: 32 }
+
 export function opticalHeight(id: string, { area, max }: { area: number; max: number }) {
   const logo = byId.get(id)
   if (!logo) return max
   const density = Math.sqrt((customerLogoInk[id] ?? 0.35) / 0.35)
-  return Math.round(Math.min(max, Math.max(16, Math.sqrt(area / ((logo.width / logo.height) * density)))))
+  // A logo's hand trim (`scale`) applies before the limits, so a logo past the slot still comes down.
+  return Math.round(Math.min(max, Math.max(16, Math.sqrt(area / ((logo.width / logo.height) * density)) * (logo.scale ?? 1))))
 }
 
 export type CustomerLogoVersion = "color" | "light" | "dark" | "mono"

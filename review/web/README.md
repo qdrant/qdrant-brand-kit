@@ -44,7 +44,7 @@ What the checks leave out, on purpose:
 - **Section padding**: the navbar, bars (the announcement bar, the anchor nav), the hero (its own spacing) and the footer's bottom; and the sides the website's rules set apart (`measure.mjs`, `exemptTop` and `exemptBottom`): cards right under the hero, a section opening with its title cell, the results and the lead quote as one section, a call to action with a graphic and the footer after it, and a side marked `data-padding-top="close"` or `data-padding-bottom="close"`, like the blog's featured post and all posts ("The blog's posts read as one listing").
 - **Link color**: buttons, the navbar, menus and the footer (they keep their own hover), whole-card links, `.web-link-quiet` titles, and links in product screens.
 - **Headings**: headings inside product screens (`data-context="product"`), which follow the product's scale.
-- **Headings**: a heading marked `data-heading-scale="kept"`, a size the design lead keeps off the scale on purpose (the customer stories' 18px titles, 2026-12-09).
+- **Headings**: a heading marked `data-heading-scale="kept"`, a size the design lead keeps off the scale on purpose (the customer stories' titles, set like a paragraph at 16px, 2026-12-16).
 - **Contrast**: text in `aria-hidden` illustrations and in SVG or canvas. Text in product screens is measured and marked as such.
 
 ## What the checks can't judge

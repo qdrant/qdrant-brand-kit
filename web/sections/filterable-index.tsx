@@ -1,19 +1,28 @@
 "use client"
 
 import * as React from "react"
-import { ChevronLeft, ChevronRight, Info, LayoutGrid, List, Search } from "lucide-react"
+import { ChevronDown, ChevronLeft, ChevronRight, Info, LayoutGrid, List, Search } from "lucide-react"
 
 import { Button } from "@qdrant/design-system/components/ui/button"
 import { Checkbox } from "@qdrant/design-system/components/ui/checkbox"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@qdrant/design-system/components/ui/collapsible"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@qdrant/design-system/components/ui/dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@qdrant/design-system/components/ui/dropdown-menu"
+import { RadioGroup, RadioGroupItem } from "@qdrant/design-system/components/ui/radio-group"
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@qdrant/design-system/components/ui/sheet"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@qdrant/design-system/components/ui/input-group"
 import { cn } from "@qdrant/design-system/lib/utils"
 
 import { customerLogos } from "../content/customer-logos"
-import type { DirectoryItem, FacetGroup } from "../content/listings"
+import type { DirectoryItem, FacetGroup, SortOption } from "../content/listings"
 import { ASSETS } from "../lib/assets"
-import { CustomerLogo } from "../lib/customer-logo"
+import { CARD_LOGO, CustomerLogo } from "../lib/customer-logo"
 import { HeroChart, HeroStat } from "../lib/hero-graph"
 import { LinkButton } from "../lib/link-button"
 import { MonoImage } from "../lib/mono-image"
@@ -24,14 +33,6 @@ import type { HeaderProps } from "../lib/section-props"
 import { heading, type } from "../lib/type"
 import { tabClass, tabListClass } from "../lib/tabs"
 import { useTabRow } from "../lib/use-tab-row"
-
-// A customer's logo in a card, at an even optical size in a 32px row (design lead, 2026-12-05, like the integrations'
-// logos): about the same area each, so a wide wordmark is shorter than a squarer mark; between 14 and 32px tall.
-function logoHeight(id: string) {
-  const data = customerLogos.find((l) => l.id === id)
-  const ratio = data ? data.width / data.height : 4
-  return Math.round(Math.min(32, Math.max(14, Math.sqrt(1000 / ratio))))
-}
 
 export type FilterableIndexProps = SectionProps & {
   // grid: the results start as cards; the reader can switch to a list.
@@ -47,6 +48,10 @@ export type FilterableIndexProps = SectionProps & {
   // 2026-12-09: a count names what it counts; "results" until then), and what shows when nothing matches.
   countLabel?: [string, string]
   emptyText?: string
+  // Optional ways to order the results (design lead, 2026-12-16): the first is the default. From lg a menu in the
+  // toolbar, by the count, names the one in use; below lg they lead the Filters sheet.
+  sortLabel?: string
+  sorts?: SortOption[]
   items: DirectoryItem[]
 }
 
@@ -64,6 +69,8 @@ export function FilterableIndex({
   clearLabel = "Clear",
   countLabel = ["result", "results"],
   emptyText = "No results",
+  sortLabel = "Sort by",
+  sorts,
   items,
   theme,
   surface,
@@ -76,6 +83,8 @@ export function FilterableIndex({
   const [selected, setSelected] = React.useState<Selection>({})
   const [query, setQuery] = React.useState("")
   const [view, setView] = React.useState<"grid" | "list">("grid")
+  const [sort, setSort] = React.useState(sorts?.[0]?.id)
+  const sortOption = sorts?.find((s) => s.id === sort)
   // The entry whose summary is open (proposal, PMM 2026-12-08).
   const [opened, setOpened] = React.useState<DirectoryItem | null>(null)
 
@@ -89,10 +98,27 @@ export function FilterableIndex({
     })
   }, [items, query, selected])
 
-  const shown = results
+  // The results in the chosen order: by name, or by a group's option order, then by name; items without the facet last.
+  const shown = React.useMemo(() => {
+    if (!sortOption) return results
+    const sign = sortOption.order === "desc" ? -1 : 1
+    const byName = (a: DirectoryItem, b: DirectoryItem) => a.name.localeCompare(b.name, "en", { sensitivity: "base" })
+    if (sortOption.by === "name") return [...results].sort((a, b) => sign * byName(a, b))
+    const order = groups.find((g) => g.id === sortOption.by)?.options ?? []
+    const rank = (item: DirectoryItem) => {
+      const i = order.indexOf(item.facets[sortOption.by]?.[0] ?? "")
+      return i < 0 ? Infinity : i
+    }
+    return [...results].sort((a, b) => {
+      const ra = rank(a)
+      const rb = rank(b)
+      if (ra !== rb) return ra === Infinity ? 1 : rb === Infinity ? -1 : sign * (ra - rb)
+      return byName(a, b)
+    })
+  }, [results, sortOption, groups])
   // The open summary steps through the entries the filters show, in their order, and wraps around (product marketing lead,
   // 2026-12-08).
-  const browsable = results.filter((item) => item.detail)
+  const browsable = shown.filter((item) => item.detail)
   const at = opened ? browsable.findIndex((item) => item.href === opened.href) : -1
   const step = (by: number) => {
     if (at < 0 || browsable.length < 2) return
@@ -111,29 +137,73 @@ export function FilterableIndex({
     setQuery("")
   }
 
+  // A group folds to one row, its name and how many of its options are on (design lead, 2026-12-16: the filters stay out
+  // of the way until a reader opens a group, as on qdrant.tech; every group was open until then).
+  const groupRow = (label: string, on: React.ReactNode, children: React.ReactNode, key: string) => (
+    <Collapsible key={key} className="border-t border-(--web-line)">
+      <CollapsibleTrigger
+        className={cn(
+          type.small,
+          "group flex w-full cursor-pointer items-center gap-2 py-4 text-left font-medium text-foreground outline-none hover:text-(--web-link) focus-visible:text-(--web-link)"
+        )}
+      >
+        <span className="flex-1">{label}</span>
+        {on}
+        <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-[panel-open]:rotate-180" />
+      </CollapsibleTrigger>
+      <CollapsibleContent className="pb-5">{children}</CollapsibleContent>
+    </Collapsible>
+  )
+
   // The filter groups: in the column beside the results from lg, and in the Filters sheet below it.
-  const filterGroups = groups.map((group) => (
-    <fieldset key={group.id} className="flex flex-col gap-3 border-t border-(--web-line) py-5">
-      <legend className="contents">
-        <span className={cn(type.small, "font-medium text-foreground")}>{group.label}</span>
-      </legend>
-      <ul className="flex flex-col gap-2.5">
-        {group.options.map((option) => {
-          const checked = selected[group.id]?.includes(option) ?? false
-          const count = items.filter((item) => item.facets[group.id]?.includes(option)).length
-          return (
-            <li key={option}>
-              <label className={cn(type.small, "flex cursor-pointer items-center gap-2.5 hover:text-foreground", checked && "text-foreground")}>
-                <Checkbox checked={checked} onCheckedChange={(on) => toggle(group.id, option, on === true)} />
-                <span className="flex-1">{option}</span>
-                <span className="font-mono text-xs tabular-nums">{count}</span>
+  const filterGroups = groups.map((group) => {
+    const on = selected[group.id]?.length ?? 0
+    return groupRow(
+      group.label,
+      on > 0 && (
+        <span className="rounded-full bg-foreground/10 px-1.5 font-mono text-xs text-foreground tabular-nums" aria-label={`${on} on`}>
+          {on}
+        </span>
+      ),
+      <fieldset>
+        <legend className="sr-only">{group.label}</legend>
+        <ul className="flex flex-col gap-2.5">
+          {group.options.map((option) => {
+            const checked = selected[group.id]?.includes(option) ?? false
+            const count = items.filter((item) => item.facets[group.id]?.includes(option)).length
+            return (
+              <li key={option}>
+                <label className={cn(type.small, "flex cursor-pointer items-center gap-2.5 hover:text-foreground", checked && "text-foreground")}>
+                  <Checkbox checked={checked} onCheckedChange={(on) => toggle(group.id, option, on === true)} />
+                  <span className="flex-1">{option}</span>
+                  <span className="font-mono text-xs tabular-nums">{count}</span>
+                </label>
+              </li>
+            )
+          })}
+        </ul>
+      </fieldset>,
+      group.id
+    )
+  })
+
+  // Below lg the sort leads the Filters sheet, folded like a group, with the one in use beside its name.
+  const sortGroup =
+    sorts && sortOption
+      ? groupRow(
+          sortLabel,
+          <span className="font-normal text-muted-foreground">{sortOption.label}</span>,
+          <RadioGroup value={sort} onValueChange={(v) => setSort(v as string)} aria-label={sortLabel} className="gap-2.5">
+            {sorts.map((s) => (
+              <label key={s.id} className={cn(type.small, "flex cursor-pointer items-center gap-2.5 hover:text-foreground", s.id === sort && "text-foreground")}>
+                <RadioGroupItem value={s.id} />
+                <span className="flex-1">{s.label}</span>
               </label>
-            </li>
-          )
-        })}
-      </ul>
-    </fieldset>
-  ))
+            ))}
+          </RadioGroup>,
+          "sort"
+        )
+      : null
 
   return (
     <Section
@@ -161,8 +231,8 @@ export function FilterableIndex({
             </Button>
           )}
         </div>
-        {/* The groups in a column, each under a line (from lg; below lg they open in the Filters sheet). */}
-        <div className="flex flex-col">{filterGroups}</div>
+        {/* The groups in a column, each folded under a line (from lg; below lg they open in the Filters sheet). */}
+        <div className="flex flex-col border-b border-(--web-line)">{filterGroups}</div>
       </aside>
 
       <div className="flex min-w-0 flex-col gap-6">
@@ -192,7 +262,10 @@ export function FilterableIndex({
                 <SheetHeader className="px-6 pt-6 pb-4">
                   <SheetTitle>{filterTitle}</SheetTitle>
                 </SheetHeader>
-                <div className="flex min-h-0 flex-col overflow-y-auto px-6">{filterGroups}</div>
+                <div className="flex min-h-0 flex-col overflow-y-auto px-6">
+                  {sortGroup}
+                  {filterGroups}
+                </div>
                 <SheetFooter className="flex-row items-center justify-between gap-4 border-t border-(--web-line) px-6 py-4">
                   <Button variant="ghost" size="sm" onClick={clear} disabled={active === 0 && !query}>
                     {clearLabel}
@@ -206,6 +279,26 @@ export function FilterableIndex({
             <p className={cn(type.small, "max-lg:ml-auto")} aria-live="polite">
               <span className="font-mono text-foreground tabular-nums">{results.length}</span> {countLabel[results.length === 1 ? 0 : 1]}
             </p>
+            {/* From lg: the sort in the toolbar, by the count, naming the one in use (design lead, 2026-12-16; the live
+                page's select sat in the filter column, under "-- Select Sort --"). */}
+            {sorts && sortOption && (
+              <DropdownMenu>
+                <DropdownMenuTrigger render={<Button variant="secondary" size="sm" className="hidden lg:inline-flex" />}>
+                  <span className="text-muted-foreground">{sortLabel}:</span>
+                  {sortOption.label}
+                  <ChevronDown aria-hidden data-icon="inline-end" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-auto min-w-48">
+                  <DropdownMenuRadioGroup value={sort} onValueChange={(v) => setSort(v as string)}>
+                    {sorts.map((s) => (
+                      <DropdownMenuRadioItem key={s.id} value={s.id} closeOnClick>
+                        {s.label}
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
             <div role="group" aria-label="View" ref={tabRow} className={tabListClass}>
               {(["grid", "list"] as const).map((v) => {
                 const Glyph = v === "grid" ? LayoutGrid : List
@@ -345,17 +438,17 @@ function CustomerCard({ item, view }: { item: DirectoryItem; view: "grid" | "lis
       <span className={cn("flex h-8 items-center", view === "list" && "md:w-44 md:shrink-0")}>
         {item.logo && customerLogos.some((l) => l.id === item.logo) ? (
           <>
-            <CustomerLogo id={item.logo} version="color" className="hidden w-auto max-w-36 light:block" style={{ height: logoHeight(item.logo) }} />
-            <CustomerLogo id={item.logo} version="light" className="w-auto max-w-36 light:hidden" style={{ height: logoHeight(item.logo) }} />
+            <CustomerLogo id={item.logo} version="color" optical={CARD_LOGO} className="hidden w-auto max-w-full light:block" />
+            <CustomerLogo id={item.logo} version="light" optical={CARD_LOGO} className="w-auto max-w-full light:hidden" />
           </>
         ) : (
           <span className="font-display text-lg font-normal tracking-tight text-foreground">{item.name}</span>
         )}
       </span>
-      {/* The title one weight under the website's headings, regular instead of medium, so the logo above it
-          leads (design lead, 2026-12-05), at 18px, a size off the heading scale the design lead keeps (2026-12-09);
-          data-heading-scale tells review:web. */}
-      <h3 data-heading-scale="kept" className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-18) leading-snug group-hover:text-(--web-link)", view === "list" && "text-(length:--qd-font-size-16)")}>
+      {/* The title set like a paragraph, so the logo above it leads: regular instead of medium (design lead,
+          2026-12-05), 16px at the paragraph's line height and in its color, indigo on hover (2026-12-16; 18px in the
+          text color until then), a size off the heading scale the design lead keeps; data-heading-scale tells review:web. */}
+      <h3 data-heading-scale="kept" className={cn(heading.card, "flex-1 [--web-heading-weight:var(--qd-font-weight-regular)] text-(length:--qd-font-size-16) leading-(--qd-line-height-150) text-muted-foreground group-hover:text-(--web-link)")}>
         {item.title}
       </h3>
       <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", type.xsmall, view === "grid" && "mt-auto border-t border-(--web-line) pt-3")}>

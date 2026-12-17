@@ -177,6 +177,9 @@ export const courses = {
 // facets the page gives it. ConvoSearch is left out: its size on the site reads "1-50 by" and it has no geography.
 
 export type FacetGroup = { id: string; label: string; options: string[] }
+// A way to order a directory's results: by its items' names ("name"), or by a filter group's id, in that group's
+// option order (so sizes run small to large); "desc" reverses it. Items without the facet go last.
+export type SortOption = { id: string; label: string; by: string; order?: "asc" | "desc" }
 export type DirectoryItem = {
   name: string
   title: string

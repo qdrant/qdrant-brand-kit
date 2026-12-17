@@ -4,7 +4,7 @@
 // contact line. ConvoSearch's size reads "1-50 by" on the site, a typo, fixed (design lead, 2026-12-02). Logos are ids
 // in content/customer-logos.ts; Bloop's is a PNG on the site, so its card shows its name.
 
-import type { DirectoryItem, FacetGroup } from "./listings"
+import type { DirectoryItem, FacetGroup, SortOption } from "./listings"
 import type { Link } from "./site"
 
 export const customersHeader = {
@@ -27,6 +27,16 @@ export const customerDirectory = {
   filterTitle: "Filter and Sort",
   searchPlaceholder: "Search Customer Stories",
   clearLabel: "Clear Filters",
+  // The live page's sort, its labels word for word; the first is the default (the stories are in name order).
+  sortLabel: "Sort by",
+  sorts: [
+    { id: "name-asc", label: "Company name (A-Z)", by: "name" },
+    { id: "name-desc", label: "Company name (Z-A)", by: "name", order: "desc" },
+    { id: "industry-asc", label: "Industry (A-Z)", by: "industry" },
+    { id: "product-asc", label: "Product (A-Z)", by: "product" },
+    { id: "size-asc", label: "Size (A-Z)", by: "size" },
+    { id: "geography-asc", label: "Geography (A-Z)", by: "geography" },
+  ] as SortOption[],
   groups: [
     { id: "industry", label: "Industry", options: ["Customer support", "Developer tools", "E-commerce", "Financial services", "GovTech", "Healthcare", "Hospitality", "Legal tech", "Media and entertainment", "Security", "Technology", "Telecommunications"] },
     { id: "product", label: "Product", options: ["Hybrid", "Qdrant Cloud", "Qdrant Enterprise", "Self-managed"] },
@@ -40,7 +50,7 @@ export const customerDirectory = {
     { name: "Anima Health", title: "How Anima Health scaled clinical document intelligence with Qdrant", meta: "5 min read", href: "/blog/case-study-anima-health/", logo: "anima-health", facets: { industry: ["Healthcare"], product: ["Self-managed"], size: ["51-200"], geography: ["Europe"], useCase: ["RAG", "Customer support", "Real-time analytics"] } },
     { name: "Aracor", title: "Precision at Scale: How Aracor Accelerated Legal Due Diligence with Hybrid Vector Search", meta: "3 min read", href: "/blog/case-study-aracor/", logo: "aracor", facets: { industry: ["Legal tech"], product: ["Hybrid"], size: ["1-50"], geography: ["North America"], useCase: ["Patent and legal research", "Hybrid search", "RAG"] } },
     { name: "Bazaarvoice", title: "How Bazaarvoice scaled AI-powered product insights with Qdrant", meta: "6 min read", href: "/blog/case-study-bazaarvoice/", logo: "bazaarvoice", facets: { industry: ["E-commerce"], product: ["Hybrid"], size: ["1000+"], geography: ["North America"], useCase: ["E-commerce discovery", "Recommendations", "Real-time analytics"] } },
-    { name: "Bloop", title: "Powering Bloop semantic code search", meta: "4 min read", href: "/blog/case-study-bloop/", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["1-50"], geography: ["Europe"], useCase: ["Semantic search", "RAG"] } },
+    { name: "Bloop", title: "Powering Bloop semantic code search", meta: "4 min read", href: "/blog/case-study-bloop/", logo: "bloop", facets: { industry: ["Developer tools"], product: ["Self-managed"], size: ["1-50"], geography: ["Europe"], useCase: ["Semantic search", "RAG"] } },
     { name: "ConvoSearch", title: "How ConvoSearch Boosted Revenue for D2C Brands with Qdrant", meta: "3 min read", href: "/blog/case-study-convosearch/", logo: "convosearch", facets: { industry: ["E-commerce"], product: ["Qdrant Cloud"], size: ["1-50"], useCase: ["Recommendations", "E-commerce discovery", "Real-time analytics"] } },
     { name: "Cosmos", title: "How Cosmos delivered editorial-grade visual search with Qdrant", meta: "5 min read", href: "/blog/case-study-cosmos/", logo: "cosmos", facets: { industry: ["Media and entertainment"], product: ["Qdrant Cloud"], size: ["1-50"], geography: ["North America"], useCase: ["Multimodal search", "Hybrid search", "Media search"] } },
     { name: "Dailymotion", title: "Dailymotion's Journey to Crafting the Ultimate Content-Driven Video Recommendation Engine with Qdrant Vector Search", meta: "7 min read", href: "/blog/case-study-dailymotion/", logo: "dailymotion", facets: { industry: ["Media and entertainment"], product: ["Self-managed"], size: ["201-1000"], geography: ["Europe"], useCase: ["Recommendations", "Media search", "Real-time analytics"] } },
