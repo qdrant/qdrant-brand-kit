@@ -15,16 +15,18 @@ import * as React from "react"
 // Everything else (names, operators, brackets) keeps the text color. Never amaranth or red: amaranth is the accent
 // and red means an error.
 //
-// A small tokenizer for the languages on the site: Python, TypeScript and JavaScript, JSON, shell and HTTP (a
-// request line, then JSON). It reads code, it doesn't parse it, so it colors what's on the page well and is
+// A small tokenizer for the languages Qdrant's docs and client libraries use: Python, TypeScript and JavaScript, Rust,
+// Go, Java and C# (the last four since 2026-12-17), and JSON, shell and HTTP (a request line, then JSON). It reads code, it doesn't parse it, so it colors what's on the page well and is
 // approximate on anything unusual.
 
-export type CodeLanguage = "python" | "typescript" | "json" | "shell" | "http" | "text"
+export type CodeLanguage = "python" | "typescript" | "rust" | "go" | "java" | "csharp" | "json" | "shell" | "http" | "text"
 
 type Role = "keyword" | "function" | "type" | "string" | "number" | "constant" | "property" | "comment"
 type Token = { role: Role | null; text: string }
 
-const keywords: Record<"python" | "typescript", Set<string>> = {
+type Lang = "python" | "typescript" | "rust" | "go" | "java" | "csharp"
+
+const keywords: Record<Lang, Set<string>> = {
   python: new Set(
     "from import as def class return if elif else for in while with await async lambda yield try except finally raise pass break continue not and or is global nonlocal del assert".split(
       " "
@@ -35,11 +37,45 @@ const keywords: Record<"python" | "typescript", Set<string>> = {
       " "
     )
   ),
+  rust: new Set(
+    "as async await break const continue crate dyn else enum extern fn for if impl in let loop match mod move mut pub ref return static struct super trait type unsafe use where while".split(
+      " "
+    )
+  ),
+  go: new Set(
+    "break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var".split(
+      " "
+    )
+  ),
+  java: new Set(
+    "abstract assert break case catch class continue default do else enum extends final finally for if implements import instanceof interface new package private protected public record return static super switch synchronized throw throws try var void volatile while yield".split(
+      " "
+    )
+  ),
+  csharp: new Set(
+    "abstract as async await base break case catch class const continue default delegate do else enum event finally for foreach get if in init interface internal is lock namespace new out override params private protected public readonly record ref return sealed set static struct switch throw try typeof using var virtual void while".split(
+      " "
+    )
+  ),
 }
-const constants: Record<"python" | "typescript", Set<string>> = {
+const constants: Record<Lang, Set<string>> = {
   python: new Set(["True", "False", "None", "self"]),
   typescript: new Set(["true", "false", "null", "undefined", "this"]),
+  rust: new Set(["true", "false", "self", "Self", "None", "Some", "Ok", "Err"]),
+  go: new Set(["true", "false", "nil", "iota"]),
+  java: new Set(["true", "false", "null", "this"]),
+  csharp: new Set(["true", "false", "null", "this"]),
 }
+// Built-in types, colored as types though they're lowercase.
+const builtinTypes: Partial<Record<Lang, Set<string>>> = {
+  rust: new Set("bool char str u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize f32 f64".split(" ")),
+  go: new Set("any bool byte error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64".split(" ")),
+  java: new Set("boolean byte char double float int long short".split(" ")),
+  csharp: new Set("bool byte char decimal double float int long object short string uint ulong ushort".split(" ")),
+}
+// Go and C# name their methods in PascalCase, so a capitalized name before "(" is a call there, not a type (unless it
+// follows new, a constructor).
+const pascalCalls = new Set<Lang>(["go", "csharp"])
 
 const isPascal = (word: string) => /^[A-Z][a-z0-9]+[A-Za-z0-9]*$/.test(word)
 
@@ -64,14 +100,27 @@ function push(tokens: Token[], role: Role | null, text: string) {
   else tokens.push({ role, text })
 }
 
-function tokenizeCode(src: string, lang: "python" | "typescript"): Token[] {
+function tokenizeCode(src: string, lang: Lang): Token[] {
   const tokens: Token[] = []
   const comment = lang === "python" ? /#[^\n]*/y : /\/\/[^\n]*|\/\*[\s\S]*?\*\//y
   const string =
     lang === "python"
       ? /[rbfuRBFU]{0,2}("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/y
-      : /`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/y
-  const number = /\b(?:0x[\da-fA-F]+|\d+(?:\.\d+)?(?:e[+-]?\d+)?)\b/y
+      : lang === "rust"
+        ? // A raw string (r"..", r#".."#), a string or byte string, or a character ('a', '\n'), never a lifetime ('a).
+          /b?r(#*)"[\s\S]*?"\1|b?"(?:\\.|[^"\\])*"|b?'(?:\\.|[^'\\\n])'/y
+        : lang === "go"
+          ? // A raw string in backticks, a string, or a rune.
+            /`[^`]*`|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+'/y
+          : lang === "java"
+            ? // A text block, a string, or a character.
+              /"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+'/y
+            : lang === "csharp"
+              ? // A raw string, a verbatim or interpolated string, a string, or a character.
+                /"""[\s\S]*?"""|\$?@"(?:""|[^"])*"|\$?"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+'/y
+              : /`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/y
+  // With digit separators (1_000) and a type suffix (10u32, 100L, 1.5f).
+  const number = /\b(?:0x[\da-fA-F_]+|\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?)(?:[a-zA-Z]\w*)?\b/y
   const word = /[A-Za-z_$][\w$]*/y
   let i = 0
   const match = (re: RegExp) => {
@@ -103,11 +152,17 @@ function tokenizeCode(src: string, lang: "python" | "typescript"): Token[] {
       role = null
       if (keywords[lang].has(w)) role = "keyword"
       else if (constants[lang].has(w)) role = "constant"
-      else if (prev?.text.trim().endsWith("def") || prev?.text.trim().endsWith("function")) role = "function"
+      else if (builtinTypes[lang]?.has(w)) role = "type"
+      else if (/(?:^|\W)(?:def|function|fn|func)$/.test(prev?.text.trim() ?? "")) role = "function"
+      // A Rust macro (println!, vec!) reads as a call.
+      else if (lang === "rust" && after === "!" && nextTwo(src, i + w.length) !== "!=") role = "function"
+      // A key in a struct or object literal, before the type check: Go's keys are capitalized.
+      // (and a named argument, name: value), never a path (a::b) or Go's :=.
+      else if (lang !== "python" && after === ":" && !["::", ":="].includes(nextTwo(src, i + w.length)) && prev && /[{(,]$/.test(prev.text.trim())) role = "property"
+      else if (pascalCalls.has(lang) && after === "(" && !/(?:^|\W)new$/.test(prev?.text.trim() ?? "")) role = "function"
       else if (isPascal(w)) role = "type"
       else if (after === "(") role = "function"
       else if (lang === "python" && after === "=" && nextTwo(src, i + w.length) !== "==" && prev && /[(,]$/.test(prev.text.trim())) role = "property"
-      else if (lang === "typescript" && after === ":" && prev && /[{,]$/.test(prev.text.trim())) role = "property"
       else if (prev?.text.endsWith(".")) role = "property"
       push(tokens, role, w)
       i += w.length
@@ -211,6 +266,11 @@ export function tokenize(code: string, language: CodeLanguage): Token[] {
       return tokenizeCode(code, "python")
     case "typescript":
       return tokenizeCode(code, "typescript")
+    case "rust":
+    case "go":
+    case "java":
+    case "csharp":
+      return tokenizeCode(code, language)
     case "json":
       return tokenizeJson(code)
     case "shell":
@@ -227,6 +287,10 @@ export function languageOf(hint?: string): CodeLanguage {
   const h = (hint ?? "").toLowerCase().trim()
   if (/\.py$|^python$|^py$/.test(h)) return "python"
   if (/\.(ts|tsx|js|jsx|mjs)$|^(typescript|javascript|ts|js|node)$/.test(h)) return "typescript"
+  if (/\.rs$|^(rust|rs)$/.test(h)) return "rust"
+  if (/\.go$|^(go|golang)$/.test(h)) return "go"
+  if (/\.java$|^java$/.test(h)) return "java"
+  if (/\.cs$|^(c#|csharp|cs|\.net|dotnet)$/.test(h)) return "csharp"
   if (/\.json$|^json$|^response$/.test(h)) return "json"
   if (/\.(sh|bash)$|^(shell|bash|sh|terminal|cli|console)$/.test(h)) return "shell"
   if (/^http$|^rest$/.test(h)) return "http"

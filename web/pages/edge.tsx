@@ -19,6 +19,7 @@ import { Section } from "../lib/section"
 import { SectionHeader } from "../lib/section-header"
 import { heading, type } from "../lib/type"
 import { CodePanel } from "../lib/code-panel"
+import { languageOf } from "../lib/code"
 import { CodeTabs } from "../lib/code-tabs"
 import { Cta } from "../sections/cta"
 import { Faq } from "../sections/faq"
@@ -184,7 +185,7 @@ export function EdgePage() {
                 tabs={edgeHardware.tabs.map((t) => ({
                   label: t.label,
                   code: t.code,
-                  language: t.label === "Python" ? "python" : "text",
+                  language: languageOf(t.label),
                 }))}
               />
             ),
