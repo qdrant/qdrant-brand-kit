@@ -96,15 +96,18 @@ export function chip(
 }
 
 // A 2D canvas scene that fills its parent (which must be positioned), in the website's palette.
+// eager: it starts at once, not after the page's load (diagrams/canvas.tsx), for a hero's main visual.
 export function SceneCanvas<S>({
   scene,
   className,
+  eager,
 }: {
   scene: CanvasScene<S>
   className?: string
+  eager?: boolean
 }) {
   return (
-    <DiagramCanvas scene={scene} className={className} read={readPalette} />
+    <DiagramCanvas scene={scene} className={className} read={readPalette} eager={eager} />
   )
 }
 

@@ -253,8 +253,8 @@ export const guidelines: GuidelineGroup[] = [
       },
       {
         title: "Code has syntax colors",
-        text: "Code on the website, in panels, terminals and install lines, is colored by role, like VS Code's default themes, in the palette: keywords purple, functions and shell commands blue (VS Code's yellow; the palette has none), types and classes teal, strings orange, numbers green, constants like True, None and null indigo, and comments in the muted text color. Names, parameters, properties, JSON keys, shell flags, operators and brackets keep the text color (they were cyan until cyan left the palette, design lead, 2026-12-03). The 300 step on dark, the 700 step on light, each at 5:1 or more on a code panel. Never amaranth or red in code. Python, TypeScript and JavaScript, JSON, shell and HTTP are recognized from a file name or a label.",
-        decided: "Design lead, 2026-11-24; properties in the text color 2026-12-03",
+        text: "Code on the website, in panels, terminals and install lines, is colored by role, like VS Code's default themes, in the palette: keywords purple, functions and shell commands blue (VS Code's yellow; the palette has none), types and classes teal, strings orange, numbers green, constants like True, None and null indigo, and comments in the muted text color. Names, parameters, properties, JSON keys, shell flags, operators and brackets keep the text color (they were cyan until cyan left the palette, design lead, 2026-12-03). The 300 step on dark, the 700 step on light, each at 5:1 or more on a code panel. Never amaranth or red in code. Every language Qdrant's docs and client libraries use is colored: Python, TypeScript and JavaScript, Rust, Go, Java and C# (the last four since 2026-12-17, plain text until then), and JSON, shell and HTTP for the REST API, recognized from a file name or a tab's label (Rust, Go, Java, C# or .NET).",
+        decided: "Design lead, 2026-11-24; properties in the text color 2026-12-03; Rust, Go, Java and C# 2026-12-17",
         source: "web/lib/code.tsx, web/styles/web.css",
       },
       {
