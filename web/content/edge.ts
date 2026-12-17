@@ -201,9 +201,12 @@ export const edgeOnDevice = {
       },
     },
     {
-      title: "Run Hybrid Search",
-      text: "Prefetch dense and BM25 sparse results inside the same shard and fuse them with Reciprocal Rank Fusion, in-process and offline.",
-      link: { label: "On-Device BM25", href: "/documentation/edge/edge-bm25/" },
+      title: "Run Keyword Search on a Full-Text Index",
+      text: "Index a text field and rank keyword matches with BM25, offline, straight from the text you store. Prefetch BM25 and vector results to fuse them in hybrid search.",
+      link: {
+        label: "Read About BM25 on Qdrant Edge",
+        href: "/documentation/edge/edge-bm25/",
+      },
     },
     {
       title: "Filter and Facet on Payload",
@@ -231,19 +234,21 @@ TextEmbedding(
     cache_dir=MODELS_DIR
 )`,
     `from qdrant_edge import (
-    EdgeConfig,
-    EdgeShard,
-    EdgeSparseVectorParams,
-    Modifier,
+    Language,
+    SnowballLanguage,
+    SnowballParams,
+    TextIndexParams,
+    UpdateOperation,
 )
 
-config = EdgeConfig(
-    sparse_vectors={"text":
-EdgeSparseVectorParams(modifier=Modifier.Idf)}
-,
-)
-
-shard = EdgeShard.create(SHARD_DIRECTORY, config)`,
+shard.update(UpdateOperation.create_field_index(
+    "title",
+    TextIndexParams(
+        scoring=True,
+        stemmer=SnowballParams(language=SnowballLanguage.English),
+        stopwords=Language.English,
+    ),
+))`,
   ],
 }
 

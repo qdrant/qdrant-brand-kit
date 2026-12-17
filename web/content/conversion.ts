@@ -488,7 +488,7 @@ export const cloudFaq = {
       items: [
         {
           question: "Is there a free tier?",
-          answer: "Yes. The free tier is a single-node cluster with 0.5 vCPU, 1GB RAM, and 4GB disk. That fits roughly one million 768-dimension vectors. No credit card. Free clusters suspend after 1 week of inactivity and delete after 4 weeks if you don't reactivate them.",
+          answer: "Yes. The free tier is a single-node cluster with 0.5 vCPU, 1 GB RAM, and 4 GB disk. That fits roughly one million 768-dimension vectors. To create one, add a credit card on the Billing Details screen. Free clusters stay free. They suspend after 1 week of inactivity and delete after 4 weeks if you don't reactivate them.",
         },
         {
           question: "What clouds and regions are supported?",
