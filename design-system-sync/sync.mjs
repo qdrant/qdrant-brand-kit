@@ -365,6 +365,7 @@ const SECTIONS = [
   ["11-web.md", "Web", ["web/guidelines.ts"]],
   ["12-product-ui.md", "Product UI and the design system", ["design-system/AGENTS.md", "design-system/DESIGN.md", "product/AGENTS.md"]],
   ["13-diagrams.md", "Diagrams", ["diagrams/README.md", "diagrams/AGENTS.md"]],
+  ["14-decks.md", "Decks", ["guidelines/decks/README.md"]],
 ];
 for (const [file, title, paths] of SECTIONS) {
   const parts = [];

@@ -16,7 +16,7 @@ Qdrant's brand system for everything made in Claude: Design canvases (social pos
 | A social post, ad, banner or event graphic | Creatives, Creative layout, Typography, then only what you use: Logo, Icons, Patterns, Qbot, Brand components |
 | A landing page or web screen | Web, Product UI and the design system, Colors, Typography |
 | A Qdrant Cloud screen | Product UI and the design system |
-| A deck | Typography (channel sizes), Colors, Logo, Icons; Diagrams for any diagram |
+| A deck | Decks first (cover options, which slides get a pattern), then Typography (channel sizes), Colors, Logo, Icons, Patterns; Diagrams for any diagram |
 | A dashboard or chart | Colors (data viz and chart roles), Typography |
 | A diagram | Diagrams |
 
