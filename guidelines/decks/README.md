@@ -21,6 +21,7 @@ Three kinds of rule, as in [`guidelines/`](../): **Must**, **Suggest**, **Ask**.
   - slides with a title and very little content, to make them more attractive.
 - **Suggest: a plain background (neutral 950) on content slides:** text, lists, code, diagrams, tables and charts. Charts and stats never sit straight on a pattern ([`guidelines/`](../) section 5).
 - **Must:** one background per slide: a pattern or a generated image, never both, and never two patterns ([`guidelines/`](../) section 5).
+- **Must: the footer zone stays clear** (visual designer, 2026-12-18). On a slide with a footer (logo, copyright, tagline), nothing reaches into the 48 px above it: no card, chart, table, text or image. The slide's content area ends there, and content that doesn't fit is made to fit by shrinking it within the type scale (smaller body text, tighter card padding, a shorter chart, fewer lines), never by letting it run into the footer or the margins. Check it in the font the deck ships with: a fallback font sets a title on fewer lines and hides the overlap. It's a hard stop, like the margins in [`guidelines/layout/checks.md`](../layout/checks.md).
 
 ## Open
 
