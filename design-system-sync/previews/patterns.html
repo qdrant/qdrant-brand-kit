@@ -1,0 +1,86 @@
+<!-- @dsCard group="Brand assets" height=900 subtitle="Live: the repo's pattern engine, drawn from the color tokens" -->
+<div class="pp">
+  <div class="pp-bar">
+    <div class="pp-shapes" role="group" aria-label="Shape">
+      <button data-shape="square" aria-pressed="true">Square</button>
+      <button data-shape="wide" aria-pressed="false">Wide</button>
+      <button data-shape="portrait" aria-pressed="false">Portrait</button>
+      <button data-shape="story" aria-pressed="false">Story</button>
+    </div>
+    <p class="pp-note">Every approved preset and colorway. Booth looks are for booths only and aren't listed.</p>
+  </div>
+  <div class="pp-grid" id="grid"></div>
+  <pre class="pp-code"><code>import { loadTokens, loadPatterns, usableColorways, renderPattern } from "./kit/patterns/index.js";
+const tokens = await loadTokens("./kit/tokens/placeholder.tokens.json");
+const patterns = (await loadPatterns()).filter((p) =&gt; usableColorways(p).length);
+renderPattern(canvas, tokens, patterns[0], { colorway: usableColorways(patterns[0])[0], width: 1080, height: 1080 });</code></pre>
+</div>
+<style>
+  .pp { padding: var(--qd-spacing-16); background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-feature-settings: "ss05" on, "ss06" on; }
+  .pp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--qd-spacing-16); margin-bottom: var(--qd-spacing-16); }
+  .pp-shapes { display: flex; gap: var(--qd-spacing-4); }
+  .pp-shapes button { font: 500 13px/1 var(--font-sans); padding: 8px 12px; border-radius: var(--qd-radius-sm); border: 1px solid var(--input); background: transparent; color: var(--foreground); cursor: pointer; }
+  .pp-shapes button[aria-pressed="true"] { background: var(--secondary); border-color: var(--secondary); }
+  .pp-shapes button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .pp-note { margin: 0; font-size: 13px; color: var(--muted-foreground); }
+  .pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--qd-spacing-16); }
+  .pp-tile { margin: 0; display: flex; flex-direction: column; gap: var(--qd-spacing-8); }
+  .pp-frame { display: flex; align-items: center; justify-content: center; height: 220px; background: var(--card); border: 1px solid var(--border); border-radius: var(--qd-radius-sm); }
+  .pp-frame canvas { max-width: 100%; max-height: 100%; display: block; }
+  .pp-tile figcaption { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .pp-name { font-family: var(--font-mono); font-size: 12px; }
+  .pp-tile select { font: 13px var(--font-sans); padding: 6px 8px; border-radius: var(--qd-radius-sm); border: 1px solid var(--input); background: var(--card); color: var(--foreground); }
+  .pp-code { margin: var(--qd-spacing-16) 0 0; padding: var(--qd-spacing-12); background: var(--card); border: 1px solid var(--border); border-radius: var(--qd-radius-sm); font: 12px/1.6 var(--font-mono); color: var(--muted-foreground); overflow-x: auto; }
+  .pp-error { color: var(--destructive); font-size: 13px; }
+</style>
+<script type="module">
+  const SHAPES = { square: [1080, 1080], wide: [1920, 1080], portrait: [1080, 1350], story: [1080, 1920] };
+  const grid = document.getElementById("grid");
+  let shape = "square";
+  try {
+    const kit = await import("./kit/patterns/index.js");
+    const tokens = await kit.loadTokens(new URL("./kit/tokens/placeholder.tokens.json", import.meta.url).href);
+    const patterns = (await kit.loadPatterns()).filter((p) => kit.usableColorways(p).length);
+    // Letter patterns need their fonts first; if one fails to load, draw anyway rather than show nothing.
+    try { await kit.loadPatternFonts(patterns); } catch (e) { console.warn("Pattern fonts:", e); }
+    const tiles = patterns.map((preset) => {
+      const fig = document.createElement("figure");
+      fig.className = "pp-tile";
+      const frame = document.createElement("div");
+      frame.className = "pp-frame";
+      const canvas = document.createElement("canvas");
+      frame.append(canvas);
+      const cap = document.createElement("figcaption");
+      const name = document.createElement("span");
+      name.className = "pp-name";
+      name.textContent = preset.name ?? preset.id;
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", `Colorway for ${name.textContent}`);
+      for (const i of kit.usableColorways(preset)) {
+        const o = document.createElement("option");
+        o.value = i;
+        o.textContent = preset.colorways[i].name ?? `Colorway ${i + 1}`;
+        select.append(o);
+      }
+      cap.append(name, select);
+      fig.append(frame, cap);
+      grid.append(fig);
+      const draw = () => {
+        const [w, h] = SHAPES[shape];
+        // Drawn at a quarter of the real size: the engine scales the look with the canvas area.
+        kit.renderPattern(canvas, tokens, preset, { colorway: Number(select.value), width: w / 4, height: h / 4 });
+      };
+      select.addEventListener("change", draw);
+      return draw;
+    });
+    const drawAll = () => tiles.forEach((d) => d());
+    for (const b of document.querySelectorAll(".pp-shapes button")) b.addEventListener("click", () => {
+      shape = b.dataset.shape;
+      for (const x of document.querySelectorAll(".pp-shapes button")) x.setAttribute("aria-pressed", String(x === b));
+      drawAll();
+    });
+    drawAll();
+  } catch (err) {
+    grid.innerHTML = `<p class="pp-error">The pattern engine didn't load: ${String(err.message ?? err)}</p>`;
+  }
+</script>
