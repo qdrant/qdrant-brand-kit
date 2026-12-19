@@ -55,6 +55,8 @@ export const webPages: { href: string; label: string; group?: WebPageGroup }[] =
   { href: "/pages/filtered-search-benchmark", label: "Filtered Search Benchmark", group: "Company" },
   // The new /benchmarks page: a featured benchmark and a filterable log (PMM, 2026-12-14; out of draft 2026-12-15).
   { href: "/pages/benchmarks-hub", label: "Benchmarks", group: "Company" },
+  // The 404 page, off every menu (2026-12-16).
+  { href: "/pages/not-found", label: "404", group: "Company" },
   // The RAG evaluation guide's download page, an ad landing page too (Dec 10 review).
   { href: "/pages/rag-evaluation-guide", label: "RAG Evaluation Guide", group: "Paid" },
   { href: "/pages/lp/ai", label: "AI", group: "Paid" },

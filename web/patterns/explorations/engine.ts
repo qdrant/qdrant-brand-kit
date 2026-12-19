@@ -333,7 +333,7 @@ function edt(grid: Float64Array, w: number, h: number) {
 
 const masks = new Map<string, Mask>()
 
-function textMask(text: string, font: string): Mask | null {
+export function textMask(text: string, font: string): Mask | null {
   // Drawn again once the web fonts are in, so the letter is Mona Sans and not the fallback.
   const key = `${text}|${font}|${document.fonts?.status ?? ""}`
   const cached = masks.get(key)
