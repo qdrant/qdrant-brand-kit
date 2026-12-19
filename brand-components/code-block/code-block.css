@@ -6,7 +6,8 @@
      foreground       text.primary                               the code
      muted-foreground text.secondary                             file name icon, line numbers, the + mark
      destructive      red-400 (dark) / red-700 (light)           removed lines
-   When code-block.tsx or those roles change, change this file to match. Rules: README.md. */
+   When code-block.tsx or those roles change, change this file to match. Rules: README.md. The syntax colors
+   are the website's (below), added by highlight.js. */
 
 .qd-canvas {
   /* The UI's px values, scaled as one piece with the canvas: 2× at the reference canvas for the open block,
@@ -23,6 +24,33 @@
   --qd-code-muted: var(--qd-color-background-highlight);
   --qd-code-destructive: var(--qd-color-red-700);
 }
+
+/* Syntax colors (visual designer, 2026-12-17): the website's, by role (web/lib/code.tsx and web/guidelines.ts,
+   design lead 2026-11-24), the 300 step on dark and the 700 step on light. highlight.js adds the classes. Names,
+   properties, operators and brackets keep the code's text color. Never amaranth or red in code. */
+.qd-canvas {
+  --qd-code-keyword: var(--qd-color-purple-300);
+  --qd-code-function: var(--qd-color-blue-300);
+  --qd-code-type: var(--qd-color-teal-300);
+  --qd-code-string: var(--qd-color-orange-300);
+  --qd-code-number: var(--qd-color-green-300);
+  --qd-code-constant: var(--qd-color-indigo-300);
+}
+.qd-canvas[data-theme="light"] {
+  --qd-code-keyword: var(--qd-color-purple-700);
+  --qd-code-function: var(--qd-color-blue-700);
+  --qd-code-type: var(--qd-color-teal-700);
+  --qd-code-string: var(--qd-color-orange-700);
+  --qd-code-number: var(--qd-color-green-700);
+  --qd-code-constant: var(--qd-color-indigo-700);
+}
+.qd-code-tok--keyword { color: var(--qd-code-keyword); }
+.qd-code-tok--function { color: var(--qd-code-function); }
+.qd-code-tok--type { color: var(--qd-code-type); }
+.qd-code-tok--string { color: var(--qd-code-string); }
+.qd-code-tok--number { color: var(--qd-code-number); }
+.qd-code-tok--constant { color: var(--qd-code-constant); }
+.qd-code-tok--comment { color: var(--qd-code-muted-fg); }
 
 /* CodeBlock: rounded-md, 1px border-input, dark:bg-input/30, text-sm (14/20). */
 .qd-code-block {

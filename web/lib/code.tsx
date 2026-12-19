@@ -17,7 +17,8 @@ import * as React from "react"
 //
 // A small tokenizer for the languages Qdrant's docs and client libraries use: Python, TypeScript and JavaScript, Rust,
 // Go, Java and C# (the last four since 2026-12-17), and JSON, shell and HTTP (a request line, then JSON). It reads code, it doesn't parse it, so it colors what's on the page well and is
-// approximate on anything unusual.
+// approximate on anything unusual. Creatives use this tokenizer too (brand-components/code-block/highlight.js, built
+// from it by `pnpm code-block`, visual designer, 2026-12-17): after changing it, run that and commit both.
 
 export type CodeLanguage = "python" | "typescript" | "rust" | "go" | "java" | "csharp" | "json" | "shell" | "http" | "text"
 
