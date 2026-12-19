@@ -345,31 +345,44 @@ const scene: CanvasScene<State> = {
       )
     }
 
-    // The legend and the count, along the bottom.
+    // The legend and the count, along the bottom. label() centers the font's em box on y, which leaves the capitals
+    // a little high, so the text moves down by half the gap to center the capitals on the markers.
     const y = h - 20
+    const ty = y + capsOffset(ctx, p)
     ctx.fillStyle = p["series-1"]
     ctx.beginPath()
     ctx.arc(32, y, 2.2, 0, TAU)
     ctx.fill()
-    label(ctx, p, "MATCHES", 42, y - 6)
+    label(ctx, p, "MATCHES", 42, ty)
     ctx.strokeStyle = p.dim
     ctx.beginPath()
     ctx.arc(118, y, 2.4, 0, TAU)
     ctx.stroke()
-    label(ctx, p, "NO MATCH", 128, y - 6)
+    label(ctx, p, "NO MATCH", 128, ty)
     ctx.strokeStyle = alpha(p["series-1"], 0.6)
     ctx.beginPath()
     ctx.moveTo(210, y)
     ctx.lineTo(228, y)
     ctx.stroke()
-    label(ctx, p, "PAYLOAD EDGE", 236, y - 6)
+    label(ctx, p, "PAYLOAD EDGE", 236, ty)
     if (w >= 520 && done > 0) {
       const count = `${s.search.evals} CHECKED  ${s.search.skipped} SKIPPED`
-      label(ctx, p, count, w - 28 - textWidth(ctx, p, count), y - 6, {
+      label(ctx, p, count, w - 28 - textWidth(ctx, p, count), ty, {
         opacity: done,
       })
     }
   },
+}
+
+// How far to move a label down from y so its capitals, not the font's em box, are centered on y: measured on the
+// label's own font (500 12px mono, textBaseline "middle").
+function capsOffset(ctx: CanvasRenderingContext2D, p: Palette) {
+  ctx.save()
+  ctx.font = `500 12px ${p.mono}`
+  ctx.textBaseline = "middle"
+  const m = ctx.measureText("M")
+  ctx.restore()
+  return (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2
 }
 
 export function FilteredRoute() {
