@@ -46,21 +46,36 @@ export type ArticleProps = SectionProps & {
 // Long-form text from blocks: headings (with ids for the contents), paragraphs, lists, code, a quote and a figure.
 // Shared with the legal section.
 // size: the text's size, body (16px) by default; a blog post reads at lead (18px).
-export function Prose({ blocks, size = "body", className }: { blocks: ProseBlock[]; size?: "body" | "lead"; className?: string }) {
-  const text = type[size]
+// reading: the text in --web-prose, between the primary and secondary text colors, for a blog post (design lead,
+// 2026-12-22).
+// headings: post, a blog post's larger H2 and H3, 32px and 24px on desktop (design lead, 2026-12-22); page, 24px and 20px.
+export function Prose({
+  blocks,
+  size = "body",
+  reading,
+  headings = "page",
+  className,
+}: {
+  blocks: ProseBlock[]
+  size?: "body" | "lead"
+  reading?: boolean
+  headings?: "page" | "post"
+  className?: string
+}) {
+  const text = cn(type[size], reading && "text-(--web-prose)")
   return (
     <div className={cn("flex flex-col gap-5 [overflow-wrap:anywhere]", className)}>
       {blocks.map((block, i) => {
         switch (block.type) {
           case "h2":
             return (
-              <h2 key={i} id={block.id} className={cn(type.h6, "mt-8 scroll-mt-24 first:mt-0 md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height)")}>
+              <h2 key={i} id={block.id} className={cn(headings === "post" ? heading.row : `${type.h6} md:text-(length:--qd-type-h5-size) md:leading-(--qd-type-h5-line-height)`, "mt-8 scroll-mt-24 first:mt-0")}>
                 <Inline text={block.text} />
               </h2>
             )
           case "h3":
             return (
-              <h3 key={i} id={block.id} className={cn(heading.card, "mt-4 scroll-mt-24")}>
+              <h3 key={i} id={block.id} className={cn(headings === "post" ? heading.subrow : heading.card, "mt-4 scroll-mt-24")}>
                 <Inline text={block.text} />
               </h3>
             )
@@ -345,15 +360,20 @@ export function Article({
       )}
       {/* The text and the contents together at the center of the page, 96px apart, instead of the text at the left
           and the contents at the right edge (design lead, 2026-12-05). */}
-      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,600px)_16rem] lg:justify-center lg:gap-x-(--qd-spacing-96)">
-        {/* A post reads at 18px in a 600px column, 66 characters a line on average and 76 at most, under WCAG's 80 (design
-            lead, 2026-12-02; 600px since 2026-12-03: 680px ran to 86, 640px to 83), and its prose fills the column like its
-            code and figures, instead of stopping at the reading measure. */}
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,680px)_16rem] lg:justify-center lg:gap-x-(--qd-spacing-96)">
+        {/* A post reads at 18px in a 680px column (design lead, 2026-12-22; 600px from 2026-12-03), and its prose fills
+            the column like its code and figures, instead of stopping at the reading measure. */}
         <article
-          className={cn("flex min-w-0 flex-col gap-10", density === "paper" ? "max-w-[760px]" : "max-w-[600px]")}
+          className={cn("flex min-w-0 flex-col gap-10", density === "paper" ? "max-w-[760px]" : "max-w-[680px]")}
           style={{ "--web-measure": "none" } as React.CSSProperties}
         >
-          <Prose blocks={blocks} size={density === "paper" ? "body" : "lead"} />
+          {/* A security advisory, the article with a status, isn't a blog post: it keeps the page's headings. */}
+          <Prose
+            blocks={blocks}
+            size={density === "paper" ? "body" : "lead"}
+            reading={density === "post"}
+            headings={density === "post" && !status ? "post" : "page"}
+          />
           {share && share.length > 0 && <Share links={share} />}
         </article>
         {entries.length > 0 && (
