@@ -47,6 +47,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   article: [
+    { version: "1.13", date: "2026-12-22", changes: ["The text column is 680px instead of 600px and sits at the center of the page, with the contents in the space on its right, 48px away, instead of the two centered together; from lg to xl the text starts at the left, with the contents beside it (design lead, 2026-12-22).", "The contents and the share links under them at 13px instead of 14px, for their narrower column (design lead, 2026-12-22)."] },
     { version: "1.12", date: "2026-12-15", changes: ["A status chip over the title and facts under it (`status`, `facts`), for a security advisory's own page."] },
     { version: "1.11", date: "2026-12-14", changes: ["Proposal (PMM, the benchmarks page): a `paper` density for a benchmark report: body-size text in a 760px column for tables and charts, and the title at the section heading size.", "Proposal (PMM): a `back` link above the title.", "Proposal (PMM): a `table` block: a table of results with its caption above it, figures in mono."] },
     { version: "1.10", date: "2026-12-09", changes: ["When the copy falls back to a hidden field, keyboard focus goes back to the copy button (the review, 2026-12-09).", "The post's image has 4px corners instead of 8px, its tray 8px, like the blog's thumbnails (design lead, 2026-12-09)."] },
@@ -314,6 +315,7 @@ export const releases: Record<string, SectionRelease[]> = {
     { version: "1.0", date: "2026-11-21", changes: ["First built for the section library."] },
   ],
   "logo-cloud": [
+    { version: "1.10", date: "2026-12-22", changes: ["In the grid, the arrow on a logo with a case study always shows, the cue that it's clickable, instead of on hover only (design lead, 2026-12-22)."] },
     { version: "1.9", date: "2026-12-15", changes: ["Seven, fourteen or twenty-one logos sit four across until xl and seven from xl, instead of seven from lg: at 1024px a seventh of the row cut the Tripadvisor wordmark."] },
     { version: "1.8", date: "2026-12-15", changes: ["A split layout: the short heading with its link under it on the left, and a few logos in small cards on the right (design lead, 2026-12-15, the Pricing page's cloud marketplaces)."] },
     { version: "1.7", date: "2026-12-05", changes: ["Proposal, off by default: in the grid, quotes marks the logos that have a customer quote with an indigo dot and shows the quote under the grid on hover or focus."] },

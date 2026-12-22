@@ -216,7 +216,8 @@ function useActiveHeading(ids: string[]) {
 }
 
 // A table of contents: the section's headings, the current one marked in indigo. Shared with the legal section.
-export function Contents({ title, entries }: { title?: string; entries: TocEntry[] }) {
+// small: 13px entries, for a blog post's narrower contents (design lead, 2026-12-22).
+export function Contents({ title, entries, small }: { title?: string; entries: TocEntry[]; small?: boolean }) {
   const ids = React.useMemo(() => entries.map((e) => e.id), [entries])
   const active = useActiveHeading(ids)
   return (
@@ -231,7 +232,8 @@ export function Contents({ title, entries }: { title?: string; entries: TocEntry
                 href={`#${entry.id}`}
                 aria-current={on ? "location" : undefined}
                 className={cn(
-                  "-ml-px block border-l py-1.5 text-sm leading-snug transition-colors",
+                  "-ml-px block border-l py-1.5 leading-snug transition-colors",
+                  small ? "text-[13px]" : "text-sm",
                   entry.level === 3 ? "pl-7" : "pl-4",
                   on ? "border-(--web-indigo) text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
                 )}
@@ -246,12 +248,12 @@ export function Contents({ title, entries }: { title?: string; entries: TocEntry
   )
 }
 
-function Share({ links, className }: { links: Link[]; className?: string }) {
+function Share({ links, small, className }: { links: Link[]; small?: boolean; className?: string }) {
   return (
     <ul className={cn("flex flex-wrap gap-x-6 gap-y-2", className)}>
       {links.map((link) => (
         <li key={link.href}>
-          <ArrowLink href={link.href} target="_blank" rel="noreferrer" className="text-sm">
+          <ArrowLink href={link.href} target="_blank" rel="noreferrer" className={small ? "text-[13px]" : "text-sm"}>
             {link.label}
           </ArrowLink>
         </li>
@@ -343,14 +345,14 @@ export function Article({
           </div>
         )
       )}
-      {/* The text and the contents together at the center of the page, 96px apart, instead of the text at the left
-          and the contents at the right edge (design lead, 2026-12-05). */}
-      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,600px)_16rem] lg:justify-center lg:gap-x-(--qd-spacing-96)">
-        {/* A post reads at 18px in a 600px column, 66 characters a line on average and 76 at most, under WCAG's 80 (design
-            lead, 2026-12-02; 600px since 2026-12-03: 680px ran to 86, 640px to 83), and its prose fills the column like its
-            code and figures, instead of stopping at the reading measure. */}
+      {/* The text at the center of the page, with the contents in the space on its right, 48px away (design lead,
+          2026-12-22; the two centered together, 96px apart, from 2026-12-05). From lg to xl that space is too narrow for
+          the contents, so the text starts at the left and the contents take the rest of the row. */}
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,680px)_minmax(0,1fr)] lg:gap-x-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,680px)_minmax(0,1fr)] xl:gap-x-12">
+        {/* A post reads at 18px in a 680px column (design lead, 2026-12-22; 600px from 2026-12-03), and its prose fills
+            the column like its code and figures, instead of stopping at the reading measure. */}
         <article
-          className={cn("flex min-w-0 flex-col gap-10", density === "paper" ? "max-w-[760px]" : "max-w-[600px]")}
+          className={cn("mx-auto flex w-full min-w-0 flex-col gap-10 xl:col-start-2", density === "paper" ? "max-w-[760px]" : "max-w-[680px]")}
           style={{ "--web-measure": "none" } as React.CSSProperties}
         >
           <Prose blocks={blocks} size={density === "paper" ? "body" : "lead"} />
@@ -358,8 +360,8 @@ export function Article({
         </article>
         {entries.length > 0 && (
           <aside className="hidden flex-col gap-8 lg:sticky lg:top-8 lg:flex">
-            <Contents title={tocTitle} entries={entries} />
-            {share && share.length > 0 && <Share links={share} className="flex-col" />}
+            <Contents title={tocTitle} entries={entries} small />
+            {share && share.length > 0 && <Share links={share} small className="flex-col" />}
           </aside>
         )}
       </div>
