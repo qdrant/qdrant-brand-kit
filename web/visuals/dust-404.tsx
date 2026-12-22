@@ -6,7 +6,7 @@ import { cn } from "@qdrant/design-system/lib/utils"
 
 import { DustPainter, dustStrength, dustWeight } from "../patterns/explorations/dust"
 import { sampleMask, textMask, type Mask } from "../patterns/explorations/engine"
-import { SceneCanvas, type CanvasScene } from "./scene"
+import { alpha, SceneCanvas, type CanvasScene } from "./scene"
 
 // The 404 in dust, with a ship (design lead, 2026-12-16; "Fly through", picked from five small games): the code
 // drawn in the dust pattern (patterns/explorations/dust.ts, painted like the footer's dust wordmark), its shape from
@@ -25,26 +25,21 @@ import { SceneCanvas, type CanvasScene } from "./scene"
 const ENGINES = [0.08, -0.08]
 const TAIL = -0.4
 type Hull = { card: string; cardLit: string; edge: string; seam: string; glow: string; glowClear: string }
-// A color at no opacity, keeping its hue: a gradient to "transparent" (black at none) passes through grey on light.
-function clear(color: string): string {
-  const ctx = document.createElement("canvas").getContext("2d")
-  if (!ctx) return "transparent"
-  ctx.fillStyle = color
-  const c = ctx.fillStyle
-  if (c.startsWith("#")) return `${c.slice(0, 7)}00`
-  return c.replace(/\s*\/\s*[\d.]+\)$/, ")").replace(/\)$/, " / 0)")
-}
 function readHull(el: Element): Hull {
   const style = getComputedStyle(el)
   const v = (name: string) => style.getPropertyValue(name).trim() || "transparent"
   const dark = el.closest("[data-theme]")?.getAttribute("data-theme") !== "light"
+  // The deep glow as --web-glow-deep mixes it (web.css), from its plain color: alpha() gives a color every browser's
+  // gradient takes, where the color-mix's own format varies. Its clear end keeps the hue: a gradient to "transparent"
+  // (black at none) passes through grey on light.
+  const glow = v(dark ? "--qd-color-indigo-600" : "--qd-color-indigo-200")
   return {
     card: v("--web-surface-card"),
     cardLit: v("--web-surface-card-hover"),
     edge: v(dark ? "--qd-color-neutral-700" : "--qd-color-neutral-400"),
     seam: v("--web-line-hover"),
-    glow: v("--web-glow-deep"),
-    glowClear: clear(v("--web-glow-deep")),
+    glow: alpha(glow, dark ? 0.4 : 0.7),
+    glowClear: alpha(glow, 0),
   }
 }
 
@@ -400,12 +395,13 @@ const makeScene = (code: string): CanvasScene<State> => ({
 
 // The code (404 by default) in dust with its ship, filling its parent's width, and how to fly it under it. The box takes the pointer;
 // the page's dust cursor stays off it (data-dust-pointer="off"), as over the vector morph's query. On a phone the
-// ship follows a finger dragged over the box, which doesn't scroll the page.
+// ship follows a finger dragged over the box, which doesn't scroll the page. It's all hidden from screen readers, the
+// hint too: the page's H1 says what happened.
 export function Dust404({ code = "404", hint, className }: { code?: string; hint?: string; className?: string }) {
   const scene = React.useMemo(() => makeScene(code), [code])
   return (
-    <figure className={cn("flex w-full flex-col items-center gap-3", className)}>
-      <div aria-hidden data-dust-pointer="off" className="pointer-events-auto relative aspect-[2/1] w-full touch-none select-none sm:aspect-[12/5]">
+    <figure aria-hidden className={cn("flex w-full flex-col items-center gap-3", className)}>
+      <div data-dust-pointer="off" className="pointer-events-auto relative aspect-[2/1] w-full touch-none select-none sm:aspect-[12/5]">
         <SceneCanvas scene={scene} />
       </div>
       {hint && <figcaption className="font-mono text-xs text-muted-foreground motion-reduce:hidden">{hint}</figcaption>}
