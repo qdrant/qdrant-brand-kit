@@ -6,7 +6,7 @@ export const notFound = defineSection<NotFoundProps>({
   id: "not-found",
   name: "Not found",
   category: "utility",
-  summary: "The 404 page: a big 404 in mono, the message, where to look instead, and two ways out.",
+  summary: "The 404 page: the 404 in dust with a ship that flies through it, the message, where to look instead, and two ways out.",
   file: "not-found",
   component: NotFound,
   variants: [
@@ -20,17 +20,20 @@ export const notFound = defineSection<NotFoundProps>({
   docs: {
     use: ["The 404 page, alone between the navbar and the footer. The same layout works for other error pages with their own copy."],
     rules: [
-      "The code is mono and large; the message is the page's H1.",
+      "The code is drawn in the dust pattern, with a ship that follows the pointer and parts the dust; with no pointer it flies a figure of eight through the code. The message is the page's H1, at a section heading's size, so the 404 leads.",
+      "Space behind the whole section: it's marked for the page's stars, as a hero is.",
       "Two actions: home as the primary, support as the secondary.",
     ],
     anatomy: [
-      { part: "Code", note: "404, in mono." },
+      { part: "Code", note: "404, in dust, with the ship." },
+      { part: "Hint", note: "How to fly the ship, in mono, hidden for reduced motion." },
       { part: "Message", note: "The H1." },
       { part: "Help line", note: "Where to look instead, with links." },
       { part: "Actions", note: "Primary and secondary." },
     ],
     props: [
       { name: "code", type: "string", note: "404 by default." },
+      { name: "hint", type: "string", note: "How to fly the ship." },
       { name: "title", type: "string", note: "The message." },
       { name: "help", type: "(string | { label, href })[]", note: "Text and links in order." },
       { name: "primary, secondary", type: "{ label, href }", note: "The actions." },
@@ -38,6 +41,7 @@ export const notFound = defineSection<NotFoundProps>({
   },
   fields: [
     { prop: "code", label: "Code", kind: "text" },
+    { prop: "hint", label: "Hint", kind: "text" },
     { prop: "title", label: "Message", kind: "text" },
   ],
 })
