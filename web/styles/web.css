@@ -122,6 +122,9 @@
   /* A clickable card's edge on hover (.web-plate-link): neutral-800 on dark and 300 on light, one step up the scale from
      the line (design lead, 2026-12-14, two steps from the line then; the text color at 18% from 2026-12-10). */
   --web-line-hover: var(--qd-color-neutral-800);
+  /* A blog post's running text: between the primary and the secondary text colors, so long text is softer than its
+     headings, about 13:1 on dark and 12:1 on light (design lead, 2026-12-22). */
+  --web-prose: var(--qd-color-neutral-300);
   --border: var(--web-page-line);
   /* A card's edge (.web-plate, a .web-grid's cells): quieter than the line, halfway between it and the step under it,
      neutral-900 and 850 on dark, 100 and 200 on light, so the cards stay subtle while the dividers, a stack's layers
@@ -151,6 +154,7 @@
   --web-line: var(--web-page-line);
   --web-line-strong: var(--web-page-line);
   --web-line-hover: var(--qd-color-neutral-300);
+  --web-prose: var(--qd-color-neutral-800);
   --border: var(--web-page-line);
   --web-card-edge: color-mix(in oklab, var(--qd-color-neutral-100) 50%, var(--qd-color-neutral-200));
   --web-highlight: rgb(255 255 255 / 0.9);

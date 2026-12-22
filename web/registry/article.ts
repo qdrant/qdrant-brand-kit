@@ -30,7 +30,9 @@ export const article = defineSection<ArticleProps>({
     use: ["A blog post, an article or a release post. For legal text, use Legal; for docs, the docs site."],
     rules: [
       "Prose stays in a 680px reading column (about 78 characters a line); the contents sit beside it from lg and stay in view.",
-      "The text column is at the center of the page. From xl the contents take the space on its right, 48px away, at 13px; from lg to xl the text starts at the left, with the contents beside it. The title and hero image keep the container's full width (design lead, 2026-12-22).",
+      "A post's text is between the primary and secondary text colors, neutral-300 on dark and neutral-800 on light (--web-prose); its headings, bold text and inline code are in the primary one (design lead, 2026-12-22).",
+      "A post's headings are 56px (H1), 32px (H2) and 24px (H3) from lg, 48, 24 and 20px from md, and 32, 20 and 20px on phones. A benchmark report and a security advisory keep their H2s at 24px and H3s at 20px (design lead, 2026-12-22).",
+      "From lg the text column and the contents sit together at the center of the page, 96px apart; the title and hero image keep the container's full width (design lead, 2026-12-05).",
       "The contents list the post's H2s and H3s; the one in view is marked in indigo.",
       "Code in a plate with its language; inline code in mono. Never a screenshot of code.",
       "A quote only when the post quotes someone, with who said it.",

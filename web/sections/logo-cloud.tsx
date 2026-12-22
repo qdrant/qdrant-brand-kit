@@ -169,7 +169,7 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, quotes,
       )}
       {layout === "grid" ? (
         // Every logo turns to the text color on hover. A logo with a case study is a link: the whole cell, with an
-        // arrow always in its corner, the cue that it's clickable (design lead, 2026-12-22; on hover only until then),
+        // arrow always in its corner, in the logos' color and indigo on hover (design lead, 2026-12-22; on hover only until then),
         // and the clickable cards' hover (web-plate-link: the edge and fill a step up), as every other card (design
         // lead, 2026-12-15; an indigo light from the bottom from 2026-11-26). The cells
         // hold only logos (2026-12-01): an action shows above the grid, as in the other layouts.
@@ -186,7 +186,7 @@ export function LogoCloud({ layout = "row", label, intro, logos, action, quotes,
             >
               {logo.href ? (
                 <a href={logo.href} aria-label={`${logo.name} case study`} className="absolute inset-0 grid place-items-center px-6 outline-none focus-visible:ring-(length:--qd-ui-focus-width) focus-visible:ring-(--qd-ui-focus-color) focus-visible:ring-inset">
-                  <ArrowUpRight aria-hidden className="absolute top-3 right-3 size-3.5 text-(--web-link)" />
+                  <ArrowUpRight aria-hidden className="absolute top-3 right-3 size-3.5 text-muted-foreground transition-colors duration-200 group-hover/cell:text-(--web-link) group-has-focus-visible/cell:text-(--web-link)" />
                   <span className="relative grid place-items-center"><Logo {...logo} /></span>
                 </a>
               ) : (
